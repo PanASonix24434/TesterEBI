@@ -12,11 +12,18 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('vessels', function (Blueprint $table) {
-            //
-            $table->string('vessel_no');
-            $table->string('zone')->nullable();
-            $table->dateTime('start_date')->nullable();
-            $table->dateTime('end_date')->nullable();
+            if (!Schema::hasColumn('vessels', 'vessel_no')) {
+                $table->string('vessel_no');
+            }
+            if (!Schema::hasColumn('vessels', 'zone')) {
+                $table->string('zone')->nullable();
+            }
+            if (!Schema::hasColumn('vessels', 'start_date')) {
+                $table->dateTime('start_date')->nullable();
+            }
+            if (!Schema::hasColumn('vessels', 'end_date')) {
+                $table->dateTime('end_date')->nullable();
+            }
         });
     }
 
@@ -26,7 +33,18 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('vessels', function (Blueprint $table) {
-            //
+            if (Schema::hasColumn('vessels', 'vessel_no')) {
+                $table->dropColumn('vessel_no');
+            }
+            if (Schema::hasColumn('vessels', 'zone')) {
+                $table->dropColumn('zone');
+            }
+            if (Schema::hasColumn('vessels', 'start_date')) {
+                $table->dropColumn('start_date');
+            }
+            if (Schema::hasColumn('vessels', 'end_date')) {
+                $table->dropColumn('end_date');
+            }
         });
     }
 };
