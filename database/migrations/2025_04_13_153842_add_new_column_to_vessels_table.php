@@ -19,15 +19,12 @@ return new class extends Migration
             if (!Schema::hasColumn('vessels', 'vessel_no')) {
                 $table->string('vessel_no')->nullable();
             }
-
             if (!Schema::hasColumn('vessels', 'zone')) {
                 $table->string('zone')->nullable();
             }
-
             if (!Schema::hasColumn('vessels', 'start_date')) {
                 $table->dateTime('start_date')->nullable();
             }
-
             if (!Schema::hasColumn('vessels', 'end_date')) {
                 $table->dateTime('end_date')->nullable();
             }
