@@ -275,6 +275,9 @@ class ProfileController extends Controller
     {
         $profile = ProfileUsers::findOrFail($id); 
 
+        $user = Auth::user();
+        $companies = ProfileCompany::where('user_id', Auth::id());
+
         $user_roles_skl = Auth::user()->hasRole('PENGUSAHA SKL');
         $user_roles_pentadbir_harta = Auth::user()->hasRole('PENTADBIR HARTA');
         $user_roles_darat = Auth::user()->hasRole('PEMOHON LESEN VESEL (NELAYAN DARAT)');
@@ -340,12 +343,10 @@ class ProfileController extends Controller
             'selectedDistrict' => $selectedDistrict, // ? Pass to view
             'selectedSecondaryDistrict' => $selectedSecondaryDistrict,
             'selectedState' => $request->negeri ?? null,
-=======
             'q' => '',
             'companies' => $request->has('sort') 
                 ? $companies->paginate(10) 
                 : $companies->orderBy('company_name')->paginate(10),
->>>>>>> 21ed8575 (Initial commit: Imported existing Laravel project)
         ]);
     }
 

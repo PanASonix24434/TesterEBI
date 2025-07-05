@@ -8,58 +8,76 @@ use App\Models\CodeMaster as CodeMaster;
 
 class CodeMasterSeeder extends Seeder
 {
-  /**
-   * Run the database seeds.
-   *
-   * @return void
-   */
-  public function run()
-  {
+    /**
+     * Run the database seeds.
+     *
+     * @return void
+     */
+    public function run()
+    {
+		
+		// race
+        CodeMaster::seed('race', null, 'MELAYU', 'MELAYU', 1);
+        CodeMaster::seed('race', null, 'CINA', 'CINA', 2);
+        CodeMaster::seed('race', null, 'INDIA', 'INDIA', 3);
+        CodeMaster::seed('race', null, 'LAIN-LAIN', 'LAIN-LAIN', 4);
 
-    // ===================  ND-PPD-01 LANDING - IRFAN  ===============
+        // citizen
+        CodeMaster::seed('citizenship', null, 'WARGANEGARA', 'WARGANEGARA', 1);
+        CodeMaster::seed('citizenship', null, 'BUKAN WARGANEGARA', 'BUKAN WARGANEGARA', 2);
 
-    // ===================  ESH-04 LUCUT HAK - IRFAN  =================
-    // CodeMaster::seed('confiscation_reason', null, 'SIJIL KEMATIAN', 'SIJIL KEMATIAN', 1);
-    // CodeMaster::seed('confiscation_reason', null, 'SURAT KELUAR INDUSTRI', 'SURAT KELUAR INDUSTRI', 2);
-    // CodeMaster::seed('confiscation_reason', null, 'SURAT PERINTAH MAHKAMAH', 'SURAT PERINTAH MAHKAMAH', 3);
-    // CodeMaster::seed('confiscation_reason', null, 'SURAT TARIK DIRI', 'SURAT TARIK DIRI', 4);
-    // CodeMaster::seed('confiscation_reason', null, 'SURAT HOSPITAL', 'SURAT HOSPITAL', 5);
-    // CodeMaster::seed('confiscation_reason', null, 'TIADA PENDARATAN 2 BULAN BERTURUT-TURUT', 'TIADA PENDARATAN 2 BULAN BERTURUT-TURUT', 6);
-    // ===================  ESH-04 LUCUT HAK - IRFAN  ===============
+        // gender
+        CodeMaster::seed('gender', null, 'LELAKI', 'LELAKI', 1);
+        CodeMaster::seed('gender', null, 'PEREMPUAN', 'PEREMPUAN', 2);
 
-    //    Faris   ===============================================================
+        // month
+        CodeMaster::seed('month','Jan', 'JANUARI', 'JANUARI', 1);
+        CodeMaster::seed('month','Feb', 'FEBRUARI', 'FEBRUARI', 2);
+        CodeMaster::seed('month','Mac', 'MAC', 'MAC', 3);
+        CodeMaster::seed('month','Apr', 'APRIL', 'APRIL', 4);
+        CodeMaster::seed('month','Mei', 'MEI', 'MEI', 5);
+        CodeMaster::seed('month','Jun', 'JUN', 'JUN', 6);
+        CodeMaster::seed('month','Jul', 'JULAI', 'JULAI', 7);
+        CodeMaster::seed('month','Ogs', 'OGOS', 'OGOS', 8);
+        CodeMaster::seed('month','Sep', 'SEPTEMBER', 'SEPTEMBER', 9);
+        CodeMaster::seed('month','Okt', 'OKTOBER', 'OKTOBER', 10);
+        CodeMaster::seed('month','Nov', 'NOVEMBER', 'NOVEMBER', 11);
+        CodeMaster::seed('month','Dis', 'DISEMBER', 'DISEMBER', 12);
 
-    // // Jenis Fisherman
-    // CodeMaster::seed('fisherman_type', 1, 'TULEN (Berlesen)', 'PURE (Licensed)', 1);
-    // CodeMaster::seed('fisherman_type', 2, 'TULEN (Tidak Berlesen)', 'PURE (Un-Licensed)', 1);
-    // CodeMaster::seed('fisherman_type', 3, 'SAMBILAN (Berlesen)', 'PART-TIME (Licensed)', 2);
-    // CodeMaster::seed('fisherman_type', 4, 'SAMBILAN (Tidak Berlesen)', 'PART-TIME (Un-Licensed)', 2);
+        // Jenis Daftar Pengguna
+        CodeMaster::seed('user_type', 1, 'PEMOHON LESEN VESEL (NELAYAN LAUT)', 'PEMOHON LESEN VESEL (NELAYAN LAUT)', 1);
+        CodeMaster::seed('user_type', 2, 'PEMOHON LESEN VESEL (NELAYAN DARAT)', 'PEMOHON LESEN VESEL (NELAYAN DARAT)', 2);
+        CodeMaster::seed('user_type', 3, 'PENGUSAHA SKL', 'PENGUSAHA SKL', 3);
+        CodeMaster::seed('user_type', 4, 'PENTADBIR HARTA/PEWARIS', 'PENTADBIR HARTA/PEWARIS', 4);
+        CodeMaster::seed('user_type', 5, 'PENGURUS VESEL', 'PENGURUS VESEL', 5);
 
-    // JENAMA ENJIN VESEL
-    // CodeMaster::seed('engine_brand', null, 'CUMMINS', 'CUMMINS', 1);
-    // CodeMaster::seed('engine_brand', null, 'NISSAN', 'NISSAN', 2);
-    // CodeMaster::seed('engine_brand', null, 'HINO', 'HINO', 3);
-    // CodeMaster::seed('engine_brand', null, 'MITSUBISHI', 'MITSUBISHI', 4);
-    // CodeMaster::seed('engine_brand', null, 'WEICHAI', 'WEICHAI', 5);
-    // CodeMaster::seed('engine_brand', null, 'YANMAR', 'YANMAR', 6);
+        //Status perkahwinan
+        CodeMaster::seed('marital_status', 1, 'BUJANG', 'BUJANG', 1);
+        CodeMaster::seed('marital_status', 2, 'BERKAHWIN', 'BERKAHWIN', 2);
+        CodeMaster::seed('marital_status', 3, 'CERAI', 'CERAI', 3);
+        CodeMaster::seed('marital_status', 4, 'KEMATIAN PASANGAN', 'KEMATIAN PASANGAN', 4);
+        
+        //Agama
+        CodeMaster::seed('religion', 1, 'ISLAM', 'ISLAM', 1);
+        CodeMaster::seed('religion', 2, 'KRISTIAN', 'KRISTIAN', 2);
+        CodeMaster::seed('religion', 3, 'HINDU', 'HINDU', 3);
+        CodeMaster::seed('religion', 4, 'BUDHHA', 'BUDHHA', 4);
+        CodeMaster::seed('religion', 5, 'LAIN-LAIN', 'LAIN-LAIN', 5);
 
-    // JENIS PERMOHONAN
-    // CodeMaster::seed('application_type', 'PP-PVP-01', ' PEMBAHARUAN LESEN VESEL & PERALATAN SAMPAN', ' PEMBAHARUAN LESEN VESEL & PERALATAN SAMPAN', 50);
+        // Status Pelantikan Watikah
+        CodeMaster::seed('watikah_status', 1, 'DIHANTAR', 'DIHANTAR', 1);
+        CodeMaster::seed('watikah_status', 2, 'DITOLAK', 'DITOLAK', 2);
+        CodeMaster::seed('watikah_status', 3, 'DILULUS', 'DILULUS', 3);
 
-    // CodeMaster::seed('application_type', 'PP-PVP-02-A', ' PEMBAHARUAN LESEN VESEL & PERALATAN ZON A', ' PEMBAHARUAN LESEN VESEL & PERALATAN ZON A', 51);
-    // CodeMaster::seed('application_type', 'PP-PVP-02-B', ' PEMBAHARUAN LESEN VESEL & PERALATAN ZON B', ' PEMBAHARUAN LESEN VESEL & PERALATAN ZON B', 52);
-    // CodeMaster::seed('application_type', 'PP-PVP-02-C', ' PEMBAHARUAN LESEN VESEL & PERALATAN ZON C/C2/MPPI/SKL', ' PEMBAHARUAN LESEN VESEL & PERALATAN ZON C/C2/MPPI/SKL', 53);
-    // CodeMaster::seed('application_type', 'PP-PVP-02-D', ' PEMBAHARUAN LESEN VESEL & PERALATAN ZON C3', ' PEMBAHARUAN LESEN VESEL & PERALATAN ZON C3', 54);
-    // CodeMaster::seed('application_type', 'PP-PVP-02', ' PEMBAHARUAN LESEN VESEL & PERALATAN', ' PEMBAHARUAN LESEN VESEL & PERALATAN', 55);
+        // ===================  KRU - ASYRAF =================
+        // Kru - Jawatan
+        CodeMaster::seed('kru_jawatan', 1, 'PEMILIK VESEL', 'PEMILIK VESEL', 1);
+        CodeMaster::seed('kru_jawatan', 2, 'KRU', 'KRU', 2);
 
-    // CodeMaster::seed('application_type', 'PP-PVP-03', 'PEMBAHARUAN LESEN VESEL & PERALATAN LEBIH 1 TAHUN', 'PEMBAHARUAN LESEN VESEL & PERALATAN LEBIH 1 TAHUN', 56);
-    // CodeMaster::seed('application_type', 'PP-PVP-03-A', 'PEMBAHARUAN LESEN VESEL & PERALATAN LEBIH 1 TAHUN KECUALI ZON C3', 'PEMBAHARUAN LESEN VESEL & PERALATAN LEBIH 1 TAHUN KECUALI ZON C3', 57);
-    // CodeMaster::seed('application_type', 'PP-PVP-03-B', 'PEMBAHARUAN LESEN VESEL & PERALATAN LEBIH 1 TAHUN ZON C3', 'PEMBAHARUAN LESEN VESEL & PERALATAN LEBIH 1 TAHUN ZON C3', 58);
+        CodeMaster::seed('app_kru_status', 1, 'DISIMPAN', 'DISIMPAN', 1);
+        CodeMaster::seed('app_kru_status', 2, 'DIHANTAR', 'DIHANTAR', 2);
 
-    // CodeMaster::seed('application_type', 'PP-PPV-02', 'PENDAFTARAN VESEL DAN PERALATAN MENANGKAP IKAN C3/VESEL ANGKUT C3', 'PENDAFTARAN VESEL DAN PERALATAN MENANGKAP IKAN C3/VESEL ANGKUT C3', 59);
-    // CodeMaster::seed('application_type', 'PP-PPV-02-C', 'PENDAFTARAN VESEL DAN PERALATAN MENANGKAP IKAN C3/VESEL ANGKUT C3 - TERPAKAI DALAM NEGARA', 'PENDAFTARAN VESEL DAN PERALATAN MENANGKAP IKAN C3/VESEL ANGKUT C3 - TERPAKAI DALAM NEGARA', 60);
-    // CodeMaster::seed('application_type', 'PP-PPV-02-D', 'PENDAFTARAN VESEL DAN PERALATAN MENANGKAP IKAN C3/VESEL ANGKUT C3 - TERPAKAI LUAR NEGARA', 'PENDAFTARAN VESEL DAN PERALATAN MENANGKAP IKAN C3/VESEL ANGKUT C3 - TERPAKAI LUAR NEGARA', 61);
-
+        // =================  END KRU - ASYRAF ===============
 
     // 1
     // CodeMaster::seed('application_status', '101', 'SEMAKAN DOKUMEN - DAERAH', 'SEMAKAN DOKUMEN - DAERAH', 101);
@@ -591,5 +609,5 @@ class CodeMasterSeeder extends Seeder
     // CodeMaster::seed('base_transfer_status', null, 'SOKONGAN PK', 'DIPROSES IBU PEJABAT', 53);
     // CodeMaster::seed('base_transfer_status', null, 'KEPUTUSAN KP', 'DIPROSES IBU PEJABAT', 54);
     // ===================  PK PINDAH PANGKALAN - IRFAN  =================
-  }
+    }
 }
