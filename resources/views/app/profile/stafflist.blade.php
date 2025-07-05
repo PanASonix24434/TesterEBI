@@ -71,15 +71,17 @@
                                                 <th><b>Nama</b></th>
                                                 <th><b>No Kad Pengenalan</b></th>
                                                 <th><b>Email</b></th>
+                                                <th><b>No. Telefon</b></th>
                                                 <th><b>Status</b></th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                             @foreach ($staffs as $a)
                                             <tr>
-                                                <td>{{ $a->name }}</td>
+                                                <td><a href="{{ route('profile.staffview', $a->id) }}">{{ $a->name }}</a></td>
                                                 <td>{{ $a->icno }}</td>
                                                 <td>{{ $a->email }}</td>
+                                                <td>{{ $a->phone_no }}</td>
 
                                                 @if ($a->is_active == true)
                                                 <td>AKTIF</td>

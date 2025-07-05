@@ -14,10 +14,4 @@ return [
  'array' => ' :attribute mesti mempunyai :value item atau lebih.',
  ],
 
-'attributes' => [
-    'username' => 'No. Kad Pengenalan',
-    'email' => 'Emel',
-],
-
-
 ];

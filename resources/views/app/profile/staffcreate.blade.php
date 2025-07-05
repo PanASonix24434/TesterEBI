@@ -69,6 +69,10 @@
                                         <label for="txtICNO" class="form-label">No. Kad Pengenalan : <span style="color:red;">*</span></label>
                                         <input type="text" id="txtICNO" name="txtICNO" class="form-control" required />
                                     </div>
+                                    <div class="mb-3">
+                                        <label for="txtPhoneNo" class="form-label">No. Telefon : <span style="color:red;">*</span></label>
+                                        <input type="text" id="txtPhoneNo" name="txtPhoneNo" class="form-control" required />
+                                    </div>
                                 </div>
     
                                 

@@ -551,40 +551,4 @@ class Helper extends Model
         return $date;
     }
 
-    //Asyraf
-    public function getEntitiesByLevel($level)
-    {
-        $entities = Entity::where('entity_level', $level)
-        ->where('is_active', true);
-
-	//dd($level);
-        
-        return $entities->orderBy('entity_name')->get();
-    }
-
-    public function convertIcToAge($icNumber)
-    {
-        //age from ic
-        $ic_first_6_digit = substr($icNumber, 0, 6);
-        $date = Carbon::createFromFormat('ymd', $ic_first_6_digit);
-        $age = $date->age;
-
-        return $age;
-    }
-
- public static function convertCoordinateToDMS($decimal, $isLatitude = true)
-{
-    $direction = $isLatitude ? ($decimal >= 0 ? 'N' : 'S') : ($decimal >= 0 ? 'E' : 'W');
-
-    $decimal = abs($decimal);
-    $degrees = floor($decimal);
-    $minutesDecimal = ($decimal - $degrees) * 60;
-    $minutes = floor($minutesDecimal);
-    $seconds = ($minutesDecimal - $minutes) * 60;
-
-    // Use &deg; for PDF-safe degrees symbol
-    return sprintf("%d&deg;%d'%0.2f\" %s", $degrees, $minutes, $seconds, $direction);
-}
-
-
 }

@@ -52,14 +52,14 @@ class ProfilePentadbirHarta extends Model
      *
      * @var array
      */
-   
+
     /**
      * The model's default values for attributes.
      *
      * @var array
      */
 
-      public function user()
+    public function user()
     {
         return $this->belongsTo(User::class);
     }
@@ -68,12 +68,6 @@ class ProfilePentadbirHarta extends Model
     {
         return $this->belongsTo(Vessel::class)->withDefault();
     }
-
-    public function vessels()
-    {
-    return $this->belongsToMany(Vessel::class, 'profile_pentadbir_harta_vessel');
-    }
-
 
     public function vesselOwner()
     {
@@ -100,6 +94,4 @@ class ProfilePentadbirHarta extends Model
     {
         return $this->status === self::STATUS_UNVERIFIED;
     }
-
-
 }

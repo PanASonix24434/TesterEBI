@@ -108,13 +108,4 @@ return [
 
     'password_timeout' => 10800,
 
- 
-     
-
-    'keycloak' => [
-    'driver' => 'keycloak-web',
-    'provider' => 'users',
-],
-
-
 ];

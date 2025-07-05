@@ -106,7 +106,7 @@
         <div class="pt-12 pb-21 "></div>
         <div class="container-fluid mt-n22 ">
 
-            <div class="row"style="margin-top: 5%;">
+            <div class="row">
                 {{-- <div class="col-12 col-md-8 col-lg-6 col-xxl-4 py-8 py-xl-0"> --}}
                 <div class="col-5">
                 <!-- Card -->
@@ -128,8 +128,7 @@
 							</div>
 
                             <div class="mb-6 text-center" style="margin-top:-20px;">
-                              
-                                <a href="{{ route('sso') }}"><img src="{{ asset('images/icon_mydid.png') }}" alt="MyDID" height="10%" width="40%"></a>
+                                <img src="{{ asset('images/icon_mydid.png') }}" alt="MyDID" height="10%" width="40%">
 							</div><br/>
 
                             <div style="display: flex; align-items: center; text-align: center; margin-top: -8%; margin-bottom: 2%;">
@@ -208,7 +207,7 @@
                                     <input style="margin-top:-10px;" id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="current-password" placeholder="">
                                     <div class="input-group-append" style="margin-top:-10px;">                           
                                         <div class="input-group-text">
-                                            <i  class="far bi-eye-slash" id="togglePassword" style="cursor: pointer;"></i>
+                                            <i  class="bi bi-eye-slash" id="togglePassword" style="cursor: pointer;"></i>
                                         </div>
                                     </div>
                                 </div>
@@ -220,7 +219,7 @@
                                 <div>
 									<!-- Button -->
 									<div class="d-grid">
-										<button type="submit" class="btn" style="background-color: #2e3192; color: white;">Log Masuk</button>
+										<button type="submit" class="btn btn-primary">Log Masuk</button>
 									</div>
 
 									<div class="d-md-flex justify-content-between mt-4">
@@ -239,34 +238,6 @@
 
 							</form>
 						</div>
-@if(session('showResetSuccessModal'))
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            var myModal = new bootstrap.Modal(document.getElementById('resetSuccessModal'));
-            myModal.show();
-        });
-    </script>
-
-    <!-- Success Reset Modal -->
-    <div class="modal fade" id="resetSuccessModal" tabindex="-1" role="dialog" aria-labelledby="resetSuccessModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content text-center">
-                <div class="modal-body p-5">
-                    <div class="text-success mb-3">
-                        <i class="fas fa-check-circle fa-4x"></i>
-                    </div>
-                    <h4 class="mb-3">BERJAYA</h4>
-                    <p class="mb-2">Kata Laluan Telah Direset Semula</p>
-                    <p class="text-muted">Sila log masuk dengan kata laluan baru anda.</p>
-                    <div class="mt-4">
-                        <a href="{{ route('login') }}" class="btn btn-success">Log Masuk</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-@endif
-
 					</div>
                 </div>
             </div>
@@ -306,9 +277,6 @@
   <script src="{{ asset('assets/libs/jsvectormap/dist/maps/world.js') }}"></script>
   <script src="{{ asset('assets/libs/apexcharts/dist/apexcharts.min.js') }}"></script>
   <script src="{{ asset('assets/js/vendors/chart.js') }}"></script>
-<!-- Bootstrap Bundle JS (includes Popper) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
 
   <script type="text/javascript">
 

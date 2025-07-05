@@ -52,7 +52,7 @@ class EntitySeeder extends Seeder
         $lab = json_encode(['entity_name' => 'Pejabat Perikanan Negeri Labuan']);
 		$kul = json_encode(['entity_name' => 'Pejabat Perikanan WP Kuala Lumpur / Putrajaya']);
 
-        //Level 3 - Wilayah
+        //Level 3 - Wilayah (Sarawak Shj)
 
         //Level 4 - Daerah
 

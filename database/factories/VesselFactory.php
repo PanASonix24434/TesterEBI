@@ -21,7 +21,7 @@ class VesselFactory extends Factory
         return [
             'id' => Str::uuid(),
             'entity_id' => Entity::query()->inRandomOrder()->value('id'),
-            'vessel_no' => $this->faker->regexify('[A-Z]{3} \d{5}'),
+            'vessel_no' => $this->faker->regexify('[A-Z]{3} \d{4}'),
             'zone' => $this->faker->randomElement(['A', 'B', 'C', 'C2', 'C3']),
             'start_date' => $this->faker->dateTimeBetween('-2 years', 'now'),
             'end_date' => $this->faker->dateTimeBetween('now', '+2 years'),

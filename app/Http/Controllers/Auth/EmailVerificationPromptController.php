@@ -19,5 +19,13 @@ class EmailVerificationPromptController extends Controller
         return $request->user()->hasVerifiedEmail()
                     ? redirect()->intended(RouteServiceProvider::HOME)
                     : view('auth.verify-email');
+
+        /*return $request->user()->hasVerifiedEmail()
+            ? redirect('/login')
+            : view('auth.verify-email');*/
+
+        /*return $request->user()->hasVerifiedEmail()
+            ? redirect()->route('login')->with('success', 'Pendaftaran Pengguna Berjaya !! Sila semak emel untuk membuat verifikasi pengguna.')
+            : view('auth.login');*/
     }
 }

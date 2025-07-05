@@ -16,10 +16,6 @@
 
 <!-- Select2 -->
 <link rel="stylesheet" href="{{ asset('assets/libs/select2/css/select2.min.css') }}">
-<link rel="stylesheet" href="{{asset('assets/libs/daterangepicker/daterangepicker.css')}}">
-<link rel="stylesheet" href="{{ asset('assets/libs/select2-bootstrap4-theme/select2-bootstrap4.min.css')}}">
-<link rel="stylesheet" href="{{ asset('assets/libs/select2-bootstrap5-theme/select2-bootstrap-5-theme.min.css')}}">
-
 
 <!-- =============================================================================================== -->
 

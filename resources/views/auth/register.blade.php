@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en"  data-layout=horizontal>
 
@@ -109,15 +108,15 @@
 
             <div class="row">
                 {{-- <div class="col-12 col-md-8 col-lg-6 col-xxl-4 py-8 py-xl-0"> --}}
-                <div class="col-5 mt-5">
+                <div class="col-5">
                 <!-- Card -->
-                <div class="card smooth-shadow-md" style="background-color: rgba(77, 255, 255, 0.8); margin-top:-45px;">
+					<div class="card smooth-shadow-md">
 						<!-- Card body -->
 						<div class="card-body p-6">
 
                             <div class="mb-6 text-center" style="margin-top:-10px;">
-                                <img src="{{ asset('images/dof_logo_t.png') }}" alt="Jata" height="50" width="110">&nbsp;&nbsp;
-                                <img src="{{ asset('images/elesen_logo.png') }}" alt="eLesen Logo" height="50" width="130">
+                                <img src="{{ asset('images/jata.png') }}" alt="Jata" height="50" width="90">&nbsp;&nbsp;
+                                <img src="{{ asset('images/dof_logo.jpg') }}" alt="DOF Logo" height="50" width="90">
 							</div>
 
 							<!-- Form -->
@@ -126,28 +125,19 @@
 
                                 <!-- User Type -->
 								<div class="mb-3">
-                                    <label class="form-label">Sila Pilih Jenis Pengguna : <span style="color:red;">*</span></label>
-                                    <select class="form-select" name="selUserType" required>
-                                        <option value="">-- Sila Pilih --</option>
+                                    <label class="form-label" for="selectOne">Sila Pilih Jenis Pengguna : <span style="color:red;">*</span></label>
+									<select class="form-select select2" id="selUserType" name="selUserType" required autocomplete="off" height="100%">
+                                        <option value="">{{ __('app.please_select_user_type')}}</option>
                                         @foreach($userTypes as $ut)
-                                            <option value="{{ $ut->code }}"
-                                                {{ old('selUserType') == $ut->code ? 'selected' : '' }}>
-                                                {{ (App::getLocale() == 'en') ? $ut->name : $ut->name_ms }}
-                                            </option>
-                                        @endforeach
+                                            <option value="{{$ut->code}}">{{ (App::getLocale() == 'en') ? $ut->name : $ut->name_ms }}</option>                                           
+                                        @endforeach	
                                     </select>
-                                </div>
-
-
+								</div>
 
 								<!-- Username -->
 								<div class="mb-3">
 									<label for="username" class="form-label">No. Kad Pengenalan ( Tanpa '-' ) : <span style="color:red;">*</span></label>
-                                    @if(session('user_info')['nric'] ?? false)
-                                        <input type="text" id="username" class="form-control" name="username" required maxlength="12" value="{{ session('user_info')['nric'] }}" />
-                                    @else
-                                        <input type="text" id="username" class="form-control" name="username" required maxlength="12" />
-                                    @endif
+									<input type="username" id="username" class="form-control" name="username" required="" maxlength="12" />
                                     <label id="errUsername" class="form-label" style="color:red; display:none;">Sila masukkan 12 digit No. Kad Pengenalan.</label>
 								</div>
                                 @error('username')
@@ -159,19 +149,14 @@
                                 <!-- Username -->
 								<div class="mb-3">
 									<label for="name" class="form-label">Nama Penuh ( Mengikut Kad Pengenalan ) : <span style="color:red;">*</span></label>
-                                     @if(session('user_info')['nama'] ?? false)
-									    <input type="text" id="name" class="form-control" name="name" required="" value="{{ session('user_info')['nama'] }}" />
-                                    @else
-                                        <input type="text" id="name" class="form-control" name="name" required="" />
-                                    @endif
+									<input type="text" id="name" class="form-control" name="name" required="" />
                                     <label id="errName" class="form-label" style="color:red; display:none;">Sila masukkan Nama Penuh.</label>
 								</div>
 
                                 <!-- Email -->
 								<div class="mb-3">
 									<label for="email" class="form-label">Emel : <span style="color:red;">*</span></label>
-									<input type="email" id="email" class="form-control @error('email') is-invalid @enderror" value="{{ old('email') }}" name="email" required="" />
-                                    <label class="form-label" style="color:red">Emel ini akan digunakan untuk semua urusan pelesenan. Sila pastikan emel ini sentiasa aktif.</label>
+									<input type="email" id="email" class="form-control @error('email') is-invalid @enderror" name="email" required="" />
                                     <label id="errEmail" class="form-label" style="color:red; display:none;">Emel yang dimasukkan tidak mengikut format yang sah.</label>
                                     @error('email')
                                     <span id="email_error" class="text-danger" role="alert">
@@ -188,17 +173,14 @@
                                         </i> <span style="color:red;">*</span>
                                     </label>
                                 </div>
-                                <div class="input-group mt-3 mb-3" >
+                                <div class="input-group mt-3" >
                                     <input style="margin-top:-10px;" type="password" id="password" class="form-control @error('password') is-invalid @enderror" name="password" required placeholder="">
                                     <div class="input-group-append" style="margin-top:-10px;">                           
                                         <div class="input-group-text">
-                                            <i  class="far fa-eye-slash" id="togglePassword" style="cursor: pointer;"></i>
+                                            <i  class="far fa-eye" id="togglePassword" style="cursor: pointer;"></i>
                                         </div>
                                     </div>
                                 </div>
-
-                                <small id="passwordError" class="text-danger" style="display:none;"></small>
-
                                 @error('password')
                                 <span id="password_error" class="text-danger" role="alert">
                                     <strong>{{ $message }}</strong>
@@ -213,17 +195,14 @@
                                         </i> <span style="color:red;">*</span>
                                     </label>
                                 </div>
-                                <div class="input-group mt-3 mb-3" >
+                                <div class="input-group mt-3" >
                                     <input style="margin-top:-10px;" id="password_confirmation" type="password" class="form-control @error('password_confirmation') is-invalid @enderror" name="password_confirmation" required placeholder="">
                                     <div class="input-group-append" style="margin-top:-10px;">                           
                                         <div class="input-group-text">
-                                            <i  class="far fa-eye-slash" id="togglePassword1" style="cursor: pointer;"></i>
+                                            <i  class="far fa-eye" id="togglePassword1" style="cursor: pointer;"></i>
                                         </div>
                                     </div>
                                 </div>
-
-                                <small id="passwordConfirmationError" class="text-danger" style="display:none;"></small>
-
                                 @error('password_confirmation')
                                 <span id="password_confirmation_error" class="text-danger" role="alert">
                                     <strong>{{ $message }}</strong>
@@ -232,17 +211,21 @@
 
                                 <br/>
                                 <div>
-                                <!-- Button -->
-                                <div class="d-grid mt-3">
-                                    <button type="submit" class="btn btn-primary">Daftar Pengguna</button>
-                                </div>
+									<!-- Button -->
+									<div class="d-grid">
+										<button type="submit" class="btn btn-primary">Daftar Pengguna</button>
+									</div>
 
-                                <div class="d-md-flex justify-content-between mt-4">
-                                    <div class="mb-2 mb-md-0">
-                                        <a href="{{ route('login') }}" class="btn btn-danger">Log Masuk</a>
-                                    </div>
-                                </div>
-                            </div>
+									<div class="d-md-flex justify-content-between mt-4">
+										<div class="mb-2 mb-md-0">
+											<a href="{{ route('login') }}" class="fs-5">Log Masuk</a>
+										</div>
+										<div>
+
+										</div>
+									</div>
+								</div>
+
 							</form>
 						</div>
 					</div>
@@ -327,13 +310,12 @@
     const togglePassword = document.querySelector('#togglePassword');
     const password = document.querySelector('#password');
 
-    togglePassword.addEventListener("click", function () {
+    togglePassword.addEventListener('click', function (e) {
         // toggle the type attribute
-        const type = password.getAttribute("type") === "password" ? "text" : "password";
-        password.setAttribute("type", type);
-            
-        // toggle the icon
-        this.classList.toggle("bi-eye");
+        const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+        password.setAttribute('type', type);
+        // toggle the eye slash icon
+        this.classList.toggle('fa-eye-slash');
     });
 
     const togglePassword1 = document.querySelector('#togglePassword1');
@@ -344,125 +326,10 @@
         const type = password_confirmation.getAttribute('type') === 'password' ? 'text' : 'password';
         password_confirmation.setAttribute('type', type);
         // toggle the eye slash icon
-        this.classList.toggle('fa-eye');
+        this.classList.toggle('fa-eye-slash');
     });
 
   </script>
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-        const form = document.querySelector("form");
-        const icInput = document.getElementById("username");
-        const errorLabel = document.getElementById("errUsername");
-
-        form.addEventListener("submit", function (e) {
-            const ic = icInput.value.trim();
-
-            // Check if IC is exactly 12 digits
-            if (!/^\d{12}$/.test(ic)) {
-                errorLabel.textContent = "Sila masukkan 12 digit No. Kad Pengenalan.";
-                errorLabel.style.display = "block";
-                e.preventDefault();
-                return;
-            }
-
-            // Extract birthdate from IC
-            const yy = parseInt(ic.substring(0, 2), 10);
-            const mm = parseInt(ic.substring(2, 4), 10);
-            const dd = parseInt(ic.substring(4, 6), 10);
-
-            // Basic date validation
-            if (mm < 1 || mm > 12 || dd < 1 || dd > 31) {
-                errorLabel.textContent = "Format tarikh dalam IC tidak sah.";
-                errorLabel.style.display = "block";
-                e.preventDefault();
-                return;
-            }
-
-            const today = new Date();
-            const currentYear = today.getFullYear();
-            const currentYY = currentYear % 100;
-
-            const fullYear = yy <= currentYY ? 2000 + yy : 1900 + yy;
-            const birthDate = new Date(fullYear, mm - 1, dd);
-
-            // Calculate age
-            let age = today.getFullYear() - birthDate.getFullYear();
-            const m = today.getMonth() - birthDate.getMonth();
-            if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
-                age--;
-            }
-
-            if (age < 18) {
-                errorLabel.textContent = "Anda mesti berumur sekurang-kurangnya 18 tahun.";
-                errorLabel.style.display = "block";
-                e.preventDefault();
-                return;
-            }
-
-            // If everything is valid
-            errorLabel.style.display = "none";
-        });
-    });
-    </script>
-<script>
-$('#password').on('input', function () {
-    const password = $(this).val();
-    let errors = [];
-
-    // Semak panjang
-    if (password.length < 12) {
-        errors.push("<strong>� Kata laluan mesti ada sekurang-kurangnya 12 aksara.</strong>");
-    }
-
-    // Semak huruf besar
-    if (!/[A-Z]/.test(password)) {
-        errors.push("<strong>� Kata laluan mesti mengandungi sekurang-kurangnya satu huruf besar.</strong>");
-    }
-
-    // Semak huruf kecil
-    if (!/[a-z]/.test(password)) {
-        errors.push("<strong>� Kata laluan mesti mengandungi sekurang-kurangnya satu huruf kecil.</strong>");
-    }
-
-    // Semak nombor
-    if (!/\d/.test(password)) {
-        errors.push("<strong>� Kata laluan mesti mengandungi sekurang-kurangnya satu nombor.</strong>");
-    }
-
-    // Semak simbol
-    if (!/[\W_]/.test(password)) {
-        errors.push("<strong>� Kata laluan mesti mengandungi sekurang-kurangnya satu simbol.</strong>");
-    }
-
-    if (errors.length > 0) {
-        $('#passwordError').html(errors.join('<br>')).show();
-        $('#password').addClass('is-invalid').removeClass('is-valid');
-    } else {
-        $('#passwordError').hide();
-        $('#password').removeClass('is-invalid').addClass('is-valid');
-    }
-
-    // Trigger validation of confirmation field too in case user already typed it
-    $('#password_confirmation').trigger('input');
-});
-
-  // Listener for password confirmation
-    $('#password_confirmation').on('input', function () {
-        const password = $('#password').val();
-        const passwordConfirmation = $(this).val();
-
-        if (passwordConfirmation === '') {
-            $('#passwordConfirmationError').html("<strong>� Sila isi pengesahan kata laluan.</strong>").show();
-            $('#password_confirmation').addClass('is-invalid').removeClass('is-valid');
-        } else if (passwordConfirmation !== password) {
-            $('#passwordConfirmationError').html("<strong>� Kata laluan pengesahan mesti sama dengan kata laluan asal.</strong>").show();
-            $('#password_confirmation').addClass('is-invalid').removeClass('is-valid');
-        } else {
-            $('#passwordConfirmationError').hide();
-            $('#password_confirmation').removeClass('is-invalid').addClass('is-valid');
-        }
-    });
-</script>
 
 </body>
 </html>

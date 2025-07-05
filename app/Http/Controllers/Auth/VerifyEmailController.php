@@ -20,30 +20,27 @@ class VerifyEmailController extends Controller
     {
         if ($request->user()->hasVerifiedEmail()) {
             //return redirect()->intended(RouteServiceProvider::HOME.'?verified=1');
-	    return redirect('/logout2');
+            //return redirect()->route('login')->with('success', 'Verifikasi Pengguna Berjaya !! Sila log masuk.');
+            return redirect('/logout2');
         }
 
         if ($request->user()->markEmailAsVerified()) {
 
             //NELAYAN LAUT
             if($request->user()->user_type == 1){
-                $request->user()->roles()->attach(Helper::getRoleIdByRoleName('PEMOHON LESEN VESEL (NELAYAN LAUT)'));
+                $request->user()->roles()->attach(Helper::getRoleIdByRoleName('PELESEN (LAUT)'));
             }
             //NELAYAN DARAT
             elseif($request->user()->user_type == 2){
-                $request->user()->roles()->attach(Helper::getRoleIdByRoleName('PEMOHON LESEN VESEL (NELAYAN DARAT)'));
+                $request->user()->roles()->attach(Helper::getRoleIdByRoleName('PELESEN (DARAT)'));
             }
             //PENGUSAHA SKL
             elseif($request->user()->user_type == 3){
                 $request->user()->roles()->attach(Helper::getRoleIdByRoleName('PENGUSAHA SKL'));
             }
-            //PENTADBIR HARTA
+            //PENTADBIR HARTA/PEWARIS
             elseif($request->user()->user_type == 4){
                 $request->user()->roles()->attach(Helper::getRoleIdByRoleName('PENTADBIR HARTA'));
-            }
-             //PEWARIS
-            elseif($request->user()->user_type == 6){
-                $request->user()->roles()->attach(Helper::getRoleIdByRoleName('PEWARIS'));
             }
             //PENGURUS VESEL
             elseif($request->user()->user_type == 5){
@@ -54,6 +51,8 @@ class VerifyEmailController extends Controller
         }
 
         //return redirect()->intended(RouteServiceProvider::HOME.'?verified=1');
+        //return redirect()->intended(RouteServiceProvider::LOGIN.'?verified=1');
         return redirect('/logout2');
+        //return redirect()->route('login')->with('success', 'Verifikasi Pengguna Berjaya !! Sila log masuk.');
     }
 }

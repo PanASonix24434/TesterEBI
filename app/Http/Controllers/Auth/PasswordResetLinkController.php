@@ -50,23 +50,26 @@ class PasswordResetLinkController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'username' => 'required|digits:12', // or any length rules you use
+            'email' => 'required|email',
         ]);
-
-        // Get user by IC number
-        $user = User::where('username', $request->username)->first();
-
+    
+        // Retrieve the user by email (you may adjust this based on your data structure)
+        $user = User::where('email', $request->email)
+                    ->first();
+    
         if (!$user) {
-            return back()->withErrors(['username' => 'Sila Masukkan No. MyKad yang telah Didaftarkan.']);
+            return back()->withErrors(['email' => 'Pengguna tidak ditemui dengan emel yang diberikan.']);
         }
-
-        // Send reset link
-        $status = Password::sendResetLink(['email' => $user->email]);
-
+    
+        // Send the password reset link to the updated email
+        $status = Password::sendResetLink(
+            ['email' => $user->email] // Ensure we use the updated email
+        );
+    
         return $status == Password::RESET_LINK_SENT
-            ? back()->with('email_success', $user->email)
-            : back()->withErrors(['username' => __($status)]);
+                    ? back()->with('email_success', 'Link reset kata laluan berjaya dihantar ke emel anda !!')
+                    : back()->withInput($request->only('email', 'new_email'))
+                            ->withErrors(['email' => __($status)]);
     }
-
     
 }

@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 
 //Copy dari Model sedia ada
 use App\Traits\UuidKey;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Kyslik\ColumnSortable\Sortable;
 
@@ -36,30 +37,24 @@ class ProfileUser extends Model
      */
     //Isikan column table di sini
     protected $fillable = [
+        'user_id',
+        'type_id',
+        'ref',
         'name',
-        'icno',
-        'address1',
-        'address2',
-        'address3',
-        'poskod',
-        'district',
-        'state',
-        'age',
-        'gender',
-        'user_type',
-        'no_phone',
-        'no_phone_office',
-        'religion',
-        'race',
-        'wedding_status',
-        'oku_status',
         'email',
+        'phone_code',
+        'phone',
+        'phone_office_code',
+        'phone_office',
+        'gender_id',
+        'religion_id',
+        'race_id',
+        'marital_status_id',
+        'is_bumiputera',
         'is_active',
-        'bumiputera_status',
-	'is_active',
     ];
 
-   /**
+    /**
      * The attributes that should be cast to native types.
      *
      * @var array
@@ -97,7 +92,7 @@ class ProfileUser extends Model
     public function ownedVessels()
     {
         return $this->vessels()
-           // ->wherePivot('role', 'owner')
+            ->wherePivot('role', 'owner')
             ->orderBy('vessels.vessel_no');
     }
 
@@ -138,5 +133,4 @@ class ProfileUser extends Model
             return $this->icCopy()->filename;
         });
     }
-
 }

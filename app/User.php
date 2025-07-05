@@ -261,10 +261,4 @@ class User extends Authenticatable implements MustVerifyEmail
             return abort(401);
         }
     }
-
-
-   public function entity()
-{
-    return $this->belongsTo(\App\Models\Entity::class, 'entity_id', 'id');
-}
 }

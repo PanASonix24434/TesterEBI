@@ -80,12 +80,4 @@ class Parliament extends Model
         return $parliament->get()->count() >= 1 ? true : false;
     }
 
-
-
-   public function seats()
-   {
-       return $this->hasMany(ParliamentSeat::class, 'parliament_id', 'id');
-   }
-
-
 }

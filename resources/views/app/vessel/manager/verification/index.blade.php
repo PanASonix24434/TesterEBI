@@ -62,9 +62,9 @@
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false},
                     {data: 'name', name: 'name'},
-                    {data: 'ref', name: 'ref'},
-                    {data: 'phone', name: 'phone'},
-                    {data: 'vessels_with_zones', name: 'vessels_with_zones'},
+                    {data: 'icno', name: 'icno'},
+                    {data: 'no_phone', name: 'no_phone'},
+                    {data: 'vessels_no', name: 'vessels_no'},
                     {data: 'status', name: 'status'},
                     {data: 'action', name: 'action', orderable: false, searchable: false},
                 ]

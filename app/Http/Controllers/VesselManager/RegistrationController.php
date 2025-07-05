@@ -11,7 +11,6 @@ use App\Models\Attachment;
 use App\Models\ProfileUser;
 use App\Models\User;
 use App\Models\Vessel;
-use App\Models\Entity;
 use Exception;
 use Helper;
 use Illuminate\Http\Request;
@@ -21,35 +20,20 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
-use Auth;
-use Audit;
-use Carbon\Carbon;
-use PDF;
-use Storage;
-use Image;
-
 class RegistrationController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
     public function index()
-
-    {    
-        $user = User::where('id', Auth::id());
-        $user_roles_skl = Auth::user()->hasRole('PENGUSAHA SKL');
-        $user_roles_pentadbir_harta = Auth::user()->hasRole('PENTADBIR HARTA');
-        $user_roles_darat = Auth::user()->hasRole('PEMOHON LESEN VESEL (NELAYAN DARAT)');
-        $user_roles_laut = Auth::user()->hasRole('PEMOHON LESEN VESEL (NELAYAN LAUT)');
-        
-            if (request()->ajax()) {
-                $type_vessel_manager = Helper::getCodeMasterIdByTypeName('user_type', 'PENGURUS VESEL');
-                $query = ApplicationV2::join('application_v2_profile_user', 'applications_v2.id', '=', 'application_v2_profile_user.application_id')
+    {
+        if (request()->ajax()) {
+            $type_vessel_manager = Helper::getCodeMasterIdByTypeName('user_type', 'PENGURUS VESEL');
+            $query = ApplicationV2::join('application_v2_profile_user', 'applications_v2.id', '=', 'application_v2_profile_user.application_id')
                 ->join('profile_users', 'profile_users.id', '=', 'application_v2_profile_user.profile_user_id')
-                ->leftJoin('application_v2_vessel', 'applications_v2.id', '=', 'application_v2_vessel.application_id')
-                ->leftJoin('vessels', 'vessels.id', '=', 'application_v2_vessel.vessel_id') // <- changed from join to leftJoin
-                ->where('profile_users.created_by', auth()->id()) 
-                ->where('profile_users.user_type', $type_vessel_manager)
+                ->join('application_v2_vessel', 'applications_v2.id', '=', 'application_v2_vessel.application_id')
+                ->join('vessels', 'vessels.id', '=', 'application_v2_vessel.vessel_id')
+                ->where('profile_users.type_id', $type_vessel_manager)
                 ->groupBy([
                     'applications_v2.id',
                     'profile_users.ref',
@@ -68,7 +52,6 @@ class RegistrationController extends Controller
                     DB::raw('GROUP_CONCAT(vessels.vessel_no ORDER BY vessels.vessel_no ASC SEPARATOR ", ") as vessels_no'),
                 ]);
 
-
             return datatables()->of($query)
                 ->addIndexColumn()
                 ->filterColumn('vessels_no', function ($query, $keyword) {
@@ -85,18 +68,13 @@ class RegistrationController extends Controller
                 ->editColumn('phone', function ($row) {
                     return $row->phone_code.$row->phone;
                 })
-
-                ->editColumn('vessels_no', function ($row) {
-                    return $row->vessels_no ?: '-';
-                })
-
                 ->editColumn('status', function ($row) {
                     if (strcasecmp($row->status, ApplicationV2::STATUS_VERIFIED) === 0) {
                         return '<span class="badge bg-success">Disahkan</span>';
                     } else if (strcasecmp($row->status, ApplicationV2::STATUS_UNVERIFIED) === 0) {
                         return '<span class="badge bg-danger">Tidak Disahkan</span>';
                     } else if (strcasecmp($row->status, ApplicationV2::STATUS_SUBMITTED) === 0) {
-                        return '<span class="badge bg-warning" style="color: black;">Menunggu Pengesahan</span>';
+                        return '<span class="badge bg-warning">Dihantar</span>';
                     } else if (strcasecmp($row->status, ApplicationV2::STATUS_INACTIVE) === 0) {
                         return '<span class="badge bg-secondary">Tidak Aktif</span>';
                     } else {
@@ -104,31 +82,24 @@ class RegistrationController extends Controller
                     }
                 })
                 ->addColumn('action', function ($row) {
-                    $action = '<div class="d-flex gap-1">'; // Flexbox container starts
-
-                    // Show view button if Verified or Submitted
+                    $action = '';
                     if ($row->isVerified() || $row->isSubmitted()) {
                         $action .= '
                             <a href="'.route('profile.vesselmanager.show', $row->id).'" class="btn btn-light btn-sm">
-                                <i class="fas fa-search fa-fw text-dark"></i>
+                                <i class="fas fa-eye fa-fw text-info"></i>
                             </a>';
                     } else {
-                        // Else, show edit button
                         $action .= '
                             <a href="'.route('profile.vesselmanager.edit', $row->id).'" class="btn btn-light btn-sm">
                                 <i class="fas fa-edit fa-fw text-info"></i>
                             </a>';
                     }
-
-                    // Show disabled button if deactivated
                     if ($row->isDeactivated()) {
                         $action .= '
                             <button type="button" class="btn btn-light btn-sm" disabled>
                                 <i class="fas fa-times fa-fw text-danger"></i>
                             </button>';
-                    }
-                    // Only show active Deactivate button if profile is Active AND Verified
-                    else if ($row->isVerified()) {
+                    } else {
                         $action .= '
                             <button type="button" class="btn btn-light btn-sm button-deactivate"
                                 data-url="'.route('profile.vesselmanager.deactivate', $row->id).'"
@@ -136,50 +107,27 @@ class RegistrationController extends Controller
                                 <i class="fas fa-times fa-fw text-danger"></i>
                             </button>';
                     }
-
-                    $action .= '</div>'; // Flexbox container ends
-
                     return $action;
                 })
-
                 ->rawColumns(['status', 'action'])
                 ->make(true);
         }
-        return view('app.vessel.manager.index', compact(
-            'user_roles_darat',
-            'user_roles_skl',
-            'user_roles_pentadbir_harta',
-            'user_roles_laut'
-        ));
+        return view('app.vessel.manager.index');
     }
 
     /**
      * Show the form for creating a new resource.
      */
-
-     public function getByEntity($entity_id)
-    {
-        $user_id = auth()->id();
-        
-        $vessels = \App\Models\Vessel::where('entity_id', $entity_id)
-                    ->where('user_id', $user_id) // Assuming this is the correct column for vessel ownership
-                    ->select('id', 'vessel_no', 'zon')
-                    ->get();
-
-        return response()->json($vessels);
-    }
-
-
     public function create()
     {
         $type_vessel_manager = Helper::getCodeMasterIdByTypeName('user_type', 'PENGURUS VESEL');
 
         return view('app.vessel.manager.create', [
-            'managers' => ProfileUser::where('user_type', $type_vessel_manager)
+            'managers' => ProfileUser::where('type_id', $type_vessel_manager)
                 ->where('is_active', true)
                 ->orderBy('name')
                 ->get(),
-            'entities' => Entity::orderBy('entity_name')->get(), // ? Add this line
+            'vessels' => Vessel::orderBy('vessel_no')->get(),
         ]);
     }
 
@@ -188,72 +136,31 @@ class RegistrationController extends Controller
      */
     public function store(Request $request)
     {
-
-        //dd('Test ..');
-
         $type_vessel_manager = Helper::getCodeMasterIdByTypeName('user_type', 'PENGURUS VESEL');
 
-        $email_rule = Rule::unique('profile_users')->where('user_type', $type_vessel_manager);
+        $email_rule = Rule::unique('profile_users')->where('type_id', $type_vessel_manager);
         if ($request->select_manager) {
             $email_rule->ignore($request->select_manager);
         }
 
         $this->validate($request, [
-        'name' => 'required|string|max:255',
-        'icno' => [
-            'required',
-            'string',
-            'max:12',
-            function ($attribute, $value, $fail) {
-                $currentUser = auth()->user();
-
-                // 1. Match current user
-                if ($currentUser->username === $value) {
-                    return $fail('Pemilik vesel tidak dibenarkan berdaftar sebagai pengurus vesel untuk vesel sendiri');
-                }
-
-                // 2. Check if IC belongs to DOF staff
-                $user = \App\Models\User::where('username', $value)->first();
-                if ($user && $user->entity_id !== null) {
-                    return $fail('Kakitangan DOF tidak dibenarkan berdaftar sebagai pengurus vesel');
-                }
-            },
-        ],
-        'phone' => 'required|string',
-        'entity_id' => 'nullable|exists:entities,id',
-        'vessel.*' => 'nullable',
-        'email' => [
-            'required',
-            'email',
-            'max:255',
-            $email_rule, // your existing rule (e.g., unique check)
-            function ($attribute, $value, $fail) {
-                $currentUser = auth()->user();
-
-                // 4. Email is same as current user
-                if ($currentUser->email === $value) {
-                    return $fail('Emel pemilik vesel tidak boleh didaftarkan dibawah pengurus vesel');
-                }
-
-                // 5. Email belongs to DOF staff
-                $user = \App\Models\User::where('email', $value)->first();
-                if ($user && $user->entity_id !== null) {
-                    return $fail('Emel kakitangan DOF tidak boleh didaftarkan dibawah pengurus vesel');
-                }
-            },
-        ],
-        'bumiputera_status' => 'required',
-    ], [], [
-        'name' => 'Nama Pengurus Vesel',
-        'icno' => 'No. Kad Pengenalan',
-        'phone' => 'No. Telefon Bimbit',
-        'entity_id' => 'Pangkalan', // kat sini betul keee? please check chatgpt
-        'vessel.*' => 'No. Pendaftaran Vesel',
-        'email' => 'Emel',
-        'bumiputera_status' => 'Status Bumiputera',
-    ]);
+            'name' => 'required|string|max:255',
+            'icno' => 'required|string|max:12',
+            'phone' => 'required|string',
+            'vessel.*' => 'required',
+            'email' => ['required', 'email', 'max:255', $email_rule],
+            'bumiputera_status' => 'required',
+        ], [], [
+            'name' => 'Nama Pengurus Vesel',
+            'icno' => 'No. Kad Pengenalan',
+            'phone' => 'No. Telefon Bimbit',
+            'vessel.*' => 'No. Pendaftaran Vesel',
+            'email' => 'Emel',
+            'bumiputera_status' => 'Status Bumiputera',
+        ]);
 
         $new_manager = false;
+        $is_quota_full = true;
         $require_verification = false;
 
         DB::beginTransaction();
@@ -268,7 +175,6 @@ class RegistrationController extends Controller
 
                 $user = new User;
                 $user->email = $request->email;
-                $user->user_type = 5;
                 $user->email_verified_at = now();
                 $user->password = Hash::make($temp_password);
                 $user->is_active = false;
@@ -276,18 +182,6 @@ class RegistrationController extends Controller
             $user->name = $request->name;
             $user->username = $request->icno;
             $user->save();
-
-            // Insert user_role row
-            $role_id = DB::table('roles')
-                ->where('name', 'PENGURUS VESEL')
-                ->value('id');
-
-            if ($role_id) {
-                DB::table('user_role')->insert([
-                    'user_id' => $user->id,
-                    'role_id' => $role_id,
-                ]);
-            }
 
             // insert or update profile user
             $profile = ProfileUser::where('user_id', $user->id)->first();
@@ -298,16 +192,9 @@ class RegistrationController extends Controller
                 $profile->created_by = auth()->id();
                 $profile->updated_by = auth()->id();
             }
-            $profile->user_type = Helper::getCodeMasterIdByTypeName('user_type', 'PENGURUS VESEL');
+            $profile->type_id = Helper::getCodeMasterIdByTypeName('user_type', 'PENGURUS VESEL');
             $profile->ref = $request->icno;
             $profile->name = $request->name;
-            //Asyraf
-            $profile->icno = $request->icno;
-            $profile->user_type = Helper::getCodeMasterIdByTypeName('user_type', 'PENGURUS VESEL');
-            $profile->no_phone = '+60'.$request->phone;
-            $profile->is_active = true;
-            $profile->is_active_ajim = true;
-
             $profile->email = $request->email;
             $profile->phone_code = '60';
             $profile->phone = (int) $request->phone;
@@ -318,13 +205,6 @@ class RegistrationController extends Controller
             $application = new ApplicationV2;
             $application->type = ApplicationType::VESSEL_MANAGER_REGISTRATION;
             $application->status = ApplicationV2::STATUS_SUBMITTED;
-            $current_user = auth()->user();
-                if ($current_user->user_type == 2) {
-                    $application->entity_id = $current_user->entity_id;
-                } else {
-                    $application->entity_id = $request->entity_id;
-                }
-
             $application->save();
 
             // sync profile user to application
@@ -399,51 +279,40 @@ class RegistrationController extends Controller
             $approval->action = 'submitted';
             $approval->save();
 
-
             $require_verification = $new_manager ? true : $require_verification;
-            $is_quota_full = true;
 
-
-            $vessel_array = $request->input('vessel', []); // always default to []
-
-                if (is_array($vessel_array)) {
+            $vessel_array = $request->input('vessel');
+            if ($vessel_array && is_array($vessel_array)) {
                 $vessels = Vessel::whereIn('id', $vessel_array)->get();
 
-                $require_verification = true; // semua zon perlu disahkan
-                $is_quota_full = true;
+                foreach ($vessels as $vessel) {
+                    // checking if vessel is in zone A or B which require verification by KDP
+                    if (strcasecmp($vessel->zone, 'A') === 0 || strcasecmp($vessel->zone, 'B') === 0) {
+                        $require_verification = true;
+                        break;
+                    }
+                }
 
-                if (!$vessel_array || count($vessel_array) === 0) {
-            // Tiada vesel dipilih
-            $require_verification = true;
-            $is_quota_full = false;
-        } else {
-            $vessels = Vessel::whereIn('id', $vessel_array)->get();
-
-            foreach ($vessels as $vessel) {
-                if (!$vessel->isQuotaFull()) {
-                    $is_quota_full = false;
-                    $require_verification = true;
+                foreach ($vessels as $vessel) {
+                    // checking vessel quota
+                    if (!$vessel->isQuotaFull()) {
+                        $is_quota_full = false;
+                        if (!$require_verification) {
+                            // assign profile as manager if quota not full and not require verification
+                            $vessel->addManager($profile->id);
+                        }
+                    }
                 }
             }
-        }
-    }
 
-        // 5. Set application status
-        if ($require_verification) {
-            $application->status = ApplicationV2::STATUS_SUBMITTED;
-        } else {
-            $application->status = ApplicationV2::STATUS_INACTIVE;
-        }
-
-        $application->save();
-
-
-            //Asyraf
-            $audit_details = json_encode([ 
-                'icno' => $request->icno, 
-                'name' => $request->name,
-            ]);
-            Audit::log('profile_vessel', 'create', $audit_details);
+            if ($is_quota_full) {
+                $application->status = ApplicationV2::STATUS_INACTIVE;
+            } else if ($require_verification) {
+                $application->status = ApplicationV2::STATUS_SUBMITTED;
+            } else {
+                $application->status = ApplicationV2::STATUS_VERIFIED;
+            }
+            $application->save();
 
             DB::commit();
 
@@ -465,17 +334,8 @@ class RegistrationController extends Controller
                     ], 'existing'));
                 }
             }
-
         } catch (Exception $e) {
             DB::rollBack();
-
-            //Asyraf
-            $audit_details = json_encode([ 
-                'icno' => $request->icno, 
-                'name' => $request->name,
-            ]);
-            Audit::log('profile_vessel', 'create', $audit_details, $e->getMessage());
-
             return redirect()->back()
                 ->withInput()
                 ->with('sa_error', 'Ralat berlaku. Sila cuba semula.');
@@ -528,7 +388,7 @@ class RegistrationController extends Controller
         return view('app.vessel.manager.edit', [
             'application' => $application,
             'profile' => $application->profileUsers()->first(),
-            'managers' => ProfileUser::where('user_type', $type_vessel_manager)
+            'managers' => ProfileUser::where('type_id', $type_vessel_manager)
                 ->where('is_active', true)
                 ->orderBy('name')
                 ->get(),
@@ -542,12 +402,13 @@ class RegistrationController extends Controller
     public function update(Request $request, string $id)
     {
         $application = ApplicationV2::find($id);
+
         abort_unless($application, 404);
 
         $profile = $application->profileUsers()->first();
         $type_vessel_manager = Helper::getCodeMasterIdByTypeName('user_type', 'PENGURUS VESEL');
 
-        $email_rule = Rule::unique('profile_users')->where('user_type', $type_vessel_manager)->ignore($profile->id);
+        $email_rule = Rule::unique('profile_users')->where('type_id', $type_vessel_manager)->ignore($profile->id);
         if ($request->select_manager) {
             $email_rule->ignore($request->select_manager);
         }
@@ -556,7 +417,7 @@ class RegistrationController extends Controller
             'name' => 'required|string|max:255',
             'icno' => 'required|string|max:12',
             'phone' => 'required|string',
-            'vessel.*' => 'nullable',
+            'vessel.*' => 'required',
             'email' => ['required', 'email', 'max:255', $email_rule],
             'bumiputera_status' => 'required',
         ], [], [
@@ -568,9 +429,9 @@ class RegistrationController extends Controller
             'bumiputera_status' => 'Status Bumiputera',
         ]);
 
-       $new_manager = false;
-        $require_verification = false;
-        
+        $is_quota_full = true;
+        $require_verification = (strcasecmp($application->status, ApplicationV2::STATUS_UNVERIFIED) === 0 || strcasecmp($application->status, ApplicationV2::STATUS_INACTIVE) === 0) ? true : false;
+
         DB::beginTransaction();
 
         try {
@@ -614,7 +475,7 @@ class RegistrationController extends Controller
                 $ic_copy_ext = $ic_copy->getClientOriginalExtension();
                 $ic_copy_size = $ic_copy->getSize();
 
-                $path = 'application/vesselmanager/' . $application->id;
+                $path = 'application/vesselmanager/'.$application->id;
                 $ic_copy->storeAs($path, $ic_copy_filename, 'public');
 
                 $attachment = new Attachment;
@@ -638,7 +499,7 @@ class RegistrationController extends Controller
                 $surat_wakil_kuasa_ext = $surat_wakil_kuasa->getClientOriginalExtension();
                 $surat_wakil_kuasa_size = $surat_wakil_kuasa->getSize();
 
-                $path = 'application/vesselmanager/' . $application->id;
+                $path = 'application/vesselmanager/'.$application->id;
                 $surat_wakil_kuasa->storeAs($path, $surat_wakil_kuasa_filename, 'public');
 
                 $attachment = new Attachment;
@@ -663,49 +524,59 @@ class RegistrationController extends Controller
             $approval->action = 'submitted';
             $approval->save();
 
-            $require_verification = $new_manager ? true : $require_verification;
-
-
             $vessel_array = $request->input('vessel');
-
-            $require_verification = true; // default semua perlu disahkan
-            $is_quota_full = false; // default assumed not full unless vessels exist and full
-
-            if ($vessel_array && is_array($vessel_array) && count($vessel_array) > 0) {
+            if ($vessel_array && is_array($vessel_array)) {
                 $vessels = Vessel::whereIn('id', $vessel_array)->get();
 
-                $is_quota_full = true; // assume full, will change if any vessel not full
                 foreach ($vessels as $vessel) {
-                    if (!$vessel->isQuotaFull()) {
-                        $is_quota_full = false;
+                    // checking if vessel is in zone A or B which require verification by KDP
+                    if (strcasecmp($vessel->zone, 'A') === 0 || strcasecmp($vessel->zone, 'B') === 0) {
+                        $require_verification = true;
                         break;
+                    } else {
+                        $require_verification = false;
                     }
                 }
-}
 
-
-            // 5. Set application status
-            if ($require_verification) {
-                $application->status = ApplicationV2::STATUS_SUBMITTED;
-            } else {
-                $application->status = ApplicationV2::STATUS_INACTIVE;
+                foreach ($vessels as $vessel) {
+                    $vessel->removeManager($profile->id);
+                    // checking vessel quota
+                    if (!$vessel->isQuotaFull($profile->id)) {
+                        $is_quota_full = false;
+                        if (!$require_verification) {
+                            // assign profile as manager if quota not full and not require verification
+                            $vessel->addManager($profile->id);
+                        }
+                    }
+                }
             }
 
+            if ($is_quota_full) {
+                $application->status = ApplicationV2::STATUS_INACTIVE;
+            } else if ($require_verification) {
+                $application->status = ApplicationV2::STATUS_SUBMITTED;
+            } else {
+                $application->status = ApplicationV2::STATUS_VERIFIED;
+            }
             $application->save();
-
 
             DB::commit();
 
-        } 
-        
-        catch (Exception $e) {
+            if (!$require_verification && !$is_quota_full) {
+                Mail::to($user)->send(new VesselManagerRegistered([
+                    'name' => $profile->name,
+                    'icno' => $profile->icno,
+                    'password' => $temp_password,
+                    'vessel_no' => $application->vessels()->pluck('vessel_no')->implode(', '),
+                ]));
+            }
+        } catch (Exception $e) {
             DB::rollBack();
             return redirect()->back()
                 ->withInput()
                 ->with('sa_error', 'Ralat berlaku. Sila cuba semula.');
         }
 
-        // mesej flash
         if ($is_quota_full) {
             session()->flash('sa_warning', 'Kuota vesel telah penuh.');
         } else if ($require_verification) {
@@ -716,7 +587,6 @@ class RegistrationController extends Controller
 
         return redirect()->route('profile.vesselmanager.index');
     }
-
 
     /**
      * Remove the specified resource from storage.

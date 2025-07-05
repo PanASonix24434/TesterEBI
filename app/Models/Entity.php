@@ -32,7 +32,7 @@ class Entity extends Model
      * @var array
      */
     protected $fillable = [
-        'parent_id','entity_name','entity_level','state_code','entity_id',
+        'parent_id','entity_name','entity_level','state_code',
     ];
 
     /**
@@ -103,29 +103,4 @@ class Entity extends Model
 
         return $entity->get()->count() >= 1 ? true : false;
     }
-
-    
-    //////////Faris////////////
-
-    public function parentEntity()
-    {
-        return $this->belongsTo(Entity::class, 'parent_entity_id');
-    }
-
-    public function getChildEntities()
-    {
-        return Entity::where('parent_id', $this->id)->pluck('id')->toArray();
-    }
-
-    public function entities()
-    {
-        return $this->belongsToMany(Entity::class, 'entity_location', 'location_nd_id', 'entity_id');
-    }
-
-    // In Entity.php model
-    public function users()
-    {
-        return $this->hasMany(User::class, 'entity_id', 'id');
-    }
-    //////////////////Faris///////////////////
 }
