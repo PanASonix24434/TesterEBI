@@ -2,19 +2,15 @@
 
 namespace App\Models;
 
-use DB;
-use Cache;
-use App\Traits\UuidKey;
-use Kyslik\ColumnSortable\Sortable;
-use Illuminate\Notifications\Notifiable;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
-    use Carbon\Carbon;
-use App\Models\SupportDocument\CauseLetterComments;
-use App\Models\SupportDocument\CauseLetterAttachment;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use App\Models\LandingDeclaration\LandingDeclarationMonthly;
+use Illuminate\Notifications\Notifiable;
+use App\Traits\UuidKey;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Kyslik\ColumnSortable\Sortable;
+use DB;
+use Cache;
 
 class User extends Authenticatable implements MustVerifyEmail
 {
@@ -292,122 +288,4 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->profilePentadbirHartas()->exists();
     }
-
-    public function company()
-    {
-        return $this->hasOne(MaklumatSyarikat::class, 'user_id');
-    }
-
-    // Faris===========================================================================================================
-
-   
-   public function entity()
-{
-    return $this->belongsTo(\App\Models\Entity::class, 'entity_id', 'id');
-}
- public function userRoles()
-    {
-        return $this->belongsToMany('App\Models\Authorization\Role', 'user_role', 'user_id', 'role_id');
-    }
-
-    public function entityUser()
-    {
-        return $this->belongsTo(Entity::class, 'entity_id', 'id');
-    }
-
-    public function userDetail()
-    {
-        return $this->hasOne(darat_user_detail::class, 'user_id', 'id');
-    }
-
-    public function baseJetty()
-    {
-        return $this->hasOne(darat_base_jetties::class, 'user_id', 'id');
-    }
-
-    public function fishermanInfo()
-    {
-        return $this->hasOne(darat_user_fisherman_info::class, 'user_id');
-    }
-
-    public static function hasMinimumLanding($userId)
-    {
-
-        $landingRequirementMet = LandingDeclarationMonthly::where('user_id',$userId)->get()->count() >= 3;
-        // DB::table('landing_infos')
-        //     ->join('landing_declarations', 'landing_infos.landing_declaration_id', '=', 'landing_declarations.id')
-        //     ->where('landing_declarations.user_id', $userId)
-        //     ->selectRaw('YEAR(landing_infos.landing_date) as landing_year, MONTH(landing_infos.landing_date) as landing_month, COUNT(DISTINCT landing_infos.landing_date) as total_days')
-        //     ->groupByRaw('YEAR(landing_infos.landing_date), MONTH(landing_infos.landing_date)')
-        //     ->having('total_days', '>', 25)
-        //     ->get()
-        //     ->count() >= 3;
-
-        //  $landingRequirementMet = DB::table('landing_infos')
-        // ->join('landing_declarations', 'landing_infos.landing_declaration_id', '=', 'landing_declarations.id')
-        // ->where('landing_declarations.user_id', $userId)
-        // ->selectRaw('YEAR(landing_infos.landing_date) as landing_year, MONTH(landing_infos.landing_date) as landing_month, COUNT(DISTINCT landing_infos.landing_date) as total_days')
-        // ->groupByRaw('YEAR(landing_infos.landing_date), MONTH(landing_infos.landing_date)')
-        // ->having('total_days', '>=', 1) // ? Minimum 1 day
-        // ->get()
-        // ->count() >= 1;
-
-        return $landingRequirementMet;
-    }
-
-    public function vessel()
-    {
-        return $this->hasOne(darat_vessel::class, 'user_id');
-    }
-
-    public function hull()
-    {
-        return $this->hasOne( darat_vessel_hull::class, 'user_id', 'id');
-    }
-
-    public function engine()
-    {
-        return $this->hasOne( darat_vessel_engine::class, 'user_id', 'id');
-    }
-	public function profile_user()
-    {
-        return $this->hasMany(ProfileUser::class, 'user_id');
-    }
-
-
-public function getAgeFromUsernameAttribute(): ?int
-{
-    $icno = preg_replace('/\D/', '', (string) $this->username);
-
-    if (!$icno || strlen($icno) < 6) {
-        return null;
-    }
-
-    $yy = (int) substr($icno, 0, 2);
-    $mm = (int) substr($icno, 2, 2);
-    $dd = (int) substr($icno, 4, 2);
-
-    $currentYY = (int) now()->format('y');
-    $century   = ($yy <= $currentYY) ? 2000 : 1900;
-    $year      = $century + $yy;
-
-    try {
-        $dob = \Carbon\Carbon::createFromDate($year, $mm, $dd);
-        return $dob->age;
-    } catch (\Throwable $e) {
-        return null;
-    }
-}
-
-public function causeLetterComments()
-    {
-        return $this->hasMany(CauseLetterComments::class);
-    }
-
-    public function causeLetterAttachments()
-    {
-        return $this->hasMany(CauseLetterAttachment::class);
-    }
-
-
 }

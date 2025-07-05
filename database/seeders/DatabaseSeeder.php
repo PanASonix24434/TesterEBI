@@ -24,10 +24,6 @@ class DatabaseSeeder extends Seeder
         $this->call(ParliamentSeeder::class);
         $this->call(ParliamentSeatSeeder::class);
         $this->call(EntitySeeder::class);
-        $this->call(LandingWaterTypeSeeder::class);
-        $this->call(LandingActivityTypeSeeder::class);
-        $this->call(SpeciesSeeder::class);
-        $this->call(RefCauseLetterWorkflowSeeder::class);
 
     }
 }

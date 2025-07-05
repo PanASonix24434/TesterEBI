@@ -2,15 +2,10 @@
 
 namespace App\Models;
 
-use App\Traits\UuidKey;
-use App\Models\Kru\ForeignCrew;
-
-use App\Models\Kru\NelayanMarin;
-use Kyslik\ColumnSortable\Sortable;
-use Illuminate\Database\Eloquent\Model;
-use App\Models\SupportDocument\CauseLetter;
-use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Traits\HasAuditField;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Vessel extends Model
 {
@@ -35,25 +30,20 @@ class Vessel extends Model
      *
      * @var array
      */
-    protected $fillable = [
-        'user_id',
-        'fishery_type',
-        'registration_no',
-        'state_id',
-        'base_id',
-        'zone',
-        'is_active',
-        'created_by',
-        'updated_by',
-        'deleted_by',
+    protected $casts = [
+        'start_date' => 'datetime',
+        'end_date' => 'datetime',
+        'is_active' => 'boolean',
     ];
-    //calculation based on buku dasar page 180
-    public function maximumKru()
-    {
-        //check equipment and grt exist
-        $peralatan_utama = CodeMaster::withTrashed()->find($this->peralatan_utama);
-        $grt = $this->grt;
-        if ($peralatan_utama == null || $grt == null) return null;
+
+    /**
+     * The model's default values for attributes.
+     *
+     * @var array
+     */
+    protected $attributes = [
+        'is_active' => true,
+    ];
 
     public function applicationsV2()
     {
@@ -130,56 +120,4 @@ class Vessel extends Model
         }
         return $query->exists();
     }
-
-    public function pentadbirHartaProfiles()
-    {
-    return $this->belongsToMany(ProfilePentadbirHarta::class, 'profile_pentadbir_harta_vessel');
-    }
-
-    public function causeLetter()
-    {
-        return $this->hasMany(CauseLetter::class);
-    }
-
-      public function user()
-    {
-        return $this->belongsTo(User::class, 'user_id');
-    }
-
-    public function applications()
-    {
-        return $this->hasMany(Application::class, 'vessel_id', 'id');
-    }
-
-     public function application()
-    {
-        return $this->hasOne(Application::class, 'vessel_id', 'id');
-    }
-
-    // FIX: belongsTo(foreignKey, ownerKey) is ('state_id','id')
-    public function state()
-    {
-        return $this->belongsTo(CodeMaster::class, 'state_id', 'id');
-    }
-
-    // Optional helper
-    public function codemasterName(): ?string
-    {
-        return CodeMaster::whereKey($this->state_id)->value('name');
-    }
-
-    // Keep ONE hasMany name for consistency
-    public function inspections()
-    {
-        return $this->hasMany(Inspection::class, 'vessel_id', 'id');
-    }
- 
-    // NEW: a singleton to get the latest inspection
-    public function latestInspection()
-    {
-        // choose the column that defines "latest": 'created_at' or 'inspection_date'
-        return $this->hasOne(Inspection::class, 'vessel_id', 'id')->latestOfMany('created_at');
-        // or ->latestOfMany('inspection_date')
-    }
-
 }
