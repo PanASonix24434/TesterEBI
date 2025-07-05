@@ -103,10 +103,10 @@
                                         </div>-->
                                         <div class="mb-3">
                                             <label for="username" class="form-label">No. Kad Pengenalan ( Tanpa '-' ) : <span style="color:red;">*</span></label>
-                                            <input type="number" id="username" class="form-control" name="username" required="" maxlength="12" minlength="12" />
+                                            <input type="number" id="username" class="form-control" name="identification_card_number" required="" maxlength="12" minlength="12" />
                                         </div>
-                                        @error('username')
-                                            <span id="username_error" class="text-danger" role="alert">
+                                        @error('identification_card_number')
+                                            <span id="identification_card_number_error" class="text-danger" role="alert">
                                                 <strong>{{ $message }}</strong>
                                             </span>
                                         @enderror

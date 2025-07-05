@@ -20,9 +20,12 @@ class VerificationController extends Controller
     public function index()
     {
         if (request()->ajax()) {
-
-            //$query = ProfilePentadbirHarta::select('*');
-            $query = ProfilePentadbirHarta::where('status', '!=', 'verified');
+            $query = ProfilePentadbirHarta::join('vessels', 'vessels.id', '=', 'profile_pentadbir_hartas.vessel_id')
+                ->where('profile_pentadbir_hartas.status', ProfilePentadbirHarta::STATUS_SUBMITTED)
+                ->select([
+                    'profile_pentadbir_hartas.*',
+                    'vessels.vessel_no as vessel_no',
+                ]);
 
             return datatables()->of($query)
                 ->addIndexColumn()
@@ -33,29 +36,19 @@ class VerificationController extends Controller
                     return Str::title(str_replace('_', ' ', $row->hubungan));
                 })
                 ->editColumn('status', function ($row) {
-                    if ($row->status === 'submitted') {
-                        return '<span class="badge bg-warning">Menunggu Pengesahan</span>';
-                    } elseif ($row->status === 'verified') {
-                        return '<span class="badge bg-success">Profil Disahkan</span>';
-                    } elseif ($row->status === 'unverified') {
-                        return '<span class="badge bg-danger">Profil Tidak Disahkan</span>';
-                    } else {
-                        return '<span class="badge bg-secondary">Status Tidak Diketahui</span>';
-                    }
+                    return '<span class="badge bg-warning">Menunggu Pengesahan</span>';
                 })
                 ->addColumn('action', function ($row) {
                     return '
                         <a href="'.route('profile_verification.inheritance.admin.edit', $row->id).'" class="btn btn-light btn-sm">
-                            <i class="fas fa-edit text-success"></i>
+                            <i class="fas fa-check text-success"></i>
                         </a>';
                 })
                 ->rawColumns(['status', 'action'])
                 ->make(true);
         }
-
         return view('app.inheritance.admin.verification.index');
     }
-
 
     /**
      * Show the form for creating a new resource.
@@ -130,8 +123,8 @@ class VerificationController extends Controller
 
             if (strcasecmp($request->approval_status, ProfilePentadbirHarta::STATUS_VERIFIED) === 0) {
                 Mail::to($profile->email)->send(new NewInheritanceAdmin([
-                    'name' => $profile->pemilik_vesel,
-                    'vessel_no' => $profile->no_vesel,
+                    'name' => $profile->vesselOwner->name,
+                    'vessel_no' => $profile->vessel->vessel_no,
                 ]));
             }
         } catch (Exception $e) {
@@ -142,7 +135,7 @@ class VerificationController extends Controller
         }
 
         return redirect()->route('profile_verification.inheritance.admin.index')
-            ->with('sa_success', 'Pengesahan maklumat pentadbir harta / pewaris telah disimpan.');
+            ->with('sa_success', 'Pengesahan maklumat pentadbir harta / pewaris ['.$profile->icno.'] telah disimpan.');
     }
 
     /**

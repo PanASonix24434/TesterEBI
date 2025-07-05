@@ -44,7 +44,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'username',
         'email',
         'password',
-        'user_type',
+        'user_type',    //1 = Laut, 2 = Darat, 3 = SKL, 4 = Pentadbir Harta
         'bumiputera_type',
         'address1',
         'address2',
@@ -57,7 +57,6 @@ class User extends Authenticatable implements MustVerifyEmail
         'start_date',
         'end_date',
         'watikah_status',
-        'entity_id',
     ];
 
     /**
@@ -113,7 +112,8 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         if ($direction == 'asc') {
             return $query->orderBy('last_online_at', 'DESC')->select('users.*');
-        } else {
+        }
+        else {
             return $query->orderBy('last_online_at')->select('users.*');
         }
     }
@@ -128,7 +128,8 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         if ($direction == 'asc') {
             return $query->orderBy('is_active', 'DESC')->select('users.*');
-        } else {
+        }
+        else {
             return $query->orderBy('is_active')->select('users.*');
         }
     }
@@ -148,7 +149,7 @@ class User extends Authenticatable implements MustVerifyEmail
      */
     public function isOnline()
     {
-        return Cache::has('user-is-online-' . $this->id);
+        return Cache::has('user-is-online-'.$this->id);
     }
 
     /**
@@ -234,7 +235,8 @@ class User extends Authenticatable implements MustVerifyEmail
                 ->select('modules.*')
                 ->distinct()
                 ->get();
-        } else {
+        }
+        else {
             return DB::table('modules')
                 ->join('role_module', 'role_module.module_id', '=', 'modules.id')
                 ->join('user_role', 'user_role.role_id', '=', 'role_module.role_id')->where('user_role.user_id', $this->id)
@@ -275,15 +277,10 @@ class User extends Authenticatable implements MustVerifyEmail
             return abort(401);
         }
     }
-
-    public function profile()
+	
+	public function profiles()
     {
-        return $this->hasOne(ProfileUsers::class, 'user_id');
-    }
-
-    public function vessels()
-    {
-        return $this->hasMany(Vessel::class, 'user_id');
+        return $this->hasMany(ProfileUser::class);
     }
 
     public function profilePentadbirHartas()

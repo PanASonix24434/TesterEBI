@@ -1,264 +1,115 @@
-<!DOCTYPE html>
-<html lang="en"  data-layout=horizontal>
+@extends('auth.app')
 
-<head>
-  <!-- Required meta tags -->
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-<meta name="author" content="Codescandy" />
+@push('styles')
+    <style type="text/css">
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-M8S4MT3EYG"></script>
-<script>
-	window.dataLayer = window.dataLayer || [];
-	function gtag() {
-		dataLayer.push(arguments);
-	}
-	gtag('js', new Date());
+    </style>
+@endpush
 
-	gtag('config', 'G-M8S4MT3EYG');
-</script>
+@section('content')
+        
+        <main class="container d-flex flex-column">
+			<div class="row align-items-center justify-content-center g-0 min-vh-100">
+                <div class="col-12 col-md-8 col-lg-6 col-xxl-4 py-8 py-xl-0">
+					
+                    <div class="position-absolute end-0 top-0 p-8">
+                        <div class="dropdown">
+							<button class="btn btn-ghost btn-icon rounded-circle" type="button" aria-expanded="false" data-bs-toggle="dropdown" aria-label="Toggle theme (auto)">
+								<i class="bi theme-icon-active"></i>
+								<span class="visually-hidden bs-theme-text">Toggle theme</span>
+							</button>
+							<ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="bs-theme-text">
+								<li>
+									<button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light" aria-pressed="false">
+										<i class="bi theme-icon bi-sun-fill"></i>
+										<span class="ms-2">Light</span>
+									</button>
+								</li>
+								<li>
+									<button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark" aria-pressed="false">
+										<i class="bi theme-icon bi-moon-stars-fill"></i>
+										<span class="ms-2">Dark</span>
+									</button>
+								</li>
+								<li>
+									<button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="auto" aria-pressed="true">
+										<i class="bi theme-icon bi-circle-half"></i>
+										<span class="ms-2">Auto</span>
+									</button>
+								</li>
+							</ul>
+						</div>
+                    </div>
 
-    <!-- Favicon icon-->
-    <link rel="shortcut icon" type="image/x-icon" href="../assets/images/favicon/favicon.ico" />
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="{{ asset('template/plugins/fontawesome-free/css/all.min.css') }}">
-    <!-- Ionicons -->
-    <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
-    <!-- overlayScrollbars -->
-    <link rel="stylesheet" href="{{ asset('template/plugins/overlayScrollbars/css/OverlayScrollbars.min.css') }}">
-
-    <!-- Theme style -->
-    <link rel="stylesheet" href="{{ asset('template/dist/css/adminlte.min.css') }}">
-    <!-- Google Font: Source Sans Pro -->
-    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
-    <!-- Custom css -->
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/grid.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/badge.css') }}">
-
-    <!-- Select2 -->
-    <link rel="stylesheet" href="{{ asset('assets/libs/select2/css/select2.min.css') }}">
-
-    <!-- ===================================================================== -->
-    <!-- Color modes -->
-    <script src="{{ asset('assets/js/vendors/color-modes.js') }}"></script>
-
-    <!-- Libs CSS -->
-    <link href="{{ asset('assets/libs/bootstrap-icons/font/bootstrap-icons.min.css') }}" rel="stylesheet" />
-    <link href="{{ asset('assets/libs/@mdi/font/css/materialdesignicons.min.css') }}" rel="stylesheet" />
-    <link href="{{ asset('assets/libs/simplebar/dist/simplebar.min.css') }}" rel="stylesheet" />
-
-    <!-- Theme CSS -->
-    <link rel="stylesheet" href="{{ asset('assets/css/theme.min.css') }}">
-
-    <!-- ===================================================================== -->
-
-  <title>Sistem eLesen 2.0</title>
-</head>
-
-<body>
-  <main id="main-wrapper" class="main-wrapper">
-
-    <div class="header">
-        <!-- navbar -->
-        <div class="navbar-custom navbar navbar-expand-lg">
-            <div class="container-fluid px-0">
-                <a class="navbar-brand d-block d-md-none" href="{{ route('welcome') }}">
-                    <img src="{{ asset('images/jata_login.jpg') }}" alt="Image" width="350px" />
-                </a>
-
-                <!--Navbar nav -->
-                <ul class="navbar-nav navbar-right-wrap ms-lg-auto d-flex nav-top-wrap align-items-center ms-4 ms-lg-0">
-                    <li>
-                        <a class="navbar-brand d-block d-md-none" href="#">
-                            <img src="{{ asset('images/icon_soalanlazim.png') }}" alt="Image" width="60px" height="50px" />
-                        </a>
-                    </li>
-                    <li>
-                        <a class="navbar-brand d-block d-md-none" href="#">
-                            <img src="{{ asset('images/icon_maklumbalas.png') }}" alt="Image" width="60px" height="50px" />
-                        </a>
-                    </li>
-                    <li>
-                        <a class="navbar-brand d-block d-md-none" href="#">
-                            <img src="{{ asset('images/icon_hubungikami.png') }}" alt="Image" width="60px" height="50px" />
-                        </a>
-                    </li>
-                    <li>
-                        <a class="navbar-brand d-block d-md-none" href="#">
-                            <img src="{{ asset('images/icon_petalaman.png') }}" alt="Image" width="60px" height="50px" />
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </div>
-
-    <div id="app-content" style="background-image:url({{ asset('images/bg_login.jpg') }}); 
-                background-position: center center;
-                background-repeat: no-repeat;
-                background-size: cover;
-                height: 100%;
-                width: 100%;">
-      <div class="app-content-area pt-0 ">
-        <div class="pt-12 pb-21 "></div>
-        <div class="container-fluid mt-n22 ">
-
-            <div class="row"style="margin-top: 6%;">
-                {{-- <div class="col-12 col-md-8 col-lg-6 col-xxl-4 py-8 py-xl-0"> --}}
-                <div class="col-5">
-                <!-- Card -->
-					<div class="card smooth-shadow-md" style="background-color: rgba(77, 255, 255, 0.5); margin-top:-45px;">
-                        <!-- Close Button -->
-                        <a href="{{ route('login') }}" class="btn-close position-absolute end-0 mt-2 me-2" aria-label="Close"></a>
-
+                    <!-- Card -->
+					<div class="card smooth-shadow-md">
 						<!-- Card body -->
 						<div class="card-body p-6">
-                            
-                        <div class="mb-6 text-center" style="margin-top:-10px; opacity: 1;">
-                                <img src="{{ asset('images/dof_logo_t.png') }}" alt="Jata" height="50" width="110">&nbsp;&nbsp;
-                                <img src="{{ asset('images/elesen_logo.png') }}" alt="eLesen Logo" height="50" width="130">
-                            </div>
+
+                            <div class="mb-6 text-center">
+                                <img src="{{ asset('images/jata.png') }}" alt="Jata" height="70" width="110">&nbsp;&nbsp;
+								<a href="#">
+                                    <img src="{{ asset('assets/images/brand/logo/logo1.png') }}" height="70" width="120" class="mb-2 text-inverse" alt="Image" />
+                                </a>&nbsp;&nbsp;
+                                <img src="{{ asset('images/dof_logo.jpg') }}" alt="DOF Logo" height="70" width="110">
+							</div>
 
                             <!-- Form -->
 							<form method="POST" action="{{ route('password.email') }}">
+                                @csrf
                                 <div class="input-group">
-                                    <input id="username" type="text" class="form-control @error('username') is-invalid @enderror"
-                                        name="username" value="{{ old('username') }}" required
-                                        placeholder="Sila Masukkan No. MyKad Berdaftar">
+                                    <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" placeholder="{{ __('auth.email_register') }}">
                                     <div class="input-group-append">
                                         <div class="input-group-text">
-                                            <span class="fas fa-id-card"></span>
+                                            <span class="fas fa-envelope"></span>
                                         </div>
                                     </div>
                                 </div>
-                                <span id="errUsername" class="text-danger" role="alert" style="display:none;">
-                                    Sila masukkan 12 digit No. Kad Pengenalan.
+                                @error('email')
+                                <span id="email_error" class="text-danger" role="alert">
+                                    <strong>{{ $message }}</strong>
                                 </span>
+                                @enderror
 
-                                <div class="d-grid mt-3">
-                                    <button type="submit" class="btn btn-primary">Hantar Pautan Reset Kata Laluan</button>
-                                </div>
+                                <!-- Checkbox -->
+								<div class="d-lg-flex justify-content-between align-items-center mb-4">
+								</div>
+
+                                <div>
+									<!-- Button -->
+									<div class="d-grid">
+										<button type="submit" class="btn btn-primary">{{ __('auth.send_password_reset_link') }}</button>
+									</div>
+
+									<div class="d-md-flex justify-content-between mt-4">
+										<div class="mb-2 mb-md-0">
+                                            <a href="{{ route('login') }}" class="fs-5">Log Masuk</a>
+										</div>
+										<div>
+											<a href="{{ route('register') }}" class="fs-5">Daftar Pengguna Baru</a>
+										</div>
+									</div>
+								</div>
+
                             </form>
+
                         </div>
-                        @if (session('email_success'))
-    <!-- Success Modal Trigger -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const modal = new bootstrap.Modal(document.getElementById('successModal'));
-            modal.show();
-        });
-    </script>
+                    </div>
 
-    <!-- Modal -->
-    <div class="modal fade" id="successModal" tabindex="-1" role="dialog" aria-labelledby="successModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" role="document">
-        <div class="modal-content text-center">
-            <div class="modal-body p-5">
-                <div class="text-success mb-3">
-                    <i class="fas fa-check-circle fa-4x"></i>
-                </div>
-                <h4 class="mb-3">BERJAYA</h4>
-                <p class="mb-2">Permintaan set semula katalaluan telah dihantar ke:</p>
-                <strong>Emel Berdaftar:</strong><br>
-                <span class="text-primary">{{ session('email_success') }}</span>
-                <p class="mt-3 text-muted">Sila lihat email anda setelah <strong>2 minit</strong>.</p>
-                <div class="mt-4">
-                    <button type="button" class="btn btn-success" data-bs-dismiss="modal">Tutup</button>
                 </div>
             </div>
-        </div>
-    </div>
-</div>
-@endif
+        </main>
 
-					</div>
-                </div>
-            </div>
-        </div>
-    </div>
-    </div>
-    </div>
-  </main>
-
-    <!-- jQuery UI 1.11.4 -->
-    <script src="{{ asset('template/plugins/jquery-ui/jquery-ui.min.js') }}"></script>
-    <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
-    <script>$.widget.bridge('uibutton', $.ui.button)</script>
-    <!-- Bootstrap 4 -->
-    <script src="{{ asset('template/plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
-    <!-- overlayScrollbars -->
-    <script src="{{ asset('template/plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js') }}"></script>
-    <!-- AdminLTE App -->
-    <!--<script src="{{ asset('template/dist/js/adminlte.min.js') }}"></script>-->
-
-    <!-- jQuery -->
-    <script src="{{ asset('assets/libs/jquery/dist/jquery.min.js') }}"></script>
-    <!-- Select2 -->
-    <script src="{{ asset('assets/libs/select2/js/select2.full.min.js') }}"></script>
-
-  <!-- ================================================================================== -->
-  <!-- Scripts -->
-  <!-- Libs JS -->
-  <script src="{{ asset('assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js') }}"></script>
-  <script src="{{ asset('assets/libs/feather-icons/dist/feather.min.js') }}"></script>
-  <script src="{{ asset('assets/libs/simplebar/dist/simplebar.min.js') }}"></script>
-
-  <!-- Theme JS -->
-  <script src="{{ asset('assets/js/theme.min.js') }}"></script>
-
-  <script src="{{ asset('assets/libs/jsvectormap/dist/js/jsvectormap.min.js') }}"></script>
-  <script src="{{ asset('assets/libs/jsvectormap/dist/maps/world.js') }}"></script>
-  <script src="{{ asset('assets/libs/apexcharts/dist/apexcharts.min.js') }}"></script>
-  <script src="{{ asset('assets/js/vendors/chart.js') }}"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-
-
-    <script type="text/javascript">
-        var errUsername = document.getElementById("errUsername");
-
-        $("#username").on("input", function () {
-            // allow only digits
-            this.value = this.value.replace(/[^0-9]/g, '');
-
-            if ($(this).val().length !== 12) {
-                errUsername.style.display = "block";
-            } else {
-                errUsername.style.display = "none";
-            }
-        });
-    
-        
-    const togglePassword = document.querySelector('#togglePassword');
-    const password = document.querySelector('#password');
-
-    // togglePassword.addEventListener('click', function (e) {
-    //     // toggle the type attribute
-    //     const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
-    //     password.setAttribute('type', type);
-    //     // toggle the eye slash icon
-    //     this.classList.toggle('fa-eye-slash');
-    // });
-
-    togglePassword.addEventListener("click", function () {
-        // toggle the type attribute
-        const type = password.getAttribute("type") === "password" ? "text" : "password";
-        password.setAttribute("type", type);
-            
-        // toggle the icon
-        this.classList.toggle("bi-eye");
-    });
+@endsection
+@push('scripts')
+<script type="text/javascript">
 
     //Display success message
-    var msgSuccess = '{{Session::get('status_reset')}}';
-    var existSuccess = '{{Session::has('status_reset')}}';
+    var msgSuccess = '{{Session::get('email_success')}}';
+    var existSuccess = '{{Session::has('email_success')}}';
     if(existSuccess){
         alert(msgSuccess);
     }
 
-  </script>
-
-</body>
-</html>
+</script>
+@endpush

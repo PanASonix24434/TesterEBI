@@ -192,16 +192,16 @@
         $(document).ready(function(){
 
             //Nama Peranan
-           $('#name').keypress(function (e) { 
-		var charCode = (e.which) ? e.which : event.keyCode;
+            $('#name').keypress(function (e) { 
+                var charCode = (e.which) ? e.which : event.keyCode    
+                if ( String.fromCharCode(charCode).match(/[a-zA-Z() ]/g) ){
 
-		// Allow letters, spaces, (, ), ,, -, and /
-		if (String.fromCharCode(charCode).match(/[a-zA-Z (),\/\-]/g)) {
-			// allowed
-		} else {
-			return false; // block others
-		}
-		});
+                }
+                else{
+                    return false; 
+                }    
+                                           
+            }); 
 
             //Role Type
 			$(document).on('change', '#selRoleType', function(){

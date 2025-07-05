@@ -22,14 +22,13 @@ class RegisteredUserController extends Controller
      */
     public function create()
     {
-
         $userTypes = CodeMaster::where('type','user_type')
         ->whereNotIn('code', ['5'])
         ->orderBy('order','ASC')->get();
 
         return view('auth.register',[
             'userTypes' => $userTypes
-        ]);    
+        ]);
     }
 
     /**
@@ -89,5 +88,7 @@ class RegisteredUserController extends Controller
         Audit::log('register', 'register', $audit_details);
 
         return redirect(RouteServiceProvider::HOME);
+        //return redirect()->route('login')->with('success', 'Pendaftaran Pengguna Berjaya !! Sila semak emel untuk membuat verifikasi pengguna.');
+        //return redirect('/login');
     }
 }

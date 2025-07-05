@@ -106,57 +106,58 @@
         <div class="pt-12 pb-21 "></div>
         <div class="container-fluid mt-n22 ">
 
-        <div class="row">
-            <div class="col-5">
+            <div class="row">
+                <div class="col-5">
                 <!-- Card -->
-                <div class="card smooth-shadow-md" style="background-color: rgba(77, 255, 255, 0.5);">
-                    <!-- Card body -->
-                    <div class="card-body p-6">
+					<div class="card smooth-shadow-md">
+						<!-- Card body -->
+						<div class="card-body p-6">
 
-                        <div class="mb-6 text-center" style="margin-top:-10px;">
-                            <img src="{{ asset('images/dof_logo_t.png') }}" alt="Jata" height="50" width="110">&nbsp;&nbsp;
-                            <img src="{{ asset('images/elesen_logo.png') }}" alt="eLesen Logo" height="50" width="130">
-                        </div>
+                            <div class="mb-6 text-center" style="margin-top:-10px;">
+                                <img src="{{ asset('images/jata.png') }}" alt="Jata" height="50" width="90">&nbsp;&nbsp;
+                                <img src="{{ asset('images/dof_logo.jpg') }}" alt="DOF Logo" height="50" width="90">
+							</div>
 
-                        <!-- Success alert -->
-                        <div class="alert alert-success d-flex align-items-center alert-dismissible" role="alert">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-check-circle-fill me-2" viewBox="0 0 16 16">
-                                <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
-                            </svg>
-                            <div>
-                                Pendaftaran Pengguna Berjaya ! Sila semak emel untuk membuat verifikasi pengguna.<br/>
-                                Sekiranya tidak menerima emel verifikasi pengguna, sila klik butang Hantar Semula Verifikasi Emel.
-                            </div>
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                        </div>
+                            <!-- Success alert -->
+							<div class="alert alert-success d-flex align-items-center alert-dismissible" role="alert">
+								<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-check-circle-fill me-2" viewBox="0 0 16 16">
+								<path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
+								</svg>
+								<div>
+									Pendaftaran Pengguna Berjaya !! Sila semak emel untuk membuat verifikasi pengguna.<br/>
+									Sekiranya tidak menerima emel verifikasi pengguna, sila klik butang Hantar Semula Verifikasi Emel.
+								</div>
+								<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+							</div>
 
-                        <div>
-                            <form class="d-inline" method="POST" action="{{ route('verification.send') }}">
-                                @csrf
-                                <div class="d-grid">
-                                    <button type="submit" class="btn btn-primary">Hantar Semula Verifikasi Emel</button>
-                                </div>
-                            </form>
-                        </div><br/>
+							<div>
+								<form class="d-inline" method="POST" action="{{ route('verification.send') }}">
+									@csrf
+									<div class="d-grid">
+										<button type="submit" class="btn btn-primary">Hantar Semula Verifikasi Emel</button>
+									</div>
+								</form>
+							</div><br/>
 
-                        <div>
-                            <!-- Form -->
-                            <form method="POST" action="{{ route('logout') }}">
-                                @csrf
+							<div>
+								<!-- Form -->
+								<form method="POST" action="{{ route('logout') }}">
+									@csrf
 
-                                <!-- Button -->
-                                <div class="d-grid">
-                                    <button type="submit" class="btn btn-primary">Kembali</button>
-                                </div>
-                            </form>
-                        </div>
+									<!-- Button -->
+									<div class="d-grid">
+										<button type="submit" class="btn btn-primary">Kembali</button>
+									</div>
 
-                    </div>
+								</form>
+                                
+							</div>
+
+						</div>
+					</div>
                 </div>
+				<div class="col-7"></div>
             </div>
-            <div class="col-7"></div>
-        </div>
-
         </div>
     </div>
     </div>

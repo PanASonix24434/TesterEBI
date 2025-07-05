@@ -19,14 +19,14 @@
                     @include('inc.alert')
                     <div class="row">
                         <div class="col-12">
-                            <form method="POST" action="{{ route('profile.vesselmanager.update', $application->id) }}" autocomplete="off" enctype="multipart/form-data">
+                            <form method="POST" action="{{ route('profile.vesselmanager.update', $profile->id) }}" autocomplete="off" enctype="multipart/form-data">
                                 @csrf
                                 @method('PUT')
                                 <div class="card">
                                     <ul class="nav nav-line-bottom" id="pills-tab" role="tablist">
                                         <li class="nav-item" role="presentation">
                                             <a class="nav-link active" id="pills-card-info-tab" data-bs-toggle="pill" href="#pills-card-info" role="tab" aria-controls="pills-card-info" aria-selected="true">
-                                                Maklumat Pengurus Vesel{!! $application->isVerified() ? ' &nbsp;<i class="fas fa-check-circle"></i>' : '' !!}
+                                                Maklumat Pengurus Vesel{!! $profile->isVerified() ? ' &nbsp;<i class="fas fa-check-circle"></i>' : '' !!}
                                             </a>
                                         </li>
                                     </ul>
@@ -36,19 +36,6 @@
                                                 <div class="col-12 mb-4">
                                                     <label class="form-label text-info">Butiran Am</label>
                                                     <hr class="mt-0 text-info" style="border-top: 2px solid;">
-                                                </div>
-                                            </div>
-                                            <div class="row">
-                                                <div class="col-lg-6">
-                                                    <div class="mb-5">
-                                                        <label for="select_manager" class="form-label">Pengerus Sedia Ada?</label>
-                                                        <select id="select_manager" class="form-control select2bs4" name="select_manager">
-                                                            <option value="">Pengurus Baru</option>
-                                                            @foreach ($managers as $manager)
-                                                                <option value="{{ $manager->id }}"{{ $manager->id == $profile->id ? ' selected' : '' }}>{{ $manager->name.' ('.$manager->ref.')' }}</option>
-                                                            @endforeach
-                                                        </select>
-                                                    </div>
                                                 </div>
                                             </div>
                                             <div class="row">
@@ -66,7 +53,7 @@
                                                 <div class="col-lg-6">
                                                     <div class="mb-5">
                                                         <label for="icno" class="form-label">No. Kad Pengenalan</label>
-                                                        <input id="icno" type="number" class="form-control" name="icno" placeholder="No. Kad Pengenalan" value="{{ old('icno', $profile->ref) }}" required maxlength="12" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 12)">
+                                                        <input id="icno" type="number" class="form-control" name="icno" placeholder="No. Kad Pengenalan" value="{{ old('icno', $profile->icno) }}" required maxlength="12" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 12)">
                                                         @error('icno')
                                                             <div class="invalid-feedback">
                                                                 {{ $message }}
@@ -79,7 +66,7 @@
                                                         <label for="phone" class="form-label">No. Telefon Bimbit</label>
                                                         <div class="input-group">
                                                             <span class="input-group-text" id="phone">+60</span>
-                                                            <input id="phone" type="tel" class="form-control" name="phone" placeholder="No. Telefon Bimbit" value="{{ old('phone', $profile->phone) }}" required maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)">
+                                                            <input id="phone" type="tel" class="form-control" name="phone" placeholder="No. Telefon Bimbit" value="{{ old('phone', ltrim($profile->no_phone, '60')) }}" required maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)">
                                                         </div>
                                                         @error('phone')
                                                             <div class="invalid-feedback">
@@ -87,25 +74,22 @@
                                                             </div>
                                                         @enderror
                                                     </div>
-
+                                                </div>
+                                                <div class="col-lg-6">
                                                     <div class="mb-5">
-                                                        <label class="form-label">Status Bumiputera</label>
-                                                        <div class="form-check">
-                                                            <input id="bumiputera_status1" class="form-check-input" type="radio" name="bumiputera_status" value="yes" required{{ old('bumiputera_status') == 'yes' || $profile->is_bumiputera ? ' checked' : '' }}>
-                                                            <label for="bumiputera_status1" class="form-check-label">Ya</label>
-                                                        </div>
-                                                        <div class="form-check">
-                                                            <input id="bumiputera_status2" class="form-check-input" type="radio" name="bumiputera_status" value="no" required{{ old('bumiputera_status') == 'no' || !$profile->is_bumiputera ? ' checked' : '' }}>
-                                                            <label for="bumiputera_status2" class="form-check-label">Tidak</label>
-                                                        </div>
-                                                        @error('bumiputera_status')
+                                                        <label for="vessel" class="form-label">No. Pendaftaran Vesel Yang Diuruskan</label>
+                                                        <select id="vessel" class="form-control select2bs4" name="vessel[]" required multiple>
+                                                            @foreach ($vessels as $vessel)
+                                                                <option value="{{ $vessel->id }}"{{ in_array($vessel->id, old('vessel', $profile->managedVessels()->pluck('id')->toArray())) ? ' selected' : '' }}>{{ $vessel->vessel_no }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                        @error('vessel')
                                                             <div class="invalid-feedback">
                                                                 {{ $message }}
                                                             </div>
                                                         @enderror
                                                     </div>
                                                 </div>
-                                                
                                                 <div class="col-lg-6">
                                                     <div class="mb-5">
                                                         <label for="email" class="form-label">Alamat Emel</label>
@@ -122,77 +106,47 @@
                                                         </label>
                                                     </div>
                                                 </div>
-                                            </div>
-                                            <div class="row">
-                                            @php
-                                            $userType = auth()->user()->user_type;
-                                            @endphp
-
-                                            @if ($userType != 2)
-                                                <div class="col-12 mb-4">
-                                                    <label class="form-label text-info">Maklumat Vesel</label>
-                                                    <hr class="mt-0 mb-0 text-info" style="border-top: 2px solid;">
-                                                </div>
-
                                                 <div class="col-lg-6">
-                                                        <div class="mb-5">
-                                                        <label for="vessel" class="form-label">No. Pendaftaran Vesel Yang Diuruskan</label>
-                                                        <select id="vessel" class="form-control select2bs4" name="vessel[]" required multiple>
-                                                            @foreach ($vessels as $vessel)
-                                                                <option value="{{ $vessel->id }}"{{ in_array($vessel->id, old('vessel', $application->vessels()->pluck('id')->toArray())) ? ' selected' : '' }}>{{ $vessel->vessel_no.' (Zon '.$vessel->zon.')' }}</option>
-                                                            @endforeach
-                                                        </select>
-                                                        @error('vessel')
+                                                    <div class="mb-5">
+                                                        <label class="form-label">Status Bumiputera</label>
+                                                        <div class="form-check">
+                                                            <input id="bumiputera_status1" class="form-check-input" type="radio" name="bumiputera_status" value="yes" required{{ old('bumiputera_status') == 'yes' || $profile->bumiputera_status ? ' checked' : '' }}>
+                                                            <label for="bumiputera_status1" class="form-check-label">Ya</label>
+                                                        </div>
+                                                        <div class="form-check">
+                                                            <input id="bumiputera_status2" class="form-check-input" type="radio" name="bumiputera_status" value="no" required{{ old('bumiputera_status') == 'no' || !$profile->bumiputera_status ? ' checked' : '' }}>
+                                                            <label for="bumiputera_status2" class="form-check-label">Tidak</label>
+                                                        </div>
+                                                        @error('bumiputera_status')
                                                             <div class="invalid-feedback">
                                                                 {{ $message }}
                                                             </div>
                                                         @enderror
                                                     </div>
                                                 </div>
-                                                @endif
+                                            </div>
                                             <div class="row">
                                                 <div class="col-12 mb-4">
                                                     <label class="form-label text-info">Dokumen yang Perlu Dimuatnaik</label>
                                                     <hr class="mt-0 text-info" style="border-top: 2px solid;">
                                                 </div>
                                             </div>
-                                            <div class="row mb-5">
+                                            <div class="row mb-4">
                                                 <div class="col-lg-4">
-                                                    <label for="ic_copy" class="form-label">Salinan Kad Pengenalan</label>
+                                                    <label for="surat_wakil_kuasa" class="form-label">Surat Wakil Kuasa daripada Pemilik kepada Pengurus Vesel</label>
                                                 </div>
                                                 <div class="col-lg-8">
-                                                    <input id="ic_copy" type="file" class="form-control" name="ic_copy"{{ $application->ic_copy_url ? '' : ' required' }}>
-                                                    @if ($application->ic_copy_url)
-                                                        <a href="{{ $application->ic_copy_url }}" target="_blank">
-                                                            {{ basename($application->ic_copy_url) }}
+                                                    <a href="{{ asset('storage/'.$profile->document) }}" class="uploaded-file{{ $profile->document ? '' : ' d-none' }}" target="_blank">
+                                                        {{ basename($profile->document) }}&nbsp;&nbsp;
+                                                    </a>
+                                                    @if (!$profile->isSubmitted())
+                                                        <a href="javascript:void(0);" class="uploaded-file{{ $profile->document ? '' : ' d-none' }}" onclick="deleteDocument(this);"
+                                                            data-url="{{ route('profile.vesselmanager.document.destroy', $profile->id) }}"
+                                                            data-text="Dokumen ini akan dipadam.">
+                                                            <i class="fas fa-times text-danger"></i>
                                                         </a>
                                                     @endif
-                                                    @error('ic_copy')
-                                                        <div class="invalid-feedback">
-                                                            {{ $message }}
-                                                        </div>
-                                                    @enderror
-                                                </div>
-                                            </div>
-                                            <div class="row mb-5">
-                                                <div class="col-lg-4">
-                                                    <label for="surat_wakil_kuasa" class="form-label">
-                                                        Surat Wakil Kuasa daripada Pemilik kepada Pengurus Vesel<br />(bagi vesel A/B)
-                                                    </label>
-                                                </div>
-                                                <div class="col-lg-8">
-
-                                                    <!-- <a href="javascript:void(0);" class="uploaded-file{{ $application->surat_wakil_kuasa_daripada_pemilik_kepada_pengurus_vesel_url ? '' : ' d-none' }}" onclick="deleteDocument(this);"
-                                                        data-url="{{ route('attachment.destroy', $application->surat_wakil_kuasa_daripada_pemilik_kepada_pengurus_vesel_id) }}"
-                                                        data-text="Surat wakil kuasa ini akan dipadam.">
-                                                        <i class="fas fa-times text-danger"></i>
-                                                    </a> -->
-
-                                                    <input id="surat_wakil_kuasa" type="file" class="form-control upload-file" name="surat_wakil_kuasa">
-                                                    
-                                                    <a href="{{ $application->surat_wakil_kuasa_daripada_pemilik_kepada_pengurus_vesel_url }}" class="uploaded-file{{ $application->surat_wakil_kuasa_daripada_pemilik_kepada_pengurus_vesel_url ? '' : ' d-none' }}" target="_blank">
-                                                        {{ basename($application->surat_wakil_kuasa_daripada_pemilik_kepada_pengurus_vesel_url) }}&nbsp;&nbsp;
-                                                    </a>
+                                                    <input id="surat_wakil_kuasa" type="file" class="form-control upload-file{{ $profile->document ? ' d-none' : '' }}" name="surat_wakil_kuasa"{{ $profile->document ? '' : ' required' }}>
                                                     @error('surat_wakil_kuasa')
                                                         <div class="invalid-feedback">
                                                             {{ $message }}
@@ -200,13 +154,12 @@
                                                     @enderror
                                                 </div>
                                             </div>
-
                                         </div>
                                     </div>
                                     <div class="card-footer">
                                         <div class="col-lg-12 text-lg-center mt-3 mt-lg-0">
                                             <a href="{{ route('profile.vesselmanager.index') }}" class="btn btn-light">Kembali</a>
-                                            @if ($application->isSubmitted() || $application->isVerified())
+                                            @if ($profile->isSubmitted() || $profile->isVerified())
                                                 <button type="button" class="btn btn-success" disabled>Hantar Semula</button>
                                             @else
                                                 <button type="submit" class="btn btn-success">Hantar Semula</button>
@@ -239,12 +192,13 @@
                         $.ajax({
                             headers: {'X-CSRF-Token': '{{ csrf_token() }}'},
                             url: url,
-                            method: 'DELETE',
+                            method: 'PUT',
                             cache: false,
                             success: function (result) {
                                 if (result.success) {
                                     $('.uploaded-file').addClass('d-none');
                                     $('.upload-file').removeClass('d-none');
+                                    $('.upload-file').prop('required', true);
                                 } else {
                                     if (result.message) {
                                         saa_alert('error', result.message);

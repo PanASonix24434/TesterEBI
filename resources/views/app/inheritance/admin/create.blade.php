@@ -10,13 +10,7 @@
                     <div class="col-lg-12 col-md-12 col-12">
                         <!-- Page header -->
                         <div class="mb-5">
-                            <h3 class="mb-0">
-                                @if (auth()->user()->user_type == 6)
-                                    Daftar Sebagai Pewaris
-                                @else
-                                    Daftar Sebagai Pentadbir Harta
-                                @endif
-                            </h3>
+                            <h3 class="mb-0">Daftar Sebagai Pentadbir Harta / Pewaris</h3>
                         </div>
                     </div>
                 </div>
@@ -29,7 +23,7 @@
                                 <div class="card">
                                     <ul class="nav nav-line-bottom" id="pills-tab" role="tablist">
                                         <li class="nav-item" role="presentation">
-                                            <a class="nav-link active" id="pills-card-info-tab" data-bs-toggle="pill" href="#pills-card-info" role="tab" aria-controls="pills-card-info" aria-selected="true">Maklumat Profil</a>
+                                            <a class="nav-link active" id="pills-card-info-tab" data-bs-toggle="pill" href="#pills-card-info" role="tab" aria-controls="pills-card-info" aria-selected="true">Maklumat Pentadbir Harta / Pewaris</a>
                                         </li>
                                     </ul>
                                     <div class="tab-content p-4" id="pills-tabContent">
@@ -65,7 +59,7 @@
                                                 </div>
                                                 <div class="col-lg-6">
                                                     <div class="mb-5">
-                                                        <label for="address" class="form-label">Alamat Semasa <span style="color: red;">*</span></label>
+                                                        <label for="address" class="form-label">Alamat Semasa</label>
                                                         <textarea id="address" class="form-control" name="address" placeholder="Alamat Semasa" rows="5">{{ old('address') }}</textarea>
                                                         @error('address')
                                                             <div class="invalid-feedback">
@@ -90,8 +84,8 @@
                                                 </div>
                                                 <div class="col-lg-6">
                                                     <div class="mb-5">
-                                                        <label for="email" class="form-label">Alamat Emel <span style="color: red;">*</span></label>
-                                                        <input id="email" type="email" class="form-control" name="email" placeholder="Alamat Emel"  value="{{ Auth::user()->email }}">
+                                                        <label for="email" class="form-label">Alamat Emel</label>
+                                                        <input id="email" type="email" class="form-control" name="email" placeholder="Alamat Emel"  value="{{ old('email') }}" required>
                                                         @error('email')
                                                             <div class="invalid-feedback">
                                                                 {{ $message }}
@@ -101,14 +95,9 @@
                                                 </div>
                                                 <div class="col-lg-6">
                                                     <div class="mb-5">
-                                                        <label for="vessel_owner" class="form-label">Nama Pemilik Vesel yang Terlibat <span style="color: red;">*</span></label>
+                                                        <label for="vessel_owner" class="form-label">Nama Pemilik Vesel yang Terlibat</label>
                                                         <select id="vessel_owner" class="form-control select2bs4" name="vessel_owner">
                                                             <option value="">Pilih Pemilik Vesel</option>
-                                                            @foreach ($vessel_owners as $owner)
-                                                                <option value="{{ $owner->id }}"{{ old('vessel_owner') == $owner->id ? ' selected' : '' }}>
-                                                                    {{ $owner->name }} ({{ $owner->username }})
-                                                                </option>
-                                                            @endforeach
                                                         </select>
                                                     </div>
                                                 </div>
@@ -119,20 +108,13 @@
                                                     <hr class="mt-0 text-info" style="border-top: 2px solid;">
                                                 </div>
                                             </div>
-                                           <div class="row">
-                                                @php
-                                                    $defaultStatus = auth()->user()->user_type == 6 ? 'waris' : 'pentadbir_harta';
-                                                    $selectedStatus = old('user_status', $defaultStatus);
-                                                @endphp
-
-                                                {{-- KOLUMN 1: user_status + relationship --}}
+                                            <div class="row">
                                                 <div class="col-lg-6">
-                                                    {{-- Status Pengguna --}}
                                                     <div class="mb-5">
                                                         <label for="user_status" class="form-label">Status Pengguna</label>
                                                         <select id="user_status" class="form-control" name="user_status" required>
-                                                            <option value="waris"{{ $selectedStatus === 'waris' ? ' selected' : '' }}>Waris</option>
-                                                            <option value="pentadbir_harta"{{ $selectedStatus === 'pentadbir_harta' ? ' selected' : '' }}>Pentadbir Harta</option>
+                                                            <option value="waris"{{ strcasecmp(old('user_status'), 'waris') === 0 ? ' selected' : '' }}>Waris</option>
+                                                            <option value="pentadbir_harta"{{ strcasecmp(old('user_status'), 'pentadbir_harta') === 0 ? ' selected' : '' }}>Pentadbir Harta</option>
                                                         </select>
                                                         @error('user_status')
                                                             <div class="invalid-feedback">
@@ -140,56 +122,35 @@
                                                             </div>
                                                         @enderror
                                                     </div>
-
-                                                    {{-- Hubungan (jika pewaris) --}}
-                                                    @if (auth()->user()->user_type == 6)
-                                                    <div id="div_relationship" class="mb-5 mt-n2">
-                                                        <label for="relationship" class="form-label">Hubungan Dengan Pemilik Vesel</label>
-                                                        <select id="relationship" class="form-control" name="relationship" required>
-                                                            <option value="">-- Sila Pilih Hubungan --</option>
-                                                            <option value="ibu_bapa"{{ strcasecmp(old('relationship'), 'ibu_bapa') === 0 ? ' selected' : '' }}>Ibu / Bapa</option>
-                                                            <option value="anak"{{ strcasecmp(old('relationship'), 'anak') === 0 ? ' selected' : '' }}>Anak</option>
-                                                            <option value="suami_isteri"{{ strcasecmp(old('relationship'), 'suami_isteri') === 0 ? ' selected' : '' }}>Suami / Isteri</option>
-                                                            <option value="datuk_nenek"{{ strcasecmp(old('relationship'), 'datuk_nenek') === 0 ? ' selected' : '' }}>Datuk / Nenek</option>
-                                                            <option value="bapa_saudara"{{ strcasecmp(old('relationship'), 'bapa_saudara') === 0 ? ' selected' : '' }}>Bapa Saudara</option>
-                                                            <option value="anak_saudara"{{ strcasecmp(old('relationship'), 'anak_saudara') === 0 ? ' selected' : '' }}>Anak Saudara</option>
-                                                        </select>
-                                                        @error('relationship')
-                                                            <div class="invalid-feedback">
-                                                                {{ $message }}
-                                                            </div>
-                                                        @enderror
-                                                    </div>
-                                                    @else
-                                                        <input type="hidden" name="relationship" value="">
-                                                    @endif
                                                 </div>
-
-                                                {{-- KOLUMN 2: Vesel --}}
                                                 <div class="col-lg-6">
                                                     <div class="mb-5">
                                                         <label for="vessel" class="form-label">Vesel Yang Terlibat</label>
-                                                        <div class="form-text mb-2" style="margin-top: 0px; color:red;">
-                                                            Sila pilih satu atau lebih vesel yang terlibat.
-                                                        </div>
-                                                        <select id="vessel" class="form-control select2bs4" name="vessel[]" multiple required>
+                                                        <select id="vessel" class="form-control select2bs4" name="vessel" required>
                                                             <option value="">Pilih Vesel</option>
+                                                            @foreach ($vessels as $vessel)
+                                                                <option value="{{ $vessel->id }}"{{ old('vessel') == $vessel->id ? ' selected' : '' }}>{{ $vessel->vessel_no }}</option>
+                                                            @endforeach
                                                         </select>
                                                         @error('vessel')
                                                             <div class="invalid-feedback">
                                                                 {{ $message }}
                                                             </div>
                                                         @enderror
-
-                                                        <script>
-                                                            const vesselsByOwner = @json(
-                                                                $vessels->groupBy('user_id')->map(function ($group) {
-                                                                    return $group->map(function ($v) {
-                                                                        return ['id' => $v->id, 'no' => $v->vessel_no];
-                                                                    });
-                                                                })
-                                                            );
-                                                        </script>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="mb-5">
+                                                        <label for="relationship" class="form-label">Hubungan Bersama Pemilik Vesel</label>
+                                                        <select id="relationship" class="form-control" name="relationship" required>
+                                                            <option value="ibu_bapa"{{ strcasecmp(old('relationship'), 'ibu_bapa') === 0 ? ' selected' : '' }}>Ibu Bapa</option>
+                                                            <option value="anak"{{ strcasecmp(old('relationship'), 'anak') === 0 ? ' selected' : '' }}>Anak</option>
+                                                        </select>
+                                                        @error('relationship')
+                                                            <div class="invalid-feedback">
+                                                                {{ $message }}
+                                                            </div>
+                                                        @enderror
                                                     </div>
                                                 </div>
                                             </div>
@@ -199,9 +160,9 @@
                                                     <hr class="mt-0 text-info" style="border-top: 2px solid;">
                                                 </div>
                                             </div>
-                                            <div class="row mb-5">
+                                            <div class="row mb-4">
                                                 <div class="col-lg-4">
-                                                    <label id="doc1-label" for="doc1" class="form-label">Surat Amanahraya (Pelantikan Pentadbir Pusaka / Keputusan Waris Pemilik) <span style="color: red;">*</span></label>
+                                                    <label for="doc1" class="form-label">Surat Amanahraya (Pelantikan Pentadbir Pusaka / Keputusan Waris Pemilik)</label>
                                                 </div>
                                                 <div class="col-lg-8">
                                                     <input id="doc1" type="file" class="form-control" name="doc1" required>
@@ -212,9 +173,9 @@
                                                     @enderror
                                                 </div>
                                             </div>
-                                            <div class="row mb-5">
+                                            <div class="row mb-4">
                                                 <div class="col-lg-4">
-                                                    <label id="doc2-label" for="doc2" class="form-label">Surat Majistret</label>
+                                                    <label for="doc2" class="form-label">Surat Majistret</label>
                                                 </div>
                                                 <div class="col-lg-8">
                                                     <input id="doc2" type="file" class="form-control" name="doc2" required>
@@ -225,12 +186,12 @@
                                                     @enderror
                                                 </div>
                                             </div>
-                                            <div class="row mb-5">
+                                            <div class="row mb-4">
                                                 <div class="col-lg-4">
-                                                    <label id="doc3-label" for="doc3" class="form-label">Surat (Jabatan Ketua Pengarah Tanah & Galian Persekutuan)</label>
+                                                    <label for="doc3" class="form-label">Surat (Jabatan Ketua Pengarah Tanah & Galian Persekutuan)</label>
                                                 </div>
                                                 <div class="col-lg-8">
-                                                    <input id="doc3" type="file" class="form-control" name="doc3">
+                                                    <input id="doc3" type="file" class="form-control" name="doc3" required>
                                                     @error('doc3')
                                                         <div class="invalid-feedback">
                                                             {{ $message }}
@@ -238,9 +199,9 @@
                                                     @enderror
                                                 </div>
                                             </div>
-                                            {{-- <div class="row mb-5">
+                                            <div class="row mb-4">
                                                 <div class="col-lg-4">
-                                                    <label id="doc4-label" for="doc4" class="form-label">Dokumen Sokongan</label>
+                                                    <label for="doc4" class="form-label">Dokumen Sokongan</label>
                                                 </div>
                                                 <div class="col-lg-8">
                                                     <input id="doc4" type="file" class="form-control" name="doc4" required>
@@ -250,12 +211,12 @@
                                                         </div>
                                                     @enderror
                                                 </div>
-                                            </div> --}}
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="card-footer">
                                         <div class="col-lg-12 text-lg-center mt-3 mt-lg-0">
-                                            <button type="submit" class="btn btn-success" onclick="return confirmSubmission()">Hantar</button>
+                                            <button type="submit" class="btn btn-success">Hantar</button>
                                         </div>
                                     </div>
                                 </div>
@@ -271,49 +232,4 @@
 @push('scripts')
     @include('inc.form_script')
     @include('inc.sweetalert')
-    <script>
-        
-        $(document).ready(function () {
-            $('#vessel_owner').on('change', function () {
-                const ownerId = $(this).val();
-                const $vesselSelect = $('#vessel');
-
-                // Clear and reset options
-                $vesselSelect.empty().append('<option value="">Pilih Vesel</option>');
-
-                // Populate relevant vessels
-                if (vesselsByOwner[ownerId]) {
-                    vesselsByOwner[ownerId].forEach(vessel => {
-                        $vesselSelect.append(`<option value="${vessel.id}">${vessel.no}</option>`);
-                    });
-                }
-
-                $vesselSelect.trigger('change'); // refresh select2
-                
-            });
-
-            userStatusChange('#user_status');
-            $('#user_status').on('change', function () {
-                userStatusChange(this);
-            });
-        });
-
-        function userStatusChange(ddl_user_status_id) {
-            var user_status = $(ddl_user_status_id).find('option:selected').val();
-            if (user_status == 'waris') {
-                $('#doc1-label').text('Sijil Faraid (Mahkamah Syariah)');
-                $('#doc2-label').text('Salinan Kad Pengenalan');
-                $('#doc3-label').text('Dokumen Sokongan');
-            } else if (user_status == 'pentadbir_harta') {
-                $('#doc1-label').text('Surat Pelantikan Pentadbir Harta (Mahkamah Majistret/Jabatan Ketua Pengarah Tanah & Galian Persekutuan/Amanahraya)');
-                $('#doc2-label').text('Salinan Kad Pengenalan');
-                $('#doc3-label').text('Dokumen Sokongan');
-            }
-        }
-    </script>
-    <script>
-        function confirmSubmission() {
-            return confirm("Hantar butiran profil?");
-        }
-    </script>
 @endpush

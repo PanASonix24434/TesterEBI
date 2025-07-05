@@ -44,16 +44,16 @@
         <tr>
             <td>
                 <!-- Email content here -->
-                <p style="margin-left:30px; margin-right:30px; margin-top:20px;">Assalamualaikum & Salam Sejahtera YBhg. Dato/Dr./Tuan/Puan,</p><br>
-                <p style="margin-left:30px; margin-right:30px;">Dengan segala hormatnya perkara di atas adalah dirujuk.</p><br>
-                <p style="margin-left:30px; margin-right:30px;">Adalah dimaklumkan bahawa anda telah berdaftar sebagai pentadbir harta / pewaris kepada pemilik vesel berikut:</p><br>
+                <p style="margin-left:30px; margin-right:30px; margin-top:20px;">Assalamualaikum & Salam Sejahtera YBhg. Dato/Dr./Tuan/Puan,</p>
+                <p style="margin-left:30px; margin-right:30px;">Dengan segala hormatnya perkara di atas adalah dirujuk.</p>
+                <p style="margin-left:30px; margin-right:30px;">Adalah dimaklumkan bahawa anda telah berdaftar sebagai pentadbir harta / pewaris kepada pemilik vesel berikut:</p>
                 <p style="margin-left:30px; margin-right:30px;">
                     Nama : <b>{{ $name }}</b><br/>
-                    No. Vesel : <b>{{ $vessel_no }}
+                    No Vessel : <b>{{ $vessel_no }}
                 </p>
                 <br/>
 
-                <p style="margin-left:30px; margin-right:30px;">Sekian, Terima Kasih.</p><br>
+                <p style="margin-left:30px; margin-right:30px;">Sekian, Terima Kasih.</p>
                 <p style="margin-left:30px; margin-right:30px;">Daripada,</p>
 				<br>
                 <p style="margin-left:30px; margin-right:30px;">

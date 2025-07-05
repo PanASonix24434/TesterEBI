@@ -13,14 +13,12 @@ class CmEquipment extends Model
 {
     use HasFactory, UuidKey, SoftDeletes, Sortable;
 
-
     /**
      * The "type" of the primary key ID.
      *
      * @var string
      */
     protected $keyType = 'string';
-    protected $primaryKey = 'id';
 
     /**
      * Indicates if the IDs are auto-incrementing.
@@ -35,15 +33,11 @@ class CmEquipment extends Model
      * @var array
      */
     protected $fillable = [
-        'vessel_id',
         'equipment_name',
         'equipment_type',   //1 = komersial, 2 = tradisi
-        'date_licensed',
         'fisherman_type',   //1 = marin, 2 = darat
-        'entity_id',
-        'quantity',
-        'amount',
-        'notes',
+        'entity_id',        // Kegunaan nelayan darat shj - Jabatan Perikanan Negeri
+        'amount',           // Kegunaan nelayan darat shj
         'is_active',    //1 = active, 0 = inactive
     ];
 
@@ -64,9 +58,4 @@ class CmEquipment extends Model
     protected $attributes = [
         'is_active' => true,
     ];
-
-    public function vessel()
-    {
-        return $this->belongsTo(Vessel::class, 'vessel_id', 'no_pendaftaran');
-    }
 }

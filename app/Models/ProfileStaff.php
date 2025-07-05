@@ -35,6 +35,7 @@ class ProfileStaff extends Model
         'icno',
         'email',
         'is_active',
+        'phone_no',
     ];
 
     /**

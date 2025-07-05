@@ -3,14 +3,11 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Session;
 use Auth;
 use Helper;
 
 use App\Models\Complaint;
 use App\Models\ComplaintLog;
-use App\Models\Entity;
-use App\Models\Kru\KruApplication;
 use App\Models\User;
 use App\Models\ProfileUsers;
 use App\Models\Role;
@@ -38,12 +35,10 @@ class HomeController extends Controller
     {
 
         if (Auth::user()->hasAccess('dashboard')) {
-            $this->checkVerificationModal(); // Only flashes 'show_success_modal' if eligible
-
             if (session()->has('success')) {
-                return redirect()->route('dashboard2')->with('success', session()->get('success'));
+                return redirect()->route('dashboard')->with('success', session()->get('success'));
             }
-            return redirect()->route('dashboard2');
+            return redirect()->route('dashboard');
         }
         elseif(Auth::user()->hasRole('PEMOHON LESEN VESEL (NELAYAN LAUT)') || Auth::user()->hasRole('PEMOHON LESEN VESEL (NELAYAN DARAT)')){
         
@@ -64,34 +59,6 @@ class HomeController extends Controller
         }
         
     }
-
-   public function checkVerificationModal()
-    {
-        $user = auth()->user()->load('roles', 'profile');
-        $profile = $user->profile;
-
-        if ($profile) {
-            if ($profile->verify_status == 1 && !$profile->verification_modal_shown) {
-                session()->flash('show_success_modal', true);
-                ProfileUsers::where('id', $profile->id)->update(['verification_modal_shown' => true]);
-            } elseif ($profile->verify_status == 0 && !$profile->verification_modal_shown) {
-                session()->flash('show_failed_modal', true);
-                ProfileUsers::where('id', $profile->id)->update(['verification_modal_shown' => true]);
-            }
-        }
-    }
-
-   public function markModalSeen(Request $request)
-    {
-        $user = auth()->user();
-
-        if ($user && $user->profile) {
-            ProfileUsers::where('id', $user->profile->id)->update(['verification_modal_shown' => true]);
-        }
-
-        return response()->json(['status' => 'ok']);
-    }
-
 
     /**
      * Show the application dashboard.
@@ -135,7 +102,7 @@ class HomeController extends Controller
         $complaintTotals = Complaint::whereNull('deleted_by')
         ->get();
 
-        return view('dashboard', [
+        return view('dashboard', [		
 			'user_roles_admin' => $user_roles_admin,
             'user_roles_aduan' => $user_roles_aduan,
             'apps' => 0,

@@ -20,13 +20,6 @@
                 </div>
                 <div>
                     <!-- row -->
-                     @if (session('sa_success'))
-                        <div class="alert alert-success alert-dismissible fade show" role="alert">
-                            {{ session('sa_success') }}
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                        </div>
-                    @endif
-
                     <div class="row">
                         <div class="col-12">
                             <div class="card">
@@ -38,11 +31,13 @@
                                                     <th style="width:1%;">Bil</th>
                                                     <th>Nama</th>
                                                     <th>No. Kad Pengenalan</th>
+                                                    <th class="text-nowrap">Alamat Semasa</th>
                                                     <th>No. Telefon</th>
                                                     <th>Alamat Emel</th>
                                                     {{-- <th>Nama Pemilik Vesel</th> --}}
                                                     <th>Status Pengguna</th>
                                                     <th class="dt-body-nowrap">Vesel Yang Terlibat</th>
+                                                    <th>Hubungan Bersama Pemilik Vesel</th>
                                                     <th>Status</th>
                                                     <th class="dt-body-nowrap">Tindakan</th>
                                                 </tr>
@@ -73,10 +68,12 @@
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false},
                     {data: 'name', name: 'name'},
                     {data: 'icno', name: 'icno'},
+                    {data: 'address', 'name': 'address'},
                     {data: 'phone', name: 'phone'},
                     {data: 'email', name: 'email'},
                     {data: 'status_pengguna', name: 'status_pengguna'},
-                    {data: 'no_vesel', name: 'no_vesel'},
+                    {data: 'vessel_no', name: 'vessels.vessel_no'},
+                    {data: 'hubungan', name: 'hubungan'},
                     {data: 'status', name: 'status'},
                     {data: 'action', name: 'action', orderable: false, searchable: false},
                 ]

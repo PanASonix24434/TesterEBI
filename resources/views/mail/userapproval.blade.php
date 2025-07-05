@@ -53,8 +53,8 @@
                 <p style="margin-left:30px; margin-right:30px;">3. Tarikh Lapor Diri : <b>{{ $start_date }}</b></p>
                 <p style="margin-left:30px; margin-right:30px;">4. Pejabat Bertugas : <b>{{ $entity_name }}</b></p>
                 <br/>
-                <!--<p style="margin-left:30px; margin-right:30px;">Sila klik link berikut untuk kemaskini kata laluan sebelum log masuk : <a href="elesen.koop.net.my/registerpassword/{{ $user_id }}/registerpassword">Kemaskini Kata Laluan</a></p>-->
-                <p style="margin-left:30px; margin-right:30px;">Sila klik link berikut untuk kemaskini kata laluan sebelum log masuk : <a href="10.19.119.137/elesen2/public/registerpassword/{{ $user_id }}/registerpassword">Kemaskini Kata Laluan</a></p>
+                {{--<p style="margin-left:30px; margin-right:30px;">Sila klik link berikut untuk kemaskini kata laluan sebelum log masuk : <a href="elesen.koop.net.my/registerpassword/{{ $user_id }}/registerpassword">Kemaskini Kata Laluan</a></p>--}}
+                <!--<p style="margin-left:30px; margin-right:30px;">Sila klik link berikut untuk kemaskini kata laluan sebelum log masuk : <a href="10.19.119.137/registerpassword/{{ $user_id }}/registerpassword">Kemaskini Kata Laluan</a></p>-->
 
 
                 <p style="margin-left:30px; margin-right:30px;">Sekian, Terima Kasih.</p>

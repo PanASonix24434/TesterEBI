@@ -89,16 +89,16 @@ class AuthenticatedSessionController extends Controller
         //->where('end_date', '>=', $todayDate)
         ->whereDate('start_date', '<=', Carbon::now())
         ->whereDate('end_date', '>=', Carbon::now())
-        ->orderBy('start_date', 'DESC');
+        ->orderBy('start_date', 'DESC')
         //->take(5)
-        // ->get();
+        ->get();
 
         //dd(count($annTexts));
-    
+        //dd($todayDate);
 
         return view('welcome',[
-            // 'annTexts' => $annTexts,
-            // 'annTextsCount' => count($annTexts),
+            'annTexts' => $annTexts,
+            'annTextsCount' => count($annTexts),
         ]);
     }
 }

@@ -31,7 +31,7 @@
 
         @stack('styles')
 
-        <title>Sistem e-Lesen 2.0</title>
+        <title>Sistem eLesen 2.0</title>
 
     </head>
     <body>

@@ -3,9 +3,7 @@
     <div class="navbar-vertical navbar nav-dashboard">
         <div class="h-100" data-simplebar>
             <a style="padding-left:50px;" href="{{ route('dashboard') }}">
-                <!--<img src="{{ asset('assets/images/dof_logo.jpg') }}" height="70" width="140" alt="Logo" />-->
-		<img src="{{ asset('images/dof_logo.jpg') }}" alt="DOF Logo" height="70" width="120">
-
+                <!--<img src="{{ asset('assets/images/brand/logo/logo1.png') }}" height="80" width="140" alt="Logo" />-->
             </a>
 
             <!-- Menu -->
