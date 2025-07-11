@@ -60,7 +60,9 @@
               });
 
               //Initialize Select2 Elements
-              $('select').select2();
+            //   $('select').select2();
+                $('select:not(.notSelect2)').select2(); //Prevent select elements with the notSelect2 class from being select2rized
+
           
               //Initialize Select2 Elements
               $('.select2bs4').select2({
