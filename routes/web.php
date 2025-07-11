@@ -24,6 +24,7 @@ use App\Http\Controllers\PptpuController;
 use App\Http\Controllers\PublicController;
 
 use App\Http\Controllers\Landing\TicketController as LandingTicketController;
+<<<<<<< HEAD
 use App\Models\Application;
 use App\Models\ESH\ApplicationElaunSaraHidup_ND;
 use App\Http\Controllers\SubsistenceAllowancePayment\SubPayApprovalStateController;
@@ -60,7 +61,7 @@ use App\Http\Controllers\VeselZonAB\BDN\pemohon;
 
 //MyIdentity
 use App\Http\Controllers\MyIdentity\MyIdentityController;
-
+use App\Http\Controllers\SampanApplicationController;
 
 /*
 |--------------------------------------------------------------------------
@@ -4045,3 +4046,12 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 
 	require __DIR__.'/PP_GK_01.php';
 
+	//Permohonan Sampan 
+	Route::group(['prefix' => 'permohonan-sampan', 'as' => 'permohonan-sampan.'], function () {
+		Route::get('/borang-permohonan', [SampanApplicationController::class, 'application_form'])->name('pemohon.application_form.view');
+		Route::get('/akujanji', [SampanApplicationController::class, 'letter_of_undertaking'])->name('pemohon.letter_of_undertaking.view');
+
+		Route::get('/semak-dokumen', [SampanApplicationController::class, 'review_comment'])->name('fad.review_comment.view');
+		Route::get('/borang-lpi', [SampanApplicationController::class, 'lpi_form'])->name('fad.lpi_form.view');
+	
+	});
