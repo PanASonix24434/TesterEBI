@@ -3,128 +3,76 @@
 @section('content')
 <style>
   .bg-primary {
-    background-color: #3C2387 !important;
-  }
-  .nav-tabs .nav-link.active {
-    background-color: #3C2387;
-    color: white;
+    background-color: #0d6efd !important;
   }
 </style>
 
-<div id="app-content">
-  <div class="app-content-area">
-    <div class="container-fluid">
-      <div class="row">
-        <div class="col-12">
-
-          <!-- Main Card -->
-          <div class="card shadow mb-4">
-            <div class="card-header bg-primary text-white text-center">
-              <h3 class="mb-0 text-white">Semakan Dokumen dan Ulasan</h3>
+<div class="container my-5 pt-10">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-12">
+      
+      <!-- Card 1: Borang Maklumat Semakan Dokumen dan Ulasan -->
+      <div class="card shadow mb-4">
+        <div class="card-header bg-primary text-white text-center">
+        <h3 class="mb-0 text-white">Borang Maklumat Semakan Dokumen dan Ulasan</h3>
+        </div>
+        <div class="card-body">
+          <div class="row mb-3">
+            <div class="col-md-6 mb-3">
+              <label for="no_fail_ga" class="form-label">Nombor Fail General Arrangement (GA)</label>
+              <input type="text" class="form-control" id="no_fail_ga" name="no_fail_ga" value="123456" readonly>
             </div>
-            <div class="card-body">
-
-              @include('app.partial.basicInfo', ['application' => $application])
-
-              <!--Tabs-->
-              <div class="mb-3">
-                <ul class="nav nav-tabs" id="myTab" role="tablist">
-                  <li class="nav-item">
-                    <a class="nav-link active" id="pemohon-tab" data-bs-toggle="tab" href="#pemohon" role="tab"
-                      aria-controls="pemohon" aria-selected="true">Pemohon</a>
-                  </li>
-
-                  <li class="nav-item">
-                    <a class="nav-link" id="vesel-tab" data-bs-toggle="tab" href="#vesel" role="tab"
-                      aria-controls="vesel" aria-selected="false">Vesel</a>
-                  </li>
-
-                  <li class="nav-item">
-                    <a class="nav-link" id="permohonan-tab" data-bs-toggle="tab" href="#permohonan" role="tab"
-                      aria-controls="permohonan" aria-selected="false">Permohonan</a>
-                  </li>
-
-                  <li class="nav-item">
-                    <a class="nav-link" id="dokumen-tab" data-bs-toggle="tab" href="#dokumen" role="tab"
-                      aria-controls="dokumen" aria-selected="false">Dokumen</a>
-                  </li>
-
-                  <li class="nav-item">
-                    <a class="nav-link" id="kesalahan-tab" data-bs-toggle="tab" href="#kesalahan" role="tab"
-                      aria-controls="kesalahan" aria-selected="false">Rekod Kesalahan</a>
-                  </li>
-
-                  <li class="nav-item">
-                    <a class="nav-link" id="lpi-tab" data-bs-toggle="tab" href="#lpi" role="tab" aria-controls="lpi"
-                      aria-selected="false">Laporan LPI</a>
-                  </li>
-
-                  <li class="nav-item">
-                    <a class="nav-link" id="laporanKejuruteraan-tab" data-bs-toggle="tab" href="#laporanKejuruteraan"
-                      role="tab" aria-controls="laporanKejuruteraan" aria-selected="false">Laporan Kejuruteraan</a>
-                  </li>
-
-                  <li class="nav-item">
-                    <a class="nav-link" id="status-tab" data-bs-toggle="tab" href="#status" role="tab"
-                      aria-controls="status" aria-selected="false">Status Permohonan</a>
-                  </li>
-
-                  <li class="nav-item">
-                    <a class="nav-link" id="tindakan-tab" data-bs-toggle="tab" href="#tindakan" role="tab"
-                      aria-controls="tindakan" aria-selected="false">Tindakan</a>
-                  </li>
-                </ul>
-
-                <div class="tab-content p-4 border border-top-0" id="myTabContent">
-                  <div class="tab-pane fade show active" id="pemohon" role="tabpanel" aria-labelledby="pemohon-tab">
-                    @include('app.partial.tab.pemilik.skrin_1', ['application' => $application])
-                  </div>
-
-                  <div class="tab-pane fade" id="vesel" role="tabpanel" aria-labelledby="vesel-tab">
-                    @include('app.partial.tab.vesel.skrin_1', ['application' => $application])
-                  </div>
-
-                  <div class="tab-pane fade" id="permohonan" role="tabpanel" aria-labelledby="permohonan-tab">
-                    @include('app.partial.tab.permohonan.skrin_1', ['application' => $application])
-                  </div>
-
-                  <div class="tab-pane fade" id="dokumen" role="tabpanel" aria-labelledby="dokumen-tab">
-                    @include('app.partial.tab.dokumen.skrin_1', ['application' => $application])
-                  </div>
-
-                  <div class="tab-pane fade" id="kesalahan" role="tabpanel" aria-labelledby="kesalahan-tab">
-                    @include('app.partial.tab.rekodKesalahan.skrin_1', ['application' => $application])
-                  </div>
-
-                  <div class="tab-pane fade" id="lpi" role="tabpanel" aria-labelledby="lpi-tab">
-                    @include('app.partial.tab.rekodLPI.skrin_1', ['application' => $application])
-                  </div>
-
-                  <div class="tab-pane fade" id="laporanKejuruteraan" role="tabpanel"
-                    aria-labelledby="laporanKejuruteraan-tab">
-                    @include('app.partial.tab.rekodGA.skrin_1', ['application' => $application])
-                  </div>
-
-                  <div class="tab-pane fade" id="status" role="tabpanel" aria-labelledby="status-tab">
-                    @include('app.partial.tab.statusPermohonan.skrin_1', ['application' => $application])
-                  </div>
-
-                  <div class="tab-pane fade" id="tindakan" role="tabpanel" aria-labelledby="tindakan-tab">
-                    @include('app.partial.tab.tindakan.skrin_1', ['application' => $application])
-                  </div>
-                </div>
-              </div>
-
+            <div class="col-md-6 mb-3">
+              <label for="ship_surveyor" class="form-label">Ship Surveyor yang dilantik</label>
+              <input type="text" class="form-control" id="ship_surveyor" name="ship_surveyor" value="Encik Ahmad Bin Ali" readonly>
             </div>
           </div>
-
+          <div class="row mb-3">
+            <div class="col-md-6 mb-3">
+              <label for="surat_tempahan" class="form-label">Surat Tempahan Shipyard</label>
+              <input type="text" class="form-control" id="surat_tempahan" name="surat_tempahan" value="Surat Tempahan #001" readonly>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="cadangan_shipyard" class="form-label">Cadangan Shipyard / Ship Builder</label>
+              <input type="text" class="form-control" id="cadangan_shipyard" name="cadangan_shipyard" value="ABC Ship Builders Sdn Bhd" readonly>
+            </div>
+          </div>
         </div>
       </div>
+
+      <!-- Card 2: Ulasan Pengawai -->
+      <div class="card shadow mb-4">
+        <div class="card-header bg-primary text-white text-center">
+        <h3 class="mb-0 text-white">Ulasan Pengawai</h3>
+        </div>
+        <div class="card-body">
+          <form method="POST" action="#">
+            @csrf
+            <div class="mb-3">
+              <!-- <label class="form-label d-block">Status</label> -->
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="status" id="lengkap" value="Lengkap" required>
+                <label class="form-check-label" for="lengkap">Lengkap</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="status" id="tidak_lengkap" value="Tidak Lengkap">
+                <label class="form-check-label" for="tidak_lengkap">Tidak Lengkap</label>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="ulasan" class="form-label">Ulasan</label>
+              <textarea class="form-control" id="ulasan" name="ulasan" rows="4" placeholder="Ulasan"></textarea>
+            </div>
+
+            <div class="text-center">
+              <button type="submit" class="btn btn-primary">Hantar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
     </div>
   </div>
 </div>
 @endsection
-
-@push('scripts')
-    @include('inc.sweetalert')
-@endpush
