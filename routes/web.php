@@ -9,6 +9,7 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\CfgLicenseController;
 
 use App\Http\Controllers\Landing\TicketController as LandingTicketController;
+use App\Http\Controllers\SampanApplicationController;
 
 /*
 |--------------------------------------------------------------------------
@@ -352,4 +353,14 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 		return response()->json($district);		
 	})->name('getDistrict');
 
+
+	//Permohonan Sampan 
+	Route::group(['prefix' => 'permohonan-sampan', 'as' => 'permohonan-sampan.'], function () {
+		Route::get('/borang-permohonan', [SampanApplicationController::class, 'application_form'])->name('pemohon.application_form.view');
+		Route::get('/akujanji', [SampanApplicationController::class, 'letter_of_undertaking'])->name('pemohon.letter_of_undertaking.view');
+
+		Route::get('/semak-dokumen', [SampanApplicationController::class, 'review_comment'])->name('fad.review_comment.view');
+		Route::get('/borang-lpi', [SampanApplicationController::class, 'lpi_form'])->name('fad.lpi_form.view');
+	
+	});
 });
