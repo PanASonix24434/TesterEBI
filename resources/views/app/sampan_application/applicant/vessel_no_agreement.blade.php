@@ -6,10 +6,11 @@
     background-color: #0d6efd !important;
   }
 </style>
-
-<div class="container my-5 pt-10 text-center">
-  <div class="row justify-content-center">
-    <div class="col-12 col-md-12">
+<div id="app-content">
+  <div class="app-content-area">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-12">
       <div class="card shadow mb-4">
         <div class="card-header bg-primary text-center">
           <h3 class="mb-0 text-white">Persetujuan Nombor Vesel</h3>
@@ -54,6 +55,7 @@
       </div>
     </div>
   </div>
+
 </div>
 
 <script>
