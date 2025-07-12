@@ -4058,7 +4058,10 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 		Route::get('/borang-lpi', [SampanApplicationController::class, 'lpi_form'])->name('fad.lpi_form.view');
 		
 		//kdp
-		Route::get('/semakan-sokongan', [SampanApplicationController::class, 'review_support'])->name('kdp.semakan-sokongan.view');
+		Route::get('/semakan-sokongan', [SampanApplicationController::class, 'review_support'])->name('kdp.semakan_sokongan.view');
 
+		//ppn 		
+		Route::get('/surat-keputusan', [SampanApplicationController::class, 'generate_decision_letter'])->name('ppn.jana_surat_keputusan.view');
+		
 
 	});
