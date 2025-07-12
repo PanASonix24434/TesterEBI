@@ -49,9 +49,11 @@
   }
 </style>
 
-<div class="container my-5 pt-10 text-center">
-  <div class="row justify-content-center">
-    <div class="col-12 col-md-12">
+<div id="app-content">
+  <div class="app-content-area">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-12">
       <div class="card shadow mb-4">
         <div class="card-header tab-header bg-primary">
           <ul class="nav nav-tabs" id="myTab" role="tablist">
@@ -1026,6 +1028,7 @@
     </div>
   </div>
 </div>
+</div></div>
 
 <script>
   function nextTab(tabId) {
