@@ -29,6 +29,11 @@ class SampanApplicationController extends Controller
             'brands' => $brands
         ]);
     }
+
+    public function review_support()
+    {
+        return view('app.sampan_application.staff.kdp.review_support');
+    }
     
 
 
