@@ -4301,4 +4301,7 @@ Route::get('/approval-letter', function () {
     return view('app.boat.letter.approval-letter');
 })->name('approval.letter.show');
 
+//ppn 		
+Route::get('/surat-keputusan', [SampanApplicationController::class, 'generate_decision_letter'])->name('ppn.jana_surat_keputusan.view');
+
 require __DIR__.'/PP_GK_01.php';
