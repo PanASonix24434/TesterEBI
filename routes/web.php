@@ -3952,4 +3952,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
     require __DIR__.'/PP_GE_01.php';
 
 
+		//ppn 		
+		Route::get('/surat-keputusan', [SampanApplicationController::class, 'generate_decision_letter'])->name('ppn.jana_surat_keputusan.view');
+		
 
