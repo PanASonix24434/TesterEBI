@@ -4048,10 +4048,16 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 
 	//Permohonan Sampan 
 	Route::group(['prefix' => 'permohonan-sampan', 'as' => 'permohonan-sampan.'], function () {
+		//Pemohon
 		Route::get('/borang-permohonan', [SampanApplicationController::class, 'application_form'])->name('pemohon.application_form.view');
 		Route::get('/akujanji', [SampanApplicationController::class, 'letter_of_undertaking'])->name('pemohon.letter_of_undertaking.view');
 
+		//fad
 		Route::get('/semak-dokumen', [SampanApplicationController::class, 'review_comment'])->name('fad.review_comment.view');
 		Route::get('/borang-lpi', [SampanApplicationController::class, 'lpi_form'])->name('fad.lpi_form.view');
-	
+		
+		//kdp
+		Route::get('/semakan-sokongan', [SampanApplicationController::class, 'review_support'])->name('kdp.semakan-sokongan.view');
+
+
 	});
