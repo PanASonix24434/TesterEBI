@@ -34,6 +34,14 @@ class SampanApplicationController extends Controller
     {
         return view('app.sampan_application.staff.kdp.review_support');
     }
+
+    public function vessel_no_agreement()
+    {
+        $veselNo = "EgNo123";
+        return view('app.sampan_application.applicant.vessel_no_agreement', [
+            'veselNo' => $veselNo
+        ]);
+    }
     
 
 

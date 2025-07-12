@@ -4051,6 +4051,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 		//Pemohon
 		Route::get('/borang-permohonan', [SampanApplicationController::class, 'application_form'])->name('pemohon.application_form.view');
 		Route::get('/akujanji', [SampanApplicationController::class, 'letter_of_undertaking'])->name('pemohon.letter_of_undertaking.view');
+		Route::get('/persetujuan_nombor_vesel', [SampanApplicationController::class, 'vessel_no_agreement'])->name('pemohon.vessel_no_agreement.view');
 
 		//fad
 		Route::get('/semak-dokumen', [SampanApplicationController::class, 'review_comment'])->name('fad.review_comment.view');
