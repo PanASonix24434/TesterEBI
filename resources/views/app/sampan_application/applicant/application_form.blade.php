@@ -46,7 +46,7 @@
             </div>
 
             <div class="card-body">
-              <form method="POST" action="{{ route('permohonan-sampan.pemohon.application_form.store')}}" enctype="multipart/form-data">
+              <form method="POST" action="{{ route('sampan-application.pemohon.application_form.store')}}" enctype="multipart/form-data">
                 @csrf
 
                 <!-- Tabs content -->
