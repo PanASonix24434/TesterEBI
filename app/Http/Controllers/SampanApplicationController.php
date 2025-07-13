@@ -97,6 +97,28 @@ class SampanApplicationController extends Controller
     {    
         return view('app.sampan_application.staff.fad.payment_receipt_no');
     }
+
+    public function payment_verification()
+    {
+        // Declare and initialize dummy values
+        $paymentReceiptNo = "eg12345";
+    
+        // You can process them here if needed
+        // Example: $namaPemilik = strtoupper($namaPemilik);
+    
+        // Return the view with compact variables
+        return view('app.sampan_application.staff.kdp.payment_verification', compact('paymentReceiptNo'));
+    }
+
+    public function card_print()
+    {
+        // Declare and initialize dummy values
+        $nomborPin = "12345";
+        $permohonanId = "AV12313213";
+    
+        // Return the view with compact variables
+        return view('app.sampan_application.staff.kdp.card_print', compact('nomborPin','permohonanId'));
+    }
 }
     
     
