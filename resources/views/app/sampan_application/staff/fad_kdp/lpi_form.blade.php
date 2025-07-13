@@ -82,16 +82,15 @@
         </div>
 
         <div class="card-body text-start">
-          <form method="POST" action="{{ route('sampan-application.fad_kdp.lpi_form.store') }}" enctype="multipart/form-data" id="vesselForm">
+          <form method="POST" action="#" enctype="multipart/form-data" id="vesselForm">
             @csrf
-            <input type="hidden" name="application_id" value="{{ $application->id }}">
             <div class="tab-content">
               <!-- Tab 1: Maklumat Pemilik -->
               <div class="tab-pane fade show active" id="pemilik" role="tabpanel">
                 <div class="row mb-3">
                   <div class="col-md-6 mb-3">
                     <label for="no_pendaftaran_vesel" class="form-label">No. Pendaftaran Vesel</label>
-                    <input type="text" class="form-control" id="no_pendaftaran_vesel" name="no_pendaftaran_vesel" value="{{ $application->generated_vessel_no ?? '-' }}" readonly>
+                    <input type="text" class="form-control" id="no_pendaftaran_vesel" name="no_pendaftaran_vesel" value="{{ $no_pendaftaran_vesel ?? '' }}" readonly>
                   </div>
                   <div class="col-md-6 mb-3">
                     <label for="pangkalan" class="form-label">Pangkalan</label>
@@ -1079,6 +1078,3 @@
   document.addEventListener('DOMContentLoaded', loadTabData);
 </script>
 @endsection
-@push('scripts')
-    @include('inc.sweetalert')
-@endpush
