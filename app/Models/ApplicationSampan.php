@@ -18,8 +18,6 @@ class ApplicationSampan extends Model
     public $incrementing = false;
 
     protected $fillable = [
-        'applicant_id',
-
         // Tab "Bina Baru"
         'resit_pembelian_enjin',
         'resit_pembelian_bot',
@@ -48,53 +46,5 @@ class ApplicationSampan extends Model
         'tangki_minyak_liter',
         'generator_kk',
         'generator_kw',
-
-        // FAD
-        'fad_approval',
-        'fad_comment',
-
-        // Added for LPI form & status
-        'status',
-        'lpi_date',
-        'updated_by',
     ];
-
-    public function paymentReceiptItems()
-    {
-        return $this->hasMany(ApplicationSampanPaymentReceiptItem::class, 'application_id');
-    }
-
-    public function applicant()
-    {
-        return $this->belongsTo(User::class, 'created_by');
-    }
-
-    public function assignedFad()
-    {
-        return $this->belongsTo(User::class, 'assigned_fad_id');
-    }
-
-
-    // public function allLpiReports() //return all
-    // {
-    //     return $this->hasMany(LPIReport::class);
-    // }
-    
-    public function lpiReport() //return latest
-    {
-        return $this->hasOne(ApplicationSampanLpi::class, 'application_id');
-    }
-
-    public function logs()
-    {
-        return $this->hasMany(ApplicationSampanLog::class, 'application_id');
-    }
-
-    // public function latestLog()
-    // {
-    //     return $this->hasOne(ApplicationSampanLog::class, 'application_id')->latestOfMany();
-    // }
-
-
-
 }
