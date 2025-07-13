@@ -7,7 +7,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use App\Models\ApplicationSampan;
 use Illuminate\Support\Str;
-use App\Enums\SampanApplication\Status;
 use Illuminate\Support\Facades\Log;
 
 class SampanApplicationController extends Controller
@@ -129,45 +128,43 @@ class SampanApplicationController extends Controller
         $application->surat_tempahan = 'Surat Tempahan #001';
         $application->cadangan_shipyard = 'ABC Ship Builders Sdn Bhd';
 
-        return view('app.sampan_application.staff.fad.review_comment_document', compact('application'));
+        return view('app.sampan_application.staff.fad.review_comment_document', [
+            'application' => $application
+        ]);
     }
 
     public function store_review_comment(Request $request)
     {
         $request->validate([
             'application_id' => 'required|exists:application_sampans,id',
-            'fad_approval' => 'required|in:0,1',
-            'fad_comment' => 'nullable|string',
+            'fad_approval'   => 'required|in:0,1', //0 = not approved, 1 = approved
+            'fad_comment'    => 'nullable|string',
         ]);
-
+    
         DB::beginTransaction();
         try {
             $application = ApplicationSampan::findOrFail($request->application_id);
-
-            if ($request->fad_approval == 1) {
-                $application->fad_approval = Status::DISOKONG;
-            } else {
-                $application->fad_approval = Status::TIDAK_DISOKONG;
-            }
+    
+            $application->fad_approval = $request->fad_approval; // 
             $application->fad_comment = $request->fad_comment ?? null;
-
             $application->updated_by = $request->user()->id ?? null;
-
+    
             $application->save();
-
+    
             DB::commit();
             return redirect()->back()->with('alert', 'Semakan dan ulasan berjaya disimpan!');
         } catch (\Exception $e) {
             DB::rollBack();
-            Log::error('Failed to store sampan application fad review comment.', [
+            Log::error('Failed to store sampan application FAD review comment.', [
                 'error_message' => $e->getMessage(),
                 'stack_trace' => $e->getTraceAsString(),
                 'request_data' => $request->all(),
                 'user_id' => $request->user()->id ?? null,
             ]);
-            return redirect()->back()->with('t_error', 'Error: '.$e->getMessage());
+            return redirect()->back()->with('t_error', 'Error: ' . $e->getMessage());
         }
     }
+    
 
     public function letter_of_undertaking(Request $request)
     {
