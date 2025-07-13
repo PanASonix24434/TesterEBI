@@ -25,7 +25,7 @@ class SampanApplicationController extends Controller
     {
         $brands = ['Yanmar', 'Suzuki', 'Honda', 'Tohatsu', 'Mercury']; // Example array
     
-        return view('app.sampan_application.staff.fad.lpi_form', [
+        return view('app.sampan_application.staff.fad_kdp.lpi_form', [
             'brands' => $brands
         ]);
     }

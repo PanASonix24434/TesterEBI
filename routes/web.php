@@ -363,8 +363,10 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 
 		//fad
 		Route::get('/semak-dokumen', [SampanApplicationController::class, 'review_comment'])->name('fad.review_comment.view');
-		Route::get('/borang-lpi', [SampanApplicationController::class, 'lpi_form'])->name('fad.lpi_form.view');
 		Route::get('/resit-bayaran', [SampanApplicationController::class, 'payment_receipt_no'])->name('fad.payment_receipt_no.view');
+
+		//fad or kdp
+		Route::get('/borang-lpi', [SampanApplicationController::class, 'lpi_form'])->name('fad_kdp.lpi_form.view');
 		
 		//kdp
 		Route::get('/semakan-sokongan', [SampanApplicationController::class, 'review_support'])->name('kdp.review_support.view');
