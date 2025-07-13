@@ -7,10 +7,11 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use App\Models\ApplicationSampan;
 use Illuminate\Support\Str;
+use App\Enums\SampanApplication\Status;
+use Illuminate\Support\Facades\Log;
 
 class SampanApplicationController extends Controller
 {
-    //
     public function application_form()
     {
         return view('app.sampan_application.applicant.application_form');
@@ -18,7 +19,6 @@ class SampanApplicationController extends Controller
 
     public function store_application_form(Request $request)
     {
-        // Determine which tab is active based on which required fields are present
         $isBaru = $request->hasFile('resit_pembelian_enjin') && $request->hasFile('resit_pembelian_bot');
         $isTerpakai = $request->hasFile('dokumen_jual_beli');
 
@@ -26,7 +26,6 @@ class SampanApplicationController extends Controller
             return redirect()->back()->with('t_error', 'Sila pilih salah satu tab dan isikan medan yang diperlukan.');
         }
 
-        // Validate based on selected tab
         $rules = [];
         if ($isBaru) {
             $rules = [
@@ -41,7 +40,6 @@ class SampanApplicationController extends Controller
             ];
         }
 
-        // Common optional fields
         $rules = array_merge($rules, [
             'panjang' => 'nullable|string',
             'lebar' => 'nullable|string',
@@ -90,7 +88,6 @@ class SampanApplicationController extends Controller
                 $app->nombor_vesel_terpakai = $validated['nombor_vesel_terpakai'];
             }
 
-            // Common fields
             $app->panjang = $validated['panjang'] ?? null;
             $app->lebar = $validated['lebar'] ?? null;
             $app->dalam = $validated['dalam'] ?? null;
@@ -122,53 +119,112 @@ class SampanApplicationController extends Controller
         }
     }
 
-    public function review_comment()
+    public function review_comment(Request $request)
     {
-        return view('app.sampan_application.staff.fad.review_comment_document');
+        $application = ApplicationSampan::findOrFail($request->query('id'));
+
+        // Dummy fallback
+        $application->no_fail_ga = 'GA123456';
+        $application->ship_surveyor = 'Encik Ahmad Bin Ali';
+        $application->surat_tempahan = 'Surat Tempahan #001';
+        $application->cadangan_shipyard = 'ABC Ship Builders Sdn Bhd';
+
+        return view('app.sampan_application.staff.fad.review_comment_document', compact('application'));
     }
 
-    public function letter_of_undertaking(){
-        return view('app.sampan_application.applicant.letter_of_undertaking');
-    }
-
-    public function lpi_form()
+    public function store_review_comment(Request $request)
     {
-        $brands = ['Yanmar', 'Suzuki', 'Honda', 'Tohatsu', 'Mercury']; // Example array
-    
-        return view('app.sampan_application.staff.fad_kdp.lpi_form', [
-            'brands' => $brands
+        $request->validate([
+            'application_id' => 'required|exists:application_sampans,id',
+            'fad_approval' => 'required|in:0,1',
+            'fad_comment' => 'nullable|string',
         ]);
+
+        DB::beginTransaction();
+        try {
+            $application = ApplicationSampan::findOrFail($request->application_id);
+
+            if ($request->fad_approval == 1) {
+                $application->fad_approval = Status::DISOKONG;
+            } else {
+                $application->fad_approval = Status::TIDAK_DISOKONG;
+            }
+            $application->fad_comment = $request->fad_comment ?? null;
+
+            $application->updated_by = $request->user()->id ?? null;
+
+            $application->save();
+
+            DB::commit();
+            return redirect()->back()->with('alert', 'Semakan dan ulasan berjaya disimpan!');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error('Failed to store sampan application fad review comment.', [
+                'error_message' => $e->getMessage(),
+                'stack_trace' => $e->getTraceAsString(),
+                'request_data' => $request->all(),
+                'user_id' => $request->user()->id ?? null,
+            ]);
+            return redirect()->back()->with('t_error', 'Error: '.$e->getMessage());
+        }
     }
 
-    public function review_support()
+    public function letter_of_undertaking(Request $request)
     {
-        return view('app.sampan_application.staff.kdp.review_support');
+        $application = ApplicationSampan::findOrFail($request->query('id'));
+        return view('app.sampan_application.applicant.letter_of_undertaking', compact('application'));
     }
 
-    public function vessel_no_agreement()
+    public function store_letter_of_undertaking(Request $request)
     {
-        $veselNo = "EgNo123";
-        return view('app.sampan_application.applicant.vessel_no_agreement', [
-            'veselNo' => $veselNo
+        $request->validate([
+            'akuan' => 'accepted',
         ]);
+
+        $id = $request->query('id');
+
+        $application = ApplicationSampan::findOrFail($id);
+
+        $application->applicant_request_lpi = 1;
+        $application->updated_by = $request->user()->id ?? null;
+
+        $application->save();
+
+        return redirect()->back()->with('alert', 'Akujanji berjaya dihantar!');
     }
 
-    public function generate_decision_letter()
+    public function lpi_form(Request $request)
     {
-        // Declare and initialize dummy values
+        $application = ApplicationSampan::findOrFail($request->query('id'));
+        $brands = ['Yanmar', 'Suzuki', 'Honda', 'Tohatsu', 'Mercury'];
+        return view('app.sampan_application.staff.fad_kdp.lpi_form', compact('application', 'brands'));
+    }
+
+    public function review_support(Request $request)
+    {
+        $application = ApplicationSampan::findOrFail($request->query('id'));
+        return view('app.sampan_application.staff.kdp.review_support', compact('application'));
+    }
+
+    public function vessel_no_agreement(Request $request)
+    {
+        $application = ApplicationSampan::findOrFail($request->query('id'));
+        $veselNo = 'EgNo123'; // fallback
+        return view('app.sampan_application.applicant.vessel_no_agreement', compact('application', 'veselNo'));
+    }
+
+    public function generate_decision_letter(Request $request)
+    {
+        $application = ApplicationSampan::findOrFail($request->query('id'));
         $namaPemilik = 'Ali Bin Abu';
         $noKp = '900101-14-5678';
         $namaPermohonan = 'Permohonan Lesen Sampan';
         $noRujukan = 'RUJ123456';
         $tarikhPermohonan = \Carbon\Carbon::now();
-
         $noPendaftaran = 'VES1234';
-    
-        // You can process them here if needed
-        // Example: $namaPemilik = strtoupper($namaPemilik);
-    
-        // Return the view with compact variables
+
         return view('app.sampan_application.staff.ppn.decision_letter', compact(
+            'application',
             'namaPemilik',
             'noKp',
             'namaPermohonan',
@@ -177,23 +233,19 @@ class SampanApplicationController extends Controller
             'noPendaftaran'
         ));
     }
-    
-    public function ssd_number()
+
+    public function ssd_number(Request $request)
     {
-        // Declare and initialize dummy values
+        $application = ApplicationSampan::findOrFail($request->query('id'));
         $namaPemilik = 'Ali Bin Abu';
         $noKp = '900101-14-5678';
         $namaPermohonan = 'Permohonan Lesen Sampan';
         $noRujukan = 'RUJ123456';
         $tarikhPermohonan = \Carbon\Carbon::now();
-
         $noPendaftaran = 'VES1234';
-    
-        // You can process them here if needed
-        // Example: $namaPemilik = strtoupper($namaPemilik);
-    
-        // Return the view with compact variables
+
         return view('app.sampan_application.staff.kdp.ssd_number', compact(
+            'application',
             'namaPemilik',
             'noKp',
             'namaPermohonan',
@@ -203,42 +255,30 @@ class SampanApplicationController extends Controller
         ));
     }
 
-    public function payment_receipt_no()
-    {    
-        return view('app.sampan_application.staff.fad.payment_receipt_no');
+    public function payment_receipt_no(Request $request)
+    {
+        $application = ApplicationSampan::findOrFail($request->query('id'));
+        return view('app.sampan_application.staff.fad.payment_receipt_no', compact('application'));
     }
 
-    public function payment_verification()
+    public function payment_verification(Request $request)
     {
-        // Declare and initialize dummy values
-        $paymentReceiptNo = "eg12345";
-    
-        // You can process them here if needed
-        // Example: $namaPemilik = strtoupper($namaPemilik);
-    
-        // Return the view with compact variables
-        return view('app.sampan_application.staff.kdp.payment_verification', compact('paymentReceiptNo'));
+        $application = ApplicationSampan::findOrFail($request->query('id'));
+        $paymentReceiptNo = 'eg12345';
+        return view('app.sampan_application.staff.kdp.payment_verification', compact('application', 'paymentReceiptNo'));
     }
 
-    public function card_print()
+    public function card_print(Request $request)
     {
-        // Declare and initialize dummy values
-        $nomborPin = "12345";
-        $permohonanId = "AV12313213";
-    
-        // Return the view with compact variables
-        return view('app.sampan_application.staff.kdp.card_print', compact('nomborPin','permohonanId'));
+        $application = ApplicationSampan::findOrFail($request->query('id'));
+        $nomborPin = '12345';
+        $permohonanId = $application->id ?? 'AV12313213';
+        return view('app.sampan_application.staff.kdp.card_print', compact('application', 'nomborPin', 'permohonanId'));
     }
 
     public function application_list()
     {
         $applications = ApplicationSampan::orderBy('created_at', 'desc')->get();
-
         return view('app.sampan_application.application_list', compact('applications'));
     }
 }
-    
-    
-
-
-   

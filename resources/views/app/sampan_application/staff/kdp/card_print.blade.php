@@ -51,7 +51,7 @@
 
 
               <!-- Simpan Button -->
-              <form method="POST" action="{{ route('permohonan-sampan.kdp.card_print.ssd.save') }}">
+              <form method="POST" action="{{ route('sampan-application.kdp.card_print.ssd.save') }}">
                 @csrf
                 <input type="hidden" name="permohonan_id" value="{{ $permohonanId }}">
 
@@ -67,7 +67,7 @@
               </form>
 
               <!-- Kembali & Selesai Permohonan Buttons -->
-              <form method="POST" action="{{ route('permohonan-sampan.kdp.card_print.finish_application') }}">
+              <form method="POST" action="{{ route('sampan-application.kdp.card_print.finish_application') }}">
                 @csrf
                 <input type="hidden" name="permohonan_id" value="{{ $permohonanId }}">
                 <div class="d-flex justify-content-center gap-2">
