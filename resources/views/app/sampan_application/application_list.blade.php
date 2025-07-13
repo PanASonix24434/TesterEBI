@@ -40,8 +40,10 @@
                         <td>{{ $application->created_at->format('d/m/Y') }}</td>
 
                         <td>
-                          <a href="{{ route('sampan-application.pemohon.letter_of_undertaking.view', ['id' => $application->id]) }}"
-                             class="btn btn-sm btn-primary mb-1">Akujanji</a><br>
+                          <a href="{{ $application->fad_approval == 1 ? route('sampan-application.pemohon.letter_of_undertaking.view', ['id' => $application->id]) : '#' }}"
+                            class="btn btn-sm btn-primary mb-1 {{ $application->fad_approval == 1 ? '' : 'disabled' }}">
+                            Akujanji
+                          </a>
                           <a href="{{ route('sampan-application.pemohon.vessel_no_agreement.view', ['id' => $application->id]) }}"
                              class="btn btn-sm btn-primary">No Vesel</a>
                         </td>
