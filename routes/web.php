@@ -358,6 +358,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 	Route::group(['prefix' => 'permohonan-sampan', 'as' => 'permohonan-sampan.'], function () {
 		//Pemohon
 		Route::get('/borang-permohonan', [SampanApplicationController::class, 'application_form'])->name('pemohon.application_form.view');
+			Route::post('/borang-permohonan', [SampanApplicationController::class, 'store_application_form'])->name('pemohon.application_form.store');
 		Route::get('/akujanji', [SampanApplicationController::class, 'letter_of_undertaking'])->name('pemohon.letter_of_undertaking.view');
 		Route::get('/persetujuan_nombor_vesel', [SampanApplicationController::class, 'vessel_no_agreement'])->name('pemohon.vessel_no_agreement.view');
 
@@ -378,6 +379,10 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 
 		//ppn 		
 		Route::get('/surat-keputusan', [SampanApplicationController::class, 'generate_decision_letter'])->name('ppn.generate_decision_letter.view');
+
+		//View list 
+		Route::get('/senarai-permohonan', [SampanApplicationController::class, 'application_list'])->name('application_list.view');
+
 		
 
 	});
