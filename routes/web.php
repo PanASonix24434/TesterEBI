@@ -355,35 +355,34 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 
 
 	//Permohonan Sampan 
-	Route::group(['prefix' => 'permohonan-sampan', 'as' => 'permohonan-sampan.'], function () {
+	Route::group(['prefix' => 'sampan-application', 'as' => 'sampan-application.'], function () {
 		//Pemohon
-		Route::get('/borang-permohonan', [SampanApplicationController::class, 'application_form'])->name('pemohon.application_form.view');
-			Route::post('/borang-permohonan', [SampanApplicationController::class, 'store_application_form'])->name('pemohon.application_form.store');
-		Route::get('/akujanji', [SampanApplicationController::class, 'letter_of_undertaking'])->name('pemohon.letter_of_undertaking.view');
-		Route::get('/persetujuan_nombor_vesel', [SampanApplicationController::class, 'vessel_no_agreement'])->name('pemohon.vessel_no_agreement.view');
+		Route::get('/new-application', [SampanApplicationController::class, 'application_form'])->name('pemohon.application_form.view');
+			Route::post('/application_form', [SampanApplicationController::class, 'store_application_form'])->name('pemohon.application_form.store');
+		Route::get('/letter_of_undertaking', [SampanApplicationController::class, 'letter_of_undertaking'])->name('pemohon.letter_of_undertaking.view');
+			Route::post('/letter_of_undertaking', [SampanApplicationController::class, 'store_letter_of_undertaking'])->name('pemohon.letter_of_undertaking.store');
+		Route::get('/vessel_no_agreement', [SampanApplicationController::class, 'vessel_no_agreement'])->name('pemohon.vessel_no_agreement.view');
 
 		//fad
-		Route::get('/semak-dokumen', [SampanApplicationController::class, 'review_comment'])->name('fad.review_comment.view');
-		Route::get('/resit-bayaran', [SampanApplicationController::class, 'payment_receipt_no'])->name('fad.payment_receipt_no.view');
+		Route::get('/review-comment', [SampanApplicationController::class, 'review_comment'])->name('fad.review_comment.view');
+			Route::post('/review-comment', [SampanApplicationController::class, 'store_review_comment'])->name('fad.review_comment.store');
+		Route::get('/payment_receipt_no', [SampanApplicationController::class, 'payment_receipt_no'])->name('fad.payment_receipt_no.view');
 
 		//fad or kdp
-		Route::get('/borang-lpi', [SampanApplicationController::class, 'lpi_form'])->name('fad_kdp.lpi_form.view');
+		Route::get('/lpi_form', [SampanApplicationController::class, 'lpi_form'])->name('fad_kdp.lpi_form.view');
 		
 		//kdp
-		Route::get('/semakan-sokongan', [SampanApplicationController::class, 'review_support'])->name('kdp.review_support.view');
-		Route::get('/serahan-ssd', [SampanApplicationController::class, 'ssd_number'])->name('kdp.ssd_number.view');
-		Route::get('/pengesahan-bayaran', [SampanApplicationController::class, 'payment_verification'])->name('kdp.payment_verification.view');
-		Route::get('/cetakan-kad', [SampanApplicationController::class, 'card_print'])->name('kdp.card_print.view');
-			Route::post('/cetakan-kad/simpan-ssd', [SampanApplicationController::class, ''])->name('kdp.card_print.ssd.save');
-			Route::post('/cetakan-kad/selesai-permohonan', [SampanApplicationController::class, ''])->name('kdp.card_print.finish_application');
+		Route::get('/review_support', [SampanApplicationController::class, 'review_support'])->name('kdp.review_support.view');
+		Route::get('/ssd_number', [SampanApplicationController::class, 'ssd_number'])->name('kdp.ssd_number.view');
+		Route::get('/payment_verification', [SampanApplicationController::class, 'payment_verification'])->name('kdp.payment_verification.view');
+		Route::get('/card_print', [SampanApplicationController::class, 'card_print'])->name('kdp.card_print.view');
+			Route::post('/card_print/ssd-save', [SampanApplicationController::class, ''])->name('kdp.card_print.ssd.save');
+			Route::post('/card_print/finish-application', [SampanApplicationController::class, ''])->name('kdp.card_print.finish_application');
 
 		//ppn 		
-		Route::get('/surat-keputusan', [SampanApplicationController::class, 'generate_decision_letter'])->name('ppn.generate_decision_letter.view');
+		Route::get('/decision_letter', [SampanApplicationController::class, 'generate_decision_letter'])->name('ppn.generate_decision_letter.view');
 
 		//View list 
-		Route::get('/senarai-permohonan', [SampanApplicationController::class, 'application_list'])->name('application_list.view');
-
-		
-
+		Route::get('/application-list', [SampanApplicationController::class, 'application_list'])->name('application_list.view');
 	});
 });
