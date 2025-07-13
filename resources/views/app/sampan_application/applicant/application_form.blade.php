@@ -46,7 +46,7 @@
             </div>
 
             <div class="card-body">
-              <form method="POST" action="#" enctype="multipart/form-data">
+              <form method="POST" action="{{ route('permohonan-sampan.pemohon.application_form.store')}}" enctype="multipart/form-data">
                 @csrf
 
                 <!-- Tabs content -->
@@ -223,4 +223,30 @@
   </div>
 </div>
 </div></div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const baruTab = document.getElementById('baru-tab');
+    const terpakaiTab = document.getElementById('terpakai-tab');
+
+    function toggleFields(active) {
+      // Bina Baru tab
+      document.querySelectorAll('#baru input').forEach(el => {
+        el.disabled = active !== 'baru';
+      });
+
+      // Terpakai tab
+      document.querySelectorAll('#terpakai input').forEach(el => {
+        el.disabled = active !== 'terpakai';
+      });
+    }
+
+    // Init
+    toggleFields('baru');
+
+    baruTab.addEventListener('click', () => toggleFields('baru'));
+    terpakaiTab.addEventListener('click', () => toggleFields('terpakai'));
+  });
+</script>
+
 @endsection
