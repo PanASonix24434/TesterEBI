@@ -367,6 +367,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 		
 		//kdp
 		Route::get('/semakan-sokongan', [SampanApplicationController::class, 'review_support'])->name('kdp.semakan_sokongan.view');
+		Route::get('/serahan-ssd', [SampanApplicationController::class, 'ssd_number'])->name('kdp.serahan-ssd.view');
 
 		//ppn 		
 		Route::get('/surat-keputusan', [SampanApplicationController::class, 'generate_decision_letter'])->name('ppn.jana_surat_keputusan.view');

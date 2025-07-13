@@ -1,171 +1,171 @@
 @extends('layouts.app')
 
-@push('styles')
-    <style type="text/css">
-        .bg-primary {
-            background-color: #3C2387 !important;
-        }
-        .nav-tabs .nav-link.active {
-            background-color: #3C2387;
-            color: white;
-        }
-    </style>
-@endpush
-
 @section('content')
+<style>
+  .bg-primary {
+    background-color: #0d6efd !important;
+  }
+  .btn-secondary {
+    background-color: #6c757d !important;
+    color: white;
+    border: 0;
+  }
+  .nav-tabs {
+    border-bottom: 2px solid #dee2e6;
+  }
+  .nav-tabs .nav-link {
+    color: #0d6efd !important;
+    border: 1px solid transparent;
+    border-top-left-radius: 0.25rem;
+    border-top-right-radius: 0.25rem;
+  }
+  .nav-tabs .nav-link.active {
+    background-color: white;
+    color: #000 !important;
+    border-color: #dee2e6 #dee2e6 white;
+  }
+  .tab-header {
+    padding: 10px 0;
+  }
+  .full-width-input {
+    width: 100%;
+  }
+  .card-header h5 {
+    padding-left: 15px;
+  }
+  .required-asterisk {
+    color: red;
+  }
+</style>
+
 <div id="app-content">
   <div class="app-content-area">
     <div class="container-fluid">
       <div class="row">
         <div class="col-12">
-
-          <!-- Main Card -->
           <div class="card shadow mb-4">
-            <div class="card-header bg-primary text-white">
-              <h5 class="mb-0 text-white">Nombor SSD Lesen & Geran</h5>
+            <div class="card-header tab-header bg-primary text-start">
+              <h5 class="mb-0 text-white">Permohonan Tukar Peralatan Menangkap Ikan Utama - Tradisi</h5>
             </div>
-            
-            @include('app.partial.basicInfo', ['application' => $application])
+            <div class="card-body text-start">
 
-            <div class="card-body">
-              <!--Tabs-->
-              <div class="mb-3">
-                <ul class="nav nav-tabs" id="myTab" role="tablist">
-                  <li class="nav-item">
-                    <a class="nav-link active" id="pemohon-tab" data-bs-toggle="tab" href="#pemohon" role="tab"
-                      aria-controls="pemohon" aria-selected="true">Pemohon</a>
-                  </li>
-
-                  <li class="nav-item">
-                    <a class="nav-link" id="vesel-tab" data-bs-toggle="tab" href="#vesel" role="tab"
-                      aria-controls="vesel" aria-selected="false">Vesel</a>
-                  </li>
-
-                  <li class="nav-item">
-                    <a class="nav-link" id="permohonan-tab" data-bs-toggle="tab" href="#permohonan" role="tab"
-                      aria-controls="permohonan" aria-selected="false">Permohonan</a>
-                  </li>
-
-                  <li class="nav-item">
-                    <a class="nav-link" id="dokumen-tab" data-bs-toggle="tab" href="#dokumen" role="tab"
-                      aria-controls="dokumen" aria-selected="false">Dokumen</a>
-                  </li>
-
-                  <li class="nav-item">
-                    <a class="nav-link" id="kesalahan-tab" data-bs-toggle="tab" href="#kesalahan" role="tab"
-                      aria-controls="kesalahan" aria-selected="false">Rekod Kesalahan</a>
-                  </li>
-
-                  <li class="nav-item">
-                    <a class="nav-link" id="lpi-tab" data-bs-toggle="tab" href="#lpi" role="tab" aria-controls="lpi"
-                      aria-selected="false">Laporan LPI</a>
-                  </li>
-
-                  <li class="nav-item">
-                    <a class="nav-link" id="laporanKejuruteraan-tab" data-bs-toggle="tab" href="#laporanKejuruteraan"
-                      role="tab" aria-controls="laporanKejuruteraan" aria-selected="false">Laporan Kejuruteraan</a>
-                  </li>
-
-                  <li class="nav-item">
-                    <a class="nav-link" id="status-tab" data-bs-toggle="tab" href="#status" role="tab"
-                      aria-controls="status" aria-selected="false">Status Permohonan</a>
-                  </li>
-
-                  <li class="nav-item">
-                    <a class="nav-link" id="tindakan-tab" data-bs-toggle="tab" href="#tindakan" role="tab"
-                      aria-controls="tindakan" aria-selected="false">Tindakan</a>
-                  </li>
-                </ul>
-
-                <div class="tab-content p-4 border border-top-0" id="myTabContent">
-                  <div class="tab-pane fade show active" id="pemohon" role="tabpanel" aria-labelledby="pemohon-tab">
-                    @include('app.partial.tab.pemilik.skrin_1', ['application' => $application])
-                  </div>
-
-                  <div class="tab-pane fade" id="vesel" role="tabpanel" aria-labelledby="vesel-tab">
-                    @include('app.partial.tab.vesel.skrin_1', ['application' => $application])
-                  </div>
-
-                  <div class="tab-pane fade" id="permohonan" role="tabpanel" aria-labelledby="permohonan-tab">
-                    @include('app.partial.tab.permohonan.skrin_1', ['application' => $application])
-                  </div>
-
-                  <div class="tab-pane fade" id="dokumen" role="tabpanel" aria-labelledby="dokumen-tab">
-                    @include('app.partial.tab.dokumen.skrin_1', ['application' => $application])
-                  </div>
-
-                  <div class="tab-pane fade" id="kesalahan" role="tabpanel" aria-labelledby="kesalahan-tab">
-                    @include('app.partial.tab.rekodKesalahan.skrin_1', ['application' => $application])
-                  </div>
-
-                  <div class="tab-pane fade" id="lpi" role="tabpanel" aria-labelledby="lpi-tab">
-                    @include('app.partial.tab.rekodLPI.skrin_1', ['application' => $application])
-                  </div>
-
-                  <div class="tab-pane fade" id="laporanKejuruteraan" role="tabpanel"
-                    aria-labelledby="laporanKejuruteraan-tab">
-                    @include('app.partial.tab.rekodGA.skrin_1', ['application' => $application])
-                  </div>
-
-                  <div class="tab-pane fade" id="status" role="tabpanel" aria-labelledby="status-tab">
-                    @include('app.partial.tab.statusPermohonan.skrin_1', ['application' => $application])
-                  </div>
-
-                  <div class="tab-pane fade" id="tindakan" role="tabpanel" aria-labelledby="tindakan-tab">
-                    {{-- Tindakan Tab Content --}}
-                    <div class="card">
-                      <div class="card-header bg-light">
-                        <h6 class="mb-0">Nombor SSD Lesen & Geran Lama (KDP)</h6>
-                      </div>
-                      <div class="card-body">
-                        <form method="POST" action="{{ route('sampan-application.kdp.ssd_number.store') }}">
-                          @csrf
-                          <input type="hidden" name="application_id" value="{{ $application->id }}">
-
-                          <h5 class="fw-bold mb-0">Tindakan: Nombor SSD Lesen & Geran Lama</h5>
-                          <small class="text-muted">
-                              Sila masukkan nombor SSD lesen lama dan nombor geran lama untuk tujuan rujukan dan pengesahan.
-                          </small>
-                          <hr>
-
-                          <div class="row mb-3">
-                              <!-- No. Lesen Lama -->
-                              <div class="col-md-6">
-                                  <label class="form-label fw-bold">Lesen Lama <span class="text-danger">*</span></label>
-                                  <input type="text" class="form-control" name="ssd_lesen" placeholder="Masukkan nombor ssd lesen lama" required>
-                                  <small class="text-muted">Sila masukkan nombor lesen lama yang sah.</small>
-                              </div>
-
-                              <!-- No. Geran Lama -->
-                              <div class="col-md-6">
-                                  <label class="form-label fw-bold">Geran Lama <span class="text-danger">*</span></label>
-                                  <input type="text" class="form-control" name="ssd_geran" placeholder="Masukkan nombor ssd geran lama" required>
-                                  <small class="text-muted">Sila masukkan nombor geran lama yang sah.</small>
-                              </div>
-                          </div>
-
-                          <div class="text-center mt-4">
-                            <button type="submit" class="btn btn-success" style="background-color: #198754; border-color: #198754;">
-                              <i class="fas fa-paper-plane"></i> Hantar
-                            </button>
-                          </div>
-                        </form>
-                      </div>
-                    </div>
-                  </div>
+              <!-- Two Column Form (5 fields) -->
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label fw-bold">Nama Pemilik Vesel</label>
+                  <input type="text" class="form-control" readonly placeholder="{{ $namaPemilik }}">
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label fw-bold">No. Kad Pengenalan</label>
+                  <input type="text" class="form-control" readonly placeholder="{{ $noKp }}">
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label fw-bold">No. Rujukan Permohonan</label>
+                  <input type="text" class="form-control" readonly placeholder="{{ $noRujukan }}">
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label fw-bold">Tarikh Permohonan</label>
+                  <input type="text" class="form-control" readonly placeholder="{{ $tarikhPermohonan->format('Y-m-d H:i:s') }}">
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label fw-bold">No. Pendaftaran Vesel</label>
+                  <input type="text" class="form-control" readonly placeholder="{{ $noPendaftaran }}">
                 </div>
               </div>
 
-            </div>
-          </div>
+              <!-- Tabs -->
+              <ul class="nav nav-tabs mt-4" id="myTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" id="status-tab" data-bs-toggle="tab" data-bs-target="#status" type="button" role="tab">Status Permohonan</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="tindakan-tab" data-bs-toggle="tab" data-bs-target="#tindakan" type="button" role="tab">Tindakan</button>
+                </li>
+              </ul>
 
+              <div class="tab-content">
+                <!-- Status Tab -->
+                <div class="tab-pane fade show active" id="status" role="tabpanel">
+                  <p class="mt-3">Status Permohonan content will be added later.</p>
+                  <div class="d-flex justify-content-center gap-2 mt-3">
+                    <button type="button" class="btn btn-primary" onclick="nextTab('tindakan-tab')">Seterusnya</button>
+                  </div>
+                </div>
+
+                <!-- Tindakan Tab -->
+                <div class="tab-pane fade" id="tindakan" role="tabpanel">
+                  <form method="POST" action="#" id="ssdForm">
+                    @csrf
+                    <h5 class="fw-bold mt-3" style="color:#0d6efd;">Serah SSD Lama</h5>
+                    <hr style="border: 2px solid #0d6efd;">
+
+                    <div class="row">
+                      <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">No SSD Lesen <span class="required-asterisk">*</span></label>
+                        <input type="text" name="ssd_lesen" id="ssd_lesen" class="form-control" required>
+                      </div>
+                      <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">No SSD Geran <span class="required-asterisk">*</span></label>
+                        <input type="text" name="ssd_geran" id="ssd_geran" class="form-control" required>
+                      </div>
+                    </div>
+
+                    <div class="d-flex justify-content-center gap-2 mt-5">
+                        <button type="button" class="btn btn-light" onclick="prevTab('status-tab')">
+                            <i class="fas fa-arrow-left"></i> Kembali
+                        </button>
+                        <button type="button" class="btn btn-light" onclick="saveSSDData()">
+                            <i class="fas fa-save"></i> Simpan
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-share-square"></i> Hantar
+                        </button>
+                        </div>
+
+                  </form>
+                </div>
+              </div>
+
+            </div> <!-- card-body -->
+          </div> <!-- card -->
         </div>
       </div>
     </div>
   </div>
 </div>
-@endsection
 
-@push('scripts')
-  @include('inc.sweetalert')
-@endpush
+<script>
+  function nextTab(tabId) {
+    var nextTab = new bootstrap.Tab(document.getElementById(tabId));
+    nextTab.show();
+  }
+
+  function prevTab(tabId) {
+    var prevTab = new bootstrap.Tab(document.getElementById(tabId));
+    prevTab.show();
+  }
+
+  function saveSSDData() {
+    const lesen = document.getElementById('ssd_lesen').value;
+    const geran = document.getElementById('ssd_geran').value;
+
+    localStorage.setItem('ssd_lesen', lesen);
+    localStorage.setItem('ssd_geran', geran);
+
+    alert('Data SSD telah disimpan ke localStorage!');
+  }
+
+  // Load saved data if exists
+  document.addEventListener('DOMContentLoaded', function () {
+    const lesen = localStorage.getItem('ssd_lesen');
+    const geran = localStorage.getItem('ssd_geran');
+
+    if (lesen) {
+      document.getElementById('ssd_lesen').value = lesen;
+    }
+    if (geran) {
+      document.getElementById('ssd_geran').value = geran;
+    }
+  });
+</script>
+@endsection
