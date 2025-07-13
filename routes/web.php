@@ -4061,6 +4061,10 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 		//kdp
 		Route::get('/semakan-sokongan', [SampanApplicationController::class, 'review_support'])->name('kdp.review_support.view');
 		Route::get('/serahan-ssd', [SampanApplicationController::class, 'ssd_number'])->name('kdp.ssd_number.view');
+		Route::get('/pengesahan-bayaran', [SampanApplicationController::class, 'payment_verification'])->name('kdp.payment_verification.view');
+		Route::get('/cetakan-kad', [SampanApplicationController::class, 'card_print'])->name('kdp.card_print.view');
+			Route::post('/cetakan-kad/simpan-ssd', [SampanApplicationController::class, ''])->name('kdp.card_print.ssd.save');
+			Route::post('/cetakan-kad/selesai-permohonan', [SampanApplicationController::class, ''])->name('kdp.card_print.finish_application');
 
 		//ppn 		
 		Route::get('/surat-keputusan', [SampanApplicationController::class, 'generate_decision_letter'])->name('ppn.generate_decision_letter.view');
