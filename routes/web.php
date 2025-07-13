@@ -3953,7 +3953,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 
 
 		//ppn 		
-		Route::get('/surat-keputusan', [SampanApplicationController::class, 'generate_decision_letter'])->name('ppn.generate_decision_letter.view');
+		Route::get('/decision_letter', [SampanApplicationController::class, 'generate_decision_letter'])->name('ppn.generate_decision_letter.view');
 
 		//View list 
 		Route::get('/senarai-permohonan', [SampanApplicationController::class, 'application_list'])->name('application_list.view');

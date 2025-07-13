@@ -25,6 +25,10 @@
                       <th>Nama Limbungan</th>
                       <th>Status</th>
                       <th>Tarikh Permohonan</th>
+                      <th>Applicant</th>
+                      <th>FAD</th>
+                      <th>KDP</th>
+                      <th>PPN</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -34,10 +38,42 @@
                         <td>{{ $application->nama_limbungan }}</td>
                         <td>{{ $application->status ?? '-' }}</td>
                         <td>{{ $application->created_at->format('d/m/Y') }}</td>
+
+                        <td>
+                          <a href="{{ route('sampan-application.pemohon.letter_of_undertaking.view', ['id' => $application->id]) }}"
+                             class="btn btn-sm btn-primary mb-1">Akujanji</a><br>
+                          <a href="{{ route('sampan-application.pemohon.vessel_no_agreement.view', ['id' => $application->id]) }}"
+                             class="btn btn-sm btn-primary">No Vesel</a>
+                        </td>
+
+                        <td>
+                          <a href="{{ route('sampan-application.fad.review_comment.view', ['id' => $application->id]) }}"
+                             class="btn btn-sm btn-primary mb-1">Semak Dokumen</a><br>
+                          <a href="{{ route('sampan-application.fad.payment_receipt_no.view', ['id' => $application->id]) }}"
+                             class="btn btn-sm btn-primary">Resit Bayaran</a><br>
+                          <a href="{{ route('sampan-application.fad_kdp.lpi_form.view', ['id' => $application->id]) }}"
+                             class="btn btn-sm btn-primary mt-1">Borang LPI</a>
+                        </td>
+
+                        <td>
+                          <a href="{{ route('sampan-application.kdp.review_support.view', ['id' => $application->id]) }}"
+                             class="btn btn-sm btn-primary mb-1">Semakan Sokongan</a><br>
+                          <a href="{{ route('sampan-application.kdp.ssd_number.view', ['id' => $application->id]) }}"
+                             class="btn btn-sm btn-primary mb-1">Serahan SSD</a><br>
+                          <a href="{{ route('sampan-application.kdp.payment_verification.view', ['id' => $application->id]) }}"
+                             class="btn btn-sm btn-primary mb-1">Pengesahan Bayaran</a><br>
+                          <a href="{{ route('sampan-application.kdp.card_print.view', ['id' => $application->id]) }}"
+                             class="btn btn-sm btn-primary">Cetakan Kad</a>
+                        </td>
+
+                        <td>
+                          <a href="{{ route('sampan-application.ppn.generate_decision_letter.view', ['id' => $application->id]) }}"
+                             class="btn btn-sm btn-primary">Surat Keputusan</a>
+                        </td>
                       </tr>
                     @empty
                       <tr>
-                        <td colspan="4">Tiada rekod permohonan.</td>
+                        <td colspan="8">Tiada rekod permohonan.</td>
                       </tr>
                     @endforelse
                   </tbody>

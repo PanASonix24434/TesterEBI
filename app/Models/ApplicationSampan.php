@@ -46,5 +46,9 @@ class ApplicationSampan extends Model
         'tangki_minyak_liter',
         'generator_kk',
         'generator_kw',
+
+        //fad
+        'fad_approval',
+        'fad_comment',
     ];
 }
