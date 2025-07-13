@@ -1,0 +1,50 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+use App\Traits\UuidKey;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Kyslik\ColumnSortable\Sortable;
+
+class ApplicationSampan extends Model
+{
+    use HasFactory, UuidKey, SoftDeletes, Sortable;
+
+    protected $keyType = 'string';
+
+    public $incrementing = false;
+
+    protected $fillable = [
+        // Tab "Bina Baru"
+        'resit_pembelian_enjin',
+        'resit_pembelian_bot',
+        'nama_limbungan',
+
+        // Tab "Terpakai"
+        'dokumen_jual_beli',
+        'nombor_vesel_terpakai',
+
+        // Ukuran Dimensi Vessel (UDV)
+        'panjang',
+        'lebar',
+        'dalam',
+        'tanan',
+
+        // Butiran Enjin
+        'jenama',
+        'model',
+        'kuasa_kuda',
+        'no_enjin',
+        'turbo',
+        'keadaan_enjin',
+        'penandaan_pev',
+        'no_pev',
+        'tangki_minyak_unit',
+        'tangki_minyak_liter',
+        'generator_kk',
+        'generator_kw',
+    ];
+}
