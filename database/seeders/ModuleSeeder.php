@@ -76,14 +76,14 @@ class ModuleSeeder extends Seeder
 //         Module::seedChild('Pengesahan Bayaran', 'Payment Confirmation', 'payment-confirm', '/ppv-mppi/payment-confirm', 26, 'Permohonan Vesel MPPI (Bina Baru Dalam Negara)');
 //         Module::seedChild('Cetakan Kad', 'Card Generation', 'generate-card', '/ppv-mppi/generate-card', 27, 'Permohonan Vesel MPPI (Bina Baru Dalam Negara)');
 
-        // 2 - Modul Profil
-        Module::seed('Profil', 'Profile', 'profile', '/profile', 'fas fa-user', 2, true);
-			Module::seedChild('Pengguna', 'User', 'user', '/profile/user', 1, 'Profil');
-            Module::seedChild('Kakitangan', 'Staff', 'staff', '/profile/staff', 2, 'Profil');
-            Module::seedChild('Senarai Kakitangan', 'Staff List', 'stafflist', '/profile/stafflist', 3, 'Profil');
-            //Ajim
-            Module::seedChild('Pengurus Vesel', 'Vessel Manager', 'vesselmanager', '/profile/vesselmanager', 4, 'Profil');
-            Module::seedChild('Pentadbir Harta / Pewaris', 'Inheritance Administrator / Heir', 'inheritance-administrator', '/profile/inheritance-administrator', 5, 'Profil');
+        // // 2 - Modul Profil
+        // Module::seed('Profil', 'Profile', 'profile', '/profile', 'fas fa-user', 2, true);
+		// 	Module::seedChild('Pengguna', 'User', 'user', '/profile/user', 1, 'Profil');
+        //     Module::seedChild('Kakitangan', 'Staff', 'staff', '/profile/staff', 2, 'Profil');
+        //     Module::seedChild('Senarai Kakitangan', 'Staff List', 'stafflist', '/profile/stafflist', 3, 'Profil');
+        //     //Ajim
+        //     Module::seedChild('Pengurus Vesel', 'Vessel Manager', 'vesselmanager', '/profile/vesselmanager', 4, 'Profil');
+        //     Module::seedChild('Pentadbir Harta / Pewaris', 'Inheritance Administrator / Heir', 'inheritance-administrator', '/profile/inheritance-administrator', 5, 'Profil');
 
                 // pp-ppv-04-A 
 // //  Parent
@@ -211,10 +211,10 @@ class ModuleSeeder extends Seeder
                 // // 30
 // Module::seedChild('Cetakan Lesen & Geran', 'KDP Print License & Grant', 'CetakLesenGeran', '/PP-PPV-04-B/CetakLesenGeran', 30, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
 
-            Module::seedChild('Jantina', 'Gender', 'genders', '/master-data/genders', 3, 'Data Utama');
-                Module::seedChild('Tambah Jantina', 'Add Gender','add-gender', '/master-data/genders/add', 1, 'Jantina', false);
-                Module::seedChild('Ubahsuai Jantina', 'Edit Gender','edit-gender', '/master-data/genders/{id}/edit', 2, 'Jantina', false);
-                Module::seedChild('Padam Jantina', 'Delete Gender','delete-gender', null, 3, 'Jantina', false);
+        //     Module::seedChild('Jantina', 'Gender', 'genders', '/master-data/genders', 3, 'Data Utama');
+        //         Module::seedChild('Tambah Jantina', 'Add Gender','add-gender', '/master-data/genders/add', 1, 'Jantina', false);
+        //         Module::seedChild('Ubahsuai Jantina', 'Edit Gender','edit-gender', '/master-data/genders/{id}/edit', 2, 'Jantina', false);
+        //         Module::seedChild('Padam Jantina', 'Delete Gender','delete-gender', null, 3, 'Jantina', false);
 
                 // // pp-ppv-08-A 
 // //  Parent
