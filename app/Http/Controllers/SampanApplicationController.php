@@ -92,8 +92,14 @@ class SampanApplicationController extends Controller
             'noPendaftaran'
         ));
     }
-    
-    
 
-
+    public function payment_receipt_no()
+    {    
+        return view('app.sampan_application.staff.fad.payment_receipt_no');
+    }
 }
+    
+    
+
+
+   
