@@ -68,6 +68,31 @@ class SampanApplicationController extends Controller
         ));
     }
     
+    public function ssd_number()
+    {
+        // Declare and initialize dummy values
+        $namaPemilik = 'Ali Bin Abu';
+        $noKp = '900101-14-5678';
+        $namaPermohonan = 'Permohonan Lesen Sampan';
+        $noRujukan = 'RUJ123456';
+        $tarikhPermohonan = \Carbon\Carbon::now();
+
+        $noPendaftaran = 'VES1234';
+    
+        // You can process them here if needed
+        // Example: $namaPemilik = strtoupper($namaPemilik);
+    
+        // Return the view with compact variables
+        return view('app.sampan_application.staff.kdp.ssd_number', compact(
+            'namaPemilik',
+            'noKp',
+            'namaPermohonan',
+            'noRujukan',
+            'tarikhPermohonan',
+            'noPendaftaran'
+        ));
+    }
+    
     
 
 
