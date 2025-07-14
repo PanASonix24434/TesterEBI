@@ -279,12 +279,83 @@ class SampanApplicationController extends Controller
         return view('app.sampan_application.staff.kdp.review_support', compact('application'));
     }
 
+    public function store_review_support(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'application_id' => 'required|exists:application_sampans,id',
+            'semakan' => 'required|in:1,0',
+            'sokongan' => 'required|in:1,0',
+            'ulasan' => 'nullable|string',
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput()
+                ->with('sa_error', 'Maklumat tidak lengkap atau tidak sah.');
+        }
+
+        DB::beginTransaction();
+        try {
+            $application = ApplicationSampan::findOrFail($request->application_id);
+
+            $application->kdp_review = $request->semakan;
+            $application->kdp_support = $request->sokongan;
+            $application->kdp_comment = $request->ulasan ?? null;
+            $application->review_support_date_kdp = now();
+            $application->status = ApplicationStatus::DISEMAK_KDP;
+            $application->updated_by = $request->user()->id ?? null;
+
+
+            $application->save();
+
+            DB::commit();
+            return redirect()->back()->with('sa_success', 'Semakan Sokongan berjaya disimpan!');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return redirect()->back()->with('sa_error', 'Ralat: ' . $e->getMessage());
+        }
+    }
+
+
     public function vessel_no_agreement(Request $request)
     {
         $application = ApplicationSampan::findOrFail($request->query('id'));
         $veselNo = 'EgNo123'; // fallback
         return view('app.sampan_application.applicant.vessel_no_agreement', compact('application', 'veselNo'));
     }
+
+    public function store_vessel_no_agreement(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'application_id' => 'required|exists:application_sampans,id',
+            'persetujuan' => 'required|in:0,1',
+            'akuan' => 'accepted',
+        ]);
+    
+        if ($validator->fails()) {
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput()
+                ->with('sa_error', 'Maklumat tidak lengkap atau tidak sah.');
+        }
+    
+        DB::beginTransaction();
+        try {
+            $application = ApplicationSampan::findOrFail($request->application_id);
+            $application->applicant_agree_vessel_no = $request->persetujuan;
+            $application->status = ApplicationStatus::PERS_KAPAL_NO_VESEL_PEMOHON;
+            $application->updated_by = $request->user()->id ?? null;
+            $application->save();
+    
+            DB::commit();
+            return redirect()->back()->with('sa_success', 'Persetujuan nombor vesel telah dikemaskini.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return redirect()->back()->with('sa_error', 'Ralat: ' . $e->getMessage());
+        }
+    }
+    
 
     public function generate_decision_letter(Request $request)
     {

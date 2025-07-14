@@ -16,8 +16,10 @@
           <h3 class="mb-0 text-white">Persetujuan Nombor Vesel</h3>
         </div>
         <div class="card-body text-start">
-          <form method="POST" action="#">
-            @csrf
+        <form method="POST" action="{{ route('sampan-application.pemohon.vessel_no_agreement.store') }}">
+          @csrf
+          <input type="hidden" name="application_id" value="{{ $application->id }}">
+
 
             <!-- Nombor Vesel -->
             <div class="mb-3">
@@ -67,3 +69,7 @@
   });
 </script>
 @endsection
+
+@push('scripts')
+    @include('inc.sweetalert')
+@endpush
