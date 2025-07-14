@@ -378,6 +378,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 		Route::get('/review_support', [SampanApplicationController::class, 'review_support'])->name('kdp.review_support.view');
 			Route::post('/review_support', [SampanApplicationController::class, 'store_review_support'])->name('kdp.review_support.store');
 		Route::get('/ssd_number', [SampanApplicationController::class, 'ssd_number'])->name('kdp.ssd_number.view');
+			Route::post('/ssd_number', [SampanApplicationController::class, 'store_ssd_number'])->name('kdp.ssd_number.store');
 		Route::get('/payment_verification', [SampanApplicationController::class, 'payment_verification'])->name('kdp.payment_verification.view');
 		Route::get('/card_print', [SampanApplicationController::class, 'card_print'])->name('kdp.card_print.view');
 			Route::post('/card_print/ssd-save', [SampanApplicationController::class, ''])->name('kdp.card_print.ssd.save');
