@@ -51,3 +51,7 @@
 </script>
 
 @endsection
+
+@push('scripts')
+    @include('inc.sweetalert')
+@endpush
