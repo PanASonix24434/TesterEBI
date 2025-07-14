@@ -19,7 +19,7 @@ class ApplicationSampan extends Model
 
     protected $fillable = [
         'applicant_id',
-        
+
         // Tab "Bina Baru"
         'resit_pembelian_enjin',
         'resit_pembelian_bot',
@@ -58,4 +58,10 @@ class ApplicationSampan extends Model
         'lpi_date',
         'updated_by',
     ];
+
+    public function paymentReceiptItems()
+    {
+        return $this->hasMany(ApplicationSampanPaymentReceiptItem::class, 'application_id');
+    }
+
 }
