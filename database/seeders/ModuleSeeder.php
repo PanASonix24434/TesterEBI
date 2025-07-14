@@ -16,8 +16,8 @@ class ModuleSeeder extends Seeder
     public function run()
     {
 
-        //Bahasa Melayu & English
-        // 1 - Modul Dashboard
+        // // Bahasa Melayu & English
+        // // 1 - Modul Dashboard
         // Module::seed('Dashboard', 'Dashboard', 'dashboard', '/dashboard', 'fas fa-tachometer-alt', 1);
 
         // // 2 - Modul Profil
