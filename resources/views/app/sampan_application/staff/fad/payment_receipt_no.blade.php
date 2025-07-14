@@ -28,8 +28,11 @@
               <h5 class="mb-0 text-white">Terimaan Bayaran</h5>
             </div>
             <div class="card-body text-start">
-              <form method="POST" action="#" enctype="multipart/form-data">
+            <form method="POST" action="{{ route('sampan-application.fad.payment_receipt_no.store') }}" enctype="multipart/form-data">
                 @csrf
+
+                <!-- Include this hidden field for the FK -->
+                <input type="hidden" name="application_id" value="{{ $application->id }}">
 
                 <div class="row">
                   <div class="col-md-6 mb-3">
@@ -108,7 +111,7 @@
             </div>
             <div class="col-md-6 mb-3">
               <label class="form-label fw-bold">Bayaran (RM) <span class="text-danger">*</span></label>
-              <input type="number" class="form-control" id="itemCost" step="0.01" min="0" required>
+              <input type="number" class="form-control" id="itemCost" step="0.01" min="0" max="9999999999999.99" required>
             </div>
           </div>
         </div>
@@ -213,3 +216,7 @@
 //   window.onload = loadItemsFromLocalStorage;
 </script>
 @endsection
+
+@push('scripts')
+    @include('inc.sweetalert')
+@endpush
