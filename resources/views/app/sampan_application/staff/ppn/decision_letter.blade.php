@@ -107,36 +107,36 @@
                   </div>
                 </div>
 
-                <!-- Tab 3 -->
-                <div class="tab-pane fade" id="tindakan" role="tabpanel">
-                  <form method="POST" action="#">
-                    @csrf
-                    <h5 class="fw-bold mt-3" style="color:#0d6efd;">Keputusan Permohonan</h5>
-                    <hr style="border: 2px solid #0d6efd;">
+               <!-- Tab 3 -->
+              <div class="tab-pane fade" id="tindakan" role="tabpanel">
+                <form method="POST" action="{{ route('sampan-application.ppn.generate_decision_letter.submit') }}">
+                  @csrf
+                  <input type="hidden" name="application_id" value="{{ $application->id }}">
+                  <h5 class="fw-bold mt-3" style="color:#0d6efd;">Keputusan Permohonan</h5>
+                  <hr style="border: 2px solid #0d6efd;">
 
-                    <label class="form-label fw-bold">Keputusan bagi permohonan ini adalah:</label>
-                    <div class="form-check">
-                      <input class="form-check-input" type="radio" name="keputusan" id="approved" value="Diluluskan" required>
-                      <label class="form-check-label" for="approved">Diluluskan</label>
-                    </div>
-                    <div class="form-check">
-                      <input class="form-check-input" type="radio" name="keputusan" id="rejected" value="Tidak Diluluskan" required>
-                      <label class="form-check-label" for="rejected">Tidak Diluluskan</label>
-                    </div>
-                    <div class="form-check mb-4">
-                      <input class="form-check-input" type="radio" name="keputusan" id="incomplete" value="Tidak Lengkap" required>
-                      <label class="form-check-label" for="incomplete">Tidak Lengkap</label>
-                    </div>
+                  <label class="form-label fw-bold">Keputusan bagi permohonan ini adalah:</label>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="keputusan" id="approved" value="1" required>
+                    <label class="form-check-label" for="approved">Diluluskan</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="keputusan" id="rejected" value="0" required>
+                    <label class="form-check-label" for="rejected">Tidak Diluluskan</label>
+                  </div>
+                  <div class="form-check mb-4">
+                    <input class="form-check-input" type="radio" name="keputusan" id="incomplete" value="-1" required>
+                    <label class="form-check-label" for="incomplete">Tidak Lengkap</label>
+                  </div>
 
-                    <div class="d-flex justify-content-center gap-2 mt-5">
-                      <button type="button" class="btn btn-light" onclick="prevTab('status-tab')">Kembali
-                      </button>
-                      <button type="submit" class="btn btn-primary">Simpan</button>
-                      <button type="button" class="btn btn-secondary" onclick="window.print();">Cetak Surat</button>
-                    </div>
-                  </form>
-                </div>
+                  <div class="d-flex justify-content-center gap-2 mt-5">
+                    <button type="button" class="btn btn-light" onclick="prevTab('status-tab')">Kembali</button>
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                    <button type="button" class="btn btn-secondary" onclick="window.print();">Cetak Surat</button>
+                  </div>
+                </form>
               </div>
+
 
             </div> <!-- card-body -->
           </div> <!-- card -->
@@ -158,3 +158,8 @@
   }
 </script>
 @endsection
+
+
+@push('scripts')
+    @include('inc.sweetalert')
+@endpushphp

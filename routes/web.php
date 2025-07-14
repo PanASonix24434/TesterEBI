@@ -3954,6 +3954,8 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 
 		//ppn 		
 		Route::get('/decision_letter', [SampanApplicationController::class, 'generate_decision_letter'])->name('ppn.generate_decision_letter.view');
+			Route::post('/ppn/decision-letter', [SampanApplicationController::class, 'store_decision_letter'])->name('ppn.generate_decision_letter.submit');
+
 
 		//View list 
 		Route::get('/senarai-permohonan', [SampanApplicationController::class, 'application_list'])->name('application_list.view');
