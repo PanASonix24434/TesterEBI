@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Storage;
 use App\Models\ApplicationSampan;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\ValidationException;
 
 class SampanApplicationController extends Controller
 {
@@ -20,11 +22,11 @@ class SampanApplicationController extends Controller
     {
         $isBaru = $request->hasFile('resit_pembelian_enjin') && $request->hasFile('resit_pembelian_bot');
         $isTerpakai = $request->hasFile('dokumen_jual_beli');
-
+    
         if (!$isBaru && !$isTerpakai) {
-            return redirect()->back()->with('t_error', 'Sila pilih salah satu tab dan isikan medan yang diperlukan.');
+            return redirect()->back()->with('sa_error', 'Sila pilih salah satu tab dan isikan medan yang diperlukan.');
         }
-
+    
         $rules = [];
         if ($isBaru) {
             $rules = [
@@ -38,7 +40,7 @@ class SampanApplicationController extends Controller
                 'nombor_vesel_terpakai' => 'required|string',
             ];
         }
-
+    
         $rules = array_merge($rules, [
             'panjang' => 'nullable|string',
             'lebar' => 'nullable|string',
@@ -57,41 +59,50 @@ class SampanApplicationController extends Controller
             'generator_kk' => 'nullable|string',
             'generator_kw' => 'nullable|string',
         ]);
-
-        $validated = $request->validate($rules);
-
+    
+        $validator = Validator::make($request->all(), $rules);
+    
+        if ($validator->fails()) {
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput()
+                ->with('sa_error', 'Maklumat tidak lengkap atau tidak sah.');
+        }
+    
+        $validated = $validator->validated();
+    
         DB::beginTransaction();
         try {
             $app = new ApplicationSampan();
-
+    
             if ($isBaru) {
                 if ($request->hasFile('resit_pembelian_enjin')) {
                     $path = $request->file('resit_pembelian_enjin')->store('public/permohonan_sampan');
                     $app->resit_pembelian_enjin = $path;
                 }
-
+    
                 if ($request->hasFile('resit_pembelian_bot')) {
                     $path = $request->file('resit_pembelian_bot')->store('public/permohonan_sampan');
                     $app->resit_pembelian_bot = $path;
                 }
-
+    
                 $app->nama_limbungan = $validated['nama_limbungan'];
             }
-
+    
             if ($isTerpakai) {
                 if ($request->hasFile('dokumen_jual_beli')) {
                     $path = $request->file('dokumen_jual_beli')->store('public/permohonan_sampan');
                     $app->dokumen_jual_beli = $path;
                 }
-
+    
                 $app->nombor_vesel_terpakai = $validated['nombor_vesel_terpakai'];
             }
-
+    
             $app->panjang = $validated['panjang'] ?? null;
             $app->lebar = $validated['lebar'] ?? null;
             $app->dalam = $validated['dalam'] ?? null;
             $app->tanan = $validated['tanan'] ?? null;
-
+    
             $app->jenama = $validated['jenama'] ?? null;
             $app->model = $validated['model'] ?? null;
             $app->kuasa_kuda = $validated['kuasa_kuda'] ?? null;
@@ -104,17 +115,17 @@ class SampanApplicationController extends Controller
             $app->tangki_minyak_liter = $validated['tangki_minyak_liter'] ?? null;
             $app->generator_kk = $validated['generator_kk'] ?? null;
             $app->generator_kw = $validated['generator_kw'] ?? null;
-
+    
             $app->created_by = $request->user()->id ?? null;
             $app->updated_by = $request->user()->id ?? null;
-
+    
             $app->save();
-
+    
             DB::commit();
-            return redirect()->back()->with('alert', 'Permohonan berjaya dihantar!');
+            return redirect()->back()->with('sa_success', 'Permohonan berjaya dihantar!');
         } catch (\Exception $e) {
             DB::rollBack();
-            return redirect()->back()->with('t_error', 'Ralat: '.$e->getMessage());
+            return redirect()->back()->with('sa_error', 'Ralat: ' . $e->getMessage());
         }
     }
 
@@ -135,11 +146,18 @@ class SampanApplicationController extends Controller
 
     public function store_review_comment(Request $request)
     {
-        $request->validate([
+        $validator = Validator::make($request->all(), [
             'application_id' => 'required|exists:application_sampans,id',
-            'fad_approval'   => 'required|in:0,1', //0 = not approved, 1 = approved
-            'fad_comment'    => 'nullable|string',
+            'fad_approval' => 'required|in:0,1',
+            'fad_comment' => 'nullable|string',
         ]);
+    
+        if ($validator->fails()) {
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput()
+                ->with('sa_error', 'Maklumat tidak lengkap atau tidak sah.');
+        }
     
         DB::beginTransaction();
         try {
@@ -152,7 +170,7 @@ class SampanApplicationController extends Controller
             $application->save();
     
             DB::commit();
-            return redirect()->back()->with('alert', 'Semakan dan ulasan berjaya disimpan!');
+            return redirect()->back()->with('sa_success', 'Semakan dan ulasan berjaya disimpan!');
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error('Failed to store sampan application FAD review comment.', [
@@ -161,7 +179,8 @@ class SampanApplicationController extends Controller
                 'request_data' => $request->all(),
                 'user_id' => $request->user()->id ?? null,
             ]);
-            return redirect()->back()->with('t_error', 'Error: ' . $e->getMessage());
+            return redirect()->back()
+            ->withInput()->with('sa_error', 'Error: ' . $e->getMessage());
         }
     }
     
@@ -174,20 +193,36 @@ class SampanApplicationController extends Controller
 
     public function store_letter_of_undertaking(Request $request)
     {
-        $request->validate([
+        $validator = Validator::make($request->all(), [
             'akuan' => 'accepted',
         ]);
-
-        $id = $request->query('id');
-
-        $application = ApplicationSampan::findOrFail($id);
-
-        $application->applicant_request_lpi = 1;
-        $application->updated_by = $request->user()->id ?? null;
-
-        $application->save();
-
-        return redirect()->back()->with('alert', 'Akujanji berjaya dihantar!');
+    
+        if ($validator->fails()) {
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput()
+                ->with('sa_error', 'Sila tandakan akuan sebelum menghantar.');
+        }
+    
+        DB::beginTransaction();
+        try {
+            $id = $request->query('id');
+    
+            $application = ApplicationSampan::findOrFail($id);
+    
+            $application->applicant_request_lpi = 1;
+            $application->updated_by = $request->user()->id ?? null;
+    
+            $application->save();
+    
+            DB::commit();
+            return redirect()->back()->with('sa_success', 'Akujanji berjaya dihantar!');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return redirect()->back()
+                ->withInput()
+                ->with('sa_error', 'Ralat: ' . $e->getMessage());
+        }
     }
 
     public function lpi_form(Request $request)

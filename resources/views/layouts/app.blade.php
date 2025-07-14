@@ -87,13 +87,13 @@
         setInterval(updateDateTime, 1000);
         updateDateTime(); // Initial call to avoid delay
     </script>
-    @if ($errors->any())
+    <!-- @if ($errors->any())
         <script>
             @foreach ($errors->all() as $error)
                 alert(@json($error));
             @endforeach
         </script>
-    @endif
+    @endif -->
 
 		
 	</body>
