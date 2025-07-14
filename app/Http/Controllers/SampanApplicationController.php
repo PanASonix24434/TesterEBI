@@ -422,17 +422,31 @@ class SampanApplicationController extends Controller
         $request->validate([
             'application_id' => 'required|exists:application_sampans,id',
         ]);
-
+    
         $application = ApplicationSampan::findOrFail($request->application_id);
+    
+        if (is_null($application->ppn_decision)) {
+            return redirect()->back()
+                ->with('sa_error', 'Ralat: Keputusan permohonan belum ditetapkan.');
+        }
+
+        // Get the user who created this application
+        $user = \App\Models\User::find($application->created_by);
+
+        if (!$user || empty($user->email)) {
+            return redirect()->back()
+                ->with('sa_error', 'Ralat: Tiada emel pemohon dijumpai.');
+        }
 
         // Send email
-        Mail::to('kaifahmi.99@gmail.com')->queue(new SampanApplicationEmail([
+        Mail::to($user->email)->queue(new SampanApplicationEmail([
             'keputusan' => $application->ppn_decision,
             'pin_number' => $application->ppn_pin_number,
         ]));
-
+    
         return redirect()->back()->with('sa_success', 'Surat keputusan telah dihantar kepada pemohon.');
     }
+    
 
     
 
