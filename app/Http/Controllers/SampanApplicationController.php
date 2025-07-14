@@ -404,8 +404,11 @@ class SampanApplicationController extends Controller
                 // Generate random 6-digit pin number if approved
                 $application->ppn_pin_number = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
             }
+            else{
+                $application->ppn_pin_number = null;
+            }
     
-            $application->status = \App\Enums\SampanApplication\ApplicationStatus::KEPUTUSAN_PPN;
+            $application->status = ApplicationStatus::KEPUTUSAN_PPN;
             $application->updated_by = $request->user()->id ?? null;
             $application->save();
     
@@ -471,6 +474,41 @@ class SampanApplicationController extends Controller
             'noPendaftaran'
         ));
     }
+
+    public function store_ssd_number(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'application_id' => 'required|exists:application_sampans,id',
+            'ssd_lesen' => 'required|string|max:255',
+            'ssd_geran' => 'required|string|max:255',
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput()
+                ->with('sa_error', 'Maklumat SSD tidak lengkap atau tidak sah.');
+        }
+
+        DB::beginTransaction();
+        try {
+            $application = ApplicationSampan::findOrFail($request->application_id);
+
+            $application->license_ssd_no = $request->ssd_lesen;
+            $application->status = ApplicationStatus::NO_SSD_DISERAH_KDP;
+            $application->grant_ssd_no = $request->ssd_geran;
+            $application->updated_by = $request->user()->id ?? null;
+
+            $application->save();
+
+            DB::commit();
+            return redirect()->back()->with('sa_success', 'Maklumat SSD berjaya disimpan!');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return redirect()->back()->with('sa_error', 'Ralat: ' . $e->getMessage());
+        }
+    }
+
 
     public function payment_receipt_no(Request $request)
     {
