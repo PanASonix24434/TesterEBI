@@ -91,12 +91,26 @@
                                                                 </ul>
                                                                 @break
 
-                                                            @case(\App\Enums\SampanApplication\ApplicationStatus::KEPUTUSAN_PPN)
-                                                                {{ \App\Enums\SampanApplication\ApplicationStatus::toString($status) }}
-                                                                <ul class="mb-0">
-                                                                    <li>Keputusan telah dibuat oleh PPN</li>
-                                                                </ul>
-                                                                @break
+                                                                @case(\App\Enums\SampanApplication\ApplicationStatus::KEPUTUSAN_PPN)
+                                                                    {{ \App\Enums\SampanApplication\ApplicationStatus::toString($status) }}
+                                                                    <ul class="mb-0">
+                                                                        <li>
+                                                                            @switch($application->ppn_decision)
+                                                                                @case(1)
+                                                                                    Permohonan Lulus
+                                                                                    @break
+                                                                                @case(0)
+                                                                                    Permohonan Tidak Lulus
+                                                                                    @break
+                                                                                @case(-1)
+                                                                                    Permohonan Tidak Lengkap
+                                                                                    @break
+                                                                                @default
+                                                                            @endswitch
+                                                                        </li>
+                                                                    </ul>
+                                                                    @break
+
 
                                                             @case(\App\Enums\SampanApplication\ApplicationStatus::NO_SSD_DISERAH_KDP)
                                                                 {{ \App\Enums\SampanApplication\ApplicationStatus::toString($status) }}
@@ -139,12 +153,12 @@
 
                                                     <!-- Pemohon actions -->
                                                     <td>
-                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::DISEMAK_FAD && $application->fad_approval == 1)
+                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::DISEMAK_FAD && $application->fad_approval)
                                                             <a href="{{ route('sampan-application.pemohon.letter_of_undertaking.view', ['id' => $application->id]) }}"
                                                                class="btn btn-sm btn-primary mb-1">Akujanji</a><br>
                                                         @endif
                                                         
-                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::DISEMAK_KDP && $application->kdp_review ==1 && $application->kdp_support == 1)
+                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::DISEMAK_KDP && $application->kdp_review && $application->kdp_support )
                                                         <a href="{{ route('sampan-application.pemohon.vessel_no_agreement.view', ['id' => $application->id]) }}"
                                                            class="btn btn-sm btn-primary">No Vesel</a>
                                                         @endif
@@ -184,8 +198,10 @@
 
                                                     <!-- PPN actions -->
                                                     <td>
+                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::PERS_KAPAL_NO_VESEL_PEMOHON && $application->applicant_agree_vessel_no)
                                                         <a href="{{ route('sampan-application.ppn.generate_decision_letter.view', ['id' => $application->id]) }}"
                                                            class="btn btn-sm btn-primary">Surat Keputusan</a>
+                                                        @endif
                                                     </td>
                                                 </tr>
                                             @empty
