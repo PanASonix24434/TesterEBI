@@ -196,6 +196,7 @@ class SampanApplicationController extends Controller
 
     public function store_letter_of_undertaking(Request $request)
     {
+        //This method updates the applicant request lpi col to 1, and the status col to the enum of Pemeriksaan Pendaftaran Dimohon
         $validator = Validator::make($request->all(), [
             'akuan' => 'accepted',
         ]);
@@ -235,6 +236,41 @@ class SampanApplicationController extends Controller
         $application = ApplicationSampan::findOrFail($request->query('id'));
         $brands = ['Yanmar', 'Suzuki', 'Honda', 'Tohatsu', 'Mercury'];
         return view('app.sampan_application.staff.fad_kdp.lpi_form', compact('application', 'brands'));
+    }
+
+    public function store_lpi_form(Request $request)
+    {
+        //Update the lpi date column, the status column, and all the other lpi columns (not yet implemented).
+        // dd($request);
+        $validator = Validator::make($request->all(), [
+            'application_id' => 'required|exists:application_sampans,id',
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput()
+                ->with('sa_error', 'Sila pilih permohonan yang sah.');
+        }
+
+        DB::beginTransaction();
+        try {
+            $application = ApplicationSampan::findOrFail($request->application_id);
+
+            // Just update the status to the enum value
+            $application->status = ApplicationStatus::LAPORAN_LPI_DIISI;
+            $application->updated_by = $request->user()->id ?? null;
+            $application->lpi_date = now(); 
+            $application->save();
+
+            DB::commit();
+            return redirect()->back()->with('sa_success', 'Status berjaya dikemas kini!');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return redirect()->back()
+                ->withInput()
+                ->with('sa_error', 'Ralat: ' . $e->getMessage());
+        }
     }
 
     public function review_support(Request $request)

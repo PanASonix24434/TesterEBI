@@ -4062,7 +4062,8 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 
 		//fad or kdp
 		Route::get('/lpi_form', [SampanApplicationController::class, 'lpi_form'])->name('fad_kdp.lpi_form.view');
-		
+			Route::post('/lpi_form', [SampanApplicationController::class, 'store_lpi_form'])->name('fad_kdp.lpi_form.store');
+
 		//kdp
 		Route::get('/review_support', [SampanApplicationController::class, 'review_support'])->name('kdp.review_support.view');
 		Route::get('/ssd_number', [SampanApplicationController::class, 'ssd_number'])->name('kdp.ssd_number.view');
