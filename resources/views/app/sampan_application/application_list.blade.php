@@ -204,6 +204,13 @@
                                                         <a href="{{ route('sampan-application.ppn.generate_decision_letter.view', ['id' => $application->id]) }}"
                                                            class="btn btn-sm btn-primary">Surat Keputusan</a>
                                                         @endif
+                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::KEPUTUSAN_PPN && $application->ppn_decision !== null)
+                                                        <form method="POST" action="{{ route('sampan-application.ppn.decision_letter.send') }}">
+                                                        @csrf
+                                                        <input type="hidden" name="application_id" value="{{ $application->id }}">
+                                                        <button type="submit" class="btn btn-primary">Hantar Surat Permohonan</button>
+                                                        </form>
+                                                        @endif
                                                     </td>
                                                 </tr>
                                             @empty
