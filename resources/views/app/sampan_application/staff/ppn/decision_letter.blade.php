@@ -162,4 +162,4 @@
 
 @push('scripts')
     @include('inc.sweetalert')
-@endpushphp
+@endpush
