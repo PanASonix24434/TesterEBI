@@ -18,6 +18,8 @@ class ApplicationSampan extends Model
     public $incrementing = false;
 
     protected $fillable = [
+        'applicant_id',
+        
         // Tab "Bina Baru"
         'resit_pembelian_enjin',
         'resit_pembelian_bot',
