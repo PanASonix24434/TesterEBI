@@ -56,7 +56,7 @@
 
             <div class="mb-3">
               <div class="form-check form-check-inline">
-                <input class="form-check-input" type="radio" name="fad_approval" id="lengkap" value="1" required>
+                <input class="form-check-input" type="radio" name="fad_approval" id="lengkap" value="4" required>
                 <label class="form-check-label" for="lengkap">Lengkap</label>
               </div>
               <div class="form-check form-check-inline">
@@ -82,3 +82,6 @@
 </div>
 </div></div>
 @endsection
+@push('scripts')
+    @include('inc.sweetalert')
+@endpush
