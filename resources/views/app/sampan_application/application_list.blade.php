@@ -115,7 +115,6 @@
                                                             @case(\App\Enums\SampanApplication\ApplicationStatus::NO_SSD_DISERAH_KDP)
                                                                 {{ \App\Enums\SampanApplication\ApplicationStatus::toString($status) }}
                                                                 <ul class="mb-0">
-                                                                    <li>No SSD diserahkan</li>
                                                                 </ul>
                                                                 @break
 

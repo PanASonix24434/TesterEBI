@@ -94,8 +94,10 @@
 
                 <!-- Tindakan Tab -->
                 <div class="tab-pane fade" id="tindakan" role="tabpanel">
-                  <form method="POST" action="#" id="ssdForm">
+                <form method="POST" action="{{ route('sampan-application.kdp.ssd_number.store') }}" id="ssdForm">
                     @csrf
+                    <input type="hidden" name="application_id" value="{{ $application->id }}">
+
                     <h5 class="fw-bold mt-3" style="color:#0d6efd;">Serah SSD Lama</h5>
                     <hr style="border: 2px solid #0d6efd;">
 
@@ -169,3 +171,7 @@
   });
 </script>
 @endsection
+
+@push('scripts')
+    @include('inc.sweetalert')
+@endpush
