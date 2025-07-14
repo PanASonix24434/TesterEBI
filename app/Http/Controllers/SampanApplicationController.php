@@ -378,6 +378,38 @@ class SampanApplicationController extends Controller
         ));
     }
 
+    public function store_decision_letter(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'application_id' => 'required|exists:application_sampans,id',
+            'keputusan' => 'required|in:1,0,-1',
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput()
+                ->with('sa_error', 'Maklumat tidak lengkap atau tidak sah.');
+        }
+
+        DB::beginTransaction();
+        try {
+            $application = ApplicationSampan::findOrFail($request->application_id);
+
+            $application->ppn_decision = $request->keputusan;
+            $application->status = ApplicationStatus::KEPUTUSAN_PPN;
+            $application->updated_by = $request->user()->id ?? null;
+            $application->save();
+
+            DB::commit();
+            return redirect()->back()->with('sa_success', 'Keputusan permohonan berjaya disimpan.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return redirect()->back()->with('sa_error', 'Ralat: ' . $e->getMessage());
+        }
+    }
+
+
     public function ssd_number(Request $request)
     {
         $application = ApplicationSampan::findOrFail($request->query('id'));
