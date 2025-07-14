@@ -82,8 +82,9 @@
         </div>
 
         <div class="card-body text-start">
-          <form method="POST" action="#" enctype="multipart/form-data" id="vesselForm">
+          <form method="POST" action="{{ route('sampan-application.fad_kdp.lpi_form.store') }}" enctype="multipart/form-data" id="vesselForm">
             @csrf
+            <input type="hidden" name="application_id" value="{{ $application->id }}">
             <div class="tab-content">
               <!-- Tab 1: Maklumat Pemilik -->
               <div class="tab-pane fade show active" id="pemilik" role="tabpanel">
@@ -1078,3 +1079,6 @@
   document.addEventListener('DOMContentLoaded', loadTabData);
 </script>
 @endsection
+@push('scripts')
+    @include('inc.sweetalert')
+@endpush
