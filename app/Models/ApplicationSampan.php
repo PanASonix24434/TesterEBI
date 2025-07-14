@@ -47,8 +47,13 @@ class ApplicationSampan extends Model
         'generator_kk',
         'generator_kw',
 
-        //fad
+        // FAD
         'fad_approval',
         'fad_comment',
+
+        // Added for LPI form & status
+        'status',
+        'lpi_date',
+        'updated_by',
     ];
 }
