@@ -26,7 +26,7 @@ class ApplicationStatus
             case self::PEMERIKSAAN_PENDAFTARAN_DIMOHON_PEMOHON:
                 return 'Pemeriksaan Pendaftaran Dimohon (Pemohon)';
             case self::LAPORAN_LPI_DIISI:
-                return 'Laporan LPI Diisi (FAD)';
+                return 'Laporan LPI Diisi (FAD/KDP)';
             case self::DISEMAK_KDP:
                 return 'Disemak (KDP)';
             case self::PERS_KAPAL_NO_VESEL_PEMOHON:
@@ -52,7 +52,7 @@ class ApplicationStatus
             self::DIBUAT_PEMOHON => 'Dibuat (Pemohon)',
             self::DISEMAK_FAD => 'Disemak (FAD)',
             self::PEMERIKSAAN_PENDAFTARAN_DIMOHON_PEMOHON => 'Pemeriksaan Pendaftaran Dimohon (Pemohon)',
-            self::LAPORAN_LPI_DIISI => 'Laporan LPI Diisi (FAD)',
+            self::LAPORAN_LPI_DIISI => 'Laporan LPI Diisi (FAD/KDP)',
             self::DISEMAK_KDP => 'Disemak (KDP)',
             self::PERS_KAPAL_NO_VESEL_PEMOHON => 'Persetujuan No Vesel Diisi (Pemohon)',
             self::KEPUTUSAN_PPN => 'Keputusan Permohonan Diisi (PPN)',
