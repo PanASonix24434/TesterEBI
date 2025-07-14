@@ -132,7 +132,7 @@
                   <div class="d-flex justify-content-center gap-2 mt-5">
                     <button type="button" class="btn btn-light" onclick="prevTab('status-tab')">Kembali</button>
                     <button type="submit" class="btn btn-primary">Simpan</button><!-- Cetak & Hantar Surat Button -->
-                    <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#confirmSendModal">
+                    <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#confirmSendModal" {{ $application->ppn_decision == null ? 'disabled' : '' }}>
                         Cetak & Hantar Surat
                     </button>
 
