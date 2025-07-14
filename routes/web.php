@@ -4061,6 +4061,8 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 		Route::get('/review-comment', [SampanApplicationController::class, 'review_comment'])->name('fad.review_comment.view');
 			Route::post('/review-comment', [SampanApplicationController::class, 'store_review_comment'])->name('fad.review_comment.store');
 		Route::get('/payment_receipt_no', [SampanApplicationController::class, 'payment_receipt_no'])->name('fad.payment_receipt_no.view');
+			Route::post('/payment_receipt_no', [SampanApplicationController::class, 'store_payment_receipt_no'])->name('fad.payment_receipt_no.store');
+
 
 		//fad or kdp
 		Route::get('/lpi_form', [SampanApplicationController::class, 'lpi_form'])->name('fad_kdp.lpi_form.view');
