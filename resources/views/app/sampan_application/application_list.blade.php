@@ -188,8 +188,10 @@
                                                         <a href="{{ route('sampan-application.kdp.review_support.view', ['id' => $application->id]) }}"
                                                            class="btn btn-sm btn-primary mb-1">Semakan Sokongan</a><br>
                                                         @endif
+                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::KEPUTUSAN_PPN && $application->ppn_decision == 1)
                                                         <a href="{{ route('sampan-application.kdp.ssd_number.view', ['id' => $application->id]) }}"
                                                            class="btn btn-sm btn-primary mb-1">Serahan SSD</a><br>
+                                                        @endif  
                                                         <a href="{{ route('sampan-application.kdp.payment_verification.view', ['id' => $application->id]) }}"
                                                            class="btn btn-sm btn-primary mb-1">Pengesahan Bayaran</a><br>
                                                         <a href="{{ route('sampan-application.kdp.card_print.view', ['id' => $application->id]) }}"

@@ -11,6 +11,8 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 use App\Enums\SampanApplication\ApplicationStatus;
+use App\Mail\SampanApplicationEmail;
+use Illuminate\Support\Facades\Mail;
 
 class SampanApplicationController extends Controller
 {
@@ -384,23 +386,29 @@ class SampanApplicationController extends Controller
             'application_id' => 'required|exists:application_sampans,id',
             'keputusan' => 'required|in:1,0,-1',
         ]);
-
+    
         if ($validator->fails()) {
             return redirect()->back()
                 ->withErrors($validator)
                 ->withInput()
                 ->with('sa_error', 'Maklumat tidak lengkap atau tidak sah.');
         }
-
+    
         DB::beginTransaction();
         try {
             $application = ApplicationSampan::findOrFail($request->application_id);
-
+    
             $application->ppn_decision = $request->keputusan;
-            $application->status = ApplicationStatus::KEPUTUSAN_PPN;
+    
+            if ($request->keputusan == 1) {
+                // Generate random 6-digit pin number if approved
+                $application->ppn_pin_number = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+            }
+    
+            $application->status = \App\Enums\SampanApplication\ApplicationStatus::KEPUTUSAN_PPN;
             $application->updated_by = $request->user()->id ?? null;
             $application->save();
-
+    
             DB::commit();
             return redirect()->back()->with('sa_success', 'Keputusan permohonan berjaya disimpan.');
         } catch (\Exception $e) {
@@ -408,6 +416,25 @@ class SampanApplicationController extends Controller
             return redirect()->back()->with('sa_error', 'Ralat: ' . $e->getMessage());
         }
     }
+
+    public function send_decision_letter(Request $request)
+    {
+        $request->validate([
+            'application_id' => 'required|exists:application_sampans,id',
+        ]);
+
+        $application = ApplicationSampan::findOrFail($request->application_id);
+
+        // Send email
+        Mail::to('kaifahmi.99@gmail.com')->queue(new SampanApplicationEmail([
+            'keputusan' => $application->ppn_decision,
+            'pin_number' => $application->ppn_pin_number,
+        ]));
+
+        return redirect()->back()->with('sa_success', 'Surat keputusan telah dihantar kepada pemohon.');
+    }
+
+    
 
 
     public function ssd_number(Request $request)
