@@ -122,6 +122,11 @@
                                                                 {{ \App\Enums\SampanApplication\ApplicationStatus::toString($status) }}
                                                                 <ul class="mb-0">
                                                                     <li>Resit Bayaran diisi oleh FAD</li>
+                                                                    <ol>
+                                                                    @foreach ($application->paymentReceiptItems as $item)
+                                                                        <li>{{ $item->item_name }} — RM {{ number_format($item->item_cost, 2) }}</li>
+                                                                    @endforeach
+                                                                    </ol>
                                                                 </ul>
                                                                 @break
 
@@ -173,8 +178,10 @@
                                                         <a href="{{ route('sampan-application.fad_kdp.lpi_form.view', ['id' => $application->id]) }}"
                                                             class="btn btn-sm btn-primary mb-1">Borang LPI</a><br>
                                                         @endif
+                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::NO_SSD_DISERAH_KDP)
                                                         <a href="{{ route('sampan-application.fad.payment_receipt_no.view', ['id' => $application->id]) }}"
                                                            class="btn btn-sm btn-primary mt-1">Resit Bayaran</a>
+                                                        @endif
                                                     </td>
 
                                                     <!-- KDP actions -->

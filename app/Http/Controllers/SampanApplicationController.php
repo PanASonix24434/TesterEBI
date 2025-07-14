@@ -13,6 +13,7 @@ use Illuminate\Validation\ValidationException;
 use App\Enums\SampanApplication\ApplicationStatus;
 use App\Mail\SampanApplicationEmail;
 use Illuminate\Support\Facades\Mail;
+use App\Models\ApplicationSampanPaymentReceiptItem; // Updated model name
 
 class SampanApplicationController extends Controller
 {
@@ -516,6 +517,58 @@ class SampanApplicationController extends Controller
         return view('app.sampan_application.staff.fad.payment_receipt_no', compact('application'));
     }
 
+    public function store_payment_receipt_no(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'application_id' => 'required|exists:application_sampans,id',
+            'payment_receipt_no' => 'required|string|max:255',
+            'payment_receipt' => 'required|file|mimes:pdf,jpg,jpeg,png|max:5120',
+            'items' => 'required|array|min:1',
+            'items.*.name' => 'required|string|max:255',
+            'items.*.cost' => 'required|numeric|min:0|max:9999999999999.99',
+        ]);
+    
+        if ($validator->fails()) {
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput()
+                ->with('sa_error', 'Maklumat tidak lengkap atau tidak sah.');
+        }
+    
+        DB::beginTransaction();
+    
+        try {
+            $application = ApplicationSampan::findOrFail($request->application_id);
+    
+            // Store the uploaded receipt file in storage/app/public/payment_receipts
+            $filePath = $request->file('payment_receipt')->store('public/permohonan_sampan');
+    
+            // Update Application record
+            $application->payment_receipt_no = $request->payment_receipt_no;
+            $application->payment_receipt_path = $filePath;
+            $application->status = ApplicationStatus::RESIT_BAYARAN_FAD;
+            $application->updated_by = $request->user()->id ?? null;
+            $application->save();
+    
+            // Save each payment item row
+            foreach ($request->items as $item) {
+                ApplicationSampanPaymentReceiptItem::create([
+                    'id' => Str::uuid(),
+                    'application_id' => $application->id,
+                    'item_name' => $item['name'],
+                    'item_cost' => $item['cost'],
+                ]);
+            }
+    
+            DB::commit();
+    
+            return redirect()->back()->with('sa_success', 'Resit bayaran dan senarai item berjaya disimpan.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return redirect()->back()->with('sa_error', 'Ralat: ' . $e->getMessage());
+        }
+    }
+
     public function payment_verification(Request $request)
     {
         $application = ApplicationSampan::findOrFail($request->query('id'));
@@ -533,7 +586,10 @@ class SampanApplicationController extends Controller
 
     public function application_list()
     {
-        $applications = ApplicationSampan::orderBy('created_at', 'desc')->get();
+        $applications = ApplicationSampan::with('paymentReceiptItems')
+        ->orderBy('created_at', 'desc')
+        ->get();
+    
         return view('app.sampan_application.application_list', compact('applications'));
     }
 }
