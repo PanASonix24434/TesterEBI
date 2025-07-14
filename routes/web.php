@@ -4054,6 +4054,8 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 		Route::get('/letter_of_undertaking', [SampanApplicationController::class, 'letter_of_undertaking'])->name('pemohon.letter_of_undertaking.view');
 			Route::post('/letter_of_undertaking', [SampanApplicationController::class, 'store_letter_of_undertaking'])->name('pemohon.letter_of_undertaking.store');
 		Route::get('/vessel_no_agreement', [SampanApplicationController::class, 'vessel_no_agreement'])->name('pemohon.vessel_no_agreement.view');
+			Route::post('/vessel_no_agreement', [SampanApplicationController::class, 'store_vessel_no_agreement'])->name('pemohon.vessel_no_agreement.store');
+
 
 		//fad
 		Route::get('/review-comment', [SampanApplicationController::class, 'review_comment'])->name('fad.review_comment.view');
@@ -4066,6 +4068,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 
 		//kdp
 		Route::get('/review_support', [SampanApplicationController::class, 'review_support'])->name('kdp.review_support.view');
+			Route::post('/review_support', [SampanApplicationController::class, 'store_review_support'])->name('kdp.review_support.store');
 		Route::get('/ssd_number', [SampanApplicationController::class, 'ssd_number'])->name('kdp.ssd_number.view');
 		Route::get('/payment_verification', [SampanApplicationController::class, 'payment_verification'])->name('kdp.payment_verification.view');
 		Route::get('/card_print', [SampanApplicationController::class, 'card_print'])->name('kdp.card_print.view');

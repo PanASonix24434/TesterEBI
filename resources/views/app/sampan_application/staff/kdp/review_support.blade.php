@@ -86,8 +86,12 @@
 
             <!-- Tab 3: Tindakan -->
             <div class="tab-pane fade" id="tindakan" role="tabpanel">
-              <form method="POST" action="#" id="applicationForm">
-                @csrf
+              <form method="POST" action="{{ route('sampan-application.kdp.review_support.store') }}" id="applicationForm">
+                  @csrf
+
+                  <!-- ADD hidden input for application id -->
+                  <input type="hidden" name="application_id" value="{{ $application->id }}">
+
                 <h5 class="fw-bold">Tindakan</h5>
                 <hr>
 
@@ -107,11 +111,11 @@
                   <label class="form-label" for="sokongan">Sokongan</label>
                   <div class="form-check">
                     <input class="form-check-input" type="radio" name="sokongan" id="sokongan_sokong" value="1">
-                    <label class="form-check-label" for="sokongan_sokong">Lengkap</label>
+                    <label class="form-check-label" for="sokongan_sokong">Sokong</label>
                   </div>
                   <div class="form-check">
                     <input class="form-check-input" type="radio" name="sokongan" id="sokongan_tidak_sokong" value="0">
-                    <label class="form-check-label" for="sokongan_tidak_sokong">Tidak Lengkap</label>
+                    <label class="form-check-label" for="sokongan_tidak_sokong">Tidak Sokong</label>
                   </div>
                 </div>
 
@@ -195,3 +199,6 @@
   document.addEventListener('DOMContentLoaded', loadTabData);
 </script>
 @endsection
+@push('scripts')
+    @include('inc.sweetalert')
+@endpush
