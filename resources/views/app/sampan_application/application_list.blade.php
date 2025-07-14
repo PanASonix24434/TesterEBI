@@ -40,7 +40,8 @@
                                                 <tr>
                                                     <td>{{ $index + 1 }}</td>
                                                     <td>{{ $application->nama_limbungan }}</td>
-                                                    <td>{{ $application->status ?? '-' }}</td>
+                                                    <td>{{ \App\Enums\SampanApplication\ApplicationStatus::toString($application->status) }}</td>
+
                                                     <td>{{ $application->created_at->format('d/m/Y') }}</td>
 
                                                     <!-- Pemohon actions -->

@@ -10,6 +10,7 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
+use App\Enums\SampanApplication\ApplicationStatus;
 
 class SampanApplicationController extends Controller
 {
@@ -163,8 +164,9 @@ class SampanApplicationController extends Controller
         try {
             $application = ApplicationSampan::findOrFail($request->application_id);
     
-            $application->fad_approval = $request->fad_approval; // 
+            $application->fad_approval = $request->fad_approval;
             $application->fad_comment = $request->fad_comment ?? null;
+            $application->status = ApplicationStatus::DISEMAK_FAD; // your status 1
             $application->updated_by = $request->user()->id ?? null;
     
             $application->save();
@@ -180,9 +182,10 @@ class SampanApplicationController extends Controller
                 'user_id' => $request->user()->id ?? null,
             ]);
             return redirect()->back()
-            ->withInput()->with('sa_error', 'Error: ' . $e->getMessage());
+                ->withInput()->with('sa_error', 'Error: ' . $e->getMessage());
         }
     }
+    
     
 
     public function letter_of_undertaking(Request $request)
@@ -211,6 +214,7 @@ class SampanApplicationController extends Controller
             $application = ApplicationSampan::findOrFail($id);
     
             $application->applicant_request_lpi = 1;
+            $application->status = ApplicationStatus::PEMERIKSAAN_PENDAFTARAN_DIMOHON_PEMOHON;
             $application->updated_by = $request->user()->id ?? null;
     
             $application->save();
@@ -224,6 +228,7 @@ class SampanApplicationController extends Controller
                 ->with('sa_error', 'Ralat: ' . $e->getMessage());
         }
     }
+    
 
     public function lpi_form(Request $request)
     {
