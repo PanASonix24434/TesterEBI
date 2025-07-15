@@ -45,7 +45,8 @@
                                                     <td>{{ \App\Enums\SampanApplication\ApplicationStatus::toString($application->status) }}</td>
                                                     <td>{{ $application->created_at->format('d/m/Y') }}</td>
                                                     <td>
-                                                        <a href="#" class="btn btn-sm btn-primary">Lihat</a>
+                                                    <a href="{{ route('sampan-application.fad_kdp.lpi_form.view', ['id' => $application->id]) }}"
+                                                            class="btn btn-sm btn-primary mb-1">Borang LPI</a><br>
                                                     </td>
                                                 </tr>
                                             @empty
