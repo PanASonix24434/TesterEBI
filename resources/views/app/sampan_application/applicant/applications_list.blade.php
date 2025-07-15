@@ -22,21 +22,29 @@
 
                             <div class="card-body p-4">
                                 <div class="table-responsive">
-                                    <table class="table table-bordered table-hover align-middle">
-                                        <thead class="table-light">
+                                <table class="table table-bordered table-hover align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Nama Pemohon</td>
+                                            <th>Jenis Permohonan</th>
+                                            <th>Status</th>
+                                            <th>Tarikh Permohonan</th>
+                                            <th>Tindakan</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @forelse ($applications as $index => $application)
                                             <tr>
-                                                <th>#</th>
-                                                <th>Nama Limbungan</th>
-                                                <th>Status</th>
-                                                <th>Tarikh Permohonan</th>
-                                                <th>Tindakan</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            @forelse ($applications as $index => $application)
-                                                <tr>
-                                                    <td>{{ $index + 1 }}</td>
-                                                    <td>{{ $application->nama_limbungan }}</td>
+                                                <td>{{ $index + 1 }}</td>
+                                                <td>{{ $application->applicant->name}}</td>
+                                                <td>
+                                                    @if ($application->resit_pembelian_enjin && $application->resit_pembelian_bot && $application->nama_limbungan)
+                                                        Bina Baru
+                                                    @else
+                                                        Terpakai
+                                                    @endif
+                                                </td>
                                                     <td>{{ \App\Enums\SampanApplication\ApplicationStatus::toString($application->status) }}</td>
                                                     <td>{{ $application->created_at->format('d/m/Y') }}</td>
                                                     <td>
