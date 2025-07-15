@@ -591,7 +591,7 @@ class SampanApplicationController extends Controller
         ->orderBy('created_at', 'desc')
         ->get();
     
-        return view('app.sampan_application.application_list', compact('applications'));
+        return view('app.sampan_application.dev_application_list', compact('applications'));
     }
 
 

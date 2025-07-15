@@ -45,7 +45,8 @@
                                                     <td>{{ \App\Enums\SampanApplication\ApplicationStatus::toString($application->status) }}</td>
                                                     <td>{{ $application->created_at->format('d/m/Y') }}</td>
                                                     <td>
-                                                        <a href="#" class="btn btn-sm btn-primary">Lihat</a>
+                                                    <a href="{{ route('sampan-application.kdp.payment_verification.view', ['id' => $application->id]) }}"
+                                                           class="btn btn-sm btn-primary mb-1">Pengesahan Bayaran</a><br>
                                                     </td>
                                                 </tr>
                                             @empty
