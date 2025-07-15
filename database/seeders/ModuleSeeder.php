@@ -120,7 +120,7 @@ class ModuleSeeder extends Seeder
         //     Module::seedChild('Caches', 'Caches', 'caches', '/administration/caches', 6, 'Pentadbiran');
 
         // 51 - Modul Sampan
-        // Module::seed('Permohonan Sampan', 'Sampan Application', 'sampan-application', '/sampan-application', 'fas fa-ship', 51, true);
+        Module::seed('Permohonan Sampan', 'Sampan Application', 'sampan-application', '/sampan-application', 'fas fa-ship', 51, true);
         
             //Dev 
             Module::seedChild('(DEV) Senarai Permohonan', 'Application List', 'application-list', '/sampan-application/test/application-list', 1, 'Permohonan Sampan');
