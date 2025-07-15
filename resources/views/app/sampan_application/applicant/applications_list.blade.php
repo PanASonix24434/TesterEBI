@@ -48,7 +48,15 @@
                                                     <td>{{ \App\Enums\SampanApplication\ApplicationStatus::toString($application->status) }}</td>
                                                     <td>{{ $application->created_at->format('d/m/Y') }}</td>
                                                     <td>
-                                                        <a href="#" class="btn btn-sm btn-primary">Lihat</a>
+                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::DISEMAK_FAD && $application->fad_approval)
+                                                            <a href="{{ route('sampan-application.pemohon.letter_of_undertaking.view', ['id' => $application->id]) }}"
+                                                               class="btn btn-sm btn-primary mb-1">Akujanji</a><br>
+                                                        @endif
+                                                        
+                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::DISEMAK_KDP && $application->kdp_review && $application->kdp_support )
+                                                        <a href="{{ route('sampan-application.pemohon.vessel_no_agreement.view', ['id' => $application->id]) }}"
+                                                           class="btn btn-sm btn-primary">No Vesel</a>
+                                                        @endif
                                                     </td>
                                                 </tr>
                                             @empty
