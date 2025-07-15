@@ -14,6 +14,7 @@ use App\Enums\SampanApplication\ApplicationStatus;
 use App\Mail\SampanApplicationEmail;
 use Illuminate\Support\Facades\Mail;
 use App\Models\ApplicationSampanPaymentReceiptItem; // Updated model name
+use Illuminate\Support\Facades\Auth;
 
 class SampanApplicationController extends Controller
 {
@@ -592,4 +593,67 @@ class SampanApplicationController extends Controller
     
         return view('app.sampan_application.application_list', compact('applications'));
     }
+
+
+  // List pages
+    public function applicant_applications_list()
+    {
+        $userId = Auth::id();
+
+        $applications = ApplicationSampan::where('created_by', $userId)
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        return view('app.sampan_application.applicant.applications_list', compact('applications'));
+    }
+
+    public function review_comment_list()
+    {
+        $applications = ApplicationSampan::orderBy('created_at', 'desc')->get();
+        return view('app.sampan_application.staff.fad.review_comment_list', compact('applications'));
+    }
+
+    public function payment_receipt_no_list()
+    {
+        $applications = ApplicationSampan::orderBy('created_at', 'desc')->get();
+        return view('app.sampan_application.staff.fad.payment_receipt_no_list', compact('applications'));
+    }
+
+    public function lpi_form_list()
+    {
+        $applications = ApplicationSampan::orderBy('created_at', 'desc')->get();
+        return view('app.sampan_application.staff.fad_kdp.lpi_form_list', compact('applications'));
+    }
+
+    public function review_support_list()
+    {
+        $applications = ApplicationSampan::orderBy('created_at', 'desc')->get();
+        return view('app.sampan_application.staff.kdp.review_support_list', compact('applications'));
+    }
+
+    public function ssd_number_list()
+    {
+        $applications = ApplicationSampan::orderBy('created_at', 'desc')->get();
+        return view('app.sampan_application.staff.kdp.ssd_number_list', compact('applications'));
+    }
+
+    public function payment_verification_list()
+    {
+        $applications = ApplicationSampan::orderBy('created_at', 'desc')->get();
+        return view('app.sampan_application.staff.kdp.payment_verification_list', compact('applications'));
+    }
+
+    public function card_print_list()
+    {
+        $applications = ApplicationSampan::orderBy('created_at', 'desc')->get();
+        return view('app.sampan_application.staff.kdp.card_print_list', compact('applications'));
+    }
+
+    public function decision_letter_list()
+    {
+        $applications = ApplicationSampan::orderBy('created_at', 'desc')->get();
+        return view('app.sampan_application.staff.ppn.decision_letter_list', compact('applications'));
+    }
+
+
 }

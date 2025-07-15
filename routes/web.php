@@ -357,6 +357,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 	//Permohonan Sampan 
 	Route::group(['prefix' => 'sampan-application', 'as' => 'sampan-application.'], function () {
 		//Pemohon
+		Route::get('/applications_list', [SampanApplicationController::class, 'applicant_applications_list'])->name('index');
 		Route::get('/new-application', [SampanApplicationController::class, 'application_form'])->name('pemohon.application_form.view');
 			Route::post('/application_form', [SampanApplicationController::class, 'store_application_form'])->name('pemohon.application_form.store');
 		Route::get('/letter_of_undertaking', [SampanApplicationController::class, 'letter_of_undertaking'])->name('pemohon.letter_of_undertaking.view');
@@ -366,27 +367,35 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 
 
 		//fad
+		Route::get('/review_comment_list', [SampanApplicationController::class, 'review_comment_list'])->name('fad.review_comment.index');
 		Route::get('/review-comment', [SampanApplicationController::class, 'review_comment'])->name('fad.review_comment.view');
 			Route::post('/review-comment', [SampanApplicationController::class, 'store_review_comment'])->name('fad.review_comment.store');
+		Route::get('/payment_receipt_no_list', [SampanApplicationController::class, 'payment_receipt_no_list'])->name('fad.payment_receipt_no.index');
 		Route::get('/payment_receipt_no', [SampanApplicationController::class, 'payment_receipt_no'])->name('fad.payment_receipt_no.view');
 			Route::post('/payment_receipt_no', [SampanApplicationController::class, 'store_payment_receipt_no'])->name('fad.payment_receipt_no.store');
 
 
 		//fad or kdp
+		Route::get('/lpi_form_list', [SampanApplicationController::class, 'lpi_form_list'])->name('fad_kdp.lpi_form.index');
 		Route::get('/lpi_form', [SampanApplicationController::class, 'lpi_form'])->name('fad_kdp.lpi_form.view');
 			Route::post('/lpi_form', [SampanApplicationController::class, 'store_lpi_form'])->name('fad_kdp.lpi_form.store');
 
 		//kdp
+		Route::get('/review_support_list', [SampanApplicationController::class, 'review_support_list'])->name('kdp.review_support.index');
 		Route::get('/review_support', [SampanApplicationController::class, 'review_support'])->name('kdp.review_support.view');
 			Route::post('/review_support', [SampanApplicationController::class, 'store_review_support'])->name('kdp.review_support.store');
+		Route::get('/ssd_number_list', [SampanApplicationController::class, 'ssd_number_list'])->name('kdp.ssd_number.index');
 		Route::get('/ssd_number', [SampanApplicationController::class, 'ssd_number'])->name('kdp.ssd_number.view');
 			Route::post('/ssd_number', [SampanApplicationController::class, 'store_ssd_number'])->name('kdp.ssd_number.store');
+		Route::get('/payment_verification_list', [SampanApplicationController::class, 'payment_verification_list'])->name('kdp.payment_verification.index');
 		Route::get('/payment_verification', [SampanApplicationController::class, 'payment_verification'])->name('kdp.payment_verification.view');
+		Route::get('/card_print_list', [SampanApplicationController::class, 'card_print_list'])->name('kdp.card_print.index');
 		Route::get('/card_print', [SampanApplicationController::class, 'card_print'])->name('kdp.card_print.view');
 			Route::post('/card_print/ssd-save', [SampanApplicationController::class, ''])->name('kdp.card_print.ssd.save');
 			Route::post('/card_print/finish-application', [SampanApplicationController::class, ''])->name('kdp.card_print.finish_application');
 
 		//ppn 		
+		Route::get('/decision_letter_list', [SampanApplicationController::class, 'decision_letter_list'])->name('ppn.decision_letter.index');
 		Route::get('/decision_letter', [SampanApplicationController::class, 'generate_decision_letter'])->name('ppn.generate_decision_letter.view');
 			Route::post('/ppn/decision-letter', [SampanApplicationController::class, 'store_decision_letter'])->name('ppn.generate_decision_letter.submit');
 			Route::post('/ppn/decision-letter/send', [SampanApplicationController::class, 'send_decision_letter'])->name('ppn.decision_letter.send');
@@ -394,6 +403,6 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 
 
 		//View list 
-		Route::get('/application-list', [SampanApplicationController::class, 'application_list'])->name('application_list.view');
+		Route::get('/test/application-list', [SampanApplicationController::class, 'application_list'])->name('application_list.view');
 	});
 });
