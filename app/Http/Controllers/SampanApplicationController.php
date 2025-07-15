@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use App\Models\ApplicationSampan;
+use App\Models\User;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
@@ -233,7 +234,95 @@ class SampanApplicationController extends Controller
                 ->with('sa_error', 'Ralat: ' . $e->getMessage());
         }
     }
+
+    public function lpi_date_list()
+    {
+        $applications = ApplicationSampan::orderBy('created_at', 'desc')->get();
+        return view('app.sampan_application.staff.fad.lpi_date_list', compact('applications'));
+    }
+
+    public function lpi_date(Request $request)
+    {
+        $applicationId = $request->query('id'); // passed as ?id=xxx
+        $application = ApplicationSampan::findOrFail($applicationId);
+
+        return view('app.sampan_application.staff.fad.lpi_date', compact('application'));
+    }
+
+    public function store_lpi_date(Request $request)
+    {
+        $request->validate([
+            'application_id' => 'required|exists:application_sampans,id',
+            'lpi_date' => 'required|date|after_or_equal:today',
+        ]);
+
+        DB::beginTransaction();
+        try {
+            $application = ApplicationSampan::findOrFail($request->application_id);
+            $application->lpi_set_date = $request->lpi_date;
+            $application->status = ApplicationStatus::TARIKH_LPI_DITETAPKAN;
+            $application->save();
+
+            DB::commit();
+            return redirect()->back()
+                ->with('sa_success', 'Tarikh LPI berjaya ditetapkan.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return back()->with('sa_error', 'Ralat: ' . $e->getMessage());
+        }
+    }
+
     
+    public function lpi_date_verification_list()
+    {
+        $applications = ApplicationSampan::orderBy('created_at', 'desc')->get();
+        return view('app.sampan_application.staff.fad_kdp.lpi_date_verification_list', compact('applications'));
+    }
+
+    public function lpi_date_verification(Request $request)
+    {
+        $applicationId = $request->query('id'); // make sure you pass ?id=xxx in your link
+        $application = ApplicationSampan::findOrFail($applicationId);
+
+        // $fadUsers = User::where('role', 'FAD')->get(); // adapt role column if different
+        $fadUsers = User::all();//Dummy, need to update to only retrieve that district's fad later
+
+        return view('app.sampan_application.staff.fad_kdp.lpi_date_verification', compact('application', 'fadUsers'));
+    }
+
+    public function store_lpi_date_verification(Request $request)
+    {
+        $request->validate([
+            'application_id'   => 'required|exists:application_sampans,id',
+            'date_option'      => 'required|in:proceed,override',
+            'new_lpi_date'     => 'nullable|date|after_or_equal:today',
+            'assigned_fad_id'  => 'required|exists:users,id',
+        ]);
+    
+        DB::beginTransaction();
+    
+        try {
+            $application = ApplicationSampan::findOrFail($request->application_id);
+    
+            if ($request->date_option === 'override') {
+                $application->lpi_set_date = $request->new_lpi_date !== null ? $request->new_lpi_date : $application->lpi_set_date;
+            }
+    
+            $application->assigned_fad_id = $request->assigned_fad_id;
+            $application->status = ApplicationStatus::TARIKH_LPI_DISAHKAN;
+    
+            $application->save();
+    
+            DB::commit();
+    
+            return redirect()->back()->with('sa_success', 'Tarikh LPI dan Pegawai FAD berjaya disahkan.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return redirect()->back()->with('sa_error', 'Ralat: ' . $e->getMessage());
+        }
+    }
+    
+
 
     public function lpi_form(Request $request)
     {
