@@ -6,7 +6,7 @@
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-12 mb-4">
-                        <h3 class="mb-0">Senarai Permohonan Vesel Sampan</h3>
+                        <h3 class="mb-0">Senarai Resit Bayaran Permohonan Vesel Sampan</h3>
                     </div>
                 </div>
 
