@@ -333,31 +333,103 @@ class SampanApplicationController extends Controller
 
     public function store_lpi_form(Request $request)
     {
-        //Update the lpi date column, the status column, and all the other lpi columns (not yet implemented).
-        // dd($request);
         $validator = Validator::make($request->all(), [
             'application_id' => 'required|exists:application_sampans,id',
+    
+            // Required files
+            'vessel_pic_leftside' => 'required|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'vessel_pic_overall' => 'required|file|mimes:jpg,jpeg,png,pdf|max:2048',
+    
+            // Optional files
+            'vessel_pic_rightside' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'vessel_pic_front' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'vessel_pic_back' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'gambar_enjin' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'gambar_no_enjin' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'gambar_pev' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'gambar_turbo' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'gambar_generator' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'mtu_ais_pic' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'lampu_pic' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'qr_pic' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'jaket_pic' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'pemadam_pic' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
         ]);
-
+    
         if ($validator->fails()) {
             return redirect()->back()
                 ->withErrors($validator)
                 ->withInput()
-                ->with('sa_error', 'Sila pilih permohonan yang sah.');
+                ->with('sa_error', 'Sila isi maklumat yang diperlukan.');
         }
-
+    
         DB::beginTransaction();
         try {
             $application = ApplicationSampan::findOrFail($request->application_id);
-
-            // Just update the status to the enum value
+    
+            // Create the LPI Report
+            $report = \App\Models\LpiReport::create([
+                'application_sampan_id' => $application->id,
+            ]);
+    
+            $fileFields = [
+                'vessel_pic_leftside',
+                'vessel_pic_overall',
+                'vessel_pic_rightside',
+                'vessel_pic_front',
+                'vessel_pic_back',
+                'gambar_enjin',
+                'gambar_no_enjin',
+                'gambar_pev',
+                'gambar_turbo',
+                'gambar_generator',
+                'mtu_ais_pic',
+                'lampu_pic',
+                'qr_pic',
+                'jaket_pic',
+                'pemadam_pic',
+            ];
+    
+            // Save uploaded files with FULL relative path
+            foreach ($fileFields as $field) {
+                if ($request->hasFile($field)) {
+                    $storedPath = $request->file($field)->store('public/permohonan_sampan');
+                    \App\Models\LpiField::create([
+                        'lpi_report_id' => $report->id,
+                        'field_name' => $field,
+                        'value' => $storedPath, // store full path like 'public/permohonan_sampan/xyz.png'
+                        'is_file' => true,
+                    ]);
+                } else {
+                    // If file input not uploaded, still save record as NULL
+                    \App\Models\LpiField::create([
+                        'lpi_report_id' => $report->id,
+                        'field_name' => $field,
+                        'value' => null,
+                        'is_file' => true,
+                    ]);
+                }
+            }
+    
+            // Save ALL other fields, even if null
+            $exclude = array_merge(['_token', 'application_id'], $fileFields);
+            foreach ($request->except($exclude) as $field => $value) {
+                \App\Models\LpiField::create([
+                    'lpi_report_id' => $report->id,
+                    'field_name' => $field,
+                    'value' => $value,
+                    'is_file' => false,
+                ]);
+            }
+    
+            // Update the main application status
             $application->status = ApplicationStatus::LAPORAN_LPI_DIISI;
+            $application->lpi_date = now();
             $application->updated_by = $request->user()->id ?? null;
-            $application->lpi_date = now(); 
             $application->save();
-
+    
             DB::commit();
-            return redirect()->back()->with('sa_success', 'Status berjaya dikemas kini!');
+            return redirect()->back()->with('sa_success', 'Laporan LPI berjaya disimpan.');
         } catch (\Exception $e) {
             DB::rollBack();
             return redirect()->back()
@@ -365,6 +437,10 @@ class SampanApplicationController extends Controller
                 ->with('sa_error', 'Ralat: ' . $e->getMessage());
         }
     }
+    
+    
+    
+    
 
     public function review_support(Request $request)
     {
