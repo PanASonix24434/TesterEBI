@@ -5,8 +5,11 @@
         <div class="app-content-area">
             <div class="container-fluid">
                 <div class="row">
-                    <div class="col-12 mb-4">
-                        <h3 class="mb-0">Senarai Permohonan Vesel Sampan</h3>
+                    <div class="col-12 mb-4 d-flex justify-content-between align-items-center">
+                        <h3 class="mb-0">Senarai Permohonan Vesel Sampan Pengguna</h3>
+                        <a href="{{ route('sampan-application.pemohon.application_form.view') }}" class="btn btn-secondary">
+                            + Permohonan Baru
+                        </a>
                     </div>
                 </div>
 
