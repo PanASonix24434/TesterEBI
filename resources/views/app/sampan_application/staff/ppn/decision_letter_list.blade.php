@@ -6,7 +6,7 @@
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-12 mb-4">
-                        <h3 class="mb-0">Senarai Surat Keputusan Permohonan Vesel Sampan</h3>
+                        <h3 class="mb-0">Senarai Permohonan Vesel Sampan</h3>
                     </div>
                 </div>
 
@@ -19,44 +19,30 @@
 
                             <div class="card-body p-4">
                                 <div class="table-responsive">
-                                <table class="table table-bordered table-hover align-middle">
-                                    <thead class="table-light">
-                                        <tr>
-                                            <th>#</th>
-                                            <th>Nama Pemohon</td>
-                                            <th>Jenis Permohonan</th>
-                                            <th>Status</th>
-                                            <th>Tarikh Permohonan</th>
-                                            <th>Tindakan</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @forelse ($applications as $index => $application)
+                                    <table class="table table-bordered table-hover align-middle">
+                                        <thead class="table-light">
                                             <tr>
-                                                <td>{{ $index + 1 }}</td>
-                                                <td>{{ $application->applicant->name}}</td>
-                                                <td>
-                                                    @if ($application->resit_pembelian_enjin && $application->resit_pembelian_bot && $application->nama_limbungan)
-                                                        Bina Baru
-                                                    @else
-                                                        Terpakai
-                                                    @endif
-                                                </td>
-                                                    <td>@include('partials.sampan_application_status', ['application' => $application])</td>
-
+                                                <th>#</th>
+                                                <th>Nama Limbungan</th>
+                                                <th>Status</th>
+                                                <th>Tarikh Permohonan</th>
+                                                <th>Tindakan</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @forelse ($applications as $index => $application)
+                                                <tr>
+                                                    <td>{{ $index + 1 }}</td>
+                                                    <td>{{ $application->nama_limbungan }}</td>
+                                                    <td>{{ \App\Enums\SampanApplication\ApplicationStatus::toString($application->status) }}</td>
                                                     <td>{{ $application->created_at->format('d/m/Y') }}</td>
                                                     <td>
-                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::PERS_KAPAL_NO_VESEL_PEMOHON && $application->applicant_agree_vessel_no)
-                                                        <a href="{{ route('sampan-application.ppn.generate_decision_letter.view', ['id' => $application->id]) }}"
-                                                           class="btn btn-sm btn-primary">
-                                                           <i class="fas fa-file-alt"></i> Surat Keputusan
-                                                        </a>
-                                                        @endif
+                                                        <a href="#" class="btn btn-sm btn-primary">Lihat</a>
                                                     </td>
                                                 </tr>
                                             @empty
                                                 <tr>
-                                                    <td colspan="6" class="text-center">Tiada rekod permohonan.</td>
+                                                    <td colspan="5" class="text-center">Tiada rekod permohonan.</td>
                                                 </tr>
                                             @endforelse
                                         </tbody>
