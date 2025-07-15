@@ -19,26 +19,54 @@
           <h3 class="mb-0 text-white">Borang Maklumat Semakan Dokumen dan Ulasan</h3>
         </div>
         <div class="card-body">
-          <div class="row mb-3">
-            <div class="col-md-6 mb-3">
-              <label for="no_fail_ga" class="form-label">Nombor Fail General Arrangement (GA)</label>
-              <input type="text" class="form-control" id="no_fail_ga" name="no_fail_ga" value="{{ $application['no_fail_ga'] }}" readonly>
-            </div>
-            <div class="col-md-6 mb-3">
-              <label for="ship_surveyor" class="form-label">Ship Surveyor yang dilantik</label>
-              <input type="text" class="form-control" id="ship_surveyor" name="ship_surveyor" value="{{ $application['ship_surveyor'] }}" readonly>
-            </div>
-          </div>
-          <div class="row mb-3">
-            <div class="col-md-6 mb-3">
-              <label for="surat_tempahan" class="form-label">Surat Tempahan Shipyard</label>
-              <input type="text" class="form-control" id="surat_tempahan" name="surat_tempahan" value="{{ $application['surat_tempahan'] }}" readonly>
-            </div>
-            <div class="col-md-6 mb-3">
-              <label for="cadangan_shipyard" class="form-label">Cadangan Shipyard / Ship Builder</label>
-              <input type="text" class="form-control" id="cadangan_shipyard" name="cadangan_shipyard" value="{{ $application['cadangan_shipyard'] }}" readonly>
-            </div>
-          </div>
+          
+          <h5>Maklumat Permohonan</h5>
+          <ul>
+            <li>Panjang: {{ $application->panjang ?? '-' }}</li>
+            <li>Lebar: {{ $application->lebar ?? '-' }}</li>
+            <li>Dalam: {{ $application->dalam ?? '-' }}</li>
+            <li>Tanan: {{ $application->tanan ?? '-' }}</li>
+            <li>Jenama: {{ $application->jenama ?? '-' }}</li>
+            <li>Model: {{ $application->model ?? '-' }}</li>
+            <li>Kuasa Kuda: {{ $application->kuasa_kuda ?? '-' }}</li>
+            <li>No Enjin: {{ $application->no_enjin ?? '-' }}</li>
+            <li>Turbo: {{ $application->turbo ?? '-' }}</li>
+            <li>Keadaan Enjin: {{ $application->keadaan_enjin ?? '-' }}</li>
+            <li>Penandaan PEV: {{ $application->penandaan_pev ?? '-' }}</li>
+            <li>No PEV: {{ $application->no_pev ?? '-' }}</li>
+            <li>Tangki Minyak (Unit): {{ $application->tangki_minyak_unit ?? '-' }}</li>
+            <li>Tangki Minyak (Liter): {{ $application->tangki_minyak_liter ?? '-' }}</li>
+            <li>Generator (KK): {{ $application->generator_kk ?? '-' }}</li>
+            <li>Generator (KW): {{ $application->generator_kw ?? '-' }}</li>
+          </ul>
+
+          <h5>Dokumen Dimuat Naik</h5>
+          <ul>
+            @if ($application->resit_pembelian_enjin)
+              <li>
+                <a href="{{ Storage::url($application->resit_pembelian_enjin) }}" target="_blank">
+                  Resit Pembelian Enjin
+                </a>
+              </li>
+            @endif
+
+            @if ($application->resit_pembelian_bot)
+              <li>
+                <a href="{{ Storage::url($application->resit_pembelian_bot) }}" target="_blank">
+                  Resit Pembelian Bot
+                </a>
+              </li>
+            @endif
+
+            @if ($application->dokumen_jual_beli)
+              <li>
+                <a href="{{ Storage::url($application->dokumen_jual_beli) }}" target="_blank">
+                  Dokumen Jual Beli
+                </a>
+              </li>
+            @endif
+          </ul>
+
         </div>
       </div>
 
@@ -52,7 +80,7 @@
             @csrf
 
             <!-- Hidden Application ID -->
-            <input type="hidden" name="application_id" value="{{ $application['id'] }}">
+            <input type="hidden" name="application_id" value="{{ $application->id }}">
 
             <div class="mb-3">
               <div class="form-check form-check-inline">
@@ -82,6 +110,7 @@
 </div>
 </div></div>
 @endsection
+
 @push('scripts')
     @include('inc.sweetalert')
 @endpush
