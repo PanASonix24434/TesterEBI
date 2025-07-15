@@ -45,7 +45,13 @@
                                                     <td>{{ \App\Enums\SampanApplication\ApplicationStatus::toString($application->status) }}</td>
                                                     <td>{{ $application->created_at->format('d/m/Y') }}</td>
                                                     <td>
-                                                        <a href="#" class="btn btn-sm btn-primary">Lihat</a>
+                                                        <a href="{{ route('sampan-application.ppn.generate_decision_letter.view', ['id' => $application->id]) }}"
+                                                           class="btn btn-sm btn-primary">Surat Keputusan</a>
+                                                        <form method="POST" action="{{ route('sampan-application.ppn.decision_letter.send') }}">
+                                                        @csrf
+                                                        <input type="hidden" name="application_id" value="{{ $application->id }}">
+                                                        <button type="submit" class="btn btn-sm btn-primary" {{$application->status == \App\Enums\SampanApplication\ApplicationStatus::KEPUTUSAN_PPN && $application->ppn_decision !== null ? '' : 'disabled'}}>Hantar Surat Permohonan</button>
+                                                        </form>
                                                     </td>
                                                 </tr>
                                             @empty
