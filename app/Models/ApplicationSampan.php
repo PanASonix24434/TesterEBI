@@ -64,4 +64,9 @@ class ApplicationSampan extends Model
         return $this->hasMany(ApplicationSampanPaymentReceiptItem::class, 'application_id');
     }
 
+    public function applicant()
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
 }
