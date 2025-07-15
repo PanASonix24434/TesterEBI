@@ -370,12 +370,18 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 		Route::get('/review_comment_list', [SampanApplicationController::class, 'review_comment_list'])->name('fad.review_comment.index');
 		Route::get('/review-comment', [SampanApplicationController::class, 'review_comment'])->name('fad.review_comment.view');
 			Route::post('/review-comment', [SampanApplicationController::class, 'store_review_comment'])->name('fad.review_comment.store');
+		Route::get('/lpi_date_list', [SampanApplicationController::class, 'lpi_date_list'])->name('fad.lpi_date.index');
+		Route::get('/lpi_date', [SampanApplicationController::class, 'lpi_date'])->name('fad.lpi_date.view');
+			Route::post('/lpi_date', [SampanApplicationController::class, 'store_lpi_date'])->name('fad.lpi_date.store');
 		Route::get('/payment_receipt_no_list', [SampanApplicationController::class, 'payment_receipt_no_list'])->name('fad.payment_receipt_no.index');
 		Route::get('/payment_receipt_no', [SampanApplicationController::class, 'payment_receipt_no'])->name('fad.payment_receipt_no.view');
 			Route::post('/payment_receipt_no', [SampanApplicationController::class, 'store_payment_receipt_no'])->name('fad.payment_receipt_no.store');
 
 
 		//fad or kdp
+		Route::get('/lpi_date_verification_list', [SampanApplicationController::class, 'lpi_date_verification_list'])->name('fad_kdp.lpi_date_verification.index');
+		Route::get('/lpi_date_verification', [SampanApplicationController::class, 'lpi_date_verification'])->name('fad_kdp.lpi_date_verification.view');
+			Route::post('/lpi_date_verification', [SampanApplicationController::class, 'store_lpi_date_verification'])->name('fad_kdp.lpi_date_verification.store');
 		Route::get('/lpi_form_list', [SampanApplicationController::class, 'lpi_form_list'])->name('fad_kdp.lpi_form.index');
 		Route::get('/lpi_form', [SampanApplicationController::class, 'lpi_form'])->name('fad_kdp.lpi_form.view');
 			Route::post('/lpi_form', [SampanApplicationController::class, 'store_lpi_form'])->name('fad_kdp.lpi_form.store');
