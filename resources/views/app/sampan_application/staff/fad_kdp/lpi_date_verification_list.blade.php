@@ -37,8 +37,10 @@
                         <td>{{ \App\Enums\SampanApplication\ApplicationStatus::toString($application->status) }}</td>
                         <td>{{ $application->created_at->format('d/m/Y') }}</td>
                         <td>
-                          <a href="{{ route('sampan-application.fad.lpi_date_verification.view', ['id' => $application->id]) }}" class="btn btn-sm btn-primary">Lihat</a>
-                        </td>
+                            <a href="{{ route('sampan-application.fad_kdp.lpi_date_verification.view', ['id' => $application->id]) }}"
+                                                            class="btn btn-sm btn-primary mb-1">
+                                                            Pengesahan Tarikh LPI
+                                                            </a><br> </td>
                       </tr>
                     @empty
                       <tr>
