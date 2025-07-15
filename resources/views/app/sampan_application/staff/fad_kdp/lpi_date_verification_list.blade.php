@@ -24,7 +24,6 @@
                     <tr>
                       <th>#</th>
                       <th>Nama Pemohon</th>
-<th>Jenis Permohonan</th>
                       <th>Status</th>
                       <th>Tarikh Permohonan</th>
                       <th>Tindakan</th>
@@ -35,25 +34,15 @@
                       <tr>
                         <td>{{ $index + 1 }}</td>
                         <td>{{ $application->applicant->name ?? '-' }}</td>
-                        <td>
-                            @if ($application->resit_pembelian_enjin && $application->resit_pembelian_bot && $application->nama_limbungan)
-                                Bina Baru
-                            @else
-                                Terpakai
-                            @endif
-                        </td>
-                        <td>@include('partials.sampan_application_status', ['application' => $application])</td>
-
+                        <td>{{ \App\Enums\SampanApplication\ApplicationStatus::toString($application->status) }}</td>
                         <td>{{ $application->created_at->format('d/m/Y') }}</td>
                         <td>
-                            <a href="{{ route('sampan-application.fad_kdp.lpi_date_verification.view', ['id' => $application->id]) }}"
-                                                            class="btn btn-sm btn-primary mb-1">
-                                                            Pengesahan Tarikh LPI
-                                                            </a><br> </td>
+                          <a href="{{ route('sampan-application.fad.lpi_date_verification.view', ['id' => $application->id]) }}" class="btn btn-sm btn-primary">Lihat</a>
+                        </td>
                       </tr>
                     @empty
                       <tr>
-                        <td colspan="6" class="text-center">Tiada rekod permohonan.</td>
+                        <td colspan="5" class="text-center">Tiada rekod permohonan.</td>
                       </tr>
                     @endforelse
                   </tbody>

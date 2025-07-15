@@ -7,14 +7,16 @@ class ApplicationStatus
     const DIBUAT_PEMOHON = 0;
     const DISEMAK_FAD = 1;
     const PEMERIKSAAN_PENDAFTARAN_DIMOHON_PEMOHON = 2;
-    const LAPORAN_LPI_DIISI = 3;
-    const DISEMAK_KDP = 4;
-    const PERS_KAPAL_NO_VESEL_PEMOHON = 5;
-    const KEPUTUSAN_PPN = 6;
-    const NO_SSD_DISERAH_KDP = 7;
-    const RESIT_BAYARAN_FAD = 8;
-    const BAYARAN_DISAHKAN_KDP = 9;
-    const KAD_DICETAK_KDP = 10;
+    const TARIKH_LPI_DITETAPKAN = 3;
+    const TARIKH_LPI_DISAHKAN = 4;
+    const LAPORAN_LPI_DIISI = 5;
+    const DISEMAK_KDP = 6;
+    const PERS_KAPAL_NO_VESEL_PEMOHON = 7;
+    const KEPUTUSAN_PPN = 8;
+    const NO_SSD_DISERAH_KDP = 9;
+    const RESIT_BAYARAN_FAD = 10;
+    const BAYARAN_DISAHKAN_KDP = 11;
+    const KAD_DICETAK_KDP = 12;
 
     public static function toString(int $status): string
     {
@@ -25,6 +27,10 @@ class ApplicationStatus
                 return 'Disemak (FAD)';
             case self::PEMERIKSAAN_PENDAFTARAN_DIMOHON_PEMOHON:
                 return 'Pemeriksaan Pendaftaran Dimohon (Pemohon)';
+            case self::TARIKH_LPI_DITETAPKAN:
+                return 'Tarikh LPI Ditetapkan FAD';
+            case self::TARIKH_LPI_DISAHKAN:
+                return 'Tarikh LPI Disahkan (FAD/KDP)';
             case self::LAPORAN_LPI_DIISI:
                 return 'Laporan LPI Diisi (FAD/KDP)';
             case self::DISEMAK_KDP:
@@ -52,6 +58,8 @@ class ApplicationStatus
             self::DIBUAT_PEMOHON => 'Dibuat (Pemohon)',
             self::DISEMAK_FAD => 'Disemak (FAD)',
             self::PEMERIKSAAN_PENDAFTARAN_DIMOHON_PEMOHON => 'Pemeriksaan Pendaftaran Dimohon (Pemohon)',
+            self::TARIKH_LPI_DITETAPKAN => 'Tarikh LPI Ditentukan',
+            self::TARIKH_LPI_DISAHKAN => 'Tarikh LPI Disahkan',
             self::LAPORAN_LPI_DIISI => 'Laporan LPI Diisi (FAD/KDP)',
             self::DISEMAK_KDP => 'Disemak (KDP)',
             self::PERS_KAPAL_NO_VESEL_PEMOHON => 'Persetujuan No Vesel Diisi (Pemohon)',
