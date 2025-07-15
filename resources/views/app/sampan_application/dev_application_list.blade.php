@@ -48,9 +48,6 @@
                                                         @switch($status)
                                                             @case(\App\Enums\SampanApplication\ApplicationStatus::DIBUAT_PEMOHON)
                                                                 {{ \App\Enums\SampanApplication\ApplicationStatus::toString($status) }}
-                                                                <!-- <ul class="mb-0">
-                                                                    <li>Permohonan baru dihantar</li>
-                                                                </ul> -->
                                                                 @break
 
                                                             @case(\App\Enums\SampanApplication\ApplicationStatus::DISEMAK_FAD)
@@ -64,14 +61,29 @@
                                                             @case(\App\Enums\SampanApplication\ApplicationStatus::PEMERIKSAAN_PENDAFTARAN_DIMOHON_PEMOHON)
                                                                 {{ \App\Enums\SampanApplication\ApplicationStatus::toString($status) }}
                                                                 <ul class="mb-0">
-                                                                    <li>Borang Akujanji Diisi </li>
+                                                                    <li>Borang Akujanji Diisi</li>
+                                                                </ul>
+                                                                @break
+
+                                                            @case(\App\Enums\SampanApplication\ApplicationStatus::TARIKH_LPI_DITETAPKAN)
+                                                                {{ \App\Enums\SampanApplication\ApplicationStatus::toString($status) }}
+                                                                <ul class="mb-0">
+                                                                    <li>Tarikh LPI Ditentukan: {{ $application->lpi_set_date ?? '-' }}</li>
+                                                                </ul>
+                                                                @break
+
+                                                            @case(\App\Enums\SampanApplication\ApplicationStatus::TARIKH_LPI_DISAHKAN)
+                                                                {{ \App\Enums\SampanApplication\ApplicationStatus::toString($status) }}
+                                                                <ul class="mb-0">
+                                                                    <li>Tarikh LPI Disahkan: {{ $application->lpi_set_date ?? '-' }}</li>
+                                                                    <li>Disahkan oleh: {{ $application->assignedFad?->name ?? '-' }}</li>
                                                                 </ul>
                                                                 @break
 
                                                             @case(\App\Enums\SampanApplication\ApplicationStatus::LAPORAN_LPI_DIISI)
                                                                 {{ \App\Enums\SampanApplication\ApplicationStatus::toString($status) }}
                                                                 <ul class="mb-0">
-                                                                    <!-- <li>Laporan LPI telah diisi</li> -->
+                                                                    <li>Laporan LPI telah diisi</li>
                                                                 </ul>
                                                                 @break
 
@@ -87,30 +99,29 @@
                                                             @case(\App\Enums\SampanApplication\ApplicationStatus::PERS_KAPAL_NO_VESEL_PEMOHON)
                                                                 {{ \App\Enums\SampanApplication\ApplicationStatus::toString($status) }}
                                                                 <ul class="mb-0">
-                                                                    <li>No Vesel {{!$application->applicant_agree_vessel_no ? 'Tidak' : ''}} Dipersetuju</li>
+                                                                    <li>No Vesel {{!$application->applicant_agree_vessel_no ? 'Tidak' : ''}} Dipersetujui</li>
                                                                 </ul>
                                                                 @break
 
-                                                                @case(\App\Enums\SampanApplication\ApplicationStatus::KEPUTUSAN_PPN)
-                                                                    {{ \App\Enums\SampanApplication\ApplicationStatus::toString($status) }}
-                                                                    <ul class="mb-0">
-                                                                        <li>
-                                                                            @switch($application->ppn_decision)
-                                                                                @case(1)
-                                                                                    Permohonan Lulus
-                                                                                    @break
-                                                                                @case(0)
-                                                                                    Permohonan Tidak Lulus
-                                                                                    @break
-                                                                                @case(-1)
-                                                                                    Permohonan Tidak Lengkap
-                                                                                    @break
-                                                                                @default
-                                                                            @endswitch
-                                                                        </li>
-                                                                    </ul>
-                                                                    @break
-
+                                                            @case(\App\Enums\SampanApplication\ApplicationStatus::KEPUTUSAN_PPN)
+                                                                {{ \App\Enums\SampanApplication\ApplicationStatus::toString($status) }}
+                                                                <ul class="mb-0">
+                                                                    <li>
+                                                                        @switch($application->ppn_decision)
+                                                                            @case(1)
+                                                                                Permohonan Lulus
+                                                                                @break
+                                                                            @case(0)
+                                                                                Permohonan Tidak Lulus
+                                                                                @break
+                                                                            @case(-1)
+                                                                                Permohonan Tidak Lengkap
+                                                                                @break
+                                                                            @default
+                                                                        @endswitch
+                                                                    </li>
+                                                                </ul>
+                                                                @break
 
                                                             @case(\App\Enums\SampanApplication\ApplicationStatus::NO_SSD_DISERAH_KDP)
                                                                 {{ \App\Enums\SampanApplication\ApplicationStatus::toString($status) }}
@@ -123,9 +134,9 @@
                                                                 <ul class="mb-0">
                                                                     <li>Resit Bayaran diisi oleh FAD</li>
                                                                     <ol>
-                                                                    @foreach ($application->paymentReceiptItems as $item)
-                                                                        <li>{{ $item->item_name }} — RM {{ number_format($item->item_cost, 2) }}</li>
-                                                                    @endforeach
+                                                                        @foreach ($application->paymentReceiptItems as $item)
+                                                                            <li>{{ $item->item_name }} — RM {{ number_format($item->item_cost, 2) }}</li>
+                                                                        @endforeach
                                                                     </ol>
                                                                 </ul>
                                                                 @break
@@ -150,6 +161,7 @@
                                                                     <li>Status tidak dikenalpasti</li>
                                                                 </ul>
                                                         @endswitch
+
                                                     </td>
 
 
@@ -175,18 +187,36 @@
                                                            class="btn btn-sm btn-primary mb-1">Semak Dokumen</a><br>
                                                         @endif
                                                         @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::PEMERIKSAAN_PENDAFTARAN_DIMOHON_PEMOHON)
+                                                        <a href="{{ route('sampan-application.fad.lpi_date.view', ['id' => $application->id]) }}"
+                                                            class="btn btn-sm btn-primary mb-1">
+                                                            Tetapkan Tarikh LPI
+                                                            </a><br>
+                                                        @endif
+                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::TARIKH_LPI_DITETAPKAN)
+                                                        <a href="{{ route('sampan-application.fad_kdp.lpi_date_verification.view', ['id' => $application->id]) }}"
+                                                            class="btn btn-sm btn-primary mb-1">
+                                                            Pengesahan Tarikh LPI
+                                                            </a><br>
+                                                        @endif
+                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::TARIKH_LPI_DISAHKAN)
                                                         <a href="{{ route('sampan-application.fad_kdp.lpi_form.view', ['id' => $application->id]) }}"
                                                             class="btn btn-sm btn-primary mb-1">Borang LPI</a><br>
                                                         @endif
                                                         @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::NO_SSD_DISERAH_KDP)
                                                         <a href="{{ route('sampan-application.fad.payment_receipt_no.view', ['id' => $application->id]) }}"
-                                                           class="btn btn-sm btn-primary mt-1">Resit Bayaran</a>
+                                                           class="btn btn-sm btn-primary mt-1">Resit Bayaran</a><br>
                                                         @endif
                                                     </td>
 
                                                     <!-- KDP actions -->
                                                     <td>
-                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::PEMERIKSAAN_PENDAFTARAN_DIMOHON_PEMOHON)
+                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::TARIKH_LPI_DITETAPKAN)
+                                                        <a href="{{ route('sampan-application.fad_kdp.lpi_date_verification.view', ['id' => $application->id]) }}"
+                                                        class="btn btn-sm btn-primary mb-1">
+                                                        Pengesahan Tarikh LPI
+                                                        </a><br>
+                                                        @endif
+                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::TARIKH_LPI_DISAHKAN)
                                                         <a href="{{ route('sampan-application.fad_kdp.lpi_form.view', ['id' => $application->id]) }}"
                                                             class="btn btn-sm btn-primary mb-1">Borang LPI</a><br>
                                                         @endif
