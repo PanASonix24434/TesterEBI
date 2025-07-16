@@ -246,7 +246,7 @@
                                                         <a href="{{ route('sampan-application.kdp.payment_verification.view', ['id' => $application->id]) }}"
                                                            class="btn btn-sm btn-primary mb-1">Pengesahan Bayaran</a><br>
                                                         @endif
-                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::NO_SSD_BARU_DISIMPAN_KDP || $application->status == \App\Enums\SampanApplication\ApplicationStatus::KAD_DICETAK_KDP)
+                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::BAYARAN_DISAHKAN_KDP ||$application->status == \App\Enums\SampanApplication\ApplicationStatus::NO_SSD_BARU_DISIMPAN_KDP || $application->status == \App\Enums\SampanApplication\ApplicationStatus::KAD_DICETAK_KDP)
                                                         <a href="{{ route('sampan-application.kdp.card_print.view', ['id' => $application->id]) }}"
                                                            class="btn btn-sm btn-primary">Cetakan Kad</a>
                                                         @endif
