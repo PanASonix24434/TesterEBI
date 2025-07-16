@@ -53,7 +53,7 @@
               <div class="row">
                 <div class="col-md-6 mb-3">
                   <label class="form-label fw-bold">Nama Pemilik Vesel</label>
-                  <input type="text" class="form-control" readonly placeholder="{{ $namaPemilik }}">
+                  <input type="text" class="form-control" readonly placeholder="{{ $application->applicant->name }}">
                 </div>
                 <div class="col-md-6 mb-3">
                   <label class="form-label fw-bold">No. Kad Pengenalan</label>
