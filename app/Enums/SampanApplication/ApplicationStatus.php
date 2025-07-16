@@ -17,6 +17,8 @@ class ApplicationStatus
     const RESIT_BAYARAN_FAD = 10;
     const BAYARAN_DISAHKAN_KDP = 11;
     const KAD_DICETAK_KDP = 12;
+    const NO_SSD_BARU_DISIMPAN_KDP = 13;
+    const PERMOHONAN_SELESAI = 14;
 
     public static function toString(int $status): string
     {
@@ -28,11 +30,11 @@ class ApplicationStatus
             case self::PEMERIKSAAN_PENDAFTARAN_DIMOHON_PEMOHON:
                 return 'Pemeriksaan Pendaftaran Dimohon (Pemohon)';
             case self::TARIKH_LPI_DITETAPKAN:
-                return 'Tarikh LPI Ditetapkan FAD';
+                return 'Tarikh LPI Ditetapkan';
             case self::TARIKH_LPI_DISAHKAN:
-                return 'Tarikh LPI Disahkan (FAD/KDP)';
+                return 'Tarikh LPI Disahkan';
             case self::LAPORAN_LPI_DIISI:
-                return 'Laporan LPI Diisi (FAD/KDP)';
+                return 'Laporan LPI Diisi';
             case self::DISEMAK_KDP:
                 return 'Disemak (KDP)';
             case self::PERS_KAPAL_NO_VESEL_PEMOHON:
@@ -45,10 +47,14 @@ class ApplicationStatus
                 return 'Resit Bayaran Diisi (FAD)';
             case self::BAYARAN_DISAHKAN_KDP:
                 return 'Bayaran Disahkan (KDP)';
+            case self::NO_SSD_BARU_DISIMPAN_KDP:
+                return 'No SSD Baru Disimpan (KDP)';
             case self::KAD_DICETAK_KDP:
                 return 'Kad Dicetak (KDP)';
+            case self::PERMOHONAN_SELESAI:
+                return 'Permohonan Selesai';
             default:
-                return 'Unknown';
+                return 'Unknown Status';
         }
     }
 
@@ -58,16 +64,18 @@ class ApplicationStatus
             self::DIBUAT_PEMOHON => 'Dibuat (Pemohon)',
             self::DISEMAK_FAD => 'Disemak (FAD)',
             self::PEMERIKSAAN_PENDAFTARAN_DIMOHON_PEMOHON => 'Pemeriksaan Pendaftaran Dimohon (Pemohon)',
-            self::TARIKH_LPI_DITETAPKAN => 'Tarikh LPI Ditentukan',
+            self::TARIKH_LPI_DITETAPKAN => 'Tarikh LPI Ditetapkan',
             self::TARIKH_LPI_DISAHKAN => 'Tarikh LPI Disahkan',
-            self::LAPORAN_LPI_DIISI => 'Laporan LPI Diisi (FAD/KDP)',
+            self::LAPORAN_LPI_DIISI => 'Laporan LPI Diisi',
             self::DISEMAK_KDP => 'Disemak (KDP)',
             self::PERS_KAPAL_NO_VESEL_PEMOHON => 'Persetujuan No Vesel Diisi (Pemohon)',
             self::KEPUTUSAN_PPN => 'Keputusan Permohonan Diisi (PPN)',
             self::NO_SSD_DISERAH_KDP => 'No SSD Diserah (KDP)',
             self::RESIT_BAYARAN_FAD => 'Resit Bayaran Diisi (FAD)',
             self::BAYARAN_DISAHKAN_KDP => 'Bayaran Disahkan (KDP)',
+            self::NO_SSD_BARU_DISIMPAN_KDP => 'No SSD Baru Disimpan (KDP)',
             self::KAD_DICETAK_KDP => 'Kad Dicetak (KDP)',
+            self::PERMOHONAN_SELESAI => 'Permohonan Selesai',
         ];
     }
 }

@@ -4090,8 +4090,10 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 			Route::post('/payment_verification', [SampanApplicationController::class, 'store_payment_verification'])->name('kdp.payment_verification.store');
 		Route::get('/card_print_list', [SampanApplicationController::class, 'card_print_list'])->name('kdp.card_print.index');
 		Route::get('/card_print', [SampanApplicationController::class, 'card_print'])->name('kdp.card_print.view');
-			Route::post('/card_print/ssd-save', [SampanApplicationController::class, ''])->name('kdp.card_print.ssd.save');
-			Route::post('/card_print/finish-application', [SampanApplicationController::class, ''])->name('kdp.card_print.finish_application');
+			Route::post('/card_print/check_pin', [SampanApplicationController::class, 'check_pin'])->name('kdp.card_print.check_pin');
+			Route::get('/card_print/print/{id}', [SampanApplicationController::class, 'print_card'])->name('kdp.card_print.print_card');
+			Route::post('/card_print/ssd_save', [SampanApplicationController::class, 'save_card_print_ssd'])->name('kdp.card_print.ssd.save');
+			Route::post('/card_print/finish_application', [SampanApplicationController::class, 'finish_application'])->name('kdp.card_print.finish_application');
 
 		//ppn 		
 		Route::get('/decision_letter_list', [SampanApplicationController::class, 'decision_letter_list'])->name('ppn.decision_letter.index');
