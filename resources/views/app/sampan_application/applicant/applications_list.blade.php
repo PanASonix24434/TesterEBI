@@ -48,7 +48,7 @@
                                                     <td>{{ \App\Enums\SampanApplication\ApplicationStatus::toString($application->status) }}</td>
                                                     <td>{{ $application->created_at->format('d/m/Y') }}</td>
                                                     <td>
-                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::DISEMAK_FAD && $application->fad_approval)
+                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::DISEMAK_FAD && $application->fad_approval && $application->lpi_date == null)
                                                             <a href="{{ route('sampan-application.pemohon.letter_of_undertaking.view', ['id' => $application->id]) }}"
                                                                class="btn btn-sm btn-primary mb-1">Akujanji</a><br>
                                                         @endif
