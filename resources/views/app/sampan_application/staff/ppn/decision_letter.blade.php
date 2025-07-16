@@ -70,7 +70,7 @@
                 </div>
                 <div class="col-md-6 mb-3">
                   <label class="form-label fw-bold">No. Pendaftaran Vesel</label>
-                  <input type="text" class="form-control" readonly placeholder="{{ $noPendaftaran }}">
+                  <input type="text" class="form-control" readonly placeholder="{{ $application->generated_vessel_no }}">
                 </div>
               </div>
 
