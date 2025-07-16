@@ -102,7 +102,7 @@
                     <label class="form-check-label" for="semakan_lengkap">Lengkap</label>
                   </div>
                   <div class="form-check">
-                    <input class="form-check-input" type="radio" name="semakan" id="semakan_tidak_lengkap" value="T0">
+                    <input class="form-check-input" type="radio" name="semakan" id="semakan_tidak_lengkap" value="0">
                     <label class="form-check-label" for="semakan_tidak_lengkap">Tidak Lengkap</label>
                   </div>
                 </div>
