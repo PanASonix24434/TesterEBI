@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Enums\SampanApplication;
 
 class ApplicationStatus
@@ -13,12 +12,13 @@ class ApplicationStatus
     const DISEMAK_KDP = 6;
     const PERS_KAPAL_NO_VESEL_PEMOHON = 7;
     const KEPUTUSAN_PPN = 8;
-    const NO_SSD_DISERAH_KDP = 9;
-    const RESIT_BAYARAN_FAD = 10;
-    const BAYARAN_DISAHKAN_KDP = 11;
-    const KAD_DICETAK_KDP = 12;
-    const NO_SSD_BARU_DISIMPAN_KDP = 13;
-    const PERMOHONAN_SELESAI = 14;
+    const SURAT_KEPUTUSAN_DIHANTAR_PPN = 9; 
+    const NO_SSD_DISERAH_KDP = 10;
+    const RESIT_BAYARAN_FAD = 11;
+    const BAYARAN_DISAHKAN_KDP = 12;
+    const KAD_DICETAK_KDP = 13;
+    const NO_SSD_BARU_DISIMPAN_KDP = 14;
+    const PERMOHONAN_SELESAI = 15;
 
     public static function toString(int $status): string
     {
@@ -41,16 +41,18 @@ class ApplicationStatus
                 return 'Persetujuan No Vesel Diisi (Pemohon)';
             case self::KEPUTUSAN_PPN:
                 return 'Keputusan Permohonan Diisi (PPN)';
+            case self::SURAT_KEPUTUSAN_DIHANTAR_PPN:
+                return 'Surat Keputusan Dihantar (PPN)';
             case self::NO_SSD_DISERAH_KDP:
                 return 'No SSD Diserah (KDP)';
             case self::RESIT_BAYARAN_FAD:
                 return 'Resit Bayaran Diisi (FAD)';
             case self::BAYARAN_DISAHKAN_KDP:
                 return 'Bayaran Disahkan (KDP)';
-            case self::NO_SSD_BARU_DISIMPAN_KDP:
-                return 'No SSD Baru Disimpan (KDP)';
             case self::KAD_DICETAK_KDP:
                 return 'Kad Dicetak (KDP)';
+            case self::NO_SSD_BARU_DISIMPAN_KDP:
+                return 'No SSD Baru Disimpan (KDP)';
             case self::PERMOHONAN_SELESAI:
                 return 'Permohonan Selesai';
             default:
@@ -70,11 +72,12 @@ class ApplicationStatus
             self::DISEMAK_KDP => 'Disemak (KDP)',
             self::PERS_KAPAL_NO_VESEL_PEMOHON => 'Persetujuan No Vesel Diisi (Pemohon)',
             self::KEPUTUSAN_PPN => 'Keputusan Permohonan Diisi (PPN)',
+            self::SURAT_KEPUTUSAN_DIHANTAR_PPN => 'Surat Keputusan Dihantar (PPN)',
             self::NO_SSD_DISERAH_KDP => 'No SSD Diserah (KDP)',
             self::RESIT_BAYARAN_FAD => 'Resit Bayaran Diisi (FAD)',
             self::BAYARAN_DISAHKAN_KDP => 'Bayaran Disahkan (KDP)',
-            self::NO_SSD_BARU_DISIMPAN_KDP => 'No SSD Baru Disimpan (KDP)',
             self::KAD_DICETAK_KDP => 'Kad Dicetak (KDP)',
+            self::NO_SSD_BARU_DISIMPAN_KDP => 'No SSD Baru Disimpan (KDP)',
             self::PERMOHONAN_SELESAI => 'Permohonan Selesai',
         ];
     }

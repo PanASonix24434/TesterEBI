@@ -235,12 +235,6 @@ class SampanApplicationController extends Controller
         }
     }
 
-    public function lpi_date_list()
-    {
-        $applications = ApplicationSampan::orderBy('created_at', 'desc')->get();
-        return view('app.sampan_application.staff.fad.lpi_date_list', compact('applications'));
-    }
-
     public function lpi_date(Request $request)
     {
         $applicationId = $request->query('id'); // passed as ?id=xxx
@@ -273,11 +267,7 @@ class SampanApplicationController extends Controller
     }
 
     
-    public function lpi_date_verification_list()
-    {
-        $applications = ApplicationSampan::orderBy('created_at', 'desc')->get();
-        return view('app.sampan_application.staff.fad_kdp.lpi_date_verification_list', compact('applications'));
-    }
+
 
     public function lpi_date_verification(Request $request)
     {
@@ -634,6 +624,9 @@ class SampanApplicationController extends Controller
         Mail::to($user->email)->queue(new SampanApplicationEmail([
             'application' => $application,
         ]));
+
+        $application->status = ApplicationStatus::SURAT_KEPUTUSAN_DIHANTAR_PPN;
+        $application->save();
     
         return redirect()->back()->with('sa_success', 'Surat keputusan telah dihantar kepada pemohon.');
     }
@@ -891,15 +884,28 @@ class SampanApplicationController extends Controller
     
         return view('app.sampan_application.staff.fad.review_comment_list', compact('applications'));
     }
+
+    
+    public function lpi_date_list()
+    {
+        $applications = ApplicationSampan::where('status', \App\Enums\SampanApplication\ApplicationStatus::PEMERIKSAAN_PENDAFTARAN_DIMOHON_PEMOHON)
+            ->orderBy('created_at', 'desc')
+            ->get();
+    
+        return view('app.sampan_application.staff.fad.lpi_date_list', compact('applications'));
+    }
     
 
-    public function payment_receipt_no_list()
+    public function lpi_date_verification_list()
     {
-        $applications = ApplicationSampan::where('status', \App\Enums\SampanApplication\ApplicationStatus::NO_SSD_DISERAH_KDP)
-            ->orderBy('created_at', 'desc')->get();
+        $applications = ApplicationSampan::where('status', \App\Enums\SampanApplication\ApplicationStatus::TARIKH_LPI_DITETAPKAN)
+            ->orderBy('created_at', 'desc')
+            ->get();
     
-        return view('app.sampan_application.staff.fad.payment_receipt_no_list', compact('applications'));
+        return view('app.sampan_application.staff.fad_kdp.lpi_date_verification_list', compact('applications'));
     }
+    
+    
     
 
     public function lpi_form_list()
@@ -923,6 +929,22 @@ class SampanApplicationController extends Controller
     
         return view('app.sampan_application.staff.kdp.review_support_list', compact('applications'));
     }
+
+    
+    
+    public function decision_letter_list()
+    {
+        $applications = ApplicationSampan::where(function ($query) {
+            $query->where('status', \App\Enums\SampanApplication\ApplicationStatus::PERS_KAPAL_NO_VESEL_PEMOHON)
+                  ->where('applicant_agree_vessel_no', 1)
+                  ->orWhere(function ($q) {
+                      $q->where('status', \App\Enums\SampanApplication\ApplicationStatus::KEPUTUSAN_PPN)
+                        ->whereNotNull('ppn_decision');
+                  });
+        })->orderBy('created_at', 'desc')->get();
+    
+        return view('app.sampan_application.staff.ppn.decision_letter_list', compact('applications'));
+    }
     
     public function ssd_number_list()
     {
@@ -931,6 +953,17 @@ class SampanApplicationController extends Controller
             ->orderBy('created_at', 'desc')->get();
     
         return view('app.sampan_application.staff.kdp.ssd_number_list', compact('applications'));
+    }
+
+    
+    
+
+    public function payment_receipt_no_list()
+    {
+        $applications = ApplicationSampan::where('status', \App\Enums\SampanApplication\ApplicationStatus::NO_SSD_DISERAH_KDP)
+            ->orderBy('created_at', 'desc')->get();
+    
+        return view('app.sampan_application.staff.fad.payment_receipt_no_list', compact('applications'));
     }
     
     public function payment_verification_list()
@@ -950,20 +983,6 @@ class SampanApplicationController extends Controller
         ])->orderBy('created_at', 'desc')->get();
     
         return view('app.sampan_application.staff.kdp.card_print_list', compact('applications'));
-    }
-    
-    public function decision_letter_list()
-    {
-        $applications = ApplicationSampan::where(function ($query) {
-            $query->where('status', \App\Enums\SampanApplication\ApplicationStatus::PERS_KAPAL_NO_VESEL_PEMOHON)
-                  ->where('applicant_agree_vessel_no', 1)
-                  ->orWhere(function ($q) {
-                      $q->where('status', \App\Enums\SampanApplication\ApplicationStatus::KEPUTUSAN_PPN)
-                        ->whereNotNull('ppn_decision');
-                  });
-        })->orderBy('created_at', 'desc')->get();
-    
-        return view('app.sampan_application.staff.ppn.decision_letter_list', compact('applications'));
     }
     
 
