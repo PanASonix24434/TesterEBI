@@ -52,11 +52,11 @@
                 </div>
 
                 <!-- Cetak Lesen Button -->
-                <div class="text-center mb-4">
+                <!-- <div class="text-center mb-4">
                   <button type="button" class="btn btn-primary {{$application->payment_receipt_complete_status ? '' : 'disabled'}}">
                     <i class="fas fa-print"></i> Cetak Lesen
                   </button>
-                </div>
+                </div> -->
 
                 <!-- Bottom Buttons -->
                 <div class="d-flex justify-content-center gap-2">
