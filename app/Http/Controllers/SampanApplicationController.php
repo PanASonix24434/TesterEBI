@@ -878,51 +878,93 @@ class SampanApplicationController extends Controller
 
     public function review_comment_list()
     {
-        $applications = ApplicationSampan::orderBy('created_at', 'desc')->get();
+        $applications = ApplicationSampan::where(function ($query) {
+            $query->where('status', \App\Enums\SampanApplication\ApplicationStatus::DIBUAT_PEMOHON)
+                  ->orWhere(function ($q) {
+                      $q->where('status', \App\Enums\SampanApplication\ApplicationStatus::DISEMAK_KDP)
+                        ->where(function ($subQ) {
+                            $subQ->where('kdp_review', 0)
+                                 ->orWhere('kdp_support', 0);
+                        });
+                  });
+        })->orderBy('created_at', 'desc')->get();
+    
         return view('app.sampan_application.staff.fad.review_comment_list', compact('applications'));
     }
+    
 
     public function payment_receipt_no_list()
     {
-        $applications = ApplicationSampan::orderBy('created_at', 'desc')->get();
+        $applications = ApplicationSampan::where('status', \App\Enums\SampanApplication\ApplicationStatus::NO_SSD_DISERAH_KDP)
+            ->orderBy('created_at', 'desc')->get();
+    
         return view('app.sampan_application.staff.fad.payment_receipt_no_list', compact('applications'));
     }
+    
 
     public function lpi_form_list()
     {
-        $applications = ApplicationSampan::orderBy('created_at', 'desc')->get();
+        $applications = ApplicationSampan::where('status', \App\Enums\SampanApplication\ApplicationStatus::TARIKH_LPI_DISAHKAN)
+            ->orderBy('created_at', 'desc')->get();
+    
         return view('app.sampan_application.staff.fad_kdp.lpi_form_list', compact('applications'));
     }
+    
 
     public function review_support_list()
     {
-        $applications = ApplicationSampan::orderBy('created_at', 'desc')->get();
+        $applications = ApplicationSampan::where(function ($query) {
+            $query->where('status', \App\Enums\SampanApplication\ApplicationStatus::LAPORAN_LPI_DIISI)
+                  ->orWhere(function ($q) {
+                      $q->where('status', \App\Enums\SampanApplication\ApplicationStatus::DISEMAK_FAD)
+                        ->whereNotNull('lpi_date');
+                  });
+        })->orderBy('created_at', 'desc')->get();
+    
         return view('app.sampan_application.staff.kdp.review_support_list', compact('applications'));
     }
-
+    
     public function ssd_number_list()
     {
-        $applications = ApplicationSampan::orderBy('created_at', 'desc')->get();
+        $applications = ApplicationSampan::where('status', \App\Enums\SampanApplication\ApplicationStatus::KEPUTUSAN_PPN)
+            ->where('ppn_decision', 1)
+            ->orderBy('created_at', 'desc')->get();
+    
         return view('app.sampan_application.staff.kdp.ssd_number_list', compact('applications'));
     }
-
+    
     public function payment_verification_list()
     {
-        $applications = ApplicationSampan::orderBy('created_at', 'desc')->get();
+        $applications = ApplicationSampan::where('status', \App\Enums\SampanApplication\ApplicationStatus::RESIT_BAYARAN_FAD)
+            ->orderBy('created_at', 'desc')->get();
+    
         return view('app.sampan_application.staff.kdp.payment_verification_list', compact('applications'));
     }
-
+    
     public function card_print_list()
     {
-        $applications = ApplicationSampan::orderBy('created_at', 'desc')->get();
+        $applications = ApplicationSampan::whereIn('status', [
+            \App\Enums\SampanApplication\ApplicationStatus::NO_SSD_BARU_DISIMPAN_KDP,
+            \App\Enums\SampanApplication\ApplicationStatus::KAD_DICETAK_KDP
+        ])->orderBy('created_at', 'desc')->get();
+    
         return view('app.sampan_application.staff.kdp.card_print_list', compact('applications'));
     }
-
+    
     public function decision_letter_list()
     {
-        $applications = ApplicationSampan::orderBy('created_at', 'desc')->get();
+        $applications = ApplicationSampan::where(function ($query) {
+            $query->where('status', \App\Enums\SampanApplication\ApplicationStatus::PERS_KAPAL_NO_VESEL_PEMOHON)
+                  ->where('applicant_agree_vessel_no', 1)
+                  ->orWhere(function ($q) {
+                      $q->where('status', \App\Enums\SampanApplication\ApplicationStatus::KEPUTUSAN_PPN)
+                        ->whereNotNull('ppn_decision');
+                  });
+        })->orderBy('created_at', 'desc')->get();
+    
         return view('app.sampan_application.staff.ppn.decision_letter_list', compact('applications'));
     }
+    
 
 
 }
