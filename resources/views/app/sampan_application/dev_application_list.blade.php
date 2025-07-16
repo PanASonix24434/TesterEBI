@@ -129,6 +129,12 @@
                                                                 </ul>
                                                                 @break
 
+                                                            @case(\App\Enums\SampanApplication\ApplicationStatus::SURAT_KEPUTUSAN_DIHANTAR_PPN)
+                                                                {{ \App\Enums\SampanApplication\ApplicationStatus::toString($status) }}
+                                                                <ul class="mb-0">
+                                                                </ul>
+                                                                @break
+
                                                             @case(\App\Enums\SampanApplication\ApplicationStatus::RESIT_BAYARAN_FAD)
                                                                 {{ \App\Enums\SampanApplication\ApplicationStatus::toString($status) }}
                                                                 <ul class="mb-0">
@@ -262,7 +268,7 @@
                                                         <form method="POST" action="{{ route('sampan-application.ppn.decision_letter.send') }}">
                                                         @csrf
                                                         <input type="hidden" name="application_id" value="{{ $application->id }}">
-                                                        <button type="submit" class="btn btn-primary">Hantar Surat Permohonan</button>
+                                                        <button type="submit" class="btn btn-primary">Hantar Surat Keputusan</button>
                                                         </form>
                                                         @endif
                                                     </td>
