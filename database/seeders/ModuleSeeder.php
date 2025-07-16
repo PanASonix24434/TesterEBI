@@ -130,24 +130,23 @@ class ModuleSeeder extends Seeder
             Module::seedChild('Senarai Permohonan', 'Application List', 'application-list', '/sampan-application/applications_list', 3, 'Permohonan Sampan');
 
             // FAD
-            Module::seedChild('Senarai Semakan Dokumen', 'Review Comment List', 'review-comment-list', '/sampan-application/review_comment_list', 4, 'Permohonan Sampan');
-            Module::seedChild('Senarai Tarikh LPI', 'LPI Date List', 'lpi-date-list', '/sampan-application/lpi_date_list', 5, 'Permohonan Sampan');
+            Module::seedChild('Semakan Dokumen', 'Review Comment', 'review-comment-list', '/sampan-application/review_comment_list', 4, 'Permohonan Sampan');
+            Module::seedChild('Tetapkan Tarikh LPI', 'LPI Date Set', 'lpi-date-list', '/sampan-application/lpi_date_list', 5, 'Permohonan Sampan');
+            Module::seedChild('Resit Bayaran', 'Payment Receipt No', 'payment-receipt-no-list', '/sampan-application/payment_receipt_no_list', 11, 'Permohonan Sampan');
 
             // FAD or KDP
-            Module::seedChild('Senarai Pengesahan Tarikh LPI', 'LPI Date Verification List', 'lpi_date_verification_list', '/sampan-application/lpi_date_verification_list', 6, 'Permohonan Sampan');
-            Module::seedChild('Senarai Borang LPI', 'LPI Form List', 'lpi-form-list', '/sampan-application/lpi_form_list', 7, 'Permohonan Sampan');
-
-            //FAD
-            Module::seedChild('Senarai Resit Bayaran', 'Payment Receipt No List', 'payment-receipt-no-list', '/sampan-application/payment_receipt_no_list', 8, 'Permohonan Sampan');
+            Module::seedChild('Pengesahan Tarikh LPI', 'LPI Date Verification List', 'lpi_date_verification_list', '/sampan-application/lpi_date_verification_list', 6, 'Permohonan Sampan');
+            Module::seedChild('Borang LPI', 'LPI Form ', 'lpi-form-list', '/sampan-application/lpi_form_list', 7, 'Permohonan Sampan');
 
             // KDP
-            Module::seedChild('Senarai Semakan Sokongan', 'Review Support List', 'review-support-list', '/sampan-application/review_support_list', 9, 'Permohonan Sampan');
-            Module::seedChild('Senarai Serahan SSD', 'SSD Number List', 'ssd-number-list', '/sampan-application/ssd_number_list', 10, 'Permohonan Sampan');
-            Module::seedChild('Senarai Pengesahan Bayaran', 'Payment Verification List', 'payment-verification-list', '/sampan-application/payment_verification_list', 11, 'Permohonan Sampan');
-            Module::seedChild('Senarai Cetakan Kad', 'Card Print List', 'card-print-list', '/sampan-application/card_print_list', 12, 'Permohonan Sampan');
+            Module::seedChild('Semakan Sokongan', 'Review Support', 'review-support-list', '/sampan-application/review_support_list', 8, 'Permohonan Sampan');
+            Module::seedChild('Serahan SSD', 'SSD Number ', 'ssd-number-list', '/sampan-application/ssd_number_list', 10, 'Permohonan Sampan');
+            Module::seedChild('Pengesahan Bayaran', 'Payment Verification', 'payment-verification-list', '/sampan-application/payment_verification_list', 12, 'Permohonan Sampan');
+            Module::seedChild('Cetakan Kad', 'Card Print ', 'card-print-list', '/sampan-application/card_print_list', 13, 'Permohonan Sampan');
 
             // PPN
-            Module::seedChild('Senarai Surat Keputusan', 'Decision Letter List', 'decision-letter-list', '/sampan-application/decision_letter_list', 13, 'Permohonan Sampan');
+            Module::seedChild('Surat Keputusan', 'Decision Letter', 'decision-letter-list', '/sampan-application/decision_letter_list', 9, 'Permohonan Sampan');
+
 
             
 
