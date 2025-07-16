@@ -4087,6 +4087,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 			Route::post('/ssd_number', [SampanApplicationController::class, 'store_ssd_number'])->name('kdp.ssd_number.store');
 		Route::get('/payment_verification_list', [SampanApplicationController::class, 'payment_verification_list'])->name('kdp.payment_verification.index');
 		Route::get('/payment_verification', [SampanApplicationController::class, 'payment_verification'])->name('kdp.payment_verification.view');
+			Route::post('/payment_verification', [SampanApplicationController::class, 'store_payment_verification'])->name('kdp.payment_verification.store');
 		Route::get('/card_print_list', [SampanApplicationController::class, 'card_print_list'])->name('kdp.card_print.index');
 		Route::get('/card_print', [SampanApplicationController::class, 'card_print'])->name('kdp.card_print.view');
 			Route::post('/card_print/ssd-save', [SampanApplicationController::class, ''])->name('kdp.card_print.ssd.save');
