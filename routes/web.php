@@ -4308,7 +4308,15 @@ Route::post('/decision-letter', [SampanApplicationController::class, 'store_deci
 Route::get('/decision-letter/print/{id}', [SampanApplicationController::class, 'print_decision_letter'])->name('ppn.decision_letter.print');
 Route::post('/decision-letter/send', [SampanApplicationController::class, 'send_decision_letter'])->name('ppn.decision_letter.send');
 
+<<<<<<< HEAD
 //View list 
 Route::get('/senarai-permohonan', [SampanApplicationController::class, 'application_list'])->name('application_list.view');
 
 require __DIR__.'/PP_GK_01.php';
+=======
+		//View list 
+		Route::get('/senarai-permohonan', [SampanApplicationController::class, 'application_list'])->name('application_list.view');
+
+		
+
+>>>>>>> f320b7ce (-Updated routes to redirect back to index after successful form submission)

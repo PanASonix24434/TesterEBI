@@ -128,7 +128,7 @@ class SampanApplicationController extends Controller
             $app->save();
     
             DB::commit();
-            return redirect()->back()->with('sa_success', 'Permohonan berjaya dihantar!');
+            return redirect()->route('sampan-application.index')->with('sa_success', 'Permohonan berjaya dihantar!');
         } catch (\Exception $e) {
             DB::rollBack();
             return redirect()->back()->with('sa_error', 'Ralat: ' . $e->getMessage());
@@ -177,7 +177,7 @@ class SampanApplicationController extends Controller
             $application->save();
     
             DB::commit();
-            return redirect()->back()->with('sa_success', 'Semakan dan ulasan berjaya disimpan!');
+            return redirect()->route('sampan-application.fad.review_comment.index')->with('sa_success', 'Semakan dan ulasan berjaya disimpan!');
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error('Failed to store sampan application FAD review comment.', [
@@ -226,7 +226,7 @@ class SampanApplicationController extends Controller
             $application->save();
     
             DB::commit();
-            return redirect()->back()->with('sa_success', 'Akujanji berjaya dihantar!');
+            return redirect()->route('sampan-application.index')->with('sa_success', 'Akujanji berjaya dihantar!');
         } catch (\Exception $e) {
             DB::rollBack();
             return redirect()->back()
@@ -258,7 +258,7 @@ class SampanApplicationController extends Controller
             $application->save();
 
             DB::commit();
-            return redirect()->back()
+            return redirect()->route('sampan-application.fad.lpi_date.index')
                 ->with('sa_success', 'Tarikh LPI berjaya ditetapkan.');
         } catch (\Exception $e) {
             DB::rollBack();
@@ -305,7 +305,7 @@ class SampanApplicationController extends Controller
     
             DB::commit();
     
-            return redirect()->back()->with('sa_success', 'Tarikh LPI dan Pegawai FAD berjaya disahkan.');
+            return redirect()->route('sampan-application.fad_kdp.lpi_date_verification.index')->with('sa_success', 'Tarikh LPI dan Pegawai FAD berjaya disahkan.');
         } catch (\Exception $e) {
             DB::rollBack();
             return redirect()->back()->with('sa_error', 'Ralat: ' . $e->getMessage());
@@ -419,7 +419,7 @@ class SampanApplicationController extends Controller
             $application->save();
     
             DB::commit();
-            return redirect()->back()->with('sa_success', 'Laporan LPI berjaya disimpan.');
+            return redirect()->route('sampan-application.fad_kdp.lpi_form.index')->with('sa_success', 'Laporan LPI berjaya disimpan.');
         } catch (\Exception $e) {
             DB::rollBack();
             return redirect()->back()
@@ -485,7 +485,7 @@ class SampanApplicationController extends Controller
             $application->save();
 
             DB::commit();
-            return redirect()->back()->with('sa_success', 'Semakan Sokongan berjaya disimpan!');
+            return redirect()->route('sampan-application.kdp.review_support.index')->with('sa_success', 'Semakan Sokongan berjaya disimpan!');
         } catch (\Exception $e) {
             DB::rollBack();
             return redirect()->back()->with('sa_error', 'Ralat: ' . $e->getMessage());
@@ -508,7 +508,7 @@ class SampanApplicationController extends Controller
         ]);
     
         if ($validator->fails()) {
-            return redirect()->back()
+            return redirect()->route('sampan-application.index')
                 ->withErrors($validator)
                 ->withInput()
                 ->with('sa_error', 'Maklumat tidak lengkap atau tidak sah.');
@@ -542,7 +542,6 @@ class SampanApplicationController extends Controller
 
         return view('app.sampan_application.staff.ppn.decision_letter', compact(
             'application',
-            'namaPemilik',
             'noKp',
             'namaPermohonan',
             'noRujukan',
@@ -628,7 +627,7 @@ class SampanApplicationController extends Controller
         $application->status = ApplicationStatus::SURAT_KEPUTUSAN_DIHANTAR_PPN;
         $application->save();
     
-        return redirect()->back()->with('sa_success', 'Surat keputusan telah dihantar kepada pemohon.');
+        return redirect()->route('sampan-application.ppn.decision_letter.index')->with('sa_success', 'Surat keputusan telah dihantar kepada pemohon.');
     }
     
     public function ssd_number(Request $request)
@@ -642,7 +641,6 @@ class SampanApplicationController extends Controller
 
         return view('app.sampan_application.staff.kdp.ssd_number', compact(
             'application',
-            'namaPemilik',
             'noKp',
             'namaPermohonan',
             'noRujukan',
@@ -677,7 +675,7 @@ class SampanApplicationController extends Controller
             $application->save();
 
             DB::commit();
-            return redirect()->back()->with('sa_success', 'Maklumat SSD berjaya disimpan!');
+            return redirect()->route('sampan-application.kdp.ssd_number.index')->with('sa_success', 'Maklumat SSD berjaya disimpan!');
         } catch (\Exception $e) {
             DB::rollBack();
             return redirect()->back()->with('sa_error', 'Ralat: ' . $e->getMessage());
@@ -736,7 +734,7 @@ class SampanApplicationController extends Controller
     
             DB::commit();
     
-            return redirect()->back()->with('sa_success', 'Resit bayaran dan senarai item berjaya disimpan.');
+            return redirect()->route('sampan-application.fad.payment_receipt_no.index')->with('sa_success', 'Resit bayaran dan senarai item berjaya disimpan.');
         } catch (\Exception $e) {
             DB::rollBack();
             return redirect()->back()->with('sa_error', 'Ralat: ' . $e->getMessage());
@@ -770,7 +768,7 @@ class SampanApplicationController extends Controller
 
             DB::commit();
 
-            return redirect()->back()->with('sa_success', 'Pengesahan bayaran berjaya disimpan!');
+            return redirect()->route('sampan-application.kdp.payment_verification.index')->with('sa_success', 'Pengesahan bayaran berjaya disimpan!');
         } catch (\Exception $e) {
             DB::rollBack();
 
