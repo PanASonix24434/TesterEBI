@@ -794,6 +794,66 @@ class SampanApplicationController extends Controller
         return view('app.sampan_application.staff.kdp.card_print', compact('application', 'nomborPin', 'permohonanId'));
     }
 
+    public function check_pin(Request $request)
+    {
+        $request->validate([
+            'permohonan_id' => 'required|exists:application_sampans,id',
+            'pin' => 'required|string',
+        ]);
+    
+        $application = ApplicationSampan::findOrFail($request->permohonan_id);
+    
+        if ($application->pin_number === $request->pin) {
+            return response()->json(['status' => 'success'], 200);
+        }
+    
+        return response()->json(['status' => 'unauthorized'], 401);
+    }
+
+    public function print_card($id)
+    {
+        $application = ApplicationSampan::findOrFail($id);
+
+        $application->status = ApplicationStatus::KAD_DICETAK_KDP;
+        $application->save(); // ✅ persist to DB
+        
+        return view('app.sampan_application.print_templates.kdp_print_card', [
+            'application' => $application,
+        ]);
+    }
+
+    
+    public function save_card_print_ssd(Request $request)
+    {
+        $request->validate([
+            'permohonan_id' => 'required|exists:application_sampans,id',
+            'new_ssd_no' => 'required|string',
+        ]);
+    
+        $application = ApplicationSampan::findOrFail($request->permohonan_id);
+        $application->new_ssd_license_no = $request->new_ssd_no;
+        $application->status = ApplicationStatus::NO_SSD_BARU_DISIMPAN_KDP;
+        $application->save();
+    
+        return response()->json(['message' => 'SSD saved'], 200);
+    }
+    
+    public function finish_application(Request $request)
+    {
+        $request->validate([
+            'permohonan_id' => 'required|exists:application_sampans,id',
+        ]);
+    
+        $application = ApplicationSampan::findOrFail($request->permohonan_id);
+        // Add any extra status update logic here if needed
+        $application->status = ApplicationStatus::PERMOHONAN_SELESAI;
+        $application->save();
+    
+        return redirect()->route('sampan-application.kdp.card_print.index')->with('sa_success', 'Permohonan ditanda selesai!');
+    }
+    
+
+
     public function application_list()
     {
         $applications = ApplicationSampan::with('paymentReceiptItems')
