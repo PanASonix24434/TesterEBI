@@ -169,7 +169,7 @@
 
                                                     <!-- Pemohon actions -->
                                                     <td>
-                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::DISEMAK_FAD && $application->fad_approval)
+                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::DISEMAK_FAD && $application->fad_approval && $application->lpi_date == null)
                                                             <a href="{{ route('sampan-application.pemohon.letter_of_undertaking.view', ['id' => $application->id]) }}"
                                                                class="btn btn-sm btn-primary mb-1">Akujanji</a><br>
                                                         @endif
@@ -182,7 +182,7 @@
 
                                                     <!-- FAD actions -->
                                                     <td>
-                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::DIBUAT_PEMOHON)
+                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::DIBUAT_PEMOHON || ($application->status == \App\Enums\SampanApplication\ApplicationStatus::DISEMAK_KDP && (!$application->kdp_review || !$application->kdp_support)))
                                                         <a href="{{ route('sampan-application.fad.review_comment.view', ['id' => $application->id]) }}"
                                                            class="btn btn-sm btn-primary mb-1">Semak Dokumen</a><br>
                                                         @endif
@@ -220,7 +220,7 @@
                                                         <a href="{{ route('sampan-application.fad_kdp.lpi_form.view', ['id' => $application->id]) }}"
                                                             class="btn btn-sm btn-primary mb-1">Borang LPI</a><br>
                                                         @endif
-                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::LAPORAN_LPI_DIISI)
+                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::LAPORAN_LPI_DIISI || ($application->status == \App\Enums\SampanApplication\ApplicationStatus::DISEMAK_FAD && $application->lpi_date !== null))
                                                         <a href="{{ route('sampan-application.kdp.review_support.view', ['id' => $application->id]) }}"
                                                            class="btn btn-sm btn-primary mb-1">Semakan Sokongan</a><br>
                                                         @endif
