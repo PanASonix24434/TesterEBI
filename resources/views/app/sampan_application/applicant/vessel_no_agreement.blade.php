@@ -24,7 +24,7 @@
             <!-- Nombor Vesel -->
             <div class="mb-3">
               <label class="form-label fw-bold">Nombor vesel yang dijana</label>
-              <input type="text" class="form-control" readonly placeholder="{{ $veselNo }}">
+              <input type="text" class="form-control" readonly placeholder="{{ $application->generated_vessel_no }}">
             </div>
 
         <!-- Persetujuan Pemilik -->

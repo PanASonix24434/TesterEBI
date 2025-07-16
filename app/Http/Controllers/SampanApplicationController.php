@@ -173,7 +173,7 @@ class SampanApplicationController extends Controller
             $application->fad_comment = $request->fad_comment ?? null;
             $application->status = ApplicationStatus::DISEMAK_FAD; // your status 1
             $application->updated_by = $request->user()->id ?? null;
-    
+
             $application->save();
     
             DB::commit();
@@ -438,10 +438,6 @@ class SampanApplicationController extends Controller
         }
     }
     
-    
-    
-    
-
     public function review_support(Request $request)
     {
         $application = ApplicationSampan::findOrFail($request->query('id'));
@@ -475,6 +471,26 @@ class SampanApplicationController extends Controller
             $application->status = ApplicationStatus::DISEMAK_KDP;
             $application->updated_by = $request->user()->id ?? null;
 
+            // Save the vesssel no only if the application is both reviewed and supported
+            if($application->kdp_support && $application->kdp_review && $application->generated_vessel_no == null){
+                // Generate unique vessel number: ABC1234
+                do {
+                    $letters = '';
+                    $pool = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+                    for ($i = 0; $i < 3; $i++) {
+                        $letters .= $pool[random_int(0, strlen($pool) - 1)];
+                    }
+
+                    $numbers = str_pad(random_int(0, 9999), 4, '0', STR_PAD_LEFT); // 4-digit number
+                    $vesselNo = $letters . $numbers;
+
+                    $exists = ApplicationSampan::where('generated_vessel_no', $vesselNo)->exists();
+                } while ($exists);
+
+                $application->generated_vessel_no = $vesselNo;
+            }
+    
+
 
             $application->save();
 
@@ -490,8 +506,7 @@ class SampanApplicationController extends Controller
     public function vessel_no_agreement(Request $request)
     {
         $application = ApplicationSampan::findOrFail($request->query('id'));
-        $veselNo = 'EgNo123'; // fallback
-        return view('app.sampan_application.applicant.vessel_no_agreement', compact('application', 'veselNo'));
+        return view('app.sampan_application.applicant.vessel_no_agreement', compact('application'));
     }
 
     public function store_vessel_no_agreement(Request $request)
