@@ -549,7 +549,6 @@ class SampanApplicationController extends Controller
         $namaPermohonan = 'Permohonan Lesen Sampan';
         $noRujukan = 'RUJ123456';
         $tarikhPermohonan = \Carbon\Carbon::now();
-        $noPendaftaran = 'VES1234';
 
         return view('app.sampan_application.staff.ppn.decision_letter', compact(
             'application',
@@ -557,8 +556,7 @@ class SampanApplicationController extends Controller
             'noKp',
             'namaPermohonan',
             'noRujukan',
-            'tarikhPermohonan',
-            'noPendaftaran'
+            'tarikhPermohonan'
         ));
     }
 
@@ -644,7 +642,6 @@ class SampanApplicationController extends Controller
         $namaPermohonan = 'Permohonan Lesen Sampan';
         $noRujukan = 'RUJ123456';
         $tarikhPermohonan = \Carbon\Carbon::now();
-        $noPendaftaran = 'VES1234';
 
         return view('app.sampan_application.staff.kdp.ssd_number', compact(
             'application',
@@ -652,8 +649,7 @@ class SampanApplicationController extends Controller
             'noKp',
             'namaPermohonan',
             'noRujukan',
-            'tarikhPermohonan',
-            'noPendaftaran'
+            'tarikhPermohonan'
         ));
     }
 

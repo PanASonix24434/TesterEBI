@@ -91,7 +91,7 @@
                 <div class="row mb-3">
                   <div class="col-md-6 mb-3">
                     <label for="no_pendaftaran_vesel" class="form-label">No. Pendaftaran Vesel</label>
-                    <input type="text" class="form-control" id="no_pendaftaran_vesel" name="no_pendaftaran_vesel" value="{{ $no_pendaftaran_vesel ?? '' }}" readonly>
+                    <input type="text" class="form-control" id="no_pendaftaran_vesel" name="no_pendaftaran_vesel" value="{{ $application->generated_vessel_no ?? '-' }}" readonly>
                   </div>
                   <div class="col-md-6 mb-3">
                     <label for="pangkalan" class="form-label">Pangkalan</label>
