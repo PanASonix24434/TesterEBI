@@ -4102,9 +4102,6 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 			Route::get('/decision-letter/print/{id}', [SampanApplicationController::class, 'print_decision_letter'])->name('ppn.decision_letter.print');
 			Route::post('/decision-letter/send', [SampanApplicationController::class, 'send_decision_letter'])->name('ppn.decision_letter.send');
 
-
-
-
 		//View list 
 		Route::get('/test/application-list', [SampanApplicationController::class, 'application_list'])->name('application_list.view');
 	});
