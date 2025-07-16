@@ -814,7 +814,7 @@ class SampanApplicationController extends Controller
     {
         $application = ApplicationSampan::findOrFail($id);
 
-        $application->status = ApplicationStatus::KAD_DICETAK_KDP;
+        $application->status < ApplicationStatus::KAD_DICETAK_KDP ? $application->status = ApplicationStatus::KAD_DICETAK_KDP : '';
         $application->save(); // ✅ persist to DB
         
         return view('app.sampan_application.print_templates.kdp_print_card', [
@@ -832,7 +832,7 @@ class SampanApplicationController extends Controller
     
         $application = ApplicationSampan::findOrFail($request->permohonan_id);
         $application->new_ssd_license_no = $request->new_ssd_no;
-        $application->status = ApplicationStatus::NO_SSD_BARU_DISIMPAN_KDP;
+        $application->status < ApplicationStatus::NO_SSD_BARU_DISIMPAN_KDP ? $application->status = ApplicationStatus::NO_SSD_BARU_DISIMPAN_KDP : '';
         $application->save();
     
         return response()->json(['message' => 'SSD saved'], 200);
@@ -944,6 +944,7 @@ class SampanApplicationController extends Controller
     public function card_print_list()
     {
         $applications = ApplicationSampan::whereIn('status', [
+            \App\Enums\SampanApplication\ApplicationStatus::BAYARAN_DISAHKAN_KDP,
             \App\Enums\SampanApplication\ApplicationStatus::NO_SSD_BARU_DISIMPAN_KDP,
             \App\Enums\SampanApplication\ApplicationStatus::KAD_DICETAK_KDP
         ])->orderBy('created_at', 'desc')->get();
