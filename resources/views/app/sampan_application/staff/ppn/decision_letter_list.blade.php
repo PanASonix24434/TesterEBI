@@ -45,13 +45,17 @@
                                                     <td>{{ \App\Enums\SampanApplication\ApplicationStatus::toString($application->status) }}</td>
                                                     <td>{{ $application->created_at->format('d/m/Y') }}</td>
                                                     <td>
+                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::PERS_KAPAL_NO_VESEL_PEMOHON && $application->applicant_agree_vessel_no)
                                                         <a href="{{ route('sampan-application.ppn.generate_decision_letter.view', ['id' => $application->id]) }}"
                                                            class="btn btn-sm btn-primary">Surat Keputusan</a>
+                                                        @endif
+                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::KEPUTUSAN_PPN && $application->ppn_decision !== null)
                                                         <form method="POST" action="{{ route('sampan-application.ppn.decision_letter.send') }}">
                                                         @csrf
                                                         <input type="hidden" name="application_id" value="{{ $application->id }}">
-                                                        <button type="submit" class="btn btn-sm btn-primary" {{$application->status == \App\Enums\SampanApplication\ApplicationStatus::KEPUTUSAN_PPN && $application->ppn_decision !== null ? '' : 'disabled'}}>Hantar Surat Permohonan</button>
+                                                        <button type="submit" class="btn btn-primary">Hantar Surat Keputusan</button>
                                                         </form>
+                                                        @endif
                                                     </td>
                                                 </tr>
                                             @empty
