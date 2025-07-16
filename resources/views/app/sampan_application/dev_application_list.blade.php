@@ -141,27 +141,40 @@
                                                                 </ul>
                                                                 @break
 
-                                                            @case(\App\Enums\SampanApplication\ApplicationStatus::BAYARAN_DISAHKAN_KDP)
-                                                                {{ \App\Enums\SampanApplication\ApplicationStatus::toString($status) }}
-                                                                <ul class="mb-0">
-                                                                    <li>Status Resit Bayaran : {{ $application->payment_receipt_complete_status ? 'Lengkap' : 'Tidak Lengkap'}}</li>
-                                                                    <li>No Lesen SSD Baharu : {{ $application->new_ssd_license_no ?? ""}}</li>
-                                                                </ul>
-                                                                @break
+                                                                @case(\App\Enums\SampanApplication\ApplicationStatus::BAYARAN_DISAHKAN_KDP)
+                                                                    {{ \App\Enums\SampanApplication\ApplicationStatus::toString($status) }}
+                                                                    <ul class="mb-0">
+                                                                        <li>Status Resit Bayaran: {{ $application->payment_receipt_complete_status ? 'Lengkap' : 'Tidak Lengkap' }}</li>
+                                                                    </ul>
+                                                                    @break
 
-                                                            @case(\App\Enums\SampanApplication\ApplicationStatus::KAD_DICETAK_KDP)
-                                                                {{ \App\Enums\SampanApplication\ApplicationStatus::toString($status) }}
-                                                                <ul class="mb-0">
-                                                                    <li>Kad telah dicetak KDP</li>
-                                                                </ul>
-                                                                @break
+                                                                @case(\App\Enums\SampanApplication\ApplicationStatus::NO_SSD_BARU_DISIMPAN_KDP)
+                                                                    {{ \App\Enums\SampanApplication\ApplicationStatus::toString($status) }}
+                                                                    <ul class="mb-0">
+                                                                        <li>No SSD Baharu: {{ $application->new_ssd_license_no ?? '-' }}</li>
+                                                                    </ul>
+                                                                    @break
 
-                                                            @default
-                                                                {{ \App\Enums\SampanApplication\ApplicationStatus::toString($status) }}
-                                                                <ul class="mb-0">
-                                                                    <li>Status tidak dikenalpasti</li>
-                                                                </ul>
-                                                        @endswitch
+                                                                @case(\App\Enums\SampanApplication\ApplicationStatus::KAD_DICETAK_KDP)
+                                                                    {{ \App\Enums\SampanApplication\ApplicationStatus::toString($status) }}
+                                                                    <ul class="mb-0">
+                                                                        <!-- <li>Kad telah dicetak</li> -->
+                                                                    </ul>
+                                                                    @break
+
+                                                                @case(\App\Enums\SampanApplication\ApplicationStatus::PERMOHONAN_SELESAI)
+                                                                    {{ \App\Enums\SampanApplication\ApplicationStatus::toString($status) }}
+                                                                    <ul class="mb-0">
+                                                                        <!-- <li>Permohonan telah selesai</li> -->
+                                                                    </ul>
+                                                                    @break
+
+                                                                @default
+                                                                    {{ \App\Enums\SampanApplication\ApplicationStatus::toString($status) }}
+                                                                    <ul class="mb-0">
+                                                                        <li>Status Tidak Diketahui</li>
+                                                                    </ul>
+                                                            @endswitch
 
                                                     </td>
 
