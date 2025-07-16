@@ -638,10 +638,6 @@ class SampanApplicationController extends Controller
         return redirect()->back()->with('sa_success', 'Surat keputusan telah dihantar kepada pemohon.');
     }
     
-
-    
-
-
     public function ssd_number(Request $request)
     {
         $application = ApplicationSampan::findOrFail($request->query('id'));
@@ -757,9 +753,38 @@ class SampanApplicationController extends Controller
     public function payment_verification(Request $request)
     {
         $application = ApplicationSampan::findOrFail($request->query('id'));
-        $paymentReceiptNo = 'eg12345';
-        return view('app.sampan_application.staff.kdp.payment_verification', compact('application', 'paymentReceiptNo'));
+        return view('app.sampan_application.staff.kdp.payment_verification', compact('application'));
     }
+
+    public function store_payment_verification(Request $request)
+    {
+        $request->validate([
+            'application_id' => 'required|exists:application_sampans,id',
+            'payment_receipt_status' => 'required|in:0,1',
+            'new_ssd_license_no' => 'required|string|max:255',
+        ]);
+
+        DB::beginTransaction();
+
+        try {
+            $application = \App\Models\ApplicationSampan::findOrFail($request->application_id);
+
+            $application->payment_receipt_complete_status = $request->payment_receipt_status;
+            $application->new_ssd_license_no = $request->new_ssd_license_no;
+            $application->updated_by = $request->user()->id ?? null;
+            $application->status = ApplicationStatus::BAYARAN_DISAHKAN_KDP;
+            $application->save();
+
+            DB::commit();
+
+            return redirect()->back()->with('sa_success', 'Pengesahan bayaran berjaya disimpan!');
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+            return redirect()->back()->withInput()->with('sa_error', 'Ralat: ' . $e->getMessage());
+        }
+    }
+
 
     public function card_print(Request $request)
     {

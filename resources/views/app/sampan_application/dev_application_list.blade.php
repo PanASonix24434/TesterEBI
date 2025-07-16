@@ -144,7 +144,8 @@
                                                             @case(\App\Enums\SampanApplication\ApplicationStatus::BAYARAN_DISAHKAN_KDP)
                                                                 {{ \App\Enums\SampanApplication\ApplicationStatus::toString($status) }}
                                                                 <ul class="mb-0">
-                                                                    <li>Bayaran telah disahkan KDP</li>
+                                                                    <li>Status Resit Bayaran : {{ $application->payment_receipt_complete_status ? 'Lengkap' : 'Tidak Lengkap'}}</li>
+                                                                    <li>No Lesen SSD Baharu : {{ $application->new_ssd_license_no ?? ""}}</li>
                                                                 </ul>
                                                                 @break
 
@@ -228,8 +229,10 @@
                                                         <a href="{{ route('sampan-application.kdp.ssd_number.view', ['id' => $application->id]) }}"
                                                            class="btn btn-sm btn-primary mb-1">Serahan SSD</a><br>
                                                         @endif  
+                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::RESIT_BAYARAN_FAD)
                                                         <a href="{{ route('sampan-application.kdp.payment_verification.view', ['id' => $application->id]) }}"
                                                            class="btn btn-sm btn-primary mb-1">Pengesahan Bayaran</a><br>
+                                                        @endif
                                                         <a href="{{ route('sampan-application.kdp.card_print.view', ['id' => $application->id]) }}"
                                                            class="btn btn-sm btn-primary">Cetakan Kad</a>
                                                     </td>
