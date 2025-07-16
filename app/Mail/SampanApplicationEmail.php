@@ -41,10 +41,7 @@ class SampanApplicationEmail extends Mailable implements ShouldQueue
         return new Content(
             view: 'mail.ppn_decision_letter',
             with: [
-                'keputusan' => $this->data['keputusan'] ?? '',
-                'pin_number' => $this->data['pin_number'] ?? '',
-                'applicantName' => $this->data['applicantName'] ?? '',
-                'applicationId' => $this->data['applicationId'] ?? '',
+                'application' => $this->data['application'],
             ]
         );
     }

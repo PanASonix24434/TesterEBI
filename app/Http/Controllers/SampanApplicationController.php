@@ -582,10 +582,10 @@ class SampanApplicationController extends Controller
     
             if ($request->keputusan == 1) {
                 // Generate random 6-digit pin number if approved
-                $application->ppn_pin_number = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+                $application->pin_number = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
             }
             else{
-                $application->ppn_pin_number = null;
+                $application->pin_number = null;
             }
     
             $application->status = ApplicationStatus::KEPUTUSAN_PPN;
@@ -598,6 +598,15 @@ class SampanApplicationController extends Controller
             DB::rollBack();
             return redirect()->back()->with('sa_error', 'Ralat: ' . $e->getMessage());
         }
+    }
+
+    public function print_decision_letter($id)
+    {
+        $application = ApplicationSampan::findOrFail($id);
+
+        return view('mail.ppn_decision_letter', [
+            'application' => $application
+        ]);
     }
 
     public function send_decision_letter(Request $request)
@@ -623,8 +632,7 @@ class SampanApplicationController extends Controller
 
         // Send email
         Mail::to($user->email)->queue(new SampanApplicationEmail([
-            'keputusan' => $application->ppn_decision,
-            'pin_number' => $application->ppn_pin_number,
+            'application' => $application,
         ]));
     
         return redirect()->back()->with('sa_success', 'Surat keputusan telah dihantar kepada pemohon.');

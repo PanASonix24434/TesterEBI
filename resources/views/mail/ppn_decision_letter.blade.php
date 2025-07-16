@@ -37,12 +37,12 @@
                     Dengan segala hormatnya dimaklumkan bahawa keputusan bagi permohonan sampan anda adalah:
                 </p>
 
-                @if($keputusan == 1)
+                @if($application->ppn_decision == 1)
                     <p style="margin: 30px;"><strong>Permohonan Diluluskan</strong></p>
                     <p style="margin: 30px;">
-                        Nombor PIN 6 digit anda ialah: <strong>{{ $pin_number }}</strong>
+                        Nombor PIN 6 digit anda ialah: <strong>{{ $application->pin_number ?? '-' }}</strong>
                     </p>
-                @elseif($keputusan == 0)
+                @elseif($application->ppn_decision == 0)
                     <p style="margin: 30px;"><strong>Permohonan Tidak Diluluskan</strong></p>
                 @else
                     <p style="margin: 30px;"><strong>Permohonan Tidak Lengkap</strong></p>
