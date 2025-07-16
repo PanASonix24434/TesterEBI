@@ -132,9 +132,11 @@
                   <div class="d-flex justify-content-center gap-2 mt-5">
                     <button type="button" class="btn btn-light" onclick="prevTab('status-tab')">Kembali</button>
                     <button type="submit" class="btn btn-primary">Simpan</button><!-- Cetak & Hantar Surat Button -->
-                    <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#confirmSendModal" {{ $application->ppn_decision == null ? 'disabled' : '' }}>
-                        Cetak & Hantar Surat
-                    </button>
+                    <a href="{{ route('sampan-application.ppn.decision_letter.print', ['id' => $application->id]) }}"
+                      target="_blank"
+                      class="btn btn-secondary {{ $application->ppn_decision == null ? 'disabled' : '' }}">
+                      Cetak Surat
+                    </a>
 
                   </div>
                 </form>
@@ -149,28 +151,6 @@
   </div>
 </div>
 
-<!-- Confirmation Modal -->
-<div class="modal fade" id="confirmSendModal" tabindex="-1" aria-labelledby="confirmSendModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="confirmSendModalLabel">Sahkan Tindakan</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
-      </div>
-      <div class="modal-body">
-        Adakah anda pasti ingin menghantar surat keputusan kepada pemohon?
-      </div>
-      <div class="modal-footer">
-        <form method="POST" action="{{ route('sampan-application.ppn.decision_letter.send') }}">
-          @csrf
-          <input type="hidden" name="application_id" value="{{ $application->id }}">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-          <button type="submit" class="btn btn-primary">Hantar</button>
-        </form>
-      </div>
-    </div>
-  </div>
-</div>
 
 
 <script>

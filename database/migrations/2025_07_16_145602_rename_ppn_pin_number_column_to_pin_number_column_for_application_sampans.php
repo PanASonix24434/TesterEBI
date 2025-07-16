@@ -3,7 +3,6 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\DB;
 
 class RenamePPNPinNumberColumnToPinNumberColumnForApplicationSampans extends Migration
 {
@@ -12,8 +11,9 @@ class RenamePPNPinNumberColumnToPinNumberColumnForApplicationSampans extends Mig
      */
     public function up(): void
     {
-        // Use raw SQL for MariaDB compatibility
-        DB::statement('ALTER TABLE application_sampans CHANGE ppn_pin_number pin_number VARCHAR(255) NULL');
+        Schema::table('application_sampans', function (Blueprint $table) {
+            $table->renameColumn('ppn_pin_number', 'pin_number');
+        });
     }
 
     /**
@@ -21,7 +21,8 @@ class RenamePPNPinNumberColumnToPinNumberColumnForApplicationSampans extends Mig
      */
     public function down(): void
     {
-        // Use raw SQL for MariaDB compatibility
-        DB::statement('ALTER TABLE application_sampans CHANGE pin_number ppn_pin_number VARCHAR(255) NULL');
+        Schema::table('application_sampans', function (Blueprint $table) {
+            $table->renameColumn('pin_number', 'ppn_pin_number');
+        });
     }
 }
