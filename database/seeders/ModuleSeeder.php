@@ -147,14 +147,14 @@ class ModuleSeeder extends Seeder
         //     // PPN
         //     Module::seedChild('Surat Keputusan', 'Decision Letter', 'decision-letter-list', '/sampan-application/decision_letter_list', 9, 'Permohonan Sampan');
 
-        // PPL 
-        Module::seedChild('(PPL) Semakan Sokongan', 'Review Support (PPL)', 'ppl-review-support-list', '/sampan-application/ppl_review_support_list', 14, 'Permohonan Sampan');
+        // // PPL 
+        // Module::seedChild('(PPL) Semakan Sokongan', 'Review Support (PPL)', 'ppl-review-support-list', '/sampan-application/ppl_review_support_list', 14, 'Permohonan Sampan');
 
-        // KCL 
-        Module::seedChild('(KCL) Semakan Sokongan', 'Review Support (KCL)', 'kcl-review-support-list', '/sampan-application/kcl_review_support_list', 15, 'Permohonan Sampan');
+        // // KCL 
+        // Module::seedChild('(KCL) Semakan Sokongan', 'Review Support (KCL)', 'kcl-review-support-list', '/sampan-application/kcl_review_support_list', 15, 'Permohonan Sampan');
 
         // PKSPT
-        Module::seedChild('(PK (SPT)) Semakan Sokongan', 'Review Support (PK (SPT))', 'pkspt-review-support-list', '/sampan-application/pkspt_review_support_list', 16, 'Permohonan Sampan');
+        Module::seedChild('(PK (SPT)) Surat Keputusan', 'Decision letter (PK (SPT))', 'pkspt-decision-letter-list', '/sampan-application/pkspt_decision_letter_list', 16, 'Permohonan Sampan');
 
 
             

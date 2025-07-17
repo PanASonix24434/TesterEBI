@@ -422,9 +422,12 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 			Route::post('/kcl_review_support', [SampanApplicationController::class, 'store_kcl_review_support'])->name('kcl.review_support.store');
 
 		// PK(SPT)
-		Route::get('/pkspt_review_support_list', [SampanApplicationController::class, 'pkspt_review_support_list'])->name('pkspt.review_support.index');
-		Route::get('/pkspt_review_support', [SampanApplicationController::class, 'pkspt_review_support'])->name('pkspt.review_support.view');
-			Route::post('/pkspt_review_support', [SampanApplicationController::class, 'store_pkspt_review_support'])->name('pkspt.review_support.store');
+		Route::get('/pkspt_decision_letter_list', [SampanApplicationController::class, 'pkspt_decision_letter_list'])->name('pkspt.decision_letter.index');
+		Route::get('/pkspt_decision_letter', [SampanApplicationController::class, 'pkspt_decision_letter'])->name('pkspt.generate_decision_letter.view');
+			Route::post('/pkspt_decision_letter', [SampanApplicationController::class, 'store_pkspt_decision_letter'])->name('pkspt.generate_decision_letter.submit');
+			Route::get('/pkspt_decision_letter/print/{id}', [SampanApplicationController::class, 'print_pkspt_decision_letter'])->name('pkspt.decision_letter.print');
+			Route::post('/pkspt_decision_letter/send', [SampanApplicationController::class, 'send_pkspt_decision_letter'])->name('pkspt.decision_letter.send');
+
 
 
 		//Development View list 

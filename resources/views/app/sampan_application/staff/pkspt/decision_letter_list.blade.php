@@ -42,15 +42,14 @@
                                                         Terpakai
                                                     @endif
                                                 </td>
-                                                    <td>@include('partials.sampan_application_status', ['application' => $application])</td>
-
+                                                    <td>{{ \App\Enums\SampanApplication\ApplicationStatus::toString($application->status) }}</td>
                                                     <td>{{ $application->created_at->format('d/m/Y') }}</td>
                                                     <td>
                                                         @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::RAYUAN_DISEMAK_KCL)
                                                         <a href="{{ route('sampan-application.pkspt.generate_decision_letter.view', ['id' => $application->id]) }}"
                                                            class="btn btn-sm btn-primary">Surat Keputusan</a>
                                                         @endif
-                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::KEPUTUSAN_PKSPT && $application->pkspt_decision == 1)
+                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::KEPUTUSAN_PKSPT && $application->pkspt_decision !== null)
                                                         <form method="POST" action="{{ route('sampan-application.pkspt.decision_letter.send') }}">
                                                         @csrf
                                                         <input type="hidden" name="application_id" value="{{ $application->id }}">
