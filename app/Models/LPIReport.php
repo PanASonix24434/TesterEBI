@@ -27,14 +27,29 @@ class LpiReport extends Model
         'application_sampan_id',
     ];
 
-    public function allLpiReports() //return all
+    /**
+     * The sampan application this report belongs to.
+     */
+    public function application()
     {
-        return $this->hasMany(LPIReport::class);
+        return $this->belongsTo(ApplicationSampan::class, 'application_sampan_id');
     }
-    
-    public function lpiReport() //return latest
+
+    /**
+     * All fields for this report.
+     */
+    public function fields()
     {
-        return $this->hasOne(LPIReport::class)->latestOfMany();
+        return $this->hasMany(LpiField::class, 'lpi_report_id');
     }
-    
+
+    /**
+     * Only file-type fields that have a value.
+     */
+    public function uploadedFiles()
+    {
+        return $this->hasMany(LpiField::class, 'lpi_report_id')
+                    ->whereNotNull('value')
+                    ->where('is_file', 1);
+    }
 }
