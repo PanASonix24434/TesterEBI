@@ -42,8 +42,7 @@
                                                         Terpakai
                                                     @endif
                                                 </td>
-                                                    <td>@include('partials.sampan_application_status', ['application' => $application])</td>
-
+                                                    <td>{{ \App\Enums\SampanApplication\ApplicationStatus::toString($application->status) }}</td>
                                                     <td>{{ $application->created_at->format('d/m/Y') }}</td>
                                                     <td>
                                                     <a href="{{ route('sampan-application.kcl.review_support.view', ['id' => $application->id]) }}"
@@ -52,7 +51,7 @@
                                                 </tr>
                                             @empty
                                                 <tr>
-                                                    <td colspan="6" class="text-center">Tiada rekod permohonan.</td>
+                                                    <td colspan="5" class="text-center">Tiada rekod permohonan.</td>
                                                 </tr>
                                             @endforelse
                                         </tbody>

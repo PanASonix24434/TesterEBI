@@ -66,7 +66,7 @@
             <div class="card-header tab-header bg-primary">
               <ul class="nav nav-tabs" id="myTab" role="tablist">
                 <li class="nav-item" role="presentation">
-                  <button class="nav-link active" id="permohonan-tab" data-bs-toggle="tab" data-bs-target="#permohonan" type="button" role="tab">Maklumat Permohonan</button>
+                  <button class="nav-link active" id="permohonan-tab" data-bs-toggle="tab" data-bs-target="#permohonan" type="button" role="tab">Maklumat Permohonan (KCL)</button>
                 </li>
                 <li class="nav-item" role="presentation">
                   <button class="nav-link" id="status-tab" data-bs-toggle="tab" data-bs-target="#status" type="button" role="tab">Status</button>
@@ -127,26 +127,32 @@
                 </div>
 
                 <!-- Tab 2: Status -->
- @php
+                @php
                     use App\Enums\SampanApplication\ApplicationStatus;
 
-                    // Eager load logs in controller to avoid N+1 queries
-                    $logs = $application->logs->sortByDesc('created_at');
+                    $currentStatus = $application->status ?? 0;
+                    $statusList = [];
 
+                    foreach (ApplicationStatus::all() as $code => $label) {
+                        if ($code <= $currentStatus) {
+                            $statusList[] = $label;
+                        }
+                    }
+
+                    $statusList = array_reverse($statusList); // Show current status on top
                 @endphp
 
                 <div class="tab-pane fade" id="status" role="tabpanel">
                   <div class="mt-3">
                     <h5 class="fw-bold mb-3">Status Permohonan</h5>
 
-                  <ul class="timeline-ul">
-                    @foreach ($logs as $index => $log)
-                      <li class="{{ $loop->first ? 'fw-bold text-primary' : '' }}">
-                        {{ ApplicationStatus::toString($log->status) }} <b>({{ $log->created_at->format('d/m/Y h:i A') }})</b>
-                      </li>
-                    @endforeach
-                  </ul>
-
+                    <ul class="timeline-ul">
+                      @foreach ($statusList as $index => $label)
+                        <li class="{{ $index === 0 ? 'fw-bold text-primary' : '' }}">
+                          {{ $label }}
+                        </li>
+                      @endforeach
+                    </ul>
 
                     <div class="d-flex justify-content-center gap-2 mt-4">
                       <button type="button" class="btn btn-secondary" onclick="prevTab('dokumen-tab')">
@@ -157,19 +163,20 @@
                   </div>
                 </div>
 
+
                 <!-- Tab 3: Tindakan -->
                 <div class="tab-pane fade" id="tindakan" role="tabpanel">
-                  <form method="POST" action="{{ route('sampan-application.kcl.review_support.store') }}" id="applicationForm">
+                  <form method="POST" action="{{ route('sampan-application.kdp.review_support.store') }}" id="applicationForm">
                     @csrf
                     <input type="hidden" name="application_id" value="{{ $application->id }}">
 
-                    <h5 class="fw-bold">Tindakan (KCL)</h5>
+                    <h5 class="fw-bold">Tindakan</h5>
                     <hr>
 
                     <div class="mb-3">
                       <label class="form-label">Semakan</label>
                       <div class="form-check">
-                        <input class="form-check-input" type="radio" name="semakan" value="1" id="semakan_lengkap" required>
+                        <input class="form-check-input" type="radio" name="semakan" value="1" id="semakan_lengkap">
                         <label class="form-check-label" for="semakan_lengkap">Lengkap</label>
                       </div>
                       <div class="form-check">
@@ -181,7 +188,7 @@
                     <div class="mb-3">
                       <label class="form-label">Sokongan</label>
                       <div class="form-check">
-                        <input class="form-check-input" type="radio" name="sokongan" value="1" id="sokongan_sokong" required>
+                        <input class="form-check-input" type="radio" name="sokongan" value="1" id="sokongan_sokong">
                         <label class="form-check-label" for="sokongan_sokong">Sokong</label>
                       </div>
                       <div class="form-check">
