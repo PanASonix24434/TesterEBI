@@ -130,7 +130,7 @@
                 @php
                     use App\Enums\SampanApplication\ApplicationStatus;
 
-                    $currentStatus = ApplicationStatus::LAPORAN_LPI_DIISI;
+                    $currentStatus = $application->status ?? 0;
                     $statusList = [];
 
                     foreach (ApplicationStatus::all() as $code => $label) {
@@ -139,12 +139,11 @@
                         }
                     }
 
-                    $statusList = array_reverse($statusList); // Show current status at top
+                    $statusList = array_reverse($statusList); // Show current status on top
                 @endphp
 
-              <div class="tab-pane fade" id="status" role="tabpanel">
-                <div class="card mb-4">
-                  <div class="card-body">
+                <div class="tab-pane fade" id="status" role="tabpanel">
+                  <div class="mt-3">
                     <h5 class="fw-bold mb-3">Status Permohonan</h5>
 
                     <ul class="timeline-ul">
@@ -154,9 +153,16 @@
                         </li>
                       @endforeach
                     </ul>
+
+                    <div class="d-flex justify-content-center gap-2 mt-4">
+                      <button type="button" class="btn btn-secondary" onclick="prevTab('dokumen-tab')">
+                        <i class="fas fa-arrow-left"></i> Kembali
+                      </button>
+                      <button type="button" class="btn btn-primary" onclick="nextTab('tindakan-tab')">Seterusnya</button>
+                    </div>
                   </div>
                 </div>
-              </div>
+
 
                 <!-- Tab 3: Tindakan -->
                 <div class="tab-pane fade" id="tindakan" role="tabpanel">
