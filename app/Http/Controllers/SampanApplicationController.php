@@ -861,6 +861,191 @@ class SampanApplicationController extends Controller
     }
 
 
+    public function ppl_review_support(Request $request)
+    {
+        $application = ApplicationSampan::findOrFail($request->query('id'));
+        return view('app.sampan_application.staff.ppl.review_support', compact('application'));
+    }
+
+    public function store_ppl_review_support(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'application_id' => 'required|exists:application_sampans,id',
+            'semakan' => 'required|in:1,0',
+            'sokongan' => 'required|in:1,0',
+            'ulasan' => 'nullable|string',
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput()
+                ->with('sa_error', 'Maklumat tidak lengkap atau tidak sah.');
+        }
+
+        DB::beginTransaction();
+        try {
+            $application = ApplicationSampan::findOrFail($request->application_id);
+
+            $application->ppl_review = $request->semakan;
+            $application->ppl_support = $request->sokongan;
+            $application->ppl_comment = $request->ulasan ?? null;
+            $application->review_support_date_ppl = now();
+            $application->status = ApplicationStatus::DISEMAK_PPL;
+            $application->updated_by = $request->user()->id ?? null;
+
+            if($application->ppl_support && $application->ppl_review && $application->generated_vessel_no == null){
+                do {
+                    $letters = '';
+                    $pool = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+                    for ($i = 0; $i < 3; $i++) {
+                        $letters .= $pool[random_int(0, strlen($pool) - 1)];
+                    }
+
+                    $numbers = str_pad(random_int(0, 9999), 4, '0', STR_PAD_LEFT);
+                    $vesselNo = $letters . $numbers;
+
+                    $exists = ApplicationSampan::where('generated_vessel_no', $vesselNo)->exists();
+                } while ($exists);
+
+                $application->generated_vessel_no = $vesselNo;
+            }
+
+            $application->save();
+
+            DB::commit();
+            return redirect()->route('ppl.review_support.index')->with('sa_success', 'Semakan Sokongan berjaya disimpan!');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return redirect()->back()->with('sa_error', 'Ralat: ' . $e->getMessage());
+        }
+    }
+
+
+
+    public function kcl_review_support(Request $request)
+    {
+        $application = ApplicationSampan::findOrFail($request->query('id'));
+        return view('app.sampan_application.staff.kcl.review_support', compact('application'));
+    }
+
+    public function store_kcl_review_support(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'application_id' => 'required|exists:application_sampans,id',
+            'semakan' => 'required|in:1,0',
+            'sokongan' => 'required|in:1,0',
+            'ulasan' => 'nullable|string',
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput()
+                ->with('sa_error', 'Maklumat tidak lengkap atau tidak sah.');
+        }
+
+        DB::beginTransaction();
+        try {
+            $application = ApplicationSampan::findOrFail($request->application_id);
+
+            $application->kcl_review = $request->semakan;
+            $application->kcl_support = $request->sokongan;
+            $application->kcl_comment = $request->ulasan ?? null;
+            $application->review_support_date_kcl = now();
+            $application->status = ApplicationStatus::DISEMAK_KCL;
+            $application->updated_by = $request->user()->id ?? null;
+
+            if($application->kcl_support && $application->kcl_review && $application->generated_vessel_no == null){
+                do {
+                    $letters = '';
+                    $pool = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+                    for ($i = 0; $i < 3; $i++) {
+                        $letters .= $pool[random_int(0, strlen($pool) - 1)];
+                    }
+
+                    $numbers = str_pad(random_int(0, 9999), 4, '0', STR_PAD_LEFT);
+                    $vesselNo = $letters . $numbers;
+
+                    $exists = ApplicationSampan::where('generated_vessel_no', $vesselNo)->exists();
+                } while ($exists);
+
+                $application->generated_vessel_no = $vesselNo;
+            }
+
+            $application->save();
+
+            DB::commit();
+            return redirect()->route('kcl.review_support.index')->with('sa_success', 'Semakan Sokongan berjaya disimpan!');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return redirect()->back()->with('sa_error', 'Ralat: ' . $e->getMessage());
+        }
+    }
+
+
+
+    public function pkspt_review_support(Request $request)
+    {
+        $application = ApplicationSampan::findOrFail($request->query('id'));
+        return view('app.sampan_application.staff.pkspt.review_support', compact('application'));
+    }
+
+    public function store_pkspt_review_support(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'application_id' => 'required|exists:application_sampans,id',
+            'semakan' => 'required|in:1,0',
+            'sokongan' => 'required|in:1,0',
+            'ulasan' => 'nullable|string',
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput()
+                ->with('sa_error', 'Maklumat tidak lengkap atau tidak sah.');
+        }
+
+        DB::beginTransaction();
+        try {
+            $application = ApplicationSampan::findOrFail($request->application_id);
+
+            $application->pkspt_review = $request->semakan;
+            $application->pkspt_support = $request->sokongan;
+            $application->pkspt_comment = $request->ulasan ?? null;
+            $application->review_support_date_pkspt = now();
+            $application->status = ApplicationStatus::DISEMAK_PK_SPT;
+            $application->updated_by = $request->user()->id ?? null;
+
+            if($application->pkspt_support && $application->pkspt_review && $application->generated_vessel_no == null){
+                do {
+                    $letters = '';
+                    $pool = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+                    for ($i = 0; $i < 3; $i++) {
+                        $letters .= $pool[random_int(0, strlen($pool) - 1)];
+                    }
+
+                    $numbers = str_pad(random_int(0, 9999), 4, '0', STR_PAD_LEFT);
+                    $vesselNo = $letters . $numbers;
+
+                    $exists = ApplicationSampan::where('generated_vessel_no', $vesselNo)->exists();
+                } while ($exists);
+
+                $application->generated_vessel_no = $vesselNo;
+            }
+
+            $application->save();
+
+            DB::commit();
+            return redirect()->route('pkspt.review_support.index')->with('sa_success', 'Semakan Sokongan berjaya disimpan!');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return redirect()->back()->with('sa_error', 'Ralat: ' . $e->getMessage());
+        }
+    }
+
+
   // List pages
     public function applicant_applications_list()
     {
@@ -985,6 +1170,32 @@ class SampanApplicationController extends Controller
         ])->orderBy('created_at', 'desc')->get();
     
         return view('app.sampan_application.staff.kdp.card_print_list', compact('applications'));
+    }
+
+    // --- PPL Methods ---
+    public function ppl_review_support_list()
+    {
+
+        $applications = ApplicationSampan::all();
+
+        return view('app.sampan_application.staff.ppl.review_support_list', compact('applications'));
+    }
+
+    // --- KCL Methods ---
+    public function kcl_review_support_list()
+    {
+
+        $applications = ApplicationSampan::all();
+
+        return view('app.sampan_application.staff.kcl.review_support_list', compact('applications'));
+    }
+
+            // --- PK(SPT) Methods ---
+    public function pkspt_review_support_list()
+    {
+        $applications = ApplicationSampan::all();
+
+        return view('app.sampan_application.staff.pkspt.review_support_list', compact('applications'));
     }
     
 
