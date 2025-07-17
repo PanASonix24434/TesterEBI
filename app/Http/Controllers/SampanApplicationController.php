@@ -540,10 +540,10 @@ class SampanApplicationController extends Controller
     public function generate_decision_letter(Request $request)
     {
         $application = ApplicationSampan::findOrFail($request->query('id'));
-        $namaPemilik = 'Ali Bin Abu';
-        $noKp = '900101-14-5678';
-        $namaPermohonan = 'Permohonan Lesen Sampan';
-        $noRujukan = 'RUJ123456';
+        $namaPemilik = 'Ali Bin Abu (Dummy)';
+        $noKp = '900101-14-5678 (Dummy)';
+        $namaPermohonan = 'Permohonan Lesen Sampan (Dummy)';
+        $noRujukan = 'RUJ123456 (Dummy)';
         $tarikhPermohonan = \Carbon\Carbon::now();
 
         return view('app.sampan_application.staff.ppn.decision_letter', compact(
