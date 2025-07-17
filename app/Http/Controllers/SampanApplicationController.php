@@ -318,7 +318,13 @@ class SampanApplicationController extends Controller
     {
         $application = ApplicationSampan::findOrFail($request->query('id'));
         $brands = ['Yanmar', 'Suzuki', 'Honda', 'Tohatsu', 'Mercury'];
-        return view('app.sampan_application.staff.fad_kdp.lpi_form', compact('application', 'brands'));
+
+        //Dummy data 
+        $pangkalan = "Pangkalan ABC (Dummy)";
+        $nama_pemilik = "Encik Blabla (Dummy)";
+        $no_kp = "AB 123 (Dummy)";
+
+        return view('app.sampan_application.staff.fad_kdp.lpi_form', compact('application', 'brands', 'pangkalan', 'nama_pemilik', 'no_kp'));
     }
 
     public function store_lpi_form(Request $request)
