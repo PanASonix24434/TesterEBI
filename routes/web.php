@@ -364,7 +364,8 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 			Route::post('/letter_of_undertaking', [SampanApplicationController::class, 'store_letter_of_undertaking'])->name('pemohon.letter_of_undertaking.store');
 		Route::get('/vessel_no_agreement', [SampanApplicationController::class, 'vessel_no_agreement'])->name('pemohon.vessel_no_agreement.view');
 			Route::post('/vessel_no_agreement', [SampanApplicationController::class, 'store_vessel_no_agreement'])->name('pemohon.vessel_no_agreement.store');
-
+		Route::get('/appeal', [SampanApplicationController::class, 'appeal'])->name('pemohon.appeal.view');
+			Route::post('/appeal', [SampanApplicationController::class, 'store_appeal'])->name('pemohon.appeal.store');
 
 		//fad
 		Route::get('/review_comment_list', [SampanApplicationController::class, 'review_comment_list'])->name('fad.review_comment.index');

@@ -848,17 +848,39 @@ class SampanApplicationController extends Controller
     
         return redirect()->route('sampan-application.kdp.card_print.index')->with('sa_success', 'Permohonan ditanda selesai!');
     }
+
     
-
-
-    public function application_list()
+    public function appeal(Request $request)
     {
-        $applications = ApplicationSampan::with('paymentReceiptItems')
-        ->orderBy('created_at', 'desc')
-        ->get();
-    
-        return view('app.sampan_application.dev_application_list', compact('applications'));
+        $application = ApplicationSampan::findOrFail($request->query('id'));
+
+        if ($application->ppn_decision !== 0
+        ) {
+            abort(403, 'Rayuan tidak dibenarkan untuk permohonan ini.');
+        }
+
+        return view('app.sampan_application.applicant.appeal', compact('application'));
     }
+
+    public function store_appeal(Request $request)
+    {
+        $application = ApplicationSampan::findOrFail($request->query('id'));
+
+        // Optional: Prevent duplicate appeals
+        if ($application->appeal_made) {
+            return redirect()->back()->with('sa_error', 'Rayuan telah dibuat sebelum ini.');
+        }
+
+        $application->status = ApplicationStatus::RAYUAN_DIBUAT_PEMOHON;
+        $application->appeal_made = true;
+        $application->save();
+        
+        return redirect()
+            ->route('sampan-application.index')
+            ->with('sa_success', 'Rayuan telah dihantar.');
+    }
+
+    
 
 
     public function ppl_review_support(Request $request)
@@ -1046,6 +1068,8 @@ class SampanApplicationController extends Controller
     }
 
 
+
+
   // List pages
     public function applicant_applications_list()
     {
@@ -1171,6 +1195,7 @@ class SampanApplicationController extends Controller
     
         return view('app.sampan_application.staff.kdp.card_print_list', compact('applications'));
     }
+    
 
     // --- PPL Methods ---
     public function ppl_review_support_list()
@@ -1198,6 +1223,17 @@ class SampanApplicationController extends Controller
         return view('app.sampan_application.staff.pkspt.review_support_list', compact('applications'));
     }
     
+    
+
+    //Development purpose page only, can view all applications
+    public function application_list()
+    {
+        $applications = ApplicationSampan::with('paymentReceiptItems')
+        ->orderBy('created_at', 'desc')
+        ->get();
+    
+        return view('app.sampan_application.dev_application_list', compact('applications'));
+    }
 
 
 }
