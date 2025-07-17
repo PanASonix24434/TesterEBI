@@ -36,6 +36,14 @@
   .required-asterisk {
     color: red;
   }
+  .timeline-ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+}
+
+.timeline-ul li {
+  margin-bottom: 0.5rem;
+}
 </style>
 
 <div id="app-content">
@@ -84,13 +92,41 @@
               </ul>
 
               <div class="tab-content">
-                <!-- Status Tab -->
-                <div class="tab-pane fade show active" id="status" role="tabpanel">
-                  <p class="mt-3">Status Permohonan content will be added later.</p>
-                  <div class="d-flex justify-content-center gap-2 mt-3">
-                    <button type="button" class="btn btn-primary" onclick="nextTab('tindakan-tab')">Seterusnya</button>
+                  @php
+                      use App\Enums\SampanApplication\ApplicationStatus;
+
+                      $currentStatus = $application->status ?? 0;
+                      $statusList = [];
+
+                      foreach (ApplicationStatus::all() as $code => $label) {
+                          if ($code <= $currentStatus) {
+                              $statusList[] = $label;
+                          }
+                      }
+
+                      $statusList = array_reverse($statusList); // Show current status on top
+                  @endphp
+                  <!-- status -->
+                  <div class="tab-pane fade show active" id="status" role="tabpanel">
+                    <div class="mt-3">
+                      <h5 class="fw-bold mb-3">Status Permohonan</h5>
+
+                      <ul class="timeline-ul">
+                        @foreach ($statusList as $index => $label)
+                          <li class="{{ $index === 0 ? 'fw-bold text-primary' : '' }}">
+                            {{ $label }}
+                          </li>
+                        @endforeach
+                      </ul>
+
+                      <div class="d-flex justify-content-center gap-2 mt-4">
+                        <button type="button" class="btn btn-secondary" onclick="prevTab('dokumen-tab')">
+                          <i class="fas fa-arrow-left"></i> Kembali
+                        </button>
+                        <button type="button" class="btn btn-primary" onclick="nextTab('tindakan-tab')">Seterusnya</button>
+                      </div>
+                    </div>
                   </div>
-                </div>
 
                 <!-- Tindakan Tab -->
                 <div class="tab-pane fade" id="tindakan" role="tabpanel">
