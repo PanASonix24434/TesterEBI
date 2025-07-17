@@ -22,7 +22,8 @@ class ApplicationStatus
     const RAYUAN_DIBUAT_PEMOHON = 16;
     const RAYUAN_DISEMAK_PPL = 17;
     const RAYUAN_DISEMAK_KCL = 18;
-    const RAYUAN_DISEMAK_PKSPT = 19;
+    const KEPUTUSAN_PKSPT = 19;
+    const SURAT_KEPUTUSAN_DIHANTAR_PKSPT = 20; 
 
 
     public static function toString(int $status): string
@@ -60,16 +61,16 @@ class ApplicationStatus
                 return 'No SSD Baru Disimpan (KDP)';
             case self::PERMOHONAN_SELESAI:
                 return 'Permohonan Selesai';
-            case self::PERMOHONAN_SELESAI:
-                return 'Permohonan Selesai';
             case self::RAYUAN_DIBUAT_PEMOHON:
                 return 'Rayuan Dibuat (Pemohon)';
             case self::RAYUAN_DISEMAK_PPL:
                 return 'Rayuan Disemak (PPL)';
             case self::RAYUAN_DISEMAK_KCL:
                 return 'Rayuan Disemak (KCL)';
-            case self::RAYUAN_DISEMAK_PKSPT:
-                return 'Rayuan Disemak (PKSPT)';
+            case self::KEPUTUSAN_PKSPT:
+                return 'Keputusan Dibuat (PKSPT)';
+            case self::SURAT_KEPUTUSAN_DIHANTAR_PKSPT:
+                return 'Surat Keputusan Dihantar (PKSPT)';
             default:
                 return 'Unknown Status';
         }
@@ -94,11 +95,11 @@ class ApplicationStatus
             self::KAD_DICETAK_KDP => 'Kad Dicetak (KDP)',
             self::NO_SSD_BARU_DISIMPAN_KDP => 'No SSD Baru Disimpan (KDP)',
             self::PERMOHONAN_SELESAI => 'Permohonan Selesai',
-            self::PERMOHONAN_SELESAI => 'Permohonan Selesai',
             self::RAYUAN_DIBUAT_PEMOHON => 'Rayuan Dibuat (Pemohon)',
             self::RAYUAN_DISEMAK_PPL => 'Rayuan Disemak (PPL)',
             self::RAYUAN_DISEMAK_KCL => 'Rayuan Disemak (KCL)',
-            self::RAYUAN_DISEMAK_PKSPT => 'Rayuan Disemak (PKSPT)',
+            self::KEPUTUSAN_PKSPT => 'Keputusan Dibuat (PKSPT)',
+            self::SURAT_KEPUTUSAN_DIHANTAR_PKSPT => 'Surat Keputusan Dihantar (PKSPT)',
         ];
     }
 }

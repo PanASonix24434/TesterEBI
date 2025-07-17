@@ -6,7 +6,7 @@
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-12 mb-4">
-                        <h3 class="mb-0">Senarai Semakan Sokongan Permohonan Vesel Sampan (PKSPT)</h3>
+                        <h3 class="mb-0">Senarai Surat Keputusan Permohonan Vesel Sampan</h3>
                     </div>
                 </div>
 
@@ -45,8 +45,17 @@
                                                     <td>{{ \App\Enums\SampanApplication\ApplicationStatus::toString($application->status) }}</td>
                                                     <td>{{ $application->created_at->format('d/m/Y') }}</td>
                                                     <td>
-                                                    <a href="{{ route('sampan-application.pkspt.review_support.view', ['id' => $application->id]) }}"
-                                                           class="btn btn-sm btn-primary mb-1">Semakan Sokongan</a><br>
+                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::RAYUAN_DISEMAK_KCL)
+                                                        <a href="{{ route('sampan-application.pkspt.generate_decision_letter.view', ['id' => $application->id]) }}"
+                                                           class="btn btn-sm btn-primary">Surat Keputusan</a>
+                                                        @endif
+                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::KEPUTUSAN_PKSPT && $application->pkspt_decision !== null)
+                                                        <form method="POST" action="{{ route('sampan-application.pkspt.decision_letter.send') }}">
+                                                        @csrf
+                                                        <input type="hidden" name="application_id" value="{{ $application->id }}">
+                                                        <button type="submit" class="btn btn-primary">Hantar Surat Keputusan</button>
+                                                        </form>
+                                                        @endif
                                                     </td>
                                                 </tr>
                                             @empty
