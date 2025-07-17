@@ -44,6 +44,9 @@
                     </p>
                 @elseif($application->ppn_decision == 0)
                     <p style="margin: 30px;"><strong>Permohonan Tidak Diluluskan</strong></p>
+                    <p style="margin: 30px;">
+                        <strong>Anda dibenarkan untuk membuat rayuan bagi permohonan</strong>
+                    </p>
                 @else
                     <p style="margin: 30px;"><strong>Permohonan Tidak Lengkap</strong></p>
                 @endif
