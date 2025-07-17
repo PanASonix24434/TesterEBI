@@ -57,6 +57,15 @@
                                                         <a href="{{ route('sampan-application.pemohon.vessel_no_agreement.view', ['id' => $application->id]) }}"
                                                            class="btn btn-sm btn-primary">No Vesel</a>
                                                         @endif
+
+                                                        @if (
+                                                            in_array($application->status, [
+                                                                \App\Enums\SampanApplication\ApplicationStatus::KEPUTUSAN_PPN,
+                                                                \App\Enums\SampanApplication\ApplicationStatus::SURAT_KEPUTUSAN_DIHANTAR_PPN
+                                                            ]) && $application->ppn_decision === 0
+                                                        )
+                                                        <a href="{{ route('sampan-application.pemohon.appeal.view', ['id' => $application->id]) }}" class="btn btn-sm btn-warning mt-1">Buat Rayuan</a>
+                                                        @endif
                                                     </td>
                                                 </tr>
                                             @empty
