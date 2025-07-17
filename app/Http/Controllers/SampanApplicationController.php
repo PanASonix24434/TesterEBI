@@ -529,7 +529,7 @@ class SampanApplicationController extends Controller
             $application->save();
     
             DB::commit();
-            return redirect()->back()->with('sa_success', 'Persetujuan nombor vesel telah dikemaskini.');
+            return redirect()->route('sampan-application.index')->with('sa_success', 'Persetujuan nombor vesel telah dikemaskini.');
         } catch (\Exception $e) {
             DB::rollBack();
             return redirect()->back()->with('sa_error', 'Ralat: ' . $e->getMessage());
