@@ -69,9 +69,15 @@ class ApplicationSampan extends Model
         return $this->belongsTo(User::class, 'created_by');
     }
 
-    public function lpiReport()
+
+    public function allLpiReports() //return all
     {
-        return $this->hasOne(LPIReport::class);
+        return $this->hasMany(LPIReport::class);
+    }
+    
+    public function lpiReport() //return latest
+    {
+        return $this->hasOne(LPIReport::class)->latestOfMany();
     }
 
 
