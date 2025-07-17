@@ -18,9 +18,10 @@ class SampanApplicationEmail extends Mailable implements ShouldQueue
     /**
      * Create a new message instance.
      */
-    public function __construct($data)
+    public function __construct($data, $view = 'mail.ppn_decision_letter')
     {
         $this->data = $data;
+        $this->view = $view; // can be changed dynamically
     }
 
     /**
@@ -39,7 +40,7 @@ class SampanApplicationEmail extends Mailable implements ShouldQueue
     public function content(): Content
     {
         return new Content(
-            view: 'mail.ppn_decision_letter',
+            view: $this->view,
             with: [
                 'application' => $this->data['application'],
             ]

@@ -66,7 +66,7 @@
             <div class="card-header tab-header bg-primary">
               <ul class="nav nav-tabs" id="myTab" role="tablist">
                 <li class="nav-item" role="presentation">
-                  <button class="nav-link active" id="permohonan-tab" data-bs-toggle="tab" data-bs-target="#permohonan" type="button" role="tab">Maklumat Permohonan (KCL)</button>
+                  <button class="nav-link active" id="permohonan-tab" data-bs-toggle="tab" data-bs-target="#permohonan" type="button" role="tab">Maklumat Permohonan</button>
                 </li>
                 <li class="nav-item" role="presentation">
                   <button class="nav-link" id="status-tab" data-bs-toggle="tab" data-bs-target="#status" type="button" role="tab">Status</button>
@@ -166,11 +166,11 @@
 
                 <!-- Tab 3: Tindakan -->
                 <div class="tab-pane fade" id="tindakan" role="tabpanel">
-                  <form method="POST" action="{{ route('sampan-application.kdp.review_support.store') }}" id="applicationForm">
+                  <form method="POST" action="{{ route('sampan-application.kcl.review_support.store') }}" id="applicationForm">
                     @csrf
                     <input type="hidden" name="application_id" value="{{ $application->id }}">
 
-                    <h5 class="fw-bold">Tindakan</h5>
+                    <h5 class="fw-bold">Tindakan (KCL)</h5>
                     <hr>
 
                     <div class="mb-3">
