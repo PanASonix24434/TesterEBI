@@ -410,7 +410,23 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 			Route::get('/decision-letter/print/{id}', [SampanApplicationController::class, 'print_decision_letter'])->name('ppn.decision_letter.print');
 			Route::post('/decision-letter/send', [SampanApplicationController::class, 'send_decision_letter'])->name('ppn.decision_letter.send');
 
-		//View list 
+		// PPL
+		Route::get('/ppl_review_support_list', [SampanApplicationController::class, 'ppl_review_support_list'])->name('ppl.review_support.index');
+		Route::get('/ppl_review_support', [SampanApplicationController::class, 'ppl_review_support'])->name('ppl.review_support.view');
+			Route::post('/ppl_review_support', [SampanApplicationController::class, 'store_ppl_review_support'])->name('ppl.review_support.store');
+
+		// KCL
+		Route::get('/kcl_review_support_list', [SampanApplicationController::class, 'kcl_review_support_list'])->name('kcl.review_support.index');
+		Route::get('/kcl_review_support', [SampanApplicationController::class, 'kcl_review_support'])->name('kcl.review_support.view');
+			Route::post('/kcl_review_support', [SampanApplicationController::class, 'store_kcl_review_support'])->name('kcl.review_support.store');
+
+		// PK(SPT)
+		Route::get('/pkspt_review_support_list', [SampanApplicationController::class, 'pkspt_review_support_list'])->name('pkspt.review_support.index');
+		Route::get('/pkspt_review_support', [SampanApplicationController::class, 'pkspt_review_support'])->name('pkspt.review_support.view');
+			Route::post('/pkspt_review_support', [SampanApplicationController::class, 'store_pkspt_review_support'])->name('pkspt.review_support.store');
+
+
+		//Development View list 
 		Route::get('/test/application-list', [SampanApplicationController::class, 'application_list'])->name('application_list.view');
 	});
 });
