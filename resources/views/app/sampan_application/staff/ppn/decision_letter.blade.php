@@ -33,6 +33,16 @@
   .card-header h5 {
     padding-left: 15px;
   }
+
+  .timeline-ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+}
+
+.timeline-ul li {
+  margin-bottom: 0.5rem;
+}
+
 </style>
 
 <div id="app-content">
@@ -90,22 +100,89 @@
               <div class="tab-content">
                 <!-- Tab 1 -->
                 <div class="tab-pane fade show active" id="dokumen" role="tabpanel">
-                  <p class="mt-3">Content for Dokumen Permohonan will be added later.</p>
-                  <div class="d-flex justify-content-center gap-2 mt-3">
-                    <button type="button" class="btn btn-primary" onclick="nextTab('status-tab')">Seterusnya</button>
+                  <div class="mt-3">
+                    <h5 class="fw-bold">Dokumen Dimuat Naik</h5>
+                    <ul>
+                      {{-- Static application file fields --}}
+                      @if ($application->resit_pembelian_enjin)
+                        <li>
+                          <a href="{{ Storage::url($application->resit_pembelian_enjin) }}" target="_blank">
+                            Resit Pembelian Enjin
+                          </a>
+                        </li>
+                      @endif
+
+                      @if ($application->resit_pembelian_bot)
+                        <li>
+                          <a href="{{ Storage::url($application->resit_pembelian_bot) }}" target="_blank">
+                            Resit Pembelian Bot
+                          </a>
+                        </li>
+                      @endif
+
+                      @if ($application->dokumen_jual_beli)
+                        <li>
+                          <a href="{{ Storage::url($application->dokumen_jual_beli) }}" target="_blank">
+                            Dokumen Jual Beli
+                          </a>
+                        </li>
+                      @endif
+
+                      {{-- Dynamic LPI file fields --}}
+                      @foreach ($application->lpiReport?->uploadedFiles ?? [] as $fileField)
+                        <li>
+                          <a href="{{ Storage::url($fileField->value) }}" target="_blank">
+                            {{ $fileField->field_name }}
+                          </a>
+                        </li>
+                      @endforeach
+                    </ul>
+
+                    <div class="d-flex justify-content-center gap-2 mt-4">
+                      <button type="button" class="btn btn-primary" onclick="nextTab('status-tab')">Seterusnya</button>
+                    </div>
                   </div>
                 </div>
 
-                <!-- Tab 2 -->
-                <div class="tab-pane fade" id="status" role="tabpanel">
-                  <p class="mt-3">Content for Status Permohonan will be added later.</p>
-                  <div class="d-flex justify-content-center gap-2 mt-3">
-                    <button type="button" class="btn btn-secondary" onclick="prevTab('dokumen-tab')">
-                      <i class="fas fa-arrow-left"></i> Kembali
-                    </button>
-                    <button type="button" class="btn btn-primary" onclick="nextTab('tindakan-tab')">Seterusnya</button>
+
+                  <!-- Tab 2 -->
+                  @php
+                      use App\Enums\SampanApplication\ApplicationStatus;
+
+                      $currentStatus = $application->status ?? 0;
+                      $statusList = [];
+
+                      foreach (ApplicationStatus::all() as $code => $label) {
+                          if ($code <= $currentStatus) {
+                              $statusList[] = $label;
+                          }
+                      }
+
+                      $statusList = array_reverse($statusList); // Show current status on top
+                  @endphp
+
+                  <div class="tab-pane fade" id="status" role="tabpanel">
+                    <div class="mt-3">
+                      <h5 class="fw-bold mb-3">Status Permohonan</h5>
+
+                      <ul class="timeline-ul">
+                        @foreach ($statusList as $index => $label)
+                          <li class="{{ $index === 0 ? 'fw-bold text-primary' : '' }}">
+                            {{ $label }}
+                          </li>
+                        @endforeach
+                      </ul>
+
+                      <div class="d-flex justify-content-center gap-2 mt-4">
+                        <button type="button" class="btn btn-secondary" onclick="prevTab('dokumen-tab')">
+                          <i class="fas fa-arrow-left"></i> Kembali
+                        </button>
+                        <button type="button" class="btn btn-primary" onclick="nextTab('tindakan-tab')">Seterusnya</button>
+                      </div>
+                    </div>
                   </div>
-                </div>
+
+
 
                <!-- Tab 3 -->
               <div class="tab-pane fade" id="tindakan" role="tabpanel">
