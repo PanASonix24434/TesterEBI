@@ -211,7 +211,7 @@
                     <button type="submit" class="btn btn-primary">Simpan</button><!-- Cetak & Hantar Surat Button -->
                     <a href="{{ route('sampan-application.ppn.decision_letter.print', ['id' => $application->id]) }}"
                       target="_blank"
-                      class="btn btn-secondary {{ $application->ppn_decision == null ? 'disabled' : '' }}">
+                      class="btn btn-secondary {{ $application->ppn_decision === null ? 'disabled' : '' }}">
                       Cetak Surat
                     </a>
 

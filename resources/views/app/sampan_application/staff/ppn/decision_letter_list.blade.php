@@ -60,7 +60,7 @@
                                                 </tr>
                                             @empty
                                                 <tr>
-                                                    <td colspan="5" class="text-center">Tiada rekod permohonan.</td>
+                                                    <td colspan="6" class="text-center">Tiada rekod permohonan.</td>
                                                 </tr>
                                             @endforelse
                                         </tbody>
