@@ -24,6 +24,7 @@ class ApplicationStatus
     const RAYUAN_DISEMAK_KCL = 18;
     const KEPUTUSAN_PKSPT = 19;
     const SURAT_KEPUTUSAN_DIHANTAR_PKSPT = 20; 
+    const RAYUAN_DISEMAK_PPN = 21; //Only for appeals rejected by PPL 
 
 
     public static function toString(int $status): string
@@ -71,6 +72,8 @@ class ApplicationStatus
                 return 'Keputusan Dibuat (PKSPT)';
             case self::SURAT_KEPUTUSAN_DIHANTAR_PKSPT:
                 return 'Surat Keputusan Dihantar (PKSPT)';
+            case self::RAYUAN_DISEMAK_PPN:
+                return 'Rayuan Disemak (PPN)';
             default:
                 return 'Unknown Status';
         }
@@ -100,6 +103,7 @@ class ApplicationStatus
             self::RAYUAN_DISEMAK_KCL => 'Rayuan Disemak (KCL)',
             self::KEPUTUSAN_PKSPT => 'Keputusan Dibuat (PKSPT)',
             self::SURAT_KEPUTUSAN_DIHANTAR_PKSPT => 'Surat Keputusan Dihantar (PKSPT)',
+            self::RAYUAN_DISEMAK_PPN => 'Rayuan Disemak (PPN)',
         ];
     }
 }

@@ -251,6 +251,16 @@
         </ul>
         @break
 
+    @case(ApplicationStatus::RAYUAN_DISEMAK_PPN)
+        {{ ApplicationStatus::toString($application->status) }}
+        <ul class="mb-0">
+
+            <li>Dokumen {{ $application->ppn_review == 1 ? 'Lengkap' : 'Tidak Lengkap' }}</li>
+            <li>Permohonan {{ $application->ppn_support == 1 ? 'Disokong' : 'Tidak Disokong' }}</li>
+            <li>Komen: <i>{{ $application->ppn_comment }}</i></li>
+        </ul>
+        @break
+
     @default
         Status Tidak Diketahui
 @endswitch
