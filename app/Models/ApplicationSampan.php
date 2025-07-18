@@ -69,6 +69,11 @@ class ApplicationSampan extends Model
         return $this->belongsTo(User::class, 'created_by');
     }
 
+    public function assignedFad()
+    {
+        return $this->belongsTo(User::class, 'assigned_fad_id');
+    }
+
 
     public function allLpiReports() //return all
     {
