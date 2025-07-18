@@ -166,7 +166,7 @@
 
                 <!-- Tab 3: Tindakan -->
                 <div class="tab-pane fade" id="tindakan" role="tabpanel">
-                  <form method="POST" action="{{ route('sampan-application.kdp.review_support.store') }}" id="applicationForm">
+                  <form method="POST" action="{{ route('sampan-application.ppl.review_support.store') }}" id="applicationForm">
                     @csrf
                     <input type="hidden" name="application_id" value="{{ $application->id }}">
 
