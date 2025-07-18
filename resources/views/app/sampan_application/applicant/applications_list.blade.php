@@ -48,10 +48,19 @@
                                                     <td>@include('partials.sampan_application_status', ['application' => $application])</td>
                                                     <td>{{ $application->created_at->format('d/m/Y') }}</td>
                                                     <td>
-                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::DISEMAK_FAD && $application->fad_approval && $application->lpi_date == null)
-                                                            <a href="{{ route('sampan-application.pemohon.letter_of_undertaking.view', ['id' => $application->id]) }}"
-                                                               class="btn btn-sm btn-primary mb-1">Akujanji</a><br>
-                                                        @endif
+                                                    @if (
+                                                        ($application->status == \App\Enums\SampanApplication\ApplicationStatus::DISEMAK_FAD && 
+                                                        $application->fad_approval && 
+                                                        $application->lpi_date == null) ||
+
+                                                        ($application->status == \App\Enums\SampanApplication\ApplicationStatus::RAYUAN_DIBUAT_PEMOHON &&
+                                                        $application->lpi_date && 
+                                                        \Carbon\Carbon::parse($application->lpi_date)->lessThan(now()->subMonths(6)))
+                                                    )
+                                                        <a href="{{ route('sampan-application.pemohon.letter_of_undertaking.view', ['id' => $application->id]) }}"
+                                                        class="btn btn-sm btn-primary mb-1">Akujanji</a><br>
+                                                    @endif
+
                                                         
                                                         @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::DISEMAK_KDP && $application->kdp_review && $application->kdp_support )
                                                         <a href="{{ route('sampan-application.pemohon.vessel_no_agreement.view', ['id' => $application->id]) }}"
@@ -60,7 +69,7 @@
 
                                                         @if (
                                                             in_array($application->status, [
-                                                                \App\Enums\SampanApplication\ApplicationStatus::KEPUTUSAN_PPN,
+                                                                // \App\Enums\SampanApplication\ApplicationStatus::KEPUTUSAN_PPN,
                                                                 \App\Enums\SampanApplication\ApplicationStatus::SURAT_KEPUTUSAN_DIHANTAR_PPN
                                                             ]) && $application->ppn_decision === 0
                                                         )
