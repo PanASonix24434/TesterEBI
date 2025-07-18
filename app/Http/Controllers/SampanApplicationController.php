@@ -1270,11 +1270,18 @@ class SampanApplicationController extends Controller
     {
         $sixMonthsAgo = Carbon::now()->subMonths(6);
     
-        $applications = ApplicationSampan::where('appeal_made', true)
-            ->where('lpi_date', '>=', $sixMonthsAgo)
-            ->whereNull('ppl_review')
-            ->whereNull('ppl_support')
-            ->get();
+        $applications = ApplicationSampan::where(function ($query) use ($sixMonthsAgo) {
+            $query->where('appeal_made', true)
+                  ->where('lpi_date', '>=', $sixMonthsAgo)
+                  ->whereNull('ppl_review')
+                  ->whereNull('ppl_support');
+        })
+        ->orWhere(function ($query) {
+            $query->where('status', ApplicationStatus::RAYUAN_DISEMAK_PPN)
+                  ->where('ppn_review', 1)
+                  ->where('ppn_support', 1);
+        })
+        ->get();
         
         //ApplicationStatus enum isnt used here as might have logic errors due to invalid lpi_date.
     
