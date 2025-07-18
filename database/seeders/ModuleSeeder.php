@@ -120,38 +120,38 @@ class ModuleSeeder extends Seeder
         //     Module::seedChild('Caches', 'Caches', 'caches', '/administration/caches', 6, 'Pentadbiran');
 
         // 51 - Modul Sampan
-        // Module::seed('Permohonan Sampan', 'Sampan Application', 'sampan-application', '/sampan-application', 'fas fa-ship', 51, true);
+        Module::seed('Permohonan Sampan', 'Sampan Application', 'sampan-application', '/sampan-application', 'fas fa-ship', 51, true);
         
-        //     //Dev 
-        //     Module::seedChild('(DEV) Senarai Permohonan', 'Application List', 'application-list', '/sampan-application/test/application-list', 1, 'Permohonan Sampan');
+            //Dev 
+            Module::seedChild('(DEV) Senarai Permohonan', 'Application List', 'application-list', '/sampan-application/test/application-list', 1, 'Permohonan Sampan');
 
-        //     // Pemohon
-        //     Module::seedChild('Permohonan Pendaftaran Baru', 'New Registration Application', 'new-registration-application', '/sampan-application/new-application', 2, 'Permohonan Sampan');
-        //     Module::seedChild('Senarai Permohonan', 'Application List', 'application-list', '/sampan-application/applications_list', 3, 'Permohonan Sampan');
+            // Pemohon
+            Module::seedChild('Permohonan Pendaftaran Baru', 'New Registration Application', 'new-registration-application', '/sampan-application/new-application', 2, 'Permohonan Sampan');
+            Module::seedChild('Senarai Permohonan', 'Application List', 'application-list', '/sampan-application/applications_list', 3, 'Permohonan Sampan');
 
-        //     // FAD
-        //     Module::seedChild('Semakan Dokumen', 'Review Comment', 'review-comment-list', '/sampan-application/review_comment_list', 4, 'Permohonan Sampan');
-        //     Module::seedChild('Tetapkan Tarikh LPI', 'LPI Date Set', 'lpi-date-list', '/sampan-application/lpi_date_list', 5, 'Permohonan Sampan');
-        //     Module::seedChild('Resit Bayaran', 'Payment Receipt No', 'payment-receipt-no-list', '/sampan-application/payment_receipt_no_list', 11, 'Permohonan Sampan');
+            // FAD
+            Module::seedChild('Semakan Dokumen', 'Review Comment', 'review-comment-list', '/sampan-application/review_comment_list', 4, 'Permohonan Sampan');
+            Module::seedChild('Tetapkan Tarikh LPI', 'LPI Date Set', 'lpi-date-list', '/sampan-application/lpi_date_list', 5, 'Permohonan Sampan');
+            Module::seedChild('Resit Bayaran', 'Payment Receipt No', 'payment-receipt-no-list', '/sampan-application/payment_receipt_no_list', 11, 'Permohonan Sampan');
 
-        //     // FAD or KDP
-        //     Module::seedChild('Pengesahan Tarikh LPI', 'LPI Date Verification List', 'lpi_date_verification_list', '/sampan-application/lpi_date_verification_list', 6, 'Permohonan Sampan');
-        //     Module::seedChild('Borang LPI', 'LPI Form ', 'lpi-form-list', '/sampan-application/lpi_form_list', 7, 'Permohonan Sampan');
+            // FAD or KDP
+            Module::seedChild('Pengesahan Tarikh LPI', 'LPI Date Verification List', 'lpi_date_verification_list', '/sampan-application/lpi_date_verification_list', 6, 'Permohonan Sampan');
+            Module::seedChild('Borang LPI', 'LPI Form ', 'lpi-form-list', '/sampan-application/lpi_form_list', 7, 'Permohonan Sampan');
 
-        //     // KDP
-        //     Module::seedChild('Semakan Sokongan', 'Review Support', 'review-support-list', '/sampan-application/review_support_list', 8, 'Permohonan Sampan');
-        //     Module::seedChild('Serahan SSD', 'SSD Number ', 'ssd-number-list', '/sampan-application/ssd_number_list', 10, 'Permohonan Sampan');
-        //     Module::seedChild('Pengesahan Bayaran', 'Payment Verification', 'payment-verification-list', '/sampan-application/payment_verification_list', 12, 'Permohonan Sampan');
-        //     Module::seedChild('Cetakan Kad', 'Card Print ', 'card-print-list', '/sampan-application/card_print_list', 13, 'Permohonan Sampan');
+            // KDP
+            Module::seedChild('Semakan Sokongan', 'Review Support', 'review-support-list', '/sampan-application/review_support_list', 8, 'Permohonan Sampan');
+            Module::seedChild('Serahan SSD', 'SSD Number ', 'ssd-number-list', '/sampan-application/ssd_number_list', 10, 'Permohonan Sampan');
+            Module::seedChild('Pengesahan Bayaran', 'Payment Verification', 'payment-verification-list', '/sampan-application/payment_verification_list', 12, 'Permohonan Sampan');
+            Module::seedChild('Cetakan Kad', 'Card Print ', 'card-print-list', '/sampan-application/card_print_list', 13, 'Permohonan Sampan');
 
-        //     // PPN
-        //     Module::seedChild('Surat Keputusan', 'Decision Letter', 'decision-letter-list', '/sampan-application/decision_letter_list', 9, 'Permohonan Sampan');
+            // PPN
+            Module::seedChild('Surat Keputusan', 'Decision Letter', 'decision-letter-list', '/sampan-application/decision_letter_list', 9, 'Permohonan Sampan');
 
-        // // PPL 
-        // Module::seedChild('(PPL) Semakan Sokongan', 'Review Support (PPL)', 'ppl-review-support-list', '/sampan-application/ppl_review_support_list', 14, 'Permohonan Sampan');
+        // PPL 
+        Module::seedChild('(PPL) Semakan Sokongan', 'Review Support (PPL)', 'ppl-review-support-list', '/sampan-application/ppl_review_support_list', 14, 'Permohonan Sampan');
 
-        // // KCL 
-        // Module::seedChild('(KCL) Semakan Sokongan', 'Review Support (KCL)', 'kcl-review-support-list', '/sampan-application/kcl_review_support_list', 15, 'Permohonan Sampan');
+        // KCL 
+        Module::seedChild('(KCL) Semakan Sokongan', 'Review Support (KCL)', 'kcl-review-support-list', '/sampan-application/kcl_review_support_list', 15, 'Permohonan Sampan');
 
         // PKSPT
         Module::seedChild('(PK (SPT)) Surat Keputusan', 'Decision letter (PK (SPT))', 'pkspt-decision-letter-list', '/sampan-application/pkspt_decision_letter_list', 16, 'Permohonan Sampan');
