@@ -71,11 +71,10 @@
     @case(ApplicationStatus::KEPUTUSAN_PPN)
         {{ ApplicationStatus::toString($application->status) }}
         <ul class="mb-0">
-            <li>
                 @switch($application->ppn_decision)
                     @case(1)
                         <li>Permohonan Lulus</li>
-                        <li>No Pin Dihantar</li>
+                    <li>No Pin Dihantar</li>
                         @break
 
                     @case(0)
@@ -89,29 +88,29 @@
                     @default
                         <li>-</li>
                 @endswitch
-            </li>
         </ul>
         @break
 
     @case(ApplicationStatus::SURAT_KEPUTUSAN_DIHANTAR_PPN)
         {{ ApplicationStatus::toString($application->status) }}
         <ul class="mb-0">
-            @switch($application->ppn_decision)
-                @case(1)
-                <li>
-                    Permohonan Lulus
-                </li>
-                <li>No Pin Dihantar</li>
-                    @break
-                @case(0)
-                    Permohonan Tidak Lulus
-                    @break
-                @case(-1)
-                    Permohonan Tidak Lengkap
-                    @break
-                @default
-                    -
-            @endswitch
+                @switch($application->ppn_decision)
+                    @case(1)
+                        <li>Permohonan Lulus</li>
+                    <li>No Pin Dihantar</li>
+                        @break
+
+                    @case(0)
+                        <li>Permohonan Tidak Lulus</li>
+                        @break
+
+                    @case(-1)
+                        <li>Permohonan Tidak Lengkap</li>
+                        @break
+
+                    @default
+                        <li>-</li>
+                @endswitch
         </ul>
         @break
 
@@ -165,7 +164,26 @@
         @break
 
     @case(ApplicationStatus::RAYUAN_DIBUAT_PEMOHON)
-        {{ ApplicationStatus::toString($application->status) }}
+        {{ ApplicationStatus::toString($application->status) }}        
+        <ul class="mb-0">
+        @php
+            $isLpiValid = $application->lpi_date && \Carbon\Carbon::parse($application->lpi_date)->greaterThanOrEqualTo(now()->subMonths(6));
+        @endphp
+
+        <li>
+            LPI {{ $isLpiValid ? 'Sah' : 'Tidak Sah' }}
+        </li>
+
+        <li>
+            Tarikh LPI Terakhir: ({{ $application->lpi_date }})
+        </li>
+
+        @if (!$isLpiValid)
+            <li>Menunggu tindakan pemohon (Borang Akujanji)</li>
+        @endif
+
+
+        </ul>
         @break
 
     @case(ApplicationStatus::RAYUAN_DISEMAK_PPL)
@@ -215,20 +233,21 @@
         <ul class="mb-0">
             @switch($application->pkspt_decision)
                 @case(1)
-                <li>
-                    Permohonan Lulus
-                </li>
-                <li>No Pin Dihantar</li>
-                    @break
-                @case(0)
-                    Permohonan Tidak Lulus
-                    @break
-                @case(-1)
-                    Permohonan Tidak Lengkap
-                    @break
-                @default
-                    -
-            @endswitch
+                        <li>Permohonan Lulus</li>
+                    <li>No Pin Dihantar</li>
+                        @break
+
+                    @case(0)
+                        <li>Permohonan Tidak Lulus</li>
+                        @break
+
+                    @case(-1)
+                        <li>Permohonan Tidak Lengkap</li>
+                        @break
+
+                    @default
+                        <li>-</li>
+                @endswitch
         </ul>
         @break
 
