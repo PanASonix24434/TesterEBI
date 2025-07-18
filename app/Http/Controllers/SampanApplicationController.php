@@ -1176,12 +1176,21 @@ class SampanApplicationController extends Controller
     
     public function ssd_number_list()
     {
-        $applications = ApplicationSampan::where('status', \App\Enums\SampanApplication\ApplicationStatus::SURAT_KEPUTUSAN_DIHANTAR_PPN)
-            ->where('ppn_decision', 1)
-            ->orderBy('created_at', 'desc')->get();
+        $applications = ApplicationSampan::where(function ($query) {
+                $query->where(function ($q) {
+                    $q->where('status', \App\Enums\SampanApplication\ApplicationStatus::SURAT_KEPUTUSAN_DIHANTAR_PPN)
+                      ->where('ppn_decision', 1);
+                })->orWhere(function ($q) {
+                    $q->where('status', \App\Enums\SampanApplication\ApplicationStatus::SURAT_KEPUTUSAN_DIHANTAR_PKSPT)
+                      ->where('pkspt_decision', 1);
+                });
+            })
+            ->orderBy('created_at', 'desc')
+            ->get();
     
         return view('app.sampan_application.staff.kdp.ssd_number_list', compact('applications'));
     }
+    
 
 
     public function payment_receipt_no_list()
