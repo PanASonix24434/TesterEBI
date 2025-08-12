@@ -50,7 +50,7 @@
                                                         <a href="{{ route('sampan-application.pkspt.generate_decision_letter.view', ['id' => $application->id]) }}"
                                                            class="btn btn-sm btn-primary">Surat Keputusan</a>
                                                         @endif
-                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::KEPUTUSAN_PKSPT && $application->pkspt_decision !== null)
+                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::KEPUTUSAN_PKSPT && $application->pkspt_decision == 1)
                                                         <form method="POST" action="{{ route('sampan-application.pkspt.decision_letter.send') }}">
                                                         @csrf
                                                         <input type="hidden" name="application_id" value="{{ $application->id }}">

@@ -11,7 +11,7 @@ class ApplicationSampanLog extends Model
 
     protected $fillable = [
         'application_id',
-        'action',
+        'status',
         'created_by',
     ];
 

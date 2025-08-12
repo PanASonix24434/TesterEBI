@@ -90,10 +90,10 @@ class ApplicationSampan extends Model
         return $this->hasMany(ApplicationSampanLog::class, 'application_id');
     }
 
-    public function latestLog()
-    {
-        return $this->hasOne(ApplicationSampanLog::class, 'application_id')->latestOfMany();
-    }
+    // public function latestLog()
+    // {
+    //     return $this->hasOne(ApplicationSampanLog::class, 'application_id')->latestOfMany();
+    // }
 
 
 

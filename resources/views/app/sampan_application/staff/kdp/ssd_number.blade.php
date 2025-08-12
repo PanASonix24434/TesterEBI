@@ -92,41 +92,35 @@
               </ul>
 
               <div class="tab-content">
-                  @php
-                      use App\Enums\SampanApplication\ApplicationStatus;
+ @php
+                    use App\Enums\SampanApplication\ApplicationStatus;
 
-                      $currentStatus = $application->status ?? 0;
-                      $statusList = [];
+                    // Eager load logs in controller to avoid N+1 queries
+                    $logs = $application->logs->sortByDesc('created_at');
 
-                      foreach (ApplicationStatus::all() as $code => $label) {
-                          if ($code <= $currentStatus) {
-                              $statusList[] = $label;
-                          }
-                      }
+                @endphp
 
-                      $statusList = array_reverse($statusList); // Show current status on top
-                  @endphp
-                  <!-- status -->
-                  <div class="tab-pane fade show active" id="status" role="tabpanel">
-                    <div class="mt-3">
-                      <h5 class="fw-bold mb-3">Status Permohonan</h5>
+                <div class="tab-pane fade" id="status" role="tabpanel">
+                  <div class="mt-3">
+                    <h5 class="fw-bold mb-3">Status Permohonan</h5>
 
-                      <ul class="timeline-ul">
-                        @foreach ($statusList as $index => $label)
-                          <li class="{{ $index === 0 ? 'fw-bold text-primary' : '' }}">
-                            {{ $label }}
-                          </li>
-                        @endforeach
-                      </ul>
+                  <ul class="timeline-ul">
+                    @foreach ($logs as $index => $log)
+                      <li class="{{ $loop->first ? 'fw-bold text-primary' : '' }}">
+                        {{ ApplicationStatus::toString($log->status) }} <b>({{ $log->created_at->format('d/m/Y h:i A') }})</b>
+                      </li>
+                    @endforeach
+                  </ul>
 
-                      <div class="d-flex justify-content-center gap-2 mt-4">
-                        <button type="button" class="btn btn-secondary" onclick="prevTab('dokumen-tab')">
-                          <i class="fas fa-arrow-left"></i> Kembali
-                        </button>
-                        <button type="button" class="btn btn-primary" onclick="nextTab('tindakan-tab')">Seterusnya</button>
-                      </div>
+
+                    <div class="d-flex justify-content-center gap-2 mt-4">
+                      <button type="button" class="btn btn-secondary" onclick="prevTab('dokumen-tab')">
+                        <i class="fas fa-arrow-left"></i> Kembali
+                      </button>
+                      <button type="button" class="btn btn-primary" onclick="nextTab('tindakan-tab')">Seterusnya</button>
                     </div>
                   </div>
+                </div>
 
                 <!-- Tindakan Tab -->
                 <div class="tab-pane fade" id="tindakan" role="tabpanel">
