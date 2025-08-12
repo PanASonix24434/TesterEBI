@@ -16,9 +16,9 @@ return new class extends Migration
                   ->references('id')
                   ->on('application_sampans')
                   ->onDelete('cascade');
-            
-            $table->string('action'); // e.g. "submitted", "approved", "resubmitted", etc.
-            
+
+            $table->unsignedSmallInteger('status'); // Uses ApplicationStatus const
+
             $table->uuid('created_by');
             $table->foreign('created_by')
                   ->references('id')
