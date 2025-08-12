@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\Mail;
 use App\Models\ApplicationSampanPaymentReceiptItem; // Updated model name
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
+use App\Models\ApplicationSampanLog as ApplicationLog; // Updated model name
 
 class SampanApplicationController extends Controller
 {
@@ -127,6 +128,13 @@ class SampanApplicationController extends Controller
             $app->updated_by = $request->user()->id ?? null;
     
             $app->save();
+
+            // Create status log
+            ApplicationLog::create([
+                'application_id' => $app->id,
+                'status' => ApplicationStatus::DIBUAT_PEMOHON,
+                'created_by' => $request->user()->id ?? null,
+            ]);
     
             DB::commit();
             return redirect()->route('sampan-application.index')->with('sa_success', 'Permohonan berjaya dihantar!');
@@ -173,6 +181,14 @@ class SampanApplicationController extends Controller
             $application->fad_approval = $request->fad_approval;
             $application->fad_comment = $request->fad_comment ?? null;
             $application->status = ApplicationStatus::DISEMAK_FAD; // your status 1
+            
+            // Create application log 
+            ApplicationLog::create([
+                'application_id' => $application->id,
+                'status' => ApplicationStatus::DISEMAK_FAD,
+                'created_by' => $request->user()->id ?? null,
+            ]);
+
             $application->updated_by = $request->user()->id ?? null;
 
             $application->save();
@@ -222,6 +238,13 @@ class SampanApplicationController extends Controller
     
             $application->applicant_request_lpi = 1;
             $application->status = ApplicationStatus::PEMERIKSAAN_PENDAFTARAN_DIMOHON_PEMOHON;
+
+            ApplicationLog::create([
+                'application_id' => $application->id,
+                'status' => ApplicationStatus::PEMERIKSAAN_PENDAFTARAN_DIMOHON_PEMOHON,
+                'created_by' => $request->user()->id ?? null,
+            ]);
+
             $application->updated_by = $request->user()->id ?? null;
     
             $application->save();
@@ -256,6 +279,11 @@ class SampanApplicationController extends Controller
             $application = ApplicationSampan::findOrFail($request->application_id);
             $application->lpi_set_date = $request->lpi_date;
             $application->status = ApplicationStatus::TARIKH_LPI_DITETAPKAN;
+            ApplicationLog::create([
+                'application_id' => $application->id,
+                'status' => ApplicationStatus::TARIKH_LPI_DITETAPKAN,
+                'created_by' => $request->user()->id ?? null,
+            ]);            
             $application->save();
 
             DB::commit();
@@ -301,6 +329,11 @@ class SampanApplicationController extends Controller
     
             $application->assigned_fad_id = $request->assigned_fad_id;
             $application->status = ApplicationStatus::TARIKH_LPI_DISAHKAN;
+            ApplicationLog::create([
+                'application_id' => $application->id,
+                'status' => ApplicationStatus::TARIKH_LPI_DISAHKAN,
+                'created_by' => $request->user()->id ?? null,
+            ]);            
     
             $application->save();
     
@@ -421,6 +454,11 @@ class SampanApplicationController extends Controller
     
             // Update the main application status
             $application->status = ApplicationStatus::LAPORAN_LPI_DIISI;
+            ApplicationLog::create([
+                'application_id' => $application->id,
+                'status' => ApplicationStatus::LAPORAN_LPI_DIISI,
+                'created_by' => $request->user()->id ?? null,
+            ]);            
             $application->lpi_date = now();
             $application->updated_by = $request->user()->id ?? null;
             $application->save();
@@ -437,7 +475,7 @@ class SampanApplicationController extends Controller
     
     public function review_support(Request $request)
     {
-        $application = ApplicationSampan::findOrFail($request->query('id'));
+        $application = ApplicationSampan::with('logs')->findOrFail($request->query('id'));
         return view('app.sampan_application.staff.kdp.review_support', compact('application'));
     }
 
@@ -466,6 +504,11 @@ class SampanApplicationController extends Controller
             $application->kdp_comment = $request->ulasan ?? null;
             $application->review_support_date_kdp = now();
             $application->status = ApplicationStatus::DISEMAK_KDP;
+            ApplicationLog::create([
+                'application_id' => $application->id,
+                'status' => ApplicationStatus::DISEMAK_KDP,
+                'created_by' => $request->user()->id ?? null,
+            ]);            
             $application->updated_by = $request->user()->id ?? null;
 
             // Save the vesssel no only if the application is both reviewed and supported
@@ -526,6 +569,11 @@ class SampanApplicationController extends Controller
             $application = ApplicationSampan::findOrFail($request->application_id);
             $application->applicant_agree_vessel_no = $request->persetujuan;
             $application->status = ApplicationStatus::PERS_KAPAL_NO_VESEL_PEMOHON;
+            ApplicationLog::create([
+                'application_id' => $application->id,
+                'status' => ApplicationStatus::PERS_KAPAL_NO_VESEL_PEMOHON,
+                'created_by' => $request->user()->id ?? null,
+            ]);            
             $application->updated_by = $request->user()->id ?? null;
             $application->save();
     
@@ -585,6 +633,11 @@ class SampanApplicationController extends Controller
             }
     
             $application->status = ApplicationStatus::KEPUTUSAN_PPN;
+            ApplicationLog::create([
+                'application_id' => $application->id,
+                'status' => ApplicationStatus::KEPUTUSAN_PPN,
+                'created_by' => $request->user()->id ?? null,
+            ]);            
             $application->updated_by = $request->user()->id ?? null;
             $application->save();
     
@@ -632,6 +685,11 @@ class SampanApplicationController extends Controller
         ]));
 
         $application->status = ApplicationStatus::SURAT_KEPUTUSAN_DIHANTAR_PPN;
+            ApplicationLog::create([
+                'application_id' => $application->id,
+                'status' => ApplicationStatus::SURAT_KEPUTUSAN_DIHANTAR_PPN,
+                'created_by' => $request->user()->id ?? null,
+            ]);            
         $application->save();
     
         return redirect()->route('sampan-application.ppn.decision_letter.index')->with('sa_success', 'Surat keputusan telah dihantar kepada pemohon.');
@@ -676,6 +734,11 @@ class SampanApplicationController extends Controller
 
             $application->license_ssd_no = $request->ssd_lesen;
             $application->status = ApplicationStatus::NO_SSD_DISERAH_KDP;
+            ApplicationLog::create([
+                'application_id' => $application->id,
+                'status' => ApplicationStatus::NO_SSD_DISERAH_KDP,
+                'created_by' => $request->user()->id ?? null,
+            ]);            
             $application->grant_ssd_no = $request->ssd_geran;
             $application->updated_by = $request->user()->id ?? null;
 
@@ -726,6 +789,11 @@ class SampanApplicationController extends Controller
             $application->payment_receipt_no = $request->payment_receipt_no;
             $application->payment_receipt_path = $filePath;
             $application->status = ApplicationStatus::RESIT_BAYARAN_FAD;
+            ApplicationLog::create([
+                'application_id' => $application->id,
+                'status' => ApplicationStatus::RESIT_BAYARAN_FAD,
+                'created_by' => $request->user()->id ?? null,
+            ]);            
             $application->updated_by = $request->user()->id ?? null;
             $application->save();
     
@@ -771,6 +839,11 @@ class SampanApplicationController extends Controller
             $application->new_ssd_license_no = $request->new_ssd_license_no;
             $application->updated_by = $request->user()->id ?? null;
             $application->status = ApplicationStatus::BAYARAN_DISAHKAN_KDP;
+            ApplicationLog::create([
+                'application_id' => $application->id,
+                'status' => ApplicationStatus::BAYARAN_DISAHKAN_KDP,
+                'created_by' => $request->user()->id ?? null,
+            ]);            
             $application->save();
 
             DB::commit();
@@ -808,11 +881,21 @@ class SampanApplicationController extends Controller
         return response()->json(['status' => 'unauthorized'], 401);
     }
 
-    public function print_card($id)
+    public function print_card(Request $request, $id)
     {
         $application = ApplicationSampan::findOrFail($id);
 
-        $application->status < ApplicationStatus::KAD_DICETAK_KDP ? $application->status = ApplicationStatus::KAD_DICETAK_KDP : '';
+        // $application->status < ApplicationStatus::KAD_DICETAK_KDP ? $application->status = ApplicationStatus::KAD_DICETAK_KDP : '';
+        
+        if ($application->status < ApplicationStatus::KAD_DICETAK_KDP) {
+            $application->status = ApplicationStatus::KAD_DICETAK_KDP;
+
+            ApplicationLog::create([
+                'application_id' => $application->id,
+                'status' => ApplicationStatus::KAD_DICETAK_KDP,
+                'created_by' => $request->user()->id ?? null,
+            ]);
+}
         $application->save(); // ✅ persist to DB
         
         return view('app.sampan_application.print_templates.kdp_print_card', [
@@ -831,6 +914,14 @@ class SampanApplicationController extends Controller
         $application = ApplicationSampan::findOrFail($request->permohonan_id);
         $application->new_ssd_license_no = $request->new_ssd_no;
         $application->status < ApplicationStatus::NO_SSD_BARU_DISIMPAN_KDP ? $application->status = ApplicationStatus::NO_SSD_BARU_DISIMPAN_KDP : '';
+        if($application->status < ApplicationStatus::NO_SSD_BARU_DISIMPAN_KDP) {
+            $application->status = ApplicationStatus::NO_SSD_BARU_DISIMPAN_KDP;
+            ApplicationLog::create([
+                'application_id' => $application->id,
+                'status' => ApplicationStatus::NO_SSD_BARU_DISIMPAN_KDP,
+                'created_by' => $request->user()->id ?? null,
+            ]);
+        }
         $application->save();
     
         return response()->json(['message' => 'SSD saved'], 200);
@@ -845,6 +936,11 @@ class SampanApplicationController extends Controller
         $application = ApplicationSampan::findOrFail($request->permohonan_id);
         // Add any extra status update logic here if needed
         $application->status = ApplicationStatus::PERMOHONAN_SELESAI;
+            ApplicationLog::create([
+                'application_id' => $application->id,
+                'status' => ApplicationStatus::PERMOHONAN_SELESAI,
+                'created_by' => $request->user()->id ?? null,
+            ]);
         $application->save();
     
         return redirect()->route('sampan-application.kdp.card_print.index')->with('sa_success', 'Permohonan ditanda selesai!');
@@ -874,6 +970,11 @@ class SampanApplicationController extends Controller
         // }
 
         $application->status = ApplicationStatus::RAYUAN_DIBUAT_PEMOHON;
+        ApplicationLog::create([
+            'application_id' => $application->id,
+            'status' => ApplicationStatus::RAYUAN_DIBUAT_PEMOHON,
+            'created_by' => $request->user()->id ?? null,
+        ]);
         $application->appeal_made = true;
 
         // Clear PPL fields
@@ -926,6 +1027,11 @@ class SampanApplicationController extends Controller
             $application->ppl_support = $request->sokongan;
             $application->ppl_comment = $request->ulasan ?? null;
             $application->status = ApplicationStatus::RAYUAN_DISEMAK_PPL;
+            ApplicationLog::create([
+                'application_id' => $application->id,
+                'status' => ApplicationStatus::RAYUAN_DISEMAK_PPL,
+                'created_by' => $request->user()->id ?? null,
+            ]);
             $application->updated_by = $request->user()->id ?? null;
 
             $application->save();
@@ -970,6 +1076,11 @@ class SampanApplicationController extends Controller
             $application->kcl_support = $request->sokongan;
             $application->kcl_comment = $request->ulasan ?? null;
             $application->status = ApplicationStatus::RAYUAN_DISEMAK_KCL;
+            ApplicationLog::create([
+                'application_id' => $application->id,
+                'status' => ApplicationStatus::RAYUAN_DISEMAK_KCL,
+                'created_by' => $request->user()->id ?? null,
+            ]);
             $application->updated_by = $request->user()->id ?? null;
 
             $application->save();
@@ -1022,6 +1133,11 @@ class SampanApplicationController extends Controller
     
             $application->pkspt_decision = $request->keputusan;
             $application->status = ApplicationStatus::KEPUTUSAN_PKSPT;
+            ApplicationLog::create([
+                'application_id' => $application->id,
+                'status' => ApplicationStatus::KEPUTUSAN_PKSPT,
+                'created_by' => $request->user()->id ?? null,
+            ]);
             $application->updated_by = $request->user()->id ?? null;
 
             if ($request->keputusan == 1) {
@@ -1035,7 +1151,7 @@ class SampanApplicationController extends Controller
             $application->save();
     
             DB::commit();
-            return redirect()->back()->with('sa_success', 'Keputusan permohonan PK(SPT) berjaya disimpan.');
+            return redirect()->route('sampan-application.pkspt.decision_letter.index')->with('sa_success', 'Keputusan permohonan PK(SPT) berjaya disimpan.');
         } catch (\Exception $e) {
             DB::rollBack();
             return redirect()->back()->with('sa_error', 'Ralat: ' . $e->getMessage());
@@ -1076,6 +1192,11 @@ class SampanApplicationController extends Controller
         ], 'mail.pkspt_decision_letter'));
     
         $application->status = ApplicationStatus::SURAT_KEPUTUSAN_DIHANTAR_PKSPT;
+            ApplicationLog::create([
+                'application_id' => $application->id,
+                'status' => ApplicationStatus::SURAT_KEPUTUSAN_DIHANTAR_PKSPT,
+                'created_by' => $request->user()->id ?? null,
+            ]);
         $application->save();
     
         return redirect()->route('sampan-application.pkspt.decision_letter.index')
@@ -1113,6 +1234,11 @@ class SampanApplicationController extends Controller
                 $application->ppn_support = $request->sokongan;
                 $application->ppn_comment = $request->ulasan ?? null;
                 $application->status = ApplicationStatus::RAYUAN_DISEMAK_PPN;
+            ApplicationLog::create([
+                'application_id' => $application->id,
+                'status' => ApplicationStatus::RAYUAN_DISEMAK_PPN,
+                'created_by' => $request->user()->id ?? null,
+            ]);
                 $application->updated_by = $request->user()->id ?? null;
     
                 $application->save();
@@ -1281,6 +1407,14 @@ class SampanApplicationController extends Controller
                   ->where('ppn_review', 1)
                   ->where('ppn_support', 1);
         })
+        ->orWhere(function ($query) {
+            $query->where('status', ApplicationStatus::RAYUAN_DISEMAK_KCL)
+                ->where(function ($subQuery) {
+                    $subQuery->where('kcl_review', 0)
+                            ->orWhere('kcl_support', 0);
+                });
+        })
+
         ->get();
         
         //ApplicationStatus enum isnt used here as might have logic errors due to invalid lpi_date.
@@ -1292,11 +1426,19 @@ class SampanApplicationController extends Controller
     // --- KCL Methods ---
     public function kcl_review_support_list()
     {
-        $applications = ApplicationSampan::where('appeal_made', true)
-            ->where('ppl_review', true)
-            ->where('ppl_support', true)
-            ->where('status', ApplicationStatus::RAYUAN_DISEMAK_PPL)
+        $applications = ApplicationSampan::where(function ($query) {
+                $query->where('appeal_made', true)
+                    ->where('ppl_review', true)
+                    ->where('ppl_support', true)
+                    ->where('status', ApplicationStatus::RAYUAN_DISEMAK_PPL);
+            })
+            ->orWhere(function ($query) {
+                $query->where('appeal_made', true)
+                ->where('status', ApplicationStatus::KEPUTUSAN_PKSPT)
+                    ->where('pkspt_decision', '!=', 1);
+            })
             ->get();
+
 
         return view('app.sampan_application.staff.kcl.review_support_list', compact('applications'));
     }
@@ -1307,7 +1449,10 @@ class SampanApplicationController extends Controller
     {
         $applications = ApplicationSampan::where('appeal_made', true)
             ->where('status', ApplicationStatus::RAYUAN_DISEMAK_KCL)
-            ->orWhere('status', ApplicationStatus::KEPUTUSAN_PKSPT)
+            ->orWhere(function ($query) {
+                $query->where('status', ApplicationStatus::KEPUTUSAN_PKSPT)
+                    ->where('pkspt_decision', 1);
+            })
             ->get();
     
         return view('app.sampan_application.staff.pkspt.decision_letter_list', compact('applications'));

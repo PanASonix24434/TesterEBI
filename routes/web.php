@@ -428,7 +428,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 		Route::get('/pkspt_decision_letter_list', [SampanApplicationController::class, 'pkspt_decision_letter_list'])->name('pkspt.decision_letter.index');
 		Route::get('/pkspt_decision_letter', [SampanApplicationController::class, 'pkspt_decision_letter'])->name('pkspt.generate_decision_letter.view');
 			Route::post('/pkspt_decision_letter', [SampanApplicationController::class, 'store_pkspt_decision_letter'])->name('pkspt.generate_decision_letter.submit');
-			Route::get('/pkspt_decision_letter/print/{id}', [SampanApplicationController::class, 'print_pkspt_decision_letter'])->name('pkspt.decision_letter.print');
+			Route::get('/pkspt_decision_letter/print/{id}', [SampanApplicationController::class, 'print_pkspt_decision_letter'])->name('pkspt.decision_letter.print'); //Unused
 			Route::post('/pkspt_decision_letter/send', [SampanApplicationController::class, 'send_pkspt_decision_letter'])->name('pkspt.decision_letter.send');
 
 
