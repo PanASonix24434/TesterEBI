@@ -85,5 +85,16 @@ class ApplicationSampan extends Model
         return $this->hasOne(LPIReport::class)->latestOfMany();
     }
 
+    public function logs()
+    {
+        return $this->hasMany(ApplicationSampanLog::class, 'application_id');
+    }
+
+    public function latestLog()
+    {
+        return $this->hasOne(ApplicationSampanLog::class, 'application_id')->latestOfMany();
+    }
+
+
 
 }
