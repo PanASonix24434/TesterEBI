@@ -116,7 +116,7 @@
                                 <tr>
                                     <td style="width: 35%;"><b>No. Kad Pendaftaran Nelayan</b></td>
                                     <td style="width: 5%;">:</td>
-                                    <td style="width: 70%;"><a class="ml-2">{{ $approved->certificate_number ?? '-' }}</a></td>
+                                    <td style="width: 70%;"><a class="ml-2">-</a></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -205,25 +205,28 @@
                              <div class="tab-pane fade show active" id="kesalahan" role="tabpanel" aria-labelledby="kesalahan-tab">
                              <h6 class="section-title" style="font-weight: bold; font-size: 0.9rem; color: #1070d5; border-bottom: 2px solid #1070d5; padding-bottom: 5px; margin-bottom: 2%;">Rekod Kesalahan</h6>
                              <div class="row">
-                            @if (!$hasFaulty)
-                                <p class="text-black">Tiada maklumat direkodkan.</p> 
-                            @else
                             <div class="col-sm-12 table-responsive">
-                            <tbody id="listDoc">
-                                @foreach ($faultRecords as $index => $fault)
-                                    <tr>
-                                        <td style="border: 1px solid #ddd;">{{ $index + 1 }}</td>
-                                        <td style="border: 1px solid #ddd;">{{ \Carbon\Carbon::parse($fault->fault_date)->format('d/m/Y') }}</td>
-                                        <td style="border: 1px solid #ddd;">{{ $fault->method }}</td>
-                                        <td style="border: 1px solid #ddd;">{{ $fault->method_section }}</td>
-                                        <td style="border: 1px solid #ddd;">{{ $fault->fault_type }}</td>
-                                        <td style="border: 1px solid #ddd;">{{ $fault->decision }}</td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
+                            <table class="table table-bordered" style="border: 1px solid #ddd;">
+                                  <thead class="table-light" style="border: 1px solid #ddd;">
+                                      <tr>
+                                          <th style="border: 1px;">Bil</th>
+                                          <th style="border: 1px;">Tarikh Kesalahan Direkodkan</th>
+                                          <th style="border: 1px;">Kaedah</th>
+                                          <th style="border: 1px;">Seksyen Dalam Kaedah</th>
+                                          <th style="border: 1px;">Kesalahan</th>
+                                          <th style="border: 1px;">Keputusan</th>
+                                      </tr>
+                                  </thead>
+                                  <tbody id="listDoc">
+                                      <tr>
+                                          <td colspan="6" style="border: 1px solid #ddd; text-align: center; padding: 8px;">
+                                              Tiada Maklumat Direkodkan
+                                          </td>
+                                      </tr>
+                                  </tbody>
+                              </table>
                               <br>                    
                           </div>
-                           @endif
                           </div>
             </div>
                             

@@ -9,7 +9,6 @@ use Illuminate\Notifications\Notifiable;
 use App\Traits\UuidKey;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Kyslik\ColumnSortable\Sortable;
-    use Carbon\Carbon;
 use DB;
 use Cache;
 use App\Models\LandingDeclaration\LandingDeclarationMonthly;
@@ -301,12 +300,7 @@ class User extends Authenticatable implements MustVerifyEmail
 
     // Faris===========================================================================================================
 
-   
-   public function entity()
-{
-    return $this->belongsTo(\App\Models\Entity::class, 'entity_id', 'id');
-}
- public function userRoles()
+    public function userRoles()
     {
         return $this->belongsToMany('App\Models\Authorization\Role', 'user_role', 'user_id', 'role_id');
     }
@@ -370,35 +364,4 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->hasOne( darat_vessel_engine::class, 'user_id', 'id');
     }
-	public function profile_user()
-    {
-        return $this->hasMany(ProfileUser::class, 'user_id');
-    }
-
-
-public function getAgeFromUsernameAttribute(): ?int
-{
-    $icno = preg_replace('/\D/', '', (string) $this->username);
-
-    if (!$icno || strlen($icno) < 6) {
-        return null;
-    }
-
-    $yy = (int) substr($icno, 0, 2);
-    $mm = (int) substr($icno, 2, 2);
-    $dd = (int) substr($icno, 4, 2);
-
-    $currentYY = (int) now()->format('y');
-    $century   = ($yy <= $currentYY) ? 2000 : 1900;
-    $year      = $century + $yy;
-
-    try {
-        $dob = \Carbon\Carbon::createFromDate($year, $mm, $dd);
-        return $dob->age;
-    } catch (\Throwable $e) {
-        return null;
-    }
-}
-
-
 }

@@ -206,7 +206,7 @@
                                         <div class="row">
                                             <br />
                                             <div class="col-lg-12 text-lg-center mt-3 mt-lg-0" style="margin-top:-10px;">
-                                                <a href="{{ route('subsistence-allowance.index') }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                                <a href="{{ route('subsistence-allowance.index') }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
                                                 <button type="submit" class="btn btn-primary btn-sm" onclick="return confirm($('<span>Simpan Permohonan Elaun Sara Diri Nelayan?</span>').text())">
                                                     <i class="fas fa-save"></i> {{ __('app.save') }}
                                                 </button>

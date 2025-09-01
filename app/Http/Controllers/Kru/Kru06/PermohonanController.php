@@ -96,7 +96,7 @@ class PermohonanController extends Controller
 
             $appLetter = KruApplication::find($permissionLetterId);
             $appLetterForeign = KruApplicationForeign::where('kru_application_id',$appLetter->id)->first();
-            $appLetterForeignKrus = KruApplicationForeignKru::where('kru_application_id',$appLetter->id)->where('approved',true)->get();
+            $appLetterForeignKrus = KruApplicationForeignKru::where('kru_application_id',$appLetter->id)->get();
             $appDocuments = KruApplicationDocument::where('kru_application_id',$appLetter->id)->get();
             $vessel = Vessel::find($appLetter->vessel_id);
             // $vessel_entity = Vessel::find($request->selVessel)->entity_id;
@@ -434,7 +434,7 @@ class PermohonanController extends Controller
             $audit_details = json_encode([
             ]);
             $auditLog = new AuditLog();
-            $auditLog->log('kru06', 'edit', $audit_details);
+            $auditLog->log('kru04', 'edit', $audit_details);
             DB::commit();
         }
         catch (Exception $e) {
@@ -443,7 +443,7 @@ class PermohonanController extends Controller
             ]);
 
             $auditLog = new AuditLog();
-            $auditLog->log('kru06', 'edit', $audit_details, $e->getMessage());
+            $auditLog->log('kru04', 'edit', $audit_details, $e->getMessage());
 
             return redirect()->back()->with('alert', 'Permohonan gagal disimpan !!');
         }
@@ -481,7 +481,7 @@ class PermohonanController extends Controller
             $audit_details = json_encode([
             ]);
             $auditLog = new AuditLog();
-            $auditLog->log('kru06', 'editB', $audit_details);
+            $auditLog->log('kru05', 'editB', $audit_details);
             DB::commit();
         }
         catch (Exception $e) {
@@ -490,7 +490,7 @@ class PermohonanController extends Controller
             ]);
 
             $auditLog = new AuditLog();
-            $auditLog->log('kru06', 'editB', $audit_details, $e->getMessage());
+            $auditLog->log('kru05', 'editB', $audit_details, $e->getMessage());
 
             return redirect()->back()->with('alert', 'Permohonan gagal disimpan !!');
         }
@@ -502,116 +502,53 @@ class PermohonanController extends Controller
      */
     public function updateC(Request $request, string $id)
     {
-        if ($request->action=='save'){
-            DB::beginTransaction();
+        // $selKrus = $request->selKrus;
+        // if($selKrus==null){
+        //     return redirect()->back()->with('alert', 'Permohonan Perlu Minimun Seorang Kru Dipilih untuk Dibatalkan !!');
+        // }
+        DB::beginTransaction();
 
-            try {
-                $app = KruApplication::find($id);
-                $app->updated_by = Auth::id();
-                $app->save();
-                    
-                //reset all kru
-                $appKrus = KruApplicationForeignKru::where('kru_application_id',$id)->get();
-                foreach ($appKrus as $appKru) {
-                    $appKru->has_plks = false;
-                    $appKru->updated_by = Auth::id();
-                    $appKru->save();
-                }
-
-                //check plks selected kru
-                $selKrus = $request->selKrus;
-                if($selKrus != null){
-                    foreach ($selKrus as $selKru) {
-                        $appKru = KruApplicationForeignKru::find($selKru);
-                        $appKru->has_plks = true;
-                        $appKru->updated_by = Auth::id();
-                        $appKru->save();
-                    }
-                }
-
-                $audit_details = json_encode([
-                ]);
-                $auditLog = new AuditLog();
-                $auditLog->log('kru06', 'editC', $audit_details);
-                DB::commit();
+        try {
+            $app = KruApplication::find($id);
+            $app->updated_by = Auth::id();
+            $app->save();
                 
-                return redirect()->back()->with('alert', 'Permohonan berjaya disimpan !!');
+            //reset all kru
+            $appKrus = KruApplicationForeignKru::where('kru_application_id',$id)->get();
+            foreach ($appKrus as $appKru) {
+                $appKru->has_plks = false;
+                $appKru->updated_by = Auth::id();
+                $appKru->save();
             }
-            catch (Exception $e) {
-                DB::rollback();
-                $audit_details = json_encode([
-                ]);
 
-                $auditLog = new AuditLog();
-                $auditLog->log('kru06', 'editC', $audit_details, $e->getMessage());
-
-                return redirect()->back()->with('alert', 'Permohonan gagal disimpan !!');
-            }
-        }
-        else if ($request->action=='submit'){
-            DB::beginTransaction();
-
-            try {
-                $app = KruApplication::find($id);
-                $app->updated_by = Auth::id();
-                $app->save();
-                    
-                //reset all kru
-                $appKrus = KruApplicationForeignKru::where('kru_application_id',$id)->get();
-                foreach ($appKrus as $appKru) {
-                    $appKru->has_plks = false;
+            //check plks selected kru
+            $selKrus = $request->selKrus;
+            if($selKrus != null){
+                foreach ($selKrus as $selKru) {
+                    $appKru = KruApplicationForeignKru::find($selKru);
+                    $appKru->has_plks = true;
                     $appKru->updated_by = Auth::id();
                     $appKru->save();
                 }
-
-                //check plks selected kru
-                $selKrus = $request->selKrus;
-                if($selKrus != null){
-                    foreach ($selKrus as $selKru) {
-                        $appKru = KruApplicationForeignKru::find($selKru);
-                        $appKru->has_plks = true;
-                        $appKru->updated_by = Auth::id();
-                        $appKru->save();
-                    }
-                }
-
-                $audit_details = json_encode([
-                ]);
-                $auditLog = new AuditLog();
-                $auditLog->log('kru06', 'editC', $audit_details);
-                DB::commit();
-
-                $allPLKSKrus = KruApplicationForeignKru::where('kru_application_id',$id)->where('has_plks',true)->get();
-                if($allPLKSKrus->isNotEmpty()){
-                    $hasUpdatedAllPLKS = true;
-                    foreach ($allPLKSKrus as $PLKSKru) {
-                        if($PLKSKru->plks_number == null){
-                            $hasUpdatedAllPLKS = false;
-                            break;
-                        }
-                    }
-                    if($hasUpdatedAllPLKS){
-                        return redirect()->route('kelulusanpenggunaankrubukanwarganegara.permohonan.editD', $app->id)->with('alert', 'Permohonan berjaya disimpan !!');
-                    }
-                    else{
-                        return redirect()->back()->with('alert', 'Sila Kemaskini Maklumat PLKS Kru');
-                    }
-                }
-                else{
-                    return redirect()->back()->with('alert', 'Permohonan Perlu Minimun Seorang Kru Dipilih mempunyai PLKS !!');
-                }
             }
-            catch (Exception $e) {
-                DB::rollback();
-                $audit_details = json_encode([
-                ]);
 
-                $auditLog = new AuditLog();
-                $auditLog->log('kru06', 'editC', $audit_details, $e->getMessage());
-
-                return redirect()->back()->with('alert', 'Permohonan gagal disimpan !!');
-            }
+            $audit_details = json_encode([
+            ]);
+            $auditLog = new AuditLog();
+            $auditLog->log('kru06', 'editC', $audit_details);
+            DB::commit();
         }
+        catch (Exception $e) {
+            DB::rollback();
+            $audit_details = json_encode([
+            ]);
+
+            $auditLog = new AuditLog();
+            $auditLog->log('kru06', 'editC', $audit_details, $e->getMessage());
+
+            return redirect()->back()->with('alert', 'Permohonan gagal disimpan !!');
+        }
+        return redirect()->route('kelulusanpenggunaankrubukanwarganegara.permohonan.editC', $app->id)->with('alert', 'Permohonan berjaya disimpan !!');
     }
 
     /**
@@ -912,13 +849,13 @@ class PermohonanController extends Controller
         $app = KruApplication::find($id);
         $appForeign = KruApplicationForeign::where('kru_application_id',$id)->first();
         $vessel = Vessel::find($app->vessel_id);
-        $foreignKrus = KruApplicationForeignKru::where('kru_application_id',$id)->where('approved',true)->get();
+        $foreignKrus = KruApplicationForeignKru::where('kru_application_id',$id)->where('selected_for_approval',true)->get();
         
 
         $owner = User::find($vessel->user_id);
         $allVessel = Vessel::where('user_id',$owner->id)->get();
         $vesselIds = Vessel::where('user_id',$owner->id)->select('id')->get()->pluck('id')->toArray();
-        // $foreignCrews = ForeignCrew::whereIn('vessel_id',$vesselIds)->get();
+        $foreignCrews = ForeignCrew::whereIn('vessel_id',$vesselIds)->get();
 
         $data = [
             'immigrationOffice' => ImmigrationOffice::find($appForeign->immigration_office_id)->name,

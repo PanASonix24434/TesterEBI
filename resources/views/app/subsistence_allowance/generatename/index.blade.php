@@ -121,13 +121,13 @@
 @push('scripts')
 <script type="text/javascript">
     $(document).ready(function() {
-        // Listen for clicks on any button that has a 'data-target-button' attribute
-        $('a[data-target]').on('click', function() {
-            // Get the value of the 'data-target-button' attribute from the clicked button
-            var targetButtonId = $(this).data('target'); 
-            // Use the obtained ID to select and remove the 'disabled' class from the target button
-            $('#' + targetButtonId).removeClass('disabled');
-        });
+    // Listen for clicks on any button that has a 'data-target-button' attribute
+    $('a[data-target]').on('click', function() {
+        // Get the value of the 'data-target-button' attribute from the clicked button
+        var targetButtonId = $(this).data('target'); 
+        // Use the obtained ID to select and remove the 'disabled' class from the target button
+        $('#' + targetButtonId).removeClass('disabled');
     });
+});
 </script>   
 @endpush

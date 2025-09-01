@@ -21,10 +21,9 @@ class ApplicationSupportController extends Controller
      */
     public function index(Request $request)
     {
-        $user = User::find(Auth::user()->id);
+        //
         $confiscation = Confiscation::whereIn('status', ['Permohonan Lucut Hak Dihantar','Permohonan Lucut Hak Tidak Diluluskan'])
             ->join('subsistence_application','subsistence_application.id','=','confiscation.subsistence_id')
-            ->where('subsistence_application.entity_id',$user->entity_id)
             ->select('confiscation.*', 'subsistence_application.registration_no');
 
         $filterName = !empty($request->txtName) ? $request->txtName : '';

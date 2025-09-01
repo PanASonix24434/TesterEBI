@@ -27,7 +27,7 @@
                         <div class="card-body">
                             <div class="container mt-4">
                                 <div class="d-flex justify-content-end mb-3">
-                                    <a class="btn btn-info" href="{{ route('subsistence-allowance.generate-name-hq.generateListNameHqPDF2', $id) }}"  target="_blank">
+                                    <a class="btn btn-info" href="{{ route('subsistence-allowance.generate-name-hq.generateListNameHqPDF', $id) }}"  target="_blank">
                                         <i class="fas fa-print" ></i> Cetak Senarai Nama (HQ)
                                     </a>
                                 </div>
@@ -35,14 +35,7 @@
                                     <table id="dataTable" class="table table-striped">
                                         <thead>
                                             <tr>
-                                                <th>
-                                                    <div>Tarikh</div>
-                                                    <div>Permohonan</div>
-                                                </th>
-                                                <th>
-                                                    <div>Jenis</div>
-                                                    <div>Permohonan</div>
-                                                </th>
+                                                <th>Tarikh Permohonan</th>
                                                 <th>No Rujukan</th>
                                                 <th>Nama Pemohon</th>
                                                 <th>No KP</th>
@@ -56,7 +49,6 @@
                                                 @foreach($applications as $data)
                                                     <tr>
                                                         <td>{{ $data->created_at }}</td>
-                                                        <td>{{ $data->type_registration }}</td>
                                                         <td>{{ $data->registration_no }}</td>
                                                         <td>{{ $data->fullname }}</td>
                                                         <td>{{ $data->icno }}</td>
@@ -65,28 +57,22 @@
                                                             @if ($data->status_hq == 'diluluskan')
                                                                 <span class="badge bg-success">Diluluskan</span>
                                                             @elseif ($data->status_hq == 'layak tidak diluluskan')
-                                                                <span class="badge bg-warning">
-                                                                    <div>Layak Tidak</div>
-                                                                    <div>Diluluskan</div>
-                                                                </span>
+                                                                <span class="badge bg-success">Layak Tidak Diluluskan</span>
                                                             @elseif ($data->status_hq == 'ditolak')
-                                                            <span class="badge bg-danger">Ditolak</span>
+                                                            <span class="badge bg-warning">Ditolak</span>
                                                             @else
-                                                                <span class="badge bg-secondary">
-                                                                    <div>Belum</div>
-                                                                    <div>Dikemaskini</div>
-                                                                </span>
+                                                                <span class="badge bg-secondary">Belum Disemak</span>
                                                             @endif
                                                         </td>
                                                         <td>
                                                             <div class="btn-group" role="group">
-                                                                <a href="{{ route('subsistenceallowancehelper.showApplicant', $data->id) }}" class="btn btn-sm btn-primary" target="_blank"><i class="fas fa-search"></i></a>
-                                                                @if ($canUpdate) {{-- $data->status_hq != 'diluluskan' && $data->status_hq != 'layak tidak diluluskan' && $data->status_hq != 'ditolak' --}}
+                                                                <a href="{{ route('subsistence-allowance.application.show', $data->id) }}" class="btn btn-sm btn-primary" target="_blank"><i class="fas fa-search"></i></a>
+                                                                @if ($data->status_hq != 'diluluskan' && $data->status_hq != 'layak tidak diluluskan' && $data->status_hq != 'ditolak')
                                                                     <form action="{{ route('subsistence-allowance.generate-name-hq.verifyHq') }}" method="POST" class="d-inline">
                                                                         @csrf
                                                                         <input type="hidden" name="application_id" value="{{ $data->id }}">
                                                                         <input type="hidden" name="status" value="diluluskan">
-                                                                        <button type="submit" class="btn btn-sm btn-success" onclick="return confirm('Diluluskan?')" title="Lulus">
+                                                                        <button type="submit" class="btn btn-sm btn-success" onclick="return confirm('Diluluskan?')">
                                                                             <i class="fas fa-check"></i>
                                                                         </button>
                                                                     </form>
@@ -94,7 +80,7 @@
                                                                         @csrf
                                                                         <input type="hidden" name="application_id" value="{{ $data->id }}">
                                                                         <input type="hidden" name="status" value="layak tidak diluluskan">
-                                                                        <button type="submit" class="btn btn-sm btn-warning" onclick="return confirm('Tidak Diluluskan, tetapi Layak?')" title="Layak tetapi Tidak Lulus">
+                                                                        <button type="submit" class="btn btn-sm btn-warning" onclick="return confirm('Tidak Diluluskan, tetapi Layak?')">
                                                                             <i class="fas fa-minus"></i>
                                                                         </button>
                                                                     </form>                                     
@@ -102,7 +88,7 @@
                                                                         @csrf
                                                                         <input type="hidden" name="application_id" value="{{ $data->id }}">
                                                                         <input type="hidden" name="status" value="ditolak">
-                                                                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Ditolak?')" title="Tidak Lulus">
+                                                                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Ditolak?')">
                                                                             <i class="fas fa-times"></i>
                                                                         </button>
                                                                     </form>

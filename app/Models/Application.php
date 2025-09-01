@@ -33,6 +33,8 @@ class Application extends Model
         'applicant_type_id',
         'fullname',
         'icno',
+        'ic_no',
+        'full_name',
         'home_address1',
         'home_address2',
         'home_address3',

@@ -41,7 +41,7 @@ class TerimaanBayaranController extends Controller
         ->where('kru_application_type_id', $appTypeId)
         ->whereIn('kru_applications.kru_application_status_id',[$statusId,$statusId2])
         ->where('kru_applications.entity_id',$user->entity_id)
-        ->select('kru_applications.id','reference_number','vessel_id','kru_application_type_id','kru_applications.submitted_at','kru_application_status_id')->sortable();
+        ->select('kru_applications.id','reference_number','users.name','vessel_id','kru_applications.entity_id','kru_application_status_id','kru_applications.submitted_at')->sortable();
 
         return view('app.kru.kru02.terimaanbayaran.index', [
             'applications' => $request->has('sort') ? $apps->paginate(10) : $apps->orderBy('kru_applications.submitted_at','DESC')->paginate(10),

@@ -8,33 +8,27 @@
             <div class="table-responsive table-card">
                 <table class="table mb-0 text-nowrap table-centered">
                     <tbody>
-                        
                         <tr>
                             <td class="text-bold table-light">No. Pendaftaran Vesel</td>
-                            <td class="text-start">{{ $am_vessel->no_pendaftaran ?? 'Tiada' }}</td>
+                            <td class="text-start">{{ $am_vessel->no_tetap ?? 'Tiada' }}</td>
                         </tr>
-                         @if($vessel->kategori_vessel == 'Laut')
                         <tr>
                             <td class="text-bold table-light">No. Geran</td>
                             <td class="text-start">
                                 {{ $am_vessel->no_geran ?? 'Tiada' }}
                             </td>
                         </tr>
-                        @endif
-                        @if($vessel->kategori_vessel == 'Laut')
                         <tr>
                             <td class="text-bold table-light">No. Patil Kekal</td>
                             <td class="text-start">{{ $am_vessel->no_patil_kekal ?? 'Tiada' }}</td>
                         </tr>
-                        @endif
                         <tr>
                             <td class="text-bold table-light">Tarikh Daftar</td>
                             <td class="text-start">
                                 {{ isset($am_vessel->tarikh_daftar) ? \Carbon\Carbon::parse($am_vessel->tarikh_daftar)->format('d-m-Y') : 'Tiada' }}
                             </td>
                         </tr>
-
-                         @if($vessel->kategori_vessel == 'Laut')
+                        
                         <tr>
                             <td class="text-bold table-light">Lokasi Pembinaan Vesel</td>
                             <td class="text-start">{{ $am_vessel->tempasal_kapal ?? 'Tiada' }}</td>
@@ -60,7 +54,6 @@
                             <td class="text-bold table-light">Kod RFID/QR</td>
                             <td class="text-start">{{ $am_vessel->kod_rfid ?? 'Ya' }}</td>
                         </tr>
-                        @endif
                         {{-- <tr>
                             <td class="text-bold table-light">Kod QR</td>
                             <td class="text-start">{{ $am_vessel->kod_qr ?? 'Tiada' }}</td>
@@ -69,12 +62,10 @@
                             <td class="text-bold table-light">Pangkalan Tetap</td>
                             <td class="text-start">{{ $am_vessel->pangkalan_utama ?? 'Tiada' }}</td>
                         </tr>
-                         @if($vessel->kategori_vessel == 'Laut')
                         <tr>
                             <td class="text-bold table-light">Pangkalan Tambahan</td>
                             <td class="text-start">{{ $am_vessel->pangkalan_tambahan ?? 'Tiada' }}</td>
                         </tr>
-                        @endif
                     </tbody>
                 </table>
             </div>

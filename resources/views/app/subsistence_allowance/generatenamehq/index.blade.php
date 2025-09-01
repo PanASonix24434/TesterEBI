@@ -20,43 +20,6 @@
             </div>
             <div class="row">
                 <div class="col-12">
-                    <div class="card p-3">
-                        <h6><i class="fas fa-list"></i> Janaan Senarai Nama Hq:</h6>
-                        <form method="get" action="{{ route('subsistence-allowance.generate-name-hq.listName') }}">
-                            @csrf
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="mb-3">
-                                        <label for="selYear" class="form-label">Tahun <span style="color: red;">*</span></label>
-                                        <select class="form-select" id="selYear" name="selYear" required>
-                                            <option selected value="">- Sila Pilih-</option>
-                                            @foreach ($years as $y)
-                                                <option value="{{$y}}">{{$y}}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="mb-3">
-                                        <label for="selPhase" class="form-label">Mesyuarat <span style="color: red;">*</span></label>
-                                        <select class="form-select" id="selPhase" name="selPhase" required>
-                                            <option selected value="">- Sila Pilih-</option>
-                                            @foreach ($phases as $p)
-                                                <option value="{{$p}}">{{$p}}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-6">
-                                    <button type="submit" class="btn btn-primary mt-2">Jana Senarai Nama</button>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-                <div class="col-12">
                     <div class="card mb-4">
                         <div class="card-header bg-primary">
                             <h4 class="mb-0" style="color:white;">Senarai Janaan Nama Elaun Sara Hidup Nelayan Darat</h4>
@@ -67,8 +30,10 @@
                                 <thead>
                                     <tr>
                                         <th>Tarikh Senarai Dijana</th>
+                                        <th>Jumlah Senarai</th>
                                         <th>Tahun</th>
                                         <th>Mesyuarat</th>
+                                        <th>Pejabat</th>
                                         <th>Status</th>
                                         <th>Tindakan</th>
                                     </tr>
@@ -76,39 +41,34 @@
                                 <tbody>
                                     @if (!$lists->isEmpty())
                                         @foreach($lists as $data)
-                                            <tr>
-                                                <td>{{ $data->created_at }}</td>
-                                                <td>{{ $data->year }}</td>
-                                                <td>{{ $data->phase }}</td>
-                                                <td>
-                                                    <span class="badge bg-{{ $data->status == 'Dicetak' ? 'warning' : ($data->status == 'Dihantar' ? 'success' : 'primary') }}">
-                                                        {{ $data->status }}
-                                                    </span>
-                                                </td>
-                                                <td>
-                                                    <a class="btn btn-sm btn-info" href="{{ route('subsistence-allowance.generate-name-hq.generateListNameHqPDF',  $data->id) }}"  target="_blank"><i class="fas fa-print"></i></a>
-                                                    @if ($data->status == 'Selesai')
-                                                        <a class="btn btn-sm btn-primary" href="{{ route('subsistence-allowance.generate-name-hq.edit', $data->id) }}">
-                                                            <i class="fas fa-search"></i>
-                                                        </a>
-                                                    @elseif($data->status == 'Dijana')
-                                                        <a class="btn btn-sm btn-warning" href="{{ route('subsistence-allowance.generate-name-hq.edit', $data->id) }}">
-                                                            <i class="fas fa-edit"></i>
-                                                        </a>
-                                                    @endif
-                                                    @if($data->status=='Dijana' || $data->status=='Dicetak')
-                                                        <form action="{{ route('subsistence-allowance.generate-name-hq.destroy', $data->id) }}" method="POST" style="display:inline;">
-                                                            @csrf
-                                                            @method('DELETE')
-                                                            <button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
-                                                        </form>
-                                                    @endif
-                                                </td>
-                                            </tr>
+                                        <tr>
+                                            <td>{{ $data->created_at }}</td>
+                                            <td>{{ $data->total_applicants }}</td>
+                                            <td>{{ $data->year }}</td>
+                                            <td>{{ $data->phase }}</td>
+                                            <td>{{ $data->entities_id != null ? strtoupper(Helper::getEntityNameById($data->entities_id)) : '' }}</td>
+                                            <td>
+                                                <span class="badge bg-{{ $data->status == 'Dicetak' ? 'warning' : ($data->status == 'Dihantar' ? 'success' : 'primary') }}">
+                                                    {{ $data->status }}
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <a class="btn btn-sm btn-info" href="{{ route('subsistence-allowance.generate-name-hq.generateListNameHqPDF',  $data->id) }}"  target="_blank"><i class="fas fa-print"></i></a>
+                                                @if ($data->status == 'Selesai')
+                                                    <a class="btn btn-sm btn-primary" href="{{ route('subsistence-allowance.generate-name-hq.edit', $data->id) }}">
+                                                        <i class="fas fa-search"></i>
+                                                    </a>
+                                                @elseif($data->status == 'Dihantar')
+                                                    <a class="btn btn-sm btn-warning" href="{{ route('subsistence-allowance.generate-name-hq.edit', $data->id) }}">
+                                                        <i class="fas fa-edit"></i>
+                                                    </a>
+                                                @endif
+                                            </td>
+                                        </tr>
                                         @endforeach
                                     @else
                                         <tr class="text-center">
-                                            <td colspan="7">{{ __('app.no_record_found') }}</td>
+                                            <td colspan="5">{{ __('app.no_record_found') }}</td>
                                         </tr>
                                     @endif
                                 </tbody>

@@ -20,44 +20,28 @@
                         <h3 class="mb-0">Permohonan Elaun Sara Hidup Nelayan Darat</h3>
                     </div>
                 </div>
-                @if ($hasNoEshndOrRevoked)
-                    @if($hasLanding)
-                        @if($subApplication->isEmpty())
+                @if(Auth::user()->name != 'Super Admin')
+                    @if(!$subApplication->isEmpty())
+                        @if($subApplicationList->sub_application_status == 'Permohonan Tidak Diluluskan Peringkat Negeri' || $subApplicationList->sub_application_status == 'Permohonan Ditolak Peringkat Negeri' ||  $subApplicationList->sub_application_status == 'Permohonan Tidak Diluluskan Peringkat HQ')
                             <div class="col-md-6">
                                 <div class="mb-5 text-right">
-                                    <a href="{{ route('subsistence-allowance.application.create') }}" class="btn btn-secondary btn-sm"><i class="fas fa-plus"></i><span class="hidden-xs"> Mohon</span></a>
+                                    <a href="{{ route('subsistence-allowance.formdetails_appeal') }}" class="btn btn-secondary btn-sm"><i class="fas fa-plus"></i><span class="hidden-xs"> {{ __('app.create') }}</span></a>
                                 </div>
                             </div>
                         @else
-                            @if( $subApplicationLatest->sub_application_status == 'Permohonan Tidak Diluluskan Peringkat HQ')
-                                <div class="col-md-6">
-                                    <div class="mb-5 text-right">
-                                        <a href="{{ route('subsistence-allowance.application.createAppeal') }}" class="btn btn-secondary btn-sm @if(!$canApply) disabled @endif"><i class="fas fa-plus"></i><span class="hidden-xs"> Mohon Rayuan</span></a>
-                                    </div>
-                                </div>
-                            @elseif ( $subApplicationLatest->sub_application_status != 'Permohonan Diluluskan Peringkat HQ' )
-                                <div class="col-md-6">
-                                </div>
-                            @else
-                                <div class="col-md-6">
-                                    <div class="mb-5 text-right">
-                                        <a href="{{ route('subsistence-allowance.application.create') }}" class="btn btn-secondary btn-sm"><i class="fas fa-plus"></i><span class="hidden-xs"> Mohon</span></a>
-                                    </div>
-                                </div>
-                            @endif
+                            <div class="col-md-6">
+
+                            </div>
                         @endif
                     @else
                         <div class="col-md-6">
                             <div class="mb-5 text-right">
-                                <i class="fa fa-info-circle fa-lg" style="color:green" data-bs-toggle="tooltip" data-placement="top" title="Perlu Ada Pendaratan 3 Bulan Sebelum"></i>
-                                <a href="" class="btn btn-secondary btn-sm disabled"><i class="fas fa-plus"></i><span class="hidden-xs"> Mohon</span></a>
+                                <a href="{{ route('subsistence-allowance.application.create') }}" class="btn btn-secondary btn-sm @if(!$canApply) disabled @endif"><i class="fas fa-plus"></i><span class="hidden-xs"> {{ __('app.create') }}</span></a>
                             </div>
                         </div>
                     @endif
-                @else
-                    <div class="col-md-6">
-                    </div>
                 @endif
+            </div>
             <div>
                 <!-- row -->
                 <div class="row">
@@ -78,19 +62,9 @@
                                                 </th>
                                                 <th>No Rujukan</th>
                                                 <th>Nama Pemohon</th>
-                                                <!-- <th>
-                                                    <div>No. Kad</div>
-                                                    <div>Pengenalan</div>
-                                                </th> -->
-                                                <th>
-                                                    <div>Jenis</div>
-                                                    <div>Pemohonan</div>
-                                                </th>
+                                                <th>No. Kad Pengenalan</th>
 												<th>Status</th>
-                                                <th>
-                                                    <div>Pejabat<div>
-                                                    <div>Perikanan Daerah<div>
-                                                </th>
+                                                <th>Pejabat Perikanan Daerah</th>
                                                 <th style="width:1%;"></th>
                                             </tr>
                                         </thead>
@@ -101,8 +75,7 @@
                                                         <td>{{ optional($a->submitted_at)->format('d/m/Y') }}</td>
                                                         <td>{{ $a->registration_no }}</td>
                                                         <td>{{ strtoupper($a->fullname) }}</td>
-                                                        <!-- <td>{{ $a->icno }}</td> -->
-                                                        <td>{{ $a->type_registration }}</td>
+                                                        <td>{{ $a->icno }}</td>
                                                         <td>{{ strtoupper($a->sub_application_status) }}</td>
                                                         <td>{{ $a->entity_id != null ? strtoupper(Helper::getEntityNameById($a->entity_id)) : '' }}</td>
                                                         <td class="text-nowrap">
@@ -152,11 +125,11 @@
 @push('scripts')
 <script type="text/javascript">
 
-    var msg = '{{Session::get('alert')}}';
-    var exist = '{{Session::has('alert')}}';
-    if(exist){
-        alert(msg);
-    }
+        $(document).on('input', "input[type=text]", function () {
+            $(this).val(function (_, val) {
+                return val.toUpperCase();
+            });
+        });
 
 </script>
 @endpush

@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('ic_number', 12)->unique();
             $table->string('name');
             $table->uuid('vessel_id')->nullable();
-			$table->foreign('vessel_id')->references('id')->on('vesels');
+			$table->foreign('vessel_id')->references('id')->on('vessels');
 
 			$table->string('address1')->nullable();
 			$table->string('address2')->nullable();

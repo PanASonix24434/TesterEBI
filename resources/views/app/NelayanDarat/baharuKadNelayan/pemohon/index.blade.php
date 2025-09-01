@@ -62,17 +62,15 @@
                                                 <td>{{ $application->created_at->format('d/m/Y') }}</td>
                                                 <td>{{ $application->user->username}}</td>
                                                 <!-- Updated Date Format -->
-                                                <td>{{ $application->applicationType->name ?? 'TIDAK DIKETAHUI' }}</td>
+                                                <td>{{ $application->applicationType->name ?? 'Tidak Diketahui' }}</td>
                                                 <td>
                                                     <span class="btn col-md
                                                             @if (in_array($application->applicationStatus->code, $appealFeedback)) bg-danger
                                                             @elseif (in_array($application->applicationStatus->code, $draftFeedback)) btn-warning
                                                             @elseif (in_array($application->applicationStatus->code, $negativeFeedback)) btn-warning
                                                             @else bg-success @endif
-                                                        "style="pointer-events: none; cursor: default;">
-                                                        {{ $application->applicationStatus->name ?? 'TIDAK DIKETAHUI' }}
-
-                                                        
+                                                        " style="pointer-events: none; cursor: default;">
+                                                        {{ $application->applicationStatus->name ?? 'Tidak Diketahui' }}
                                                     </span>
                                                 </td>
 
@@ -110,12 +108,11 @@
                                             @endforeach
                                             @else
                                             <tr>
-                                                <td class="text-center" colspan="7">TIADA PERMOHONAN DITEMUI.</td>
+                                                <td class="text-center" colspan="7">Tiada permohonan ditemui.</td>
                                             </tr>
-                                           @endif
+                                            @endif
                                         </tbody>
                                     </table>
-                                </div>
                                 </div>
                             </div>
 

@@ -48,7 +48,6 @@
                                 </div>
 
                                 <div class="card-body">
-                                    <div class="table-responsive">
                                    <table class="table table-borderless">
     <thead class="table-light">
         <tr>
@@ -69,14 +68,14 @@
                     <th scope="row">{{ $loop->iteration }}</th>
                     <td>{{ $application->created_at->format('d/m/Y') }}</td>
                     <td>{{ $application->user->username }}</td>
-                    <td>{{ $application->applicationType->name ?? 'TIDAK DIKETAHUI' }}</td>
+                    <td>{{ $application->applicationType->name ?? 'Tidak Diketahui' }}</td>
                     <td>
                         <span class="btn col-md
                             @if (in_array($application->applicationStatus->code, $positiveFeedback)) bg-success
                             @elseif (in_array($application->applicationStatus->code, $negativeFeedback)) btn-warning
                             @else bg-secondary @endif
                         " style="pointer-events: none; cursor: default;">
-                            {{ $application->applicationStatus->name ?? 'TIDAK DIKETAHUI' }}
+                            {{ $application->applicationStatus->name ?? 'Tidak Diketahui' }}
                         </span>
                     </td>
                     <td>{{ $application->no_rujukan }}</td>
@@ -86,11 +85,11 @@
                     <td>
                         @if (in_array($application->applicationStatus->code, $negativeFeedback))
                             <button class="btn btn-warning col-md"
-                                onclick="window.location.href='{{ route('kadPendaftaran.cetakLesen-08.create', $application->id) }}'">
+                                onclick="window.location.href='{{ route('kadPendaftaran.cetakLesen-08.tidakLengkap', $application->id) }}'">
                                 <i class="far fa-edit pr-1"></i>
                             </button>
                         @elseif (in_array($application->applicationStatus->code, $positiveFeedback))
-                            <button class="btn btn-primary col-md"
+                            <button class="btn btn-success col-md"
                                 onclick="window.location.href='{{ route('kadPendaftaran.cetakLesen-08.create', $application->id) }}'">
                                 <i class="fa fa-search pr-1"></i>
                             </button>
@@ -106,7 +105,6 @@
     </tbody>
 </table>
 
-                                </div>
                                 </div>
 
                             </div>

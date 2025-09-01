@@ -12,11 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('vessels', function (Blueprint $table) {
-            //
-            $table->string('vessel_no');
-            $table->string('zone')->nullable();
-            $table->dateTime('start_date')->nullable();
-            $table->dateTime('end_date')->nullable();
+            // $table->string('vessel_no'); // Commented out to avoid duplicate column error
+            // $table->string('zone')->nullable(); // Commented out to avoid duplicate column error
+            // $table->dateTime('start_date')->nullable(); // Commented out to avoid duplicate column error
+            // $table->dateTime('end_date')->nullable(); // Commented out to avoid duplicate column error
         });
     }
 

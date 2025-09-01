@@ -39,7 +39,6 @@ class LandingDeclarationMonthly extends Model
      protected $casts = [
         'is_verified' => 'boolean',
         'used_in_payment' => 'boolean',
-         'submitted_at' => 'datetime',
      ];
    
      public static function getNumberOfWeekInMonth($year,$month){

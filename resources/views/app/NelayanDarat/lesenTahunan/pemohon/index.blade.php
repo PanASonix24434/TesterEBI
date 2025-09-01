@@ -37,7 +37,7 @@
                             </div>
 
                             <div class="card-body">
-                               <div class="table-responsive">
+                               v class="table-responsive">
                                 <table class="table table-borderless">
                                     <thead class="table-light">
                                         <tr>
@@ -60,7 +60,7 @@
                                             <td>{{ $application->created_at->format('d/m/Y') }}</td>
 <td>{{ $application->user->username}}</td>
                                             <!-- Updated Date Format -->
-                                            <td>{{ $application->applicationType->name ?? 'TIDAK DIKETAHUI' }}</td>
+                                            <td>{{ $application->applicationType->name ?? 'Tidak Diketahui' }}</td>
                                             <td>
                                                 <span class="btn col-md
                                                             @if (in_array($application->applicationStatus->code, $appealFeedback)) bg-danger
@@ -68,7 +68,7 @@
                                                             @elseif (in_array($application->applicationStatus->code, $negativeFeedback)) btn-warning
                                                             @else bg-success @endif
                                                         " style="pointer-events: none; cursor: default;">
-                                                    {{ $application->applicationStatus->name ?? 'TIDAK DIKETAHUI' }}
+                                                    {{ $application->applicationStatus->name ?? 'Tidak Diketahui' }}
                                                 </span>
                                             </td>
 
@@ -105,7 +105,7 @@
                                         @endforeach
                                         @else
                                         <tr>
-                                            <td class="text-center" colspan="7">TIADA PERMOHONAN DITEMUI.</td>
+                                            <td class="text-center" colspan="6">Tiada permohonan ditemui.</td>
                                         </tr>
                                         @endif
                                     </tbody>

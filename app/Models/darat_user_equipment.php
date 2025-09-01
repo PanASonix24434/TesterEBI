@@ -19,13 +19,11 @@ class darat_user_equipment extends Model
     protected $fillable = [
         'id',
         'user_id',
-        'application_id',
+        'equipment_set_id',
         'name',
         'quantity',
         'type',
         'condition',
-        'file_path',
-        'is_approved',
         'is_active',
         'created_by',
         'updated_by',
@@ -41,6 +39,11 @@ class darat_user_equipment extends Model
                 $model->{$model->getKeyName()} = (string) Str::uuid();
             }
         });
+    }
+
+    public function set()
+    {
+        return $this->belongsTo(darat_equipment_set::class, 'equipment_set_id');
     }
 
     public function user()

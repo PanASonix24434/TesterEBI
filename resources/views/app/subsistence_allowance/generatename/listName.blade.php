@@ -61,17 +61,10 @@
                                 <table class="table mb-0 table-centered table-hover">
                                     <thead class="table-light">
                                         <tr>
-                                            <th>
-                                                <div><b>Tarikh</b></div>
-                                                <div><b>Permohonan</b></div>
-                                            </th>
+                                            <th><b>Tarikh Permohonan</b></th>
                                             <th><b>No Rujukan</b></th>
                                             <th><b>Nama</b></th>
                                             <th><b>No KP</b></th>
-                                            <th>
-                                                <div><b>Jenis</b></div>
-                                                <div><b>Permohonan</b></div>
-                                            </th>
                                             <th><b>Status</b></th>
                                             <th><b>Pejabat Perikanan Daerah</b></th>
                                         </tr>
@@ -84,14 +77,13 @@
                                                     <td>{{ $a->registration_no }}</td>
                                                     <td>{{ strtoupper($a->fullname) }}</td>
                                                     <td>{{ $a->icno }}</td>
-                                                    <td>{{ $a->type_registration }}</td>
-                                                    <td>{{ strtoupper($a->status_supported) }}</td>
+                                                    <td>{{ strtoupper($a->sub_application_status) }}</td>
                                                     <td>{{ $a->entity_id != null ? strtoupper(Helper::getEntityNameById($a->entity_id)) : '' }}</td>
                                                 </tr>
                                             @endforeach
                                         @else
                                             <tr class="text-center">
-                                                <td colspan="8">{{ __('app.no_record_found') }}</td>
+                                                <td colspan="7">{{ __('app.no_record_found') }}</td>
                                             </tr>
                                         @endif
                                     </tbody>

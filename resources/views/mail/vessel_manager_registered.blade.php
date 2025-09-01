@@ -43,36 +43,23 @@
     <table cellspacing="0" cellpadding="0" border="0">
         <tr>
             <td>
-                <p style="margin: 20px 30px;">Assalamualaikum & Salam Sejahtera YBhg. Dato/Dr./Tuan/Puan,</p>
-                <p style="margin: 0 30px;">Dengan segala hormatnya perkara di atas adalah dirujuk.</p><br>
-                @if ($type === 'manager')
-                <p style="margin: 0 30px;">Adalah dimaklumkan bahawa pendaftaran anda sebagai pengurus vesel telah <b>BERJAYA</b> dalam Sistem e-Lesen Perikanan.</p><br>
-                <p style="margin: 0 30px;"><b>Maklumat Pengguna:</b></p>
-                <p style="margin: 0 30px;">1. Nama : <b>{{ $name }}</b></p>
-                <p style="margin: 0 30px;">2. No. Kad Pengenalan : <b>{{ $icno }}</b></p>
-                <p style="margin: 0 30px;">3. No. Pendaftaran Vesel yang Diuruskan : <b>{{ $vessel_no }}</b></p>
-                <p style="margin: 0 30px;">4. Kata Laluan Sementara : <b>{{ $password }}</b></p>
-                <br/>
-                <p style="margin: 0 30px;">Sila log masuk menggunakan No. Kad Pengenalan dan Kata Laluan diatas:</p>
-                <p style="margin: 0 30px;"><a href="https://elesen2dev.dof.gov.my/elesen2/public/welcome">Log Masuk ke e-Lesen</a></p>
-
-                 @elseif ($type === 'owner')
-                    <p style="margin: 0 30px;">Adalah dimaklumkan bahawa pengurus vesel baru telah <b>BERJAYA</b> didaftarkan dalam Sistem e-Lesen Perikanan.</p><br>
-                    <p style="margin: 0 30px;"><b>Maklumat Pengurus Vesel:</b></p><br>
-                    <p style="margin: 0 30px;">1. Nama : <b>{{ $name }}</b></p>
-                    <p style="margin: 0 30px;">2. No. Kad Pengenalan : <b>{{ $icno }}</b></p>
-                    <p style="margin: 0 30px;">3. No. Pendaftaran Vesel yang Diuruskan : <b>{{ $vessel_no }}</b></p>
-                    <br/>
-                    <p style="margin: 0 30px;">Anda kini boleh log masuk ke sistem melalui pautan berikut:</p>
-                    <p style="margin: 0 30px;"><a href="https://elesen2dev.dof.gov.my/elesen2/public/welcome">Log Masuk ke e-Lesen</a></p>
+                <!-- Email content here -->
+                <p style="margin-left:30px; margin-right:30px; margin-top:20px;">Assalamualaikum & Salam Sejahtera YBhg. Dato/Dr./Tuan/Puan,</p><br>
+                <p style="margin-left:30px; margin-right:30px;">Dengan segala hormatnya perkara di atas adalah dirujuk.</p>
+                @if (strcasecmp($type, 'new') === 0)
+                <p style="margin-left:30px; margin-right:30px;">Adalah dimaklumkan bahawa anda telah didaftarkan menjadi pengurus bagi vesel bernombor {{ $vessel_no }}. Sila log masuk menggunakan No. Kad Pengenalan dan Kata Laluan berikut:</p><br>
+                <p style="margin-left:30px; margin-right:30px;">Kata Laluan : <b>{{ $password }}</b></p>
+                @else
+                <p style="margin-left:30px; margin-right:30px;">Adalah dimaklumkan bahawa anda telah didaftarkan menjadi pengurus bagi vesel bernombor {{ $vessel_no }}.</p>
                 @endif
+                <br/>
+                <p style="margin-left:30px; margin-right:30px;"><a href="{{ route('login') }}" target="_blank">Log Masuk</a></p>
+                <br/>
 
-                <br>
-                <p style="margin: 0 30px;">Sekian, Terima Kasih.</p><br>
-
-                <p style="margin: 0 30px;">Daripada,</p><br>
-                <br>
-                <p style="margin: 0 30px;">
+                <p style="margin-left:30px; margin-right:30px;">Sekian, Terima Kasih.</p>
+                <p style="margin-left:30px; margin-right:30px;">Daripada,</p>
+				<br>
+                <p style="margin-left:30px; margin-right:30px;">
                 Pentadbir Sistem e-Lesen 2.0, <br>
                 Jabatan Perikanan Malaysia, <br>
                 Aras 1-6, Blok Menara 4G2, <br>
@@ -80,7 +67,8 @@
                 </p>
 
                 <br>
-                <p style="margin: 0 30px; margin-bottom:20px;"><b><i>Nota : Ini adalah maklum balas automatik. Anda tidak perlu membalas emel ini.</i></b></p>
+                <p style="margin-left:30px; margin-right:30px; margin-bottom:20px;"><b><i>Nota : Ini adalah maklum balas automatik. Anda tidak perlu membalas emel ini.</i></b></p>
+
             </td>
         </tr>
     </table>

@@ -10,11 +10,15 @@
 @endpush
 
 @section('content')
+
+    <!-- Page Content -->
     <div id="app-content">
+        <!-- Container fluid -->
         <div class="app-content-area">
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-md-8">
+                        <!-- Page header -->
                         <div class="mb-8">
                             <h3 class="mb-0">Pengisytiharan Pendaratan Perikanan Darat</h3>
                         </div>
@@ -70,7 +74,7 @@
                                     </div>
                                     <br />
                                     <div class="row">
-                                        <div class="col-12 text-center">
+                                        <div class="col-lg-12 text-lg-center mt-3 mt-lg-0" style="margin-top:-10px;">
                                             <a href="{{ route('landingdeclaration.application.editWeekB', $landingInfo->landing_declaration_id) }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
                                             <button type="submit" class="btn btn-primary btn-sm" onclick="return confirm($('<span>Simpan Maklumat?</span>').text())">
                                                 <i class="fas fa-save"></i> Simpan
@@ -127,12 +131,5 @@
             $(this).valid();
         });
     });
-
-    var msg = '{{Session::get('alert')}}';
-    var exist = '{{Session::has('alert')}}';
-    if(exist){
-        alert(msg);
-    }
-
 </script>   
 @endpush

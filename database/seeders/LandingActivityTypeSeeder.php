@@ -15,9 +15,8 @@ class LandingActivityTypeSeeder extends Seeder
     public function run()
     {
 		// race
-        LandingActivityType::seed('PANCING', true, 1);
-        LandingActivityType::seed('MEMASANG ALAT', false, 2);
-        LandingActivityType::seed('MENGANGKAT ALAT', true, 3);
-        LandingActivityType::seed('MEMBAIKI VESEL / PERALATAN', false, 4);
+        LandingActivityType::seed('MEMANCING', true, 1);
+        LandingActivityType::seed('MEMASANG PUKAT', false, 2);
+        LandingActivityType::seed('MENGANGKAT PUKAT', true, 3);
     }
 }

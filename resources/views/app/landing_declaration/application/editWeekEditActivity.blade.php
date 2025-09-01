@@ -65,17 +65,21 @@
                                             <div class="form-group">
                                                 <label class="form-label" for="selEquipment">Peralatan : <span style="color:red;">*</span></label>
                                                 <select class="form-select select2" id="selEquipment" name="selEquipment" autocomplete="off" width="100%" required>
-                                                    @if ($equipments != null)
-                                                        <option value="">{{ __('app.please_select')}}</option>
-                                                        @foreach($equipments as $eq)
-                                                            <option value="{{$eq->name}}" @if ($landingInfoActivity->equipment == strtoupper($eq->name)) selected @endif>{{ strtoupper($eq->name) }}</option>
-                                                        @endforeach
-                                                    @else
-                                                        <option value="">Tiada Peralatan Yang Didaftarkan</option>
-                                                    @endif
+                                                    <option value="">{{ __('app.please_select')}}</option>
+                                                    @foreach($equipments as $eq)
+                                                        <option value="{{$eq->name}}" @if ($landingInfoActivity->equipment == strtoupper($eq->name)) selected @endif>{{ strtoupper($eq->name) }}</option>
+                                                    @endforeach
                                                 </select>
                                             </div>
                                         </div>
+                                        {{--
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="form-label" for="equipment">Peralatan : <span style="color:red;">*</span></label>
+                                                <input class="form-control" type="text" id="equipment" name="equipment" value="{{ $landingInfoActivity->equipment }}" required>
+                                            </div>
+                                        </div>
+                                        --}}
                                     </div>
                                     <hr />
                                     <div class="row">
@@ -121,7 +125,7 @@
                                     </div>
                                     <br />
                                     <div class="row">
-                                        <div class="col-12 text-center">
+                                        <div class="col-lg-12 text-lg-center mt-3 mt-lg-0" style="margin-top:-10px;">
                                             <a href="{{ route('landingdeclaration.application.editWeek', $landingInfo->landing_declaration_id) }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
                                             <button type="submit" class="btn btn-primary btn-sm" onclick="return confirm($('<span>Simpan Maklumat?</span>').text())">
                                                 <i class="fas fa-save"></i> Simpan
@@ -235,10 +239,5 @@
         });
     });  
 
-    var msg = '{{Session::get('alert')}}';
-    var exist = '{{Session::has('alert')}}';
-    if(exist){
-        alert(msg);
-    }
 </script>   
 @endpush

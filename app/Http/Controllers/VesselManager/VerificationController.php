@@ -4,11 +4,9 @@ namespace App\Http\Controllers\VesselManager;
 
 use App\Http\Controllers\Controller;
 use App\Mail\VesselManagerRegistered;
-use App\Mail\VesselManagerRegisteredUnverified;
 use App\Models\ApplicationV2;
 use App\Models\Approval;
 use App\Models\ProfileUser;
-use App\Models\User;
 use Carbon\Carbon;
 use Exception;
 use Helper;
@@ -26,31 +24,21 @@ class VerificationController extends Controller
     public function index()
     {
         if (request()->ajax()) {
-            $userEntityId = auth()->user()->entity_id;
             $type_vessel_manager = Helper::getCodeMasterIdByTypeName('user_type', 'PENGURUS VESEL');
             $query = ApplicationV2::join('application_v2_profile_user', 'applications_v2.id', '=', 'application_v2_profile_user.application_id')
-            ->join('profile_users', 'profile_users.id', '=', 'application_v2_profile_user.profile_user_id')
-            ->leftJoin('application_v2_vessel', 'applications_v2.id', '=', 'application_v2_vessel.application_id')
-            ->leftJoin('vessels', 'vessels.id', '=', 'application_v2_vessel.vessel_id')
-            ->join('users as creators', 'applications_v2.created_by', '=', 'creators.id') // ?? this is the applicant
-            ->where(function ($q) use ($userEntityId) {
-                $q->where('vessels.entity_id', $userEntityId)
-                ->orWhere('creators.entity_id', $userEntityId);
-            })
-            ->whereIn('applications_v2.status', [
-                ApplicationV2::STATUS_SUBMITTED,
-                ApplicationV2::STATUS_VERIFIED,
-                ApplicationV2::STATUS_UNVERIFIED
-            ])
-            ->where('profile_users.user_type', $type_vessel_manager)
-            ->groupBy([
-                'applications_v2.id',
-                'profile_users.ref',
-                'profile_users.name',
-                'profile_users.phone_code',
-                'profile_users.phone',
-                'applications_v2.status',
-            ])
+                ->join('profile_users', 'profile_users.id', '=', 'application_v2_profile_user.profile_user_id')
+                ->join('application_v2_vessel', 'applications_v2.id', '=', 'application_v2_vessel.application_id')
+                ->join('vessels', 'vessels.id', '=', 'application_v2_vessel.vessel_id')
+                ->where('applications_v2.status', ApplicationV2::STATUS_SUBMITTED)
+                ->where('profile_users.user_type', $type_vessel_manager)
+                ->groupBy([
+                    'applications_v2.id',
+                    'profile_users.ref',
+                    'profile_users.name',
+                    'profile_users.phone_code',
+                    'profile_users.phone',
+                    'applications_v2.status',
+                ])
                 ->select([
                     'applications_v2.id',
                     'profile_users.ref',
@@ -58,8 +46,8 @@ class VerificationController extends Controller
                     'profile_users.phone_code',
                     'profile_users.phone',
                     'applications_v2.status',
-                    DB::raw('GROUP_CONCAT(vessels.no_pendaftaran ORDER BY vessels.no_pendaftaran ASC SEPARATOR ", ") as vessels_no'),
-                    DB::raw('GROUP_CONCAT(CONCAT(vessels.no_pendaftaran, " (Zon ", vessels.zon, ")") ORDER BY vessels.no_pendaftaran ASC SEPARATOR ", ") as vessels_with_zones'),
+                    DB::raw('GROUP_CONCAT(vessels.vessel_no ORDER BY vessels.vessel_no ASC SEPARATOR ", ") as vessels_no'),
+                    DB::raw('GROUP_CONCAT(CONCAT(vessels.vessel_no, " (Zon ", vessels.zone, ")") ORDER BY vessels.vessel_no ASC SEPARATOR ", ") as vessels_with_zones'),
                 ]);
 
             return datatables()->of($query)
@@ -69,31 +57,15 @@ class VerificationController extends Controller
                         EXISTS (
                             SELECT 1 FROM vessels
                             WHERE vessels.id = profile_user_vessel.vessel_id
-                            AND vessels.no_pendaftaran LIKE ?
+                            AND vessels.vessel_no LIKE ?
                         )", ["%{$keyword}%"]);
                 })
                 ->orderColumn('vessels_no', function ($query, $direction) {
-                    $query->orderByRaw("GROUP_CONCAT(vessels.no_pendaftaran ORDER BY vessels.no_pendaftaran ASC) $direction");
+                    $query->orderByRaw("GROUP_CONCAT(vessels.vessel_no ORDER BY vessels.vessel_no ASC) $direction");
                 })
-
-                ->editColumn('vessels_with_zones', function ($row) {
-                    return $row->vessels_with_zones ?: '-';
-                })
-
                 ->editColumn('status', function ($row) {
-                switch ($row->status) {
-                    case ApplicationV2::STATUS_SUBMITTED:
-                        return '<span class="badge bg-warning" style="color: black;">Menunggu Pengesahan</span>';
-
-                    case ApplicationV2::STATUS_VERIFIED:
-                        return '<span class="badge bg-success">Profil Disahkan</span>';
-
-                    case ApplicationV2::STATUS_UNVERIFIED:
-                        return '<span class="badge bg-danger">Profil Tidak Disahkan</span>';
-
-                    default:
-                        return '<span class="badge bg-secondary">Tidak Diketahui</span>';
-                }})
+                    return '<span class="badge bg-warning">Menunggu Pengesahan</span>';
+                })
                 ->editColumn('phone', function ($row) {
                     return $row->phone_code.$row->phone;
                 })
@@ -172,13 +144,7 @@ class VerificationController extends Controller
 
         $application = ApplicationV2::find($id);
         $profile = $application->profileUsers()->first();
-        $owner = User::find($application->created_by);
-
-        if (!$owner) {
-            Log::warning('Owner not found for application ID: '.$application->id);
-            // optionally fallback to only sending to $user->email
-        }
-
+        $is_quota_full = true;
 
         DB::beginTransaction();
 
@@ -204,8 +170,6 @@ class VerificationController extends Controller
             $approval->action = $request->approval_status;
             $approval->remarks = $request->approval_remarks;
             $approval->save();
-
-            $is_quota_full = false;
 
             if (strcasecmp($request->approval_status, ApplicationV2::STATUS_VERIFIED) === 0) {
                 foreach ($application->vessels as $vessel) {
@@ -248,37 +212,14 @@ class VerificationController extends Controller
             DB::commit();
 
             if (strcasecmp($application->status, ApplicationV2::STATUS_VERIFIED) === 0 && !$is_quota_full) {
-                // 1. Email to Pengurus Vesel (manager) — includes password
-            Mail::to($user->email)->send(new VesselManagerRegistered([
-                'name' => $profile->name,
-                'icno' => $profile->icno,
-                'password' => $temp_password,
-                'vessel_no' => $application->vessels()->pluck('vessel_no')->implode(', '),
-            ], 'manager'));
-
-            // 2. Email to Pemilik Vesel (owner) — does NOT include password
-            Mail::to($owner->email)->send(new VesselManagerRegistered([
-                'name' => $profile->name,
-                'icno' => $profile->icno,
-                'password' => '', // Leave password blank for owner
-                'vessel_no' => $application->vessels()->pluck('vessel_no')->implode(', '),
-            ], 'owner'));
-
-        }
-        
-            if (strcasecmp($application->status, ApplicationV2::STATUS_UNVERIFIED) === 0) {
-                    // Email to owner about rejection
-                    Mail::to($owner->email)->send(new \App\Mail\VesselManagerRegisteredUnverified([
-                        'name' => $profile->name,
-                        'icno' => $profile->icno,
-                        'password' => '', // kosong, sebab untuk owner
-                        'vessel_no' => $application->vessels()->pluck('vessel_no')->implode(', '),
-                        'remarks' => $request->approval_remarks,
-                    ])); 
-                            
-                }       
-        } 
-        catch (Exception $e) {
+                Mail::to($user)->send(new VesselManagerRegistered([
+                    'name' => $profile->name,
+                    'icno' => $profile->icno,
+                    'password' => $temp_password,
+                    'vessel_no' => $application->vessels()->pluck('vessel_no')->implode(', '),
+                ]));
+            }
+        } catch (Exception $e) {
             DB::rollBack();
             return redirect()->back()
                 ->withInput()

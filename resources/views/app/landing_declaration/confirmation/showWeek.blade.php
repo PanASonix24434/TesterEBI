@@ -76,7 +76,7 @@
                                                                             </div>
                                                                         @endforeach
                                                                     @else
-                                                                        <span style="color: red;">- Tiada Aktiviti -</span>
+                                                                        - Tiada Aktiviti -
                                                                     @endif
                                                                 </td>
                                                             </tr>
@@ -144,9 +144,7 @@
                                                                     <td>{{$landingActivities[0]->location_name}}</td>
                                                                     <td>{{$landingActivities[0]->equipment}}</td>
                                                                 @else
-                                                                    <td colspan="7">
-                                                                        <span style="color: red;">- Tiada Aktiviti -</span>
-                                                                    </td>
+                                                                    <td colspan="7">-Tiada Aktiviti-</td>
                                                                 @endif
                                                             </tr>
                                                             @if ($row>0)
@@ -264,9 +262,7 @@
                                                                         </td>
                                                                     @endif
                                                                 @else
-                                                                    <td colspan="4">
-                                                                        <span style="color: red;">- Tiada Aktiviti -</span>
-                                                                    </td>
+                                                                    <td colspan="4">-Tiada Aktiviti-</td>
                                                                 @endif
                                                             </tr>
                                                             @if ($row>0)

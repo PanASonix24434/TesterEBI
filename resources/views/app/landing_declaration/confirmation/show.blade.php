@@ -85,21 +85,15 @@
                                                 <div class="col-md-6">
                                                     <div class="form-group">
                                                         <label class="col-form-label">Bulan :</label>
-                                                        <input type="text" class="form-control" value="{{ Carbon\Carbon::create($monthly->year, $monthly->month, 1)->isoFormat('MMMM') }} {{ $monthly->year }}" readonly>
+                                                        <div class="input-group">
+                                                            <input type="text" class="form-control" value="{{ Carbon\Carbon::create($monthly->year, $monthly->month, 1)->isoFormat('MMMM') }} {{ $monthly->year }}" readonly>
+                                                            <a href="{{ route('landinghelper.exportExcel',['userId'=>$monthly->user_id, 'year'=>$monthly->year, 'month'=>$monthly->month]) }}" class="btn btn-info" title="Cetak">
+                                                                <i class="fas fa-print"></i>
+                                                            </a>
+                                                        </div>
                                                     </div>
                                                 </div>
-                                                <div class="col-md-6">
-                                                </div>
-                                                <div class="col-md-6">
-                                                    <a href="{{ route('landinghelper.exportSummary',['userId'=>$monthly->user_id, 'year'=>$monthly->year, 'month'=>$monthly->month]) }}" class="btn btn-info btn-sm" title="Cetak" target="_blank">
-                                                        <i class="fas fa-print"></i> Rumusan
-                                                    </a>
-                                                    <a href="{{ route('landinghelper.exportExcel',['userId'=>$monthly->user_id, 'year'=>$monthly->year, 'month'=>$monthly->month]) }}" class="btn btn-info btn-sm" title="Cetak">
-                                                        <i class="fas fa-print"></i> Terperinci
-                                                    </a>
-                                                </div>
                                             </div>
-                                            <br/>
                                             <div class="row">
                                                 <div class="col-sm-12 table-responsive">
                                                     <table class="table table-bordered">

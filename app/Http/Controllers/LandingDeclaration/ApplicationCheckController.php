@@ -9,8 +9,10 @@ use App\Models\Helper;
 use App\Models\LandingDeclaration\LandingActivitySpecies;
 use App\Models\LandingDeclaration\LandingActivityType;
 use App\Models\LandingDeclaration\LandingDeclaration;
+use App\Models\LandingDeclaration\LandingDeclarationLog;
 use App\Models\LandingDeclaration\LandingDeclarationMonthly;
 use App\Models\LandingDeclaration\LandingDeclareMonthlyLog;
+use App\Models\LandingDeclaration\LandingDocument;
 use App\Models\LandingDeclaration\LandingInfo;
 use App\Models\LandingDeclaration\LandingInfoActivity;
 use App\Models\LandingDeclaration\LandingMonthlyDocument;
@@ -21,6 +23,7 @@ use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class ApplicationCheckController extends Controller
 {
@@ -197,13 +200,23 @@ class ApplicationCheckController extends Controller
             $statusDisokongId = $helper->getCodeMasterIdByTypeName('landing_status','DISOKONG DAERAH');
             $statusTidakDisokongId = $helper->getCodeMasterIdByTypeName('landing_status','TIDAK DISOKONG DAERAH');
             $statusTidakLengkapId = $helper->getCodeMasterIdByTypeName('landing_status','TIDAK LENGKAP');
+
+            // $apps = LandingDeclaration::where('user_id',$id)->where('year',$year)->where('month',$month)->get();
             
             $monthly = LandingDeclarationMonthly::find($id);
 
             if($request->applicationStatus == 'supported'){
+                // foreach($apps as $app){
+                //     $app->used_in_monthly = true;
+                //     $app->save();
+                // }
                 $monthly->landing_status_id = $statusDisokongId;
             }
             elseif($request->applicationStatus == 'notSupported'){
+                // foreach($apps as $app){
+                //     $app->used_in_monthly = true;
+                //     $app->save();
+                // }
                 $monthly->landing_status_id = $statusTidakDisokongId;
             }
             elseif($request->applicationStatus == 'incomplete'){

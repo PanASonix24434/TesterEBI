@@ -2,6 +2,8 @@
 @include('layouts.page_title')
 
 @section('content')
+<div id="app-content">
+    <div class="app-content-area">
     <div class="row">
         <div class="col-md-12">
             <div class="card card-outline">
@@ -103,7 +105,9 @@
                 </div>
             </div>
         </div>
+    </div>  
     </div>
+</div>
 @endsection
 
 @push('scripts')

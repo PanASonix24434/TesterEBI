@@ -61,10 +61,6 @@
                                                                 <a class="btn btn-sm btn-warning" href="{{ route('subsistenceallowancepayment.approvalstate.edit', $data->id) }}">
                                                                     <i class="fas fa-edit"></i>
                                                                 </a>
-                                                            @else
-                                                                <a class="btn btn-sm btn-primary" href="{{ route('subsistenceallowancepayment.approvalstate.edit', $data->id) }}">
-                                                                    <i class="fas fa-search"></i>
-                                                                </a>
                                                             @endif
                                                         </td>
                                                     </tr>
@@ -101,6 +97,14 @@
 
 @push('scripts')
 <script type="text/javascript">
+
+        $(document).on('input', "input[type=text]", function () {
+            $(this).val(function (_, val) {
+                return val.toUpperCase();
+            });
+        });
+
+       
 
 </script>   
 @endpush

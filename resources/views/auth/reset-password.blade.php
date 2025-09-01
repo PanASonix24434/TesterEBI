@@ -359,17 +359,6 @@
         this.classList.toggle("bi-eye");
     });
 
-    const togglePassword1 = document.querySelector('#togglePassword1');
-    const password_confirmation = document.querySelector('#password_confirmation');
-
-    togglePassword1.addEventListener('click', function (e) {
-        // toggle the type attribute
-        const type = password_confirmation.getAttribute('type') === 'password' ? 'text' : 'password';
-        password_confirmation.setAttribute('type', type);
-        // toggle the eye slash icon
-        this.classList.toggle('bi-eye');
-    });
-
     //Display success message
     var msgSuccess = '{{Session::get('status_reset')}}';
     var existSuccess = '{{Session::has('status_reset')}}';

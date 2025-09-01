@@ -33,11 +33,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
-use Symfony\Component\HttpFoundation\StreamedResponse;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\Mail;
-
-use App\Mail\PemeriksaanLpiNotification;
 
 class pindaTarikhController extends Controller
 {
@@ -120,7 +116,7 @@ class pindaTarikhController extends Controller
             ->get();
 
         // Get the user details
-        $userDetail = ProfileUsers::where('user_id', $user->id)->where('is_active', 1)->latest()->first();
+        $userDetail = ProfileUsers::where('user_id', $user->id)->where('is_active', 1)->first();
 
         //
         // Retrieve the temporary application data (form data)
@@ -159,13 +155,16 @@ class pindaTarikhController extends Controller
 
         $documents = $formData['tab6_document'] ?? [];
 
+        $declarations = LandingDeclaration::with([
+            'landingInfo.landingInfoActivities.landingActivitySpecies.species'
+        ])->where('user_id', $user->id)->get();
 
+        $info = LandingInfo::first();
+        $activities = $info->landingInfoActivities;
 
-
-$inspection = darat_vessel_inspection::where('user_id', $user->id)
-    ->where('is_active', 1)
-    ->orderBy('created_at', 'desc') // sort by created_at descending
-    ->get();
+        $inspection = darat_vessel_inspection::where('user_id', $user->id)
+            ->where('is_active', 1)
+            ->get();
 
         return view('app.NelayanDarat.kadPendaftaran.pegawai.2_pindaTarikh.create', compact(
             'application',
@@ -185,89 +184,71 @@ $inspection = darat_vessel_inspection::where('user_id', $user->id)
             'additionalEquipments',
             'vesselInfo',
             'documents',
-
+            'declarations',
             'inspection'
         ));
     }
 
     public function store(Request $request, $id)
-{
-    DB::beginTransaction();
+    {
+        DB::beginTransaction();
 
-    try {
-        $application = darat_application::findOrFail($id);
-        $user = $application->user;
-        $entity = $user->entityUser;
-        $entityName = $entity->entity_name;
+        try {
+            $application = darat_application::findOrFail($id);
+            $user = $application->user;
 
-        $request->validate([
-            'remarks'             => 'required|string',
-            'confirmation_flag'   => 'required|in:0,1',
-            'new_inspection_date' => 'required_if:confirmation_flag,0|nullable|date',
-        ]);
+            $request->validate([
+                'remarks'             => 'required|string',
+                'confirmation_flag'   => 'required|in:0,1',
+                'new_inspection_date' => 'required_if:confirmation_flag,0|nullable|date',
+                // 'fisherman_type'      => 'nullable|string',
+            ]);
 
-        $statusCode = '803';
-        $statusId = CodeMaster::where('type', 'application_status')
-            ->where('code', $statusCode)
-            ->value('id');
+            $statusCode = '803';
 
-        $updateData = [
-            'application_status_id' => $statusId,
-            'updated_by'            => auth()->id(),
-        ];
+            $statusId = CodeMaster::where('type', 'application_status')
+                ->where('code', $statusCode)
+                ->value('id');
 
-        // Default to existing inspection date
-        $updatedInspectionDate = $application->inspection_date;
+            $updateData = [
+                'application_status_id' => $statusId,
+                'updated_by'            => auth()->id(),
+            ];
 
-        // Apply new inspection date if provided
-        if ($request->confirmation_flag == 0 && $request->filled('new_inspection_date')) {
-            $updatedInspectionDate = $request->new_inspection_date;
-            $updateData['inspection_date'] = $updatedInspectionDate;
+            // Apply new inspection date if flag is 0
+            if ($request->confirmation_flag == 0 && $request->filled('new_inspection_date')) {
+                $updateData['inspection_date'] = $request->new_inspection_date;
+            }
+
+            $application->update($updateData);
+
+            // Create application log
+            darat_application_log::create([
+                'application_id'        => $application->id,
+                'application_status_id' => $statusId,
+                'remarks'               => $request->remarks,
+                'confirmation_flag'     => $request->confirmation_flag,
+                'created_by'            => auth()->id(),
+                'is_active'             => true,
+            ]);
+
+            darat_application_log::create([
+                'application_id'        => $application->id,
+                'application_status_id' => $statusId,
+                'remarks'               => $request->remarks,
+                'review_flag'           => $request->review_flag,
+                'created_by'            => auth()->id(),
+                'is_active'             => true,
+            ]);
+
+            DB::commit();
+
+            return redirect()->route('kadPendaftaran.pindaLpi-08.index')->with('success', 'Berjaya disimpan.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return redirect()->back()->with('error', 'Ralat: ' . $e->getMessage());
         }
-
-        $application->update($updateData);
-
-        // Create application logs
-        darat_application_log::create([
-            'application_id'        => $application->id,
-            'application_status_id' => $statusId,
-            'remarks'               => $request->remarks,
-            'confirmation_flag'     => $request->confirmation_flag,
-            'created_by'            => auth()->id(),
-            'is_active'             => true,
-        ]);
-
-        darat_application_log::create([
-            'application_id'        => $application->id,
-            'application_status_id' => $statusId,
-            'remarks'               => $request->remarks,
-            'review_flag'           => $request->review_flag,
-            'created_by'            => auth()->id(),
-            'is_active'             => true,
-        ]);
-
-        DB::commit();
-
-        // Prepare the email details
-        $resultDetails = [
-            'no_rujukan'       => $application->no_rujukan,
-            'applicant_name'   => $user->name ?? 'Pemohon',
-            'applicant_icno'   => $user->username,
-            'application_type' => $application->applicationType->name ,
-            'approval_date'    => now()->format('d-m-Y'),
-            'contact_number'   => $user->contact_number,
-            'inspection_date'  => $updatedInspectionDate,
-            'office_address'   => $entityName ?? 'Tidak Diketahui',
-        ];
-
-        Mail::to($user->email)->send(new PemeriksaanLpiNotification($resultDetails));
-
-        return redirect()->route('kadPendaftaran.pindaLpi-08.index')->with('success', 'Berjaya disimpan.');
-    } catch (\Exception $e) {
-        DB::rollBack();
-        return redirect()->back()->with('error', 'Ralat: ' . $e->getMessage());
     }
-}
 
     // new---------------------------------------------------------------------------------------------------
 
@@ -285,7 +266,7 @@ $inspection = darat_vessel_inspection::where('user_id', $user->id)
                 'method'           => 'nullable|string',
                 'method_section'   => 'nullable|string|max:255',
                 'decision'         => 'nullable|string',
-                'case_document'    => 'nullable|file|max:5120',
+                'case_document'    => 'nullable|file|mimes:pdf,jpg,jpeg,png,doc,docx|max:2048',
             ]);
 
             $applicationId = $request->query('application_id');
@@ -322,14 +303,11 @@ $inspection = darat_vessel_inspection::where('user_id', $user->id)
 
     public function viewFaultRecord(Request $request)
     {
-        $applicationId = $request->query('application_id');
+        $recordId = $request->query('id');
 
-        $application = darat_application::findOrFail($applicationId);
-        $userId = $application->user_id;
-
-        $record = darat_fault_record::where('user_id', $userId)
+        // Get the fault record where active and matches ID
+        $record = darat_fault_record::where('id', $recordId)
             ->where('is_active', true)
-            ->latest()
             ->first();
 
         if (!$record || empty($record->document_path)) {
@@ -338,34 +316,23 @@ $inspection = darat_vessel_inspection::where('user_id', $user->id)
 
         $filePath = ltrim($record->document_path, '/');
 
+        // Check if the file exists in the public disk
         if (!Storage::disk('public')->exists($filePath)) {
             abort(404, 'Fail tidak dijumpai dalam storan.');
         }
 
-        $mimeType = Storage::disk('public')->mimeType($filePath);
-        $fileName = basename($filePath);
+        // Get full file content path for display
+        $fullPath = Storage::disk('public')->path($filePath);
 
-        $response = new StreamedResponse(function () use ($filePath) {
-            $stream = Storage::disk('public')->readStream($filePath);
-            while ($chunk = fread($stream, 1024 * 1024)) {
-                echo $chunk;
-                flush();
-            }
-            fclose($stream);
-        }, 200, [
-            'Content-Type' => $mimeType,
-            'Content-Disposition' => 'inline; filename="' . $fileName . '"',
+        return response()->file($fullPath, [
+            'Content-Type' => mime_content_type($fullPath),
+            'Content-Disposition' => 'inline; filename="' . basename($fullPath) . '"',
         ]);
-
-        if (ob_get_level()) {
-            ob_end_clean();
-        }
-
-        return $response;
     }
 
     public function viewInspection(Request $request)
     {
+
         $inspectionId = $request->query('id');
         $field = $request->query('field');
 
@@ -380,84 +347,32 @@ $inspection = darat_vessel_inspection::where('user_id', $user->id)
             abort(404, 'Fail tidak dijumpai dalam storan.');
         }
 
-        $mimeType = Storage::disk('public')->mimeType($filePath);
-        $fileName = basename($filePath);
-
-        $response = new StreamedResponse(function () use ($filePath) {
-            $stream = Storage::disk('public')->readStream($filePath);
-            while ($chunk = fread($stream, 1024 * 1024)) {
-                echo $chunk;
-                flush();
-            }
-            fclose($stream);
-        }, 200, [
-            'Content-Type' => $mimeType,
-            'Content-Disposition' => 'inline; filename="' . $fileName . '"',
-        ]);
-
-        if (ob_get_level()) {
-            ob_end_clean();
-        }
-
-        return $response;
+        return response()->file(
+            Storage::disk('public')->path($filePath),
+            [
+                'Content-Type' => Storage::disk('public')->mimeType($filePath),
+                'Content-Disposition' => 'inline; filename="' . basename($filePath) . '"',
+            ]
+        );
     }
 
-    public function viewTempEquipment(Request $request)
+    public function viewEquipment(Request $request)
     {
-        $applicationId = $request->query('application_id');
-        $index = (int) $request->query('index');
+        $equipmentId = $request->query('id');
 
-        if ($index < 0) {
-            abort(404, 'Index tidak sah.');
+        $equipment = darat_user_equipment::findOrFail($equipmentId);
+        $filePath = $equipment->file_path;
+
+        if (!$filePath || !Storage::disk('public')->exists($filePath)) {
+            abort(404, 'Fail tidak dijumpai.');
         }
 
-        $temp = darat_application_temp::where('application_id', $applicationId)
-            ->whereIn('status', ['pending', 'draft'])
-            ->latest()
-            ->first();
+        $fullPath = Storage::disk('public')->path($filePath);
 
-        if (!$temp) {
-            abort(404, 'Permohonan tidak dijumpai.');
-        }
-
-        $formData = json_decode($temp->form_data, true);
-        $equipmentList = collect($formData['tab4_equipment_info'] ?? [])
-            ->filter(fn($item) => is_array($item))
-            ->values();
-
-        $equipment = $equipmentList[$index] ?? null;
-        $filePath = $equipment['file_path'] ?? null;
-
-        if (!$filePath) {
-            abort(404, 'Tiada fail tersedia.');
-        }
-
-        $filePath = ltrim($filePath, '/');
-
-        if (!Storage::disk('public')->exists($filePath)) {
-            abort(404, 'Fail tidak dijumpai dalam storan.');
-        }
-
-        $mimeType = Storage::disk('public')->mimeType($filePath);
-        $fileName = basename($filePath);
-
-        $response = new StreamedResponse(function () use ($filePath) {
-            $stream = Storage::disk('public')->readStream($filePath);
-            while ($chunk = fread($stream, 1024 * 1024)) {
-                echo $chunk;
-                flush();
-            }
-            fclose($stream);
-        }, 200, [
-            'Content-Type' => $mimeType,
-            'Content-Disposition' => 'inline; filename="' . $fileName . '"',
+        return response()->file($fullPath, [
+            'Content-Type' => mime_content_type($fullPath),
+            'Content-Disposition' => 'inline; filename="' . basename($fullPath) . '"',
         ]);
-
-        if (ob_get_level()) {
-            ob_end_clean();
-        }
-
-        return $response;
     }
 
     public function viewTempDocument(Request $request)
@@ -469,7 +384,7 @@ $inspection = darat_vessel_inspection::where('user_id', $user->id)
             abort(400, 'Index tidak sah.');
         }
 
-        // Treat application_id as user_id if that's intended
+        // Retrieve the latest pending application temp data by user_id (application_id is user_id here)
         $temp = darat_application_temp::where('application_id', $applicationId)
             ->where('status', 'pending')
             ->latest()
@@ -488,30 +403,18 @@ $inspection = darat_vessel_inspection::where('user_id', $user->id)
 
         $filePath = ltrim($documents[$index]['file_path'], '/');
 
+        // Use Laravel's Storage facade
         if (!Storage::disk('public')->exists($filePath)) {
             abort(404, 'Fail tidak dijumpai dalam storan.');
         }
 
-        $mimeType = Storage::disk('public')->mimeType($filePath);
-        $fileName = basename($filePath);
-
-        $response = new StreamedResponse(function () use ($filePath) {
-            $stream = Storage::disk('public')->readStream($filePath);
-            while ($chunk = fread($stream, 1024 * 1024)) {
-                echo $chunk;
-                flush();
-            }
-            fclose($stream);
-        }, 200, [
-            'Content-Type' => $mimeType,
-            'Content-Disposition' => 'inline; filename="' . $fileName . '"',
-        ]);
-
-        if (ob_get_level()) {
-            ob_end_clean();
-        }
-
-        return $response;
+        return response()->file(
+            Storage::disk('public')->path($filePath),
+            [
+                'Content-Type' => Storage::disk('public')->mimeType($filePath),
+                'Content-Disposition' => 'inline; filename="' . basename($filePath) . '"',
+            ]
+        );
     }
 
     // new---------------------------------------------------------------------------------------------------

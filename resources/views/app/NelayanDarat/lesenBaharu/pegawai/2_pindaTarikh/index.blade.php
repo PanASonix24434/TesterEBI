@@ -79,7 +79,7 @@
                                                             @elseif (in_array($application->applicationStatus->code, $negativeFeedback)) btn-warning
                                                             @else bg-secondary @endif
                                                         " style="pointer-events: none; cursor: default;">
-                                                            {{ $application->applicationStatus->name_ms ?? 'Tidak
+                                                            {{ $application->applicationStatus->name ?? 'Tidak
                                                             Diketahui' }}
                                                         </span>
                                                     </td>
@@ -89,12 +89,12 @@
                                                         @if (in_array($application->applicationStatus->code,
                                                         $negativeFeedback))
                                                         <button class="btn btn-warning col-md"
-                                                            onclick="window.location.href='{{ route('lesenBaharu.pindaLpi-01.create', $application->id) }}'">
+                                                            onclick="window.location.href='{{ route('lesenBaharu.pindaLpi-01.tidakLengkap', $application->id) }}'">
                                                             <i class="far fa-edit pr-1"></i>
                                                         </button>
                                                         @elseif (in_array($application->applicationStatus->code,
                                                         $positiveFeedback))
-                                                        <button class="btn btn-primary col-md"
+                                                        <button class="btn btn-success col-md"
                                                             onclick="window.location.href='{{ route('lesenBaharu.pindaLpi-01.create', $application->id) }}'">
                                                             <i class="fa fa-search pr-1"></i>
                                                         </button>
@@ -104,7 +104,7 @@
                                                 @endforeach
                                                 @else
                                                 <tr>
-                                                    <td class="text-center" colspan="7">TIADA PERMOHONAN DITEMUI.</td>
+                                                    <td class="text-center" colspan="6">Tiada permohonan ditemui.</td>
                                                 </tr>
                                                 @endif
                                             </tbody>

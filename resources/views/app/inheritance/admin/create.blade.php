@@ -65,7 +65,7 @@
                                                 </div>
                                                 <div class="col-lg-6">
                                                     <div class="mb-5">
-                                                        <label for="address" class="form-label">Alamat Semasa <span style="color: red;">*</span></label>
+                                                        <label for="address" class="form-label">Alamat Semasa</label>
                                                         <textarea id="address" class="form-control" name="address" placeholder="Alamat Semasa" rows="5">{{ old('address') }}</textarea>
                                                         @error('address')
                                                             <div class="invalid-feedback">
@@ -90,7 +90,7 @@
                                                 </div>
                                                 <div class="col-lg-6">
                                                     <div class="mb-5">
-                                                        <label for="email" class="form-label">Alamat Emel <span style="color: red;">*</span></label>
+                                                        <label for="email" class="form-label">Alamat Emel</label>
                                                         <input id="email" type="email" class="form-control" name="email" placeholder="Alamat Emel"  value="{{ Auth::user()->email }}">
                                                         @error('email')
                                                             <div class="invalid-feedback">
@@ -101,7 +101,7 @@
                                                 </div>
                                                 <div class="col-lg-6">
                                                     <div class="mb-5">
-                                                        <label for="vessel_owner" class="form-label">Nama Pemilik Vesel yang Terlibat <span style="color: red;">*</span></label>
+                                                        <label for="vessel_owner" class="form-label">Nama Pemilik Vesel yang Terlibat</label>
                                                         <select id="vessel_owner" class="form-control select2bs4" name="vessel_owner">
                                                             <option value="">Pilih Pemilik Vesel</option>
                                                             @foreach ($vessel_owners as $owner)
@@ -201,7 +201,7 @@
                                             </div>
                                             <div class="row mb-5">
                                                 <div class="col-lg-4">
-                                                    <label id="doc1-label" for="doc1" class="form-label">Surat Amanahraya (Pelantikan Pentadbir Pusaka / Keputusan Waris Pemilik) <span style="color: red;">*</span></label>
+                                                    <label id="doc1-label" for="doc1" class="form-label">Surat Amanahraya (Pelantikan Pentadbir Pusaka / Keputusan Waris Pemilik)</label>
                                                 </div>
                                                 <div class="col-lg-8">
                                                     <input id="doc1" type="file" class="form-control" name="doc1" required>
@@ -255,7 +255,7 @@
                                     </div>
                                     <div class="card-footer">
                                         <div class="col-lg-12 text-lg-center mt-3 mt-lg-0">
-                                            <button type="submit" class="btn btn-success" onclick="return confirmSubmission()">Hantar</button>
+                                            <button type="submit" class="btn btn-success">Hantar</button>
                                         </div>
                                     </div>
                                 </div>
@@ -309,11 +309,6 @@
                 $('#doc2-label').text('Salinan Kad Pengenalan');
                 $('#doc3-label').text('Dokumen Sokongan');
             }
-        }
-    </script>
-    <script>
-        function confirmSubmission() {
-            return confirm("Hantar butiran profil?");
         }
     </script>
 @endpush

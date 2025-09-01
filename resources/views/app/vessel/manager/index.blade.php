@@ -14,13 +14,7 @@
                     <div class="col-lg-12 col-md-12 col-12">
                         <!-- Page header -->
                         <div class="mb-5">
-                            <h3 class="mb-0">
-                                @if($user_roles_darat == true)
-                                    Senarai Pengurus Nelayan
-                                @else
-                                    Senarai Pengurus Vesel
-                                @endif
-                            </h3>
+                            <h3 class="mb-0"> Senarai Pengurus Vesel</h3>
                         </div>
                     </div>
                 </div>

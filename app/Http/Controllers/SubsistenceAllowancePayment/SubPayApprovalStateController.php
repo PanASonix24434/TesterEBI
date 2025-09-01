@@ -12,6 +12,7 @@ use App\Models\SubsistencePayment\SubPaymentPayee;
 use App\Models\SubsistencePayment\SubPaymentState;
 use App\Models\Systems\AuditLog;
 use App\Models\User;
+use Illuminate\Support\Str;
 
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
@@ -31,14 +32,40 @@ class SubPayApprovalStateController extends Controller
     {
         $user = User::find(Auth::user()->id);
         $entity_id = $user->entity_id;
-        $lists = SubPaymentState::where('entity_id', $entity_id)
-        ->whereIn('status', ['Dihantar','Dilulus Negeri'])->sortable();
+        $lists = SubPaymentState::where('entity_id', $entity_id)->whereIn('status', ['Dihantar','Dilulus Negeri'])->sortable();
 
         return view('app.subsistence_allowance_payment.approvalstate.index',  [
-            'lists' => $request->has('sort') ? $lists->paginate(10) : $lists->orderBy('created_at','desc')->paginate(10),
+            'lists' => $request->has('sort') ? $lists->paginate(10) : $lists->orderBy('created_at')->paginate(10),
             'entity_id' => $entity_id,
         ]);
     }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    // public function create(Request $request, $entity_id)
+    // {
+
+    //     $activeESH = SubApplication::where('entity_id',$entity_id)->where('sub_application_status','Permohonan Diluluskan Peringkat HQ')->sortable();
+    //     return view('app.subsistence_allowance_payment.approvalstate.create',  [
+    //         'lists' => $request->has('sort') ? $activeESH->paginate(10) : $activeESH->orderBy('created_at')->paginate(10),
+    //         'entity_id' => $entity_id,
+    //     ]);
+    // }
+
+    
+
+    
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+   
 
     public function store(Request $request)
     {
@@ -79,17 +106,17 @@ class SubPayApprovalStateController extends Controller
         catch(Exception $e){
             DB::rollback();
             $audit_details = json_encode([
-            ]);
+            ]);	
             $auditLog = new AuditLog();
             $auditLog->log('ESH03', 'store', $audit_details, $e->getMessage());
             return redirect()->back()->with('alert', 'Senarai gagal disimpan !!');
         }
 
-            // $pendingAppIds = $pendingApps->pluck('id')->toArray();
+            // $pendingAppIds = $pendingApps->pluck('id')->toArray(); 
 
             // // \Log::info('Pending Application IDs:', $pendingAppIds); // Debugging log
-
-            // if (!empty($pendingAppIds)) {
+            
+            // if (!empty($pendingAppIds)) { 
             //     SubApplication::whereIn('id', $pendingAppIds)
             //         ->update([
             //             'status_quota' => 'senarai_menunggu',
@@ -98,7 +125,7 @@ class SubPayApprovalStateController extends Controller
             //         ]);
             // }
 
-
+        
 
         return redirect()->back()->with('success', 'Senarai berjaya dijana!');
     }
@@ -112,7 +139,7 @@ class SubPayApprovalStateController extends Controller
 
         // return view('app.subsistence_allowance_payment.approvalstate.index',  [
         //     // 'lists' =>  $lists,
-        //     'lists' => $request->has('sort') ? $lists->paginate(10) : $lists->orderBy('created_at')->paginate(10),
+        //     'lists' => $request->has('sort') ? $lists->paginate(10) : $lists->orderBy('created_at')->paginate(10), 
         // ]);
         return redirect()->route('subsistenceallowancepayment.approvalstate.index')->with('alert', 'Senarai berjaya dihantar !!');
     }
@@ -152,7 +179,7 @@ class SubPayApprovalStateController extends Controller
         $applications = SubApplication::orderBy('created_at', 'asc')
         ->where('batch_id', $id)->get();
 
-
+        
         $list = SubsistenceListQuota::findOrFail($id);
         $list->update(['status' => 'Dicetak']);
 
@@ -160,7 +187,7 @@ class SubPayApprovalStateController extends Controller
         $pdf = PDF::loadView('app.subsistence_allowance_payment.approvalstate.applistnamepdf',  compact('applications'));
         $pdf->setPaper('A4', 'landscape');
         $pdf->getDomPDF()->set_option('enable_php', true);
-
+        
 
         // View on page
         return $pdf->stream('senarai_permohonan.pdf');
@@ -172,32 +199,47 @@ class SubPayApprovalStateController extends Controller
         if (!$request->has('application_id')) {
             return back()->with('error', 'Application ID missing!');
         }
-
+    
         // Find the application
         $payee = SubPaymentPayee::find($request->application_id);
-
+    
         // Get batch details
         // $appq = SubsistenceListQuota::findOrFail($application->batch_id);
-
+    
         // Get all applications under the same batch
         // $applications = SubApplication::where('batch_id', $application->batch_id)
         //     ->orderBy('created_at', 'asc')
         //     ->get();
 
-
-
+           
+    
         // Count already approved applications
         // $approvedCount = $applications->where('status_quota', 'layak diluluskan')->count();
 
         if ($request->status == 'sokong') {
             $payee->decision_district = 'Sokong';
-        }
+        } 
         elseif ($request->status == 'tidak sokong') {
             $payee->decision_district = 'Tidak Sokong';
         }
         $payee->save();
-
+    
         return back()->with('success', 'Status berjaya dikemaskini!');
+    }
+    
+    
+
+   
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        //
     }
 
     /**
@@ -207,7 +249,8 @@ class SubPayApprovalStateController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function edit(Request $request, $id)
-    {
+    {   
+
         /// Ambil senarai permohonan dari database
         $applications = SubPaymentState::find($id);
         $districtIds = SubPayment::where('subsistence_payment_states_id',$id)->pluck('id')->toArray();
@@ -215,8 +258,19 @@ class SubPayApprovalStateController extends Controller
 
         return view('app.subsistence_allowance_payment.approvalstate.edit', [
             'application' => $applications,
-            'payees' => $request->has('sort') ? $payees->paginate(10) : $payees->orderBy('created_at')->paginate(10),
+            'payees' => $request->has('sort') ? $payees->paginate(10) : $payees->orderBy('created_at')->paginate(10), 
             'id' => $id
         ]);
     }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    
+
+   
 }

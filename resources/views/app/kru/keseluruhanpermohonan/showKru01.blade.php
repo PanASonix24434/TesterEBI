@@ -117,21 +117,6 @@
                             <div class="tab-content p-4" id="tabContent">
                                 <div class="tab-pane fade show active" id="application" role="tabpanel" aria-labelledby="application-tab">
                                     <div class="row">
-                                        <div class="col-12">
-                                            <div class="mb-3">
-                                                <label class="form-label">Status Kewarganegaraan : </label>
-                                                @if ($kru->kewarganegaraan_status_id == $warganegaraId)
-                                                    <input class="form-control" style="background-color: lightblue;" value="{{ $kru->kewarganegaraan_status_id != null ? App\Models\Codemaster::withTrashed()->find($kru->kewarganegaraan_status_id)->name_ms : ''}}" disabled/>
-                                                @elseif ($kru->kewarganegaraan_status_id == $pemastautinTetapId)
-                                                    <input class="form-control" style="background-color: salmon;" value="{{ $kru->kewarganegaraan_status_id != null ? App\Models\Codemaster::withTrashed()->find($kru->kewarganegaraan_status_id)->name_ms : ''}}" disabled/>
-                                                @else
-                                                    <input class="form-control" value="{{ $kru->kewarganegaraan_status_id != null ? App\Models\Codemaster::withTrashed()->find($kru->kewarganegaraan_status_id)->name_ms : ''}}" disabled/>
-                                                @endif
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <hr/>
-                                    <div class="row">
                                         <div class="mb-6">
                                             <label class="form-label">Jenis Permohonan : </label>
                                             <input type="text" class="form-control" value="{{$app->application_type}}" disabled/>
@@ -161,6 +146,10 @@
                                             <div class="mb-3">
                                                 <label class="form-label">Bangsa : </label>
                                                 <input class="form-control" value="{{ $kru->race_id != null ? App\Models\Codemaster::withTrashed()->find($kru->race_id)->name_ms : ''}}" disabled/>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Status Kewarganegaraan : </label>
+                                                <input type="text" class="form-control" value="{{ $kru->kewarganegaraan_status_id != null ? App\Models\Codemaster::withTrashed()->find($kru->kewarganegaraan_status_id)->name_ms : ''}}" disabled/>
                                             </div>
                                         </div>
                                         <div class="col-6">

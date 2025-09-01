@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Kru\Kru01;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Kru\KruHelperController;
 use App\Mail\Kru\Kru01Approved;
-use App\Mail\Kru\Kru01Rejected;
 use App\Models\CodeMaster;
 use App\Models\Entity;
 use App\Models\Helper;
@@ -59,8 +58,8 @@ class KeputusanNegeriController extends Controller
                 if($user->username != '111111111111'){
                     $query->where('entities2.parent_id',$user->entity_id);
                 }
-        })
-        ->select('kru_applications.id','reference_number','vessel_id','kru_application_type_id','kru_applications.submitted_at','kru_application_status_id')->sortable();
+        });
+        $apps->select('kru_applications.id','reference_number','users.name','vessel_id','kru_applications.entity_id','kru_application_status_id','kru_applications.submitted_at')->sortable();
 
         return view('app.kru.kru01.keputusannegeri.index', [
             'applications' => $request->has('sort') ? $apps->paginate(10) : $apps->orderBy('kru_applications.submitted_at','DESC')->paginate(10),
@@ -89,8 +88,8 @@ class KeputusanNegeriController extends Controller
      */
     public function show(string $id)
     {
-        $helper = new Helper();
         $user = User::find(Auth::id());
+        $helper = new Helper();
         $app = KruApplication::find($id);
         $kru = KruApplicationKru::where('kru_application_id',$id)->first();
         $applicant = User::find($app->user_id);
@@ -130,13 +129,6 @@ class KeputusanNegeriController extends Controller
         ])->select('id')->get();
         //----------------end statusIds--------------------
 
-        $warganegaraId = $helper->getCodeMasterIdByTypeName('kewarganegaraan_status','WARGANEGARA');
-        $pemastautinTetapId = $helper->getCodeMasterIdByTypeName('kewarganegaraan_status','PEMASTAUTIN TETAP');
-
-        $sihatId = $helper->getCodeMasterIdByTypeName('kru_health','SIHAT');
-        $tidakSihatSementaraId = $helper->getCodeMasterIdByTypeName('kru_health','TIDAK SIHAT SEMENTARA');
-        $tidakSihatKekalId = $helper->getCodeMasterIdByTypeName('kru_health','TIDAK SIHAT KEKAL');
-
         return view('app.kru.kru01.keputusannegeri.show', [
             'id' => $id,
             'app' => $app,
@@ -150,12 +142,6 @@ class KeputusanNegeriController extends Controller
             'orangeStatusIds' => $orangeStatusIds,
             //-------------end logs----------------
             'savedLog' => $savedLog,
-
-            'warganegaraId' => $warganegaraId,
-            'pemastautinTetapId' => $pemastautinTetapId,
-            'sihatId' => $sihatId,
-            'tidakSihatSementaraId' => $tidakSihatSementaraId,
-            'tidakSihatKekalId' => $tidakSihatKekalId,
         ]);
     }
 
@@ -381,24 +367,6 @@ class KeputusanNegeriController extends Controller
                     Mail::to($pemilikVesel->email)->queue(new Kru01Approved($mailDataArr));
 
                 }
-                elseif($request->applicationStatus == 'rejected'){
-
-                    //Send email pendaftaran / pin ================================
-                    $pemilikVesel = User::find($vessel->user_id);
-                    $entity = Entity::find($app->entity_id);
-
-                    $mailDataArr = array(
-                        'ref_no' => $app->reference_number,
-                        'owner' => strtoupper($pemilikVesel->name),
-                        'vessel' => strtoupper($vessel->no_pendaftaran),
-                        'kru' => strtoupper($kru->name),
-                        'kru_ic' => strtoupper($kru->ic_number)
-                    );
-
-                    //Send email to penerima hebahan
-                    Mail::to($pemilikVesel->email)->queue(new Kru01Rejected($mailDataArr));
-                }
-                return redirect()->route('kadpendaftarannelayan.keputusannegeri.index')->with('alert', 'Maklumat berjaya dihantar !!');
             }
             catch (Exception $e) {
                 DB::rollback();
@@ -413,6 +381,7 @@ class KeputusanNegeriController extends Controller
     
                 return redirect()->back()->with('alert', 'Maklumat gagal dihantar !!');
             }
+            return redirect()->route('kadpendaftarannelayan.keputusannegeri.index')->with('alert', 'Maklumat berjaya dihantar !!');
         }
     }
 

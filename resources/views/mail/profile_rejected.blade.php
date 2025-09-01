@@ -48,7 +48,7 @@
                 <br>
                 <p style="margin: 0 30px;">Sila log masuk dan kemaskini semula profil anda untuk pengesahan semula:</p>
                 <br>
-                <p style="margin: 0 30px;"><a href="https://elesen2dev.dof.gov.my/elesen2/public/welcome">Log Masuk ke e-Lesen</a></p>
+                <p style="margin: 0 30px;"><a href="http://10.19.119.137/elesen2/public/login">Log Masuk ke e-Lesen</a></p>
                 <br>
                 <p style="margin: 0 30px;">Sekian, Terima Kasih.</p>
                 <br>

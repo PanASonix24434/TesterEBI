@@ -21,10 +21,8 @@ class ApplicationUpdateController extends Controller
      */
     public function index(Request $request)
     {
-        $user = User::find(Auth::user()->id);
         //
         $confiscation = SubApplication::whereIn('subsistence_application.sub_application_status', ['Permohonan Diluluskan Peringkat HQ', 'Permohonan Lucut Hak Tidak Disokong'])
-            ->where('entity_id',$user->entity_id)
             ->select('subsistence_application.*');
             
 

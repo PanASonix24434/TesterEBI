@@ -202,14 +202,14 @@
                                         <div class="col-md-4 mb-3">
                                             <label for="district" class="form-label">Daerah</label>
                                             <input type="text" class="form-control" id="district" name="district"
-                                                value="{{ old('district', $userDetail->secondary_district_name ?? '') }}"
+                                                value="{{ old('district', $userDetail->secondary_district ?? '') }}"
                                                 placeholder="Masukkan Daerah" readonly>
                                         </div>
                                         <div class="col-md-4 mb-3">
                                             <label for="state" class="form-label">Negeri</label>
-                                           <input type="text" class="form-control" id="state" name="state"
-       value="{{ old('state', strtoupper($userDetail->secondary_state_name ?? '')) }}"
-       placeholder="Masukkan Negeri" readonly>
+                                            <input type="text" class="form-control" id="state" name="state"
+                                                value="{{ old('state', $userDetail->secondary_state ?? '') }}"
+                                                placeholder="Masukkan Negeri" readonly>
                                         </div>
                                     </div>
                                 </div>
@@ -228,7 +228,7 @@
                                         <div class="col-md mb-3">
                                             <label for="mailing_address" class="form-label">Alamat</label>
                                             <input type="text" class="form-control" id="address" name="address"
-                                                value="{{ old('address', trim(($userDetail->address1 ?? '') . ' ' . ($userDetail->address2 ?? '') . ' ' . ($userDetail->address3 ?? ''))) }}"
+                                                value="{{ old('address', trim(($userDetail->address1 ?? '') . ' ,' . ($userDetail->address2 ?? '') . ' ,' . ($userDetail->address3 ?? ''))) }}"
                                                 placeholder="Masukkan Alamat Anda" readonly>
                                         </div>
                                     </div>
@@ -245,14 +245,14 @@
                                             <label for="secondary_district" class="form-label">Daerah</label>
                                             <input type="text" class="form-control" id="secondary_district"
                                                 name="secondary_district"
-                                                value="{{ old('secondary_district', $userDetail->district_name ?? '') }}"
+                                                value="{{ old('secondary_district', $userDetail->district ?? '') }}"
                                                 placeholder="Masukkan Daerah" readonly>
                                         </div>
                                         <div class="col-md-4 mb-3">
                                             <label for="secondary_state  " class="form-label">Negeri</label>
                                             <input type="text" class="form-control" id="secondary_state  "
                                                 name="secondary_state  "
-                                                value="{{ old('secondary_state  ', $userDetail->state_name?? '') }}"
+                                                value="{{ old('secondary_state  ', $userDetail->state ?? '') }}"
                                                 placeholder="Masukkan Negeri" readonly>
                                         </div>
                                     </div>
@@ -340,13 +340,13 @@
                                         <div class="col-md-4 mb-3">
                                             <label class="form-label">Menerima Pencen</label>
                                             <input type="text" class="form-control"
-                                                value="{{ $fishermanDetail->receive_pension == 1 ? 'YA' : 'TIDAK' }}"
+                                                value="{{ $fishermanDetail->receive_pension == 1 ? 'Ya' : 'Tidak' }}"
                                                 readonly>
                                         </div>
                                         <div class="col-md-4 mb-3">
                                             <label class="form-label">Pencarum KWSP</label>
                                             <input type="text" class="form-control"
-                                                value="{{ $fishermanDetail->epf_contributor == 1 ? 'YA' : 'TIDAK' }}"
+                                                value="{{ $fishermanDetail->epf_contributor == 1 ? 'Ya' : 'Tidak' }}"
                                                 readonly>
                                         </div>
                                         <div class="col-md-4 mb-3">
@@ -360,7 +360,7 @@
                                         <div class="col-md-6 mb-3">
                                             <label class="form-label">Menerima Bantuan Kewangan</label>
                                             <input type="text" class="form-control"
-                                                value="{{ $fishermanDetail->receive_financial_aid == 1 ? 'YA' : 'TIDAK' }}"
+                                                value="{{ $fishermanDetail->receive_financial_aid == 1 ? 'Ya' : 'Tidak' }}"
                                                 readonly>
                                         </div>
                                     </div>
@@ -419,27 +419,27 @@
                                 </div>
                             </div>
 
-                           <div class="tab-pane fade" id="content-tab4" role="tabpanel" aria-labelledby="tab4-link">
+                            <div class="tab-pane fade" id="content-tab4" role="tabpanel" aria-labelledby="tab4-link">
 
                                 <section>
-                                    @if($equipmentGroupLatest)
 
-                                    <div class="mb-3">
+                                     <div class="mb-3">
                                         <h5 class="fw-bold mb-0">Peralatan Menangkap Ikan</h5>
                                         <small class="text-muted">Berikut adalah senarai peralatan yang telah direkodkan
                                             di bawah permohonan terkini anda.</small>
                                         <hr>
                                     </div>
+                                    @if($equipmentGroupLatest)
 
-                                    <table class="table table-borderless">
+
+
+                                    <table class="table ">
                                         <thead class="table-light">
                                             <tr>
                                                 <th style="width: 5%">Bil</th>
                                                 <th class="col-md-7">Nama Peralatan</th>
                                                 <th class="col-md-2">Jenis</th>
                                                 <th class="col-md-1">Kuantiti</th>
-                                                <th class="col-md-1">Paparan</th>
-
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -458,25 +458,19 @@
                                                     <input type="text" class="form-control"
                                                         value="{{ $equipment->quantity ?? '-' }}" readonly>
                                                 </td>
-
-                                                <td>
-                                                    <button href="#" class="btn btn-primary"
-   onclick="window.open('{{ route('baharuKadNelayan.permohonan-09.viewEquipment', ['id' => $equipment->id]) }}', 'popupWindow', 'width=800,height=800,scrollbars=yes'); return false;">
-   <i class="fa fa-search"></i>
-                                                    </button>
-                                                </td>
                                             </tr>
                                             @endforeach
                                         </tbody>
                                     </table>
                                     @else
-                                    <div class="alert alert-info">
+
                                         Tiada data peralatan untuk dipaparkan.
-                                    </div>
+
+
                                     @endif
 
                                 </section>
-
+<br>
                             </div>
 
                             {{-- <div class="tab-pane fade" id="content-tab5" role="tabpanel"
@@ -718,7 +712,7 @@
                                                 <div style="flex-grow: 1;">
                                                     <div class="custom-file">
                                                         <input type="file" class="custom-file-input" id="vessel_picture"
-                                                            name="vessel_picture" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx">
+                                                            name="vessel_picture" accept=".jpg,.jpeg,.png">
                                                         <label class="custom-file-label" for="vessel_picture">
                                                             {{ $vesselDoc['original_name'] ?? 'Pilih Fail' }}
                                                         </label>
@@ -735,7 +729,7 @@
                                             </div>
 
                                             <small class="text-muted">Format dibenarkan: JPG, JPEG, PNG. Saiz maksimum:
-                                                5MB.</small>
+                                                2MB.</small>
                                         </div>
 
                                         <!-- Gambar Enjin -->
@@ -750,7 +744,7 @@
                                                 <div style="flex-grow: 1;">
                                                     <div class="custom-file">
                                                         <input type="file" class="custom-file-input" id="engine_picture"
-                                                            name="engine_picture" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx">
+                                                            name="engine_picture" accept=".jpg,.jpeg,.png">
                                                         <label class="custom-file-label" for="engine_picture">
                                                             {{ $engineDoc['original_name'] ?? 'Pilih Fail' }}
                                                         </label>
@@ -767,7 +761,7 @@
                                             </div>
 
                                             <small class="text-muted">Format dibenarkan: JPG, JPEG, PNG. Saiz maksimum:
-                                                5MB.</small>
+                                                2MB.</small>
                                         </div>
 
                                     </section>
@@ -848,22 +842,25 @@
 
                                         <!-- Right: Navigation Buttons -->
                                         <div class="d-flex justify-content-end mb-2 flex-wrap gap-2">
-                                            <button id="backTabBtn" type="button" class="btn btn-dark" style="width:120px"><i class="fa fa-arrow-left"></i> Kembali</button>
+                                            <button id="backTabBtn" type="button" class="btn btn-light"
+                                                style="width: 120px;">Kembali</button>
 
                                             {{-- <button id="saveBtn2" type="submit" form="store_tab2"
-                                                class="btn btn-primary" style="width: 120px;">Simpan</button>
+                                                class="btn btn-warning" style="width: 120px;">Simpan</button>
                                             <button id="saveBtn3" type="submit" form="store_tab3"
-                                                class="btn btn-primary" style="width: 120px;">Simpan</button>
+                                                class="btn btn-warning" style="width: 120px;">Simpan</button>
                                             <button id="saveBtn4" type="submit" form="store_tab4"
-                                                class="btn btn-primary" style="width: 120px;"><i class="fa fa-save"></i> Simpan</button>
+                                                class="btn btn-warning" style="width: 120px;">Simpan</button>
                                             <button id="saveBtn5" type="submit" form="store_tab5"
-                                                class="btn btn-primary" style="width: 120px;">Simpan</button>
+                                                class="btn btn-warning" style="width: 120px;">Simpan</button>
                                             <button id="saveBtn6" type="submit" form="store_tab6"
-                                                class="btn btn-primary" style="width: 120px;">Simpan</button> --}}
+                                                class="btn btn-warning" style="width: 120px;">Simpan</button> --}}
 
-                                            <button id="nextTabBtn" type="button" class="btn btn-light" style="width:130px">Seterusnya <i class="fa fa-arrow-right"></i></button>
+                                            <button id="nextTabBtn" type="button" class="btn btn-light"
+                                                style="width: 120px;">Seterusnya</button>
 
-                                            <button id="submitBtn" type="button" class="btn btn-success" style="display: none; width: 120px;" ><i class="fa fa-paper-plane"></i> Hantar</button>
+                                            <button id="submitBtn" type="button" class="btn btn-success"
+                                                style="display: none; width: 120px;">Hantar</button>
                                         </div>
                                     </div>
                                 </div>

@@ -22,9 +22,6 @@ use Illuminate\Support\Facades\Auth;
 use Intervention\Image\Colors\Profile;
 use App\Models\ProfileUsers;
 
-use App\Models\LandingDeclaration\LandingDeclaration;
-use App\Models\LandingDeclaration\LandingInfo;
-
 class ProfileVeselController extends Controller
 {
     /**
@@ -35,24 +32,22 @@ class ProfileVeselController extends Controller
     {
         $query = Vessel::query()
             ->leftJoin('pemilikan', 'vessels.no_pendaftaran', '=', 'pemilikan.no_pendaftaran')
-            ->leftJoin('users', 'vessels.user_id', '=', 'users.id')
-            ->select('vessels.*', 'pemilikan.no_ic_atau_syarikat', 'users.is_active', 'users.username');
+            ->select('vessels.*', 'pemilikan.no_ic_atau_syarikat');
 
         $user = Auth::user();
         $profileUsers = ProfileUsers::where('icno', $user->username)->first();
 
-        // Sementara hide dlu
         // Restrict access based on role
-        // if (!$user->is_admin) {
-        //     if ($profileUsers) {
-        //         // Assuming 'managers' is a relationship on the Vessel model
-        //         $query->whereHas('managers', function ($q) use ($profileUsers) {
-        //             $q->where('profile_user_id', $profileUsers->id);
-        //         });
-        //     } else {
-        //         $query->whereRaw('1 = 0');
-        //     }
-        // }
+        if (!$user->is_admin) {
+            if ($profileUsers) {
+                // Assuming 'managers' is a relationship on the Vessel model
+                $query->whereHas('managers', function ($q) use ($profileUsers) {
+                    $q->where('profile_user_id', $profileUsers->id);
+                });
+            } else {
+                $query->whereRaw('1 = 0');
+            }
+        }
 
         $request->validate([
             'no_pendaftaran' => 'nullable|string|max:255',
@@ -71,7 +66,7 @@ class ProfileVeselController extends Controller
 
         // Filter by No. IC/Syarikat
         if ($request->no_ic_syarikat) {
-            $query->where('users.username', 'like', '%' . $request->no_ic_syarikat . '%');
+            $query->where('pemilikan.no_ic_atau_syarikat', 'like', '%' . $request->no_ic_syarikat . '%');
         }
 
         // Filter by Negeri
@@ -111,215 +106,35 @@ class ProfileVeselController extends Controller
      * @param  int  $vesselId The ID of the vessel
      * @return \Illuminate\Http\Response The view of the vessel profile
      */
-    // public function show($vesselId)
-    // {
-    //     $user = Auth::user();
-
-    //     $vessel = Vessel::findOrFail($vesselId);
-
-    //     $am_vessel = AmVessel::where('no_pendaftaran', $vessel->no_pendaftaran)->firstOrFail();
-
-    //     // $kulitList = Kulit::where('no_pendaftaran', $vessel->no_pendaftaran)->get();
-
-    //     $kulitList = Kulit::select('kulit.*', 'muatan.tot_grt')
-    //     ->join('muatan', 'kulit.id', '=', 'muatan.kulit_id')
-    //     ->where('kulit.no_pendaftaran', $vessel->no_pendaftaran)
-    //     ->get();
-
-    //     $lesen = Lesen::where('no_pendaftaran', $vessel->no_pendaftaran)->get();
-
-    //     $enjin = Enjin::where('no_pendaftaran', $vessel->no_pendaftaran)->get();
-
-    //     $peralatan = CmEquipment::where('vessel_id', $vessel->no_pendaftaran)->get();
-
-    //     $pemilikan = Pemilikan::where('no_pendaftaran', $vessel->no_pendaftaran)->get();
-
-    //     $kru_aktif = Kru::where('no_pendaftaran', $vessel->no_pendaftaran)
-    //         ->where('status_kru', 1)
-    //         ->get();
-
-
-    //     $kesalahan = Kesalahan::where('no_pendaftaran', $vessel->no_pendaftaran)->get();
-
-    //     // warganegara: 1 = kru tempatan, 2 = penduduk tetap, 3 = kru asing
-
-    //     $kru_tempatan = Kru::where('no_pendaftaran', $vessel->no_pendaftaran)->where('warganegara', 1)->get();
-
-    //     $penduduk_tetap = Kru::where('no_pendaftaran', $vessel->no_pendaftaran)->where('warganegara', 2)->get();
-
-    //     $kru_asing = Kru::where('no_pendaftaran', $vessel->no_pendaftaran)->where('warganegara', 3)->get();
-
-    //     // $pangkalan = Pangkalan::where('no_pendaftaran', $vessel->no_pendaftaran)->get();
-    //     $pendaftaran_antarabangsa = PendaftaranAntarabangsa::where('vessel_id', $vessel->id)->firstOrFail();
-    //     // $pematuhan = Pematuhan::where('no_pendaftaran', $vessel->no_pendaftaran)->get();
-
-    //     $pangkalan = collect([$vessel->pangkalanUtama, $vessel->pangkalanTambahan])->filter();
-    //     //$pendaftaran_antarabangsa = $vessel->pendaftaranAntarabangsa ? [$vessel->pendaftaranAntarabangsa] : [];
-    //     // $pematuhan = nd_Lpi_Report::all();
-
-    //     $pematuhan = Pematuhan::where('no_pendaftaran', $vessel->no_pendaftaran)->get();
-
-    //     $pendaratan = ListingPendaratan::where('vessel_id', $vessel->id)->get();
-
-    //     $tab = [
-    //         'am_vessel' => [
-    //             'name' => 'Vesel',
-    //             'description' => 'Maklumat Am Vesel'
-    //         ],
-    //         'lesen' => [
-    //             'name' => 'Lesen',
-    //             'description' => 'Maklumat Lesen'
-    //         ],
-    //         'kulit' => [
-    //             'name' => 'Kulit',
-    //             'description' => 'Maklumat Kulit'
-    //         ],
-    //         'enjin' => [
-    //             'name' => 'Enjin',
-    //             'description' => 'Maklumat Enjin'
-    //         ],
-    //         'peralatan' => [
-    //             'name' => 'Peralatan',
-    //             'description' => 'Maklumat Peralatan'
-    //         ]
-    //     ];
-
-    //     // Only show these tabs to admin users
-    //     if (Auth::user()->is_admin) {
-    //         $tab['pemilikan'] = [
-    //             'name' => 'Pemilikan',
-    //             'description' => 'Maklumat Pemilikan'
-    //         ];
-    //         $tab['pematuhan'] = [
-    //             'name' => 'Pematuhan',
-    //             'description' => 'Maklumat Pematuhan'
-    //         ];
-    //         $tab['pendaftaran_antarabangsa'] = [
-    //             'name' => 'Pendaftaran Antarabangsa',
-    //             'description' => 'Maklumat Pendaftaran Antarabangsa'
-    //         ];
-    //     }
-
-    //     // Always visible tabs
-    //     $tab['kru'] = [
-    //         'name' => 'KRU',
-    //         'description' => 'Maklumat KRU'
-    //     ];
-    //     $tab['pangkalan'] = [
-    //         'name' => 'Pangkalan',
-    //         'description' => 'Maklumat Pangkalan'
-    //     ];
-    //     $tab['kesalahan'] = [
-    //         'name' => 'Kesalahan',
-    //         'description' => 'Maklumat Kesalahan'
-    //     ];
-
-    //     $tab['pendaratan'] = [
-    //         'name' => 'Pendaratan',
-    //         'description' => 'Maklumat Pendaratan'
-    //     ];
-
-    //     // Nested Tab
-    //     $tabkru = [
-    //         'kru_tempatan' => [
-    //             'name' => 'Warganegara',
-    //             'description' => 'Senarai Warganegara'
-    //         ],
-    //         'penduduk_tetap' => [
-    //             'name' => 'Pemastautin Tetap',
-    //             'description' => 'Senarai Pemastautin Tetap'
-    //         ],
-    //         'kru_asing' => [
-    //             'name' => 'Bukan Warganegara',
-    //             'description' => 'Senarai Bukan Warganegara '
-    //         ],
-    //         'kru_aktif' => [
-    //             'name' => 'KRU Aktif',
-    //             'description' => 'Senarai KRU Aktif'
-    //         ],
-    //     ];
-
-    //     $tabpematuhan = [
-    //         'vesel' => [
-    //             'name' => 'Vesel',
-    //             'description' => 'Maklumat Am Vesel'
-    //         ],
-    //         'enjin_pematuhan' => [
-    //             'name' => 'Enjin',
-    //             'description' => 'Maklumat Enjin'
-    //         ],
-    //         'peralatan_pelayaran' => [
-    //             'name' => 'Peralatan Pelayaran',
-    //             'description' => 'Maklumat Peralatan Pelayaran'
-    //         ],
-    //         'peralatan_keselamatan' => [
-    //             'name' => 'Peralatan Keselamatan',
-    //             'description' => 'Maklumat Peralatan Keselamatan'
-    //         ],
-    //         'kelengkapan_menangkap_ikan' =>
-    //         [
-    //             'name' => 'Kelengkapan Menangkap Ikan',
-    //             'description' => 'Maklumat Kelengkapan Menangkap Ikan'
-    //         ],
-    //         'dokumen' => [
-    //             'name' => 'Dokumen',
-    //             'description' => 'Maklumat Dokumen'
-    //         ],
-           
-            
-
-    //     ];
-
-    //     $data = compact(
-    //         'user',
-    //         'vessel',
-    //         'tab',
-    //         'tabkru',
-    //         'am_vessel',
-    //         'lesen',
-    //         'kulitList',
-    //         'enjin',
-    //         'peralatan',
-    //         'pemilikan',
-    //         'pematuhan',
-    //         'tabpematuhan',
-    //         'kesalahan',
-    //         'kru_tempatan',
-    //         'penduduk_tetap',
-    //         'kru_asing',
-    //         'kru_aktif',
-    //         'pangkalan',
-    //         'pendaftaran_antarabangsa',
-    //         'pendaratan'
-    //     );
-
-    //     return view('app.profile.veselTabLayout', $data);
-    // }
-
-     public function show($vesselId)
+    public function show($vesselId)
     {
-         $user = Auth::user();
+        $user = Auth::user();
 
-        // $vessel = Vessel::findOrFail($vesselId);
-
-        $vessel =  Vessel::where('vessels.id', $vesselId)
-            ->leftJoin('users', 'vessels.user_id', '=', 'users.id')
-            ->select('vessels.*', 'users.name')->first();
+        $vessel = Vessel::findOrFail($vesselId);
 
         $am_vessel = AmVessel::where('no_pendaftaran', $vessel->no_pendaftaran)->firstOrFail();
-        
+
+        // $kulitList = Kulit::where('no_pendaftaran', $vessel->no_pendaftaran)->get();
+
+        $kulitList = Kulit::select('kulit.*', 'muatan.tot_grt')
+        ->join('muatan', 'kulit.id', '=', 'muatan.kulit_id')
+        ->where('kulit.no_pendaftaran', $vessel->no_pendaftaran)
+        ->get();
 
         $lesen = Lesen::where('no_pendaftaran', $vessel->no_pendaftaran)->get();
-
-        $kulitList = Kulit::where('no_pendaftaran', $vessel->no_pendaftaran)->get();
 
         $enjin = Enjin::where('no_pendaftaran', $vessel->no_pendaftaran)->get();
 
         $peralatan = CmEquipment::where('vessel_id', $vessel->no_pendaftaran)->get();
 
+        $pemilikan = Pemilikan::where('no_pendaftaran', $vessel->no_pendaftaran)->get();
+
         $kru_aktif = Kru::where('no_pendaftaran', $vessel->no_pendaftaran)
             ->where('status_kru', 1)
             ->get();
+
+
+        $kesalahan = Kesalahan::where('no_pendaftaran', $vessel->no_pendaftaran)->get();
 
         // warganegara: 1 = kru tempatan, 2 = penduduk tetap, 3 = kru asing
 
@@ -329,30 +144,17 @@ class ProfileVeselController extends Controller
 
         $kru_asing = Kru::where('no_pendaftaran', $vessel->no_pendaftaran)->where('warganegara', 3)->get();
 
+        // $pangkalan = Pangkalan::where('no_pendaftaran', $vessel->no_pendaftaran)->get();
+        $pendaftaran_antarabangsa = PendaftaranAntarabangsa::where('vessel_id', $vessel->id)->firstOrFail();
+        // $pematuhan = Pematuhan::where('no_pendaftaran', $vessel->no_pendaftaran)->get();
+
         $pangkalan = collect([$vessel->pangkalanUtama, $vessel->pangkalanTambahan])->filter();
-      
-        $pemilikan = Pemilikan::where('no_pendaftaran', $vessel->no_pendaftaran)->get();
+        //$pendaftaran_antarabangsa = $vessel->pendaftaranAntarabangsa ? [$vessel->pendaftaranAntarabangsa] : [];
+        // $pematuhan = nd_Lpi_Report::all();
 
         $pematuhan = Pematuhan::where('no_pendaftaran', $vessel->no_pendaftaran)->get();
 
-        $kesalahan = Kesalahan::where('no_pendaftaran', $vessel->no_pendaftaran)->get();
-
-        // $pendaftaran_antarabangsa = PendaftaranAntarabangsa::where('vessel_id', $vessel->id)->firstOrFail();
-
-        $pendaftaran_antarabangsa = $vessel->pendaftaranAntarabangsa ? [$vessel->pendaftaranAntarabangsa] : [];
-
         $pendaratan = ListingPendaratan::where('vessel_id', $vessel->id)->get();
-
-        // Modul pendaratan
-        $app = LandingDeclaration::where('user_id',$vessel->user_id)->first();
-       if ($app) {
-            $landingInfos = LandingInfo::where('landing_declaration_id', $app->id)
-                ->orderBy('landing_date')
-                ->get();
-        } else {
-            $landingInfos = collect(); // or [] if you prefer plain array
-        }
-
 
         $tab = [
             'am_vessel' => [
@@ -360,10 +162,10 @@ class ProfileVeselController extends Controller
                 'description' => 'Maklumat Am Vesel'
             ],
             'lesen' => [
-            'name' => 'Lesen',
-            'description' => 'Maklumat Lesen'
+                'name' => 'Lesen',
+                'description' => 'Maklumat Lesen'
             ],
-             'kulit' => [
+            'kulit' => [
                 'name' => 'Kulit',
                 'description' => 'Maklumat Kulit'
             ],
@@ -371,31 +173,48 @@ class ProfileVeselController extends Controller
                 'name' => 'Enjin',
                 'description' => 'Maklumat Enjin'
             ],
-             'peralatan' => [
+            'peralatan' => [
                 'name' => 'Peralatan',
                 'description' => 'Maklumat Peralatan'
             ]
-
         ];
+
+        // Only show these tabs to admin users
+        if (Auth::user()->is_admin) {
+            $tab['pemilikan'] = [
+                'name' => 'Pemilikan',
+                'description' => 'Maklumat Pemilikan'
+            ];
+            $tab['pematuhan'] = [
+                'name' => 'Pematuhan',
+                'description' => 'Maklumat Pematuhan'
+            ];
+            $tab['pendaftaran_antarabangsa'] = [
+                'name' => 'Pendaftaran Antarabangsa',
+                'description' => 'Maklumat Pendaftaran Antarabangsa'
+            ];
+        }
 
         // Always visible tabs
         $tab['kru'] = [
             'name' => 'KRU',
             'description' => 'Maklumat KRU'
         ];
-         
+        $tab['pangkalan'] = [
+            'name' => 'Pangkalan',
+            'description' => 'Maklumat Pangkalan'
+        ];
         $tab['kesalahan'] = [
             'name' => 'Kesalahan',
             'description' => 'Maklumat Kesalahan'
         ];
 
-         $tab['pendaratan'] = [
+        $tab['pendaratan'] = [
             'name' => 'Pendaratan',
             'description' => 'Maklumat Pendaratan'
         ];
 
-
-             // Nested Tab
+        // Nested Tab
         $tabkru = [
             'kru_tempatan' => [
                 'name' => 'Warganegara',
@@ -414,29 +233,8 @@ class ProfileVeselController extends Controller
                 'description' => 'Senarai KRU Aktif'
             ],
         ];
-         $tab['pangkalan'] = [
-            'name' => 'Pangkalan',
-            'description' => 'Maklumat Pangkalan'
-        ];
 
-
-         // Only show these tabs to admin users
-        if (Auth::user()->is_admin) {
-            $tab['pemilikan'] = [
-                'name' => 'Pemilikan',
-                'description' => 'Maklumat Pemilikan'
-            ];
-            $tab['pematuhan'] = [
-                'name' => 'Pematuhan',
-                'description' => 'Maklumat Pematuhan'
-            ];
-            $tab['pendaftaran_antarabangsa'] = [
-                'name' => 'Pendaftaran Antarabangsa',
-                'description' => 'Maklumat Pendaftaran Antarabangsa'
-            ];
-        }
-
-         $tabpematuhan = [
+        $tabpematuhan = [
             'vesel' => [
                 'name' => 'Vesel',
                 'description' => 'Maklumat Am Vesel'
@@ -462,39 +260,36 @@ class ProfileVeselController extends Controller
                 'name' => 'Dokumen',
                 'description' => 'Maklumat Dokumen'
             ],
- 
- ];
+           
+            
+
+        ];
 
         $data = compact(
-           
+            'user',
             'vessel',
+            'tab',
+            'tabkru',
             'am_vessel',
             'lesen',
             'kulitList',
-            'tab',
-            'tabkru',
-            'user',
             'enjin',
             'peralatan',
+            'pemilikan',
+            'pematuhan',
+            'tabpematuhan',
+            'kesalahan',
             'kru_tempatan',
             'penduduk_tetap',
             'kru_asing',
             'kru_aktif',
             'pangkalan',
-            'pemilikan',
-            'pematuhan',
-            'kesalahan',
             'pendaftaran_antarabangsa',
-            'pendaratan',
-            'app',
-            'landingInfos'
-
-           
+            'pendaratan'
         );
 
         return view('app.profile.veselTabLayout', $data);
     }
-
     public function kulitTable($vesselId, $kulitId)
     {
         $user = Auth::user();
@@ -564,8 +359,6 @@ class ProfileVeselController extends Controller
         $user = Auth::user();
         // Fetch the enjin record by ID
         $enjin = Enjin::findOrFail($enjinId);
-         
-
 
         if (!$enjin) {
             return response()->json(['error' => 'Data not found'], 404);

@@ -34,46 +34,38 @@
                                     <table class="table mb-0 table-centered table-hover">
                                         <thead class="table-light">
                                             <tr>
+                                                <th><b>Tarikh Permohonan</b></th>
                                                 <th><b>No. Rujukan</b></th>
-                                                <th><b>No. Vesel</b></th>
-                                                <th><b>Zon</b></th>
-                                                <th>
-                                                    <div><b>Nama</b></div>
-                                                    <div><b>Permohonan</b></div>
-                                                </th>
-                                                <th>
-                                                    <div><b>Tarikh</b></div>
-                                                    <div><b>Permohonan</b></div>
-                                                </th>
+                                                <th><b>Pemohon</b></th>
+                                                <th><b>Vesel</b></th>
+                                                <th><b>Pejabat Perikanan Daerah</b></th>
                                                 <th><b>Status</b></th>
-                                                <th><b>Tindakan</b></th>
+                                                <th></th>
                                             </tr>
                                         </thead>
                                         @if (!empty($applications) && !$applications->isEmpty())
                                             <tbody>
                                                 @foreach ($applications as $a)
-                                                    @php
-                                                        $vessel = $a->vessel_id != null ? App\Models\Vessel::withTrashed()->find($a->vessel_id) : null;
-                                                    @endphp
-                                                    <tr>
-                                                        <td>{{ $a->reference_number != null ? $a->reference_number : '-Tiada-' }}</td>
-                                                        <td>{{ $vessel != null ? $vessel->no_pendaftaran : '' }}</td>
-                                                        <td>{{ $vessel != null ? $vessel->zon : '' }}</td>
-                                                        <td>{{ $a->kru_application_type_id != null ? App\Models\Kru\KruApplicationType::find($a->kru_application_type_id)->name : '' }}</td>
-                                                        <td>{{ $a->submitted_at->format('d/m/Y h:i:s A') }}</td>
-                                                        <td>{{ Helper::getCodeMasterNameById($a->kru_application_status_id) }}</td>
-                                                        <td style="text-align: center;">
-                                                            <a class="btn btn-sm btn-primary" href="{{ route('pembaharuankadpendaftarannelayan.cetakankad.show', $a->id) }}">
-                                                                <i class="fas fa-search"></i>
-                                                            </a>
-                                                        </td>
-                                                    </tr>
+                                                <tr>
+                                                    <td>{{ $a->submitted_at->format('d/m/Y h:i:s A') }}</td>
+                                                    <td>{{ $a->reference_number != null ? $a->reference_number : '-Tiada-' }}</td>
+                                                    <td>{{ $a->name }}</td>
+                                                    <td>{{ $a->vessel_id != null ? App\Models\Vessel::withTrashed()->find($a->vessel_id)->no_pendaftaran : '' }}</td>
+                                                    <!-- <td>{{ App\Models\Kru\KruApplicationKru::where('kru_application_id',$a->id)->pluck('name')->implode(', ') }}</td> -->
+                                                    <td>{{ $a->entity_id != null ? strtoupper(Helper::getEntityNameById($a->entity_id)) : '' }}</td>
+                                                    <td>{{ Helper::getCodeMasterNameById($a->kru_application_status_id) }}</td>
+                                                    <td>
+                                                        <a class="btn btn-sm btn-primary" href="{{ route('pembaharuankadpendaftarannelayan.cetakankad.show', $a->id) }}">
+                                                            <i class="fas fa-search"></i>
+                                                        </a>
+                                                    </td>
+                                                </tr>
                                                 @endforeach
                                             </tbody>
                                         @else
                                             <tbody>
                                                 <tr>
-                                                    <td colspan="7">{{ __('app.no_record_found') }}</td>
+                                                    <td colspan="8">{{ __('app.no_record_found') }}</td>
                                                 </tr>
                                             </tbody>
                                         @endif
@@ -111,6 +103,12 @@
 
 @push('scripts')
 <script type="text/javascript">
+
+        $(document).on('input', "input[type=text]", function () {
+            $(this).val(function (_, val) {
+                return val.toUpperCase();
+            });
+        });
         
         var msg = '{{Session::get('alert')}}';
         var exist = '{{Session::has('alert')}}';

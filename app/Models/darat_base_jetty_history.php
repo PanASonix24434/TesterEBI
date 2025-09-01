@@ -2,8 +2,6 @@
 
 namespace App\Models;
 
-use App\Models\NelayanDarat\Jetty;
-use App\Models\NelayanDarat\River;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -19,12 +17,11 @@ class darat_base_jetty_history extends Model
     protected $keyType = 'string';
 
     protected $fillable = [
-        'jetty_base_id',
         'jetty_id',
-        'user_id',
-        'state_id',
-        'district_id',
-        'river_id',
+        'jetty_name',
+        'state',
+        'district',
+        'river',
         'is_active',
         'created_by',
         'updated_by',
@@ -42,14 +39,9 @@ class darat_base_jetty_history extends Model
         });
     }
 
-    public function jettyBase()
+    public function jetty()
     {
-        return $this->belongsTo(darat_base_jetties::class, 'jetty_base_id');
-    }
-
-      public function jetty()
-    {
-        return $this->belongsTo(Jetty::class, 'jetty_id');
+        return $this->belongsTo(darat_base_jetties::class, 'jetty_id');
     }
 
     public function creator()
@@ -65,42 +57,5 @@ class darat_base_jetty_history extends Model
     public function deleter()
     {
         return $this->belongsTo(User::class, 'deleted_by');
-    }
-
-    public function state()
-    {
-        return $this->belongsTo(CodeMaster::class, 'state_id', 'id');
-    }
-
-    public function district()
-    {
-        return $this->belongsTo(CodeMaster::class, 'district_id', 'id');
-    }
-
-    public function river()
-    {
-        return $this->belongsTo(River::class, 'river_id', 'id');
-    }
-
-    protected $appends = ['state_name', 'district_name', 'jetty_name', 'river_name'];
-
-    public function getStateNameAttribute()
-    {
-        return $this->state?->name ?? '-';
-    }
-
-    public function getDistrictNameAttribute()
-    {
-        return $this->district?->name ?? '-';
-    }
-
-    public function getJettyNameAttribute()
-    {
-        return $this->jetty?->name ?? '-';
-    }
-
-    public function getRiverNameAttribute()
-    {
-        return $this->river?->name ?? '-';
     }
 }

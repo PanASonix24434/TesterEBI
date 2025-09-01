@@ -128,8 +128,7 @@
 							</div>
 
                             <div class="mb-6 text-center" style="margin-top:-20px;">
-                              
-                                <a href="{{ route('sso') }}"><img src="{{ asset('images/icon_mydid.png') }}" alt="MyDID" height="10%" width="40%"></a>
+                                <img src="{{ asset('images/icon_mydid.png') }}" alt="MyDID" height="10%" width="40%">
 							</div><br/>
 
                             <div style="display: flex; align-items: center; text-align: center; margin-top: -8%; margin-bottom: 2%;">
@@ -208,7 +207,7 @@
                                     <input style="margin-top:-10px;" id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="current-password" placeholder="">
                                     <div class="input-group-append" style="margin-top:-10px;">                           
                                         <div class="input-group-text">
-                                            <i  class="far bi-eye-slash" id="togglePassword" style="cursor: pointer;"></i>
+                                            <i  class="bi bi-eye-slash" id="togglePassword" style="cursor: pointer;"></i>
                                         </div>
                                     </div>
                                 </div>

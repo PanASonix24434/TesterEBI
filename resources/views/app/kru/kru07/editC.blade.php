@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @push('styles')
+    <link rel="stylesheet" href="{{ asset('plugins/jstree/dist/themes/default/style.min.css') }}">
 @endpush
 
 @section('content')
@@ -77,12 +78,9 @@
                                                                 <!-- <th>Tarikh Lahir</th>
                                                                 <th>Jantina</th> -->
                                                                 <th>Nombor Pasport</th>
-                                                                <th>
-                                                                    <div>Tarikh Tamat</div>
-                                                                    <div>Pasport</div>
-                                                                </th>
+                                                                <th>Tarikh Tamat Pasport</th>
                                                                 <th>Jawatan</th>
-                                                                <!-- <th>Status Keberadaan Kru</th> -->
+                                                                <th>Status Keberadaan Kru</th>
                                                                 <th>Tarikh Tamat PLKS</th>
                                                                 <th>Tindakan</th>
                                                                 </tr>
@@ -101,7 +99,7 @@
                                                                         <td>{{$foreignKru->passport_number}}</td>
                                                                         <td>{{$foreignKru->passport_end_date->format('d/m/Y')}}</td>
                                                                         <td>{{$foreignKru->foreign_kru_position_id != null ? Helper::getCodeMasterNameById($foreignKru->foreign_kru_position_id) : ''}}</td>
-                                                                        <!-- <td>{{--$foreignKru->crew_whereabout--}}</td> -->
+                                                                        <td>{{$foreignKru->crew_whereabout}}</td>
                                                                         <td>{{optional($foreignKru->plks_end_date)->format('d/m/Y')}}</td>
                                                                         <td style="text-align: center; vertical-align: middle;">
                                                                             <div class="custom-control custom-checkbox">
@@ -117,12 +115,9 @@
                                                             </tbody>
                                                             </table>
                                                         </div>
-                                                    </div>
-                                                    <br/>
-                                                    <div class="row">
-                                                        <div class="col-12 text-center">
-                                                            <a href="{{ route('pembaharuanpenggunaankrubukanwarganegara.permohonan.editB',$id) }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
-                                                            <button type="submit" class="btn btn-primary btn-sm" onclick="return confirm($('<span>Simpan Maklumat Permohonan?</span>').text())">
+                                                        <div class="col-lg-12 text-lg-center mt-3 mt-lg-0">
+                                                            <a href="{{ route('pembaharuanpenggunaankrubukanwarganegara.permohonan.editB',$id) }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                                            <button type="submit" class="btn btn-secondary btn-sm" onclick="return confirm($('<span>Simpan Maklumat Permohonan?</span>').text())">
                                                                 <i class="fas fa-save"></i> Simpan & Seterusnya
                                                             </button>
                                                         </div>
@@ -154,5 +149,13 @@
         if(exist){
             alert(msg);
         }
+
+        //Peranan tidak dipilih
+        var msg2 = '{{Session::get('alert2')}}';
+        var exist2 = '{{Session::has('alert2')}}';
+        if(exist2){
+            alert(msg2);
+        }
+
     </script>
 @endpush

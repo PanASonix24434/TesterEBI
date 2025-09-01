@@ -1,8 +1,6 @@
 <?php
 
 namespace App\Http\Controllers\SubsistenceAllowancePayment;
-
-use App\Exports\Esh\EshndExport;
 use Illuminate\Http\Request;
 use App\Models\SubsistenceAllowance\SubsistenceListQuota;
 use App\Models\SubsistenceAllowance\SubApplication;
@@ -22,7 +20,7 @@ use Carbon\Carbon;
 use Exception;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Maatwebsite\Excel\Facades\Excel;
+
 
 class SubPayGenerateAllocationController extends Controller
 {
@@ -38,7 +36,7 @@ class SubPayGenerateAllocationController extends Controller
         $lists = SubPaymentHq::whereIn('status', ['Dihantar','Dilulus PBKP'])->sortable();
 
         return view('app.subsistence_allowance_payment.generateallocation.index',  [
-            'lists' => $request->has('sort') ? $lists->paginate(10) : $lists->orderBy('created_at','desc')->paginate(10),
+            'lists' => $request->has('sort') ? $lists->paginate(10) : $lists->orderBy('created_at')->paginate(10),
             'entity_id' => $entity_id,
         ]);
     }
@@ -87,7 +85,7 @@ class SubPayGenerateAllocationController extends Controller
     //     $applications = SubApplication::orderBy('created_at', 'asc')
     //     ->where('batch_id', $id)->get();
 
-
+        
     //     $list = SubsistenceListQuota::findOrFail($id);
     //     $list->update(['status' => 'Dicetak']);
 
@@ -95,7 +93,7 @@ class SubPayGenerateAllocationController extends Controller
     //     $pdf = PDF::loadView('app.subsistence_allowance_payment.generateallocation.applistnamepdf',  compact('applications'));
     //     $pdf->setPaper('A4', 'landscape');
     //     $pdf->getDomPDF()->set_option('enable_php', true);
-
+        
 
     //     // View on page
     //     return $pdf->stream('senarai_permohonan.pdf');
@@ -107,34 +105,34 @@ class SubPayGenerateAllocationController extends Controller
     //     if (!$request->has('application_id')) {
     //         return back()->with('error', 'Application ID missing!');
     //     }
-
+    
     //     // Find the application
     //     $payee = SubPaymentPayee::find($request->application_id);
-
+    
     //     // Get batch details
     //     // $appq = SubsistenceListQuota::findOrFail($application->batch_id);
-
+    
     //     // Get all applications under the same batch
     //     // $applications = SubApplication::where('batch_id', $application->batch_id)
     //     //     ->orderBy('created_at', 'asc')
     //     //     ->get();
 
-
-
+           
+    
     //     // Count already approved applications
     //     // $approvedCount = $applications->where('status_quota', 'layak diluluskan')->count();
 
     //     if ($request->status == 'sokong') {
     //         $payee->decision_district = 'Sokong';
-    //     }
+    //     } 
     //     elseif ($request->status == 'tidak sokong') {
     //         $payee->decision_district = 'Tidak Sokong';
     //     }
     //     $payee->save();
-
+    
     //     return back()->with('success', 'Status berjaya dikemaskini!');
     // }
-
+    
     /**
      * Display the specified resource.
      *
@@ -153,7 +151,7 @@ class SubPayGenerateAllocationController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function edit(Request $request, $id)
-    {
+    {   
         $applications = SubPaymentHq::find($id);
         $stateIds = SubPaymentState::where('subsistence_payment_hq_id',$id)->pluck('id')->toArray();
         $districtIds = SubPayment::whereIn('subsistence_payment_states_id',$stateIds)->pluck('id')->toArray();
@@ -161,29 +159,19 @@ class SubPayGenerateAllocationController extends Controller
 
         return view('app.subsistence_allowance_payment.generateallocation.edit', [
             'application' => $applications,
-            'payees' => $request->has('sort') ? $payees->paginate(10) : $payees->orderBy('created_at')->paginate(10),
+            'payees' => $request->has('sort') ? $payees->paginate(10) : $payees->orderBy('created_at')->paginate(10), 
             'id' => $id
         ]);
     }
 
     /**
-     * Export users to excel.
+     * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
      */
-    public function exportExcelESHND(Request $request, $id )
-    {
-        $applications = SubPaymentHq::find($id);
-        $primaryDebitAccount = '1007381000015600';
-        // $stateIds = SubPaymentState::where('subsistence_payment_hq_id',$applications->id)->pluck('id')->toArray();
-        // $districtIds = SubPayment::whereIn('subsistence_payment_states_id',$stateIds)->pluck('id')->toArray();
-        // $payees = SubPaymentPayee::whereIn('subsistence_payment_id', $districtIds)->get();
+    
 
-        // $user = User::find($userId);
-
-        $auditLog = new AuditLog();
-        $auditLog->log('SubPayGenerateAllocationController', 'exportExcelESHND', json_encode(['file_type' => 'Excel']));
-
-        return Excel::download(new EshndExport($id,$primaryDebitAccount), 'eshnd_'.$applications->year.'_'.$applications->month.'_'.Carbon::now()->format('YmdHis').'.xlsx');
-    }
+   
 }

@@ -98,11 +98,10 @@ class CrewVesselController extends Controller
         try{
             if($type == 'Tempatan' || $type == 'Pemastautin'){
                 $nelayan = NelayanMarin::find($id);
-                $kru = KruApplicationKru::find($nelayan->kru_application_kru_id);
-                // dd($nelayan->kru_application_kru_id);
-                $docs = KruDocument::where('kru_application_kru_id',$kru->id)->get();
-                $profilePic = KruDocument::where('kru_application_kru_id',$kru->id)->where('description',KruDocument::DOC_PIC)->first();
-                // dd($profilePic);
+                // $kru = KruApplicationKru::where('kru_application_id',$nelayan)->first();
+        
+                // $docs = KruDocument::where('kru_application_kru_id',$kru->id)->get();
+                
                 // $statusDilulusId = $helper->getCodeMasterIdByTypeName('kru_application_status','DILULUS');
                 // $statusRejectedId = $helper->getCodeMasterIdByTypeName('kru_application_status','DITOLAK');
                 // $statusIncompleteId = $helper->getCodeMasterIdByTypeName('kru_application_status','TIDAK LENGKAP');
@@ -114,9 +113,8 @@ class CrewVesselController extends Controller
                     'id' => $id,
                     'nelayan' => $nelayan,
                     // 'app' => $app,
-                    'kru' => $kru,
-                    'docs' => $docs,
-                    'profilePic' => $profilePic,
+                    // 'kru' => $kru,
+                    'docs' => collect(),
 
                     // 'statusDilulusId' => $statusDilulusId,
                     // 'statusRejectedId' => $statusRejectedId,

@@ -179,12 +179,8 @@ class AdminController extends Controller
                 ->with('sa_error', 'Ralat berlaku. Sila cuba semula.');
         }
 
-        //return redirect()->route('profile.inheritance.admin.edit', auth()->user()->profilePentadbirHartas()->first()?->id)
-            //->with('sa_success', 'Maklumat dihantar untuk pengesahan.');
-
-        session()->flash('custom_alert', 'Profil berjaya dikemaskini. Pengesahan profil anda akan diproses oleh pihak Ibu Pejabat. Anda akan menerima emel makluman selepas proses pengesahan selesai. Hanya profil yang telah disahkan sahaja boleh menggunakan keseluruhan fungsi sistem.');
-        return redirect()->route('dashboard');
-            
+        return redirect()->route('profile.inheritance.admin.edit', auth()->user()->profilePentadbirHartas()->first()?->id)
+            ->with('sa_success', 'Maklumat dihantar untuk pengesahan.');
     }
 
     /**
@@ -204,17 +200,13 @@ class AdminController extends Controller
 
         abort_unless($profile, 404);
 
-       if ($profile->isVerified()) {
-            session()->flash('modal_source', 'verified');
+        if ($profile->isVerified()) {
+            session()->flash('warning', 'Anda hanya boleh mengemaskini Alamat Semasa, No. Telefon Bimbit, dan Emel sahaja.');
         } elseif ($profile->isUnverified()) {
-            $remarks = $profile->approvals()->latest()->first()->remarks ?? 'Tiada ulasan.';
-            session()->flash('modal_source', 'unverified');
-            session()->flash('modal_remarks', $remarks);
+            session()->flash('danger', $profile->approvals()->latest()->first()->remarks);
         }
 
-
-
-        // Senarai pemilik vesel
+        // Get owners and vessels (same as create)
         $vessel_owners = User::whereHas('vessels', function ($q) {
                 $q->where('is_active', true);
             })
@@ -223,22 +215,15 @@ class AdminController extends Controller
             ->orderBy('name')
             ->get();
 
-        // Senarai vesel aktif
         $vessels = Vessel::where('is_active', true)
             ->whereNotNull('vessel_no')
             ->orderBy('vessel_no')
             ->get();
 
-        // Pecahkan vessel_id kepada array
-        $selectedVesselIds = $profile->vessel_id
-            ? array_map('strval', array_filter(array_map('trim', explode(',', $profile->vessel_id))))
-            : [];
-
         return view('app.inheritance.admin.edit', [
             'profile' => $profile,
             'vessel_owners' => $vessel_owners,
             'vessels' => $vessels,
-            'selectedVesselIds' => $selectedVesselIds,
         ]);
     }
 
@@ -247,118 +232,120 @@ class AdminController extends Controller
      * Update the specified resource in storage.
      */
     public function update(Request $request, string $id)
-{
-
-	//dd('Test Update');
-    $profile = ProfilePentadbirHarta::findOrFail($id);
-
-    $isVerified = $profile->isVerified();
-    $isUnverified = $profile->isUnverified();
-
-   //dd('Verified : '. $isVerified);
-
-    /*$rules = [
-        'address' => 'nullable|string',
-        'phone' => 'required|string',
-        'email' => 'required|email|max:255',
-    ];
-
-    if ($isUnverified) {
-        $rules = array_merge($rules, [
+    {
+        $this->validate($request, [
             'name' => 'required|string|max:255',
             'icno' => 'required|string|max:12',
+            'address' => 'nullable|string',
+            'phone' => 'required|string',
+            'email' => 'required|email|max:255',
             'vessel_owner' => 'nullable',
             'user_status' => 'required',
-            'vessel' => 'required|array',
+            'vessel' => 'required',
             'relationship' => 'required',
+        ], [], [
+            'name' => 'Nama Individu',
+            'icno' => 'No. Kad Pengenalan',
+            'address' => 'Alamat Semasa',
+            'phone' => 'No. Telefon Bimbit',
+            'email' => 'Alamat Emel',
+            'vessel_owner' => 'Pemilik Vesel',
+            'user_status' => 'Status Pengguna',
+            'vessel' => 'Vesel Yang Terlibat',
+            'relationship' => 'Hubungan Bersama Pemilik Vesel',
         ]);
-    }
 
-    $this->validate($request, $rules);*/
+        DB::beginTransaction();
 
-	//dd('Lepas Validate');
+        try {
+            $profile = ProfilePentadbirHarta::find($id);
 
-    DB::beginTransaction();
+             $vesselIds = $request->vessel; // this is assumed to be an array of UUIDs
 
-    try {
-        if ($isUnverified) {
-            // Step: Get vesel ID & No Pendaftaran
-            $vesselIds = $request->vessel;
+            // Step 1: Retrieve no_pendaftaran values from vessels table
             $noVeselList = \App\Models\Vessel::whereIn('id', $vesselIds)->pluck('no_pendaftaran')->toArray();
+
+            // Step 2: Convert to comma-separated string
             $noVeselString = implode(',', $noVeselList);
 
-            $profile->user_id = auth()->id();
-            $profile->name = $request->name;
-            $profile->icno = $request->icno;
-            $profile->vessel_owner_id = $request->vessel_owner;
-            $profile->pemilik_vesel = \App\Models\User::find($request->vessel_owner)?->name;
-            $profile->status_pengguna = $request->user_status;
-            $profile->hubungan = $request->relationship;
-            $profile->vessel_id = implode(',', $vesselIds);
-            $profile->no_vesel = $noVeselString;
-            $profile->status = ProfilePentadbirHarta::STATUS_SUBMITTED;
+            if (!empty($request->action) && strcasecmp($request->action, 'submit') === 0) {
+                $profile->user_id = auth()->id();
+                $profile->name = $request->name;
+                $profile->icno = $request->icno;
+                $profile->address = $request->address;
+                $profile->phone = '60'.(int) $request->phone;
+                $profile->email = $request->email;
+                $profile->vessel_owner_id = $request->vessel_owner;
+                $profile->status_pengguna = $request->user_status;
+                $profile->hubungan = $request->relationship;
+                $profile->vessel_id = implode(',', $vesselIds); // Store IDs as comma-separated
+                $profile->no_vesel = $noVeselString; // Store corresponding no_pendaftaran
+                $profile->status = ProfilePentadbirHarta::STATUS_SUBMITTED;
 
-            // Vesel attach semula
-            $profile->vessels()->sync($vesselIds);
-        }
-
-        // Ni boleh kemaskini walaupun verified
-        $profile->address = $request->address;
-        $profile->phone = '60' . (int) $request->phone;
-        $profile->email = $request->email;
-
-        // Upload dokumen hanya jika belum verified
-        if ($isUnverified) {
-            foreach (['doc1', 'doc2', 'doc3', 'doc4'] as $i => $doc) {
-                if ($request->hasFile($doc)) {
-                    $file = $request->file($doc);
+                if ($request->hasFile('doc1')) {
+                    $file = $request->file('doc1');
                     $file_name = $file->getClientOriginalName();
-                    $path = $file->storeAs("user/inheritance/{$profile->id}/{$doc}", $file_name, 'public');
-
-                    if ($doc === 'doc1') {
-                        $profile->surat_pelantikan_pentadbir = $path;
-                        $profile->dokumen_sokongan_1 = $path;
-                    } elseif ($doc === 'doc2') {
-                        $profile->dokumen_sokongan_2 = $path;
-                    } elseif ($doc === 'doc3') {
-                        $profile->dokumen_sokongan_3 = $path;
-                    } elseif ($doc === 'doc4') {
-                        $profile->dokumen_sokongan_4 = $path;
-                    }
+                    $path = $file->storeAs('user/inheritance/'.$profile->id.'/doc1', $file_name, 'public');
+                    $profile->surat_pelantikan_pentadbir = $path;
+                    $profile->dokumen_sokongan_1 = $path;
                 }
+
+                if ($request->hasFile('doc2')) {
+                    $file = $request->file('doc2');
+                    $file_name = $file->getClientOriginalName();
+                    $path = $file->storeAs('user/inheritance/'.$profile->id.'/doc2', $file_name, 'public');
+                    $profile->dokumen_sokongan_2 = $path;
+                }
+
+                if ($request->hasFile('doc3')) {
+                    $file = $request->file('doc3');
+                    $file_name = $file->getClientOriginalName();
+                    $path = $file->storeAs('user/inheritance/'.$profile->id.'/doc3', $file_name, 'public');
+                    $profile->dokumen_sokongan_3 = $path;
+                }
+
+                if ($request->hasFile('doc4')) {
+                    $file = $request->file('doc4');
+                    $file_name = $file->getClientOriginalName();
+                    $path = $file->storeAs('user/inheritance/'.$profile->id.'/doc4', $file_name, 'public');
+                    $profile->dokumen_sokongan_4 = $path;
+                }
+            } else if (!empty($request->action) && strcasecmp($request->action, 'update') === 0) {
+                $profile->address = $request->address;
+                $profile->phone = '60'.(int) $request->phone;
+                $profile->email = $request->email;
             }
 
-            // Rekod approval
-            $approval = new Approval;
-            $approval->object_type = 'profile_pentadbir_harta';
-            $approval->object_id = $profile->id;
-            $approval->action_by_type = 'user';
-            $approval->action_by_id = auth()->id();
-            $approval->action = 'submitted';
-            $approval->save();
+            $profile->updated_by = auth()->id();
+            $profile->save();
+            $profile->vessels()->attach($request->vessel);
+
+            if (!empty($request->action) && strcasecmp($request->action, 'submit') === 0) {
+                $approval = new Approval;
+                $approval->object_type = 'profile_pentadbir_harta';
+                $approval->object_id = $profile->id;
+                $approval->action_by_type = 'user';
+                $approval->action_by_id = auth()->id();
+                $approval->action = 'submitted';
+                $approval->save();
+            }
+
+            DB::commit();
+        } catch (Exception $e) {
+            DB::rollBack();
+            return redirect()->back()
+                ->withInput()
+                ->with('sa_error', 'Ralat berlaku. Sila cuba semula.');
         }
 
-        $profile->updated_by = auth()->id();
-        $profile->save();
-
-        DB::commit();
-
-        if ($isUnverified) {
-            session()->flash('custom_alert', 'Profil berjaya dikemaskini. Pengesahan profil anda akan diproses oleh pihak Ibu Pejabat. Anda akan menerima emel makluman selepas proses pengesahan selesai. Hanya profil yang telah disahkan sahaja boleh menggunakan keseluruhan fungsi sistem.');
-            return redirect()->route('dashboard');
-        } else {
-            return redirect()->back()->with('sa_success', 'Maklumat dikemaskini.');
+        if (!empty($request->action) && strcasecmp($request->action, 'submit') === 0) {
+            session()->flash('sa_success', 'Maklumat dihantar semula untuk pengesahan.');
+        } else if (!empty($request->action) && strcasecmp($request->action, 'update') === 0) {
+            session()->flash('sa_success', 'Maklumat dikemaskini.');
         }
 
-
-    } catch (\Exception $e) {
-        DB::rollBack();
-        return redirect()->back()
-            ->withInput()
-            ->with('sa_error', 'Ralat berlaku. Sila cuba semula.');
+        return redirect()->back();
     }
-}
-
 
     /**
      * Remove the specified resource from storage.

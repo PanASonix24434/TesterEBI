@@ -69,7 +69,7 @@
                                     <div class="col-sm-12">
                                         <div class="form-group">
                                             <label>Sebab Tidak Lengkap</label>
-                                            <textarea class="form-control" rows="4" style="background-color: yellow;" disabled>{{ $incompleteLog->remark }}</textarea>
+                                            <textarea class="form-control" rows="4" disabled>{{ $incompleteLog->remark }}</textarea>
                                         </div>
                                     </div>
                                 @endif
@@ -77,7 +77,7 @@
                                     <div class="col-sm-12">
                                         <div class="form-group">
                                             <label>Sebab Tidak Lengkap</label>
-                                            <textarea class="form-control" rows="4" style="background-color: salmon;" disabled>{{ $rejectedLog->remark }}</textarea>
+                                            <textarea class="form-control" rows="4" disabled>{{ $rejectedLog->remark }}</textarea>
                                         </div>
                                     </div>
                                 @endif

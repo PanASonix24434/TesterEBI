@@ -32,10 +32,7 @@ class CodeMaster extends Model
      * @var array
      */
     protected $fillable = [
-        'type',
-        'code',
-        'name',
-        'order',
+        'type', 'code', 'name', 'order',
     ];
 
     /**
@@ -62,10 +59,7 @@ class CodeMaster extends Model
      * @var array
      */
     public $sortable = [
-        'type',
-        'code',
-        'name',
-        'name_ms',
+        'type', 'code', 'name', 'name_ms',
     ];
 
     /**
@@ -78,7 +72,8 @@ class CodeMaster extends Model
     {
         if ($direction == 'asc') {
             return $query->orderBy('is_active', 'DESC')->select('code_masters.*');
-        } else {
+        }
+        else {
             return $query->orderBy('is_active', 'ASC')->select('code_masters.*');
         }
     }
@@ -103,29 +98,6 @@ class CodeMaster extends Model
     public static function getCodeMasterIdByTypeName($type, $name)
     {
         return !empty(CodeMaster::where('type', $type)->where('name', $name)->first()) ? CodeMaster::where('type', $type)->where('name', $name)->first()->id : '';
-    }
-
-    /**
-     * New method added for your scope filtering.
-     * Get IDs of CodeMaster entries filtered by type and one or more codes.
-     * 
-     * @param string $type The type field to filter by.
-     * @param string|array|null $codes One code or array of codes to filter by. If null, returns all IDs for type.
-     * @return array IDs matching the criteria.
-     */
-    public static function getCodeMasterIdByTypeCode(string $type, $codes = null)
-    {
-        $query = self::where('type', $type);
-
-        if ($codes !== null) {
-            if (is_array($codes)) {
-                $query->whereIn('code', $codes);
-            } else {
-                $query->where('code', $codes);
-            }
-        }
-
-        return $query->pluck('id')->toArray();
     }
 
     public static function seed($type, $code, $name, $name_ms, $order = null, $parent = null, $parent_name = null)
@@ -155,16 +127,58 @@ class CodeMaster extends Model
         }
     }
 
-    public static function seedExists($type, $name, $code = null, $parent_id = null)
-    {
-        return false;
-    }
+   
+public static function seedExists($type, $name, $code = null, $parent_id = null)
+{
+    return false;
+}
 
-    // Relations and other methods
 
-    /**
-     * The application premises that belong to the premise details.
-     */
+    // public static function seedExists($type, $name, $code = null, $parent_id = null)
+    // {
+    //     $code_master = CodeMaster::where('type', $type);
+
+    //     if (!empty($code)) {
+    //         $code_master->where(function ($query) use ($name, $code) {
+    //                 $query->where('name', $name)
+    //                     ->orWhere('code', $code);
+    //             });
+    //     }
+    //     else {
+    //         $code_master->where('name', $name);
+    //     }
+
+    //     if (!empty($parent_id)) {
+    //         $code_master->where('parent_id', $parent_id);
+    //     }
+
+    //     return $code_master->get()->count() >= 1 ? true : false;
+    // }
+
+//     public static function seedExists($type, $name, $code = null, $parent_id = null)
+// {
+//     $code_master = CodeMaster::where('type', $type);
+
+//     if (!empty($code)) {
+//         // Check for exact match: same type, same name, and same code
+//         $code_master->where('name', $name)->where('code', $code);
+//     } else {
+//         // Only check by name if code is not provided
+//         $code_master->where('name', $name);
+//     }
+
+//     if (!empty($parent_id)) {
+//         $code_master->where('parent_id', $parent_id);
+//     }
+
+//     return $code_master->exists();
+// }
+
+	
+	/**
+	* The application premises that belong to the premise details.
+	* 
+	*/
     public function application_premises()
     {
         return $this->belongsToMany('App\Models\ApplicationPremise', 'application_premise_details');
@@ -173,38 +187,26 @@ class CodeMaster extends Model
     public static function getApplicationTypeByCode($code)
     {
         return self::where('type', 'application_type')
-            ->where('code', $code)
-            ->first();
+                    ->where('code', $code)
+                    ->first(); 
     }
+    
+public function districts()
+{
+    return $this->hasMany(CodeMaster::class, 'parent_id')->where('type', 'district');
+}
 
-    public function districts()
-    {
-        return $this->hasMany(CodeMaster::class, 'parent_id')->where('type', 'district');
-    }
+public function state()
+{
+    return $this->belongsTo(CodeMaster::class, 'parent_id')->where('type', 'state');
+}
 
-    public function state()
-    {
-        return $this->belongsTo(CodeMaster::class, 'parent_id')->where('type', 'state');
-    }
+    
 
-    public static function getApplicationStatusByCode($code)
+        public static function getApplicationStatusByCode($code)
     {
         return self::where('type', 'application_status')
             ->where('code', $code)
             ->first();
-    }
-
-    public static function getCodeMastersByType(string $type)
-    {
-        return self::where('type', $type)->get();
-    }
-
-
-
-    public static function getSingleCodeMasterId(string $type, string $code)
-    {
-        return self::where('type', $type)
-            ->where('code', $code)
-            ->value('id'); // ✅ Returns a single ID (scalar)
     }
 }

@@ -189,19 +189,19 @@
                                             <div class="col-md-4 mb-3">
                                                 <label for="poskod" class="form-label">Poskod</label>
                                                 <input type="text" class="form-control" id="poskod" name="poskod"
-                                                    value="{{ old('poskod', $userDetail->secondary_postcode ?? '') }}"
+                                                    value="{{ old('poskod', $userDetail->secondary_poskod ?? '') }}"
                                                     placeholder="Masukkan Poskod" readonly>
                                             </div>
                                             <div class="col-md-4 mb-3">
                                                 <label for="district" class="form-label">Daerah</label>
                                                 <input type="text" class="form-control" id="district" name="district"
-                                                    value="{{ old('district', $userDetail->secondary_district_name ?? '') }}"
+                                                    value="{{ old('district', $userDetail->secondary_district ?? '') }}"
                                                     placeholder="Masukkan Daerah" readonly>
                                             </div>
                                             <div class="col-md-4 mb-3">
                                                 <label for="state" class="form-label">Negeri</label>
                                                 <input type="text" class="form-control" id="state" name="state"
-                                                    value="{{ old('state', $userDetail->secondary_state_name ?? '') }}"
+                                                    value="{{ old('state', $userDetail->secondary_state ?? '') }}"
                                                     placeholder="Masukkan Negeri" readonly>
                                             </div>
                                         </div>
@@ -235,14 +235,14 @@
                                                 <label for="secondary_district" class="form-label">Daerah</label>
                                                 <input type="text" class="form-control" id="secondary_district"
                                                     name="secondary_district"
-                                                    value="{{ old('secondary_district', $userDetail->district_name ?? '') }}"
+                                                    value="{{ old('secondary_district', $userDetail->district ?? '') }}"
                                                     placeholder="Masukkan Daerah" readonly>
                                             </div>
                                             <div class="col-md-4 mb-3">
                                                 <label for="secondary_state  " class="form-label">Negeri</label>
                                                 <input type="text" class="form-control" id="secondary_state  "
                                                     name="secondary_state  "
-                                                    value="{{ old('secondary_state  ', $userDetail->state_name?? '') }}"
+                                                    value="{{ old('secondary_state  ', $userDetail->state ?? '') }}"
                                                     placeholder="Masukkan Negeri" readonly>
                                             </div>
                                         </div>
@@ -568,7 +568,7 @@
                                     @endphp
 
                                     <h4 class="mt-2 mb-2 text-center">
-                                        {{ optional($createdDate)->format('d-m-Y') ?? 'TIDAK DIKETAHUI' }}
+                                        {{ optional($createdDate)->format('d-m-Y') ?? 'Tidak Diketahui' }}
                                         </h6>
 
                                         <table class="table table-borderless  align-middle">
@@ -1034,9 +1034,9 @@
 
                                     <!-- Button to Add More Documents -->
                                     <div class="text-end">
-                                        <button type="button" class="btn btn-secondary col-md" id="add-document-btn"><i class="fa fa-plus"></i> Tambah Dokumen</button>
-
-
+                                        <button type="button" class="btn btn-primary col-md"
+                                            id="add-document-btn">Tambah
+                                            Dokumen</button>
                                     </div>
                             </div>
 
@@ -1073,12 +1073,14 @@
 
                                 <!-- Right: Navigation Buttons -->
                                 <div class="d-flex justify-content-end mb-2 flex-wrap gap-2">
-                                    <button id="backTabBtn" type="button" class="btn btn-dark" style="width:120px"><i class="fa fa-arrow-left"></i> Kembali</button>
+                                    <button id="backTabBtn" type="button" class="btn btn-light"
+                                        style="width: 120px;">Kembali</button>
 
                                     <button id="saveBtn6" type="submit" form="store_tab6" class="btn btn-warning"
                                         style="width: 120px;">Simpan</button>
 
-                                    <button id="nextTabBtn" type="button" class="btn btn-light" style="width:130px">Seterusnya <i class="fa fa-arrow-right"></i></button>
+                                    <button id="nextTabBtn" type="button" class="btn btn-light"
+                                        style="width: 120px;">Seterusnya</button>
 
                                     <form id="submitPermohonan" method="POST" enctype="multipart/form-data"
                                         action="{{ route('baharuKadNelayan.permohonan-09.store') }}">
@@ -1086,7 +1088,7 @@
                                     </form>
 
                                     <button id="submitBtn" type="button" class="btn btn-success"
-                                        style="display: none; width: 120px;" ><i class="fa fa-paper-plane"></i> Hantar</button>
+                                        style="display: none; width: 120px;">Hantar</button>
                                 </div>
                             </div>
                         </div>

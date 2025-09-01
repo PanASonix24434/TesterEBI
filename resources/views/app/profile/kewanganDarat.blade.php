@@ -124,7 +124,7 @@
                                 <tr>
                                     <td style="width: 35%;"><b>No. Kad Pendaftaran Nelayan</b></td>
                                     <td style="width: 5%;">:</td>
-                                    <td style="width: 70%;"><a class="ml-2">{{ $approved->certificate_number ?? '-' }}</a></td>
+                                    <td style="width: 70%;"><a class="ml-2">-</a></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -213,105 +213,80 @@
                              <div class="tab-pane fade show active" id="kewangan" role="tabpanel" aria-labelledby="kewangan-tab">
                              <h6 class="section-title" style="font-weight: bold; font-size: 0.9rem; color: #1070d5; border-bottom: 2px solid #1070d5; padding-bottom: 5px; margin-bottom: 2%;">Maklumat Kewangan</h6>
                           <div class="row">
-                                @if (!$hasFinancialData)
-                                    <p class="text-black">Tiada maklumat direkodkan.</p>
-                                @else
-                                    <div class="row">
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <label>Penerima Elaun Sara Hidup (ESH)?</label><br>
-                                                <span class="badge bg-{{ $fishermanInfo != null ? ($fishermanInfo->receive_financial_aid == 'yes' ? 'success' : 'secondary') : 'secondary' }}">
-                                                    {{ $fishermanInfo != null ? ($fishermanInfo->receive_financial_aid == 'yes' ? 'Ya' : 'Tidak') : 'Tiada Maklumat' }}
-                                                </span>
-                                            </div>
-
-                                            <div class="form-group">
-                                                <label>Penerima Pencen?</label><br>
-                                                <span class="badge bg-{{  $fishermanInfo != null ? ($fishermanInfo->receive_pension == 'yes' ? 'success' : 'secondary') : 'secondary' }}">
-                                                    {{  $fishermanInfo != null ? ($fishermanInfo->receive_pension == 'yes' ? 'Ya' : 'Tidak') : 'Tiada Maklumat' }}
-                                                </span>
-                                            </div>
+                          @if(!$profile || is_null($profile->verified_at))
+                                <!-- If verified_at is NULL, hide all input fields and show a message -->
+                                <p class="text-black">Tiada maklumat direkodkan.</p>
+                                <script>
+                                    document.addEventListener("DOMContentLoaded", function() {
+                                        document.querySelectorAll("input[type='radio'], input[type='text']").forEach(input => {
+                                            input.checked = false;
+                                            input.value = "";
+                                        });
+                                    });
+                                </script>
+                            @else
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="status_esh">Penerima Elaun Sara Hidup (ESH)?</label>
+                                        <br>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="status_esh" id="esh" value="esh" checked disabled>
+                                            <label class="form-check-label" for="esh">Ya</label>
                                         </div>
-
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <label>Pencarum KWSP?</label><br>
-                                                <span class="badge bg-{{  $fishermanInfo != null ? ($fishermanInfo->epf_contributor == 'yes' ? 'success' : 'secondary') : 'secondary' }}">
-                                                    {{  $fishermanInfo != null ? ($fishermanInfo->epf_contributor == 'yes' ? 'Ya' : 'Tidak') : 'Tiada Maklumat' }}
-                                                </span>
-                                            </div>
-
-                                            <div class="form-group">
-                                                <label>Penerima Bantuan?</label><br>
-                                                <span class="badge bg-{{  $fishermanInfo != null ? ($fishermanInfo->receive_financial_aid == 'yes' ? 'success' : 'secondary') : 'secondary' }}">
-                                                    {{  $fishermanInfo != null ? ($fishermanInfo->receive_financial_aid == 'yes' ? 'Ya' : 'Tidak') : 'Tiada Maklumat' }}
-                                                </span>
-                                            </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="status_esh" id="bukan_esh" value="bukan_esh" disabled>
+                                            <label class="form-check-label" for="bukan_esh">Tidak</label>
                                         </div>
                                     </div>
-
-                                    </div>
-
-                                    <div class="row">
-                                    <h6 class="section-title" style="font-weight: bold; font-size: 0.9rem; color: #1070d5; border-bottom: 2px solid #1070d5; padding-bottom: 5px; margin-bottom: 2%;">Maklumat Bank</h6>
-                                    <div class="col-sm-6">
-                                        <label>Akaun Bank Utama {{$eshnd->bank_in_used == 'Primary' || $eshnd->bank_in_used == null ? '(SEDANG DIGUNAKAN)' : '' }}</label>
-                                        <div class="form-group">
-                                            <label>Nama Bank</label>
-                                            <input type="text" class="form-control" value="{{ $eshnd->bank_name ?? '-' }}" disabled>
+                                    <div class="form-group">
+                                        <label for="status_pencen">Penerima Pencen?</label>
+                                        <br>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="status_pencen" id="pencen" value="pencen" checked disabled>
+                                            <label class="form-check-label" for="pencen">Ya</label>
                                         </div>
-
-                                        {{--
-                                        <div class="form-group">
-                                            <label>Cawangan Bank</label>
-                                            <input type="text" class="form-control" value="{{ strtoupper($eshnd->bank_branch ?? '-') }}" disabled>
-                                        </div>
-                                        --}}
-
-                                        <div class="form-group">
-                                            <label>No Akaun Bank</label>
-                                            <input type="text" class="form-control" value="{{ $eshnd->no_account ?? '-' }}" disabled>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="status_pencen" id="bukan_pencen" value="bukan_pencen" disabled>
+                                            <label class="form-check-label" for="bukan_pencen">Tidak</label>
                                         </div>
                                     </div>
-                                    @if($eshnd->bank2_no != null)
-                                        <div class="col-sm-6">
-                                            <label>Akaun Bank Sekunder {{$eshnd->bank_in_used == 'Secondary' ? '(SEDANG DIGUNAKAN)' : '' }}</label>
-                                            <div class="form-group">
-                                                <label>Nama Bank</label>
-                                                <input type="text" class="form-control" value="{{ $eshnd->bank2_name ?? '-' }}" disabled>
-                                            </div>
-
-                                            {{--
-                                            <div class="form-group">
-                                                <label>Cawangan Bank</label>
-                                                <input type="text" class="form-control" value="{{ strtoupper($eshnd->bank2_branch ?? '-') }}" disabled>
-                                            </div>
-                                            --}}
-
-                                            <div class="form-group">
-                                                <label>No Akaun Bank</label>
-                                                <input type="text" class="form-control" value="{{ $eshnd->bank2_no ?? '-' }}" disabled>
-                                            </div>
-                                            
-                                            <div class="form-group">
-                                                <label>Kad Pengenalan Pemilik Akaun</label>
-                                                <input type="text" class="form-control" value="{{ $eshnd->bank2_owner_ic ?? '-' }}" disabled>
-                                            </div>
-                                            
-                                            <div class="form-group">
-                                                <label>Nama Pemilik Akaun</label>
-                                                <input type="text" class="form-control" value="{{ $eshnd->bank2_owner_name ?? '-' }}" disabled>
-                                            </div>
-                                            
-                                            <div class="form-group">
-                                                <label>Hubungan Dengan Pemilik Akaun</label>
-                                                <input type="text" class="form-control" value="{{ $eshnd->bank2_owner_relation ?? '-' }}" disabled>
-                                            </div>
+                                    <div class="form-group">
+                                        <label>Jumlah Pencen Sebulan (RM)</label>
+                                        <input type="text" class="form-control" value="350" disabled>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="status_kwsp">Pencarum KWSP?</label>
+                                        <br>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="status_kwsp" id="kwsp" value="kwsp" checked disabled>
+                                            <label class="form-check-label" for="kwsp">Ya</label>
                                         </div>
-                                    @endif
-                                @endif
-                            </div>
-
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="status_kwsp" id="bukan_kwsp" value="bukan_kwsp" disabled>
+                                            <label class="form-check-label" for="bukan_kwsp">Tidak</label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="status">Penerima Bantuan?</label>
+                                        <br>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="status" id="bantuan" value="bantuan" disabled>
+                                            <label class="form-check-label" for="bantuan">Ya</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="status" id="bukan_bantuan" value="bukan_bantuan" checked disabled>
+                                            <label class="form-check-label" for="bukan_bantuan">Tidak</label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Jumlah Bantuan Sebulan (RM)</label>
+                                        <input type="text" class="form-control" value="0" disabled>
+                                    </div>
+                                </div>
+                            @endif
+                        </div>
                     </div>
                             
                           

@@ -1,12 +1,5 @@
 @extends('layouts.app')
 
-@push('styles')
-    <style>
-        .custom-file-label::after {
-            content: "Pilih" !important; /* Change this to your desired text */
-        }
-    </style>
-@endpush
 
 @section('content')
 
@@ -40,67 +33,46 @@
                         <!-- card body -->
                         <div class="card-body">
                             <div class="row">
-                                <div class="col-md-6">
+                                <div class="col-sm-6">
                                     <div class="form-group">
-                                        <label>Pemilik</label>
+                                        <label>Pemohon</label>
                                         <input type="text" class="form-control" value="{{ $applicant->name }}" disabled>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-sm-6">
                                     <div class="form-group">
                                         <label>No. Kad Pengenalan</label>
                                         <input type="text" class="form-control" value="{{ $applicant->username }}" disabled>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-sm-6">
                                     <div class="form-group">
                                         <label>Jenis Permohonan</label>
                                         <input type="text" class="form-control" value="{{ App\Models\Kru\KruApplicationType::find($app->kru_application_type_id)->name }}" disabled>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-sm-6">
                                     <div class="form-group">
                                         <label>Nombor Rujukan</label>
                                         <input type="text" class="form-control" value="{{$app->reference_number}}" disabled>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-sm-6">
                                     <div class="form-group">
                                         <label>Pejabat Permohonan</label>
                                         <input type="text" class="form-control" value="{{ $app->entity_id != null ? strtoupper(Helper::getEntityNameById($app->entity_id)) : '' }}" disabled>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-sm-6">
                                     <div class="form-group">
                                         <label>Status</label>
                                         <input type="text" class="form-control" value="{{ Helper::getCodeMasterNameById($app->kru_application_status_id) }}" disabled>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-sm-6">
                                     <div class="form-group">
                                         <label>Tarikh Permohonan</label>
                                         <input type="text" class="form-control" value="{{  $app->submitted_at!=null ? $app->submitted_at->format('d/m/Y h:i:s A') : '' }}" disabled>
-                                    </div>
-                                </div>
-                            </div>
-                            <hr/>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Dipohon Oleh: @if ($app->submitted_by!=null)
-                                            @if ($app->submitted_by == $app->user_id)
-                                                Pemilik
-                                            @else
-                                                Pengurus
-                                            @endif
-                                        @endif</label>
-                                        <input type="text" class="form-control" value="{{  $app->submitted_by!=null ? App\Models\User::find($app->submitted_by)->name : '' }}" disabled>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>No Kad Pengenalan</label>
-                                        <input type="text" class="form-control" value="{{  $app->submitted_by!=null ? App\Models\User::find($app->submitted_by)->username : '' }}" disabled>
                                     </div>
                                 </div>
                             </div>
@@ -149,19 +121,17 @@
                                     </div>
                                     <hr/>
                                     <div class="row">
-                                        <div class="col-12">
-                                            <div class="mb-3">
-                                                <label class="form-label">Jenis Permohonan : </label>
-                                                <input class="form-control" value="{{$app->application_type}}" disabled/>
-                                            </div>
+                                        <div class="mb-6">
+                                            <label class="form-label">Jenis Permohonan : </label>
+                                            <input class="form-control" value="{{$app->application_type}}" disabled/>
                                         </div>
-                                        <div class="col-md-6">
+                                        <div class="col-6">
                                             <div class="mb-3">
                                                 <label class="form-label">Vesel : </label>
                                                 <input class="form-control" value="{{ $app->vessel_id != null ? App\Models\Vessel::withTrashed()->find($app->vessel_id)->no_pendaftaran : ''}}" disabled/>
                                             </div>
                                         </div>
-                                        <div class="col-md-6">
+                                        <div class="col-6">
                                             <div class="mb-3">
                                                 <label class="form-label">Jawatan : </label>
                                                 <input class="form-control" value="{{ $kru->kru_position_id != null ? App\Models\Codemaster::withTrashed()->find($kru->kru_position_id)->name_ms : ''}}" disabled/>
@@ -170,63 +140,60 @@
                                     </div>
                                     <hr/>
                                     <div class="row">
-                                        <div class="col-md-6">
+                                        <div class="col-6">
                                             <div class="mb-3">
                                                 <label class="form-label">No. Kad Pengenalan : </label>
                                                 <input class="form-control" value="{{$kru->ic_number}}" disabled/>
                                             </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="mb-3">
-                                                <label class="form-label">Nama : </label>
-                                                <input class="form-control" value="{{$kru->name}}" disabled />
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
                                             <div class="mb-3">
                                                 <label class="form-label">Bangsa : </label>
                                                 <input class="form-control" value="{{ $kru->race_id != null ? App\Models\Codemaster::withTrashed()->find($kru->race_id)->name_ms : ''}}" disabled/>
                                             </div>
                                         </div>
-                                        <div class="col-md-6">
+                                        <div class="col-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Nama : </label>
+                                                <input class="form-control" value="{{$kru->name}}" disabled />
+                                            </div>
                                             <div class="mb-3">
                                                 <label class="form-label">Bumiputera : </label>
                                                 <input class="form-control" value="{{ $kru->bumiputera_status_id != null ? App\Models\Codemaster::withTrashed()->find($kru->bumiputera_status_id)->name_ms : ''}}" disabled/>
                                             </div>
                                         </div>
-                                    </div>
-                                    <br/>
-                                    <div class="row">
-                                        <div class="col-12 text-center">
-                                            <a href="{{ route('kadpendaftarannelayan.semakandaerah.index') }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
-                                            <a href="" class="btn btn-success btn-sm"> Semak JPN</a>
-                                            <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="address-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
+                                        <div class="col-lg-12 text-lg-center mt-3">
+                                            <a href="{{ route('kadpendaftarannelayan.semakandaerah.index') }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="address-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="tab-pane fade" id="address" role="tabpanel" aria-labelledby="address-tab">
                                     <div class="row">
-                                        <div class="col-md-6">
+                                        <div class="col-6">
+                                            <!-- Address -->
                                             <div class="mb-3">
-                                                <label class="form-label">Alamat Surat Mesyurat : </label>
+                                                <label class="form-label">Alamat : </label>
                                                 <input class="form-control" value="{{$kru->address1}}" disabled />
                                                 <input class="form-control" value="{{$kru->address2}}" disabled/>
                                                 <input class="form-control" value="{{$kru->address3}}" disabled/>
                                             </div>
+                                            <!-- Postcode -->
                                             <div class="mb-3">
                                                 <label class="form-label">Poskod : </label>
                                                 <input class="form-control" value="{{$kru->postcode}}" disabled/>
                                             </div>
+                                            <!-- City -->
                                             <div class="mb-3">
                                                 <label class="form-label">Bandar : </label>
                                                 <input class="form-control" value="{{$kru->city}}" disabled />
                                             </div>
                                         </div>
-                                        <div class="col-md-6">
+                                        <div class="col-6">
+                                            <!-- Daerah -->
                                             <div class="mb-3">
                                                 <label class="form-label">Daerah : </label>
                                                 <input class="form-control" value="{{Helper::getCodeMasterNameById($kru->district_id)}}" disabled/>
                                             </div>
+                                            <!-- Negeri -->
                                             <div class="mb-3">
                                                 <label class="form-label">Negeri : </label>
                                                 <input class="form-control" value="{{Helper::getCodeMasterNameById($kru->state_id)}}" disabled/>
@@ -235,30 +202,30 @@
                                     </div>
                                     <hr/>
                                     <div class="row">
-                                        <div class="col-md-6">
+                                        <div class="col-6">
                                             <div class="mb-3">
                                                 <label class="form-label">Parlimen : </label>
                                                 <input type="text" class="form-control" value="{{ $kru->parliament_id != null ? App\Models\Parliament::withTrashed()->find($kru->parliament_id)->parliament_name : ''}}" disabled/>
                                             </div>
                                         </div>
-                                        <div class="col-md-6">
+                                        <div class="col-6">
                                             <div class="mb-3">
                                                 <label class="form-label">Dun : </label>
                                                 <input type="text" class="form-control" value="{{ $kru->parliament_seat_id != null ? App\Models\ParliamentSeat::withTrashed()->find($kru->parliament_seat_id)->parliament_seat_name : ''}}" disabled/>
                                             </div>
                                         </div>
                                     </div>
-                                    <br/>
                                     <div class="row">
-                                        <div class="col-12 text-center">
-                                            <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="application-tab"><i class="fas fa-arrow-left"></i> Kembali</button>
-                                            <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="contact-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
+                                        <div class="col-lg-12 text-lg-center mt-3">
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="application-tab"><i class="fas fa-arrow-left"></i> Kembali</button>
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="contact-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="tab-pane fade" id="contact" role="tabpanel" aria-labelledby="contact-tab">
                                     <div class="row">
-                                        <div class="col-md-6">
+                                        <div class="col-6">
+                                            <!-- Mobile Phone No -->
                                             <div class="mb-3">
                                                 <label for="mobilePhoneNumber" class="form-label">Nombor Telefon Bimbit : </label>
                                                 <div class="input-group has-validation">
@@ -267,12 +234,14 @@
                                                     aria-describedby="inputGroupPrepend" disabled>
                                                 </div>
                                             </div>
+                                            <!-- Email -->
                                             <div class="mb-3">
                                                 <label class="form-label">Emel : </label>
                                                 <input class="form-control" disabled value="{{$kru->email}}"/>
                                             </div>
                                         </div>
-                                        <div class="col-md-6">
+                                        <div class="col-6">
+                                            <!-- Mobile Phone No -->
                                             <div class="mb-3">
                                                 <label for="homePhoneNumber" class="form-label">Nombor Telefon Rumah : </label>
                                                 <div class="input-group has-validation">
@@ -282,23 +251,20 @@
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <br/>
-                                    <div class="row">
-                                        <div class="col-12 text-center">
-                                            <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="address-tab"><i class="fas fa-arrow-left"></i> Kembali</button>
-                                            <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="document-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
+                                        <div class="col-lg-12 text-lg-center mt-3 mt-lg-0">
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="address-tab"><i class="fas fa-arrow-left"></i> Kembali</button>
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="document-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="tab-pane fade" id="document" role="tabpanel" aria-labelledby="document-tab">
                                     <div class="row">
-                                        <div class="col-12 table-responsive">
+                                        <div class="col-sm-12 table-responsive">
                                             <div class="form-group">
                                                 <label class="col-form-label">Senarai Dokumen:</label>
                                             </div>
                                         </div>
-                                        <div class="col-12 table-responsive">
+                                        <div class="col-sm-12 table-responsive">
                                             <table class="table table-bordered">
                                                 <thead>
                                                     <tr>
@@ -329,16 +295,16 @@
                                                 </tbody>
                                             </table>
                                         </div>
-                                        <br/>
-                                        <div class="col-12 text-center">
-                                            <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="contact-tab"><i class="fas fa-arrow-left"></i> Kembali</button>
-                                            <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="log-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
+                                        <div class="col-lg-12 text-lg-center mt-3 mt-lg-0">
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="contact-tab"><i class="fas fa-arrow-left"></i> Kembali</button>
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="log-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="tab-pane fade" id="log" role="tabpanel" aria-labelledby="log-tab">
                                     <div class="row">
-                                        <div class="col-12">
+                                        <div class="col-md-12">
+                                            <!-- The time line -->
                                             <div class="timeline">
                                                 @if (!$logs->isEmpty())
                                                     @php
@@ -359,51 +325,58 @@
                                                                 <span class="bg-white">{{$log->created_at->format('d/m/Y')}}</span>
                                                             </div>
                                                         @endif
+                                                        
+                                                        <!-- Timeline Item 2 -->
                                                         <div>
                                                             <div class="timeline-item">
-                                                                <span class="time"><i class="fas fa-clock"></i> {{$log->created_at->format('h:i:s A')}}</span>
-                                                                <!-- Status and Ulasan at the top -->
-                                                                <h3 class="timeline-header" style="color: black; font-weight: bold; border-bottom: 1px solid #D3D3D3; font-size: 100%; padding-top: 1%; padding-bottom: 1%;">
-                                                                    Status&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
-                                                                    @if ($redStatusIds->contains('id',$log->kru_application_status_id))
-                                                                        <span class="badge bg-danger">{{Helper::getCodeMasterNameById($log->kru_application_status_id)}}</span>
-                                                                    @elseif ($orangeStatusIds->contains('id',$log->kru_application_status_id))
-                                                                        <span class="badge bg-warning">{{Helper::getCodeMasterNameById($log->kru_application_status_id)}}</span>
-                                                                    @else
-                                                                        <span class="badge bg-success">{{Helper::getCodeMasterNameById($log->kru_application_status_id)}}</span>
-                                                                    @endif
-                                                                </h3>
-                                                                
-                                                                <h3 class="timeline-header" style="color: black; font-weight: bold; border-bottom: 1px solid #D3D3D3; font-size: 100%; padding-top: 1%; padding-bottom: 1%;">
-                                                                    Ulasan&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
-                                                                    <br><br>
-                                                                    <span style="color: black; font-weight: normal; text-align: justify; line-height: 1.6; font-size: 105%;">
-                                                                        {{$log->remark}}
-                                                                    </span>
-                                                                </h3>
-                                                                <!-- Hidden Nama and Peranan section -->
-                                                                <div id="{{'details'.$count}}" style="display: none;">
-                                                                    <h3 class="timeline-header" style="color: black; font-weight: bold; border-bottom: 1px solid #D3D3D3; font-size: 100%; padding-top: 1%; padding-bottom: 1%;">
-                                                                        &nbsp;&nbsp;&nbsp;Nama&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                                                        <a href="#" 
-                                                                            style="color: black; font-weight: normal;" 
-                                                                            onmouseover="this.style.color='blue';" 
-                                                                            onmouseout="this.style.color='black';">
-                                                                            {{$log->name}}
-                                                                        </a>
-                                                                    </h3>
-                                                                    <h3 class="timeline-header" style="color: black; font-weight: bold; border-bottom: 1px solid #D3D3D3; font-size: 100%; padding-top: 1%; padding-bottom: 1%;">
-                                                                        &nbsp;&nbsp;&nbsp;Peranan&nbsp;&nbsp;&nbsp;&nbsp; : &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
-                                                                        <a href="#" style="color: black; font-weight: normal;" >
-                                                                            {{$userlog->roles->sortBy('name')->pluck('name')->implode(', ')}}
-                                                                        </a>
-                                                                    </h3>
-                                                                </div>
-                                                                <div style="text-align: right;">
-                                                                    <button onclick="toggleDetails('{{'details'.$count}}', this)" class="btn btn-link" style="text-decoration: none;">
-                                                                        <i class="fas fa-angle-down"></i>
-                                                                    </button>
-                                                                </div>
+                                                            <span class="time"><i class="fas fa-clock"></i> {{$log->created_at->format('h:i:s A')}}</span>
+                                                            
+                                                            <!-- Status and Ulasan at the top -->
+                                                            <h3 class="timeline-header" style="color: black; font-weight: bold; border-bottom: 1px solid #D3D3D3; font-size: 100%; padding-top: 1%; padding-bottom: 1%;">
+                                                                Status&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+                                                                @if ($redStatusIds->contains('id',$log->kru_application_status_id))
+                                                                    <span class="badge bg-danger">{{Helper::getCodeMasterNameById($log->kru_application_status_id)}}</span>
+                                                                @elseif ($orangeStatusIds->contains('id',$log->kru_application_status_id))
+                                                                    <span class="badge bg-warning">{{Helper::getCodeMasterNameById($log->kru_application_status_id)}}</span>
+                                                                @else
+                                                                    <span class="badge bg-success">{{Helper::getCodeMasterNameById($log->kru_application_status_id)}}</span>
+                                                                @endif
+                                                            </h3>
+                                                            
+                                                            <h3 class="timeline-header" style="color: black; font-weight: bold; border-bottom: 1px solid #D3D3D3; font-size: 100%; padding-top: 1%; padding-bottom: 1%;">
+                                                                Ulasan&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+                                                                <br><br>
+                                                                <span style="color: black; font-weight: normal; text-align: justify; line-height: 1.6; font-size: 105%;">
+                                                                    {{$log->remark}}
+                                                                </span>
+                                                            </h3>
+                                                        
+                                                            <!-- Hidden Nama and Peranan section -->
+                                                            <div id="{{'details'.$count}}" style="display: none;">
+                                                            <h3 class="timeline-header" style="color: black; font-weight: bold; border-bottom: 1px solid #D3D3D3; font-size: 100%; padding-top: 1%; padding-bottom: 1%;">
+                                                                &nbsp;&nbsp;&nbsp;Nama&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                                                <a href="#" 
+                                                                style="color: black; font-weight: normal;" 
+                                                                onmouseover="this.style.color='blue';" 
+                                                                onmouseout="this.style.color='black';">
+                                                                {{$log->name}}
+                                                                </a>
+                                                            </h3>
+                                                            
+                                                            <h3 class="timeline-header" style="color: black; font-weight: bold; border-bottom: 1px solid #D3D3D3; font-size: 100%; padding-top: 1%; padding-bottom: 1%;">
+                                                                &nbsp;&nbsp;&nbsp;Peranan&nbsp;&nbsp;&nbsp;&nbsp; : &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+                                                                <a href="#" 
+                                                                style="color: black; font-weight: normal;" >{{$userlog->roles->sortBy('name')->pluck('name')->implode(', ')}}
+                                                            </a>
+                                                            </h3>
+                                                            </div>
+                                                        
+                                                            <div style="text-align: right;">
+                                                            <button onclick="toggleDetails('{{'details'.$count}}', this)" class="btn btn-link" style="text-decoration: none;">
+                                                                <i class="fas fa-angle-down"></i>
+                                                            </button>
+                                                            </div>
+                                                            
                                                             </div>
                                                         </div>
                                                         <!-- /.timeline-label -->
@@ -419,10 +392,9 @@
                                     </div>
                                     <br\>
                                     <div class="row">
-                                        <div class="col-12 text-center">
-                                            <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="document-tab"><i class="fas fa-arrow-left"></i> Kembali</button>
-                                            <a href="{{ route('kruhelper.printStatusList', $id) }}" class="btn btn-secondary btn-sm" title="Muat Turun" target="_blank"><i class="fas fa-print"></i> Cetak</a>
-                                            <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="action-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
+                                        <div class="col-lg-12 text-lg-center mt-3">
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="document-tab"><i class="fas fa-arrow-left"></i> Kembali</button>
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="action-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
                                         </div>
                                     </div>
                                 </div>
@@ -468,11 +440,11 @@
                                         </div>
                                         <div class="row">
                                             <div class="col-lg-12 text-lg-center mt-3">
-                                                <a class="btn btn-dark btn-sm next-tab-btn" data-next-tab="log-tab"><i class="fas fa-arrow-left"></i> Kembali</a>
-                                                <button type="submit" name="action" value="save" class="btn btn-primary btn-sm" onclick="return confirm($('<span>Simpan Maklumat?</span>').text())">
+                                                <a class="btn btn-info btn-sm next-tab-btn" data-next-tab="log-tab"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                                <button type="submit" name="action" value="save" class="btn btn-secondary btn-sm" onclick="return confirm($('<span>Simpan Maklumat?</span>').text())">
                                                     <i class="fas fa-save"></i> Simpan
                                                 </button>
-                                                <button id="btnSubmit" type="submit" name="action" value="submit" @if ($savedLog==null) disabled @endif class="btn btn-success btn-sm" onclick="return confirm($('<span>Hantar Permohonan?</span>').text())">
+                                                <button id="btnSubmit" type="submit" name="action" value="submit" disabled class="btn btn-primary btn-sm" onclick="return confirm($('<span>Hantar Permohonan?</span>').text())">
                                                     <i class="fas fa-paper-plane"></i> Hantar
                                                 </button>
                                             </div>
@@ -502,12 +474,6 @@
     <script src="{{ asset('template/plugins/jquery-validation/jquery.validate.min.js') }}"></script>
     <script src="{{ asset('template/plugins/bs-custom-file-input/bs-custom-file-input.min.js') }}"></script>
     <script type="text/javascript">
-        $.extend($.validator.messages, {
-            required: "Medan ini diperlukan", // New default required message
-            // minlength: $.validator.format("No. Kad Pengenalan mestilah {0} digit.")
-            // email: "Sila masukkan alamat emel yang betul",
-        });
-
         const nextTabButtons = document.querySelectorAll('.next-tab-btn');
         const tabList = document.getElementById('myTab');
 
@@ -525,20 +491,7 @@
 
         $(document).ready(function () {
             bsCustomFileInput.init();
-        
-            $('#form').validate({
-                errorElement: 'span',
-                errorPlacement: function (error, element) {
-                    error.addClass('text-danger');
-                    element.closest('.form-group').append(error);
-                },
-                highlight: function (element, errorClass, validClass) {
-                    $(element).addClass('is-invalid');
-                },
-                unhighlight: function (element, errorClass, validClass) {
-                    $(element).removeClass('is-invalid');
-                }
-            });
+            $('#btnSubmit').prop("disabled",true);
             
             $('input[type=radio][name=isComplete]').change(function() {
                 $('#btnSubmit').prop("disabled",false);

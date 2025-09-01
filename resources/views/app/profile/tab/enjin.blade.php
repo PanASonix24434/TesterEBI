@@ -13,21 +13,15 @@
                         <tr>
                             <th class="pe-0"></th>
                             <th class="ps-0">Bil.</th>
-                             @if($vessel->kategori_vessel == 'Laut')
                             <th>Jenis Enjin</th>
-                            @endif
                             <th>Bahan Api</th>
                             <th>Jenama</th>
                             <th>Kuasa Kuda</th>
                             <th>No. Enjin</th>
                             <th>Model</th>
-                             @if($vessel->kategori_vessel == 'Laut')
                             <th>Turbo</th>
-                            @endif
                             <th>Tarikh PEV</th>
-                             @if($vessel->kategori_vessel == 'Laut')
                             <th>Kategori Enjin</th>
-                            @endif
                             <th>Status Aktif</th>
                             <th class="text-center">Tindakan</th>
                         </tr>
@@ -37,7 +31,6 @@
                             <tr>
                                 <td class="pe-0"></td>
                                 <td class="ps-0">{{ $loop->iteration }}</td>
-                                 @if($vessel->kategori_vessel == 'Laut')
                                 <td>
                                     @if($enjin_item->jenis_enjin == 1)
                                         Sangkut
@@ -47,20 +40,15 @@
                                         Tiada
                                     @endif
                                 </td>
-                                @endif
                                 <td>{{ $enjin_item->bahan_api ?? 'Tiada' }}</td>
                                 <td>{{ $enjin_item->jenama ?? 'Tiada' }}</td>
                                 <td>{{ $enjin_item->kuasa_kuda ?? 'Tiada' }}</td>
                                 <td>{{ $enjin_item->no_enjin ?? 'Tiada' }}</td>
                                 <td>{{ $enjin_item->model ?? 'Tiada' }}</td>
-                                 @if($vessel->kategori_vessel == 'Laut')
                                 <td>{{ $enjin_item->turbo ?? 'Tiada' }}</td>
-                                @endif
                                 <td>{{ isset($enjin_item->tarikh_enjin_dilesenkan) ? 
                                     \Carbon\Carbon::parse($enjin_item->tarikh_enjin_dilesenkan)->format('d-m-Y') : 'Tiada' }}</td>
-                                @if($vessel->kategori_vessel == 'Laut')
                                 <td>{{ $enjin_item->kategori_enjin ?? 'Tiada' }}</td>
-                                @endif
                                 <!-- <td>{{ $enjin_item->status_enjin ?? 'Tiada' }}</td> -->
                                 
                                 @php

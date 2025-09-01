@@ -2,25 +2,13 @@
 
 @push('styles')
     <style type="text/css">
-      
-	 .card-color1 {
-            background-color: #7094db;
+        .div-1 {
+            background-color: #40E0D0;
         }
 
-        .card-color2 {
-            background-color: #00b300;
+        .div-red {
+            background-color: red;
         }
-
-        .card-color1:hover {
-            background-color: #ff9900;
-            transition: background-color 0.2s ease;
-        }
-
-        .card-color2:hover {
-            background-color: #ff9900;
-            transition: background-color 0.2s ease;
-        }
-
     </style>
 @endpush
 
@@ -30,18 +18,15 @@
 <div id="app-content">
   <!-- Container fluid -->
 
-  @php
+@php
     use App\Models\ProfileUsers;
     use App\Models\ProfilePentadbirHarta;
 
     $profile = ProfileUsers::where('user_id', auth()->id())->first();
     $pentadbir_harta = ProfilePentadbirHarta::where('user_id', auth()->id())->first();
- @endphp
+@endphp
 
-@if (
-    ($profile && $profile->verify_status != 1) ||
-    ($pentadbir_harta && $pentadbir_harta->status === 'submitted')
-)
+@if (session('custom_alert') && $profile->verify_status != 1 && $pentadbir_harta && $pentadbir_harta->status === 'submitted')
 <!-- Modal -->
 <div class="modal fade" id="alertModal" tabindex="-1" aria-labelledby="alertModalLabel" aria-hidden="true">
   <div class="modal-dialog">
@@ -53,7 +38,7 @@
       <div class="modal-body">
         <p><strong>Profil berjaya dikemaskini!</strong></p>
         <ul class="mb-0 ps-3">
-          <li>Pengesahan profil anda sedang diproses pada peringkat atasan.</li>
+          <li>Pengesahan profil anda akan diproses pada peringkat atasan.</li>
           <li>Anda akan menerima emel makluman selepas proses pengesahan selesai.</li>
           <li>Hanya profil yang telah disahkan sahaja boleh menggunakan keseluruhan fungsi sistem.</li>
         </ul>
@@ -132,7 +117,7 @@ $hasAllowedRole = collect($userRoles)->intersect($allowedRoles)->isNotEmpty();
                         if (in_array('PENTADBIR HARTA', $userRoles)) {
                             $profileUrl = url('profile/inheritance-administrator/create');
                         } elseif (in_array('PEWARIS', $userRoles)) {
-                            $profileUrl = url('profile/inheritance-administrator/create');
+                            $profileUrl = url('profile/inheritance-administrator/create_pewaris');
                         }
                       @endphp
 
@@ -215,33 +200,12 @@ $hasAllowedRole = collect($userRoles)->intersect($allowedRoles)->isNotEmpty();
                         <h5 class="modal-title" id="failedModalLabel">Makluman</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
-                    @php
-                        // Default profile URL
-                        $profileUrl = url('profile/handleProfile');
-
-                        // Get latest approval remark
-                        $ulasanPegawai = 'Tiada ulasan diberikan.';
-
-                        if ((in_array('PENTADBIR HARTA', $userRoles) || in_array('PEWARIS', $userRoles)) && $pentadbir_harta) {
-                            $profileUrl = route('profile.inheritance.admin.edit', $pentadbir_harta->id);
-
-                            // Get latest approval for that profile
-                            $latestApproval = $pentadbir_harta->approvals()->latest()->first();
-                            if ($latestApproval && $latestApproval->remarks) {
-                                $ulasanPegawai = $latestApproval->remarks;
-                            }
-                        } else {
-                            $ulasanPegawai = $profile->ulasan ?? 'Tiada ulasan diberikan.';
-                        }
-                    @endphp
-
                     <div class="modal-body">
                         <p>Profil anda <strong>GAGAL</strong> disahkan. Sila kemaskini semula profil anda.</p>
-                        <p><strong>ULASAN PEGAWAI</strong>:<br>{{ $ulasanPegawai }}</p>
+                        <p><strong>ULASAN PEGAWAI</strong>:<br>{{ $profile->ulasan ?? 'Tiada ulasan diberikan.' }}</p>
                     </div>
-
                     <div class="modal-footer">
-                        <a href="{{ $profileUrl }}" class="btn btn-primary">OK</a>
+                        <a href="{{ url('profile/handleProfile') }}" class="btn btn-primary">OK</a>
                     </div>
                 </div>
             </div>
@@ -249,128 +213,19 @@ $hasAllowedRole = collect($userRoles)->intersect($allowedRoles)->isNotEmpty();
     @endif
 @endif
 
-@php
-    $user = auth()->user();
-    $isPengurusVesel = $user->user_type == 5;
-    $isFirstLogin = $user->is_first_login ?? false;
-@endphp
 
-{{--<pre>
-isPengurusVesel: {{ $isPengurusVesel ? 'yes' : 'no' }}
-isFirstLogin: {{ $isFirstLogin ? 'yes' : 'no' }}
-</pre>--}}
 
-@if ($isPengurusVesel && $isFirstLogin)
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const modal = new bootstrap.Modal(document.getElementById("firstLoginModal"));
-            modal.show();
-
-            // Bila klik OK dalam modal, redirect ke tukar password
-            document.getElementById("goToPasswordPage").addEventListener("click", function () {
-                window.location.href = "{{ route('profile.password.change') }}";
-            });
-        });
-    </script>
-
-    <div class="modal fade" id="firstLoginModal" tabindex="-1" aria-labelledby="firstLoginModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="firstLoginModalLabel">Tukar Kata Laluan</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
-                </div>
-                <div class="modal-body">
-                    <p>Anda perlu menukar kata laluan kerana ini adalah kali pertama anda log masuk ke dalam sistem.</p>
-                </div>
-                <div class="modal-footer">
-                    <button id="goToPasswordPage" type="button" class="btn btn-primary">OK</button>
-                </div>
-            </div>
-        </div>
-    </div>
-@endif
-
-@if(session('password_changed'))
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            var modal = new bootstrap.Modal(document.getElementById('passwordChangedModal'));
-            modal.show();
-        });
-    </script>
-
-    <!-- Modal -->
-    <div class="modal fade" id="passwordChangedModal" tabindex="-1" role="dialog" aria-labelledby="modalTitle" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header text-white">
-                    <h5 class="modal-title" id="modalTitle">Berjaya</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
-                </div>
-                <div class="modal-body">
-                    Kata laluan anda telah berjaya dikemaskini.
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
-                </div>
-            </div>
-        </div>
-    </div>
-@endif
-
+  <!-- MODUL ADUAN -->
+  @if ($user_roles_admin == true || $user_roles_aduan == true)
   <div class="app-content-area">
-
-    <div class="row align-items-center">
-      <div class="col-xl-12 col-lg-12 col-md-12 col-12" style="margin-top:-25px;">
-        <div class="card rounded-bottom rounded-0 smooth-shadow-sm mb-5" style="background-color: #0066cc;">
-
-          <!-- nav -->
-          <ul class="nav nav-lt-tab px-4" id="pills-tab" role="tablist">
-            <li class="nav-item">
-              <a class="nav-link active" href="#" style="color:white; font-size:18px;">Utama</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="{{ route('pelesenan') }}" style="color:white; font-size:18px;">Pelesenan</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="{{ route('manual_pengguna') }}" style="color:white; font-size:18px;">Manual Pengguna</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="{{ route('pekeliling') }}" style="color:white; font-size:18px;">Pekeliling</a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="row align-items-center">
-      <div class="col-xl-12 col-lg-12 col-md-12 col-12">
-        <div class="card rounded-bottom rounded-0 smooth-shadow-sm mb-5" style="background-color: #ff1a1a;">
-
-          <!-- nav -->
-          <ul class="nav nav-lt-tab px-4" id="pills-tab" role="tablist">
-            <li class="nav-item">
-              <a class="nav-link active" href="#" style="color:white;">Tindakan</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="{{ route('infographic') }}" style="color:white;">Infografik</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="{{ route('info_hebahan') }}" style="color:white;">Info Semasa / Hebahan</a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="container-fluid">
-      <br/>
+    <div class="bg-primary pt-10 pb-21 mt-n6 mx-n4"></div>
+    <div class="container-fluid mt-n22">
       <div class="row">
         <div class="col-lg-12 col-md-12 col-12">
           <!-- Page header -->
           <div class="d-flex justify-content-between align-items-center mb-5">
             <div class="mb-2 mb-lg-0">
-              <h3 class="mb-0">SENARAI TINDAKAN - PERIKANAN MARIN</h3>
+              <h3 class="mb-0 text-white">Dashboard - Modul Aduan</h3>
             </div>
             <div>
             </div>
@@ -379,360 +234,266 @@ isFirstLogin: {{ $isFirstLogin ? 'yes' : 'no' }}
       </div>
 
       <div class="row">
-	
-	<div class="col-xl-3 col-lg-6 col-md-12 col-12 mb-5">
-						<!-- card -->
-						<div class="card h-100 card-lift card-color1" style="margin-bottom:-20px;">
-							<!-- card body -->
-							<div class="card-body">
-
-                <div class="position-relative d-flex flex-column justify-content-center align-items-center" style="margin-top:-10px;">
-
-                  <div class="icon-shape icon-md bg-secondary text-primary rounded-2 d-flex justify-content-center align-items-center">
-                    <i data-feather="list" style="color:white; width:20px; height:20px;"></i>
-                  </div>
-
-                  <h1 class="mb-1 fw-bold" style="margin-top:5px;">
-                    <a href="" style="color:white; text-decoration:none;">0</a>
-                  </h1>
-                </div>
-
-                <div class="d-flex justify-content-center align-items-center mb-1" style="margin-top:10px; margin-bottom:-10px;">
-                  <h4 class="mb-0" style="color:white; font-size:18px;">Semakan Permohonan</h4>
-                </div>
-
-              </div>
-						</div>
-				</div>
         <div class="col-xl-3 col-lg-6 col-md-12 col-12 mb-5">
-						<!-- card -->
-						<div class="card h-100 card-lift card-color1" >
-							<!-- card body -->
-							<div class="card-body">
-
-                <div class="position-relative d-flex flex-column justify-content-center align-items-center" style="margin-top:-10px;">
-
-                  <div class="icon-shape icon-md bg-secondary text-primary rounded-2 d-flex justify-content-center align-items-center">
-                    <i data-feather="calendar" style="color:white; width:20px; height:20px;"></i>
-                  </div>
-
-                  <h1 class="mb-1 fw-bold" style="margin-top:5px;">
-                    <a href="" style="color:white; text-decoration:none;">0</a>
-                  </h1>
+          <!-- card -->
+          <div class="card h-70 card-lift">
+            <!-- card body -->
+            <div class="card-body div-1">
+              <!-- heading -->
+              <div class="justify-content-between align-items-center mb-3">
+                <div>
+                  <h4 class="mb-0" style="text-align:center;">Aduan Selesai</h4>
                 </div>
-
-                <!-- Title wording -->
-                <div class="d-flex justify-content-center align-items-center mb-1" style="margin-top:10px;">
-                  <h4 class="mb-0" style="color:white; font-size:18px;">Kemasukan Tarikh Temuduga</h4>
-                </div>
-
               </div>
-						</div>
-				</div>
+              <!-- project number -->
+              <div class="lh-1">
+                <h1 class="mb-1 fw-bold text-center">{{ $complaintCompleted }}</h1><br/>
+                <p class="mb-0 text-center">
+                  <a href="{{ route('complaint2.complaintlist') }}" class="small-box-footer"><u>Lihat Butiran</u> <i class="fas fa-arrow-circle-right"></i></a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="col-xl-3 col-lg-6 col-md-12 col-12 mb-5">
-						<!-- card -->
-						<div class="card h-100 card-lift card-color1" >
-							<!-- card body -->
-							<div class="card-body">
-
-                <div class="position-relative d-flex flex-column justify-content-center align-items-center" style="margin-top:-10px;">
-
-                  <div class="icon-shape icon-md bg-secondary text-primary rounded-2 d-flex justify-content-center align-items-center">
-                    <i data-feather="check-circle" style="color:white; width:20px; height:20px;"></i>
-                  </div>
-
-                  <h1 class="mb-1 fw-bold" style="margin-top:5px;">
-                    <a href="" style="color:white; text-decoration:none;">0</a>
-                  </h1>
+          <!-- card -->
+          <div class="card h-70 card-lift">
+            <!-- card body -->
+            <div class="card-body div-red">
+              <!-- heading -->
+              <div class="justify-content-between align-items-center mb-3">
+                <div>
+                  <h4 class="mb-0" style="text-align:center;">Aduan Dalam Tindakan</h4>
                 </div>
-
-                <!-- Title wording -->
-                <div class="d-flex justify-content-center align-items-center mb-1" style="margin-top:10px;">
-                  <h4 class="mb-0" style="color:white; font-size:18px;">Pengesahan Senarai Temuduga</h4>
-                </div>
-
               </div>
-						</div>
-				</div>
+              <!-- project number -->
+              <div class="lh-1">
+                <h1 class="mb-1 fw-bold text-center">{{ $complaintAssigns }}</h1><br/>
+                <p class="mb-0 text-center">
+                  <a href="{{ route('complaint2.complaintlist') }}" class="small-box-footer"><u>Lihat Butiran</u> <i class="fas fa-arrow-circle-right"></i></a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
         <div class="col-xl-3 col-lg-6 col-md-12 col-12 mb-5">
-						<!-- card -->
-						<div class="card h-100 card-lift card-color1" >
-							<!-- card body -->
-							<div class="card-body">
 
-                <div class="position-relative d-flex flex-column justify-content-center align-items-center" style="margin-top:-10px;">
+        </div>
 
-                  <div class="icon-shape icon-md bg-secondary text-primary rounded-2 d-flex justify-content-center align-items-center">
-                    <i data-feather="calendar" style="color:white; width:20px; height:20px;"></i>
-                  </div>
-
-                  <h1 class="mb-1 fw-bold" style="margin-top:5px;">
-                    <a href="" style="color:white; text-decoration:none;">0</a>
-                  </h1>
-                </div>
-
-                <!-- Title wording -->
-                <div class="d-flex justify-content-center align-items-center mb-1" style="margin-top:10px;">
-                  <h4 class="mb-0" style="color:white; font-size:18px;">Kemasukan Tarikh LPI</h4>
-                </div>
-
-              </div>
-						</div>
-				</div>
         <div class="col-xl-3 col-lg-6 col-md-12 col-12 mb-5">
-						<!-- card -->
-						<div class="card h-100 card-lift card-color1" >
-							<!-- card body -->
-							<div class="card-body">
 
-                <div class="position-relative d-flex flex-column justify-content-center align-items-center" style="margin-top:-10px;">
-
-                  <div class="icon-shape icon-md bg-secondary text-primary rounded-2 d-flex justify-content-center align-items-center">
-                    <i data-feather="calendar" style="color:white; width:20px; height:20px;"></i>
-                  </div>
-
-                  <h1 class="mb-1 fw-bold" style="margin-top:5px;">
-                    <a href="" style="color:white; text-decoration:none;">0</a>
-                  </h1>
-                </div>
-
-                <!-- Title wording -->
-                <div class="d-flex justify-content-center align-items-center mb-1" style="margin-top:10px;">
-                  <h4 class="mb-0" style="color:white; font-size:18px;">Penentuan Tarikh LPI (FA)</h4>
-                </div>
-
-              </div>
-						</div>
-				</div>
-        <div class="col-xl-3 col-lg-6 col-md-12 col-12 mb-5">
-						<!-- card -->
-						<div class="card h-100 card-lift card-color1" >
-							<!-- card body -->
-							<div class="card-body">
-
-                <div class="position-relative d-flex flex-column justify-content-center align-items-center" style="margin-top:-10px;">
-
-                  <div class="icon-shape icon-md bg-secondary text-primary rounded-2 d-flex justify-content-center align-items-center">
-                    <i data-feather="calendar" style="color:white; width:20px; height:20px;"></i>
-                  </div>
-
-                  <h1 class="mb-1 fw-bold" style="margin-top:5px;">
-                    <a href="" style="color:white; text-decoration:none;">0</a>
-                  </h1>
-                </div>
-
-                <div class="d-flex justify-content-center align-items-center mb-1" style="margin-top:10px;">
-                  <h4 class="mb-0" style="color:white; font-size:18px;">Pengesahan Tarikh LPI (KDP)</h4>
-                </div>
-
-              </div>
-						</div>
-				</div>
-        <div class="col-xl-3 col-lg-6 col-md-12 col-12 mb-5">
-						<!-- card -->
-						<div class="card h-100 card-lift card-color1" >
-							<!-- card body -->
-							<div class="card-body">
-
-                <div class="position-relative d-flex flex-column justify-content-center align-items-center" style="margin-top:-10px;">
-
-                  <div class="icon-shape icon-md bg-secondary text-primary rounded-2 d-flex justify-content-center align-items-center">
-                    <i data-feather="file-text" style="color:white; width:20px; height:20px;"></i>
-                  </div>
-
-                  <h1 class="mb-1 fw-bold" style="margin-top:5px;">
-                    <a href="" style="color:white; text-decoration:none;">0</a>
-                  </h1>
-                </div>
-
-                <div class="d-flex justify-content-center align-items-center mb-1" style="margin-top:10px;">
-                  <h4 class="mb-0" style="color:white; font-size:18px;">Pemeriksaan LPI</h4>
-                </div>
-
-              </div>
-						</div>
-				</div>
-        <div class="col-xl-3 col-lg-6 col-md-12 col-12 mb-5">
-						<!-- card -->
-						<div class="card h-100 card-lift card-color1" >
-							<!-- card body -->
-							<div class="card-body">
-
-                <div class="position-relative d-flex flex-column justify-content-center align-items-center" style="margin-top:-10px;">
-
-                  <div class="icon-shape icon-md bg-secondary text-primary rounded-2 d-flex justify-content-center align-items-center">
-                    <i data-feather="file-text" style="color:white; width:20px; height:20px;"></i>
-                  </div>
-
-                  <h1 class="mb-1 fw-bold" style="margin-top:5px;">
-                    <a href="" style="color:white; text-decoration:none;">0</a>
-                  </h1>
-                </div>
-
-                <div class="d-flex justify-content-center align-items-center mb-1" style="margin-top:10px;">
-                  <h4 class="mb-0" style="color:white; font-size:18px;">Mesyuarat Kick-Off 0%</h4>
-                </div>
-
-              </div>
-						</div>
-				</div>
-        <div class="col-xl-3 col-lg-6 col-md-12 col-12 mb-5">
-						<!-- card -->
-						<div class="card h-100 card-lift card-color1" >
-							<!-- card body -->
-							<div class="card-body">
-
-                <div class="position-relative d-flex flex-column justify-content-center align-items-center" style="margin-top:-10px;">
-
-                  <div class="icon-shape icon-md bg-secondary text-primary rounded-2 d-flex justify-content-center align-items-center">
-                    <i data-feather="file-text" style="color:white; width:20px; height:20px;"></i>
-                  </div>
-
-                  <h1 class="mb-1 fw-bold" style="margin-top:5px;">
-                    <a href="" style="color:white; text-decoration:none;">0</a>
-                  </h1>
-                </div>
-
-                <div class="d-flex justify-content-center align-items-center mb-1" style="margin-top:10px;">
-                  <h4 class="mb-0" style="color:white; font-size:18px;">Mesyuarat 50%</h4>
-                </div>
-
-              </div>
-						</div>
-				</div>
-        <div class="col-xl-3 col-lg-6 col-md-12 col-12 mb-5">
-						<!-- card -->
-						<div class="card h-100 card-lift card-color1" >
-							<!-- card body -->
-							<div class="card-body">
-
-                <div class="position-relative d-flex flex-column justify-content-center align-items-center" style="margin-top:-10px;">
-
-                  <div class="icon-shape icon-md bg-secondary text-primary rounded-2 d-flex justify-content-center align-items-center">
-                    <i data-feather="file-text" style="color:white; width:20px; height:20px;"></i>
-                  </div>
-
-                  <h1 class="mb-1 fw-bold" style="margin-top:5px;">
-                    <a href="" style="color:white; text-decoration:none;">0</a>
-                  </h1>
-                </div>
-
-                <div class="d-flex justify-content-center align-items-center mb-1" style="margin-top:10px;">
-                  <h4 class="mb-0" style="color:white; font-size:18px;">Mesyuarat 100%</h4>
-                </div>
-
-              </div>
-						</div>
-				</div>
-        <div class="col-xl-3 col-lg-6 col-md-12 col-12 mb-5">
-						<!-- card -->
-						<div class="card h-100 card-lift card-color1" >
-							<!-- card body -->
-							<div class="card-body">
-
-                <div class="position-relative d-flex flex-column justify-content-center align-items-center" style="margin-top:-10px;">
-
-                  <div class="icon-shape icon-md bg-secondary text-primary rounded-2 d-flex justify-content-center align-items-center">
-                    <i data-feather="file-text" style="color:white; width:20px; height:20px;"></i>
-                  </div>
-
-                  <h1 class="mb-1 fw-bold" style="margin-top:5px;">
-                    <a href="" style="color:white; text-decoration:none;">0</a>
-                  </h1>
-                </div>
-
-                <div class="d-flex justify-content-center align-items-center mb-1" style="margin-top:10px;">
-                  <h4 class="mb-0" style="color:white; font-size:18px;">Laporan HOB</h4>
-                </div>
-
-              </div>
-						</div>
-				</div>
-        <div class="col-xl-3 col-lg-6 col-md-12 col-12 mb-5">
-						<!-- card -->
-						<div class="card h-100 card-lift card-color1" >
-							<!-- card body -->
-							<div class="card-body">
-
-                <div class="position-relative d-flex flex-column justify-content-center align-items-center" style="margin-top:-10px;">
-
-                  <div class="icon-shape icon-md bg-secondary text-primary rounded-2 d-flex justify-content-center align-items-center">
-                    <i data-feather="check-circle" style="color:white; width:20px; height:20px;"></i>
-                  </div>
-
-                  <h1 class="mb-1 fw-bold" style="margin-top:5px;">
-                    <a href="" style="color:white; text-decoration:none;">0</a>
-                  </h1>
-                </div>
-
-                <div class="d-flex justify-content-center align-items-center mb-1" style="margin-top:10px;">
-                  <h4 class="mb-0" style="color:white; font-size:18px;">Sokongan Permohonan</h4>
-                </div>
-
-              </div>
-						</div>
-				</div>
-        <div class="col-xl-3 col-lg-6 col-md-12 col-12 mb-5">
-						<!-- card -->
-						<div class="card h-100 card-lift card-color1" >
-							<!-- card body -->
-							<div class="card-body">
-
-                <div class="position-relative d-flex flex-column justify-content-center align-items-center" style="margin-top:-10px;">
-
-                  <div class="icon-shape icon-md bg-secondary text-primary rounded-2 d-flex justify-content-center align-items-center">
-                    <i data-feather="check-square" style="color:white; width:20px; height:20px;"></i>
-                  </div>
-
-                  <h1 class="mb-1 fw-bold" style="margin-top:5px;">
-                    <a href="" style="color:white; text-decoration:none;">0</a>
-                  </h1>
-                </div>
-
-                <div class="d-flex justify-content-center align-items-center mb-1" style="margin-top:10px;">
-                  <h4 class="mb-0" style="color:white; font-size:18px;">Kelulusan Permohonan</h4>
-                </div>
-
-              </div>
-						</div>
-				</div>
-        <div class="col-xl-3 col-lg-6 col-md-12 col-12 mb-5">
-						<!-- card -->
-						<div class="card h-100 card-lift card-color1" >
-							<!-- card body -->
-							<div class="card-body">
-
-                <div class="position-relative d-flex flex-column justify-content-center align-items-center" style="margin-top:-10px;">
-
-                  <div class="icon-shape icon-md bg-secondary text-primary rounded-2 d-flex justify-content-center align-items-center">
-                    <i data-feather="printer" style="color:white; width:20px; height:20px;"></i>
-                  </div>
-
-                  <h1 class="mb-1 fw-bold" style="margin-top:5px;">
-                    <a href="" style="color:white; text-decoration:none;">0</a>
-                  </h1>
-                </div>
-
-                <div class="d-flex justify-content-center align-items-center mb-1" style="margin-top:10px;">
-                  <h4 class="mb-0" style="color:white; font-size:18px;">Cetak Kad / Lesen / Geran</h4>
-                </div>
-
-              </div>
-						</div>
-				</div>	
-          
+        </div>
       </div>
+
     </div>
+  </div>
+  @endif
 
-
-    <div class="container-fluid">
-      <br/>
+  @if ($user_roles_admin == true)
+  <div class="app-content-area">
+    <div class="bg-primary pt-10 pb-21 mt-n6 mx-n4"></div>
+    <div class="container-fluid mt-n22">
       <div class="row">
         <div class="col-lg-12 col-md-12 col-12">
           <!-- Page header -->
           <div class="d-flex justify-content-between align-items-center mb-5">
             <div class="mb-2 mb-lg-0">
-              <h3 class="mb-0">SENARAI TINDAKAN - PERIKANAN DARAT</h3>
+              <h3 class="mb-0 text-white">Dashboard</h3>
+            </div>
+            <div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="row">
+        <div class="col-xl-3 col-lg-6 col-md-12 col-12 mb-5">
+          <!-- card -->
+          <div class="card h-70 card-lift">
+            <!-- card body -->
+            <div class="card-body div-1">
+              <!-- heading -->
+              <div class="justify-content-between align-items-center mb-3">
+                <div>
+                  <h4 class="mb-0" style="text-align:center;">Jumlah Vesel Aktif</h4>
+                </div>
+              </div>
+              <!-- project number -->
+              <div class="lh-1">
+                <h1 class="mb-1 fw-bold text-center">0</h1><br/>
+                <p class="mb-0 text-center">
+                  <a href="#" class="small-box-footer"><u>Lihat Butiran</u> <i class="fas fa-arrow-circle-right"></i></a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-3 col-lg-6 col-md-12 col-12 mb-5">
+          <!-- card -->
+          <div class="card h-70 card-lift">
+            <!-- card body -->
+            <div class="card-body div-red">
+              <!-- heading -->
+              <div class="justify-content-between align-items-center mb-3">
+                <div>
+                  <h4 class="mb-0" style="text-align:center;">Jumlah Vesel Tamat Tempoh</h4>
+                </div>
+              </div>
+              <!-- project number -->
+              <div class="lh-1">
+                <h1 class="mb-1 fw-bold text-center">0</h1><br/>
+                <p class="mb-0 text-center">
+                  <a href="#" class="small-box-footer"><u>Lihat Butiran</u> <i class="fas fa-arrow-circle-right"></i></a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-xl-3 col-lg-6 col-md-12 col-12 mb-5">
+          <!-- card -->
+          <div class="card h-70 card-lift">
+            <!-- card body -->
+            <div class="card-body div-1">
+              <!-- heading -->
+              <div class="justify-content-between align-items-center mb-3">
+                <div>
+                  <h4 class="mb-0" style="text-align:center;">Jumlah Vesel Aktif</h4>
+                </div>
+              </div>
+              <!-- project number -->
+              <div class="lh-1">
+                <h1 class="mb-1 fw-bold text-center">0</h1><br/>
+                <p class="mb-0 text-center">
+                  <a href="#" class="small-box-footer"><u>Lihat Butiran</u> <i class="fas fa-arrow-circle-right"></i></a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-3 col-lg-6 col-md-12 col-12 mb-5">
+          <!-- card -->
+          <div class="card h-70 card-lift">
+            <!-- card body -->
+            <div class="card-body div-red">
+              <!-- heading -->
+              <div class="justify-content-between align-items-center mb-3">
+                <div>
+                  <h4 class="mb-0" style="text-align:center;">Jumlah Vesel Tamat Tempoh</h4>
+                </div>
+              </div>
+              <!-- project number -->
+              <div class="lh-1">
+                <h1 class="mb-1 fw-bold text-center">0</h1><br/>
+                <p class="mb-0 text-center">
+                  <a href="#" class="small-box-footer"><u>Lihat Butiran</u> <i class="fas fa-arrow-circle-right"></i></a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Chart -->
+      <div class="row  mb-5">
+        <div class="col-6">
+          <div class="card h-70">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h4 class="mb-0">Demographics</h4>
+
+              <div class="dropdown dropstart">
+                <a href="#!" class="btn btn-ghost btn-icon btn-sm rounded-circle" data-bs-toggle="dropdown" aria-expanded="false">
+                  <i data-feather="more-vertical" class="icon-xs"></i>
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item d-flex align-items-center" href="#!">Action</a></li>
+                  <li><a class="dropdown-item d-flex align-items-center" href="#!">Another action</a></li>
+                  <li><a class="dropdown-item d-flex align-items-center" href="#!">Something else here</a></li>
+                </ul>
+              </div>
+              </div>
+            <div class="card-body">
+
+
+              <div id="chartGraphics"></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="card h-70">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h4 class="mb-0">Social Traffic</h4>
+              <div class="dropdown dropstart">
+                <a href="#!" class="btn btn-ghost btn-icon btn-sm rounded-circle" data-bs-toggle="dropdown" aria-expanded="false">
+                  <i data-feather="more-vertical" class="icon-xs"></i>
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item d-flex align-items-center" href="#!">Action</a></li>
+                  <li><a class="dropdown-item d-flex align-items-center" href="#!">Another action</a></li>
+                  <li><a class="dropdown-item d-flex align-items-center" href="#!">Something else here</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="card-body">
+
+              <div class="row align-items-center g-0">
+                <div class="col-md-5">
+                  <div id="socialTraffic" class="d-flex justify-content-center"></div>
+                </div>
+                <div class="col-md-7">
+                  <ul class="list-group list-group-flush px-6 py-4">
+                    <li class="list-group-item  d-flex justify-content-between">
+                      <span class="text-muted">Quora</span>
+                      <span>460 / 83%</span>
+                    </li>
+                    <li class="list-group-item  d-flex justify-content-between">
+                      <span class="text-muted">Twitter</span>
+                      <span>320 / 24%</span>
+                    </li>
+                    <li class="list-group-item  d-flex justify-content-between">
+                      <span class="text-muted">Facebook</span>
+                      <span>123 / 12%</span>
+                    </li>
+                    <li class="list-group-item  d-flex justify-content-between">
+                      <span class="text-muted">Youtube</span>
+                      <span>109 / 10%</span>
+                    </li>
+                    <li class="list-group-item  d-flex justify-content-between">
+                      <span class="text-muted">LinkedIn</span>
+                      <span>88 / 8%</span>
+                    </li>
+                    <li class="list-group-item  d-flex justify-content-between">
+                      <span class="text-muted">Reddit</span>
+                      <span>40 / 4%</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+  @endif
+
+  @if ($user_roles_admin != true)
+  <div class="app-content-area">
+    <div class="bg-primary pt-10 pb-21 mt-n6 mx-n4"></div>
+    <div class="container-fluid mt-n22">
+      <div class="row">
+        <div class="col-lg-12 col-md-12 col-12">
+          <!-- Page header -->
+          <div class="d-flex justify-content-between align-items-center mb-5">
+            <div class="mb-2 mb-lg-0">
+              <h3 class="mb-0 text-white">Dashboard - Modul Aduan</h3>
             </div>
             <div>
             </div>
@@ -741,221 +502,63 @@ isFirstLogin: {{ $isFirstLogin ? 'yes' : 'no' }}
       </div>
 
       <div class="row">
-      <div class="col-xl-3 col-lg-6 col-md-12 col-12 mb-5">
-						<!-- card -->
-						<div class="card h-100 card-lift card-color2" >
-							<!-- card body -->
-							<div class="card-body">
-
-                <div class="position-relative d-flex justify-content-end align-items-center" style="margin-top:-10px;">
-
-                  <div class="position-absolute top-50 start-50 translate-middle">
-                    <div class="icon-shape icon-md bg-secondary text-primary rounded-2 d-flex justify-content-center align-items-center">
-                      <i data-feather="list" style="color:white; width:20px; height:20px;"></i>
-                    </div>
-                  </div>
-
-                  <h1 class="mb-1 fw-bold">
-                    <a href="" style="color:white; text-decoration:none;">1</a>
-                  </h1>
-                </div>
-
-                <div class="d-flex justify-content-center align-items-center mb-1" style="margin-top:20px;">
-                  <h4 class="mb-0" style="color:white; font-size:18px;">Semakan Permohonan</h4>
-                </div>
-
-              </div>
-						</div>
-				</div>
         <div class="col-xl-3 col-lg-6 col-md-12 col-12 mb-5">
-						<!-- card -->
-						<div class="card h-100 card-lift card-color2" >
-							<!-- card body -->
-							<div class="card-body">
-
-                <div class="position-relative d-flex justify-content-end align-items-center" style="margin-top:-10px;">
-
-                  <div class="position-absolute top-50 start-50 translate-middle">
-                    <div class="icon-shape icon-md bg-secondary text-primary rounded-2 d-flex justify-content-center align-items-center">
-                      <i data-feather="check-circle" style="color:white; width:20px; height:20px;"></i>
-                    </div>
-                  </div>
-
-                  <h1 class="mb-1 fw-bold">
-                    <a href="" style="color:white; text-decoration:none;">0</a>
-                  </h1>
+          <!-- card -->
+          <div class="card h-70 card-lift">
+            <!-- card body -->
+            <div class="card-body div-1">
+              <!-- heading -->
+              <div class="justify-content-between align-items-center mb-3">
+                <div>
+                  <h4 class="mb-0" style="text-align:center;">Aduan Selesai</h4>
                 </div>
-
-                <div class="d-flex justify-content-center align-items-center mb-1" style="margin-top:20px;">
-                  <h4 class="mb-0" style="color:white; font-size:18px;">Sokongan Permohonan</h4>
-                </div>
-
               </div>
-						</div>
-				</div>
+              <!-- project number -->
+              <div class="lh-1">
+                <h1 class="mb-1 fw-bold text-center">{{ $complaintCompleted }}</h1><br/>
+                <p class="mb-0 text-center">
+                  <a href="{{ route('complaint2.complaintlist') }}" class="small-box-footer"><u>Lihat Butiran</u> <i class="fas fa-arrow-circle-right"></i></a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="col-xl-3 col-lg-6 col-md-12 col-12 mb-5">
-						<!-- card -->
-						<div class="card h-100 card-lift card-color2" >
-							<!-- card body -->
-							<div class="card-body">
-
-                <div class="position-relative d-flex justify-content-end align-items-center" style="margin-top:-10px;">
-
-                  <div class="position-absolute top-50 start-50 translate-middle">
-                    <div class="icon-shape icon-md bg-secondary text-primary rounded-2 d-flex justify-content-center align-items-center">
-                      <i data-feather="refresh-cw" style="color:white; width:20px; height:20px;"></i>
-                    </div>
-                  </div>
-
-                  <h1 class="mb-1 fw-bold">
-                    <a href="" style="color:white; text-decoration:none;">0</a>
-                  </h1>
+          <!-- card -->
+          <div class="card h-70 card-lift">
+            <!-- card body -->
+            <div class="card-body div-red">
+              <!-- heading -->
+              <div class="justify-content-between align-items-center mb-3">
+                <div>
+                  <h4 class="mb-0" style="text-align:center;">Aduan Dalam Tindakan</h4>
                 </div>
-
-                <div class="d-flex justify-content-center align-items-center mb-1" style="margin-top:20px;">
-                  <h4 class="mb-0" style="color:white; font-size:18px;">Jana Permohonan (Negeri)</h4>
-                </div>
-
               </div>
-						</div>
-				</div>
+              <!-- project number -->
+              <div class="lh-1">
+                <h1 class="mb-1 fw-bold text-center">{{ $complaintAssigns }}</h1><br/>
+                <p class="mb-0 text-center">
+                  <a href="{{ route('complaint2.complaintlist') }}" class="small-box-footer"><u>Lihat Butiran</u> <i class="fas fa-arrow-circle-right"></i></a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
         <div class="col-xl-3 col-lg-6 col-md-12 col-12 mb-5">
-						<!-- card -->
-						<div class="card h-100 card-lift card-color2" >
-							<!-- card body -->
-							<div class="card-body">
 
-                <div class="position-relative d-flex justify-content-end align-items-center" style="margin-top:-10px;">
+        </div>
 
-                  <div class="position-absolute top-50 start-50 translate-middle">
-                    <div class="icon-shape icon-md bg-secondary text-primary rounded-2 d-flex justify-content-center align-items-center">
-                      <i data-feather="list" style="color:white; width:20px; height:20px;"></i>
-                    </div>
-                  </div>
-
-                  <h1 class="mb-1 fw-bold">
-                    <a href="" style="color:white; text-decoration:none;">0</a>
-                  </h1>
-                </div>
-
-                <div class="d-flex justify-content-center align-items-center mb-1" style="margin-top:20px;">
-                  <h4 class="mb-0" style="color:white; font-size:18px;">Keputusan Mesyuarat (Negeri)</h4>
-                </div>
-
-              </div>
-						</div>
-				</div>
         <div class="col-xl-3 col-lg-6 col-md-12 col-12 mb-5">
-						<!-- card -->
-						<div class="card h-100 card-lift card-color2" >
-							<!-- card body -->
-							<div class="card-body">
 
-                <div class="position-relative d-flex justify-content-end align-items-center" style="margin-top:-10px;">
-
-                  <div class="position-absolute top-50 start-50 translate-middle">
-                    <div class="icon-shape icon-md bg-secondary text-primary rounded-2 d-flex justify-content-center align-items-center">
-                      <i data-feather="refresh-cw" style="color:white; width:20px; height:20px;"></i>
-                    </div>
-                  </div>
-
-                  <h1 class="mb-1 fw-bold">
-                    <a href="" style="color:white; text-decoration:none;">0</a>
-                  </h1>
-                </div>
-
-                <div class="d-flex justify-content-center align-items-center mb-1" style="margin-top:20px;">
-                  <h4 class="mb-0" style="color:white; font-size:18px;">Jana Permohonan (HQ)</h4>
-                </div>
-
-              </div>
-						</div>
-				</div>
-        <div class="col-xl-3 col-lg-6 col-md-12 col-12 mb-5">
-						<!-- card -->
-						<div class="card h-100 card-lift card-color2" >
-							<!-- card body -->
-							<div class="card-body">
-
-                <div class="position-relative d-flex justify-content-end align-items-center" style="margin-top:-10px;">
-
-                  <div class="position-absolute top-50 start-50 translate-middle">
-                    <div class="icon-shape icon-md bg-secondary text-primary rounded-2 d-flex justify-content-center align-items-center">
-                      <i data-feather="list" style="color:white; width:20px; height:20px;"></i>
-                    </div>
-                  </div>
-
-                  <h1 class="mb-1 fw-bold">
-                    <a href="" style="color:white; text-decoration:none;">0</a>
-                  </h1>
-                </div>
-
-                <div class="d-flex justify-content-center align-items-center mb-1" style="margin-top:20px;">
-                  <h4 class="mb-0" style="color:white; font-size:18px;">Keputusan Mesyuarat (HQ)</h4>
-                </div>
-
-              </div>
-						</div>
-				</div>
-        <div class="col-xl-3 col-lg-6 col-md-12 col-12 mb-5">
-						<!-- card -->
-						<div class="card h-100 card-lift card-color2" >
-							<!-- card body -->
-							<div class="card-body">
-
-                <div class="position-relative d-flex justify-content-end align-items-center" style="margin-top:-10px;">
-
-                  <div class="position-absolute top-50 start-50 translate-middle">
-                    <div class="icon-shape icon-md bg-secondary text-primary rounded-2 d-flex justify-content-center align-items-center">
-                      <i data-feather="check-square" style="color:white; width:20px; height:20px;"></i>
-                    </div>
-                  </div>
-
-                  <h1 class="mb-1 fw-bold">
-                    <a href="" style="color:white; text-decoration:none;">3</a>
-                  </h1>
-                </div>
-
-                <div class="d-flex justify-content-center align-items-center mb-1" style="margin-top:20px;">
-                  <h4 class="mb-0" style="color:white; font-size:18px;">Kelulusan Permohonan</h4>
-                </div>
-
-              </div>
-						</div>
-				</div>
-        <div class="col-xl-3 col-lg-6 col-md-12 col-12 mb-5">
-						<!-- card -->
-						<div class="card h-100 card-lift card-color2" >
-							<!-- card body -->
-							<div class="card-body">
-
-                <div class="position-relative d-flex justify-content-end align-items-center" style="margin-top:-10px;">
-
-                  <div class="position-absolute top-50 start-50 translate-middle">
-                    <div class="icon-shape icon-md bg-secondary text-primary rounded-2 d-flex justify-content-center align-items-center">
-                      <i data-feather="printer" style="color:white; width:20px; height:20px;"></i>
-                    </div>
-                  </div>
-
-                  <h1 class="mb-1 fw-bold">
-                    <a href="" style="color:white; text-decoration:none;">0</a>
-                  </h1>
-                </div>
-
-                <div class="d-flex justify-content-center align-items-center mb-1" style="margin-top:20px;">
-                  <h4 class="mb-0" style="color:white; font-size:18px;">Cetak Kad / Lesen / Geran</h4>
-                </div>
-
-              </div>
-						</div>
-				</div>          
+        </div>
       </div>
+
     </div>
-
-    
   </div>
+  @endif
 
-  </div>
 </div>
 
 @endsection

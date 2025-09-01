@@ -87,11 +87,10 @@
                             <div class="card-header"></div>
                             <div class="card-body">
 
-                               <div>
+                                <div class="border p-5" style="border-radius: 20px">
                                     <div class="row">
                                         <!-- Left Column -->
-                                       <div class="col-md-6">
-                                            <div class="table-responsive">
+                                        <div class="col-md-6">
                                             <table class="table-borderless table">
                                                 <tbody>
                                                     <tr>
@@ -99,7 +98,7 @@
                                                         <td class="col-md-1">:</td>
                                                         <td>
                                                             <input type="text" class="form-control"
-                                                                value="{{ strtoupper($userDetail->name ?? 'TIDAK DIKETAHUI') }}"
+                                                                value="{{ $userDetail->name ?? 'Tidak Diketahui' }}"
                                                                 readonly>
                                                         </td>
                                                     </tr>
@@ -108,7 +107,7 @@
                                                         <td>:</td>
                                                         <td>
                                                             <input type="text" class="form-control"
-                                                                value="{{ $userDetail->identity_card_number ?? 'TIDAK DIKETAHUI' }}"
+                                                                value="{{ $userDetail->identity_card_number ?? 'Tidak Diketahui' }}"
                                                                 readonly>
                                                         </td>
                                                     </tr>
@@ -117,7 +116,7 @@
                                                         <td>:</td>
                                                         <td>
                                                             <input type="text" class="form-control"
-                                                                value="{{ $jetty->jetty_name ?? 'TIDAK DIKETAHUI' }}"
+                                                                value="{{ $jetty->jetty_name ?? 'Tidak Diketahui' }}"
                                                                 readonly>
                                                         </td>
                                                     </tr>
@@ -135,8 +134,7 @@
                                         </div>
 
                                         <!-- Right Column -->
-                                       <div class="col-md-6">
-                                            <div class="table-responsive">
+                                        <div class="col-md-6">
                                             <table class="table-borderless table">
                                                 <tbody>
                                                     <tr>
@@ -144,7 +142,7 @@
                                                         <td class="col-md-1">:</td>
                                                         <td>
                                                             <input type="text" class="form-control"
-                                                                value="{{ $application->applicationType->name_ms ?? 'TIDAK DIKETAHUI' }}"
+                                                                value="{{ $application->applicationType->name_ms ?? 'Tidak Diketahui' }}"
                                                                 readonly>
                                                         </td>
                                                     </tr>
@@ -153,7 +151,7 @@
                                                         <td>:</td>
                                                         <td>
                                                             <input type="text" class="form-control"
-                                                                value="{{ $application->no_rujukan ?? 'TIDAK DIKETAHUI' }}"
+                                                                value="{{ $application->no_rujukan ?? 'Tidak Diketahui' }}"
                                                                 readonly>
                                                         </td>
                                                     </tr>
@@ -162,7 +160,7 @@
                                                         <td>:</td>
                                                         <td>
                                                             <input type="text" class="form-control"
-                                                                value="{{ $application->created_at?->format('d-m-Y') ?? 'TIDAK DIKETAHUI' }}"
+                                                                value="{{ $application->created_at?->format('d-m-Y') ?? 'Tidak Diketahui' }}"
                                                                 readonly>
                                                         </td>
                                                     </tr>
@@ -235,17 +233,18 @@
                                                         <tr>
                                                             <td class="col-md-4">Nama</td>
                                                             <td class="col-md-1 text-center">:</td>
-                                                            <td>{{ strtoupper($userDetail->name ?? 'TIDAK DIKETAHUI') }}</td>
+                                                            <td>{{ $userDetail->name ?? 'Tidak Diketahui' }}</td>
                                                         </tr>
                                                         <tr>
                                                             <td>No. I/C</td>
                                                             <td class="text-center">:</td>
-                                                            <td>{{ $userDetail->identity_card_number ?? 'TIDAK DIKETAHUI' }}</td>
+                                                            <td>{{ $userDetail->identity_card_number ?? 'Tidak
+                                                                Diketahui' }}</td>
                                                         </tr>
                                                         <tr>
                                                             <td>No. Telefon</td>
                                                             <td class="text-center">:</td>
-                                                            <td>{{ $userDetail->phone_number ?? 'TIDAK DIKETAHUI' }}
+                                                            <td>{{ $userDetail->phone_number ?? 'Tidak Diketahui' }}
                                                             </td>
                                                         </tr>
                                                         <tr>
@@ -267,22 +266,22 @@
                                                         <tr>
                                                             <td class="col-md-4">Alamat</td>
                                                             <td class="col-md-1 text-center">:</td>
-                                                            <td>{{ $userDetail->address ?? 'TIDAK DIKETAHUI' }}</td>
+                                                            <td>{{ $userDetail->address ?? 'Tidak Diketahui' }}</td>
                                                         </tr>
                                                         <tr>
                                                             <td>Poskod</td>
                                                             <td class="text-center">:</td>
-                                                            <td>{{ $userDetail->postcode ?? 'TIDAK DIKETAHUI' }}</td>
+                                                            <td>{{ $userDetail->postcode ?? 'Tidak Diketahui' }}</td>
                                                         </tr>
                                                         <tr>
                                                             <td>Daerah</td>
                                                             <td class="text-center">:</td>
-                                                            <td>{{ strtoupper($userDetail->district_name ?? 'TIDAK DIKETAHUI')  }}</td>
+                                                            <td>{{ $userDetail->district ?? 'Tidak Diketahui' }}</td>
                                                         </tr>
                                                         <tr>
                                                             <td>Negeri</td>
                                                             <td class="text-center">:</td>
-                                                            <td>{{ strtoupper($userDetail->state_name ?? 'TIDAK DIKETAHUI') }}</td>
+                                                            <td>{{ $userDetail->state ?? 'Tidak Diketahui' }}</td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
@@ -298,25 +297,25 @@
                                                         <tr>
                                                             <td class="col-md-4">Alamat</td>
                                                             <td class="col-md-1 text-center">:</td>
-                                                            <td>{{ $userDetail->mailing_address ?? 'TIDAK DIKETAHUI' }}
+                                                            <td>{{ $userDetail->mailing_address ?? 'Tidak Diketahui' }}
                                                             </td>
                                                         </tr>
                                                         <tr>
                                                             <td>Poskod</td>
                                                             <td class="text-center">:</td>
-                                                            <td>{{ $userDetail->mailing_postcode ?? 'TIDAK DIKETAHUI' }}
+                                                            <td>{{ $userDetail->mailing_postcode ?? 'Tidak Diketahui' }}
                                                             </td>
                                                         </tr>
                                                         <tr>
                                                             <td>Daerah</td>
                                                             <td class="text-center">:</td>
-                                                            <td>{{ $userDetail->mailing_district ?? 'TIDAK DIKETAHUI' }}
+                                                            <td>{{ $userDetail->mailing_district ?? 'Tidak Diketahui' }}
                                                             </td>
                                                         </tr>
                                                         <tr>
                                                             <td>Negeri</td>
                                                             <td class="text-center">:</td>
-                                                            <td>{{ $userDetail->mailing_state ?? 'TIDAK DIKETAHUI' }}
+                                                            <td>{{ $userDetail->mailing_state ?? 'Tidak Diketahui' }}
                                                             </td>
                                                         </tr>
                                                     </tbody>
@@ -339,16 +338,18 @@
                                                             <td class="col-md-4">Tahun Menjadi Nelayan</td>
                                                             <td class="col-md-1 text-center">:</td>
                                                             <td>{{ $useOff ? ($fishermanInfoOff->year_become_fisherman
-                                                                ?? 'TIDAK DIKETAHUI') :
-                                                                ($fishermanInfo['year_become_fisherman'] ?? 'TIDAK DIKETAHUI') }}</td>
+                                                                ?? 'Tidak Diketahui') :
+                                                                ($fishermanInfo['year_become_fisherman'] ?? 'Tidak
+                                                                Diketahui') }}</td>
                                                         </tr>
                                                         <tr>
                                                             <td class="col-md-4">Tempoh Menjadi Nelayan</td>
                                                             <td class="col-md-1 text-center">:</td>
                                                             <td>{{ $useOff ?
                                                                 ($fishermanInfoOff->becoming_fisherman_duration ??
-                                                                'TIDAK DIKETAHUI') :
-                                                                ($fishermanInfo['becoming_fisherman_duration'] ?? 'TIDAK DIKETAHUI') }} TAHUN</td>
+                                                                'Tidak Diketahui') :
+                                                                ($fishermanInfo['becoming_fisherman_duration'] ?? 'Tidak
+                                                                Diketahui') }} Tahun</td>
                                                         </tr>
                                                         <tr>
                                                             <td class="col-md-4">Hari Bekerja Menangkap Ikan Sebulan
@@ -356,9 +357,9 @@
                                                             <td class="col-md-1 text-center">:</td>
                                                             <td>{{ $useOff ?
                                                                 ($fishermanInfoOff->working_days_fishing_per_month ??
-                                                                'TIDAK DIKETAHUI') :
+                                                                'Tidak Diketahui') :
                                                                 ($fishermanInfo['working_days_fishing_per_month'] ??
-                                                                'TIDAK DIKETAHUI') }}</td>
+                                                                'Tidak Diketahui') }}</td>
                                                         </tr>
                                                         <tr>
                                                             <td class="col-md-4">Pendapatan Tahunan Dari Menangkap Ikan
@@ -390,20 +391,22 @@
                                                             <td class="col-md-4">Menerima Pencen</td>
                                                             <td class="col-md-1 text-center">:</td>
                                                             <td>{{ ($useOff ? ($fishermanInfoOff->receive_pension ?? 0)
-                                                                : ($fishermanInfo['receive_pension'] ?? 0)) == 1 ? 'YA': 'TIDAK' }}</td>
+                                                                : ($fishermanInfo['receive_pension'] ?? 0)) == 1 ? 'Ya'
+                                                                : 'Tidak' }}</td>
                                                         </tr>
                                                         <tr>
                                                             <td class="col-md-4">Menerima Bantuan Kewangan</td>
                                                             <td class="col-md-1 text-center">:</td>
                                                             <td>{{ ($useOff ? ($fishermanInfoOff->receive_financial_aid
                                                                 ?? 0) : ($fishermanInfo['receive_financial_aid'] ?? 0))
-                                                                == 1 ? 'YA' : 'TIDAK' }}</td>
+                                                                == 1 ? 'Ya' : 'Tidak' }}</td>
                                                         </tr>
                                                         <tr>
                                                             <td class="col-md-4">Pencarum KWSP</td>
                                                             <td class="col-md-1 text-center">:</td>
                                                             <td>{{ ($useOff ? ($fishermanInfoOff->epf_contributor ?? 0)
-                                                                : ($fishermanInfo['epf_contributor'] ?? 0)) == 1 ? 'YA': 'TIDAK' }}</td>
+                                                                : ($fishermanInfo['epf_contributor'] ?? 0)) == 1 ? 'Ya'
+                                                                : 'Tidak' }}</td>
                                                         </tr>
                                                         <tr>
                                                             <td class="col-md-4">Agensi Memberi Bantuan</td>
@@ -434,7 +437,7 @@
 
                                             </div>
 
-                                           <div class="tab-pane fade " id="content-tab2" role="tabpanel" aria-labelledby="tab2-link">
+                                           <div class="tab-pane fade p-4" id="content-tab2" role="tabpanel" aria-labelledby="tab2-link">
 
                                                 <section>
                                                     @php
@@ -476,6 +479,56 @@
 
                                                 </section>
 
+                                                <section>
+                                                    <br>
+                                                    <div class="mb-3">
+                                                        <h4 class="fw-bold">Rekod Jeti / Pangkalan</h4>
+                                                        <small class="text-muted m-0">Maklumat berkaitan lokasi atau kawasan
+                                                            jeti di
+                                                            mana nelayan menjalankan
+                                                            aktiviti
+                                                            operasi semasa.</small>
+                                                        <hr>
+                                                    </div>
+
+                                                    <div class="p-2 border rounded">
+
+                                                        <table class="table table-borderless">
+                                                            <thead class="table-light">
+                                                                <tr>
+                                                                    <th style="width: 5%">Bil</th>
+                                                                    <th style="width: 10%">Tarikh</th>
+                                                                    <th>Negeri</th>
+                                                                    <th>Daerah</th>
+                                                                    <th>Jeti</th>
+                                                                    <th>Sungai</th>
+
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                @forelse ($jettyOffColl as $index => $jetty)
+                                                                <tr>
+                                                                    <td>{{ $index + 1 }}</td>
+                                                                    <td>{{ $jetty->created_at ? $jetty->created_at->format('d/m/Y')
+                                                                        : '-' }}</td>
+
+                                                                    <td>{{ $jetty->state_name }}</td>
+                                                                    <td>{{ $jetty->district_name }}</td>
+                                                                    <td>{{ $jetty->jetty_name }}</td>
+                                                                    <td>{{ $jetty->river_name }}</td>
+
+                                                                </tr>
+                                                                @empty
+                                                                <tr>
+                                                                    <td colspan="6" class="text-center">Tiada rekod dijumpai</td>
+                                                                </tr>
+                                                                @endforelse
+                                                            </tbody>
+                                                        </table>
+
+                                                    </div>
+
+                                                </section>
 
 
                                             </div>
@@ -485,7 +538,7 @@
                                             $equipmentGrouped = $equipmentGrouped ?? collect();
                                             @endphp
 
-                                            <div class="tab-pane fade " id="content-tab3" role="tabpanel"
+                                            <div class="tab-pane fade p-4" id="content-tab3" role="tabpanel"
                                                 aria-labelledby="tab3-link">
 
                                                 <!-- Section 1: Current Equipment -->
@@ -585,7 +638,7 @@
                                             $useVesselOff = empty($vesselInfo) || !is_array($vesselInfo);
                                             @endphp
 
-                                            <div class="tab-pane fade " id="content-tab4" role="tabpanel"
+                                            <div class="tab-pane fade p-4" id="content-tab4" role="tabpanel"
                                                 aria-labelledby="tab4-link">
                                                 <div class="mb-4">
 
@@ -618,7 +671,7 @@
                                                                 <td class="col-md-4">No. Pendaftaran Vesel</td>
                                                                 <td class=" col-md-1 text-center">:</td>
                                                                 <td>{{ $vesselInfoOff?->vessel_registration_number ??
-                                                                    'TIDAK DIKETAHUI' }}</td>
+                                                                    'Tidak Diketahui' }}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td>Jenis Kulit Vesel</td>
@@ -676,7 +729,7 @@
                                                 </div>
                                             </div>
 
-                                            <div class="tab-pane fade " id="content-tab5" role="tabpanel"
+                                            <div class="tab-pane fade p-4" id="content-tab5" role="tabpanel"
                                                 aria-labelledby="tab5-link">
                                                 <h4 class="fw-bold mb-0">Dokumen Permohonan</h4>
                                                 <small class="text-muted">Senarai dokumen berkaitan permohonan
@@ -696,7 +749,7 @@
                                                         @foreach ($documents as $index => $doc)
                                                         <tr>
                                                             <td>{{ $loop->iteration }}</td>
-                                                            <td> {{ strtoupper($doc['title'] ?? 'TIDAK DIKETAHUI') }}</td>
+                                                            <td>{{ $doc['title'] ?? 'Tidak Diketahui' }}</td>
                                                             <td>
                                                                 @if (!empty($doc['file_path']))
                                                                 <!-- Button to trigger modal -->
@@ -737,7 +790,7 @@
                                                                     </div>
                                                                 </div>
                                                                 @else
-                                                                <span class="text-muted">TIADA FAIL</span>
+                                                                <span class="text-muted">Tiada Fail</span>
                                                                 @endif
                                                             </td>
                                                         </tr>
@@ -745,7 +798,7 @@
                                                     </tbody>
                                                 </table>
                                                 @else
-                                                <p class="text-muted">TIADA DOKUMEN DIMUAT NAIK.</p>
+                                                <p class="text-muted">Tiada dokumen dimuat naik.</p>
                                                 @endif
 
                                                 <br>
@@ -845,7 +898,7 @@
                                                                                             '-' }}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td class="col-md-4 ">Status Vesel</td>
+                                                                                        <td class="col-md-4 ">Asal</td>
                                                                                         <td class="col-md-2">:</td>
                                                                                         <td>{{ $ins->vessel_origin ??
                                                                                             '-' }}</td>
@@ -858,18 +911,18 @@
                                                                                         </td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td class="col-md-4 ">No. Pendaftaran Ditebuk?
+                                                                                        <td class="col-md-4 ">Digerudi?
                                                                                         </td>
                                                                                         <td class="col-md-2">:</td>
-                                                                                        <td>{{ $ins->drilled ? 'YA' :
-                                                                                            'TIDAK' }}</td>
+                                                                                        <td>{{ $ins->drilled ? 'Ya' :
+                                                                                            'Tidak' }}</td>
                                                                                     </tr>
                                                                                     <tr>
                                                                                         <td class="col-md-4 ">Dicat
                                                                                             Cerah?</td>
                                                                                         <td class="col-md-2">:</td>
                                                                                         <td>{{ $ins->brightly_painted ?
-                                                                                            'YA' : 'TIDAK' }}</td>
+                                                                                            'Ya' : 'Tidak' }}</td>
                                                                                     </tr>
                                                                                     <tr>
                                                                                         <td class="col-md-4 ">Ulasan
@@ -1018,7 +1071,7 @@
                                                 </table>
                                             </div>
 
-                                            <div class="tab-pane fade " id="content-tab6" role="tabpanel"
+                                            <div class="tab-pane fade p-4" id="content-tab6" role="tabpanel"
                                                 aria-labelledby="tab6-link">
                                                 <div class="w-100 d-flex justify-content-between align-items-start">
                                                     <div>
@@ -1108,14 +1161,12 @@
                                                                     <input type="date" name="fault_date" id="fault_date"
                                                                         class="form-control" required>
                                                                 </div>
-                                                                <label for="method" class="form-label">Kaedah</label>
-                                                            <select name="method" id="method" class="form-select">
-                                                                <option value="" disabled>Sila Pilih Kaedah</option>
-                                                                @foreach($kaedahSungai as $name)
-                                                                    <option value="{{ $name }}">{{ $name }}</option>
-                                                                @endforeach
-                                                            </select>
-                                                        </div>
+                                                                <div class="mb-3">
+                                                                    <label for="method"
+                                                                        class="form-label">Kaedah</label>
+                                                                    <input type="text" name="method" id="method"
+                                                                        class="form-control">
+                                                                </div>
                                                                 <div class="mb-3">
                                                                     <label for="method_section"
                                                                         class="form-label">Seksyen Kaedah</label>
@@ -1136,7 +1187,7 @@
                                                                         accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
                                                                     <small class="text-muted">Format dibenarkan: PDF,
                                                                         JPG, JPEG, PNG, DOC, DOCX. Saiz maksimum:
-                                                                        5MB.</small>
+                                                                        2MB.</small>
                                                                 </div>
                                                             </div>
 
@@ -1144,7 +1195,7 @@
                                                                 <button type="button" class="btn btn-default"
                                                                     data-bs-dismiss="modal">Batal</button>
                                                                 <button type="submit"
-                                                                    class="btn btn-success"><i class="fa fa-save"></i> Simpan</button>
+                                                                    class="btn btn-success">Simpan</button>
                                                             </div>
                                                         </form>
                                                     </div>
@@ -1169,14 +1220,14 @@
                                                             <tr>
                                                                 <td>{{ $index + 1 }}</td>
                                                                 <td>{{ $rekod->case_number ?? '-' }}</td>
-                                                                <td>{{ strtoupper($rekod->fault_type ?? '-') }}</td>
+                                                                <td>{{ $rekod->fault_type ?? '-' }}</td>
                                                                 <td>{{ $rekod->fault_date ?
                                                                     \Carbon\Carbon::parse($rekod->fault_date)->format('d/m/Y')
                                                                     : '-' }}
                                                                 </td>
                                                                 <td>{{ $rekod->method ?? '-' }}</td>
-                                                                <td>{{ strtoupper($rekod->method_section ?? '-') }}</td>
-                                                                <td>{{ strtoupper($rekod->decision ?? '-') }}</td>
+                                                                <td>{{ $rekod->method_section ?? '-' }}</td>
+                                                                <td>{{ $rekod->decision ?? '-' }}</td>
                                                                 <td>
                                                                     @if (!empty($rekod->document_path))
                                                                     <button class="btn btn-primary"
@@ -1214,7 +1265,7 @@
                                                                         </div>
                                                                     </div>
                                                                     @else
-                                                                    <span class="text-muted">TIADA FAIL</span>
+                                                                    <span class="text-muted">Tiada Fail</span>
                                                                     @endif
                                                                 </td>
                                                             </tr>
@@ -1230,173 +1281,79 @@
 
                                             </div>
 
-                                             <div class="tab-pane fade" id="content-tab7" role="tabpanel" aria-labelledby="tab7-link">
+                                            <div class="tab-pane fade" id="content-tab7" role="tabpanel"
+                                                aria-labelledby="tab7-link">
+                                                <div class="card-header mb-3 pl-0">
 
-                                                        <h5>Maklumat Pendaratan</h5>
-                                                        <small class="text-muted">
-                                                            Bahagian ini memaparkan maklumat berkaitan hasil tangkapan serta
-                                                            lokasi dan kuantiti pendaratan ikan yang telah direkodkan.
-                                                        </small>
-                                                        <hr>
+                                                    <h4 class="fw-bold mb-0">Maklumat Pendaratan</h4>
+                                                    <small class="text-muted">Maklumat berkaitan hasil tangkapan dan
+                                                        pendaratan ikan</small>
+                                                </div>
+ @forelse ($declarations as $declaration)
 
-                                                         <section>
-                                                            <form id="landingSearchForm" method="POST">
-                                                                @csrf
-                                                                <input type="hidden" id="landingUserId" name="landingUserId"
-                                                                    value="{{ $application->user_id }}">
-                                                                <input type="hidden" id="landingYearSearch" name="landingYearSearch" value="">
+                                        <div class="card-header">
+                                         <!-- <strong>Pendaratan oleh:</strong> {{ $declaration->user->name ?? 'Tidak
+                                            diketahui' }} <br> -->
+                                            <strong>Bulan:</strong> {{ $declaration->month }} / {{ $declaration->year
+                                            }}<br>
+                                            <strong>Minggu:</strong> {{ $declaration->week }} <br>
+                                            <strong>Bilangan Hari Operasi:</strong>
+                                            {{ ($declaration->endDay - $declaration->startDay) + 1 }} hari
+                                        </div>
+                                        <div class="card-body">
+                                            @if ($declaration->landingInfo)
+                                            <p><strong>Tarikh Pendaratan:</strong> {{
+                                                $declaration->landingInfo->landing_date->format('d/m/Y') }}</p>
 
-                                                                <div class="row align-items-end">
-                                                                    <div class="col-md-8">
-                                                                        <label class="col-form-label" for="landingMonthSearch">Pendaratan :</label>
-                                                                        <select class="form-select" id="landingMonthSearch" name="landingMonthSearch"
-                                                                            autocomplete="off" required>
-                                                                            <option value="">{{ __('app.please_select') }}</option>
-                                                                            @foreach ($landings as $landing)
-                                                                                <option value="{{ $landing->month }}"
-                                                                                    data-year="{{ $landing->year }}">
-                                                                                    {{ $landing->year }} / {{ (int) $landing->month }}
-                                                                                </option>
-                                                                            @endforeach
-                                                                        </select>
+                                            @foreach ($declaration->landingInfo->landingInfoActivities as $activity)
+                                            <div class="mb-3 border p-3 bg-light">
+                                                <h5>Aktiviti: {{ $activity->activityType->name ?? 'N/A' }}</h5>
+                                                <p>
+                                                    <strong>Lokasi:</strong> {{ $activity->location_name }} <br>
+                                                    <strong>Peralatan:</strong> {{ $activity->equipment }} <br>
+                                                    <strong>Masa:</strong> {{ $activity->time }}
+                                                </p>
 
-                                                                    </div>
+                                                @if ($activity->landingActivitySpecies->isNotEmpty())
+                                                <table class="table table-bordered">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Spesies</th>
+                                                            <th>Berat (kg)</th>
+                                                            <th>Harga Seunit (RM)</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        @foreach ($activity->landingActivitySpecies as $species)
+                                                        <tr>
+                                                            <td>{{ $species->species->common_name ?? 'Tidak diketahui'
+                                                                }}</td>
+                                                            <td>{{ $species->weight }}</td>
+                                                            <td>{{ $species->price_per_weight }}</td>
+                                                        </tr>
+                                                        @endforeach
+                                                    </tbody>
+                                                </table>
+                                                @else
+                                                <p>Tiada spesies direkodkan.</p>
+                                                @endif
+                                            </div>
+                                            @endforeach
 
-                                                                    <div class="col-md-4">
-                                                                        <button type="submit" id="btnlandingsearch" class="btn btn-primary w-100">
-                                                                            <i class="fas fa-search"></i> Cari
-                                                                        </button>
-                                                                    </div>
-                                                                </div>
-                                                            </form>
+                                            <p class="mt-3"><strong>Disahkan oleh:</strong>
+                                                {{ $declaration->decisionBy->name ?? 'Tidak diketahui' }}
+                                                pada {{ optional($declaration->decision_at)->format('d/m/Y') }}
+                                            </p>
+                                            @else
+                                            <p><em>Tiada maklumat pendaratan.</em></p>
+                                            @endif
+                                        </div>
+                          		<hr>
+                                    @empty
+                                    <p>Tiada data pendaratan.</p>
+                                    @endforelse
 
-                                                            <!-- Warning for no data -->
-                                                            <div id="landingNoData" class="alert alert-warning d-none mt-3">
-                                                                Tiada rekod pendaratan ditemui untuk pilihan ini.
-                                                            </div>
-
-                                                            <!-- Search results (hidden until search) -->
-                                                            <div id="landingSummary" class="d-none mt-3">
-                                                                <hr>
-                                                                <div class="row">
-                                                                    <div class="col-md-3">
-                                                                        <label class="form-label">Tahun</label>
-                                                                        <input type="text" class="form-control" id="searchedYear" disabled>
-                                                                    </div>
-                                                                    <div class="col-md-3">
-                                                                        <label class="form-label">Bulan</label>
-                                                                        <input type="text" class="form-control" id="searchedMonth" disabled>
-                                                                    </div>
-                                                                    <div class="col-md-3">
-                                                                        <label class="form-label">Hari Beroperasi</label>
-                                                                        <input type="text" class="form-control" id="searchedOperatedDays" disabled>
-                                                                    </div>
-                                                                    <div class="col-md-3">
-                                                                        <label class="form-label">JumlahPendaratan (KG)</label>
-                                                                        <input type="text" class="form-control" id="searchedTotalLanding" disabled>
-                                                                    </div>
-                                                                </div>
-
-                                                                <div id="searchedSpeciesList" class="mt-3"></div>
-                                                            </div>
-
-                                                            @push('scripts')
-                                                                <script>
-                                                                    $(function() {
-                                                                        $('#landingMonthSearch').on('change', function() {
-                                                                            const year = $(this).find(':selected').data('year') || '';
-                                                                            $('#landingYearSearch').val(year);
-                                                                            // Hide previous results when changing selection
-                                                                            $('#landingSummary, #landingNoData').addClass('d-none');
-                                                                            $('#searchedSpeciesList').empty();
-                                                                        });
-
-                                                                        $('#landingSearchForm').on('submit', function(e) {
-                                                                            e.preventDefault();
-                                                                            const form = $(this);
-
-                                                                            $.ajax({
-                                                                                url: '{{ route('subsistenceallowancehelper.getLandingSummary') }}',
-                                                                                type: 'POST',
-                                                                                data: form.serialize(),
-                                                                                success: function(response) {
-                                                                                    const hasData = response && response.data && response.data.length > 0;
-
-                                                                                    if (!hasData) {
-                                                                                        $('#landingSummary').addClass('d-none');
-                                                                                        $('#landingNoData').removeClass('d-none');
-                                                                                        return;
-                                                                                    }
-
-                                                                                    // Fill top fields
-                                                                                    $('#searchedYear').val(response.year || '');
-                                                                                    $('#searchedMonth').val(response.month || '');
-                                                                                    $('#searchedOperatedDays').val(response.operatedDays || '');
-                                                                                    $('#searchedTotalLanding').val(response.totalLanding || '');
-
-                                                                                    // Build species tables
-                                                                                    const $list = $('#searchedSpeciesList').empty();
-                                                                                    $.each(response.data, function(i, block) {
-                                                                                        let html = `
-
-                        <div class="row">
-                            <div class="col-md-12">
-                               <label class="col-form-label">
-    Senarai Spesies:
-    <span class="text-uppercase">${block.location || '-'}, ${block.district || '-'}</span>
-</label>
-
-                            </div>
-                            <div class="col-md-12 table-responsive">
-                                <table class="table ">
-                                    <thead class="table-light">
-                                        <tr>
-                                            <th>Spesies</th>
-                                            <th>Jumlah Berat (KG)</th>
-                                            <th>Jumlah Harga (RM)</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                    `;
-                                                                                        if (block.species && block.species.length) {
-                                                                                            $.each(block.species, function(j, s) {
-                                                                                                html += `
-                                <tr>
-                                    <td>${s.speciesName ?? '-'}</td>
-                                    <td>${s.totalWeight ?? '-'}</td>
-                                    <td>${s.totalPrice ?? '-'}</td>
-                                </tr>
-                            `;
-                                                                                            });
-                                                                                        } else {
-                                                                                            html += `<tr><td colspan="3" class="text-center">Tiada spesies direkodkan</td></tr>`;
-                                                                                        }
-                                                                                        html += `
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    `;
-                                                                                        $list.append(html);
-                                                                                    });
-
-                                                                                    // Show results
-                                                                                    $('#landingNoData').addClass('d-none');
-                                                                                    $('#landingSummary').removeClass('d-none');
-                                                                                },
-                                                                                error: function() {
-                                                                                    $('#landingSummary').addClass('d-none');
-                                                                                    $('#landingNoData').removeClass('d-none').text('Ralat berlaku. Sila cuba lagi.');
-                                                                                }
-                                                                            });
-                                                                        });
-                                                                    });
-                                                                </script>
-                                                            @endpush
-
-                                                        </section>
-
-                                                    </div>
+                                            </div>
 
                                             <div class="tab-pane fade" id="content-tab8" role="tabpanel"
                                                 aria-labelledby="tab8-link">
@@ -1533,7 +1490,7 @@
                                                                                 onmouseover="this.style.color='blue';"
                                                                                 onmouseout="this.style.color='black';">
                                                                                 {{ strtoupper($log->creator->name ??
-                                                                                'TIDAK DIKETAHUI') }}
+                                                                                'Tidak Diketahui') }}
                                                                             </a>
                                                                         </h3>
 
@@ -1613,7 +1570,7 @@
 
                                                     <!-- Semakan -->
                                                     <div class="  mb-3 pl-0">
-                                                        <label class="fw-bold mb-0">Semakan <span class="text-danger">*</span></label> <br>
+                                                        <label class="fw-bold mb-0">Semakan</label> <br>
                                                         <small class="text-muted">Sila pilih status semakan borang
                                                             ini</small>
                                                     </div>
@@ -1635,7 +1592,7 @@
                                                     <!-- Keputusan (conditional) -->
                                                     <div id="keputusanSection" style="display: none;">
                                                         <div class=" mb-3 pl-0">
-                                                            <label class="fw-bold mb-0">Keputusan <span class="text-danger">*</span></label> <br>
+                                                            <label class="fw-bold mb-0">Keputusan</label> <br>
                                                             <small class="text-muted">Sila nyatakan keputusan terhadap
                                                                 permohonan ini</small>
                                                         </div>
@@ -1657,7 +1614,7 @@
 
                                                     <!-- Ulasan -->
                                                     <div class=" mb-3 pl-0">
-                                                        <label class="fw-bold mb-0">Ulasan <span class="text-danger">*</span></label><br>
+                                                        <label class="fw-bold mb-0">Ulasan</label><br>
                                                         <small class="text-muted">Sila berikan ulasan terhadap semakan
                                                             dan
                                                             keputusan ini</small>
@@ -1691,8 +1648,10 @@
                                         <div class="d-flex justify-content-end gap-3">
                                             <!-- Back and Next Buttons -->
                                             <div class="d-flex gap-3">
-                                               <button id="backTabBtn" type="button" class="btn btn-dark" style="width: 120px;"><i class="fa fa-arrow-left"></i> Kembali</button>
-                                                <button id="nextTabBtn" type="button" class="btn btn-light" style="width:130px">Seterusnya <i class="fa fa-arrow-right"></i></button>
+                                                <button id="backTabBtn" type="button" class="btn btn-light"
+                                                    style="width:120px">Kembali</button>
+                                                <button id="nextTabBtn" type="button" class="btn btn-light"
+                                                    style="width:120px">Seterusnya</button>
                                             </div>
 
                                             <!-- Submit Buttons -->
@@ -1700,7 +1659,8 @@
 
                                                 <!-- Hantar Button -->
                                                 <button id="submitBtn" type="submit" form="submitPermohonan"
-                                                    class="btn btn-success" style="width:120px; display:none;" ><i class="fa fa-paper-plane"></i> Hantar
+                                                    class="btn btn-success" style="width:120px; display:none;">
+                                                    Hantar
                                                 </button>
                                             </div>
                                         </div>
@@ -1885,7 +1845,7 @@
             <h5>Bilangan Hari Beroperasi: <input type="text" class="form-control" value="${response.daysOfOperation}"></h5>
         </div>
         <div class="col-md">
-            <h5>Negeri Didaftarkan: <input type="text" class="form-control" value="${response.pangkalan.state.name || 'TIDAK DIKETAHUI'}"></h5>
+            <h5>Negeri Didaftarkan: <input type="text" class="form-control" value="${response.pangkalan.state.name || 'Tidak Diketahui'}"></h5>
         </div>
     </div>
 

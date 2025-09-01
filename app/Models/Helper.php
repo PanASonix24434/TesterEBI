@@ -572,19 +572,4 @@ class Helper extends Model
         return $age;
     }
 
- public static function convertCoordinateToDMS($decimal, $isLatitude = true)
-{
-    $direction = $isLatitude ? ($decimal >= 0 ? 'N' : 'S') : ($decimal >= 0 ? 'E' : 'W');
-
-    $decimal = abs($decimal);
-    $degrees = floor($decimal);
-    $minutesDecimal = ($decimal - $degrees) * 60;
-    $minutes = floor($minutesDecimal);
-    $seconds = ($minutesDecimal - $minutes) * 60;
-
-    // Use &deg; for PDF-safe degrees symbol
-    return sprintf("%d&deg;%d'%0.2f\" %s", $degrees, $minutes, $seconds, $direction);
-}
-
-
 }

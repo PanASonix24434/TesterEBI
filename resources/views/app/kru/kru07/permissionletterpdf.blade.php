@@ -48,7 +48,7 @@
 					<table>
 						<tr>
 							<td>
-								<img src="{{ public_path('images/kru/jata_negara.png') }}" alt="DOF Logo" height="100">
+								<img src="{{ public_path('images/kru/jata_negara.png') }}" alt="DOF Logo" height="130">
 							</td>
 							<td style="vertical-align: top;">
 								<div>{{ $stateEntity->entity_name }}</div>

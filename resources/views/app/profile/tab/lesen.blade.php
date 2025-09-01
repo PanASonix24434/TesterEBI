@@ -16,17 +16,11 @@
               <th>No. Lesen</th>
               <th>Tarikh Mula Lesen</th>
               <th>Tarikh Tamat Lesen</th>
-               @if($vessel->kategori_vessel == 'Laut')
               <th>Zon</th>
               <th>Kawasan Perairan</th>
               <th>No. Patil</th>
-              @endif
               <th>Status Lesen</th>
-
-               @if($vessel->kategori_vessel == 'Laut')
               <th>Status IUU</th>
-              @endif
-
               @if( $user -> user_type == 3)
               <th>No. Lesen SKL</th>
               @endif
@@ -46,11 +40,9 @@
               </td>
                 <td>{{ $lesen_item->tarikh_keluar ? \Carbon\Carbon::parse($lesen_item->tarikh_keluar)->format('d-m-Y') : 'Tiada' }}</td>
                 <td>{{ $lesen_item->tarikh_tamat ? \Carbon\Carbon::parse($lesen_item->tarikh_tamat)->format('d-m-Y') : 'Tiada' }}</td>
-              @if($vessel->kategori_vessel == 'Laut')
               <td>{{ $lesen_item->kod_zon ?? 'Tiada' }}</td>
               <td>{{ $lesen_item->kawasan_perairan ?? 'Tiada' }}</td>
               <td>{{ $lesen_item->no_patil ?? 'Tiada' }}</td>
-              @endif
               
               @php
                   if ($lesen_item->status_lesen === 'Aktif') {
@@ -88,13 +80,12 @@
                 }
             @endphp
 
-             @if($vessel->kategori_vessel == 'Laut')
             <td>
                 <span class="badge {{ $badgeClass }}">
                     {{ $statusIUU }}
                 </span>
             </td>
-            @endif
+
 
               @if( $user -> user_type == 3)
               <td>{{ $lesen_item->no_lesen_skl ?? 'Tiada' }}</td>

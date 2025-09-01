@@ -8,31 +8,47 @@ use App\Models\SubsistenceAllowance\SubsistenceDocuments;
 use App\Models\SubsistenceAllowance\SubsistenceAuditLogStatus;
 
 use App\Http\Controllers\Controller;
+use Auth;
 use Exception;
+use Helper;
 use App\Models\CodeMaster;
-use App\Models\Helper;
 use App\Models\LandingDeclaration\LandingDeclarationMonthly;
-use App\Models\User;
-use Illuminate\Support\Facades\Auth;
 
 class SubAllowanceCheckedController extends Controller
 {
+
     public function index(Request $request)
     {
-        $user = User::find(Auth::user()->id);
-        $subApplication = SubApplication::whereIn('type_registration', ['Baru', 'Rayuan'])
-        ->where('entity_id',$user->entity_id)
-        ->where('sub_application_status', 'Permohonan Disemak (LENGKAP)')
-        ->sortable();
+        $subApplication = SubApplication::where('type_registration', ['Baru', 'Rayuan'])->where('sub_application_status', 'Permohonan Disemak (LENGKAP)');
+
+        $filterName = !empty($request->txtName) ? $request->txtName : '';
+        $filterNoFail = !empty($request->txtNoFail) ? $request->txtNoFail : '';
+        $filterNoKP = !empty($request->txtNoKP) ? $request->txtNoKP : '';
+
+        if(!empty($filterName)){
+
+            $subApplication->where('fullname', 'like', '%'.$filterName.'%');
+        }
+
+        if (!empty($filterNoFail)) {
+            $subApplication->where('registration_no', 'like', '%'.$filterNoFail.'%');
+        }
+
+        if (!empty($filterNoKP )) {
+            $subApplication->where('icno', 'like', '%'.$filterNoKP .'%');
+        }
 
         return view('app.subsistence_allowance.listcheck.index', [
-            'subApplication' => $request->has('sort') ? $subApplication->paginate(10) : $subApplication->orderBy('created_at','desc')->paginate(10),
+            'q' => '',
+            'subApplication' => $request->has('sort') ? $subApplication->paginate(10) : $subApplication->orderBy('created_at')->paginate(10),
+            'filterName' => !empty($filterName) ? $filterName : '',
+            'filterNoFail' => !empty($filterNoFail) ? $filterNoFail : '',
+            'filterNoKP' => !empty($filterNoKP ) ? $filterNoKP  : '',
         ]);
     }
 
     public function show($id)
     {
-        $helper = new Helper();
         $subApplication = SubApplication::where('id', $id)->first();
         $docs = SubsistenceDocuments::where('subsistence_application_id', $id)->get();
         $logs = SubsistenceAuditLogStatus::where('subsistence_application_id', $id)
@@ -40,7 +56,7 @@ class SubAllowanceCheckedController extends Controller
         ->select('subsistence_audit_log_status.*','users.name')
         ->orderBy('updated_at','ASC')->get();
 
-        $approvedId = $helper->getCodeMasterIdByTypeName('landing_status','DISAHKAN DAERAH');
+        $approvedId = Helper::getCodeMasterIdByTypeName('landing_status','DISAHKAN DAERAH');
         $landings = LandingDeclarationMonthly::where('user_id',$subApplication->user_id)->where('landing_status_id',$approvedId)->orderBy('year','desc')->orderBy('month','desc')->get();//->take(3)
 
         //----------------start statusIds--------------------
@@ -127,4 +143,19 @@ class SubAllowanceCheckedController extends Controller
             return  redirect()->back()->with('alert', 'Maklumat Gagal Dihantar !!');
         }
     }
+
+    // public function verifyDockdp(Request $request)
+    // {
+    //     // Find the document
+    //     $document = SubsistenceDocuments::findOrFail($request->document_id);
+
+    //     // Update the verification status
+    //     $document->status = $request->status; // Either 'verified' or 'rejected'
+    //     $document->verified_by = Auth::user()->id; // Save user who verified
+    //     $document->verified_at = now(); // Save timestamp
+    //     $document->save();
+
+    //     // Redirect back with success message
+    //     return back()->with('success', 'Status dokumen berjaya dikemaskini!');
+    // }
 }

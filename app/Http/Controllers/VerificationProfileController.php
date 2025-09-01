@@ -59,13 +59,9 @@ class VerificationProfileController extends Controller
         ])->pluck('id');
 
         $profiles = ProfileUsers::whereHas('user.roles', function ($query) use ($pemohonRoles) {
-        $query->whereIn('role_id', $pemohonRoles);
-        })
-        ->where(function ($query) {
-            $query->whereNull('verify_status')
-                ->orWhere('verify_status', 0);
-        })
-        ->get();
+                $query->whereIn('role_id', $pemohonRoles);
+            })
+            ->get(); // remove ->whereNull('verify_status')
 
         return view('app.profile.verifyProfiles', compact('profiles'));
     }

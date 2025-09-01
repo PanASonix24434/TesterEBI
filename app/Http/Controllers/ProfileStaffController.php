@@ -266,4 +266,10 @@ class ProfileStaffController extends Controller
     {
         //
     }
+
+    public function staff(Request $request)
+    {
+        // For now, just reuse the stafflist logic
+        return $this->stafflist($request);
+    }
 }

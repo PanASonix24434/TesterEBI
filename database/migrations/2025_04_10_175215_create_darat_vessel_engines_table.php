@@ -11,32 +11,50 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('darat_vessel_engines', function (Blueprint $table) {
-            $table->uuid('id')->primary();
-            $table->uuid('vessel_id')->unique();
+        if (!Schema::hasTable('darat_vessel_engines')) {
+            Schema::create('darat_vessel_engines', function (Blueprint $table) {
+                $table->uuid('id')->primary();
+                $table->uuid('vessel_id'); // Make sure 'darat_vessels.id' is also UUID
 
-            $table->string('model')->nullable();
-            $table->string('brand')->nullable();
-            $table->integer('horsepower')->nullable();
-            $table->string('engine_number')->nullable();
-            $table->string('engine_image_path')->nullable();
-            $table->string('engine_number_image_path')->nullable();
+                // Engine specifications
+                $table->string('model')->nullable();
+                $table->string('brand')->nullable();
+                $table->integer('horsepower')->nullable();
+                $table->string('engine_number')->nullable();
+                $table->string('engine_image_path')->nullable();
+                $table->string('engine_number_image_path')->nullable();
 
-            $table->boolean('is_active')->default(true);
-            $table->boolean('is_approved')->default(false);
+                // Status fields
+                $table->boolean('is_active')->default(true);
+                $table->boolean('is_approved')->default(false);
 
-            $table->uuid('created_by')->nullable();
-            $table->uuid('updated_by')->nullable();
-            $table->uuid('deleted_by')->nullable();
+                // Audit fields
+                $table->uuid('created_by')->nullable();
+                $table->uuid('updated_by')->nullable();
+                $table->uuid('deleted_by')->nullable();
 
-            $table->timestamps();
-            $table->softDeletes();
+                // Timestamps and soft deletes
+                $table->timestamps();
+                $table->softDeletes();
 
-            $table->foreign('vessel_id')->references('id')->on('darat_vessels')->onDelete('cascade');
-            $table->foreign('created_by')->references('id')->on('users')->onDelete('set null');
-            $table->foreign('updated_by')->references('id')->on('users')->onDelete('set null');
-            $table->foreign('deleted_by')->references('id')->on('users')->onDelete('set null');
-        });
+                // Foreign key constraints
+                $table->foreign('vessel_id')
+                    ->references('id')->on('darat_vessels')
+                    ->onDelete('cascade');
+
+                $table->foreign('created_by')
+                    ->references('id')->on('users')
+                    ->onDelete('set null');
+
+                $table->foreign('updated_by')
+                    ->references('id')->on('users')
+                    ->onDelete('set null');
+
+                $table->foreign('deleted_by')
+                    ->references('id')->on('users')
+                    ->onDelete('set null');
+            });
+        }
     }
 
     /**

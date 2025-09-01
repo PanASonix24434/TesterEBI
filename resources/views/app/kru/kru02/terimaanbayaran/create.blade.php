@@ -2,9 +2,6 @@
 
 
 <style>
-    .custom-file-label::after {
-        content: "Pilih" !important; /* Change this to your desired text */
-    }
     .select2-container--open {
         z-index: 2000;
     } 
@@ -54,12 +51,11 @@
                                         <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label for="kadPengenalanDoc">Resit Bayaran <span style="color: red;">*</span></label>
-                                                <div>
+                                                <div class="input-group">
                                                     <div class="custom-file">
                                                         <input type="file" class="custom-file-input" id="paymentReceipt" name="paymentReceipt" required>
                                                         <label class="custom-file-label" for="paymentReceipt">Pilih Fail</label>
                                                     </div>
-                                                    <div><small>Format dibenarkan: *. Saiz maksimum: 5MB</small></div>
                                                 </div>
                                             </div>
                                         </div>
@@ -89,8 +85,8 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-lg-12 text-lg-center mt-3">
-                                            <a href="{{ route('pembaharuankadpendaftarannelayan.terimaanbayaran.show',$id) }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
-                                            <button id="btnSubmit" type="submit" name="action" value="submit" class="btn btn-primary btn-sm" onclick="return confirm($('<span>Simpan Maklumat Bayaran?</span>').text())">
+                                            <a href="{{ route('pembaharuankadpendaftarannelayan.terimaanbayaran.show',$id) }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                            <button id="btnSubmit" type="submit" name="action" value="submit" class="btn btn-secondary btn-sm" onclick="return confirm($('<span>Simpan Maklumat Bayaran?</span>').text())">
                                                 <i class="fas fa-save"></i> Simpan
                                             </button>
                                         </div>
@@ -130,8 +126,8 @@
                                                 </div>
                                             </div>
                                             <div class="modal-footer">
-                                                <a class="btn btn-dark btn-sm" data-bs-dismiss="modal">Kembali</a>
-                                                <a class="btn btn-primary btn-sm" id="btnAddItem" class="btn btn-primary">Tambah</a>
+                                                <a class="btn btn-info btn-sm" data-bs-dismiss="modal">Kembali</a>
+                                                <a class="btn btn-secondary btn-sm" id="btnAddItem" class="btn btn-primary">Tambah</a>
                                             </div>
                                         </form>
                                     </div>
@@ -150,29 +146,8 @@
     <script src="{{ asset('template/plugins/jquery-validation/jquery.validate.min.js') }}"></script>
     <script src="{{ asset('template/plugins/bs-custom-file-input/bs-custom-file-input.min.js') }}"></script>
     <script type="text/javascript">
-        $.extend($.validator.messages, {
-            required: "Medan ini diperlukan", // New default required message
-            // minlength: $.validator.format("No. Kad Pengenalan mestilah {0} digit.")
-            // email: "Sila masukkan alamat emel yang betul",
-        });
-
+        bsCustomFileInput.init();  
         $(document).ready(function () {
-            bsCustomFileInput.init();
-        
-            $('#form').validate({
-                errorElement: 'span',
-                errorPlacement: function (error, element) {
-                    error.addClass('text-danger');
-                    element.closest('.form-group').append(error);
-                },
-                highlight: function (element, errorClass, validClass) {
-                    $(element).addClass('is-invalid');
-                },
-                unhighlight: function (element, errorClass, validClass) {
-                    $(element).removeClass('is-invalid');
-                }
-            });
-
             var validator = $( "#modalForm" ).validate();
             $("#btnAddItem").click(function() {
                 validator.form();

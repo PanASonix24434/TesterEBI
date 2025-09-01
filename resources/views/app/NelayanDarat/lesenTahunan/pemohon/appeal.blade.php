@@ -69,7 +69,7 @@
                     <nav aria-label="breadcrumb" class="d-flex justify-content-end">
                         <ol class="breadcrumb text-center">
                             <li class="breadcrumb-item"><a
-                                    href="http://127.0.0.1:8000/lesenTahunan/permohonan-02">{{
+                                    href="http://127.0.0.1:8000/lesenTahunan/sokonganUlasanR-02">{{
                                     \Illuminate\Support\Str::ucfirst(strtolower($applicationType->name)) }}</a>
                             </li>
                             <li class="breadcrumb-item active" aria-current="page">{{ $moduleName->name }}</a></li>
@@ -90,7 +90,7 @@
                             </div>
 
                             <form method="POST" id="submitPermohonan"
-                                action="{{ route('lesenTahunan.permohonan-02.storeAppeal', ['applicationID' => $application->id]) }}"
+                                action="{{ route('lesenTahunan.permohonan-02.storeAppeal', ['application' => $application->id]) }}"
                                 enctype="multipart/form-data">
                                 @csrf
 
@@ -128,7 +128,7 @@
                                             <label class="custom-file-label" for="appeal_attachment">Pilih Fail</label>
                                         </div>
                                         <small class="text-muted">Muat naik dokumen seperti surat sokongan. Format: PDF,
-                                            JPG, PNG. Saiz maksimum: 5MB.</small>
+                                            JPG, PNG. Saiz maksimum: 2MB.</small>
                                     </div>
                                 </div>
 
@@ -149,10 +149,11 @@
 
                             <div class="card-footer text-end ">
                                 <div class="d-flex justify-content-end gap-2">
-                                    <button type="button" class="btn btn-dark col-md-1" onclick="window.history.back();"><i class="fa fa-arrow-left"></i> Kembali</button>
-                                    <button type="submit" class="btn btn-success col-md-1" form="submitPermohonan" ><i class="fa fa-paper-plane"></i> Hantar</button>
-
-                                 </div>
+                                    <button type="button" class="btn btn-light col-md-1"
+                                        onclick="window.history.back();">Kembali</button>
+                                    <button type="submit" class="btn btn-success col-md-1"
+                                        form="submitPermohonan">Hantar</button>
+                                </div>
 
                             </div>
 

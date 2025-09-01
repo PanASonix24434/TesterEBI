@@ -34,25 +34,10 @@
                                                     <hr class="mt-0 text-info" style="border-top: 2px solid;">
                                                 </div>
                                             </div>
-
-                                            <div class="row">
-                                            <div class="col-lg-12">
-                                                <div class="alert alert-info" role="alert">
-                                                <p class="mb-2 fw-semibold">Informasi Penting :-</p>
-                                                <ul class="mb-0">
-                                                    <li>Satu vesel hanya boleh diurus oleh seorang pengurus.</li>
-                                                    <li>Seorang pengurus boleh mengurus lebih daripada 1 buah vesel.</li>
-                                                    <li>Lantikan pengurus vesel adalah mengikut pangkalan vesel. Sila masukkan maklumat vesel yang perlu diuruskan mengikut pangkalan.</li>
-                                                    <li>Jika mempunyai vesel lebih daripada 1 dengan setiap pangkalan vesel berbeza, permohonan lantikan pengurus hendaklah dibuat secara berbeza.</li>
-                                                </ul>
-                                                </div>
-                                            </div>
-                                            </div>
-
                                             <div class="row">
                                                 <div class="col-lg-6">
                                                     <div class="mb-5">
-                                                        <label for="select_manager" class="form-label">Sila Pilih Status Pengurus Vesel</label>
+                                                        <label for="select_manager" class="form-label">Pengerus Sedia Ada?</label>
                                                         <select id="select_manager" class="form-control select2bs4" name="select_manager">
                                                             <option value="">Pengurus Baru</option>
                                                             @foreach ($managers as $manager)
@@ -72,19 +57,6 @@
                                                 </div>
                                             </div>
                                             <div class="row">
-
-                                                <div class="col-lg-6">
-                                                    <div class="mb-5">
-                                                        <label for="name" class="form-label">Nama Pengurus Vesel</label>
-                                                        <input id="name" type="text" class="form-control" name="name" placeholder="Nama Pengurus Vesel" value="{{ old('name') }}" required>
-                                                        @error('name')
-                                                            <div class="invalid-feedback">
-                                                                {{ $message }}
-                                                            </div>
-                                                        @enderror
-                                                    </div>
-                                                </div>
-
                                                 <div class="col-lg-6">
                                                     <div class="mb-5">
                                                         <label for="icno" class="form-label">No. Kad Pengenalan</label>
@@ -103,6 +75,17 @@
                                                 </div>
                                                 <div class="col-lg-6">
                                                     <div class="mb-5">
+                                                        <label for="name" class="form-label">Nama Pengurus Vesel</label>
+                                                        <input id="name" type="text" class="form-control" name="name" placeholder="Nama Pengurus Vesel" value="{{ old('name') }}" required>
+                                                        @error('name')
+                                                            <div class="invalid-feedback">
+                                                                {{ $message }}
+                                                            </div>
+                                                        @enderror
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="mb-5">
                                                         <label for="phone" class="form-label">No. Telefon Bimbit</label>
                                                         <div class="input-group">
                                                             <span class="input-group-text">+60</span>
@@ -115,6 +98,23 @@
                                                         @enderror
                                                     </div>
 
+                                                    <div class="mb-5">
+                                                        <label for="email" class="form-label">Alamat Emel</label>
+                                                        <input id="email" type="email" class="form-control" name="email" placeholder="Alamat Emel"  value="{{ old('email') }}" required>
+                                                        @error('email')
+                                                            <div class="invalid-feedback">
+                                                                {{ $message }}
+                                                            </div>
+                                                        @enderror
+                                                        <div id="email-error" class="text-danger small"></div>
+                                                    </div>
+                                                    <div class="mb-5 mt-5">
+                                                        <label class="form-label text-danger">
+                                                            Emel ini akan digunakan untuk semua urusan pelesenan. Sila pastikan emel ini sentiasa aktif. Sebarang perubahan emel perlu dikemaskini di bahagian profil.
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
                                                     <div class="mb-5">
                                                         <label class="form-label">Status Bumiputera</label>
                                                         <div class="form-check">
@@ -132,23 +132,6 @@
                                                         @enderror
                                                     </div>
                                                 </div>
-                                                <div class="col-lg-6">
-                                                    <div class="mb-5">
-                                                        <label for="email" class="form-label">Alamat Emel</label>
-                                                        <input id="email" type="email" class="form-control" name="email" placeholder="Alamat Emel"  value="{{ old('email') }}" required>
-                                                        @error('email')
-                                                            <div class="invalid-feedback">
-                                                                {{ $message }}
-                                                            </div>
-                                                        @enderror
-                                                        <div id="email-error" class="text-danger small"></div>
-                                                    </div>
-                                                    <div class="mb-5 mt-5">
-                                                        <label class="form-label text-danger">
-                                                            Emel ini akan digunakan untuk semua urusan pelesenan. Sila pastikan emel ini sentiasa aktif. Sebarang perubahan emel perlu dikemaskini di bahagian profil.
-                                                        </label>
-                                                    </div>
-                                                </div>
                                             </div>
 
                                             <div class="row">
@@ -157,44 +140,28 @@
                                             @endphp
 
                                             @if ($userType != 2)
-                                            
-                                            <div class="row">
                                             <div class="col-12 mb-4">
-                                                <label class="form-label text-info">Maklumat Vesel</label>
-                                                <hr class="mt-0 mb-0 text-info" style="border-top: 2px solid;">
-                                            </div>
-
-                                            <div class="col-lg-6">
-                                                <div class="mb-5">
-                                                    <label for="entity_id" class="form-label">Pangkalan Vesel Yang Diuruskan</label>
-                                                    <select class="form-control select2bs4" id="entity_id" name="entity_id" required>
-                                                        <option value="">{{ __('app.please_select')}}</option>
-                                                        @foreach($entities as $entity)
-                                                            <option value="{{ $entity->id }}" {{ old('entity_id') == $entity->id ? 'selected' : '' }}>
-                                                                {{ $entity->entity_name }}
-                                                            </option>
-                                                        @endforeach
-                                                    </select>
-                                                    @error('entity_id')
-                                                        <div class="invalid-feedback">{{ $message }}</div>
-                                                    @enderror
+                                                    <label class="form-label text-info">Maklumat Vesel</label>
+                                                    <hr class="mt-0 mb-0 text-info" style="border-top: 2px solid;">
                                                 </div>
-                                            </div>
-                                             </div>
 
-                                            <div class="row">
-                                            <div class="col-lg-6">
-                                                <div class="mb-5">
-                                                    <label for="vessel" class="form-label">No. Pendaftaran Vesel Yang Diuruskan</label>
-                                                    <select id="vessel" class="form-control select2bs4" name="vessel[]" required multiple>
-                                                        {{-- This will be populated dynamically via JS --}}
-                                                    </select>
-                                                    @error('vessel')
-                                                        <div class="invalid-feedback">{{ $message }}</div>
-                                                    @enderror
+                                                <div class="col-lg-6">
+                                                        <div class="mb-5">
+                                                            <label for="vessel" class="form-label">No. Pendaftaran Vesel Yang Diuruskan</label>
+                                                            <select id="vessel" class="form-control select2bs4" name="vessel[]" required multiple>
+                                                                @foreach ($vessels as $vessel)
+                                                                    <option value="{{ $vessel->id }}"{{ collect(old('vessel'))->contains($vessel->id) ? ' selected' : '' }}>
+                                                                        {{ $vessel->vessel_no.' (Zon '.$vessel->zon.')' }}
+                                                                    </option>
+                                                                @endforeach
+                                                            </select>
+                                                            @error('vessel')
+                                                                <div class="invalid-feedback">
+                                                                    {{ $message }}
+                                                                </div>
+                                                            @enderror
+                                                        </div>
                                                 </div>
-                                            </div>
-                                            </div>
                                                 @endif
 
                                             <div class="row">
@@ -253,11 +220,6 @@
     @include('inc.sweetalert')
     <script type="text/javascript">
         $(document).ready(function () {
-
-             $('.select2bs4').select2({
-            theme: 'bootstrap4'
-        });
-
             if ($('#select_manager').find('option:selected').val()) {
                 selectManagerChange('#select_manager');
             }
@@ -366,43 +328,5 @@
             }
         });
         </script>
-        <script>
-        $(document).ready(function () {
-            $('#entity_id').on('change', function () {
-                var entityId = $(this).val();
-                var $vessel = $('#vessel');
-
-                if (!entityId) {
-                    $vessel.empty();
-                    return;
-                }
-
-                $.ajax({
-                url: '{{ url("profile/vesselmanager") }}/' + entityId + '/get-vessels-by-entity',
-
-                method: 'GET',
-                    success: function (data) {
-                        $vessel.empty(); // Kosongkan dulu
-                        if (data.length === 0) {
-                            $vessel.append('<option value="">Tiada vesel dijumpai</option>');
-                        } else {
-                            $vessel.append('<option value="">-- Sila pilih vesel --</option>');
-                            $.each(data, function (index, vessel) {
-                                $vessel.append('<option value="' + vessel.id + '">' + vessel.vessel_no + ' (Zon ' + vessel.zon + ')</option>');
-                            });
-                        }
-
-                        // ? Refresh select2 kalau guna select2
-                        $vessel.trigger('change.select2');
-                    },
-                    error: function (xhr) {
-                        console.error('Ralat semasa ambil vesel:', xhr.responseText);
-                        alert('Gagal untuk memuatkan senarai vesel. Sila cuba lagi.');
-                    }
-                });
-            });
-        });
-    </script>
-
 
 @endpush

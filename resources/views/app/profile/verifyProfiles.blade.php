@@ -122,9 +122,12 @@
                                                                 <td>
                                                                     @if (is_null($profile->verify_status))
                                                                         <span class="badge bg-warning">Menunggu Pengesahan</span>
+                                                                    @elseif ($profile->verify_status == 1)
+                                                                        <span class="badge bg-success">Profil Disahkan</span>
                                                                     @elseif ($profile->verify_status == 0)
                                                                         <span class="badge bg-danger">Profil Tidak Disahkan</span>
                                                                     @endif
+
                                                                 </td>
                                                                 
                                                                 <td class="text-center">

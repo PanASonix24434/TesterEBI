@@ -7,9 +7,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
 <meta name="author" content="Codescandy" />
 
-    <!-- Favicon icon-->
-    {{--<link rel="shortcut icon" type="image/x-icon" href="../assets/images/favicon/favicon.ico" />--}}
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M8S4MT3EYG"></script>
+<script>
+	window.dataLayer = window.dataLayer || [];
+	function gtag() {
+		dataLayer.push(arguments);
+	}
+	gtag('js', new Date());
 
+	gtag('config', 'G-M8S4MT3EYG');
+</script>
+
+    <!-- Favicon icon-->
+    <link rel="shortcut icon" type="image/x-icon" href="../assets/images/favicon/favicon.ico" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="{{ asset('template/plugins/fontawesome-free/css/all.min.css') }}">
+    <!-- Ionicons -->
+    <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+    <!-- overlayScrollbars -->
+    <link rel="stylesheet" href="{{ asset('template/plugins/overlayScrollbars/css/OverlayScrollbars.min.css') }}">
+
+    <!-- Theme style -->
+    <link rel="stylesheet" href="{{ asset('template/dist/css/adminlte.min.css') }}">
+    <!-- Google Font: Source Sans Pro -->
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+    <!-- Custom css -->
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/grid.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/badge.css') }}">
+
+    <!-- Select2 -->
+    <link rel="stylesheet" href="{{ asset('assets/libs/select2/css/select2.min.css') }}">
+
+    <!-- ===================================================================== -->
     <!-- Color modes -->
     <script src="{{ asset('assets/js/vendors/color-modes.js') }}"></script>
 
@@ -21,67 +53,42 @@
     <!-- Theme CSS -->
     <link rel="stylesheet" href="{{ asset('assets/css/theme.min.css') }}">
 
-    <title>Sistem eLesen 2.0</title>
+    <!-- ===================================================================== -->
 
-    <!-- Swiper CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-    <style>
-        .swiper {
-            position: absolute;
-            width: 100%;
-            /* height: 120%; */
-            height: 125%;
-            top: 0;
-            left: 0;
-            z-index: -2;
-        }
-
-        .swiper-slide {
-            background-size: cover;
-            background-position: center;
-        }
-
-        .swiper .overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            height: 100%;
-            width: 100%;
-            background-color: rgba(0,0,0,0.4);
-            z-index: -1;
-        }
-
-    </style>
-
+  <title>Sistem eLesen 2.0</title>
 </head>
 
 <body>
   <main id="main-wrapper" class="main-wrapper">
-
 
     <div class="header">
         <!-- navbar -->
         <div class="navbar-custom navbar navbar-expand-lg">
             <div class="container-fluid px-0">
                 <a class="navbar-brand d-block d-md-none" href="{{ route('welcome') }}">
-                    <img src="{{ asset('images/jata_login.jpg') }}" alt="Image" width="40%" />
+                    <img src="{{ asset('images/jata_login.jpg') }}" alt="Image" width="350px" />
                 </a>
 
                 <!--Navbar nav -->
                 <ul class="navbar-nav navbar-right-wrap ms-lg-auto d-flex nav-top-wrap align-items-center ms-4 ms-lg-0">
                     <li>
-                        <a class="navbar-brand d-block d-md-none" href="https://www.dof.gov.my/soalan-lazim/faq-am/" target="_blank">
-                            <img src="{{ asset('images/icon_soalanlazim2.png') }}" alt="Image" width="60px" height="50px" />
+                        <a class="navbar-brand d-block d-md-none" href="#">
+                            <img src="{{ asset('images/icon_soalanlazim.png') }}" alt="Image" width="60px" height="50px" />
                         </a>
                     </li>
                     <li>
-                        <a class="navbar-brand d-block d-md-none" href="{{ route('landing.ticket.create') }}">
-                            <img src="{{ asset('images/icon_aduan2.png') }}" alt="Image" width="60px" height="50px" />
+                        <a class="navbar-brand d-block d-md-none" href="#">
+                            <img src="{{ asset('images/icon_maklumbalas.png') }}" alt="Image" width="60px" height="50px" />
                         </a>
                     </li>
                     <li>
-                        <a class="navbar-brand d-block d-md-none" href="https://www.dof.gov.my/hubungi-kami/lokasi/" target="_blank">
-                            <img src="{{ asset('images/icon_hubungikami2.png') }}" alt="Image" width="60px" height="50px" />
+                        <a class="navbar-brand d-block d-md-none" href="#">
+                            <img src="{{ asset('images/icon_hubungikami.png') }}" alt="Image" width="60px" height="50px" />
+                        </a>
+                    </li>
+                    <li>
+                        <a class="navbar-brand d-block d-md-none" href="#">
+                            <img src="{{ asset('images/icon_petalaman.png') }}" alt="Image" width="60px" height="50px" />
                         </a>
                     </li>
                 </ul>
@@ -89,75 +96,46 @@
         </div>
     </div>
 
-    <!-- navbar horizontal -->
-    <!-- navbar -->
-    {{--<div class="navbar-horizontal nav-dashboard">
-        <div class="container-fluid">
-            <nav class="navbar navbar-expand-lg navbar-default navbar-dropdown p-0 py-lg-2">
-
-            </nav>
-        </div>
-    </div>--}}
-
-    <!-- Swiper Slider Background -->
-    <div class="swiper">
-        <div class="swiper-wrapper">
-            @php
-                $images = [
-                    asset('images/bg_login.jpg'),
-                    asset('images/bg_dof_2.jpeg'),
-                    asset('images/bg_elesen3.jpg'),
-                    //asset('images/fisherman copy blur.jpg'),
-                ];
-            @endphp
-
-            @foreach ($images as $img)
-                <div class="swiper-slide" style="background-image: url('{{ $img }}'); size: cover;">
-                    <div class="overlay"></div>
-                </div>
-            @endforeach
-        </div>
-    </div>
-
-
-    <div id="app-content">
+    <div id="app-content" style="background-image:url({{ asset('images/bg_login.jpg') }}); 
+                background-position: center center;
+                background-repeat: no-repeat;
+                background-size: cover;
+                height: 100%;
+                width: 100%;">
       <div class="app-content-area pt-0 ">
         <div class="pt-12 pb-21 "></div>
         <div class="container-fluid mt-n22 ">
 
-            <div class="row">
-
-            </div>
-            <!-- row  -->
-            <div class="row ">
-                <div class="col-xl-5 col-12 mb-5">
-                    <!-- card  -->
-                    <div class="card" style="background-color: rgba(77, 255, 255, 0.5);">
-                        <!-- card header  -->
-                        {{--<div class="card-header" style="background-color: rgba(77, 255, 255, 0.5);">
-                            <h4 class="mb-0">Active Projects</h4>
-                        </div>--}}
-                        <!-- table  -->
-                        <div class="card-body">
+            <div class="row" style="margin-top: 5%;">
+                {{-- <div class="col-12 col-md-8 col-lg-6 col-xxl-4 py-8 py-xl-0"> --}}
+                <div class="col-5">
+                <!-- Card -->
+					<div class="card smooth-shadow-md" style="background-color: rgba(77, 255, 255, 0.5); margin-top:-45px;">
+						<!-- Card body -->
+						<div class="card-body p-6" style="margin-bottom:-30px;">
 
                             <div class="mb-6 text-center" style="margin-top:-10px; opacity: 1;">
-                                {{--<img src="{{ asset('images/dof_logo_t.png') }}" alt="Jata" height="60" width="110">&nbsp;&nbsp;--}}
-                                <img src="{{ asset('images/elesen_logo.png') }}" alt="eLesen Logo" height="70" width="180">
+                                <img src="{{ asset('images/dof_logo_t.png') }}" alt="Jata" height="50" width="110">&nbsp;&nbsp;
+                                <img src="{{ asset('images/elesen_logo.png') }}" alt="eLesen Logo" height="50" width="130">
 							</div>
 
                             <div class="mb-6 text-center" style="margin-top:-13px;">
-                                <label class="form-label" style="font-size:20px; color:white; font-weight: normal;">Selamat Datang<br> <b>Sistem eLesen Perikanan</b></label>
+                                <label class="form-label" style="font-size:20px; color:black; font-weight: normal;">Selamat Datang Ke<br> <b>eLesen Perikanan</b></label>
 							</div>
 
                             <div class="mb-6 text-center" style="margin-top:-20px;">
-                                <label class="form-label" style="font-size:12px; color:white;">SILA LOG MASUK MENGGUNAKAN ID SISTEM ELESEN <br/>ATAU MYDIGITAL ID</label>
+                                <label class="form-label" style="font-size:12px; color:black;">SILA LOG MASUK MENGGUNAKAN MYDIGITAL ID <br/>ATAU ID SISTEM ELESEN</label>
 							</div>
 
-                            {{-- <div style="display: flex; align-items: center; text-align: center; margin-top: -8%; margin-bottom: 2%;">
+                            <div class="mb-6 text-center" style="margin-top:-20px;">
+                                <img src="{{ asset('images/icon_mydid.png') }}" alt="MyDID" height="10%" width="40%">
+							</div><br/>
+
+                            <div style="display: flex; align-items: center; text-align: center; margin-top: -8%; margin-bottom: 2%;">
                                 <hr style="flex: 1; border: none; border-top: 1px solid #ddd;">
-                                <span style="padding: 0 10px; color:white;">atau</span>
+                                <span style="padding: 0 10px; color:black;">atau</span>
                                 <hr style="flex: 1; border: none; border-top: 1px solid #ddd;">
-                            </div> --}}
+                            </div>
 
                             @if (session('status'))
                                 <div class="alert alert-danger d-flex align-items-center alert-dismissible" role="alert">
@@ -168,7 +146,7 @@
                                         {{ session('status') }}
                                     </div>
                                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                                </div>
+                                </div>                               
                             @endif
                             @error('username')
                                 <div class="alert alert-danger d-flex align-items-center alert-dismissible" role="alert">
@@ -212,28 +190,27 @@
 
 								<!-- Username -->
 								<div class="mb-3" style="margin-top:-7px;">
-									<label for="username" class="form-label" style="color:white;">No. Kad Pengenalan ( Tanpa '-' ) : </label>
+									<label for="username" class="form-label" style="color:black;">No. Kad Pengenalan ( Tanpa '-' ) : </label>
 									<input type="text" id="username" class="form-control" name="username" required="" maxlength="12" />
                                     <label id="errUsername" class="form-label" style="color:red; display:none;">Sila masukkan 12 digit No. Kad Pengenalan.</label>
 								</div>
 
                                 <!-- Password -->
                                 <div class="mb-3" style="margin-top:-7px;">
-                                    <label for="password" class="form-label" style="color:white;">Kata Laluan :
-                                        <i class="fa fa-info-circle" style="font-size:18px;color:green" data-bs-toggle="tooltip" data-placement="top"
+                                    <label for="password" class="form-label" style="color:black;">Kata Laluan : 
+                                        <i class="fa fa-info-circle" style="font-size:18px;color:green" data-bs-toggle="tooltip" data-placement="top" 
                                         title="Panjang minimum 12 Aksara, Minimum 1 Huruf Kecil, 1 Huruf Besar, 1 Nombor, 1 Simbol">
                                         </i>
                                     </label>
                                 </div>
                                 <div class="input-group mt-3" >
                                     <input style="margin-top:-10px;" id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="current-password" placeholder="">
-                                    <div class="input-group-append" style="margin-top:-10px;">
+                                    <div class="input-group-append" style="margin-top:-10px;">                           
                                         <div class="input-group-text">
-                                            <i  class="far bi-eye-slash" id="togglePassword" style="cursor: pointer;"></i>
+                                            <i  class="bi bi-eye-slash" id="togglePassword" style="cursor: pointer;"></i>
                                         </div>
                                     </div>
                                 </div>
-                                
 
                                 <!-- Checkbox -->
 								<div class="d-lg-flex justify-content-between align-items-center mb-4">
@@ -244,122 +221,113 @@
 									<div class="d-grid">
 										<button type="submit" class="btn btn-primary">Log Masuk</button>
 									</div>
-                                    <br/>
-                                    <div class="d-grid">
-										<a href="{{ route('register') }}" class="btn btn-danger">Daftar Pengguna Baru</a>
+
+									<div class="d-md-flex justify-content-between mt-4">
+										<div class="mb-2 mb-md-0">
+											<a href="{{ route('register') }}" class="btn btn-danger">Daftar Pengguna Baru</a><br/>
+										</div>
+										<div>
+											<a href="{{ route('password.request') }}" class="btn btn-danger">Lupa Kata Laluan ?</a>
+										</div>
 									</div>
-                                    <br/>
-                                    <div class="d-grid">
-										<a href="{{ route('password.request') }}" class="btn btn-danger">Lupa Kata Laluan ?</a>
-									</div>
-
-								</div>
-
-                                <!-- MyDID Login Section -->
-                                <div class="mt-4 mb-4">
-                                    <div style="display: flex; align-items: center; text-align: center; margin: 20px 0;">
-                                        <hr style="flex: 1; border: none; border-top: 1px solid rgba(255,255,255,0.3);">
-                                        <span style="padding: 0 15px; color:white; font-size: 14px; font-weight: 500;">atau</span>
-                                        <hr style="flex: 1; border: none; border-top: 1px solid rgba(255,255,255,0.3);">
-                                    </div>
-
-                                    <div class="mb-6 text-center">
-                               
-                                <a  href="{{ route('sso') }}"><img src="{{ asset('images/mydid_btn.jpeg') }}" alt="MyDID" height="15%" width="70%"></a>
-                     
-                                {{--<a href="{{ route('sso') }}"><img src="{{ asset('images/icon_mydid.png') }}" alt="MyDID" height="10%" width="40%"></a>--}}
-                                    </div>
-                                </div>
+								</div><br/><br/>
 
                                 <div class="mb-6 text-center">
                                     <label class="form-label" style="font-size:12px; color:white;">Hak Cipta Terpelihara 2025 &copy; <br/> Jabatan Perikanan Malaysia</label>
                                 </div>
 
 							</form>
-
-                        </div>
-
-                    </div>
-
-                </div>
-                <div class="col-xl-7 col-lg-12 col-md-12 col-12 mb-5 ">
-                    <!-- card  -->
-                    <div class="card" style="background-color: rgba(0, 0, 0, 0.2);">
-                        <!-- card body  -->
-                        <div class="card-body">
-                            <div class="mb-6">
-                                <p style="color:yellow; font-size:18px;"><b>INFO SEMASA / HEBAHAN :</b></p>
-							</div>
-
-                            <div id="textCarousel" class="carousel slide" data-bs-ride="carousel">
-                                <div class="carousel-inner">
-                                    @foreach (['1. Jabatan Perikanan Malaysia akan mengadakan jualan Madani di Pejabat Perikanan Kuala Selangor pada 30 Julai 2025.',
-                                    '2. Pemeriksaan LPI Pejabat Perikanan Kuala Kedah akan diadakan pada 18 Ogos 2025 bermula pkul 9.00 pagi.',
-                                    '3. Talian Hotline : 03-9084 1167'] as $text)
-                                    <div class="carousel-item {{ $loop->first ? 'active' : '' }}">
-                                        <div class="d-flex">
-                                            <p style="color:white; font-size:20px;"><b>{{ $text }}</b></p>
-                                        </div>
-                                    </div>
-                                    @endforeach
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
+						</div>
+					</div>
                 </div>
             </div>
-
         </div>
     </div>
     </div>
+    </div>
   </main>
+
+    <!-- jQuery UI 1.11.4 -->
+    <script src="{{ asset('template/plugins/jquery-ui/jquery-ui.min.js') }}"></script>
+    <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
+    <script>$.widget.bridge('uibutton', $.ui.button)</script>
+    <!-- Bootstrap 4 -->
+    <script src="{{ asset('template/plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    <!-- overlayScrollbars -->
+    <script src="{{ asset('template/plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js') }}"></script>
+    <!-- AdminLTE App -->
+    <!--<script src="{{ asset('template/dist/js/adminlte.min.js') }}"></script>-->
+
+    <!-- jQuery -->
+    <script src="{{ asset('assets/libs/jquery/dist/jquery.min.js') }}"></script>
+    <!-- Select2 -->
+    <script src="{{ asset('assets/libs/select2/js/select2.full.min.js') }}"></script>
+
+  <!-- ================================================================================== -->
   <!-- Scripts -->
+  <!-- Libs JS -->
+  <script src="{{ asset('assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ asset('assets/libs/feather-icons/dist/feather.min.js') }}"></script>
+  <script src="{{ asset('assets/libs/simplebar/dist/simplebar.min.js') }}"></script>
 
+  <!-- Theme JS -->
+  <script src="{{ asset('assets/js/theme.min.js') }}"></script>
 
-    <!-- Libs JS -->
-    <script src="{{ asset('assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js') }}"></script>
-    <script src="{{ asset('assets/libs/feather-icons/dist/feather.min.js') }}"></script>
-    <script src="{{ asset('assets/libs/simplebar/dist/simplebar.min.js') }}"></script>
+  <script src="{{ asset('assets/libs/jsvectormap/dist/js/jsvectormap.min.js') }}"></script>
+  <script src="{{ asset('assets/libs/jsvectormap/dist/maps/world.js') }}"></script>
+  <script src="{{ asset('assets/libs/apexcharts/dist/apexcharts.min.js') }}"></script>
+  <script src="{{ asset('assets/js/vendors/chart.js') }}"></script>
 
-    <!-- Theme JS -->
-    <script src="{{ asset('assets/js/theme.min.js') }}"></script>
+  <script type="text/javascript">
 
-    <script src="{{ asset('assets/libs/jsvectormap/dist/js/jsvectormap.min.js') }}"></script>
-    <script src="{{ asset('assets/libs/jsvectormap/dist/maps/world.js') }}"></script>
-    <script src="{{ asset('assets/libs/apexcharts/dist/apexcharts.min.js') }}"></script>
-    <script src="{{ asset('assets/js/vendors/chart.js') }}"></script>
+    var errUsername = document.getElementById("errUsername");
 
-    <!-- Swiper JS -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script>
-        const swiper = new Swiper('.swiper', {
-            loop: true,
-            //effect: 'fade',
-            effect: 'slide',
-            autoplay: {
-                delay: 4000,
-                disableOnInteraction: false,
-            },
-            speed: 1000,
-        });
+    $("#username").keyup('input', function(event){
 
+        this.value = this.value.replace(/[^0-9]/g, '');
 
-        const togglePassword = document.querySelector('#togglePassword');
-        const password = document.querySelector('#password');
+        if ( $("#username").val().length != 12) {
+            
+            // If username is too short
+            errUsername.style.display = "block";
+        
+        } else {
+            
+            // If there is no errors, clear the HTML
+            errUsername.style.display = "none";
+            event.preventDefault();    
+            
+        }
+    })
+        
+    const togglePassword = document.querySelector('#togglePassword');
+    const password = document.querySelector('#password');
 
-        togglePassword.addEventListener("click", function () {
-            // toggle the type attribute
-            const type = password.getAttribute("type") === "password" ? "text" : "password";
-            password.setAttribute("type", type);
-                
-            // toggle the icon
-            this.classList.toggle("bi-eye");
-        });
+    // togglePassword.addEventListener('click', function (e) {
+    //     // toggle the type attribute
+    //     const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+    //     password.setAttribute('type', type);
+    //     // toggle the eye slash icon
+    //     this.classList.toggle('fa-eye-slash');
+    // });
 
+    togglePassword.addEventListener("click", function () {
+        // toggle the type attribute
+        const type = password.getAttribute("type") === "password" ? "text" : "password";
+        password.setAttribute("type", type);
+            
+        // toggle the icon
+        this.classList.toggle("bi-eye");
+    });
 
-    </script>
+    //Display success message
+    var msgSuccess = '{{Session::get('status_reset')}}';
+    var existSuccess = '{{Session::has('status_reset')}}';
+    if(existSuccess){
+        alert(msgSuccess);
+    }
+
+  </script>
 
 </body>
-
 </html>

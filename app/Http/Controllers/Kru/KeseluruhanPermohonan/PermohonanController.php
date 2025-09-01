@@ -236,8 +236,6 @@ class PermohonanController extends Controller
             'BAYARAN TIDAK DISAHKAN',
         ])->select('id')->get();
         //----------------end statusIds--------------------
-        $warganegaraId = $helper->getCodeMasterIdByTypeName('kewarganegaraan_status','WARGANEGARA');
-        $pemastautinTetapId = $helper->getCodeMasterIdByTypeName('kewarganegaraan_status','PEMASTAUTIN TETAP');
 
         return view('app.kru.keseluruhanpermohonan.showKru01', [
             'id' => $id,
@@ -260,8 +258,6 @@ class PermohonanController extends Controller
             //-----------start decision------------
             'decisionStatusIds' => $decisionStatusIds,
             //------------end decision-------------
-            'warganegaraId' => $warganegaraId,
-            'pemastautinTetapId' => $pemastautinTetapId,
         ]);
     }
 

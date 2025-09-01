@@ -54,8 +54,8 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-lg-12 text-lg-center mt-3">
-                                        <a id="btnBack" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
-                                        <button id="btnSubmit" type="submit" name="action" value="submit" class="btn btn-primary btn-sm" onclick="return confirm($('<span>Simpan No. SSD?</span>').text())">
+                                        <a id="btnBack" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                        <button id="btnSubmit" type="submit" name="action" value="submit" class="btn btn-secondary btn-sm" onclick="return confirm($('<span>Simpan No. SSD?</span>').text())">
                                             <i class="fas fa-save"></i> Simpan
                                         </button>
                                     </div>
@@ -77,28 +77,7 @@
 @push('scripts')
     <script src="{{ asset('template/plugins/jquery-validation/jquery.validate.min.js') }}"></script>
     <script type="text/javascript">
-        $.extend($.validator.messages, {
-            required: "Medan ini diperlukan", // New default required message
-            // minlength: $.validator.format("No. Kad Pengenalan mestilah {0} digit.")
-            // email: "Sila masukkan alamat emel yang betul",
-        });
-
         $(document).ready(function () {
-        
-            $('#form').validate({
-                errorElement: 'span',
-                errorPlacement: function (error, element) {
-                    error.addClass('text-danger');
-                    element.closest('.mb-3').append(error);
-                },
-                highlight: function (element, errorClass, validClass) {
-                    $(element).addClass('is-invalid');
-                },
-                unhighlight: function (element, errorClass, validClass) {
-                    $(element).removeClass('is-invalid');
-                }
-            });
-
             $("#btnBack").click(function(){
                 $("#backForm").submit();
             });
@@ -108,6 +87,13 @@
         var exist = '{{Session::has('alert')}}';
         if(exist){
             alert(msg);
+        }
+
+        //Peranan tidak dipilih
+        var msg2 = '{{Session::get('alert2')}}';
+        var exist2 = '{{Session::has('alert2')}}';
+        if(exist2){
+            alert(msg2);
         }
 
     </script>

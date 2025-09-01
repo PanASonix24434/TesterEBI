@@ -63,7 +63,7 @@
                                                         <select class="form-select select2" id="selVessel" name="selVessel" autocomplete="off" height="100%" width="100%" required>
                                                             <option value="">{{ __('app.please_select')}}</option>
                                                             @foreach ( $vessels as $vessel )
-                                                                <option value="{{$vessel->id}}" data-vessel="{{ $vessel->no_pendaftaran }}" {{ App\Models\Kru\NelayanMarin::where('vessel_id',$vessel->id)->exists() ? '' : 'disabled' }} >{{ $vessel->no_pendaftaran }} {{ App\Models\Kru\NelayanMarin::where('vessel_id',$vessel->id)->exists() ? '(ADA KRU)' : '(TIADA KRU)' }}</option>
+                                                                <option value="{{$vessel->id}}" data-vessel="{{ $vessel->no_pendaftaran }}" {{ App\Models\Kru\NelayanMarin::where('vessel_id',$vessel->id)->exists() ? '' : 'disabled' }} >{{ $vessel->no_pendaftaran }} {{ App\Models\Kru\NelayanMarin::where('vessel_id',$vessel->id)->exists() ? '' : '(TIADA KRU)' }}</option>
                                                             @endforeach
                                                         </select>
                                                     </div>

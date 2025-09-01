@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @push('styles')
+    <link rel="stylesheet" href="{{ asset('plugins/jstree/dist/themes/default/style.min.css') }}">
 @endpush
 
 @section('content')
@@ -72,11 +73,8 @@
                                                                 <th>Jantina</th> -->
                                                                 <th>Nombor Pasport</th>
                                                                 <th>Jawatan</th>
-                                                                <!-- <th>Tarikh Tamat PLKS</th> -->
-                                                                <th>
-                                                                    <div>Ingin</div>
-                                                                    <div>Dibatalkan</div>
-                                                                </th>
+                                                                <th>Tarikh Tamat PLKS</th>
+                                                                <th>Ingin Dibatalkan</th>
                                                                 <th>Sebab Pembatalan</th>
                                                                 </tr>
                                                             </thead>
@@ -93,7 +91,7 @@
                                                                         <td>{{$foreignCrew->gender_id != null ? Helper::getCodeMasterNameById($foreignCrew->gender_id) : ''}}</td> -->
                                                                         <td>{{$foreignCrew->passport_number}}</td>
                                                                         <td>{{$foreignCrew->foreign_kru_position_id != null ? Helper::getCodeMasterNameById($foreignCrew->foreign_kru_position_id) : ''}}</td>
-                                                                        <!-- <td>{{--optional($foreignCrew->plks_end_date)->format('d/m/Y')--}}</td> -->
+                                                                        <td>{{optional($foreignCrew->plks_end_date)->format('d/m/Y')}}</td>
                                                                         <td style="text-align: center; vertical-align: middle;">
                                                                             <div class="custom-control custom-checkbox">
                                                                                 <input type="checkbox" name="selKrus[]" class="custom-control-input" id="{{'kru'.$count}}" value="{{$foreignCrew->id}}"  {{$selectedCrews->contains('passport_number', $foreignCrew->passport_number) ? 'checked' : ''}} >
@@ -111,11 +109,11 @@
                                                             </table>
                                                         </div>
                                                         <div class="col-lg-12 text-lg-center mt-3 mt-lg-0">
-                                                            <a href="{{ route('pembatalanpenggunaankrubukanwarganegara.permohonan.edit',$id) }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
-                                                            <button type="submit" class="btn btn-primary btn-sm" onclick="return confirm($('<span>Simpan Maklumat Permohonan?</span>').text())">
+                                                            <a href="{{ route('pembatalanpenggunaankrubukanwarganegara.permohonan.edit',$id) }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                                            <button type="submit" class="btn btn-secondary btn-sm" onclick="return confirm($('<span>Simpan Maklumat Permohonan?</span>').text())">
                                                                 <i class="fas fa-save"></i> Simpan
                                                             </button>
-                                                            <a href="{{ route('pembatalanpenggunaankrubukanwarganegara.permohonan.editE',$id) }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-right"></i> Seterusnya</a>
+                                                            <a href="{{ route('pembatalanpenggunaankrubukanwarganegara.permohonan.editE',$id) }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-right"></i> Seterusnya</a>
                                                         </div>
                                                     </div>
                                                 </form>
@@ -144,6 +142,13 @@
         var exist = '{{Session::has('alert')}}';
         if(exist){
             alert(msg);
+        }
+
+        //Peranan tidak dipilih
+        var msg2 = '{{Session::get('alert2')}}';
+        var exist2 = '{{Session::has('alert2')}}';
+        if(exist2){
+            alert(msg2);
         }
 
     </script>

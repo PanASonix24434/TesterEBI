@@ -103,21 +103,21 @@
                                                 <td class="col-md-4">Nama Pemohon</td>
                                                 <td class="col-md-1">:</td>
                                                 <td>
-                                                    <input type="text" class="form-control" value="{{ $application->user->name ?? 'TIDAK DIKETAHUI' }}" readonly>
+                                                    <input type="text" class="form-control" value="{{ $application->user->name ?? 'Tidak Diketahui' }}" readonly>
                                                 </td>
                                             </tr>
                                             <tr>
                                                 <td>No. Kad Pengenalan</td>
                                                 <td>:</td>
                                                 <td>
-                                                    <input type="text" class="form-control" value="{{ $application->user->username ?? 'TIDAK DIKETAHUI' }}" readonly>
+                                                    <input type="text" class="form-control" value="{{ $application->user->username ?? 'Tidak Diketahui' }}" readonly>
                                                 </td>
                                             </tr>
                                             <tr>
                                                 <td>Pangkalan</td>
                                                 <td>:</td>
                                                 <td>
-                                                    <input type="text" class="form-control" value="{{ $jettyInfo->jetty_name ?? 'TIDAK DIKETAHUI' }}" readonly>
+                                                    <input type="text" class="form-control" value="{{ $jettyInfo->jetty_name ?? 'Tidak Diketahui' }}" readonly>
                                                 </td>
                                             </tr>
                                             <tr>
@@ -139,21 +139,21 @@
                                                 <td class="col-md-4">Jenis Permohonan</td>
                                                 <td class="col-md-1">:</td>
                                                 <td>
-                                                    <input type="text" class="form-control" value="{{ $application->applicationType->name_ms ?? 'TIDAK DIKETAHUI' }}" readonly>
+                                                    <input type="text" class="form-control" value="{{ $application->applicationType->name_ms ?? 'Tidak Diketahui' }}" readonly>
                                                 </td>
                                             </tr>
                                             <tr>
                                                 <td>No. Rujukan</td>
                                                 <td>:</td>
                                                 <td>
-                                                    <input type="text" class="form-control" value="{{ $application->no_rujukan ?? 'TIDAK DIKETAHUI' }}" readonly>
+                                                    <input type="text" class="form-control" value="{{ $application->no_rujukan ?? 'Tidak Diketahui' }}" readonly>
                                                 </td>
                                             </tr>
                                             <tr>
                                                 <td>Tarikh Permohonan</td>
                                                 <td>:</td>
                                                 <td>
-                                                    <input type="text" class="form-control" value="{{ $application->created_at?->format('d-m-Y') ?? 'TIDAK DIKETAHUI' }}" readonly>
+                                                    <input type="text" class="form-control" value="{{ $application->created_at?->format('d-m-Y') ?? 'Tidak Diketahui' }}" readonly>
                                                 </td>
                                             </tr>
                                         </tbody>
@@ -269,11 +269,11 @@
                                             </div>
                                             <div class="col-md-4 mb-3">
                                                 <label for="district" class="form-label">Daerah</label>
-                                                <input type="text" class="form-control" id="district" name="district" value="{{ old('district', $userDetail->district_name ?? '') }}" readonly>
+                                                <input type="text" class="form-control" id="district" name="district" value="{{ old('district', $userDetail->district ?? '') }}" readonly>
                                             </div>
                                             <div class="col-md-4 mb-3">
                                                 <label for="state" class="form-label">Negeri</label>
-                                                <input type="text" class="form-control" id="state" name="state" value="{{ old('state', $userDetail->state_name?? '') }}" readonly>
+                                                <input type="text" class="form-control" id="state" name="state" value="{{ old('state', $userDetail->state ?? '') }}" readonly>
                                             </div>
                                         </div>
                                     </div>
@@ -486,7 +486,7 @@
                                             <label for="photo" class="form-label">Kemaskini / Muat Naik Gambar Baru</label>
                                             <div class="d-flex align-items-center gap-2">
                                                 <!-- Disabled file input (prevent reupload) -->
-                                                <input type="file" name="photo" id="photo" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx" class="form-control" disabled>
+                                                <input type="file" name="photo" id="photo" accept="image/*" class="form-control" disabled>
 
                                                 <!-- Preview button with icon -->
                                                 @if(!empty($equipmentSet->photo))
@@ -791,24 +791,23 @@
                     <div class="card-footer pr-0">
                         <input type="hidden" name="current_tab" id="currentTabInput" value="1">
                         <div class="d-flex justify-content-end gap-2">
-                            <button id="backTabBtn" type="button" class="btn btn-dark" style="width:120px"><i class="fa fa-arrow-left"></i> Kembali</button>
-
-                            <button id="nextTabBtn" type="button" class="btn btn-light" style="width:130px">Seterusnya <i class="fa fa-arrow-right"></i></button>
+                            <button id="backTabBtn" type="button" class="btn btn-light" style="width: 120px">Kembali</button>
+                            <button id="nextTabBtn" type="button" class="btn btn-light" style="width: 120px">Seterusnya</button>
 
                             <!-- Simpan Button -->
-                            {{-- <button id="saveBtn1" type="submit" form="store_tab1" class="btn btn-primary" style="width: 120px;">Simpan</button>
-                            <button id="saveBtn2" type="submit" form="store_tab2" class="btn btn-primary" style="width: 120px;">Simpan</button>
-                            <button id="saveBtn3" type="submit" form="store_tab3" class="btn btn-primary" style="width: 120px;">Simpan</button>
-                            <button id="saveBtn4" type="submit" form="store_tab4" class="btn btn-primary" style="width: 120px;">Simpan</button>
-                            <button id="saveBtn5" type="submit" form="store_tab5" class="btn btn-primary" style="width: 120px;">Simpan</button> --}}
-                            <button id="saveBtn6" type="submit" form="store_tab6" class="btn btn-primary" style="width: 120px;">Simpan</button>
+                            {{-- <button id="saveBtn1" type="submit" form="store_tab1" class="btn btn-warning" style="width: 120px;">Simpan</button>
+                            <button id="saveBtn2" type="submit" form="store_tab2" class="btn btn-warning" style="width: 120px;">Simpan</button>
+                            <button id="saveBtn3" type="submit" form="store_tab3" class="btn btn-warning" style="width: 120px;">Simpan</button>
+                            <button id="saveBtn4" type="submit" form="store_tab4" class="btn btn-warning" style="width: 120px;">Simpan</button>
+                            <button id="saveBtn5" type="submit" form="store_tab5" class="btn btn-warning" style="width: 120px;">Simpan</button> --}}
+                            <button id="saveBtn6" type="submit" form="store_tab6" class="btn btn-warning" style="width: 120px;">Simpan</button>
 
                             <form id="submitPermohonan" method="POST" enctype="multipart/form-data" action="{{ route('lesenTahunan.permohonan-02.store') }}">
                                 @csrf
                             </form>
 
                             <!-- Hantar Button (Only on last tab) -->
-                            <button id="submitBtn" type="button" class="btn btn-success" style="display: none; width: 120px;" ><i class="fa fa-paper-plane"></i> Hantar</button>
+                            <button id="submitBtn" type="button" class="btn btn-success" style="display: none; width: 120px;">Hantar</button>
                         </div>
                     </div>
 

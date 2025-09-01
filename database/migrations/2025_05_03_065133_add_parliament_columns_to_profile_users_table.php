@@ -12,6 +12,7 @@ return new class extends Migration
     public function up()
     {
         Schema::table('profile_users', function (Blueprint $table) {
+            // Guna 'after' hanya jika kolum 'state' memang wujud
             $table->uuid('parliament')->nullable()->after('state');
             $table->uuid('parliament_seat')->nullable()->after('parliament');
         });
@@ -20,10 +21,10 @@ return new class extends Migration
     /**
      * Reverse the migrations.
      */
-     public function down()
-     {
-         Schema::table('profile_users', function (Blueprint $table) {
-             $table->dropColumn(['parliament', 'parliament_seat']);
-         });
-     }
+    public function down()
+    {
+        Schema::table('profile_users', function (Blueprint $table) {
+            $table->dropColumn(['parliament', 'parliament_seat']);
+        });
+    }
 };

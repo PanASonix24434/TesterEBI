@@ -44,7 +44,7 @@
                 <p style="margin: 0 30px;">2. No. Kad Pengenalan : <b>{{ $icno }}</b></p>
                 <br/>
                 <p style="margin: 0 30px;">Anda kini boleh log masuk ke sistem melalui pautan berikut:</p>
-                <p style="margin: 0 30px;"><a href="https://elesen2dev.dof.gov.my/elesen2/public/welcome">Log Masuk ke e-Lesen</a></p>
+                <p style="margin: 0 30px;"><a href="http://10.19.119.137/elesen2/public/login">Log Masuk ke e-Lesen</a></p>
 
                 <p style="margin: 0 30px;">Sekian, Terima Kasih.</p><br>
                 <p style="margin: 0 30px;">Daripada,</p><br>
