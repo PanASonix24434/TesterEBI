@@ -90,7 +90,7 @@
 
         <!-- Action Button-->
         <div class="d-flex justify-content-end gap-2 mt-8">
-            <button type="button" class="btn btn-dark" id="kembaliBtn5">
+            <button type="button" class="btn btn-dark prevBtn" id="kembaliBtn5">
                 <i class="fa fa-arrow-left"></i> Kembali
             </button>
             <button type="button" class="btn btn-custom" onclick="submitForm('save')">
