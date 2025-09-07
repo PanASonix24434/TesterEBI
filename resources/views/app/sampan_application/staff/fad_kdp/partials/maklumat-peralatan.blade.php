@@ -130,12 +130,12 @@
 
         <!-- Action Button-->
         <div class="d-flex justify-content-end gap-2 mt-8">
-            <button type="button" class="btn btn-dark" id="kembaliBtnPeralatan">
+            <button type="button" class="btn btn-dark prevBtn" id="kembaliBtnPeralatan">
                 <i class="fa fa-arrow-left"></i> Kembali
             </button>
             <button type="button" class="btn btn-custom">
                 <i class="fa fa-save"></i> Simpan</button>
-            <button type="button" class="btn btn-primary" id="seterusnyaBtnPeralatan">
+            <button type="button" class="btn btn-primary nextBtn" id="seterusnyaBtnPeralatan">
                 Seterusnya <i class="fa fa-arrow-right"></i>
             </button>
         </div>

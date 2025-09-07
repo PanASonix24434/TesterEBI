@@ -296,6 +296,32 @@
                 }
             });
         });
+
+// Handle "Next" buttons (go to next tab)
+document.querySelectorAll('.nextBtn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const currentTrigger = document.querySelector('.nav-tabs .nav-link.active');
+        const nextTrigger = currentTrigger.parentElement.nextElementSibling?.querySelector('.nav-link');
+        if (nextTrigger) {
+            const nextTab = new bootstrap.Tab(nextTrigger);
+            nextTab.show();
+        }
+    });
+});
+
+// Handle "Prev" buttons (go to previous tab)
+document.querySelectorAll('.prevBtn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const currentTrigger = document.querySelector('.nav-tabs .nav-link.active');
+        const prevTrigger = currentTrigger.parentElement.previousElementSibling?.querySelector('.nav-link');
+        if (prevTrigger) {
+            const prevTab = new bootstrap.Tab(prevTrigger);
+            prevTab.show();
+        }
+    });
+});
+
+        
     });
 </script>
 @endsection
