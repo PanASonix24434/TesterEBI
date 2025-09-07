@@ -89,14 +89,14 @@
         </table>
 
         <!-- Action Button-->
-        <div class="d-flex justify-content-center gap-2 mt-8">
-            <button type="button" class="btn btn-dark prevBtn" id="kembaliBtn5">
+        <div class="d-flex justify-content-end gap-2 mt-8">
+            <button type="button" class="btn btn-dark" id="kembaliBtn5">
                 <i class="fa fa-arrow-left"></i> Kembali
             </button>
-            <button type="button" class="btn" onclick="submitForm('save')" style="background-color: #007BFF; color: white;">
+            <button type="button" class="btn btn-custom" onclick="submitForm('save')">
                 <i class="fa fa-save"></i> Simpan
             </button>
-            <button type="button" class="btn btn-success" onclick="submitForm('submit')" style="background-color: #198754; border-color: #198754;">
+            <button type="button" class="btn btn-success" onclick="submitForm('submit')">
                 <i class="fa fa-paper-plane"></i> Hantar
             </button>
         </div>
@@ -132,6 +132,47 @@ document.addEventListener('DOMContentLoaded', function () {
         console.error('Button with ID "kembaliBtn5" not found');
     }
 
-    // submitForm function handled by global function in main file
+    // Setup form submission functions
+    window.submitForm = function(action) {
+        if (action === 'submit') {
+            if (confirm('Adakah anda pasti untuk menghantar borang ini?')) {
+                console.log('Form submitted via AJAX');
+                const formData = new FormData(document.getElementById('lpiForm'));
+                
+                fetch("{{ route('sampan-application.fad_kdp.lpi_form.store', $application->id) }}", {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        return response.json().then(data => {
+                            throw new Error(data.message || 'HTTP error ' + response.status);
+                        });
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.success) {
+                        alert('Borang LPI berjaya disimpan!');
+                        // Redirect or show success message
+                        window.location.href = "{{ route('sampan-application.fad_kdp.lpi_form.index') }}";
+                    } else {
+                        alert('Gagal menyimpan borang: ' + (data.message || 'Ralat tidak diketahui'));
+                    }
+                })
+                .catch(error => {
+                    console.error('Error submitting form:', error);
+                    alert('Ralat teknikal: ' + (error.message || 'Ralat tidak diketahui'));
+                });
+            }
+        } else if (action === 'save') {
+            console.log('Form saved');
+            alert('Fungsi simpan akan ditambah kemudian.');
+        }
+    };
 });
 </script>

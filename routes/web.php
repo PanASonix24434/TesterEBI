@@ -4077,7 +4077,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 			Route::post('/lpi_date_verification', [SampanApplicationController::class, 'store_lpi_date_verification'])->name('fad_kdp.lpi_date_verification.store');
 		Route::get('/lpi_form_list', [SampanApplicationController::class, 'lpi_form_list'])->name('fad_kdp.lpi_form.index');
 		Route::get('/lpi_form', [SampanApplicationController::class, 'lpi_form'])->name('fad_kdp.lpi_form.view');
-			Route::post('/lpi_form', [SampanApplicationController::class, 'store_lpi_form'])->name('fad_kdp.lpi_form.store');
+			Route::post('/lpi_form/{id}', [SampanApplicationController::class, 'store_lpi_form'])->name('fad_kdp.lpi_form.store');
 
 		//kdp
 		Route::get('/review_support_list', [SampanApplicationController::class, 'review_support_list'])->name('kdp.review_support.index');

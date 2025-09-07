@@ -17,9 +17,9 @@
                     <label class="form-check-label" for="tools_found_no">
                         Tidak
                     </label>
-</div>
-</div>
-    </div>
+                </div>
+            </div>
+        </div>
 
         <!-- Equipment Table (shown only when "Ya" is selected) -->
         <div id="equipment_table_container" class="mt-4" style="display: {{ $fishingEquipment && $fishingEquipment->count() > 0 ? 'block' : 'none' }};">
@@ -63,11 +63,11 @@
                         <div class="col-md-3">
                             <label class="form-label">Catatan</label>
                             <input type="text" class="form-control" id="equipment_notes" placeholder="Catatan (pilihan)">
-    </div>
-</div>
-
+                        </div>
+                    </div>
+                    
                     <!-- Add Equipment Button -->
-    <div class="mb-3">
+                    <div class="mb-3">
                         <button type="button" class="btn btn-success" id="add_equipment_btn">
                             <i class="fa fa-plus"></i> Tambah Peralatan
                         </button>
@@ -76,16 +76,16 @@
                     <!-- Equipment Table -->
                     <div class="table-responsive">
                         <table class="table table-bordered table-striped" id="equipment_table">
-            <thead class="table-primary">
-                <tr>
+                            <thead class="table-primary">
+                                <tr>
                                     <th width="5%">No.</th>
                                     <th width="25%">Nama Peralatan</th>
                                     <th width="20%">Jenis</th>
                                     <th width="10%">Kuantiti</th>
                                     <th width="25%">Catatan</th>
                                     <th width="15%">Tindakan</th>
-                </tr>
-            </thead>
+                                </tr>
+                            </thead>
                             <tbody id="equipment_table_body">
                                 @if($fishingEquipment && $fishingEquipment->count() > 0)
                                     @foreach($fishingEquipment as $index => $equipment)
@@ -94,50 +94,50 @@
                                             <td>
                                                 <input type="hidden" name="equipment_items[{{ $index }}][equipment_name]" value="{{ $equipment->equipment_name }}">
                                                 {{ $equipment->equipment_name }}
-                            </td>
+                                            </td>
                                             <td>
                                                 <input type="hidden" name="equipment_items[{{ $index }}][equipment_type]" value="{{ $equipment->equipment_type }}">
                                                 {{ $equipment->equipment_type }}
-                            </td>
+                                            </td>
                                             <td>
                                                 <input type="hidden" name="equipment_items[{{ $index }}][quantity]" value="{{ $equipment->quantity }}">
                                                 {{ $equipment->quantity }}
-                            </td>
-                            <td>
+                                            </td>
+                                            <td>
                                                 <input type="hidden" name="equipment_items[{{ $index }}][notes]" value="{{ $equipment->notes }}">
                                                 {{ $equipment->notes }}
-                            </td>
+                                            </td>
                                             <td>
                                                 <button type="button" class="btn btn-danger btn-sm remove-equipment">
                                                     <i class="fa fa-trash"></i> Padam
-                                </button>
-                            </td>
-                        </tr>
-                    @endforeach
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    @endforeach
                                 @else
                                     <tr id="no_equipment_row">
                                         <td colspan="6" class="text-center text-muted">
                                             Tiada peralatan ditambah. Sila pilih peralatan di atas.
                                         </td>
                                     </tr>
-                @endif
-            </tbody>
-        </table>
+                                @endif
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
-    </div>
+        </div>
 
         <!-- Action Button-->
-        <div class="d-flex justify-content-center gap-2 mt-8">
-            <button type="button" class="btn btn-dark prevBtn" id="kembaliBtnPeralatan">
+        <div class="d-flex justify-content-end gap-2 mt-8">
+            <button type="button" class="btn btn-dark" id="kembaliBtnPeralatan">
                 <i class="fa fa-arrow-left"></i> Kembali
             </button>
-            <button type="button" class="btn" style="background-color: #007BFF; color: white;">
+            <button type="button" class="btn btn-custom">
                 <i class="fa fa-save"></i> Simpan</button>
-            <button type="button" class="btn nextBtn" id="seterusnyaBtnPeralatan" style="background-color: #3c2387; color: white; border-color: #3c2387;">
+            <button type="button" class="btn btn-primary" id="seterusnyaBtnPeralatan">
                 Seterusnya <i class="fa fa-arrow-right"></i>
-        </button>
+            </button>
         </div>
     </div>
 </div>
@@ -303,5 +303,5 @@ document.addEventListener('DOMContentLoaded', function () {
     } else {
         console.error('Button with ID "kembaliBtnPeralatan" not found');
     }
-    });
+});
 </script>
