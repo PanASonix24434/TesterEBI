@@ -75,14 +75,14 @@ class ApplicationSampan extends Model
     }
 
 
-    public function allLpiReports() //return all
-    {
-        return $this->hasMany(LPIReport::class);
-    }
+    // public function allLpiReports() //return all
+    // {
+    //     return $this->hasMany(LPIReport::class);
+    // }
     
     public function lpiReport() //return latest
     {
-        return $this->hasOne(LPIReport::class)->latestOfMany();
+        return $this->hasOne(ApplicationSampanLpi::class, 'application_id');
     }
 
     public function logs()

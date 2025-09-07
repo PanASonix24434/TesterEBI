@@ -129,12 +129,36 @@
                       @endif
 
                       {{-- Dynamic LPI file fields --}}
-                      @foreach ($application->lpiReport?->uploadedFiles ?? [] as $fileField)
-                        <li>
-                          <a href="{{ Storage::url($fileField->value) }}" target="_blank">
-                            {{ $fileField->field_name }}
-                          </a>
-                        </li>
+                      @php
+                        $lpi = $application->lpiReport;
+                        $lpiPaths = [
+                          'qr_picture_path' => 'QR Picture',
+                          'vessel_picture_left_path' => 'Vessel Picture (Left)',
+                          'vessel_picture_right_path' => 'Vessel Picture (Right)',
+                          'vessel_picture_front_path' => 'Vessel Picture (Front)',
+                          'vessel_picture_back_path' => 'Vessel Picture (Back)',
+                          'vessel_picture_overall_path' => 'Vessel Picture (Overall)',
+                          'engine_picture_path' => 'Engine Picture',
+                          'engine_no_picture_path' => 'Engine No Picture',
+                          'turbo_picture_path' => 'Turbo Picture',
+                          'generator_picture_path' => 'Generator Picture',
+                          'mtu_ais_picture_path' => 'MTU/AIS Picture',
+                          'shipping_lights_picture_path' => 'Shipping Lights Picture',
+                          'jacket_picture_path' => 'Jacket Picture',
+                          'fire_extinguisher_picture_path' => 'Fire Extinguisher Picture',
+                          'inspection_form_path' => 'Inspection Form',
+                          'vessel_picture_during_path' => 'Vessel Picture (During)',
+                          'inspector_owner_picture_path' => 'Inspector/Owner Picture',
+                        ];
+                      @endphp
+                      @foreach ($lpiPaths as $field => $label)
+                        @if (!empty($lpi?->$field))
+                          <li>
+                            <a href="{{ Storage::url($lpi->$field) }}" target="_blank">
+                              {{ $label }}
+                            </a>
+                          </li>
+                        @endif
                       @endforeach
                     </ul>
 
