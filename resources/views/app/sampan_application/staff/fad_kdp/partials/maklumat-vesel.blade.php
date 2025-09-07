@@ -450,7 +450,7 @@
         <div class="d-flex justify-content-end gap-2 mt-8">
             <button type="button" class="btn btn-custom" id="simpanBtn1">
                 <i class="fa fa-save"></i> Simpan</button>
-            <button id="seterusnyaBtn1" type="button" class="btn btn-primary">Seterusnya 
+            <button id="seterusnyaBtn1" type="button" class="btn btn-primary nextBtn">Seterusnya 
                 <i class="fa fa-arrow-right"></i></button>
         </div>
     </div>
