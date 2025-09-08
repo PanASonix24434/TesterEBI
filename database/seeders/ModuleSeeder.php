@@ -339,8 +339,8 @@ class ModuleSeeder extends Seeder
         // // PKSPT
         // Module::seedChild('(PK (SPT)) Surat Keputusan', 'Decision letter (PK (SPT))', 'pkspt-decision-letter-list', '/sampan-application/pkspt_decision_letter_list', 16, 'Permohonan Sampan');
 
-        // PPN, for appeal
-        Module::seedChild('(PPN) Semakan Sokongan', 'Review Support (PPN)', 'ppn-review-support-list', '/sampan-application/ppn_review_support_list', 17, 'Permohonan Sampan');
+        // // PPN, for appeal
+        // Module::seedChild('(PPN) Semakan Sokongan', 'Review Support (PPN)', 'ppn-review-support-list', '/sampan-application/ppn_review_support_list', 17, 'Permohonan Sampan');
 
 
             
