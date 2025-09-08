@@ -100,7 +100,7 @@
 
                 @endphp
 
-                <div class="tab-pane fade" id="status" role="tabpanel">
+                <div class="tab-pane fade show active" id="status" role="tabpanel">
                   <div class="mt-3">
                     <h5 class="fw-bold mb-3">Status Permohonan</h5>
 
