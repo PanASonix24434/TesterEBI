@@ -35,7 +35,7 @@
 
                                 <div class="card-body">
 
-                                    @include('app.partial.basicInfo', [])
+                                    @include('basicInfo')
 
                                     <!---->
                                     <div class="mb-3">
@@ -82,50 +82,50 @@
 
                                             <div class="tab-pane fade" id="vesel" role="tabpanel" aria-labelledby="vesel-tab">
                                                 <form action="" id="form_maklumat_vesel">
-                                                    @include('app.partial.borangLpi.maklumat_vesel', [])
+                                                    @include('borangLpi.maklumat_vesel', [])
                                                 </form>
                                             </div>
 
                                             <div class="tab-pane fade" id="enjin" role="tabpanel" aria-labelledby="enjin-tab">
                                                 <form action="" id="form-maklumat_enjin">
-                                                    @include('app.partial.borangLpi.maklumat_enjin', [])
+                                                    @include('borangLpi.maklumat_enjin', [])
                                                 </form>
                                             </div>
 
                                              <div class="tab-pane fade" id="peralatan" role="tabpanel" aria-labelledby="peralatan-tab">
                                                 <form action="" id="form-peralatan">
-                                                    @include('app.partial.borangLpi.peralatan', [])
+                                                    @include('borangLpi.peralatan', [])
                                                 </form>
                                             </div>
 
                                              {{-- <div class="tab-pane fade" id="peralatanLesen" role="tabpanel" aria-labelledby="peralatanLesen-tab">
                                                 <form action="" id="form-peralatanLesen">
-                                                    @include('app.partial.borangLpi.peralatan_lesen', [])
+                                                    @include('borangLpi.peralatan_lesen', [])
                                                 </form>
                                             </div> --}}
 
                                             <div class="tab-pane fade" id="pelayaran" role="tabpanel" aria-labelledby="pelayaran-tab">
                                                 <form action="" id="form_peralatan_pelayaran">
-                                                    @include('app.partial.borangLpi.peralatan_pelayaran', [])
+                                                    @include('borangLpi.peralatan_pelayaran', [])
                                                 </form>
 
                                             </div>
 
                                             <div class="tab-pane fade" id="keselamatan" role="tabpanel" aria-labelledby="keselamatan-tab">
                                                 <form action="" id="form_peralatan_keselamatan">
-                                                    @include('app.partial.borangLpi.peralatan_keselamatan', [])
+                                                    @include('borangLpi.peralatan_keselamatan', [])
                                                 </form>
                                             </div>
 
                                             <div class="tab-pane fade" id="kelengkapan" role="tabpanel" aria-labelledby="kelengkapan-tab">
                                                 <form action="" id="form_kelengkapan">
-                                                    @include('app.partial.borangLpi.kelengkapan', [])
+                                                    @include('borangLpi.kelengkapan', [])
                                                 </form>
                                             </div>
 
                                             <div class="tab-pane fade" id="pemeriksaan" role="tabpanel" aria-labelledby="pemeriksaan-tab">
                                                 <form action="" id="form_butiran_pemeriksaan">
-                                                    @include('app.partial.borangLpi.butiran_pemeriksaan', [])
+                                                    @include('borangLpi.butiran_pemeriksaan', [])
                                                 </form>
                                             </div>
 

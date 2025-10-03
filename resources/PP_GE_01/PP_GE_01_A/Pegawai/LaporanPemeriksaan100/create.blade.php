@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('welcome')
 
 @push('styles')
     <style type="text/css">
@@ -35,7 +35,7 @@
 
                                 <div class="card-body">
 
-                                    @include('app.partial.basicInfo', [])
+                                    @include('basicInfo')
 
                                     <!---->
                                     <div class="mb-3">
@@ -67,25 +67,25 @@
 
                                             <div class="tab-pane fade    " id="pemeriksa" role="tabpanel" aria-labelledby="pemeriksa-tab">
                                                 <form action="" id="form_maklumat_pemeriksa">
-                                                    @include('app.partial.borangPemeriksaan.maklumat_pemeriksa', [])
+                                                    @include('borangPemeriksaan.maklumat_pemeriksa', [])
                                                 </form>
                                             </div>
 
                                             {{-- <div class="tab-pane fade    " id="vesel" role="tabpanel" aria-labelledby="vesel-tab">
                                                 <form action="" id="form_maklumat_vesel">
-                                                    @include('app.partial.borangPemeriksaan.maklumat_vesel', [])
+                                                    @include('borangPemeriksaan.maklumat_vesel', [])
                                                 </form>
                                             </div> --}}
 
                                             <div class="tab-pane fade" id="enjin" role="tabpanel" aria-labelledby="enjin-tab">
                                                 <form action="" id="form-maklumat_enjin">
-                                                    @include('app.partial.borangPemeriksaan.maklumat_enjin', [])
+                                                    @include('borangPemeriksaan.maklumat_enjin', [])
                                                 </form>
                                             </div>
 
                                             <div class="tab-pane fade    " id="perakuan" role="tabpanel" aria-labelledby="perakuan-tab">
                                                 <form action="" id="form_maklumat_perakuan">
-                                                    @include('app.partial.borangPemeriksaan.maklumat_perakuan', [])
+                                                    @include('borangPemeriksaan.maklumat_perakuan', [])
                                                 </form>
                                             </div>
 

@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('welcome')
 
 @push('styles')
     <style type="text/css">

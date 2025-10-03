@@ -1,3 +1,14 @@
+@php
+    $fishingEquipmentsGroup = [
+        1 => 'Fishing Rod',
+        2 => 'Fishing Net',
+        3 => 'Bait Bucket',
+        4 => 'Life Jacket',
+        5 => 'Anchor',
+        // Add more as needed
+    ];
+@endphp
+
 <section id="maklumat-peralatan" class="mb-4">
     <h5 class="fw-bold mb-0">Maklumat Peralatan</h5>
     <small class="text-muted">Senarai peralatan umum yang digunakan</small>
@@ -44,7 +55,7 @@
 <hr>
 
 <div class="mt-8">
-    <h10>Penandan Peralatan  <small class="text-muted">(Untuk vesel Zon C3 sahaja)</small></h10>
+    <h10>Penandan Peralatan <small class="text-muted">(Untuk vesel Zon C3 sahaja)</small></h10>
 </div>
 <table class="table-borderless border mt-3 table">
     <tbody>
@@ -66,11 +77,12 @@
 <!-- Field: Ada Item Ditemui Semasa Pemeriksaan? -->
 
 <div class="mb-3 mt-3">
-    <label class="form-label d-block">Adakah terdapat peralatan lain ditemui semasa pemeriksaan? <span class="text-danger">*</span></label>
+    <label class="form-label d-block">Adakah terdapat peralatan lain ditemui semasa pemeriksaan? <span
+            class="text-danger">*</span></label>
 
     <div class="form-check form-check-inline">
-        <input class="form-check-input" type="radio" name="ada_item" id="ada_item_ya" value="ya" {{ old('ada_item') === 'ya' ? 'checked' : '' }}
-            required>
+        <input class="form-check-input" type="radio" name="ada_item" id="ada_item_ya" value="ya"
+            {{ old('ada_item') === 'ya' ? 'checked' : '' }} required>
         <label class="form-check-label" for="ada_item_ya">Ya</label>
     </div>
 
@@ -105,7 +117,8 @@
                                 <select name="kumpulan_peralatan[]" class="form-select group-select">
                                     <option value="">-- Sila Pilih Kumpulan --</option>
                                     @foreach ($fishingEquipmentsGroup as $id => $name)
-                                        <option value="{{ $id }}" {{ old('kumpulan_peralatan.' . $i) == $id ? 'selected' : '' }}>
+                                        <option value="{{ $id }}"
+                                            {{ old('kumpulan_peralatan.' . $i) == $id ? 'selected' : '' }}>
                                             {{ $name }}
                                         </option>
                                     @endforeach
@@ -119,14 +132,16 @@
                                 </select>
                             </td>
                             <td style="max-width:130px;">
-                                <input type="number" min="0" step="1" name="kuantiti[]" class="form-control form-control text-end"
-                                    value="{{ old('kuantiti.' . $i, 1) }}">
+                                <input type="number" min="0" step="1" name="kuantiti[]"
+                                    class="form-control form-control text-end" value="{{ old('kuantiti.' . $i, 1) }}">
                             </td>
                             <td>
-                                <input type="text" name="catatan[]" class="form-control form-control" value="{{ old('catatan.' . $i) }}">
+                                <input type="text" name="catatan[]" class="form-control form-control"
+                                    value="{{ old('catatan.' . $i) }}">
                             </td>
                             <td class="text-center">
-                                <button type="button" class="btn btn-danger btn-sm delete-row" aria-label="Padam baris">
+                                <button type="button" class="btn btn-danger btn-sm delete-row"
+                                    aria-label="Padam baris">
                                     <i class="fa fa-trash"></i>
                                 </button>
                             </td>
@@ -164,7 +179,8 @@
             </select>
         </td>
         <td style="max-width:130px;">
-            <input type="number" min="0" step="1" name="kuantiti[]" class="form-control text-end" value="1">
+            <input type="number" min="0" step="1" name="kuantiti[]" class="form-control text-end"
+                value="1">
         </td>
         <td>
             <input type="text" name="catatan[]" class="form-control" placeholder="Catatan (jika ada)">
@@ -281,7 +297,8 @@
                 }, // <<< send the selected group id
                 success: function(data) {
                     $.each(data, function(id, name) {
-                        $equip.append('<option value="' + id + '">' + name + '</option>');
+                        $equip.append('<option value="' + id + '">' + name +
+                            '</option>');
                     });
 
                     // Re-select old value if present (useful on validation redirects)

@@ -21,14 +21,14 @@
 <div id="pin-success-alert" class="mb-3 d-none"></div>
 
 {{-- ====== CETAKAN PARTIALS (unique wrapIds) ====== --}}
-@include('app.partial.tab.tindakan.skrin_cetak_lesen', [
+@include('tab.tindakan.skrin_cetak_lesen', [
     'wrapId'     => 'lesen-1',
     'licenseNo'  => 'LIC-2025-000123',
 ])
 
 <br>
 
-@include('app.partial.tab.tindakan.skrin_cetak_geran', [
+@include('tab.tindakan.skrin_cetak_geran', [
     'wrapId'   => 'geran-1',
     'grantNo'  => 'GRN-2025-000123',
 ])

@@ -35,7 +35,7 @@
 
                                 <div class="card-body">
 
-                                    @include('app.partial.basicInfo', [])
+                                    @include('basicInfo')
 
                                     <!---->
                                     <div class="mb-3">
@@ -88,40 +88,40 @@
 
                                         <div class="tab-content p-4" id="myTabContent">
                                             <div class="tab-pane fade show active" id="pemohon" role="tabpanel" aria-labelledby="pemohon-tab">
-                                                @include('app.partial.tab.pemilik.skrin_1', [])
+                                                @include('tab.pemilik.skrin_1', [])
                                             </div>
 
                                             <div class="tab-pane fade" id="vesel" role="tabpanel" aria-labelledby="vesel-tab">
-                                                @include('app.partial.tab.vesel.skrin_1', [])
+                                                @include('tab.vesel.skrin_1', [])
                                             </div>
 
                                             <div class="tab-pane fade show" id="permohonan" role="tabpanel" aria-labelledby="permohonan-tab">
-                                                @include('app.partial.tab.permohonan.skrin_1', [])
+                                                @include('tab.permohonan.skrin_1', [])
                                             </div>
 
                                             <div class="tab-pane fade" id="dokumen" role="tabpanel" aria-labelledby="dokumen-tab">
-                                                @include('app.partial.tab.dokumen.skrin_1', [])
+                                                @include('tab.dokumen.skrin_1', [])
                                             </div>
 
                                             <div class="tab-pane fade" id="kesalahan" role="tabpanel" aria-labelledby="kesalahan-tab">
-                                                @include('app.partial.tab.rekodKesalahan.skrin_1', [])
+                                                @include('tab.rekodKesalahan.skrin_1', [])
                                             </div>
 
                                             <div class="tab-pane fade" id="lpi" role="tabpanel" aria-labelledby="lpi-tab">
-                                                @include('app.partial.tab.rekodLPI.skrin_1', [])
+                                                @include('tab.rekodLPI.skrin_1', [])
                                             </div>
 
                                             <div class="tab-pane fade" id="laporanKejuruteraan" role="tabpanel"
                                                 aria-labelledby="laporanKejuruteraan-tab">
-                                                @include('app.partial.tab.rekodGA.skrin_1', [])
+                                                @include('tab.rekodGA.skrin_1', [])
                                             </div>
 
                                             <div class="tab-pane fade" id="status" role="tabpanel" aria-labelledby="status-tab">
-                                                @include('app.partial.tab.statusPermohonan.skrin_1', [])
+                                                @include('tab.statusPermohonan.skrin_1', [])
                                             </div>
 
                                             <div class="tab-pane fade" id="tindakan" role="tabpanel" aria-labelledby="tindakan-tab">
-                                                @include('app.partial.tab.tindakan.skrin_semakan_patuh', [])
+                                                @include('tab.tindakan.skrin_semakan_patuh', [])
                                             </div>
 
                                         </div>
