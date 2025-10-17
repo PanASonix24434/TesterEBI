@@ -12,26 +12,26 @@ Follow these steps every time you start new work:
 
 1. **Always create a new branch** for your task.  
 2. **Before creating a new branch:**
-   - Pull the latest updates from the `master` branch:
+   - Pull the latest updates from the `main` branch:
      ```bash
-     git checkout master
-     git pull origin master
+     git checkout main
+     git pull origin main
      ```
-   - Then create your new branch from the updated master:
+   - Then create your new branch from the updated main:
      ```bash
      git checkout -b feature/your-task-name
      ```
 3. **Push your code** to the branch you created:
    ```bash
    git push origin feature/your-task-name
-🚫 Do not push directly to the master branch.
+🚫 Do not push directly to the main branch.
 
 ✅ Example Workflow
 bash
 Copy code
-# Step 1: Update your local master
-git checkout master
-git pull origin master
+# Step 1: Update your local main
+git checkout main
+git pull origin main
 
 # Step 2: Create a new branch
 git checkout -b feature/add-login-page
