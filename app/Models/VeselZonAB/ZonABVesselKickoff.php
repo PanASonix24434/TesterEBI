@@ -1,0 +1,83 @@
+<?php
+
+namespace App\Models\VeselZonAB;
+
+use App\Models\User;
+use App\Models\Vessel;
+use App\Models\CodeMaster;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Support\Str;
+
+class ZonABVesselKickoff extends Model
+{
+    // Table name (optional since Laravel will infer it, but explicit for clarity)
+    protected $table = 'mppi_vessel_kickoff';
+
+    // Timestamps
+    public $timestamps = false;
+
+    // Primary key setup
+    protected $primaryKey = 'id';
+    public $incrementing = true;
+    protected $keyType = 'int';
+
+    // Mass assignment fields
+    protected $fillable = [
+        'application_id',
+        'application_type_id',
+        'type_meeting',
+        'suggested_date',
+        'new_date',
+        'meeting_time',
+        'new_meeting_time',
+        'shipyard_suggestion',
+        'new_shipyard_suggestion',
+        'vessel_pic_1_path',
+        'vessel_pic_2_path',
+        'vessel_pic_3_path',
+        'created_by',
+        'updated_by',
+        'deleted_by',
+    ];
+
+    // Dates mutator (if you'd like Carbon instances for date fields)
+    protected $dates = [
+        'suggested_date',
+        'new_date',
+    ];
+
+    protected $casts = [
+        'meeting_time' => 'string',
+        'new_meeting_time' => 'string',
+        // ... any other casts you might have
+    ];
+
+    // Relationships
+
+    public function application()
+    {
+        return $this->belongsTo(ZonABVesselApplication::class, 'application_id');
+    }
+
+    public function typeMeeting()
+    {
+        return $this->belongsTo(CodeMaster::class, 'application_type_id');
+    }
+
+    public function creator()
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function updater()
+    {
+        return $this->belongsTo(User::class, 'updated_by');
+    }
+
+    public function deleter()
+    {
+        return $this->belongsTo(User::class, 'deleted_by');
+    }
+}

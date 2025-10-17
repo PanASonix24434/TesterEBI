@@ -1,0 +1,128 @@
+@extends('layouts.app')
+
+@push('styles')
+    <style type="text/css">
+    </style>
+@endpush
+
+@section('content')
+
+    <!-- Page Content -->
+    <div id="app-content">
+
+        <!-- Container fluid -->
+        <div class="app-content-area">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6">
+                    <!-- Page header -->
+                    <div class="mb-5">
+                        <h3 class="mb-0">Senarai Pembaharuan Kad Pendaftaran Nelayan (Tempatan / Pemastautin Tetap)</h3>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <!-- row -->
+                <div class="row">
+                    <div class="col-12">
+                        <!-- card -->
+                        <div class="card mb-4">
+                            <div class="card-header">
+                            </div>
+                            <div class="card-body" style="padding: 0%;">
+                                <div class="table-responsive">
+                                    <table class="table mb-0 table-centered table-hover">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th><b>No. Rujukan</b></th>
+                                                <th><b>No. Vesel</b></th>
+                                                <th><b>Zon</b></th>
+                                                <th>
+                                                    <div><b>Nama</b></div>
+                                                    <div><b>Permohonan</b></div>
+                                                </th>
+                                                <th>
+                                                    <div><b>Tarikh</b></div>
+                                                    <div><b>Permohonan</b></div>
+                                                </th>
+                                                <th><b>Status</b></th>
+                                                <th><b>Tindakan</b></th>
+                                            </tr>
+                                        </thead>
+                                        @if (!empty($applications) && !$applications->isEmpty())
+                                            <tbody>
+                                                @foreach ($applications as $a)
+                                                    @php
+                                                        $vessel = $a->vessel_id != null ? App\Models\Vessel::withTrashed()->find($a->vessel_id) : null;
+                                                    @endphp
+                                                    <tr>
+                                                        <td>{{ $a->reference_number != null ? $a->reference_number : '-Tiada-' }}</td>
+                                                        <td>{{ $vessel != null ? $vessel->no_pendaftaran : '' }}</td>
+                                                        <td>{{ $vessel != null ? $vessel->zon : '' }}</td>
+                                                        <td>{{ $a->kru_application_type_id != null ? App\Models\Kru\KruApplicationType::find($a->kru_application_type_id)->name : '' }}</td>
+                                                        <td>{{ $a->submitted_at->format('d/m/Y h:i:s A') }}</td>
+                                                        <td>{{ Helper::getCodeMasterNameById($a->kru_application_status_id) }}</td>
+                                                        <td style="text-align: center;">
+                                                            <a class="btn btn-sm btn-primary" href="{{ route('pembaharuankadpendaftarannelayan.keputusandaerah.show', $a->id) }}">
+                                                                <i class="fas fa-search"></i>
+                                                            </a>
+                                                        </td>
+                                                    </tr>
+                                                @endforeach
+                                            </tbody>
+                                        @else
+                                            <tbody>
+                                                <tr>
+                                                    <td colspan="7">{{ __('app.no_record_found') }}</td>
+                                                </tr>
+                                            </tbody>
+                                        @endif
+                                    </table>
+                                </div>
+                            </div>
+                            @if (!empty($applications) && !$applications->isEmpty())
+                            <div
+                                class="card-footer d-md-flex justify-content-between align-items-center">
+                                <div class="col-md-8">
+                                    <div class="table-responsive">
+                                        {!! $applications->appends(Request::except('page'))->render() !!}
+                                    </div>
+                                </div>
+                                @if (!$applications->isEmpty())
+                                    <div class="col-md-4">
+                                        <span class="float-md-right">
+                                            {{ __('app.table_info', [ 'first' => $applications->firstItem(), 'last' => $applications->lastItem(), 'total' => $applications->total() ]) }}
+                                        </span>
+                                    </div>
+                                @endif
+                            </div>
+                            @endif
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        </div>
+    </div>
+
+@endsection
+
+@push('scripts')
+<script type="text/javascript">
+
+        $(document).on('input', "input[type=text]", function () {
+            $(this).val(function (_, val) {
+                return val.toUpperCase();
+            });
+        });
+        
+        var msg = '{{Session::get('alert')}}';
+        var exist = '{{Session::has('alert')}}';
+        if(exist){
+            alert(msg);
+        }
+
+</script>
+@endpush
