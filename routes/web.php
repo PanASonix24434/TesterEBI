@@ -1,7 +1,7 @@
 
 
 <?php
- 
+
 
 use Illuminate\Support\Facades\Route;
 
@@ -38,6 +38,7 @@ use App\Http\Controllers\SubsistenceAllowancePayment\SubPayGenerateNameHqControl
 use App\Http\Controllers\SubsistenceAllowancePayment\SubPayGenerateNameStateController;
 use App\Http\Controllers\SubsistenceAllowancePayment\SubPaySupportDistrictController;
 use App\Http\Controllers\SubsistenceAllowancePayment\SubPayPaymentOutcomeController;
+use App\Http\Controllers\SubsistenceAllowancePayment\SubPaySupportDistrictController;
 use App\Http\Controllers\SubsistenceAllowancePayment\SubPayVerificationDistrictController;
 
 use App\Http\Controllers\NelayanDarat\kadPendaftaran;
@@ -81,15 +82,15 @@ Route::get('/', function () {
     } else {
         return redirect()->route('welcome');
     }
-    //return view('welcome');
-    //Route::get('/welcome', [HomeController::class, 'welcome'])->name('welcome');
+    // return view('welcome');
+    // Route::get('/welcome', [HomeController::class, 'welcome'])->name('welcome');
 });
 
 Route::get('/welcome', [AuthenticatedSessionController::class, 'welcome'])
     ->middleware('guest')
     ->name('welcome');
 
-Route::group(['as' => 'landing.',], function () {
+Route::group(['as' => 'landing.'], function () {
     Route::prefix('ticket')->name('ticket.')->group(function () {
         Route::get('/create', [LandingTicketController::class, 'create'])->name('create');
         Route::post('/', [LandingTicketController::class, 'store'])->name('store');
@@ -101,7 +102,7 @@ Route::prefix('registerpassword')->name('registerpassword.')->group(function () 
     Route::post('/{id}/updateregisterpassword', [UserController::class, 'updateregisterpassword'])->name('updateregisterpassword');
 });
 
-//Download Pengumuman File
+// Download Pengumuman File
 Route::prefix('pengumuman')->name('pengumuman.')->group(function () {
     Route::get('/{id}/downloadDoc', 'Systems\AnnouncementController@downloadDoc')->name('downloadDoc');
 });
@@ -112,7 +113,7 @@ Route::prefix('complaint')->name('complaint.')->group(function () {
     Route::post('/store', 'ComplaintController@store')->name('store');
 });
 
-//Email
+// Email
 Route::get('/sendMailTest/', 'MailController@sendMailTest')->name('sendMailTest');
 
 require __DIR__ . '/auth.php';
@@ -127,8 +128,8 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
     Route::get('/home', [HomeController::class, 'index'])->name('home');
     Route::get('/dashboard', [HomeController::class, 'dashboard'])->name('dashboard');
 
-    	//Ajim
-	Route::get('/dashboard2', [HomeController::class, 'dashboard2'])->name('dashboard2');
+    // Ajim
+    Route::get('/dashboard2', [HomeController::class, 'dashboard2'])->name('dashboard2');
     Route::prefix('perikanan-marin')->name('perikanan_marin.')->group(function () {
         Route::get('/semakan-permohonan', function () {
             return view('home.dashboard.tindakan.perikanan_marin.semakan_permohonan');
@@ -280,8 +281,6 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         })->name('index');
     });
 
-
-
     Route::get('/infographic', [HomeController::class, 'infographic'])->name('infographic');
     Route::get('/info_hebahan', [HomeController::class, 'info_hebahan'])->name('info_hebahan');
     Route::get('/pelesenan', [HomeController::class, 'pelesenan'])->name('pelesenan');
@@ -295,35 +294,33 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
     Route::get('/manual_pengguna', [HomeController::class, 'manual_pengguna'])->name('manual_pengguna');
     Route::get('/pekeliling', [HomeController::class, 'pekeliling'])->name('pekeliling');
 
-	Route::get('/menu_PermohonanPendaftaranNelayan', [HomeController::class, 'menu_PermohonanPendaftaranNelayan'])->name('menu_PermohonanPendaftaranNelayan');
-	Route::get('/menu_PembaharuanKadPendaftaranNelayan', [HomeController::class, 'menu_PembaharuanKadPendaftaranNelayan'])->name('menu_PembaharuanKadPendaftaranNelayan');
-	Route::get('/menu_GantianKadPendaftaranNelayan', [HomeController::class, 'menu_GantianKadPendaftaranNelayan'])->name('menu_GantianKadPendaftaranNelayan');
-	Route::get('/menu_PembatalanPendaftaranNelayan', [HomeController::class, 'menu_PembatalanPendaftaranNelayan'])->name('menu_PembatalanPendaftaranNelayan');
-	Route::get('/menu_KebenaranKruAsing', [HomeController::class, 'menu_KebenaranKruAsing'])->name('menu_KebenaranKruAsing');
-	Route::get('/menu_KelulusanKruAsing', [HomeController::class, 'menu_KelulusanKruAsing'])->name('menu_KelulusanKruAsing');
-	Route::get('/menu_PembaharuanKruAsing', [HomeController::class, 'menu_PembaharuanKruAsing'])->name('menu_PembaharuanKruAsing');
-	Route::get('/menu_PembatalanKruAsing', [HomeController::class, 'menu_PembatalanKruAsing'])->name('menu_PembatalanKruAsing');
+    Route::get('/menu_PermohonanPendaftaranNelayan', [HomeController::class, 'menu_PermohonanPendaftaranNelayan'])->name('menu_PermohonanPendaftaranNelayan');
+    Route::get('/menu_PembaharuanKadPendaftaranNelayan', [HomeController::class, 'menu_PembaharuanKadPendaftaranNelayan'])->name('menu_PembaharuanKadPendaftaranNelayan');
+    Route::get('/menu_GantianKadPendaftaranNelayan', [HomeController::class, 'menu_GantianKadPendaftaranNelayan'])->name('menu_GantianKadPendaftaranNelayan');
+    Route::get('/menu_PembatalanPendaftaranNelayan', [HomeController::class, 'menu_PembatalanPendaftaranNelayan'])->name('menu_PembatalanPendaftaranNelayan');
+    Route::get('/menu_KebenaranKruAsing', [HomeController::class, 'menu_KebenaranKruAsing'])->name('menu_KebenaranKruAsing');
+    Route::get('/menu_KelulusanKruAsing', [HomeController::class, 'menu_KelulusanKruAsing'])->name('menu_KelulusanKruAsing');
+    Route::get('/menu_PembaharuanKruAsing', [HomeController::class, 'menu_PembaharuanKruAsing'])->name('menu_PembaharuanKruAsing');
+    Route::get('/menu_PembatalanKruAsing', [HomeController::class, 'menu_PembatalanKruAsing'])->name('menu_PembatalanKruAsing');
 
-	Route::get('/menu_NDPelesenanBaharu', [HomeController::class, 'menu_NDPelesenanBaharu'])->name('menu_NDPelesenanBaharu');
-	Route::get('/menu_NDPembaharuanLesenTahunan', [HomeController::class, 'menu_NDPembaharuanLesenTahunan'])->name('menu_NDPembaharuanLesenTahunan');
-	Route::get('/menu_NDPindahPangkalan', [HomeController::class, 'menu_NDPindahPangkalan'])->name('menu_NDPindahPangkalan');
-	Route::get('/menu_NDTukarPeralatan', [HomeController::class, 'menu_NDTukarPeralatan'])->name('menu_NDTukarPeralatan');
-	Route::get('/menu_NDTukarEnjin', [HomeController::class, 'menu_NDTukarEnjin'])->name('menu_NDTukarEnjin');
-	Route::get('/menu_NDGantiKulit', [HomeController::class, 'menu_NDGantiKulit'])->name('menu_NDGantiKulit');
-	Route::get('/menu_NDPembaharuanLesenLebih1Tahun', [HomeController::class, 'menu_NDPembaharuanLesenLebih1Tahun'])->name('menu_NDPembaharuanLesenLebih1Tahun');
-	Route::get('/menu_NDKadPendaftaran', [HomeController::class, 'menu_NDKadPendaftaran'])->name('menu_NDKadPendaftaran');
-	Route::get('/menu_NDPembaharuanKadPendaftaran', [HomeController::class, 'menu_NDPembaharuanKadPendaftaran'])->name('menu_NDPembaharuanKadPendaftaran');
+    Route::get('/menu_NDPelesenanBaharu', [HomeController::class, 'menu_NDPelesenanBaharu'])->name('menu_NDPelesenanBaharu');
+    Route::get('/menu_NDPembaharuanLesenTahunan', [HomeController::class, 'menu_NDPembaharuanLesenTahunan'])->name('menu_NDPembaharuanLesenTahunan');
+    Route::get('/menu_NDPindahPangkalan', [HomeController::class, 'menu_NDPindahPangkalan'])->name('menu_NDPindahPangkalan');
+    Route::get('/menu_NDTukarPeralatan', [HomeController::class, 'menu_NDTukarPeralatan'])->name('menu_NDTukarPeralatan');
+    Route::get('/menu_NDTukarEnjin', [HomeController::class, 'menu_NDTukarEnjin'])->name('menu_NDTukarEnjin');
+    Route::get('/menu_NDGantiKulit', [HomeController::class, 'menu_NDGantiKulit'])->name('menu_NDGantiKulit');
+    Route::get('/menu_NDPembaharuanLesenLebih1Tahun', [HomeController::class, 'menu_NDPembaharuanLesenLebih1Tahun'])->name('menu_NDPembaharuanLesenLebih1Tahun');
+    Route::get('/menu_NDKadPendaftaran', [HomeController::class, 'menu_NDKadPendaftaran'])->name('menu_NDKadPendaftaran');
+    Route::get('/menu_NDPembaharuanKadPendaftaran', [HomeController::class, 'menu_NDPembaharuanKadPendaftaran'])->name('menu_NDPembaharuanKadPendaftaran');
 
-	Route::get('/menu_NDElaunSaraHidup', [HomeController::class, 'menu_NDElaunSaraHidup'])->name('menu_NDElaunSaraHidup'); 
-	Route::get('/menu_NDPembaharuanElaunSaraHidup', [HomeController::class, 'menu_NDPembaharuanElaunSaraHidup'])->name('menu_NDPembaharuanElaunSaraHidup'); 
-	Route::get('/menu_NDPembayaranElaunSaraHidup', [HomeController::class, 'menu_NDPembayaranElaunSaraHidup'])->name('menu_NDPembayaranElaunSaraHidup');
-	Route::get('/menu_NDLucutHak', [HomeController::class, 'menu_NDLucutHak'])->name('menu_NDLucutHak');
+    Route::get('/menu_NDElaunSaraHidup', [HomeController::class, 'menu_NDElaunSaraHidup'])->name('menu_NDElaunSaraHidup');
+    Route::get('/menu_NDPembaharuanElaunSaraHidup', [HomeController::class, 'menu_NDPembaharuanElaunSaraHidup'])->name('menu_NDPembaharuanElaunSaraHidup');
+    Route::get('/menu_NDPembayaranElaunSaraHidup', [HomeController::class, 'menu_NDPembayaranElaunSaraHidup'])->name('menu_NDPembayaranElaunSaraHidup');
+    Route::get('/menu_NDLucutHak', [HomeController::class, 'menu_NDLucutHak'])->name('menu_NDLucutHak');
 
+    Route::get('/menu_NDPengisytiharanPendaratan', [HomeController::class, 'menu_NDPengisytiharanPendaratan'])->name('menu_NDPengisytiharanPendaratan');
 
-	Route::get('/menu_NDPengisytiharanPendaratan', [HomeController::class, 'menu_NDPengisytiharanPendaratan'])->name('menu_NDPengisytiharanPendaratan');
-
-
-    //Modul Profil
+    // Modul Profil
     Route::get('/profile', [UserController::class, 'profile'])->name('profile');
 
     Route::group(['prefix' => 'profile', 'as' => 'profile.'], function () {
@@ -342,15 +339,15 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         Route::get('/{id}/editprofileuser', 'ProfileController@editprofileuser')->name('editprofileuser');
         Route::post('/{id}/updateprofileuser', 'ProfileController@updateprofileuser')->name('updateprofileuser');
 
-        //kemasikini katalaluan
-        //ikin			
+        // kemasikini katalaluan
+        // ikin
         Route::get('/changepassword', 'Systems\ChangePasswordController@changepassword')->name('changepassword');
         Route::post('/{id}/updatepassword', 'Systems\ChangePasswordController@updatepassword')->name('updatepassword');
 
-        //kemasikini profil
-        //ikin			
-        Route::get('/updateprofile', 'Systems\UpdateStaffProfileController@updateprofile')->name('updateprofile');    //View blade
-        Route::post('/{id}/updateStaffProfile', 'Systems\UpdateStaffProfileController@updateStaffProfile')->name('updateStaffProfile'); //Update data
+        // kemasikini profil
+        // ikin
+        Route::get('/updateprofile', 'Systems\UpdateStaffProfileController@updateprofile')->name('updateprofile');    // View blade
+        Route::post('/{id}/updateStaffProfile', 'Systems\UpdateStaffProfileController@updateStaffProfile')->name('updateStaffProfile'); // Update data
 
         // Pengesahan Profil
         Route::get('/verifyProfiles', 'VerificationProfileController@verifyProfiles')->name('verifyProfiles');
@@ -375,7 +372,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         Route::get('/{company_id}/editPenglibatanSyarikat', 'ProfileController@editPenglibatanSyarikat')->name('editPenglibatanSyarikat');
         Route::post('/{company_id}/updatePenglibatanSyarikat', 'ProfileController@updatePenglibatanSyarikat')->name('updatePenglibatanSyarikat');
 
-        //Maklumat Syarikat  - Maklumat yang tidak boleh dikemaskini
+        // Maklumat Syarikat  - Maklumat yang tidak boleh dikemaskini
         Route::get('/{company_id}/pendaftaranPerniagaan', 'ProfileController@pendaftaranPerniagaan')->name('pendaftaranPerniagaan');
         Route::get('/{company_id}/pemilikanPentadbiran', 'ProfileController@pemilikanPentadbiran')->name('pemilikanPentadbiran');
         Route::get('/{company_id}/kewanganSyarikat', 'ProfileController@kewanganSyarikat')->name('kewanganSyarikat');
@@ -403,7 +400,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         Route::get('/change-password', 'UserController@changePassword')->name('password.change');
         Route::post('/change-password', 'UserController@postChangePassword')->name('password.change.post');
 
-        //Profile Staff
+        // Profile Staff
         Route::get('/stafflist', 'ProfileStaffController@stafflist')->name('stafflist');
         Route::get('/staffcreate', 'ProfileStaffController@staffcreate')->name('staffcreate');
         Route::post('/staffstore', 'ProfileStaffController@staffstore')->name('staffstore');
@@ -439,7 +436,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
                     'edit' => 'admin.edit',
                     'update' => 'admin.update',
                     'destroy' => 'admin.destroy',
-                ]
+                ],
             ]);
         });
 
@@ -482,16 +479,16 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
             });
         });
 
-        //06052025 Arifah
+        // 06052025 Arifah
         Route::get('/{id}/formubahsuai', [ProfileVeselController::class, 'formubahsuai'])->name('formubahsuai');
 
-        //02062025 Arifah
+        // 02062025 Arifah
         Route::get('/{id}/pendaratan/pilih-cara', [ProfileVeselController::class, 'pilihCara'])->name('pilihCara');
 
         Route::get('/{id}/formaddpendaratan', [ProfileVeselController::class, 'formpendaratan'])->name('formaddpendaratan');
         Route::post('/pendaratan/store', [ProfileVeselController::class, 'storePendaratan'])->name('storePendaratan');
 
-        /// Redirect ke dummy e-Logbook
+        // / Redirect ke dummy e-Logbook
         Route::get('/elogbook-redirect', function () {
             return redirect('https://google.com'); // ganti dengan URL sebenar
         })->name('elogbook.redirect');
@@ -511,7 +508,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
                     'edit' => 'admin.edit',
                     'update' => 'admin.update',
                     'destroy' => 'admin.destroy',
-                ]
+                ],
             ])->only(['index', 'edit', 'update']);
         });
     });
@@ -528,15 +525,15 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         });
     });
 
-    //general helper
+    // general helper
     Route::group(['prefix' => 'helper', 'as' => 'helper.'], function () {
         Route::get('/getDistricts', [HelperController::class, 'getDistricts'])->name('getDistricts');
         Route::get('/getParliaments', [HelperController::class, 'getParliaments'])->name('getParliaments');
         Route::get('/getDuns', [HelperController::class, 'getDuns'])->name('getDuns');
-		Route::get('/getImmigrationGates', [HelperController::class, 'getImmigrationGates'])->name('getImmigrationGates');
+        Route::get('/getImmigrationGates', [HelperController::class, 'getImmigrationGates'])->name('getImmigrationGates');
     });
 
-    //kruhelper
+    // kruhelper
     Route::group(['prefix' => 'kruhelper', 'as' => 'kruhelper.'], function () {
         Route::get('/{id}/downloadReceipt', 'Kru\KruHelperController@downloadReceipt')->name('downloadReceipt');
         Route::get('/{id}/previewReceipt', 'Kru\KruHelperController@previewReceipt')->name('previewReceipt');
@@ -555,7 +552,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         Route::delete('/{id}/deleteKruForeignDoc', 'Kru\KruHelperController@deleteKruForeignDoc')->name('deleteKruForeignDoc');
 
         Route::get('/downloadPKN', 'Kru\KruHelperController@downloadPKN')->name('downloadPKN');
-		Route::get('{id}/printStatusList', 'Kru\KruHelperController@printStatusList')->name('printStatusList');
+        Route::get('{id}/printStatusList', 'Kru\KruHelperController@printStatusList')->name('printStatusList');
     });
 
     Route::group(['prefix' => 'crewvessel', 'as' => 'crewvessel.'], function () {
@@ -577,9 +574,9 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         Route::get('/{id}/showKru08', 'Kru\KeseluruhanPermohonan\PermohonanController@showKru08')->name('showKru08');
     });
 
-    //KRU01 - Permohonan Kad Pendaftaran Nelayan (Tempatan / Pemastautin Tetap)
+    // KRU01 - Permohonan Kad Pendaftaran Nelayan (Tempatan / Pemastautin Tetap)
     Route::group(['prefix' => 'kadpendaftarannelayan', 'as' => 'kadpendaftarannelayan.'], function () {
-        //Permohonan - Pemohon
+        // Permohonan - Pemohon
         Route::group(['prefix' => 'permohonan', 'as' => 'permohonan.'], function () {
             Route::get('/', 'Kru\Kru01\PermohonanController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru01\PermohonanController@show')->name('show');
@@ -598,55 +595,55 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
             Route::post('/{id}/updateDAddDoc', 'Kru\Kru01\PermohonanController@updateDAddDoc')->name('updateDAddDoc');
             Route::delete('/{id}', 'Kru\Kru01\PermohonanController@destroy')->name('delete');
         });
-        //Semakan Daerah - FA(D)
+        // Semakan Daerah - FA(D)
         Route::group(['prefix' => 'semakandaerah', 'as' => 'semakandaerah.'], function () {
             Route::get('/', 'Kru\Kru01\SemakanDaerahController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru01\SemakanDaerahController@show')->name('show');
             Route::post('/{id}/update', 'Kru\Kru01\SemakanDaerahController@update')->name('update');
         });
-        //Sokongan Daerah - KDP
+        // Sokongan Daerah - KDP
         Route::group(['prefix' => 'sokongandaerah', 'as' => 'sokongandaerah.'], function () {
             Route::get('/', 'Kru\Kru01\SokonganDaerahController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru01\SokonganDaerahController@show')->name('show');
             Route::post('/{id}/update', 'Kru\Kru01\SokonganDaerahController@update')->name('update');
         });
-        //Keputusan Daerah - KDP
+        // Keputusan Daerah - KDP
         Route::group(['prefix' => 'keputusandaerah', 'as' => 'keputusandaerah.'], function () {
             Route::get('/', 'Kru\Kru01\KeputusanDaerahController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru01\KeputusanDaerahController@show')->name('show');
             Route::post('/{id}/update', 'Kru\Kru01\KeputusanDaerahController@update')->name('update');
         });
-        //Sokongan Wilayah - PPW
+        // Sokongan Wilayah - PPW
         Route::group(['prefix' => 'sokonganwilayah', 'as' => 'sokonganwilayah.'], function () {
             Route::get('/', 'Kru\Kru01\SokonganWilayahController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru01\SokonganWilayahController@show')->name('show');
             Route::post('/{id}/update', 'Kru\Kru01\SokonganWilayahController@update')->name('update');
         });
-        //Keputusan Wilayah - PPW
+        // Keputusan Wilayah - PPW
         Route::group(['prefix' => 'keputusanwilayah', 'as' => 'keputusanwilayah.'], function () {
             Route::get('/', 'Kru\Kru01\KeputusanWilayahController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru01\KeputusanWilayahController@show')->name('show');
             Route::post('/{id}/update', 'Kru\Kru01\KeputusanWilayahController@update')->name('update');
         });
-        //Semakan Negeri - FA(N)
+        // Semakan Negeri - FA(N)
         Route::group(['prefix' => 'semakannegeri', 'as' => 'semakannegeri.'], function () {
             Route::get('/', 'Kru\Kru01\SemakanNegeriController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru01\SemakanNegeriController@show')->name('show');
             Route::post('/{id}/update', 'Kru\Kru01\SemakanNegeriController@update')->name('update');
         });
-        //Sokongan Negeri - KCSPT(N)
+        // Sokongan Negeri - KCSPT(N)
         Route::group(['prefix' => 'sokongannegeri', 'as' => 'sokongannegeri.'], function () {
             Route::get('/', 'Kru\Kru01\SokonganNegeriController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru01\SokonganNegeriController@show')->name('show');
             Route::post('/{id}/update', 'Kru\Kru01\SokonganNegeriController@update')->name('update');
         });
-        //Keputusan Negeri - PPN/JPLS
+        // Keputusan Negeri - PPN/JPLS
         Route::group(['prefix' => 'keputusannegeri', 'as' => 'keputusannegeri.'], function () {
             Route::get('/', 'Kru\Kru01\KeputusanNegeriController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru01\KeputusanNegeriController@show')->name('show');
             Route::post('/{id}/update', 'Kru\Kru01\KeputusanNegeriController@update')->name('update');
         });
-        //Terimaan Bayaran - FA(D)
+        // Terimaan Bayaran - FA(D)
         Route::group(['prefix' => 'terimaanbayaran', 'as' => 'terimaanbayaran.'], function () {
             Route::get('/', 'Kru\Kru01\TerimaanBayaranController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru01\TerimaanBayaranController@show')->name('show');
@@ -654,13 +651,13 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
             Route::get('/{id}/createReceipt', 'Kru\Kru01\TerimaanBayaranController@createReceipt')->name('createReceipt');
             Route::post('/{id}/storeReceipt', 'Kru\Kru01\TerimaanBayaranController@storeReceipt')->name('storeReceipt');
         });
-        //Pengesahan Bayaran - KDP
+        // Pengesahan Bayaran - KDP
         Route::group(['prefix' => 'pengesahanbayaran', 'as' => 'pengesahanbayaran.'], function () {
             Route::get('/', 'Kru\Kru01\PengesahanBayaranController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru01\PengesahanBayaranController@show')->name('show');
             Route::post('/{id}/update', 'Kru\Kru01\PengesahanBayaranController@update')->name('update');
         });
-        //Cetakan Kad - KDP
+        // Cetakan Kad - KDP
         Route::group(['prefix' => 'cetakankad', 'as' => 'cetakankad.'], function () {
             Route::get('/', 'Kru\Kru01\CetakanKadController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru01\CetakanKadController@show')->name('show');
@@ -674,9 +671,9 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         });
     });
 
-    //KRU02 - Permohonan Pembaharuan Kad Pendaftaran Nelayan (Tempatan / Pemastautin Tetap)
+    // KRU02 - Permohonan Pembaharuan Kad Pendaftaran Nelayan (Tempatan / Pemastautin Tetap)
     Route::group(['prefix' => 'pembaharuankadpendaftarannelayan', 'as' => 'pembaharuankadpendaftarannelayan.'], function () {
-        //Permohonan - Pemohon
+        // Permohonan - Pemohon
         Route::group(['prefix' => 'permohonan', 'as' => 'permohonan.'], function () {
             Route::get('/', 'Kru\Kru02\PermohonanController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru02\PermohonanController@show')->name('show');
@@ -697,21 +694,21 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
             Route::post('/{id}updateF', 'Kru\Kru02\PermohonanController@updateF')->name('updateF');
             Route::delete('/{id}', 'Kru\Kru02\PermohonanController@destroy')->name('delete');
         });
-        //Semakan Daerah - FA(D)
+        // Semakan Daerah - FA(D)
         Route::group(['prefix' => 'semakandaerah', 'as' => 'semakandaerah.'], function () {
             Route::get('/', 'Kru\Kru02\SemakanDaerahController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru02\SemakanDaerahController@show')->name('show');
             Route::get('/{id}/showKru', 'Kru\Kru02\SemakanDaerahController@showKru')->name('showKru');
             Route::post('/{id}/update', 'Kru\Kru02\SemakanDaerahController@update')->name('update');
         });
-        //Keputusan Daerah - KDP
+        // Keputusan Daerah - KDP
         Route::group(['prefix' => 'keputusandaerah', 'as' => 'keputusandaerah.'], function () {
             Route::get('/', 'Kru\Kru02\KeputusanDaerahController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru02\KeputusanDaerahController@show')->name('show');
             Route::get('/{id}/showKru', 'Kru\Kru02\KeputusanDaerahController@showKru')->name('showKru');
             Route::post('/{id}/update', 'Kru\Kru02\KeputusanDaerahController@update')->name('update');
         });
-        //Terimaan Bayaran - FA(D)
+        // Terimaan Bayaran - FA(D)
         Route::group(['prefix' => 'terimaanbayaran', 'as' => 'terimaanbayaran.'], function () {
             Route::get('/', 'Kru\Kru02\TerimaanBayaranController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru02\TerimaanBayaranController@show')->name('show');
@@ -720,14 +717,14 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
             Route::get('/{id}/createReceipt', 'Kru\Kru02\TerimaanBayaranController@createReceipt')->name('createReceipt');
             Route::post('/{id}/storeReceipt', 'Kru\Kru02\TerimaanBayaranController@storeReceipt')->name('storeReceipt');
         });
-        //Pengesahan Bayaran - KDP
+        // Pengesahan Bayaran - KDP
         Route::group(['prefix' => 'pengesahanbayaran', 'as' => 'pengesahanbayaran.'], function () {
             Route::get('/', 'Kru\Kru02\PengesahanBayaranController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru02\PengesahanBayaranController@show')->name('show');
             Route::get('/{id}/showKru', 'Kru\Kru02\PengesahanBayaranController@showKru')->name('showKru');
             Route::post('/{id}/update', 'Kru\Kru02\PengesahanBayaranController@update')->name('update');
         });
-        //Cetakan Kad - KDP
+        // Cetakan Kad - KDP
         Route::group(['prefix' => 'cetakankad', 'as' => 'cetakankad.'], function () {
             Route::get('/', 'Kru\Kru02\CetakanKadController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru02\CetakanKadController@show')->name('show');
@@ -741,94 +738,94 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         });
     });
 
-    //KRU03 - Gantian Kad Pendaftaran Nelayan (Tempatan / Pemastautin Tetap)
+    // KRU03 - Gantian Kad Pendaftaran Nelayan (Tempatan / Pemastautin Tetap)
     Route::group(['prefix' => 'gantiankadpendaftarannelayan', 'as' => 'gantiankadpendaftarannelayan.'], function () {
-		//Permohonan - Pemohon
-		Route::group(['prefix' => 'permohonan', 'as' => 'permohonan.'], function () {
-			Route::get('/', 'Kru\Kru03\PermohonanController@index')->name('index');
-			Route::get('/{id}/show', 'Kru\Kru03\PermohonanController@show')->name('show');
-			Route::get('/create', 'Kru\Kru03\PermohonanController@create')->name('create');
-			Route::post('/store', 'Kru\Kru03\PermohonanController@store')->name('store');
-			Route::get('/{id}/edit', 'Kru\Kru03\PermohonanController@edit')->name('edit');
-			Route::get('/{id}/editB', 'Kru\Kru03\PermohonanController@editB')->name('editB');
-			Route::get('/{id}/editC', 'Kru\Kru03\PermohonanController@editC')->name('editC');
-			Route::get('/{id}/editD', 'Kru\Kru03\PermohonanController@editD')->name('editD');
-			Route::get('/{id}/editE', 'Kru\Kru03\PermohonanController@editE')->name('editE');
-			Route::post('/{id}update', 'Kru\Kru03\PermohonanController@update')->name('update');
-			Route::post('/{id}updateB', 'Kru\Kru03\PermohonanController@updateB')->name('updateB');
-			Route::post('/{id}updateC', 'Kru\Kru03\PermohonanController@updateC')->name('updateC');
-			Route::post('/{id}updateD', 'Kru\Kru03\PermohonanController@updateD')->name('updateD');
-			Route::post('/{id}updateE', 'Kru\Kru03\PermohonanController@updateE')->name('updateE');
-		});
-		//Semakan Daerah - FA(D)
-		Route::group(['prefix' => 'semakandaerah', 'as' => 'semakandaerah.'], function () {
-			Route::get('/', 'Kru\Kru03\SemakanDaerahController@index')->name('index');
-			Route::get('/{id}/show', 'Kru\Kru03\SemakanDaerahController@show')->name('show');
-			Route::post('/{id}/update', 'Kru\Kru03\SemakanDaerahController@update')->name('update');
-		});
-		//Sokongan Daerah - KDP
-		Route::group(['prefix' => 'sokongandaerah', 'as' => 'sokongandaerah.'], function () {
-			Route::get('/', 'Kru\Kru03\SokonganDaerahController@index')->name('index');
-			Route::get('/{id}/show', 'Kru\Kru03\SokonganDaerahController@show')->name('show');
-			Route::post('/{id}/update', 'Kru\Kru03\SokonganDaerahController@update')->name('update');
-		});
-		// //Sokongan Wilayah - PPW
-		// Route::group(['prefix' => 'sokonganwilayah', 'as' => 'sokonganwilayah.'], function () {
-		// 	Route::get('/', 'Kru\Kru01\SokonganWilayahController@index')->name('index');
-		// 	Route::get('/{id}/show', 'Kru\Kru01\SokonganWilayahController@show')->name('show');
-		// 	Route::post('/{id}/update', 'Kru\Kru01\SokonganWilayahController@update')->name('update');
-		// });
-		//Semakan Negeri - FA(N)
-		Route::group(['prefix' => 'semakannegeri', 'as' => 'semakannegeri.'], function () {
-			Route::get('/', 'Kru\Kru03\SemakanNegeriController@index')->name('index');
-			Route::get('/{id}/show', 'Kru\Kru03\SemakanNegeriController@show')->name('show');
-			Route::post('/{id}/update', 'Kru\Kru03\SemakanNegeriController@update')->name('update');
-		});
-		//Sokongan Negeri - KCSPT(N)
-		Route::group(['prefix' => 'sokongannegeri', 'as' => 'sokongannegeri.'], function () {
-			Route::get('/', 'Kru\Kru03\SokonganNegeriController@index')->name('index');
-			Route::get('/{id}/show', 'Kru\Kru03\SokonganNegeriController@show')->name('show');
-			Route::post('/{id}/update', 'Kru\Kru03\SokonganNegeriController@update')->name('update');
-		});
-		//Keputusan Negeri - PPN/JPLS
-		Route::group(['prefix' => 'keputusannegeri', 'as' => 'keputusannegeri.'], function () {
-			Route::get('/', 'Kru\Kru03\KeputusanNegeriController@index')->name('index');
-			Route::get('/{id}/show', 'Kru\Kru03\KeputusanNegeriController@show')->name('show');
-			Route::post('/{id}/update', 'Kru\Kru03\KeputusanNegeriController@update')->name('update');
-		});
-		//Terimaan Bayaran - FA(D)
-		Route::group(['prefix' => 'terimaanbayaran', 'as' => 'terimaanbayaran.'], function () {
-			Route::get('/', 'Kru\Kru03\TerimaanBayaranController@index')->name('index');
-			Route::get('/{id}/show', 'Kru\Kru03\TerimaanBayaranController@show')->name('show');
-			Route::get('/{id}/showKru', 'Kru\Kru03\TerimaanBayaranController@showKru')->name('showKru');
-			Route::post('/{id}/update', 'Kru\Kru03\TerimaanBayaranController@update')->name('update');
-			Route::get('/{id}/createReceipt', 'Kru\Kru03\TerimaanBayaranController@createReceipt')->name('createReceipt');
-			Route::post('/{id}/storeReceipt', 'Kru\Kru03\TerimaanBayaranController@storeReceipt')->name('storeReceipt');
-		});
-		//Pengesahan Bayaran - KDP
-		Route::group(['prefix' => 'pengesahanbayaran', 'as' => 'pengesahanbayaran.'], function () {
-			Route::get('/', 'Kru\Kru03\PengesahanBayaranController@index')->name('index');
-			Route::get('/{id}/show', 'Kru\Kru03\PengesahanBayaranController@show')->name('show');
-			Route::get('/{id}/showKru', 'Kru\Kru03\PengesahanBayaranController@showKru')->name('showKru');
-			Route::post('/{id}/update', 'Kru\Kru03\PengesahanBayaranController@update')->name('update');
-		});
-		//Cetakan Kad - KDP
-		Route::group(['prefix' => 'cetakankad', 'as' => 'cetakankad.'], function () {
-			Route::get('/', 'Kru\Kru03\CetakanKadController@index')->name('index');
-			Route::get('/{id}/show', 'Kru\Kru03\CetakanKadController@show')->name('show');
-			Route::get('/{id}/showKru', 'Kru\Kru03\CetakanKadController@showKru')->name('showKru');
-			Route::post('/{id}/checkPin', 'Kru\Kru03\CetakanKadController@checkPin')->name('checkPin');
-			Route::get('/{id}/createSSD', 'Kru\Kru03\CetakanKadController@createSSD')->name('createSSD');
-			Route::post('/{id}/updateSSD', 'Kru\Kru03\CetakanKadController@updateSSD')->name('updateSSD');
-			Route::post('/{id}/updatePrinted', 'Kru\Kru03\CetakanKadController@updatePrinted')->name('updatePrinted');
-			Route::get('/{id}/print', 'Kru\Kru03\CetakanKadController@print')->name('print');
-			Route::post('/{id}/updateCompleted', 'Kru\Kru03\CetakanKadController@updateCompleted')->name('updateCompleted');
-		});
+        // Permohonan - Pemohon
+        Route::group(['prefix' => 'permohonan', 'as' => 'permohonan.'], function () {
+            Route::get('/', 'Kru\Kru03\PermohonanController@index')->name('index');
+            Route::get('/{id}/show', 'Kru\Kru03\PermohonanController@show')->name('show');
+            Route::get('/create', 'Kru\Kru03\PermohonanController@create')->name('create');
+            Route::post('/store', 'Kru\Kru03\PermohonanController@store')->name('store');
+            Route::get('/{id}/edit', 'Kru\Kru03\PermohonanController@edit')->name('edit');
+            Route::get('/{id}/editB', 'Kru\Kru03\PermohonanController@editB')->name('editB');
+            Route::get('/{id}/editC', 'Kru\Kru03\PermohonanController@editC')->name('editC');
+            Route::get('/{id}/editD', 'Kru\Kru03\PermohonanController@editD')->name('editD');
+            Route::get('/{id}/editE', 'Kru\Kru03\PermohonanController@editE')->name('editE');
+            Route::post('/{id}update', 'Kru\Kru03\PermohonanController@update')->name('update');
+            Route::post('/{id}updateB', 'Kru\Kru03\PermohonanController@updateB')->name('updateB');
+            Route::post('/{id}updateC', 'Kru\Kru03\PermohonanController@updateC')->name('updateC');
+            Route::post('/{id}updateD', 'Kru\Kru03\PermohonanController@updateD')->name('updateD');
+            Route::post('/{id}updateE', 'Kru\Kru03\PermohonanController@updateE')->name('updateE');
+        });
+        // Semakan Daerah - FA(D)
+        Route::group(['prefix' => 'semakandaerah', 'as' => 'semakandaerah.'], function () {
+            Route::get('/', 'Kru\Kru03\SemakanDaerahController@index')->name('index');
+            Route::get('/{id}/show', 'Kru\Kru03\SemakanDaerahController@show')->name('show');
+            Route::post('/{id}/update', 'Kru\Kru03\SemakanDaerahController@update')->name('update');
+        });
+        // Sokongan Daerah - KDP
+        Route::group(['prefix' => 'sokongandaerah', 'as' => 'sokongandaerah.'], function () {
+            Route::get('/', 'Kru\Kru03\SokonganDaerahController@index')->name('index');
+            Route::get('/{id}/show', 'Kru\Kru03\SokonganDaerahController@show')->name('show');
+            Route::post('/{id}/update', 'Kru\Kru03\SokonganDaerahController@update')->name('update');
+        });
+        // //Sokongan Wilayah - PPW
+        // Route::group(['prefix' => 'sokonganwilayah', 'as' => 'sokonganwilayah.'], function () {
+        // 	Route::get('/', 'Kru\Kru01\SokonganWilayahController@index')->name('index');
+        // 	Route::get('/{id}/show', 'Kru\Kru01\SokonganWilayahController@show')->name('show');
+        // 	Route::post('/{id}/update', 'Kru\Kru01\SokonganWilayahController@update')->name('update');
+        // });
+        // Semakan Negeri - FA(N)
+        Route::group(['prefix' => 'semakannegeri', 'as' => 'semakannegeri.'], function () {
+            Route::get('/', 'Kru\Kru03\SemakanNegeriController@index')->name('index');
+            Route::get('/{id}/show', 'Kru\Kru03\SemakanNegeriController@show')->name('show');
+            Route::post('/{id}/update', 'Kru\Kru03\SemakanNegeriController@update')->name('update');
+        });
+        // Sokongan Negeri - KCSPT(N)
+        Route::group(['prefix' => 'sokongannegeri', 'as' => 'sokongannegeri.'], function () {
+            Route::get('/', 'Kru\Kru03\SokonganNegeriController@index')->name('index');
+            Route::get('/{id}/show', 'Kru\Kru03\SokonganNegeriController@show')->name('show');
+            Route::post('/{id}/update', 'Kru\Kru03\SokonganNegeriController@update')->name('update');
+        });
+        // Keputusan Negeri - PPN/JPLS
+        Route::group(['prefix' => 'keputusannegeri', 'as' => 'keputusannegeri.'], function () {
+            Route::get('/', 'Kru\Kru03\KeputusanNegeriController@index')->name('index');
+            Route::get('/{id}/show', 'Kru\Kru03\KeputusanNegeriController@show')->name('show');
+            Route::post('/{id}/update', 'Kru\Kru03\KeputusanNegeriController@update')->name('update');
+        });
+        // Terimaan Bayaran - FA(D)
+        Route::group(['prefix' => 'terimaanbayaran', 'as' => 'terimaanbayaran.'], function () {
+            Route::get('/', 'Kru\Kru03\TerimaanBayaranController@index')->name('index');
+            Route::get('/{id}/show', 'Kru\Kru03\TerimaanBayaranController@show')->name('show');
+            Route::get('/{id}/showKru', 'Kru\Kru03\TerimaanBayaranController@showKru')->name('showKru');
+            Route::post('/{id}/update', 'Kru\Kru03\TerimaanBayaranController@update')->name('update');
+            Route::get('/{id}/createReceipt', 'Kru\Kru03\TerimaanBayaranController@createReceipt')->name('createReceipt');
+            Route::post('/{id}/storeReceipt', 'Kru\Kru03\TerimaanBayaranController@storeReceipt')->name('storeReceipt');
+        });
+        // Pengesahan Bayaran - KDP
+        Route::group(['prefix' => 'pengesahanbayaran', 'as' => 'pengesahanbayaran.'], function () {
+            Route::get('/', 'Kru\Kru03\PengesahanBayaranController@index')->name('index');
+            Route::get('/{id}/show', 'Kru\Kru03\PengesahanBayaranController@show')->name('show');
+            Route::get('/{id}/showKru', 'Kru\Kru03\PengesahanBayaranController@showKru')->name('showKru');
+            Route::post('/{id}/update', 'Kru\Kru03\PengesahanBayaranController@update')->name('update');
+        });
+        // Cetakan Kad - KDP
+        Route::group(['prefix' => 'cetakankad', 'as' => 'cetakankad.'], function () {
+            Route::get('/', 'Kru\Kru03\CetakanKadController@index')->name('index');
+            Route::get('/{id}/show', 'Kru\Kru03\CetakanKadController@show')->name('show');
+            Route::get('/{id}/showKru', 'Kru\Kru03\CetakanKadController@showKru')->name('showKru');
+            Route::post('/{id}/checkPin', 'Kru\Kru03\CetakanKadController@checkPin')->name('checkPin');
+            Route::get('/{id}/createSSD', 'Kru\Kru03\CetakanKadController@createSSD')->name('createSSD');
+            Route::post('/{id}/updateSSD', 'Kru\Kru03\CetakanKadController@updateSSD')->name('updateSSD');
+            Route::post('/{id}/updatePrinted', 'Kru\Kru03\CetakanKadController@updatePrinted')->name('updatePrinted');
+            Route::get('/{id}/print', 'Kru\Kru03\CetakanKadController@print')->name('print');
+            Route::post('/{id}/updateCompleted', 'Kru\Kru03\CetakanKadController@updateCompleted')->name('updateCompleted');
+        });
     });
 
-    //KRU04 - Pembatalan Kad Pendaftaran Nelayan (Tempatan / Pemastautin Tetap)
+    // KRU04 - Pembatalan Kad Pendaftaran Nelayan (Tempatan / Pemastautin Tetap)
     Route::group(['prefix' => 'pembatalankadpendaftarannelayan', 'as' => 'pembatalankadpendaftarannelayan.'], function () {
-        //Permohonan - Pemohon
+        // Permohonan - Pemohon
         Route::group(['prefix' => 'permohonan', 'as' => 'permohonan.'], function () {
             Route::get('/', 'Kru\Kru04\PermohonanController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru04\PermohonanController@show')->name('show');
@@ -843,13 +840,13 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
             Route::post('/{id}update', 'Kru\Kru04\PermohonanController@update')->name('update');
             Route::post('/{id}updateF', 'Kru\Kru04\PermohonanController@updateF')->name('updateF');
         });
-        //Semakan Daerah - FA(D)
+        // Semakan Daerah - FA(D)
         Route::group(['prefix' => 'semakandaerah', 'as' => 'semakandaerah.'], function () {
             Route::get('/', 'Kru\Kru04\SemakanDaerahController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru04\SemakanDaerahController@show')->name('show');
             Route::post('/{id}/update', 'Kru\Kru04\SemakanDaerahController@update')->name('update');
         });
-        //Keputusan Daerah - KDP
+        // Keputusan Daerah - KDP
         Route::group(['prefix' => 'keputusandaerah', 'as' => 'keputusandaerah.'], function () {
             Route::get('/', 'Kru\Kru04\KeputusanDaerahController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru04\KeputusanDaerahController@show')->name('show');
@@ -857,9 +854,9 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         });
     });
 
-    //KRU05 - PERMOHONAN KEBENARAN PENGGUNAAN KRU BUKAN WARGANEGARA UNTUK BEKERJA DI ATAS VESEL PENANGKAPAN IKAN TEMPATAN
+    // KRU05 - PERMOHONAN KEBENARAN PENGGUNAAN KRU BUKAN WARGANEGARA UNTUK BEKERJA DI ATAS VESEL PENANGKAPAN IKAN TEMPATAN
     Route::group(['prefix' => 'kebenaranpenggunaankrubukanwarganegara', 'as' => 'kebenaranpenggunaankrubukanwarganegara.'], function () {
-        //Permohonan - Pemohon
+        // Permohonan - Pemohon
         Route::group(['prefix' => 'permohonan', 'as' => 'permohonan.'], function () {
             Route::get('/', 'Kru\Kru05\PermohonanController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru05\PermohonanController@show')->name('show');
@@ -883,19 +880,19 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
             Route::get('{id}/permissionletter.pdf', 'Kru\Kru05\PermohonanController@exportPermissionLetter')->name('exportPermissionLetter');
             // Route::delete('/{id}', 'Kru\Kru05\PermohonanController@destroy')->name('delete');
         });
-        //Semakan Daerah - FA(D)
+        // Semakan Daerah - FA(D)
         Route::group(['prefix' => 'semakandaerah', 'as' => 'semakandaerah.'], function () {
             Route::get('/', 'Kru\Kru05\SemakanDaerahController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru05\SemakanDaerahController@show')->name('show');
             Route::post('/{id}/update', 'Kru\Kru05\SemakanDaerahController@update')->name('update');
         });
-        //Keputusan Daerah - KDP
+        // Keputusan Daerah - KDP
         Route::group(['prefix' => 'keputusandaerah', 'as' => 'keputusandaerah.'], function () {
             Route::get('/', 'Kru\Kru05\KeputusanDaerahController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru05\KeputusanDaerahController@show')->name('show');
             Route::post('/{id}/update', 'Kru\Kru05\KeputusanDaerahController@update')->name('update');
         });
-        //Cetakan Surat - FA/KDP
+        // Cetakan Surat - FA/KDP
         Route::group(['prefix' => 'cetakansurat', 'as' => 'cetakansurat.'], function () {
             Route::get('/', 'Kru\Kru05\CetakanSuratController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru05\CetakanSuratController@show')->name('show');
@@ -903,9 +900,9 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         });
     });
 
-    //Kru06 - PERMOHONAN KEBENARAN PENGGUNAAN KRU BUKAN WARGANEGARA UNTUK BEKERJA DI ATAS VESEL PENANGKAPAN IKAN TEMPATAN
+    // Kru06 - PERMOHONAN KEBENARAN PENGGUNAAN KRU BUKAN WARGANEGARA UNTUK BEKERJA DI ATAS VESEL PENANGKAPAN IKAN TEMPATAN
     Route::group(['prefix' => 'kelulusanpenggunaankrubukanwarganegara', 'as' => 'kelulusanpenggunaankrubukanwarganegara.'], function () {
-        //Permohonan - Pemohon
+        // Permohonan - Pemohon
         Route::group(['prefix' => 'permohonan', 'as' => 'permohonan.'], function () {
             Route::get('/', 'Kru\Kru06\PermohonanController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru06\PermohonanController@show')->name('show');
@@ -929,13 +926,13 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
             Route::get('{id}/approvalletter.pdf', 'Kru\Kru06\PermohonanController@exportApprovalLetter')->name('exportApprovalLetter');
             // Route::delete('/{id}', 'Kru\Kru06\PermohonanController@destroy')->name('delete');
         });
-        //Semakan Daerah - FA(D)
+        // Semakan Daerah - FA(D)
         Route::group(['prefix' => 'semakandaerah', 'as' => 'semakandaerah.'], function () {
             Route::get('/', 'Kru\Kru06\SemakanDaerahController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru06\SemakanDaerahController@show')->name('show');
             Route::post('/{id}/update', 'Kru\Kru06\SemakanDaerahController@update')->name('update');
         });
-        //Keputusan Daerah - KDP
+        // Keputusan Daerah - KDP
         Route::group(['prefix' => 'keputusandaerah', 'as' => 'keputusandaerah.'], function () {
             Route::get('/', 'Kru\Kru06\KeputusanDaerahController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru06\KeputusanDaerahController@show')->name('show');
@@ -943,9 +940,9 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         });
     });
 
-    //KRU07 - PERMOHONAN KEBENARAN PENGGUNAAN KRU BUKAN WARGANEGARA UNTUK BEKERJA DI ATAS VESEL PENANGKAPAN IKAN TEMPATAN
+    // KRU07 - PERMOHONAN KEBENARAN PENGGUNAAN KRU BUKAN WARGANEGARA UNTUK BEKERJA DI ATAS VESEL PENANGKAPAN IKAN TEMPATAN
     Route::group(['prefix' => 'pembaharuanpenggunaankrubukanwarganegara', 'as' => 'pembaharuanpenggunaankrubukanwarganegara.'], function () {
-        //Permohonan - Pemohon
+        // Permohonan - Pemohon
         Route::group(['prefix' => 'permohonan', 'as' => 'permohonan.'], function () {
             Route::get('/', 'Kru\Kru07\PermohonanController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru07\PermohonanController@show')->name('show');
@@ -971,19 +968,19 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
             Route::get('{id}/permissionletter.pdf', 'Kru\Kru07\PermohonanController@exportPermissionLetter')->name('exportPermissionLetter');
             // Route::delete('/{id}', 'Kru\Kru07\PermohonanController@destroy')->name('delete');
         });
-        //Semakan Daerah - FA(D)
+        // Semakan Daerah - FA(D)
         Route::group(['prefix' => 'semakandaerah', 'as' => 'semakandaerah.'], function () {
             Route::get('/', 'Kru\Kru07\SemakanDaerahController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru07\SemakanDaerahController@show')->name('show');
             Route::post('/{id}/update', 'Kru\Kru07\SemakanDaerahController@update')->name('update');
         });
-        //Keputusan Daerah - KDP
+        // Keputusan Daerah - KDP
         Route::group(['prefix' => 'keputusandaerah', 'as' => 'keputusandaerah.'], function () {
             Route::get('/', 'Kru\Kru07\KeputusanDaerahController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru07\KeputusanDaerahController@show')->name('show');
             Route::post('/{id}/update', 'Kru\Kru07\KeputusanDaerahController@update')->name('update');
         });
-        //Cetakan Surat - FA/KDP
+        // Cetakan Surat - FA/KDP
         Route::group(['prefix' => 'cetakansurat', 'as' => 'cetakansurat.'], function () {
             Route::get('/', 'Kru\Kru07\CetakanSuratController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru07\CetakanSuratController@show')->name('show');
@@ -991,9 +988,9 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         });
     });
 
-    //Kru08 - PERMOHONAN PEMBATALAN PENGGUNAAN KRU BUKAN WARGANEGARA UNTUK BEKERJA DI ATAS VESEL PENANGKAPAN IKAN TEMPATAN
+    // Kru08 - PERMOHONAN PEMBATALAN PENGGUNAAN KRU BUKAN WARGANEGARA UNTUK BEKERJA DI ATAS VESEL PENANGKAPAN IKAN TEMPATAN
     Route::group(['prefix' => 'pembatalanpenggunaankrubukanwarganegara', 'as' => 'pembatalanpenggunaankrubukanwarganegara.'], function () {
-        //Permohonan - Pemohon
+        // Permohonan - Pemohon
         Route::group(['prefix' => 'permohonan', 'as' => 'permohonan.'], function () {
             Route::get('/', 'Kru\Kru08\PermohonanController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru08\PermohonanController@show')->name('show');
@@ -1017,13 +1014,13 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
             Route::get('{id}/permissionletter.pdf', 'Kru\Kru08\PermohonanController@exportPermissionLetter')->name('exportPermissionLetter');
             // Route::delete('/{id}', 'Kru\Kru08\PermohonanController@destroy')->name('delete');
         });
-        //Semakan Daerah - FA(D)
+        // Semakan Daerah - FA(D)
         Route::group(['prefix' => 'semakandaerah', 'as' => 'semakandaerah.'], function () {
             Route::get('/', 'Kru\Kru08\SemakanDaerahController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru08\SemakanDaerahController@show')->name('show');
             Route::post('/{id}/update', 'Kru\Kru08\SemakanDaerahController@update')->name('update');
         });
-        //Keputusan Daerah - KDP
+        // Keputusan Daerah - KDP
         Route::group(['prefix' => 'keputusandaerah', 'as' => 'keputusandaerah.'], function () {
             Route::get('/', 'Kru\Kru08\KeputusanDaerahController@index')->name('index');
             Route::get('/{id}/show', 'Kru\Kru08\KeputusanDaerahController@show')->name('show');
@@ -1031,10 +1028,10 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         });
     });
 
-    //Hebahan
+    // Hebahan
     Route::group(['prefix' => 'hebahan', 'as' => 'hebahan.'], function () {
 
-        //Kemasukan Hebahan
+        // Kemasukan Hebahan
         Route::group(['prefix' => 'hebahanlist', 'as' => 'hebahanlist.'], function () {
             Route::get('/', 'Systems\HebahanController@index')->name('index');
             Route::get('/create', 'Systems\HebahanController@create')->name('create');
@@ -1044,7 +1041,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
             Route::delete('/{id}', 'Systems\HebahanController@destroy')->name('delete');
         });
 
-        //Kelulusan Hebahan
+        // Kelulusan Hebahan
         Route::group(['prefix' => 'hebahanapprovelist', 'as' => 'hebahanapprovelist.'], function () {
             Route::get('/', 'Systems\HebahanApproveController@index')->name('index');
             Route::get('/create', 'Systems\HebahanApproveController@create')->name('create');
@@ -1059,10 +1056,10 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         });
     });
 
-    //Modul Pentadbir
+    // Modul Pentadbir
     Route::group(['prefix' => 'administration', 'as' => 'administration.'], function () {
 
-        //Pengumuman
+        // Pengumuman
         Route::group(['prefix' => 'announcement', 'as' => 'announcement.'], function () {
             Route::get('/', 'Systems\AnnouncementController@index')->name('index');
             Route::get('/create', 'Systems\AnnouncementController@create')->name('create');
@@ -1073,7 +1070,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
             Route::get('/{id}/downloadDoc', 'Systems\AnnouncementController@downloadDoc')->name('downloadDoc');
         });
 
-        //Pekeliling
+        // Pekeliling
         Route::group(['prefix' => 'pekeliling', 'as' => 'pekeliling.'], function () {
             Route::get('/', 'Systems\PekelilingController@index')->name('index');
             Route::get('/create', 'Systems\PekelilingController@create')->name('create');
@@ -1112,7 +1109,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         Route::get('/{id}/update', 'ApplicationController@update')->name('update');
     });
 
-    //Modul Aduan
+    // Modul Aduan
     Route::group(['prefix' => 'complaint2', 'as' => 'complaint2.'], function () {
         Route::get('/', 'Complaint2Controller@index')->name('index');
         Route::get('/complaintlist', 'Complaint2Controller@complaintlist')->name('complaintlist');
@@ -1164,7 +1161,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
             Route::delete('/{id}', 'MasterData\ParliamentController@destroy')->name('delete');
         });
 
-        //Asyraf - Konfigurasi Lesen
+        // Asyraf - Konfigurasi Lesen
         Route::group(['prefix' => 'licenses', 'as' => 'licenses.'], function () {
             Route::get('/', 'CfgLicenseController@index')->name('index');
             Route::get('/add', 'CfgLicenseController@create')->name('create');
@@ -1211,7 +1208,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         Route::delete('/{slug}/{id}', 'CodeMasterController@destroy')->name('delete');
     });
 
-    //tempvessel
+    // tempvessel
     Route::group(['prefix' => 'tempvessel', 'as' => 'tempvessel.'], function () {
         Route::get('/', 'TempVesselController@index')->name('index');
         Route::get('/add', 'TempVesselController@create')->name('create');
@@ -1221,73 +1218,73 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         Route::delete('/{id}', 'TempVesselController@destroy')->name('delete');
     });
 
-	//landing test
-	Route::group(['prefix' => 'testlanding', 'as' => 'testlanding.'], function () {
-		Route::group(['prefix' => 'data', 'as' => 'data.'], function() {
-			Route::get('/', 'TestLandingController@index')->name('index');
-			Route::get('/{id}/show', 'TestLandingController@show')->name('show');
-			Route::get('/create', 'TestLandingController@create')->name('create');
-			Route::post('/store', 'TestLandingController@store')->name('store');
-			Route::get('/{id}/edit', 'TestLandingController@edit')->name('edit');
-			Route::post('/{id}/update', 'TestLandingController@update')->name('update');
-			Route::delete('/{id}/delete', 'TestLandingController@destroy')->name('delete');
-		});
-	});
+    // landing test
+    Route::group(['prefix' => 'testlanding', 'as' => 'testlanding.'], function () {
+        Route::group(['prefix' => 'data', 'as' => 'data.'], function () {
+            Route::get('/', 'TestLandingController@index')->name('index');
+            Route::get('/{id}/show', 'TestLandingController@show')->name('show');
+            Route::get('/create', 'TestLandingController@create')->name('create');
+            Route::post('/store', 'TestLandingController@store')->name('store');
+            Route::get('/{id}/edit', 'TestLandingController@edit')->name('edit');
+            Route::post('/{id}/update', 'TestLandingController@update')->name('update');
+            Route::delete('/{id}/delete', 'TestLandingController@destroy')->name('delete');
+        });
+    });
 
-    //landinghelper
+    // landinghelper
     Route::group(['prefix' => 'landinghelper', 'as' => 'landinghelper.'], function () {
         Route::get('/{id}/previewDoc', [LandingHelperController::class, 'previewDoc'])->name('previewDoc');
         Route::delete('/{id}/deleteDoc', [LandingHelperController::class, 'deleteDoc'])->name('deleteDoc');
-        //exports
+        // exports
         Route::get('/{userId}/{year}/{month}/exportExcel', [LandingHelperController::class, 'exportExcelMonthlyDeclaration'])->name('exportExcel');
-		Route::get('/{userId}/{year}/{month}/exportSummary', [LandingHelperController::class, 'exportSummaryMonthlyDeclaration'])->name('exportSummary');
-		
-		Route::get('/{id}/previewEshBankDoc', [LandingHelperController::class, 'previewEshBankDoc'])->name('previewEshBankDoc');
-		Route::delete('/{id}/deleteEshBankDoc', [LandingHelperController::class, 'deleteEshBankDoc'])->name('deleteEshBankDoc');
+        Route::get('/{userId}/{year}/{month}/exportSummary', [LandingHelperController::class, 'exportSummaryMonthlyDeclaration'])->name('exportSummary');
+
+        Route::get('/{id}/previewEshBankDoc', [LandingHelperController::class, 'previewEshBankDoc'])->name('previewEshBankDoc');
+        Route::delete('/{id}/deleteEshBankDoc', [LandingHelperController::class, 'deleteEshBankDoc'])->name('deleteEshBankDoc');
     });
 
     // Irfan pengishtiharan pendaratan
     Route::group(['prefix' => 'landingdeclaration', 'as' => 'landingdeclaration.'], function () {
-		Route::group(['prefix' => 'application', 'as' => 'application.'], function() {
-			Route::get('/', 'LandingDeclaration\ApplicationController@index')->name('index');
-			Route::get('/{id}/show', 'LandingDeclaration\ApplicationController@show')->name('show');
-			Route::get('/{id}/showWeek', 'LandingDeclaration\ApplicationController@showWeek')->name('showWeek');
+        Route::group(['prefix' => 'application', 'as' => 'application.'], function () {
+            Route::get('/', 'LandingDeclaration\ApplicationController@index')->name('index');
+            Route::get('/{id}/show', 'LandingDeclaration\ApplicationController@show')->name('show');
+            Route::get('/{id}/showWeek', 'LandingDeclaration\ApplicationController@showWeek')->name('showWeek');
 
-			Route::get('/create', 'LandingDeclaration\ApplicationController@create')->name('create');
-			Route::post('/store', 'LandingDeclaration\ApplicationController@store')->name('store');
+            Route::get('/create', 'LandingDeclaration\ApplicationController@create')->name('create');
+            Route::post('/store', 'LandingDeclaration\ApplicationController@store')->name('store');
 
-			Route::get('/{id}/edit', 'LandingDeclaration\ApplicationController@edit')->name('edit');
-			Route::get('/{id}/editB', 'LandingDeclaration\ApplicationController@editB')->name('editB');
-			Route::get('/{id}/editC', 'LandingDeclaration\ApplicationController@editC')->name('editC');
-			Route::get('/{id}/editD', 'LandingDeclaration\ApplicationController@editD')->name('editD');
-			Route::get('/{id}/editE', 'LandingDeclaration\ApplicationController@editE')->name('editE');
-			Route::get('/{id}/editF', 'LandingDeclaration\ApplicationController@editF')->name('editF');
+            Route::get('/{id}/edit', 'LandingDeclaration\ApplicationController@edit')->name('edit');
+            Route::get('/{id}/editB', 'LandingDeclaration\ApplicationController@editB')->name('editB');
+            Route::get('/{id}/editC', 'LandingDeclaration\ApplicationController@editC')->name('editC');
+            Route::get('/{id}/editD', 'LandingDeclaration\ApplicationController@editD')->name('editD');
+            Route::get('/{id}/editE', 'LandingDeclaration\ApplicationController@editE')->name('editE');
+            Route::get('/{id}/editF', 'LandingDeclaration\ApplicationController@editF')->name('editF');
 
-			Route::get('/{id}/editWeek', 'LandingDeclaration\ApplicationController@editWeek')->name('editWeek');
-			Route::get('/{id}/editWeekAddActivity', 'LandingDeclaration\ApplicationController@editWeekAddActivity')->name('editWeekAddActivity');
-			Route::get('/{id}/editWeekEditActivity', 'LandingDeclaration\ApplicationController@editWeekEditActivity')->name('editWeekEditActivity');
+            Route::get('/{id}/editWeek', 'LandingDeclaration\ApplicationController@editWeek')->name('editWeek');
+            Route::get('/{id}/editWeekAddActivity', 'LandingDeclaration\ApplicationController@editWeekAddActivity')->name('editWeekAddActivity');
+            Route::get('/{id}/editWeekEditActivity', 'LandingDeclaration\ApplicationController@editWeekEditActivity')->name('editWeekEditActivity');
 
-			Route::get('/{id}/editWeekB', 'LandingDeclaration\ApplicationController@editWeekB')->name('editWeekB');
-			Route::get('/{id}/editWeekBAddSpecies', 'LandingDeclaration\ApplicationController@editWeekBAddSpecies')->name('editWeekBAddSpecies');
-			Route::get('/{id}/editWeekBEditSpecies', 'LandingDeclaration\ApplicationController@editWeekBEditSpecies')->name('editWeekBEditSpecies');
+            Route::get('/{id}/editWeekB', 'LandingDeclaration\ApplicationController@editWeekB')->name('editWeekB');
+            Route::get('/{id}/editWeekBAddSpecies', 'LandingDeclaration\ApplicationController@editWeekBAddSpecies')->name('editWeekBAddSpecies');
+            Route::get('/{id}/editWeekBEditSpecies', 'LandingDeclaration\ApplicationController@editWeekBEditSpecies')->name('editWeekBEditSpecies');
 
-			Route::get('/{id}/editWeekC', 'LandingDeclaration\ApplicationController@editWeekC')->name('editWeekC');
+            Route::get('/{id}/editWeekC', 'LandingDeclaration\ApplicationController@editWeekC')->name('editWeekC');
 
-			Route::post('/{id}/updateC', 'LandingDeclaration\ApplicationController@updateC')->name('updateC');
-			Route::post('/{id}/updateD', 'LandingDeclaration\ApplicationController@updateD')->name('updateD');
-			Route::post('/{id}/updateF', 'LandingDeclaration\ApplicationController@updateF')->name('updateF');
+            Route::post('/{id}/updateC', 'LandingDeclaration\ApplicationController@updateC')->name('updateC');
+            Route::post('/{id}/updateD', 'LandingDeclaration\ApplicationController@updateD')->name('updateD');
+            Route::post('/{id}/updateF', 'LandingDeclaration\ApplicationController@updateF')->name('updateF');
 
-			Route::post('/{id}/updateWeekAdd', 'LandingDeclaration\ApplicationController@updateWeekAdd')->name('updateWeekAdd');
-			Route::post('/{id}/updateWeekEditActivity', 'LandingDeclaration\ApplicationController@updateWeekEditActivity')->name('updateWeekEditActivity');
-			Route::delete('/{id}/deleteActivity', 'LandingDeclaration\ApplicationController@deleteActivity')->name('deleteActivity');
+            Route::post('/{id}/updateWeekAdd', 'LandingDeclaration\ApplicationController@updateWeekAdd')->name('updateWeekAdd');
+            Route::post('/{id}/updateWeekEditActivity', 'LandingDeclaration\ApplicationController@updateWeekEditActivity')->name('updateWeekEditActivity');
+            Route::delete('/{id}/deleteActivity', 'LandingDeclaration\ApplicationController@deleteActivity')->name('deleteActivity');
 
-			Route::post('/{id}/updateWeekBAdd', 'LandingDeclaration\ApplicationController@updateWeekBAdd')->name('updateWeekBAdd');
-			Route::post('/{id}/updateWeekBEditSpecies', 'LandingDeclaration\ApplicationController@updateWeekBEditSpecies')->name('updateWeekBEditSpecies');
-			Route::delete('/{id}/deleteSpecies', 'LandingDeclaration\ApplicationController@deleteSpecies')->name('deleteSpecies');
+            Route::post('/{id}/updateWeekBAdd', 'LandingDeclaration\ApplicationController@updateWeekBAdd')->name('updateWeekBAdd');
+            Route::post('/{id}/updateWeekBEditSpecies', 'LandingDeclaration\ApplicationController@updateWeekBEditSpecies')->name('updateWeekBEditSpecies');
+            Route::delete('/{id}/deleteSpecies', 'LandingDeclaration\ApplicationController@deleteSpecies')->name('deleteSpecies');
 
-			Route::post('/{id}/updateWeekC', 'LandingDeclaration\ApplicationController@updateWeekC')->name('updateWeekC');
+            Route::post('/{id}/updateWeekC', 'LandingDeclaration\ApplicationController@updateWeekC')->name('updateWeekC');
 
-            //esh related
+            // esh related
             Route::get('/{id}/editAccount', 'LandingDeclaration\ApplicationController@editAccount')->name('editAccount');
             Route::get('/{id}/editAccountB', 'LandingDeclaration\ApplicationController@editAccountB')->name('editAccountB');
             Route::get('/{id}/editAccountC', 'LandingDeclaration\ApplicationController@editAccountC')->name('editAccountC');
@@ -1297,296 +1294,296 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
             Route::post('/{id}/updateAccountB', 'LandingDeclaration\ApplicationController@updateAccountB')->name('updateAccountB');
             Route::post('/{id}/updateAccountC', 'LandingDeclaration\ApplicationController@updateAccountC')->name('updateAccountC');
             Route::post('/{id}/updateAccountD', 'LandingDeclaration\ApplicationController@updateAccountD')->name('updateAccountD');
-		});
-		// Sokong & Ulasan (KDP)
-		Route::group(['prefix' => 'check', 'as' => 'check.'], function() {
-			Route::get('/', 'LandingDeclaration\ApplicationCheckController@index')->name('index');
-			Route::get('/{id}/show', 'LandingDeclaration\ApplicationCheckController@show')->name('show');
-			Route::get('/{id}/showWeek', 'LandingDeclaration\ApplicationCheckController@showWeek')->name('showWeek');
-			Route::post('/{id}/update', 'LandingDeclaration\ApplicationCheckController@update')->name('update');
-		});
-		// Jana nama (FA Negeri)
-		Route::group(['prefix' => 'confirmation', 'as' => 'confirmation.'], function() {
-			Route::get('/', 'LandingDeclaration\ApplicationConfirmationController@index')->name('index');
-			Route::get('/{id}/show', 'LandingDeclaration\ApplicationConfirmationController@show')->name('show');
-			Route::get('/{id}/showWeek', 'LandingDeclaration\ApplicationConfirmationController@showWeek')->name('showWeek');
-			Route::post('/{id}/update', 'LandingDeclaration\ApplicationConfirmationController@update')->name('update');
-		});
+        });
+        // Sokong & Ulasan (KDP)
+        Route::group(['prefix' => 'check', 'as' => 'check.'], function () {
+            Route::get('/', 'LandingDeclaration\ApplicationCheckController@index')->name('index');
+            Route::get('/{id}/show', 'LandingDeclaration\ApplicationCheckController@show')->name('show');
+            Route::get('/{id}/showWeek', 'LandingDeclaration\ApplicationCheckController@showWeek')->name('showWeek');
+            Route::post('/{id}/update', 'LandingDeclaration\ApplicationCheckController@update')->name('update');
+        });
+        // Jana nama (FA Negeri)
+        Route::group(['prefix' => 'confirmation', 'as' => 'confirmation.'], function () {
+            Route::get('/', 'LandingDeclaration\ApplicationConfirmationController@index')->name('index');
+            Route::get('/{id}/show', 'LandingDeclaration\ApplicationConfirmationController@show')->name('show');
+            Route::get('/{id}/showWeek', 'LandingDeclaration\ApplicationConfirmationController@showWeek')->name('showWeek');
+            Route::post('/{id}/update', 'LandingDeclaration\ApplicationConfirmationController@update')->name('update');
+        });
     });
 
-    //subsistenceallowancehelper
+    // subsistenceallowancehelper
     Route::group(['prefix' => 'subsistenceallowancehelper', 'as' => 'subsistenceallowancehelper.'], function () {
-		Route::get('/{id}/previewDoc', [SubAllowanceHelperController::class, 'previewDoc'])->name('previewDoc');
-		Route::delete('/{id}/deleteDoc', [SubAllowanceHelperController::class, 'deleteDoc'])->name('deleteDoc');
-		Route::post('/getLandingSummary', [SubAllowanceHelperController::class, 'getLandingSummary'])->name('getLandingSummary');
-		Route::get('/{id}/showApplicant', [SubAllowanceHelperController::class, 'showApplicant'])->name('showApplicant');
+        Route::get('/{id}/previewDoc', [SubAllowanceHelperController::class, 'previewDoc'])->name('previewDoc');
+        Route::delete('/{id}/deleteDoc', [SubAllowanceHelperController::class, 'deleteDoc'])->name('deleteDoc');
+        Route::post('/getLandingSummary', [SubAllowanceHelperController::class, 'getLandingSummary'])->name('getLandingSummary');
+        Route::get('/{id}/showApplicant', [SubAllowanceHelperController::class, 'showApplicant'])->name('showApplicant');
     });
 
     // Arifah 05022025 - Elaun Sara Nelayan
     Route::group(['prefix' => 'subsistence-allowance', 'as' => 'subsistence-allowance.'], function () {
-		Route::group(['prefix' => 'application', 'as' => 'application.'], function() {
-			Route::get('/', 'SubsistenceAllowance\SubAllowanceController@index')->name('index');
-			Route::get('/{id}/show', 'SubsistenceAllowance\SubAllowanceController@show')->name('show');
+        Route::group(['prefix' => 'application', 'as' => 'application.'], function () {
+            Route::get('/', 'SubsistenceAllowance\SubAllowanceController@index')->name('index');
+            Route::get('/{id}/show', 'SubsistenceAllowance\SubAllowanceController@show')->name('show');
 
-			//create
-			Route::get('/create', 'SubsistenceAllowance\SubAllowanceController@create')->name('create');
-			Route::get('/createAppeal', 'SubsistenceAllowance\SubAllowanceController@createAppeal')->name('createAppeal');
-			//store create
-			Route::post('/store', 'SubsistenceAllowance\SubAllowanceController@store')->name('store');
-			Route::post('/storeAppeal', 'SubsistenceAllowance\SubAllowanceController@storeAppeal')->name('storeAppeal');
+            // create
+            Route::get('/create', 'SubsistenceAllowance\SubAllowanceController@create')->name('create');
+            Route::get('/createAppeal', 'SubsistenceAllowance\SubAllowanceController@createAppeal')->name('createAppeal');
+            // store create
+            Route::post('/store', 'SubsistenceAllowance\SubAllowanceController@store')->name('store');
+            Route::post('/storeAppeal', 'SubsistenceAllowance\SubAllowanceController@storeAppeal')->name('storeAppeal');
 
-			//edit
-			Route::get('/{id}/editformdetails', 'SubsistenceAllowance\SubAllowanceController@editformdetails')->name('editformdetails');
-			Route::get('{id?}/formworking', 'SubsistenceAllowance\SubAllowanceController@formwork')->name('formwork');
-			Route::get('{id?}/formdependents', 'SubsistenceAllowance\SubAllowanceController@formdependent')->name('formdependent');
-			Route::get('{id?}/formeducation', 'SubsistenceAllowance\SubAllowanceController@formeducation')->name('formeducation');
-			Route::get('{id?}/formdoc', 'SubsistenceAllowance\SubAllowanceController@formdoc')->name('formdoc');
-			Route::get('{id?}/formdeclaration', 'SubsistenceAllowance\SubAllowanceController@formdeclaration')->name('formdeclaration');
+            // edit
+            Route::get('/{id}/editformdetails', 'SubsistenceAllowance\SubAllowanceController@editformdetails')->name('editformdetails');
+            Route::get('{id?}/formworking', 'SubsistenceAllowance\SubAllowanceController@formwork')->name('formwork');
+            Route::get('{id?}/formdependents', 'SubsistenceAllowance\SubAllowanceController@formdependent')->name('formdependent');
+            Route::get('{id?}/formeducation', 'SubsistenceAllowance\SubAllowanceController@formeducation')->name('formeducation');
+            Route::get('{id?}/formdoc', 'SubsistenceAllowance\SubAllowanceController@formdoc')->name('formdoc');
+            Route::get('{id?}/formdeclaration', 'SubsistenceAllowance\SubAllowanceController@formdeclaration')->name('formdeclaration');
 
-			//store edit
-			Route::post('/updateform', 'SubsistenceAllowance\SubAllowanceController@updateform')->name('updateform');
-			Route::post('/storeWork', 'SubsistenceAllowance\SubAllowanceController@storeWork')->name('storeWork');
-			Route::post('/storeDependent', 'SubsistenceAllowance\SubAllowanceController@storeDependent')->name('storeDependent');
-			Route::post('/storeEducation', 'SubsistenceAllowance\SubAllowanceController@storeEducation')->name('storeEducation');
-			Route::post('/storeDoc', 'SubsistenceAllowance\SubAllowanceController@storeDoc')->name('storeDoc');
-			Route::post('/storeDeclaration', 'SubsistenceAllowance\SubAllowanceController@storeDeclaration')->name('storeDeclaration');
-		});
+            // store edit
+            Route::post('/updateform', 'SubsistenceAllowance\SubAllowanceController@updateform')->name('updateform');
+            Route::post('/storeWork', 'SubsistenceAllowance\SubAllowanceController@storeWork')->name('storeWork');
+            Route::post('/storeDependent', 'SubsistenceAllowance\SubAllowanceController@storeDependent')->name('storeDependent');
+            Route::post('/storeEducation', 'SubsistenceAllowance\SubAllowanceController@storeEducation')->name('storeEducation');
+            Route::post('/storeDoc', 'SubsistenceAllowance\SubAllowanceController@storeDoc')->name('storeDoc');
+            Route::post('/storeDeclaration', 'SubsistenceAllowance\SubAllowanceController@storeDeclaration')->name('storeDeclaration');
+        });
 
-		//Form
-		Route::get('/{id}/downloadDoc', 'SubsistenceAllowance\SubAllowanceController@downloadDoc')->name('downloadDoc');
-		Route::get('/{id}/downloadDocApp', 'SubsistenceAllowance\SubAllowanceController@downloadDocApp')->name('downloadDocApp');
+        // Form
+        Route::get('/{id}/downloadDoc', 'SubsistenceAllowance\SubAllowanceController@downloadDoc')->name('downloadDoc');
+        Route::get('/{id}/downloadDocApp', 'SubsistenceAllowance\SubAllowanceController@downloadDocApp')->name('downloadDocApp');
 
-		Route::get('/formdetails_appeal', 'SubsistenceAllowance\SubAllowanceController@formdetails_appeal')->name('formdetails_appeal');
-		Route::post('/store_appeal', 'SubsistenceAllowance\SubAllowanceController@store_appeal')->name('store_appeal');
+        Route::get('/formdetails_appeal', 'SubsistenceAllowance\SubAllowanceController@formdetails_appeal')->name('formdetails_appeal');
+        Route::post('/store_appeal', 'SubsistenceAllowance\SubAllowanceController@store_appeal')->name('store_appeal');
 
-		Route::group(['prefix' => 'list-application', 'as' => 'list-application.'], function() {
-			Route::get('/', 'SubsistenceAllowance\SubAllowanceListController@index')->name('index');
-			Route::get('/{id}/show', 'SubsistenceAllowance\SubAllowanceListController@show')->name('show');
-			Route::post('/store', 'SubsistenceAllowance\SubAllowanceListController@store')->name('store');
-		});
-		
-		Route::group(['prefix' => 'kdp-review', 'as' => 'kdp-review.'], function() {
-			Route::get('/', 'SubsistenceAllowance\SubAllowanceCheckedController@index')->name('index');
-			Route::get('/{id}/show', 'SubsistenceAllowance\SubAllowanceCheckedController@show')->name('show');
-			Route::post('/store', 'SubsistenceAllowance\SubAllowanceCheckedController@store')->name('store');
-		});
+        Route::group(['prefix' => 'list-application', 'as' => 'list-application.'], function () {
+            Route::get('/', 'SubsistenceAllowance\SubAllowanceListController@index')->name('index');
+            Route::get('/{id}/show', 'SubsistenceAllowance\SubAllowanceListController@show')->name('show');
+            Route::post('/store', 'SubsistenceAllowance\SubAllowanceListController@store')->name('store');
+        });
 
-		Route::group(['prefix' => 'generate-name-state', 'as' => 'generate-name-state.'], function() {
-			Route::get('/', 'SubsistenceAllowance\SubAllowanceGenerateNameController@index')->name('index');
-			Route::get('/list-name', 'SubsistenceAllowance\SubAllowanceGenerateNameController@listName')->name('listName');
-			Route::post('/storeJana', 'SubsistenceAllowance\SubAllowanceGenerateNameController@storeJana')->name('storeJana');
+        Route::group(['prefix' => 'kdp-review', 'as' => 'kdp-review.'], function () {
+            Route::get('/', 'SubsistenceAllowance\SubAllowanceCheckedController@index')->name('index');
+            Route::get('/{id}/show', 'SubsistenceAllowance\SubAllowanceCheckedController@show')->name('show');
+            Route::post('/store', 'SubsistenceAllowance\SubAllowanceCheckedController@store')->name('store');
+        });
 
-			Route::get('/{id}/edit', 'SubsistenceAllowance\SubAllowanceGenerateNameController@edit')->name('edit');
-			Route::delete('/{id}/destroy', 'SubsistenceAllowance\SubAllowanceGenerateNameController@destroy')->name('destroy');
+        Route::group(['prefix' => 'generate-name-state', 'as' => 'generate-name-state.'], function () {
+            Route::get('/', 'SubsistenceAllowance\SubAllowanceGenerateNameController@index')->name('index');
+            Route::get('/list-name', 'SubsistenceAllowance\SubAllowanceGenerateNameController@listName')->name('listName');
+            Route::post('/storeJana', 'SubsistenceAllowance\SubAllowanceGenerateNameController@storeJana')->name('storeJana');
 
-			Route::get('/{id}/generate-listname-pdf', 'SubsistenceAllowance\SubAllowanceGenerateNameController@generateListNamePDF')->name('generateListNamePDF');
-			Route::get('/{id}/generate-listname-pdf2', 'SubsistenceAllowance\SubAllowanceGenerateNameController@generateListNamePDF2')->name('generateListNamePDF2');
-			Route::post('/verifyListName', 'SubsistenceAllowance\SubAllowanceGenerateNameController@verifyListName')->name('verifyListName');
-			Route::post('/{id}/storeListName', 'SubsistenceAllowance\SubAllowanceGenerateNameController@storeListName')->name('storeListName');
-		});
+            Route::get('/{id}/edit', 'SubsistenceAllowance\SubAllowanceGenerateNameController@edit')->name('edit');
+            Route::delete('/{id}/destroy', 'SubsistenceAllowance\SubAllowanceGenerateNameController@destroy')->name('destroy');
 
-		Route::group(['prefix' => 'generate-name-hq', 'as' => 'generate-name-hq.'], function() {
-			Route::get('/', 'SubsistenceAllowance\SubAllowanceGenerateNameHQController@index')->name('index');
-			Route::get('/list-name', 'SubsistenceAllowance\SubAllowanceGenerateNameHQController@listName')->name('listName');
-			Route::post('/storeJana', 'SubsistenceAllowance\SubAllowanceGenerateNameHQController@storeJana')->name('storeJana');
+            Route::get('/{id}/generate-listname-pdf', 'SubsistenceAllowance\SubAllowanceGenerateNameController@generateListNamePDF')->name('generateListNamePDF');
+            Route::get('/{id}/generate-listname-pdf2', 'SubsistenceAllowance\SubAllowanceGenerateNameController@generateListNamePDF2')->name('generateListNamePDF2');
+            Route::post('/verifyListName', 'SubsistenceAllowance\SubAllowanceGenerateNameController@verifyListName')->name('verifyListName');
+            Route::post('/{id}/storeListName', 'SubsistenceAllowance\SubAllowanceGenerateNameController@storeListName')->name('storeListName');
+        });
 
-			Route::get('/{id}/edit', 'SubsistenceAllowance\SubAllowanceGenerateNameHQController@edit')->name('edit');
-			Route::delete('/{id}/destroy', 'SubsistenceAllowance\SubAllowanceGenerateNameHQController@destroy')->name('destroy');
+        Route::group(['prefix' => 'generate-name-hq', 'as' => 'generate-name-hq.'], function () {
+            Route::get('/', 'SubsistenceAllowance\SubAllowanceGenerateNameHQController@index')->name('index');
+            Route::get('/list-name', 'SubsistenceAllowance\SubAllowanceGenerateNameHQController@listName')->name('listName');
+            Route::post('/storeJana', 'SubsistenceAllowance\SubAllowanceGenerateNameHQController@storeJana')->name('storeJana');
 
-			Route::get('/{id}/generate-listname-hq-pdf', 'SubsistenceAllowance\SubAllowanceGenerateNameHQController@generateListNameHqPDF')->name('generateListNameHqPDF');
-			Route::get('/{id}/generate-listname-hq-pdf2', 'SubsistenceAllowance\SubAllowanceGenerateNameHQController@generateListNameHqPDF2')->name('generateListNameHqPDF2');
-			Route::post('/verifyHq', 'SubsistenceAllowance\SubAllowanceGenerateNameHQController@verifyHq')->name('verifyHq');
-			Route::post('/{id}/storeListName', 'SubsistenceAllowance\SubAllowanceGenerateNameHQController@storeListName')->name('storeListName');
-		});
+            Route::get('/{id}/edit', 'SubsistenceAllowance\SubAllowanceGenerateNameHQController@edit')->name('edit');
+            Route::delete('/{id}/destroy', 'SubsistenceAllowance\SubAllowanceGenerateNameHQController@destroy')->name('destroy');
+
+            Route::get('/{id}/generate-listname-hq-pdf', 'SubsistenceAllowance\SubAllowanceGenerateNameHQController@generateListNameHqPDF')->name('generateListNameHqPDF');
+            Route::get('/{id}/generate-listname-hq-pdf2', 'SubsistenceAllowance\SubAllowanceGenerateNameHQController@generateListNameHqPDF2')->name('generateListNameHqPDF2');
+            Route::post('/verifyHq', 'SubsistenceAllowance\SubAllowanceGenerateNameHQController@verifyHq')->name('verifyHq');
+            Route::post('/{id}/storeListName', 'SubsistenceAllowance\SubAllowanceGenerateNameHQController@storeListName')->name('storeListName');
+        });
     });
 
     // Arifah 12032025 - Pembaharuan ESH
     Route::group(['prefix' => 'subsistence-allowance-renewal', 'as' => 'subsistence-allowance-renewal.'], function () {
-		Route::group(['prefix' => 'application-renewal', 'as' => 'application-renewal.'], function() {
-			Route::get('/', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@index')->name('index');
-			Route::get('/{id}/show', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@show')->name('show');
+        Route::group(['prefix' => 'application-renewal', 'as' => 'application-renewal.'], function () {
+            Route::get('/', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@index')->name('index');
+            Route::get('/{id}/show', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@show')->name('show');
 
-			Route::get('/create', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@create')->name('create');
-			Route::get('/createAppeal', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@createAppeal')->name('createAppeal');
+            Route::get('/create', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@create')->name('create');
+            Route::get('/createAppeal', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@createAppeal')->name('createAppeal');
 
-			Route::post('/store', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@store')->name('store');
-			Route::post('/storeAppeal', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@storeAppeal')->name('storeAppeal');
+            Route::post('/store', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@store')->name('store');
+            Route::post('/storeAppeal', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@storeAppeal')->name('storeAppeal');
 
-			Route::get('/{id}/editformdetails', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@editformdetails')->name('editformdetails');
-			Route::get('{id?}/formworking', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@formwork')->name('formwork');
-			Route::get('{id?}/formdependents', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@formdependent')->name('formdependent');
-			Route::get('{id?}/formeducation', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@formeducation')->name('formeducation');
-			Route::get('{id?}/formdoc', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@formdoc')->name('formdoc');
-			Route::get('{id?}/formdeclaration', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@formdeclaration')->name('formdeclaration');
+            Route::get('/{id}/editformdetails', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@editformdetails')->name('editformdetails');
+            Route::get('{id?}/formworking', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@formwork')->name('formwork');
+            Route::get('{id?}/formdependents', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@formdependent')->name('formdependent');
+            Route::get('{id?}/formeducation', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@formeducation')->name('formeducation');
+            Route::get('{id?}/formdoc', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@formdoc')->name('formdoc');
+            Route::get('{id?}/formdeclaration', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@formdeclaration')->name('formdeclaration');
 
-			Route::post('/updateform', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@updateform')->name('updateform');
-			Route::post('/storeWork', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@storeWork')->name('storeWork');
-			Route::post('/storeDependent', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@storeDependent')->name('storeDependent');
-			Route::post('/storeEducation', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@storeEducation')->name('storeEducation');
-			Route::post('/storeDoc', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@storeDoc')->name('storeDoc');
-			Route::post('/storeDeclaration', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@storeDeclaration')->name('storeDeclaration');
-		});
-		Route::get('/{id}/downloadDocApp', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@downloadDocApp')->name('downloadDocApp');
-		
-		Route::get('/formdetails_appeal', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@formdetails_appeal')->name('formdetails_appeal');
-		Route::post('/store_appeal', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@store_appeal')->name('store_appeal');
+            Route::post('/updateform', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@updateform')->name('updateform');
+            Route::post('/storeWork', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@storeWork')->name('storeWork');
+            Route::post('/storeDependent', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@storeDependent')->name('storeDependent');
+            Route::post('/storeEducation', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@storeEducation')->name('storeEducation');
+            Route::post('/storeDoc', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@storeDoc')->name('storeDoc');
+            Route::post('/storeDeclaration', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@storeDeclaration')->name('storeDeclaration');
+        });
+        Route::get('/{id}/downloadDocApp', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@downloadDocApp')->name('downloadDocApp');
 
-		//Senarai Permohonan
-		Route::group(['prefix' => 'list-renewal', 'as' => 'list-renewal.'], function() {
-			Route::get('/', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalListController@index')->name('index');
-			Route::get('/{id}/show', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalListController@show')->name('show');
-			Route::post('/store', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalListController@store')->name('store');
-		});
+        Route::get('/formdetails_appeal', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@formdetails_appeal')->name('formdetails_appeal');
+        Route::post('/store_appeal', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalController@store_appeal')->name('store_appeal');
 
-		//Semakan KDP
-		Route::group(['prefix' => 'supported-renewal', 'as' => 'supported-renewal.'], function() {
-			Route::get('/', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalCheckedController@index')->name('index');
-			Route::get('/{id}/show', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalCheckedController@show')->name('show');
-			Route::post('/store', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalCheckedController@store')->name('store');
-		});
+        // Senarai Permohonan
+        Route::group(['prefix' => 'list-renewal', 'as' => 'list-renewal.'], function () {
+            Route::get('/', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalListController@index')->name('index');
+            Route::get('/{id}/show', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalListController@show')->name('show');
+            Route::post('/store', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalListController@store')->name('store');
+        });
 
-		//Jana Nama Negeri
-		Route::group(['prefix' => 'generate-name-state', 'as' => 'generate-name-state.'], function() {
-			Route::get('/', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameController@index')->name('index');
-			Route::get('/list-name-renewal', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameController@listNameRenewal')->name('listNameRenewal');
-			Route::post('/storeJana', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameController@storeJana')->name('storeJana');
+        // Semakan KDP
+        Route::group(['prefix' => 'supported-renewal', 'as' => 'supported-renewal.'], function () {
+            Route::get('/', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalCheckedController@index')->name('index');
+            Route::get('/{id}/show', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalCheckedController@show')->name('show');
+            Route::post('/store', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalCheckedController@store')->name('store');
+        });
 
-			Route::get('/{id}/generate-name-state-edit', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameController@edit')->name('edit');
-			Route::delete('/{id}/destroy', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameController@destroy')->name('destroy');
+        // Jana Nama Negeri
+        Route::group(['prefix' => 'generate-name-state', 'as' => 'generate-name-state.'], function () {
+            Route::get('/', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameController@index')->name('index');
+            Route::get('/list-name-renewal', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameController@listNameRenewal')->name('listNameRenewal');
+            Route::post('/storeJana', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameController@storeJana')->name('storeJana');
 
-			Route::get('/{id}/generate-listname-pdf', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameController@generateListNamePDF')->name('generateListNamePDF');
-			Route::get('/{id}/generate-listname-pdf2', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameController@generateListNamePDF2')->name('generateListNamePDF2');
-			Route::post('/verifyListName', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameController@verifyListName')->name('verifyListName');
-			Route::post('/{id}/storeListName', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameController@storeListName')->name('storeListName');
-		});
+            Route::get('/{id}/generate-name-state-edit', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameController@edit')->name('edit');
+            Route::delete('/{id}/destroy', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameController@destroy')->name('destroy');
 
-		//Jana Nama HQ
-		Route::group(['prefix' => 'generate-name-hq', 'as' => 'generate-name-hq.'], function() {
-			Route::get('/', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameHQController@index')->name('index');
-			Route::get('/list-name', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameHQController@listName')->name('listName');
-			Route::post('/storeJana', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameHQController@storeJana')->name('storeJana');
+            Route::get('/{id}/generate-listname-pdf', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameController@generateListNamePDF')->name('generateListNamePDF');
+            Route::get('/{id}/generate-listname-pdf2', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameController@generateListNamePDF2')->name('generateListNamePDF2');
+            Route::post('/verifyListName', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameController@verifyListName')->name('verifyListName');
+            Route::post('/{id}/storeListName', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameController@storeListName')->name('storeListName');
+        });
 
-			Route::get('/{id}/generate-name-hq-edit', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameHQController@edithq')->name('edithq');
-			Route::delete('/{id}/destroy', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameHQController@destroy')->name('destroy');
+        // Jana Nama HQ
+        Route::group(['prefix' => 'generate-name-hq', 'as' => 'generate-name-hq.'], function () {
+            Route::get('/', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameHQController@index')->name('index');
+            Route::get('/list-name', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameHQController@listName')->name('listName');
+            Route::post('/storeJana', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameHQController@storeJana')->name('storeJana');
 
-			Route::post('/verifyHq', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameHQController@verifyHq')->name('verifyHq');
-			Route::get('/{id}/generate-listname-hq-pdf', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameHQController@generateListNameHqPDF')->name('generateListNameHqPDF');
-			Route::get('/{id}/generate-listname-hq-pdf2', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameHQController@generateListNameHqPDF2')->name('generateListNameHqPDF2');
-			Route::post('/{id}/storeListName', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameHQController@storeListName')->name('storeListName');
-		});
+            Route::get('/{id}/generate-name-hq-edit', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameHQController@edithq')->name('edithq');
+            Route::delete('/{id}/destroy', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameHQController@destroy')->name('destroy');
+
+            Route::post('/verifyHq', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameHQController@verifyHq')->name('verifyHq');
+            Route::get('/{id}/generate-listname-hq-pdf', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameHQController@generateListNameHqPDF')->name('generateListNameHqPDF');
+            Route::get('/{id}/generate-listname-hq-pdf2', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameHQController@generateListNameHqPDF2')->name('generateListNameHqPDF2');
+            Route::post('/{id}/storeListName', 'SubsistenceAllowanceRenewal\SubAllowanceRenewalGenerateNameHQController@storeListName')->name('storeListName');
+        });
     });
-    //----------------Irfan-ESH03--------------
+    // ----------------Irfan-ESH03--------------
     Route::group(['prefix' => 'subsistenceallowancepayment', 'as' => 'subsistenceallowancepayment.'], function () {
 
-		Route::group(['prefix' => 'generatenamedistrict', 'as' => 'generatenamedistrict.'], function() {
-			Route::get('/', [SubPayGenerateNameController::class, 'index'])->name('index');
-			Route::get('/{id}/show', [SubPayGenerateNameController::class, 'show'])->name('show');
+        Route::group(['prefix' => 'generatenamedistrict', 'as' => 'generatenamedistrict.'], function () {
+            Route::get('/', [SubPayGenerateNameController::class, 'index'])->name('index');
+            Route::get('/{id}/show', [SubPayGenerateNameController::class, 'show'])->name('show');
 
-			Route::get('/create', [SubPayGenerateNameController::class, 'create'])->name('create');
-			Route::post('/store', [SubPayGenerateNameController::class, 'store'])->name('store');
+            Route::get('/create', [SubPayGenerateNameController::class, 'create'])->name('create');
+            Route::post('/store', [SubPayGenerateNameController::class, 'store'])->name('store');
 
-			Route::get('/{id}/edit', [SubPayGenerateNameController::class, 'edit'])->name('edit');
-			Route::post('/storeListName', [SubPayGenerateNameController::class, 'storeListName'])->name('storeListName');
+            Route::get('/{id}/edit', [SubPayGenerateNameController::class, 'edit'])->name('edit');
+            Route::post('/storeListName', [SubPayGenerateNameController::class, 'storeListName'])->name('storeListName');
 
-			Route::delete('{id}/destroy', [SubPayGenerateNameController::class, 'destroy'])->name('destroy');
-		});
+            Route::delete('{id}/destroy', [SubPayGenerateNameController::class, 'destroy'])->name('destroy');
+        });
 
-		Route::group(['prefix' => 'verificationdistrict', 'as' => 'verificationdistrict.'], function() {
-			Route::get('/', [SubPayVerificationDistrictController::class, 'index'])->name('index');
-			Route::get('/{id}/show', [SubPayVerificationDistrictController::class, 'show'])->name('show');
+        Route::group(['prefix' => 'verificationdistrict', 'as' => 'verificationdistrict.'], function () {
+            Route::get('/', [SubPayVerificationDistrictController::class, 'index'])->name('index');
+            Route::get('/{id}/show', [SubPayVerificationDistrictController::class, 'show'])->name('show');
 
-			// Route::get('/create', [SubPayGenerateNameController::class, 'create'])->name('create');
-			Route::post('/{id}/update', [SubPayVerificationDistrictController::class, 'update'])->name('update');
+            // Route::get('/create', [SubPayGenerateNameController::class, 'create'])->name('create');
+            Route::post('/{id}/update', [SubPayVerificationDistrictController::class, 'update'])->name('update');
 
-			// Route::get('/{id}/edit', [SubPayGenerateNameController::class, 'edit'])->name('edit');
-			// Route::post('/storeListName', [SubPayGenerateNameController::class, 'storeListName'])->name('storeListName');
+            // Route::get('/{id}/edit', [SubPayGenerateNameController::class, 'edit'])->name('edit');
+            // Route::post('/storeListName', [SubPayGenerateNameController::class, 'storeListName'])->name('storeListName');
 
-			// Route::delete('{id}/destroy', [SubPayGenerateNameController::class, 'destroy'])->name('destroy');
-		});
+            // Route::delete('{id}/destroy', [SubPayGenerateNameController::class, 'destroy'])->name('destroy');
+        });
 
-		Route::group(['prefix' => 'supportdistrict', 'as' => 'supportdistrict.'], function() {
-			Route::get('/', [SubPaySupportDistrictController::class, 'index'])->name('index');
-			Route::get('/{id}/show', [SubPaySupportDistrictController::class, 'show'])->name('show');
+        Route::group(['prefix' => 'supportdistrict', 'as' => 'supportdistrict.'], function () {
+            Route::get('/', [SubPaySupportDistrictController::class, 'index'])->name('index');
+            Route::get('/{id}/show', [SubPaySupportDistrictController::class, 'show'])->name('show');
 
-			Route::get('/{id}/create', [SubPaySupportDistrictController::class, 'create'])->name('create');
-			Route::post('/store', [SubPaySupportDistrictController::class, 'store'])->name('store');
+            Route::get('/{id}/create', [SubPaySupportDistrictController::class, 'create'])->name('create');
+            Route::post('/store', [SubPaySupportDistrictController::class, 'store'])->name('store');
 
-			Route::get('/{id}/edit', [SubPaySupportDistrictController::class, 'edit'])->name('edit');
-			Route::post('/storeListName', [SubPaySupportDistrictController::class, 'storeListName'])->name('storeListName');
+            Route::get('/{id}/edit', [SubPaySupportDistrictController::class, 'edit'])->name('edit');
+            Route::post('/storeListName', [SubPaySupportDistrictController::class, 'storeListName'])->name('storeListName');
 
-			Route::delete('{id}/destroy', [SubPaySupportDistrictController::class, 'destroy'])->name('destroy');
+            Route::delete('{id}/destroy', [SubPaySupportDistrictController::class, 'destroy'])->name('destroy');
 
-			Route::post('/verifyListName', [SubPaySupportDistrictController::class, 'verifyListName'])->name('verifyListName');
-		});
+            Route::post('/verifyListName', [SubPaySupportDistrictController::class, 'verifyListName'])->name('verifyListName');
+        });
 
-		Route::group(['prefix' => 'generatenamestate', 'as' => 'generatenamestate.'], function() {
-			Route::get('/', [SubPayGenerateNameStateController::class, 'index'])->name('index');
-			Route::get('/{id}/show', [SubPayGenerateNameStateController::class, 'show'])->name('show');
+        Route::group(['prefix' => 'generatenamestate', 'as' => 'generatenamestate.'], function () {
+            Route::get('/', [SubPayGenerateNameStateController::class, 'index'])->name('index');
+            Route::get('/{id}/show', [SubPayGenerateNameStateController::class, 'show'])->name('show');
 
-			Route::get('/{id}/create', [SubPayGenerateNameStateController::class, 'create'])->name('create');
-			Route::post('/store', [SubPayGenerateNameStateController::class, 'store'])->name('store');
+            Route::get('/{id}/create', [SubPayGenerateNameStateController::class, 'create'])->name('create');
+            Route::post('/store', [SubPayGenerateNameStateController::class, 'store'])->name('store');
 
-			Route::get('/{id}/edit', [SubPayGenerateNameStateController::class, 'edit'])->name('edit');
-			Route::post('/storeListName', [SubPayGenerateNameStateController::class, 'storeListName'])->name('storeListName');
+            Route::get('/{id}/edit', [SubPayGenerateNameStateController::class, 'edit'])->name('edit');
+            Route::post('/storeListName', [SubPayGenerateNameStateController::class, 'storeListName'])->name('storeListName');
 
-			Route::delete('{id}/destroy', [SubPayGenerateNameStateController::class, 'destroy'])->name('destroy');
-		});
+            Route::delete('{id}/destroy', [SubPayGenerateNameStateController::class, 'destroy'])->name('destroy');
+        });
 
-		Route::group(['prefix' => 'approvalstate', 'as' => 'approvalstate.'], function() {
-			Route::get('/', [SubPayApprovalStateController::class, 'index'])->name('index');
-			Route::get('/{id}/show', [SubPayApprovalStateController::class, 'show'])->name('show');
+        Route::group(['prefix' => 'approvalstate', 'as' => 'approvalstate.'], function () {
+            Route::get('/', [SubPayApprovalStateController::class, 'index'])->name('index');
+            Route::get('/{id}/show', [SubPayApprovalStateController::class, 'show'])->name('show');
 
-			Route::get('/{id}/create', [SubPayApprovalStateController::class, 'create'])->name('create');
-			Route::post('/store', [SubPayApprovalStateController::class, 'store'])->name('store');
+            Route::get('/{id}/create', [SubPayApprovalStateController::class, 'create'])->name('create');
+            Route::post('/store', [SubPayApprovalStateController::class, 'store'])->name('store');
 
-			Route::get('/{id}/edit', [SubPayApprovalStateController::class, 'edit'])->name('edit');
-			Route::post('/storeListName', [SubPayApprovalStateController::class, 'storeListName'])->name('storeListName');
+            Route::get('/{id}/edit', [SubPayApprovalStateController::class, 'edit'])->name('edit');
+            Route::post('/storeListName', [SubPayApprovalStateController::class, 'storeListName'])->name('storeListName');
 
-			Route::delete('{id}/destroy', [SubPayApprovalStateController::class, 'destroy'])->name('destroy');
-		});
+            Route::delete('{id}/destroy', [SubPayApprovalStateController::class, 'destroy'])->name('destroy');
+        });
 
-		Route::group(['prefix' => 'generatenamehq', 'as' => 'generatenamehq.'], function() {
-			Route::get('/', [SubPayGenerateNameHqController::class, 'index'])->name('index');
-			Route::get('/{id}/show', [SubPayGenerateNameHqController::class, 'show'])->name('show');
+        Route::group(['prefix' => 'generatenamehq', 'as' => 'generatenamehq.'], function () {
+            Route::get('/', [SubPayGenerateNameHqController::class, 'index'])->name('index');
+            Route::get('/{id}/show', [SubPayGenerateNameHqController::class, 'show'])->name('show');
 
-			Route::get('/{id}/create', [SubPayGenerateNameHqController::class, 'create'])->name('create');
-			Route::post('/store', [SubPayGenerateNameHqController::class, 'store'])->name('store');
+            Route::get('/{id}/create', [SubPayGenerateNameHqController::class, 'create'])->name('create');
+            Route::post('/store', [SubPayGenerateNameHqController::class, 'store'])->name('store');
 
-			Route::get('/{id}/edit', [SubPayGenerateNameHqController::class, 'edit'])->name('edit');
-			Route::post('/storeListName', [SubPayGenerateNameHqController::class, 'storeListName'])->name('storeListName');
-			Route::get('/{id}/print', [SubPayGenerateNameHqController::class, 'print'])->name('print');
+            Route::get('/{id}/edit', [SubPayGenerateNameHqController::class, 'edit'])->name('edit');
+            Route::post('/storeListName', [SubPayGenerateNameHqController::class, 'storeListName'])->name('storeListName');
+            Route::get('/{id}/print', [SubPayGenerateNameHqController::class, 'print'])->name('print');
 
-			Route::delete('{id}/destroy', [SubPayGenerateNameHqController::class, 'destroy'])->name('destroy');
-		});
+            Route::delete('{id}/destroy', [SubPayGenerateNameHqController::class, 'destroy'])->name('destroy');
+        });
 
-		Route::group(['prefix' => 'generateallocation', 'as' => 'generateallocation.'], function() {
-			Route::get('/', [SubPayGenerateAllocationController::class, 'index'])->name('index');
-			Route::get('/{id}/show', [SubPayGenerateAllocationController::class, 'show'])->name('show');
+        Route::group(['prefix' => 'generateallocation', 'as' => 'generateallocation.'], function () {
+            Route::get('/', [SubPayGenerateAllocationController::class, 'index'])->name('index');
+            Route::get('/{id}/show', [SubPayGenerateAllocationController::class, 'show'])->name('show');
 
-			Route::get('/{id}/create', [SubPayGenerateAllocationController::class, 'create'])->name('create');
-			Route::post('/store', [SubPayGenerateAllocationController::class, 'store'])->name('store');
+            Route::get('/{id}/create', [SubPayGenerateAllocationController::class, 'create'])->name('create');
+            Route::post('/store', [SubPayGenerateAllocationController::class, 'store'])->name('store');
 
-			Route::get('/{id}/edit', [SubPayGenerateAllocationController::class, 'edit'])->name('edit');
-			Route::post('/storeListName', [SubPayGenerateAllocationController::class, 'storeListName'])->name('storeListName');
+            Route::get('/{id}/edit', [SubPayGenerateAllocationController::class, 'edit'])->name('edit');
+            Route::post('/storeListName', [SubPayGenerateAllocationController::class, 'storeListName'])->name('storeListName');
 
-			Route::delete('{id}/destroy', [SubPayGenerateAllocationController::class, 'destroy'])->name('destroy');
-			//exports
-			Route::get('/{id}/exportExcel', [SubPayGenerateAllocationController::class, 'exportExcelESHND'])->name('exportExcelESHND');
-		});
+            Route::delete('{id}/destroy', [SubPayGenerateAllocationController::class, 'destroy'])->name('destroy');
+            // exports
+            Route::get('/{id}/exportExcel', [SubPayGenerateAllocationController::class, 'exportExcelESHND'])->name('exportExcelESHND');
+        });
 
-		Route::group(['prefix' => 'paymentoutcome', 'as' => 'paymentoutcome.'], function() {
-			Route::get('/', [SubPayPaymentOutcomeController::class, 'index'])->name('index');
-			Route::get('/{id}/show', [SubPayPaymentOutcomeController::class, 'show'])->name('show');
+        Route::group(['prefix' => 'paymentoutcome', 'as' => 'paymentoutcome.'], function () {
+            Route::get('/', [SubPayPaymentOutcomeController::class, 'index'])->name('index');
+            Route::get('/{id}/show', [SubPayPaymentOutcomeController::class, 'show'])->name('show');
 
-			Route::get('/{id}/create', [SubPayPaymentOutcomeController::class, 'create'])->name('create');
-			Route::post('/store', [SubPayPaymentOutcomeController::class, 'store'])->name('store');
+            Route::get('/{id}/create', [SubPayPaymentOutcomeController::class, 'create'])->name('create');
+            Route::post('/store', [SubPayPaymentOutcomeController::class, 'store'])->name('store');
 
-			Route::get('/{id}/edit', [SubPayPaymentOutcomeController::class, 'edit'])->name('edit');
-			Route::post('/storeListName', [SubPayPaymentOutcomeController::class, 'storeListName'])->name('storeListName');
+            Route::get('/{id}/edit', [SubPayPaymentOutcomeController::class, 'edit'])->name('edit');
+            Route::post('/storeListName', [SubPayPaymentOutcomeController::class, 'storeListName'])->name('storeListName');
 
-			Route::post('/verifyListName', [SubPayPaymentOutcomeController::class, 'verifyListName'])->name('verifyListName');
-			Route::delete('{id}/destroy', [SubPayPaymentOutcomeController::class, 'destroy'])->name('destroy');
-		});
+            Route::post('/verifyListName', [SubPayPaymentOutcomeController::class, 'verifyListName'])->name('verifyListName');
+            Route::delete('{id}/destroy', [SubPayPaymentOutcomeController::class, 'destroy'])->name('destroy');
+        });
     });
 
     // Qistina 13/3 - Permohonan Lucut Hak
@@ -1614,10 +1611,10 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         });
     });
 
-    //ikin - watikah_pelantikan
+    // ikin - watikah_pelantikan
     Route::group(['prefix' => 'appointment', 'as' => 'appointment.'], function () {
 
-        //Kemasukan watikah pelantikan
+        // Kemasukan watikah pelantikan
         Route::group(['prefix' => 'search', 'as' => 'search.'], function () {
             Route::get('/', 'Systems\AppointmentController@index')->name('index');
             Route::get('/create', 'Systems\AppointmentController@create')->name('create');
@@ -1630,7 +1627,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
             Route::delete('/{id}', 'Systems\AppointmentController@destroy')->name('delete');
         });
 
-        //Kelulusan watikah pelantikan
+        // Kelulusan watikah pelantikan
         Route::group(['prefix' => 'approval', 'as' => 'approval.'], function () {
             Route::get('/', 'Systems\AppointmentApproveController@indexapprove')->name('indexapprove');
             Route::get('/create', 'Systems\AppointmentApproveController@create')->name('create');
@@ -1648,7 +1645,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
             Route::get('/{id}/letterDownloadDoc', 'Systems\AppointmentApproveController@letterDownloadDoc')->name('letterDownloadDoc');
         });
 
-        //Download watikah pelantikan
+        // Download watikah pelantikan
         Route::group(['prefix' => 'download', 'as' => 'download.'], function () {
             Route::get('/', 'Systems\AppointmentDownloadController@index')->name('index');
             Route::get('/appointments.download.pdf', 'Systems\AppointmentDownloadController@exportPdf')->name('appointments.download.export.pdf');
@@ -1656,7 +1653,6 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         });
     });
 
-    
     // FARIS ====================================================================================================
 
     Route::group(['prefix' => 'lesenBaharu', 'as' => 'lesenBaharu.'], function () {
@@ -3142,244 +3138,245 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
     Route::get('/surat/{id}', 'SuratController@show')->name('surat.show');
     Route::get('/qrcode', 'QrCodeController@index')->name('qrcode.index');
 
-	// ============================================================================================================
+    // ============================================================================================================
 
-	//Kerang
-	Route::group(['prefix' => 'application-kerang', 'as' => 'application-kerang.'], function () {
-		
-		//Permohonan Kerang 
-		Route::group(['prefix' => 'form-kerang', 'as' => 'form-kerang.'], function () {
-			Route::get('/', 'PermohonanController@index')->name('index');
-			Route::get('/create', 'PermohonanController@create')->name('create');
-			Route::post('/store', 'PermohonanController@store')->name('store'); 
-			Route::get('/getDistricts', 'PermohonanController@getDistricts')->name('getDistricts');
-			Route::get('/{id}/edit-mohon', 'PermohonanController@editMohon')->name('edit-mohon');
-			Route::put('/{id}/update', 'PermohonanController@update')->name('update');
-			Route::get('/{id}/download-keputusan', 'PermohonanController@downloadKeputusan')->name('download-keputusan');
+    // Kerang
+    Route::group(['prefix' => 'application-kerang', 'as' => 'application-kerang.'], function () {
+
+        // Permohonan Kerang
+        Route::group(['prefix' => 'form-kerang', 'as' => 'form-kerang.'], function () {
+            Route::get('/', 'PermohonanController@index')->name('index');
+            Route::get('/create', 'PermohonanController@create')->name('create');
+            Route::post('/store', 'PermohonanController@store')->name('store');
+            Route::get('/getDistricts', 'PermohonanController@getDistricts')->name('getDistricts');
+            Route::get('/{id}/edit-mohon', 'PermohonanController@editMohon')->name('edit-mohon');
+            Route::put('/{id}/update', 'PermohonanController@update')->name('update');
+            Route::get('/{id}/download-keputusan', 'PermohonanController@downloadKeputusan')->name('download-keputusan');
             Route::get('/create-guna-baki', 'PermohonanController@createGunaBaki')->name('create-guna-baki');
-			Route::post('/store-baki', 'PermohonanController@storeBakiKerang')->name('store-baki');
-				// Route::get('/{id}', 'PermohonanController@show')->name('show');
-				// Route::get('/{id}/edit', 'PermohonanController@edit')->name('edit');
-				// Route::put('/{id}', 'PermohonanController@update')->name('update');
-				// Route::delete('/{id}', 'PermohonanController@destroy')->name('destroy');
-		});
+            Route::post('/store-baki', 'PermohonanController@storeBakiKerang')->name('store-baki');
+            // Route::get('/{id}', 'PermohonanController@show')->name('show');
+            // Route::get('/{id}/edit', 'PermohonanController@edit')->name('edit');
+            // Route::put('/{id}', 'PermohonanController@update')->name('update');
+            // Route::delete('/{id}', 'PermohonanController@destroy')->name('destroy');
+        });
 
-		// Semakan Daerah (Kebun)
-		Route::group(['prefix' => 'semakan-daerah-kebun', 'as' => 'semakan-daerah-kebun.'], function () {
-			Route::get('/', 'PermohonanController@indexSemakan')->name('indexSemakan');
-			Route::get('/{id}/edit', 'PermohonanController@edit')->name('edit');
-			Route::post('/{id}/update-semakan', 'PermohonanController@updateSemakan')->name('update-semakan');
+        // Semakan Daerah (Kebun)
+        Route::group(['prefix' => 'semakan-daerah-kebun', 'as' => 'semakan-daerah-kebun.'], function () {
+            Route::get('/', 'PermohonanController@indexSemakan')->name('indexSemakan');
+            Route::get('/{id}/edit', 'PermohonanController@edit')->name('edit');
+            Route::post('/{id}/update-semakan', 'PermohonanController@updateSemakan')->name('update-semakan');
 
-		});
-		// Keputusan Daerah (Kebun)
-		Route::group(['prefix' => 'keputusan-daerah-kebun', 'as' => 'keputusan-daerah-kebun.'], function () {
-			Route::get('/', 'PermohonanController@IndexkeputusanDaerahKebun')->name('IndexkeputusanDaerahKebun');
-			Route::get('/{id}/edit-keputusan-form', 'PermohonanController@EditKeputusan')->name('edit-keputusan-form');
-			Route::post('/{id}/update-keputusan', 'PermohonanController@updateKeputusan')->name('update-keputusan');
+        });
+        // Keputusan Daerah (Kebun)
+        Route::group(['prefix' => 'keputusan-daerah-kebun', 'as' => 'keputusan-daerah-kebun.'], function () {
+            Route::get('/', 'PermohonanController@IndexkeputusanDaerahKebun')->name('IndexkeputusanDaerahKebun');
+            Route::get('/{id}/edit-keputusan-form', 'PermohonanController@EditKeputusan')->name('edit-keputusan-form');
+            Route::post('/{id}/update-keputusan', 'PermohonanController@updateKeputusan')->name('update-keputusan');
 
-		});
-		// Pengesahan Daerah (Benih)
-		Route::group(['prefix' => 'pengesahan-daerah-benih', 'as' => 'pengesahan-daerah-benih.'], function () {
-    Route::get('/', 'PermohonanController@indexpengesahanDaerahBenih')->name('indexpengesahanDaerahBenih');
-    Route::get('/{id}/edit', 'PermohonanController@editPengesahanDaerahBenih')->name('edit');
-    Route::post('/{id}/update', 'PermohonanController@updatePengesahanDaerahBenih')->name('update');
+        });
+        // Pengesahan Daerah (Benih)
+        Route::group(['prefix' => 'pengesahan-daerah-benih', 'as' => 'pengesahan-daerah-benih.'], function () {
+            Route::get('/', 'PermohonanController@indexpengesahanDaerahBenih')->name('indexpengesahanDaerahBenih');
+            Route::get('/{id}/edit', 'PermohonanController@editPengesahanDaerahBenih')->name('edit');
+            Route::post('/{id}/update', 'PermohonanController@updatePengesahanDaerahBenih')->name('update');
 
-    // Route for verifying PIN (used by AJAX)
-    Route::post('/verify-pin', 'PermohonanController@verifyPin')->name('verify-pin');
+            // Route for verifying PIN (used by AJAX)
+            Route::post('/verify-pin', 'PermohonanController@verifyPin')->name('verify-pin');
 
-    // Route for downloading Surat Butiran Pembelian PDF
-    Route::get('/{id}/pdf', 'PermohonanController@downloadSuratButiranBenih')->name('download-pdf');
-});
+            // Route for downloading Surat Butiran Pembelian PDF
+            Route::get('/{id}/pdf', 'PermohonanController@downloadSuratButiranBenih')->name('download-pdf');
+        });
 
-		// Pengesahan Daerah (Kebun)
-		Route::group(['prefix' => 'pengesahan-daerah-kebun', 'as' => 'pengesahan-daerah-kebun.'], function () {
-			Route::get('/', 'PermohonanController@indexPengesahanDaerahKebun')->name('indexPengesahanDaerahKebun');
-			Route::get('/{id}/edit', 'PermohonanController@editPengesahanDaerahKebun')->name('edit');
-			Route::post('/{id}/update', 'PermohonanController@updatePengesahanDaerahKebun')->name('update');
-			Route::post('/verify-pin', 'PermohonanController@verifyPinPengesahan')->name('verify-pin');
+        // Pengesahan Daerah (Kebun)
+        Route::group(['prefix' => 'pengesahan-daerah-kebun', 'as' => 'pengesahan-daerah-kebun.'], function () {
+            Route::get('/', 'PermohonanController@indexPengesahanDaerahKebun')->name('indexPengesahanDaerahKebun');
+            Route::get('/{id}/edit', 'PermohonanController@editPengesahanDaerahKebun')->name('edit');
+            Route::post('/{id}/update', 'PermohonanController@updatePengesahanDaerahKebun')->name('update');
+            Route::post('/verify-pin', 'PermohonanController@verifyPinPengesahan')->name('verify-pin');
 
-			// New route to download the surat PDF
-			Route::get('/{id}/download-surat', 'PermohonanController@downloadSuratPemindahan')->name('download-surat');
-		});
+            // New route to download the surat PDF
+            Route::get('/{id}/download-surat', 'PermohonanController@downloadSuratPemindahan')->name('download-surat');
+        });
 
-	});
-
-		//Modul Kuota Kerang
-
-	Route::prefix('shellquota')->name('shellquota.')->controller("ShellQuotaController")->group(function () {
-		Route::get('/form', 'form')->name('form');
-		Route::post('form', 'saveform')->name('saveform');
-		Route::get('form/{id}', 'formview')->name('formview');
-		Route::get('/', 'formlist')->name('formlist');
-	});
-
-	//Modul FA
-	Route::prefix('fa')->name('fa.')->group(function () {
-
-		//ShellQuota
-		Route::prefix('shellquota')->name('shellquota.')->controller('Fa\FaController')->group(function(){
-			Route::get('/list', 'formlist')->name('form');
-			Route::get('/formview/{id}', 'formview')->name('formview');
-			Route::post('/formview/{id}/status', 'formviewStatus')->name('formview.status');
-			Route::get('/formview/{id}/licensefile', 'downloadlicensefile')->name('formview.licensefile');
-			Route::post('/formview/{id}/savesokongan', 'savesokongan')->name('formview.savesokongan');
-			Route::get('payment', 'payment')->name('payment');
-			Route::get('payment/view/{id}', 'paymentview')->name('paymentview');
-			Route::post('payment/view/{id}/save', 'paymentsave')->name('paymentsave');
-			Route::get('history','history')->name('history');
-			Route::get('history/{id}','historyview')->name('history.view');
-		});
-
-		//Sample Area
-
-		Route::prefix('samplearea')->name('samplearea.')->controller('Fa\SampleAreaController')->group(function(){
-			Route::get('', 'list')->name('list');
-			Route::get('open/{id?}', 'open')->name('open');
-			Route::post('open', 'saveopen')->name('saveopen');
-			Route::get('view/{id}','viewopen')->name('view');
-		});
-
-		//License 
-
-		Route::prefix('license')->name('license.')->controller('Fa\LicenseController')->group(function(){
-			Route::get('list','formlist')->name('list');
-			Route::get('form/{id}', 'formview')->name('formview');
-			Route::post('form/{id}', 'savesokongan')->name('savesokongan');
-			Route::get('payment','payment')->name('payment');
-			Route::get("payment/{id}","paymentview")->name('paymentview');
-			Route::post("payment/{id}","paymentsave")->name('paymentsave');
-
-		});
-		//culture shells
-		Route::prefix('culture')->name('culture.')->controller("Fa\CulturedShellsController")->group(function(){
-			Route::get('list','formlist')->name('formlist');
-			Route::get('formview/{id}','formview')->name('formview');
-			Route::post('/formview/{id}/status', 'formviewStatus')->name('formview.status');
-			Route::post('/formview/{id}/savesokongan', 'savesokongan')->name('formview.savesokongan');
-			Route::get('/formview/{id}/licensefile', 'downloadlicensefile')->name('formview.licensefile');
-
-			Route::get('payment', 'payment')->name('payment');
-			Route::get('payment/view/{id}', 'paymentview')->name('paymentview');
-			Route::post('payment/view/{id}/save', 'paymentsave')->name('paymentsave');
-		});
-
-	});
-	// END MODUL FA
-
-	//Modul KDP
-
-	Route::prefix('kdp')->name('kdp.')->group(function () {
-
-    Route::prefix('shellquota')->name('shellquota.')->controller(KdpController::class)->group(function(){
-        Route::get('/list', 'formlist')->name('form');
-        Route::get('/formview/{id}', 'formview')->name('formview');
-        Route::post('/formview/{id}/savetindakan', 'savetindakan')->name('formview.savetindakan');
-        Route::get('/payment', 'payment')->name('payment');
-        Route::get('payment/view/{id}', 'paymentview')->name('paymentview');
-        Route::post('payment/view/{id}/check', 'checkpayment')->name('checkpayment');
-        Route::get('print','print')->name('print');
-        Route::post('checkpin','checkpin')->name('checkpin');
-        Route::post('ssd/save','savessd')->name('ssd.save');
-        Route::get('history','history')->name('history');
-        Route::get('history/{id}','historyview')->name('history.view');
-        Route::get('print/card','printcard')->name('print.card');
     });
 
-    Route::prefix('samplearea')->name('samplearea.')->controller(SampleAreaController::class)->group(function(){
-        Route::get('list','formlist')->name('list');
-        Route::get('view/{id}','formview')->name('formview');
-        Route::post('view/savetindakan/{id}','savetindakan')->name('formview.savetindakan');
-        Route::get('print/notice','listnotice')->name('print.notice.list');
-        Route::post('notice/save/{sample_area_id}','savenotice')->name('savenotice');
-        Route::post("notice/delete/{sample_area_id}",'deletenotice')->name('deletenotice');
-        Route::post('notice/info/save/','savenoticeinfo')->name('savenoticeinfo');
-        Route::get('print/notice/{id}','viewnotice')->name('print.notice.view');
-        Route::get('print/notice/{id}/file','filenotice')->name('print.notice.file');
-    });
+    // Modul Kuota Kerang
 
-    Route::prefix('license')->name('license.')->controller(LicenseController::class)->group(function(){
-        Route::get('list','formlist')->name('list');
+    Route::prefix('shellquota')->name('shellquota.')->controller('ShellQuotaController')->group(function () {
+        Route::get('/form', 'form')->name('form');
+        Route::post('form', 'saveform')->name('saveform');
         Route::get('form/{id}', 'formview')->name('formview');
-        Route::post('form/{id}', 'savesokongan')->name('savesokongan');
-        Route::get('payment','payment')->name('payment');
-        Route::get('payment/{id}','paymentview')->name('paymentview');
-        Route::post('payment/{id}','paymentsave')->name('paymentsave');
-        Route::get('print','print')->name('print');
-        Route::post('print/check/pin','checkpin')->name('checkpin');
-        Route::post('print/save','saveprint')->name('saveprint');
-        Route::get('print/card','printcard')->name('print.card');
+        Route::get('/', 'formlist')->name('formlist');
     });
 
-    Route::prefix('culture')->name('culture.')->controller(CulturedShellsController::class)->group(function(){
-        Route::get('/list', 'formlist')->name('formlist');
-        Route::get('/formview/{id}', 'formview')->name('formview');
-        Route::post('/formview/{id}/savetindakan', 'savetindakan')->name('formview.savetindakan');
+    // Modul FA
+    Route::prefix('fa')->name('fa.')->group(function () {
 
-        Route::get('/payment', 'payment')->name('payment');
-        Route::get('payment/view/{id}', 'paymentview')->name('paymentview');
-        Route::post('payment/view/{id}/check', 'checkpayment')->name('checkpayment');
+        // ShellQuota
+        Route::prefix('shellquota')->name('shellquota.')->controller('Fa\FaController')->group(function () {
+            Route::get('/list', 'formlist')->name('form');
+            Route::get('/formview/{id}', 'formview')->name('formview');
+            Route::post('/formview/{id}/status', 'formviewStatus')->name('formview.status');
+            Route::get('/formview/{id}/licensefile', 'downloadlicensefile')->name('formview.licensefile');
+            Route::post('/formview/{id}/savesokongan', 'savesokongan')->name('formview.savesokongan');
+            Route::get('payment', 'payment')->name('payment');
+            Route::get('payment/view/{id}', 'paymentview')->name('paymentview');
+            Route::post('payment/view/{id}/save', 'paymentsave')->name('paymentsave');
+            Route::get('history', 'history')->name('history');
+            Route::get('history/{id}', 'historyview')->name('history.view');
+        });
 
-        Route::get('print','print')->name('print');
-        Route::post('checkpin','checkpin')->name('checkpin');
-        Route::post('ssd/save','savessd')->name('ssd.save');
-        Route::get('print/card','printcard')->name('print.card');
+        // Sample Area
+
+        Route::prefix('samplearea')->name('samplearea.')->controller('Fa\SampleAreaController')->group(function () {
+            Route::get('', 'list')->name('list');
+            Route::get('open/{id?}', 'open')->name('open');
+            Route::post('open', 'saveopen')->name('saveopen');
+            Route::get('view/{id}', 'viewopen')->name('view');
+        });
+
+        // License
+
+        Route::prefix('license')->name('license.')->controller('Fa\LicenseController')->group(function () {
+            Route::get('list', 'formlist')->name('list');
+            Route::get('form/{id}', 'formview')->name('formview');
+            Route::post('form/{id}', 'savesokongan')->name('savesokongan');
+            Route::get('payment', 'payment')->name('payment');
+            Route::get('payment/{id}', 'paymentview')->name('paymentview');
+            Route::post('payment/{id}', 'paymentsave')->name('paymentsave');
+
+        });
+        // culture shells
+        Route::prefix('culture')->name('culture.')->controller("Fa\CulturedShellsController")->group(function () {
+            Route::get('list', 'formlist')->name('formlist');
+            Route::get('formview/{id}', 'formview')->name('formview');
+            Route::post('/formview/{id}/status', 'formviewStatus')->name('formview.status');
+            Route::post('/formview/{id}/savesokongan', 'savesokongan')->name('formview.savesokongan');
+            Route::get('/formview/{id}/licensefile', 'downloadlicensefile')->name('formview.licensefile');
+
+            Route::get('payment', 'payment')->name('payment');
+            Route::get('payment/view/{id}', 'paymentview')->name('paymentview');
+            Route::post('payment/view/{id}/save', 'paymentsave')->name('paymentsave');
+        });
+
+    });
+    // END MODUL FA
+
+    // Modul KDP
+
+    Route::prefix('kdp')->name('kdp.')->group(function () {
+
+        Route::prefix('shellquota')->name('shellquota.')->controller(KdpController::class)->group(function () {
+            Route::get('/list', 'formlist')->name('form');
+            Route::get('/formview/{id}', 'formview')->name('formview');
+            Route::post('/formview/{id}/savetindakan', 'savetindakan')->name('formview.savetindakan');
+            Route::get('/payment', 'payment')->name('payment');
+            Route::get('payment/view/{id}', 'paymentview')->name('paymentview');
+            Route::post('payment/view/{id}/check', 'checkpayment')->name('checkpayment');
+            Route::get('print', 'print')->name('print');
+            Route::post('checkpin', 'checkpin')->name('checkpin');
+            Route::post('ssd/save', 'savessd')->name('ssd.save');
+            Route::get('history', 'history')->name('history');
+            Route::get('history/{id}', 'historyview')->name('history.view');
+            Route::get('print/card', 'printcard')->name('print.card');
+        });
+
+        Route::prefix('samplearea')->name('samplearea.')->controller(SampleAreaController::class)->group(function () {
+            Route::get('list', 'formlist')->name('list');
+            Route::get('view/{id}', 'formview')->name('formview');
+            Route::post('view/savetindakan/{id}', 'savetindakan')->name('formview.savetindakan');
+            Route::get('print/notice', 'listnotice')->name('print.notice.list');
+            Route::post('notice/save/{sample_area_id}', 'savenotice')->name('savenotice');
+            Route::post('notice/delete/{sample_area_id}', 'deletenotice')->name('deletenotice');
+            Route::post('notice/info/save/', 'savenoticeinfo')->name('savenoticeinfo');
+            Route::get('print/notice/{id}', 'viewnotice')->name('print.notice.view');
+            Route::get('print/notice/{id}/file', 'filenotice')->name('print.notice.file');
+        });
+
+        Route::prefix('license')->name('license.')->controller(LicenseController::class)->group(function () {
+            Route::get('list', 'formlist')->name('list');
+            Route::get('form/{id}', 'formview')->name('formview');
+            Route::post('form/{id}', 'savesokongan')->name('savesokongan');
+            Route::get('payment', 'payment')->name('payment');
+            Route::get('payment/{id}', 'paymentview')->name('paymentview');
+            Route::post('payment/{id}', 'paymentsave')->name('paymentsave');
+            Route::get('print', 'print')->name('print');
+            Route::post('print/check/pin', 'checkpin')->name('checkpin');
+            Route::post('print/save', 'saveprint')->name('saveprint');
+            Route::get('print/card', 'printcard')->name('print.card');
+        });
+
+        Route::prefix('culture')->name('culture.')->controller(CulturedShellsController::class)->group(function () {
+            Route::get('/list', 'formlist')->name('formlist');
+            Route::get('/formview/{id}', 'formview')->name('formview');
+            Route::post('/formview/{id}/savetindakan', 'savetindakan')->name('formview.savetindakan');
+
+            Route::get('/payment', 'payment')->name('payment');
+            Route::get('payment/view/{id}', 'paymentview')->name('paymentview');
+            Route::post('payment/view/{id}/check', 'checkpayment')->name('checkpayment');
+
+            Route::get('print', 'print')->name('print');
+            Route::post('checkpin', 'checkpin')->name('checkpin');
+            Route::post('ssd/save', 'savessd')->name('ssd.save');
+            Route::get('print/card', 'printcard')->name('print.card');
+        });
+
+    });
+    // END MODUL KDP
+
+    // MODUL KCSPT
+
+    Route::prefix('kcspt')->name('kcspt.')->group(function () {
+
+        // Sample AREA
+        Route::prefix('samplearea')->name('samplearea.')->controller("Kcspt\SampleAreaController")->group(function () {
+            Route::get('', 'index')->name('index');
+            Route::get('/{id}', 'view')->name('view');
+            Route::post('/{id}', 'save')->name('save');
+        });
     });
 
-});
-	//END MODUL KDP
+    // END MODUL KCSPT
 
-	//MODUL KCSPT
+    // MODUL PPN
 
-	Route::prefix('kcspt')->name('kcspt.')->group(function(){
+    Route::prefix('ppn')->name('ppn.')->group(function () {
 
-		//Sample AREA
-		Route::prefix('samplearea')->name('samplearea.')->controller("Kcspt\SampleAreaController")->group(function(){
-			Route::get('','index')->name('index');
-			Route::get('/{id}','view')->name('view');
-			Route::post('/{id}','save')->name('save');
-		});
-	});
+        // Sample AREA
+        Route::prefix('samplearea')->name('samplearea.')->controller("Ppn\SampleAreaController")->group(function () {
+            Route::get('', 'index')->name('index');
+            Route::get('/{id}', 'view')->name('view');
+            Route::post('/{id}', 'save')->name('save');
+        });
+    });
 
-	//END MODUL KCSPT
+    // END MODUL PPN
 
-	//MODUL PPN
+    // MODUL PERMOHONAN LESEN Semulajadi
 
-	Route::prefix('ppn')->name('ppn.')->group(function(){
+    Route::prefix('license')->name('license.')->controller('LicenseController')->group(function () {
+        Route::get('list', 'formlist')->name('formlist');
+        Route::get('form/{sampleareaid}/{id?}', 'formview')->name('formview');
+        Route::post('form', 'formsave')->name('formsave');
+    });
 
-		//Sample AREA
-		Route::prefix('samplearea')->name('samplearea.')->controller("Ppn\SampleAreaController")->group(function(){
-			Route::get('','index')->name('index');
-			Route::get('/{id}','view')->name('view');
-			Route::post('/{id}','save')->name('save');
-		});
-	});
+    // END MODUL PERMOHONAN LESEN SEMULA JADI
 
-	//END MODUL PPN
+    // MODUL PERMOHONAN LESEN KULTUR
 
-	//MODUL PERMOHONAN LESEN Semulajadi
+    Route::prefix('culture')->name('culture.')->controller('CulturedController')->group(function () {
+        route::get('license', 'formlist')->name('formlist');
+        Route::post('save', 'saveform')->name('saveform');
+        route::get('license/create', 'form')->name('form');
+        route::get('license/{id}', 'formview')->name('formview');
+    });
 
-	Route::prefix('license')->name('license.')->controller('LicenseController')->group(function(){
-		Route::get('list','formlist')->name('formlist');
-		Route::get('form/{sampleareaid}/{id?}','formview')->name('formview');
-		Route::post('form','formsave')->name('formsave');
-	});
+    // ============================================================================================================
 
-	//END MODUL PERMOHONAN LESEN SEMULA JADI
-
-	//MODUL PERMOHONAN LESEN KULTUR
-
-	Route::prefix('culture')->name('culture.')->controller("CulturedController")->group(function(){
-		route::get('license','formlist')->name('formlist');
-		Route::post('save','saveform')->name('saveform');
-		route::get('license/create', 'form')->name('form');
-		route::get('license/{id}','formview' )->name('formview');
-	});
-
-// ============================================================================================================
-
-    //Get Entity By Level
+    // Get Entity By Level
     Route::get('/entities/{level}', function ($level) {
         $entities = Helper::getEntitiesByLevel($level);
+
         return response()->json($entities);
     })->name('getEntitiesByLevel');
 
@@ -3575,8 +3572,9 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 
     });
     //azim
- 
-    //Modul PPTPU - AZRUL
+
+    // Azrul------------------------------------------------------------------------------------------------------------
+    //Modul PPTPU
     Route::prefix('pptpu')->name('pptpu.')->controller("PptpuController")->group(function () {
         Route::get('/borang', 'pptpu')->name('form');
         Route::match(['get', 'post'], '/senarai', 'pptpu_list')->name('list');
@@ -3588,6 +3586,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         Route::post('/deleteform', 'destroy')->name('deleteform');
         Route::post('/updateformpptpu', 'update')->name('updateformpptpu');
         Route::get('/surat-keputusan/{id}', 'suratKeputusan')->name('suratKeputusan');
+
         // Route::post('/rayuan', 'rayuan_submit')->name('rayuan');
         Route::get('/atf-cetak', 'atf')->name('atf');
         Route::get('/atf', 'senaraiKelulusanAtf')->name('senaraiKelulusanAtf');
@@ -3599,7 +3598,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         //sample
         Route::get('/sample-form', 'form_sample')->name('form_sample');
 
-        //pegawai semakan
+        // pegawai semakan
         Route::get('/senarai_semak_permohonan', 'fadList')->name('fad_list');
         Route::get('/serahan_ssd_lama', 'ssdLama')->name('ssd_lama');
         Route::post('/semakan/submit', 'review_submit')->name('reviewSubmit');
@@ -3626,410 +3625,575 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
     // Azrul------------------------------------------------------------------------------------------------------------
 
 
+    });
+
+    // Zaf------------------------------------------------------------------------------------------------------------
+
+    // PP-LVP-01-A
+    Route::group(['prefix' => 'vessel-license-termination', 'as' => 'vessel-license-termination.'], function () {
+        Route::get('/', [VesselLicenseTerminationController::class, 'index'])->name('index');
+        Route::get('/index', [VesselLicenseTerminationController::class, 'index'])->name('index-alias');
+        Route::get('/create', [VesselLicenseTerminationController::class, 'create'])->name('create');
+        Route::post('/', [VesselLicenseTerminationController::class, 'store'])->name('store');
+        Route::get('/{id}', [VesselLicenseTerminationController::class, 'show'])->name('show');
+        Route::get('/{id}/review', [VesselLicenseTerminationController::class, 'reviewForm'])->name('review.form');
+        Route::post('/{id}/review', [VesselLicenseTerminationController::class, 'reviewSubmit'])->name('review.submit');
+    });
+
+    // PP-LVP-01-B
+    Route::group(['prefix' => 'vessel-license-cancellation', 'as' => 'vessel-license-cancellation.'], function () {
+        Route::get('/', [VesselLicenseCancellationController::class, 'index'])->name('index');
+        Route::get('/index', [VesselLicenseCancellationController::class, 'index'])->name('index-alias');
+        Route::get('/search', [VesselLicenseCancellationController::class, 'search'])->name('search');
+        Route::get('/select-type', [VesselLicenseCancellationController::class, 'selectCancellationType'])->name('select-type');
+        Route::post('/select-type', [VesselLicenseCancellationController::class, 'storeCancellationType'])->name('select-type.store');
+        Route::get('/upload-lucut-hak', [VesselLicenseCancellationController::class, 'uploadLucutHak'])->name('upload-lucut-hak');
+        Route::get('/upload-arahan-pembatalan', [VesselLicenseCancellationController::class, 'uploadArahanPembatalan'])->name('upload-arahan-pembatalan');
+        Route::get('/upload-arahan-gantung', [VesselLicenseCancellationController::class, 'uploadArahanGantung'])->name('upload-arahan-gantung');
+        Route::get('/upload-documents', [VesselLicenseCancellationController::class, 'uploadDocuments'])->name('upload-documents');
+        Route::post('/upload-documents', [VesselLicenseCancellationController::class, 'uploadDocuments'])->name('upload-documents.store');
+        Route::get('/{id}/maklumat-lesen-lama', [VesselLicenseCancellationController::class, 'maklumatLesenLama'])->name('maklumat-lesen-lama');
+        Route::post('/{id}/maklumat-lesen-lama', [VesselLicenseCancellationController::class, 'storeMaklumatLesenLama'])->name('maklumat-lesen-lama.store');
+        Route::get('/{id}/support-review-semakan', [VesselLicenseCancellationController::class, 'supportReviewSemakan'])->name('support-review-semakan');
+        Route::post('/{id}/support-review-semakan', [VesselLicenseCancellationController::class, 'supportReviewSemakan'])->name('support-review-semakan');
+        Route::get('/{id}/final-decision', [VesselLicenseCancellationController::class, 'finalDecision'])->name('final-decision');
+        Route::post('/{id}/final-decision', [VesselLicenseCancellationController::class, 'finalDecision'])->name('final-decision');
+        Route::get('/{cancellationId}/document/{documentId}/preview', [VesselLicenseCancellationController::class, 'previewDocument'])->name('preview.document');
+        Route::get('/{cancellationId}/document/{documentId}/download', [VesselLicenseCancellationController::class, 'downloadDocument'])->name('download.document');
+        Route::delete('/document/{id}', [VesselLicenseCancellationController::class, 'deleteDraftDocument'])->name('document.delete');
+        Route::get('/{id}/print-status', [VesselLicenseCancellationController::class, 'printStatus'])->name('print-status');
+    });
+
+    // PP-LVP-01-C
+    Route::group(['prefix' => 'vessel-license-reactivation', 'as' => 'vessel-license-reactivation.'], function () {
+        Route::get('/', [VesselLicenseReactivationController::class, 'index'])->name('index');
+        Route::get('/index', [VesselLicenseReactivationController::class, 'index'])->name('index-alias');
+        Route::get('/search', [VesselLicenseReactivationController::class, 'search'])->name('search');
+        Route::get('/upload-documents', [VesselLicenseReactivationController::class, 'uploadDocuments'])->name('upload-documents');
+        Route::post('/upload-documents', [VesselLicenseReactivationController::class, 'uploadDocuments'])->name('upload-documents.store');
+        Route::get('/{id}/review', [VesselLicenseReactivationController::class, 'reviewForm'])->name('review');
+        Route::post('/{id}/review', [VesselLicenseReactivationController::class, 'reviewForm'])->name('review.store');
+        Route::get('/{id}/verify', [VesselLicenseReactivationController::class, 'verifyForm'])->name('verify');
+        Route::post('/{id}/verify', [VesselLicenseReactivationController::class, 'verifyForm'])->name('verify.store');
+        Route::get('/{id}/download/{type}', [VesselLicenseReactivationController::class, 'downloadPdf'])->name('download.pdf')->where('type', 'surat_kpp|surat_tarik');
+        Route::get('/{reactivationId}/document/{documentId}/download', [VesselLicenseReactivationController::class, 'downloadDocument'])->name('download.document');
+        Route::get('/{reactivationId}/document/{documentId}/preview', [VesselLicenseReactivationController::class, 'previewDocument'])->name('preview.document');
+        Route::delete('/document/{id}', [VesselLicenseReactivationController::class, 'deleteDraftDocument'])->name('document.delete');
+        Route::get('/{id}/print-status', [VesselLicenseReactivationController::class, 'printStatus'])->name('print-status');
+    });
+
+    // PP-LVP-02
+    Route::group(['prefix' => 'licenseReplacement', 'as' => 'licenseReplacement.'], function () {
+        Route::get('/', 'LicenseReplaceController@index')->name('index');
+        Route::get('/fad-semakan-dokumen', 'LicenseReplaceController@fadSemakanDokumen')->name('fadSemakanDokumen');
+        Route::get('/fad-laporan-lpi', 'LicenseReplaceController@fadLaporanLPI')->name('fadLaporanLPI');
+        Route::get('/kdp-tarikh-lpi', 'LicenseReplaceController@kdpTarikhLPI')->name('kdpTarikhLPI');
+        Route::get('/kdp-semakan', 'LicenseReplaceController@kdpSemakan')->name('kdpSemakan');
+        Route::get('/kdp-keputusan', 'LicenseReplaceController@kdpKeputusan')->name('kdpKeputusan');
+        Route::get('/kdp-maklumat-ssd', 'LicenseReplaceController@kdpMaklumatSSD')->name('kdpMaklumatSSD');
+        Route::get('/kdp-semakan-pembayaran', 'LicenseReplaceController@kdpSemakanPembayaran')->name('kdpSemakanPembayaran');
+        Route::get('/kdp-cetak-lesen', 'LicenseReplaceController@kdpCetakLesen')->name('kdpCetakLesen');
+        Route::get('/ppw-semakan', 'LicenseReplaceController@ppwSemakan')->name('ppwSemakan');
+        Route::get('/fan-semakan', 'LicenseReplaceController@fanSemakan')->name('fanSemakan');
+        Route::get('/kcspt-semakan', 'LicenseReplaceController@kcsptSemakan')->name('kcsptSemakan');
+        Route::get('/ppn-sokongan', 'LicenseReplaceController@ppnSokongan')->name('ppnSokongan');
+        Route::get('/ppn-keputusan', 'LicenseReplaceController@ppnKeputusan')->name('ppnKeputusan');
+        Route::get('/jpls-sokongan', 'LicenseReplaceController@jplsSokongan')->name('jplsSokongan');
+        Route::get('/jpls-keputusan', 'LicenseReplaceController@jplsKeputusan')->name('jplsKeputusan');
+        Route::get('/ppl-semakan', 'LicenseReplaceController@pplSemakan')->name('pplSemakan');
+        Route::get('/kcl-semakan', 'LicenseReplaceController@kclSemakan')->name('kclSemakan');
+        Route::get('/kcl-laporan-lpi', 'LicenseReplaceController@kclLaporanLPI')->name('kclLaporanLPI');
+        Route::get('/pkej-tarikh-lpi', 'LicenseReplaceController@pkejTarikhLPI')->name('pkejTarikhLPI');
+        Route::get('/pkej-laporan-lpi', 'LicenseReplaceController@pkejLaporanLPI')->name('pkejLaporanLPI');
+        Route::get('/pkspt-semakan', 'LicenseReplaceController@pksptSemakan')->name('pksptSemakan');
+        Route::get('/rayuan-senarai', 'LicenseReplaceController@rayuanIndex')->name('rayuanIndex');
+        Route::get('/pembayaran-senarai', 'LicenseReplaceController@pembayaranIndex')->name('pembayaranIndex');
+        Route::get('/gantiLesen', 'LicenseReplaceController@create')->name('gantiLesen');
+        Route::post('/mohon', 'LicenseReplaceController@store')->name('mohon');
+        Route::get('/{id}', 'LicenseReplaceController@show')->name('show');
+        Route::get('/hilang/{id}', 'LicenseReplaceController@editHilang')->name('hilang');
+        Route::get('/rosak/{id}', 'LicenseReplaceController@editRosak')->name('rosak');
+        Route::put('/{id}', 'LicenseReplaceController@update')->name('update');
+        Route::delete('/deleteDocument/{id}', 'LicenseReplaceController@deleteDocument')->name('deleteDocument');
+        Route::get('/semakan/{id}', 'LicenseReplaceController@semakan')->name('semakan');
+        Route::post('/hantarSemakan/{id}', 'LicenseReplaceController@hantarSemakan')->name('hantarSemakan');
+        Route::get('/tarikhLPI/{id}', 'LicenseReplaceController@tarikhLPI')->name('tarikhLPI');
+        Route::post('/hantarTarikhLPI/{id}', 'LicenseReplaceController@hantarTarikhLPI')->name('hantarTarikhLPI');
+        Route::get('/laporanLPI/{id}', 'LicenseReplaceController@laporanLPI')->name('laporanLPI');
+        Route::get('/semaklaporanLPI/{id}', 'LicenseReplaceController@semaklaporanLPI')->name('semaklaporanLPI');
+        Route::post('/hantarMaklumatPemilik/{id}', 'LicenseReplaceController@hantarMaklumatPemilik')->name('hantarMaklumatPemilik');
+        Route::post('/hantarMaklumatVesel/{id}', 'LicenseReplaceController@hantarMaklumatVesel')->name('hantarMaklumatVesel');
+        Route::post('/hantarMaklumatEnjin/{id}', 'LicenseReplaceController@hantarMaklumatEnjin')->name('hantarMaklumatEnjin');
+        Route::post('/hantarPeralatan/{id}', 'LicenseReplaceController@hantarPeralatan')->name('hantarPeralatan');
+        Route::post('/hantarButiranPemeriksaan/{id}', 'LicenseReplaceController@hantarButiranPemeriksaan')->name('hantarButiranPemeriksaan');
+        Route::post('/hantarGambarPemeriksaan/{id}', 'LicenseReplaceController@hantarGambarPemeriksaan')->name('hantarGambarPemeriksaan');
+        Route::get('/lesenLama/{id}', 'LicenseReplaceController@lesenLama')->name('lesenLama');
+        Route::post('/hantarNoSsd/{id}', 'LicenseReplaceController@hantarNoSsd')->name('hantarNoSsd');
+        Route::get('/butiranPembayaran/{id}', 'LicenseReplaceController@butiranBayaran')->name('butiranBayaran');
+        Route::get('/lihatButiranPembayaran/{id}', 'LicenseReplaceController@lihatButiranBayaran')->name('lihatButiranBayaran');
+        Route::post('/hantarButiranBayaran/{id}', 'LicenseReplaceController@hantarButiranBayaran')->name('hantarButiranBayaran');
+        Route::get('/semakanPembayaran/{id}', 'LicenseReplaceController@semakBayaran')->name('semakBayaran');
+        Route::get('/ambilDokumenBayaran/{id}', 'LicenseReplaceController@ambilDokumenBayaran')->name('ambilDokumenBayaran');
+        Route::get('/ambilDokumen/{id}', 'LicenseReplaceController@ambilDokumen')->name('ambilDokumen');
+        Route::post('/hantarSemakanBayaran/{id}', 'LicenseReplaceController@hantarSemakanBayaran')->name('hantarSemakanBayaran');
+        Route::get('/cetakLesen/{id}', 'LicenseReplaceController@cetakLesen')->name('cetakLesen');
+        Route::post('/hantarCetakLesen/{id}', 'LicenseReplaceController@hantarCetakLesen')->name('hantarCetakLesen');
+        Route::get('/rayuan/{id}', 'LicenseReplaceController@rayuan')->name('rayuan');
+        Route::post('/hantarRayuan/{id}', 'LicenseReplaceController@hantarRayuan')->name('hantarRayuan');
+        Route::get('/lihatRayuan/{id}', 'LicenseReplaceController@lihatRayuan')->name('lihatRayuan');
+        Route::get('/semakRayuan/{id}', 'LicenseReplaceController@semakRayuan')->name('semakRayuan');
+        Route::post('/hantarSemakanRayuan/{id}', 'LicenseReplaceController@hantarSemakanRayuan')->name('hantarSemakanRayuan');
+        Route::get('/kejuruteraan/{id}', 'LicenseReplaceController@kejuruteraan')->name('kejuruteraan');
+        Route::post('/hantarKejuruteraan/{id}', 'LicenseReplaceController@hantarKejuruteraan')->name('hantarKejuruteraan');
+        Route::get('/lihatKejuruteraan/{id}', 'LicenseReplaceController@lihatKejuruteraan')->name('lihatKejuruteraan');
+        Route::get('/cetakKeputusan/{id}', 'LicenseReplaceController@cetakKeputusan')->name('cetakKeputusan');
+        Route::get('/janaLesen/{id}', 'LicenseReplaceController@janaLesen')->name('janaLesen');
+    });
+
+    // PP-LVP-03
+    Route::group(['prefix' => 'vessel', 'as' => 'vessel.'], function () {
+        Route::get('/vessel-change-request', 'VesselNoChangeController@vesselChangeRequest')->name('vessel-change-request');
+        Route::get('/vessel-change-request/create', 'VesselNoChangeController@createVesselChangeRequest')->name('vessel-change-request.create');
+        Route::post('/vessel-change-request/create', 'VesselNoChangeController@storeVesselChangeRequest')->name('vessel-change-request.store');
+        Route::get('/vessel-change-request/{id}/view', 'VesselNoChangeController@viewVesselChangeRequest')->name('vessel-change-request.view');
+        Route::post('/vessel-change-request/{id}/upload-document', 'VesselNoChangeController@uploadVesselChangeDocument')->name('vessel-change-request.upload-document');
+        Route::delete('/vessel-change-request/{id}/support-docs/{index}', 'VesselNoChangeController@deleteSupportDocument')->name('vessel-change-request.delete-document');
+        Route::post('/vessel-change-request/{id}/resubmit', 'VesselNoChangeController@resubmit')->name('vessel-change-request.resubmit');
+        Route::post('/vessel-change-request/{id}/set-tarikh-lpi', 'VesselNoChangeController@setTarikhLpi')->name('vessel-change-request.settarikhlpi');
+        Route::post('/vessel-change-request/{id}/sahkan-tarikh-lpi', 'VesselNoChangeController@sahkanTarikhLpi')->name('vessel-change-request.sahkantarikhlpi');
+        Route::post('/vessel-change-request/{id}/updatetindakan', 'VesselNoChangeController@updatetindakan')->name('vessel-change-request.updatetindakan');
+        Route::delete('/vessel-change-request/{id}/reject-document', 'VesselNoChangeController@rejectDocument')->name('vessel-change-request.reject-document');
+        Route::put('/vessel-change-request/{id}/toggle-verification', 'VesselNoChangeController@toggleVerification')->name('vessel-change-request.toggle-verification');
+        Route::put('/vessel-change-request/{id}/updatetarikhpemeriksaan', 'VesselNoChangeController@updatetarikhpemeriksaan')->name('vessel-change-request.updatetarikhpemeriksaan');
+        Route::put('/vessel-change-request/{id}/updatessdlama', 'VesselNoChangeController@updatessdlama')->name('vessel-change-request.updatessdlama');
+        Route::post('/vessel-change-request/{id}/updateresit', 'VesselNoChangeController@updateResit')->name('vessel-change-request.updateresit');
+        Route::post('/vessel-change-request/{id}/updatepengesahanbayaran', 'VesselNoChangeController@updatePengesahanBayaran')->name('vessel-change-request.updatepengesahanbayaran');
+
+        // Permohonan Pelupusan Vesel - PP-LVP-08
+        Route::get('/vessel-discard-request', 'VesselDiscardController@vesselDiscardRequest')->name('vessel-discard-request');
+        Route::get('/vessel-discard-request/create', 'VesselDiscardController@createVesselDiscardRequest')->name('vessel-discard-request.create');
+        Route::post('/vessel-discard-request/create', 'VesselDiscardController@storeVesselDiscardRequest')->name('vessel-discard-request.store');
+        Route::get('/vessel-discard-request/{id}/view', 'VesselDiscardController@viewVesselDiscardRequest')->name('vessel-discard-request.view');
+        Route::post('/vessel-discard-request/{id}/updatetindakan', 'VesselDiscardController@updatetindakan')->name('vessel-discard-request.updatetindakan');
+
+        // Predefined vessels management (non-Pemohon roles)
+        Route::group(['prefix' => 'predefined-vessels', 'as' => 'predefined-vessels.'], function () {
+            Route::get('/', 'PredefinedVesselController@index')->name('index');
+            Route::get('/create', 'PredefinedVesselController@create')->name('create');
+            Route::post('/', 'PredefinedVesselController@store')->name('store');
+            Route::put('/{id}/deactivate', 'PredefinedVesselController@deactivate')->name('deactivate');
+            Route::delete('/{id}', 'PredefinedVesselController@destroy')->name('destroy');
         });
 
-         // Zaf------------------------------------------------------------------------------------------------------------
+        // LPI Report routes
+        Route::post('/vessel-lpi-report/{vesselChangeApp}', [App\Http\Controllers\VesselLpiReportController::class, 'store'])->name('vessel-lpi-report.store');
+        Route::post('/vessel-discard-lpi-report/{vesselDiscard}', [App\Http\Controllers\VesselLpiReportController::class, 'storeForDiscard'])->name('vessel-lpi-report.store.discard');
+        Route::put('/vessel-lpi-report/{vesselLpiReport}', [App\Http\Controllers\VesselLpiReportController::class, 'update'])->name('vessel-lpi-report.update');
+    });
+    // Zaf------------------------------------------------------------------------------------------------------------
 
-        // PP-LVP-01-A
-        Route::group(['prefix' => 'vessel-license-termination', 'as' => 'vessel-license-termination.'], function () {
-            Route::get('/', [VesselLicenseTerminationController::class, 'index'])->name('index');
-            Route::get('/index', [VesselLicenseTerminationController::class, 'index'])->name('index-alias');
-            Route::get('/create', [VesselLicenseTerminationController::class, 'create'])->name('create');
-            Route::post('/', [VesselLicenseTerminationController::class, 'store'])->name('store');
-            Route::get('/{id}', [VesselLicenseTerminationController::class, 'show'])->name('show');
-            Route::get('/{id}/review', [VesselLicenseTerminationController::class, 'reviewForm'])->name('review.form');
-            Route::post('/{id}/review', [VesselLicenseTerminationController::class, 'reviewSubmit'])->name('review.submit');
+    // Rais ------------------------------------------------------------------------------------------------------------
+
+    Route::group(['prefix' => 'mppi-vessel-application-veselzonab', 'as' => 'mppi-vessel-application-veselzonab.'], function () {
+
+        //
+        Route::group(['prefix' => 'form', 'as' => 'form.'], function () {
+            Route::get('/', 'VeselZonAB\BDN\pemohon\permohonanController@index')->name('index');
+            Route::get('/create', 'VeselZonAB\BDN\pemohon\permohonanController@create')->name('create');
+            Route::post('/submit', 'VeselZonAB\BDN\pemohon\permohonanController@store')->name('submit');
         });
 
-        // PP-LVP-01-B
-        Route::group(['prefix' => 'vessel-license-cancellation', 'as' => 'vessel-license-cancellation.'], function () {
-            Route::get('/', [VesselLicenseCancellationController::class, 'index'])->name('index');
-            Route::get('/index', [VesselLicenseCancellationController::class, 'index'])->name('index-alias');
-            Route::get('/search', [VesselLicenseCancellationController::class, 'search'])->name('search');
-            Route::get('/select-type', [VesselLicenseCancellationController::class, 'selectCancellationType'])->name('select-type');
-            Route::post('/select-type', [VesselLicenseCancellationController::class, 'storeCancellationType'])->name('select-type.store');
-            Route::get('/upload-lucut-hak', [VesselLicenseCancellationController::class, 'uploadLucutHak'])->name('upload-lucut-hak');
-            Route::get('/upload-arahan-pembatalan', [VesselLicenseCancellationController::class, 'uploadArahanPembatalan'])->name('upload-arahan-pembatalan');
-            Route::get('/upload-arahan-gantung', [VesselLicenseCancellationController::class, 'uploadArahanGantung'])->name('upload-arahan-gantung');
-            Route::get('/upload-documents', [VesselLicenseCancellationController::class, 'uploadDocuments'])->name('upload-documents');
-            Route::post('/upload-documents', [VesselLicenseCancellationController::class, 'uploadDocuments'])->name('upload-documents.store');
-            Route::get('/{id}/maklumat-lesen-lama', [VesselLicenseCancellationController::class, 'maklumatLesenLama'])->name('maklumat-lesen-lama');
-            Route::post('/{id}/maklumat-lesen-lama', [VesselLicenseCancellationController::class, 'storeMaklumatLesenLama'])->name('maklumat-lesen-lama.store');
-            Route::get('/{id}/support-review-semakan', [VesselLicenseCancellationController::class, 'supportReviewSemakan'])->name('support-review-semakan');
-            Route::post('/{id}/support-review-semakan', [VesselLicenseCancellationController::class, 'supportReviewSemakan'])->name('support-review-semakan');
-            Route::get('/{id}/final-decision', [VesselLicenseCancellationController::class, 'finalDecision'])->name('final-decision');
-            Route::post('/{id}/final-decision', [VesselLicenseCancellationController::class, 'finalDecision'])->name('final-decision');
-            Route::get('/{cancellationId}/document/{documentId}/preview', [VesselLicenseCancellationController::class, 'previewDocument'])->name('preview.document');
-            Route::get('/{cancellationId}/document/{documentId}/download', [VesselLicenseCancellationController::class, 'downloadDocument'])->name('download.document');
-            Route::delete('/document/{id}', [VesselLicenseCancellationController::class, 'deleteDraftDocument'])->name('document.delete');
-            Route::get('/{id}/print-status', [VesselLicenseCancellationController::class, 'printStatus'])->name('print-status');
+        Route::group(['prefix' => 'form-review', 'as' => 'form-review.'], function () {
+            Route::get('/', 'VeselZonAB\BDN\pegawai\semakanFADController@index')->name('index');
+            Route::get('/{id}', 'VeselZonAB\BDN\pegawai\semakanFADController@create')->name('create');
+            Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\semakanFADController@save')->name('save');
+            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\semakanFADController@submit')->name('submit');
         });
 
-        // PP-LVP-01-C
-        Route::group(['prefix' => 'vessel-license-reactivation', 'as' => 'vessel-license-reactivation.'], function () {
-            Route::get('/', [VesselLicenseReactivationController::class, 'index'])->name('index');
-            Route::get('/index', [VesselLicenseReactivationController::class, 'index'])->name('index-alias');
-            Route::get('/search', [VesselLicenseReactivationController::class, 'search'])->name('search');
-            Route::get('/upload-documents', [VesselLicenseReactivationController::class, 'uploadDocuments'])->name('upload-documents');
-            Route::post('/upload-documents', [VesselLicenseReactivationController::class, 'uploadDocuments'])->name('upload-documents.store');
-            Route::get('/{id}/review', [VesselLicenseReactivationController::class, 'reviewForm'])->name('review');
-            Route::post('/{id}/review', [VesselLicenseReactivationController::class, 'reviewForm'])->name('review.store');
-            Route::get('/{id}/verify', [VesselLicenseReactivationController::class, 'verifyForm'])->name('verify');
-            Route::post('/{id}/verify', [VesselLicenseReactivationController::class, 'verifyForm'])->name('verify.store');
-            Route::get('/{id}/download/{type}', [VesselLicenseReactivationController::class, 'downloadPdf'])->name('download.pdf')->where('type', 'surat_kpp|surat_tarik');
-            Route::get('/{reactivationId}/document/{documentId}/download', [VesselLicenseReactivationController::class, 'downloadDocument'])->name('download.document');
-            Route::get('/{reactivationId}/document/{documentId}/preview', [VesselLicenseReactivationController::class, 'previewDocument'])->name('preview.document');
-            Route::delete('/document/{id}', [VesselLicenseReactivationController::class, 'deleteDraftDocument'])->name('document.delete');
-            Route::get('/{id}/print-status', [VesselLicenseReactivationController::class, 'printStatus'])->name('print-status');
+        Route::group(['prefix' => 'ga-review', 'as' => 'ga-review.'], function () {
+            Route::get('/', 'VeselZonAB\BDN\pegawai\semakanGAController@index')->name('index');
+            Route::get('/{id}', 'VeselZonAB\BDN\pegawai\semakanGAController@create')->name('create');
+            Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\semakanGAController@save')->name('save');
+            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\semakanGAController@submit')->name('submit');
         });
 
-        // PP-LVP-02
-        Route::group(['prefix' => 'licenseReplacement', 'as' => 'licenseReplacement.'], function () {
-            Route::get('/', 'LicenseReplaceController@index')->name('index');
-            Route::get('/fad-semakan-dokumen', 'LicenseReplaceController@fadSemakanDokumen')->name('fadSemakanDokumen');
-            Route::get('/fad-laporan-lpi', 'LicenseReplaceController@fadLaporanLPI')->name('fadLaporanLPI');
-            Route::get('/kdp-tarikh-lpi', 'LicenseReplaceController@kdpTarikhLPI')->name('kdpTarikhLPI');
-            Route::get('/kdp-semakan', 'LicenseReplaceController@kdpSemakan')->name('kdpSemakan');
-            Route::get('/kdp-keputusan', 'LicenseReplaceController@kdpKeputusan')->name('kdpKeputusan');
-            Route::get('/kdp-maklumat-ssd', 'LicenseReplaceController@kdpMaklumatSSD')->name('kdpMaklumatSSD');
-            Route::get('/kdp-semakan-pembayaran', 'LicenseReplaceController@kdpSemakanPembayaran')->name('kdpSemakanPembayaran');
-            Route::get('/kdp-cetak-lesen', 'LicenseReplaceController@kdpCetakLesen')->name('kdpCetakLesen');
-            Route::get('/ppw-semakan', 'LicenseReplaceController@ppwSemakan')->name('ppwSemakan');
-            Route::get('/fan-semakan', 'LicenseReplaceController@fanSemakan')->name('fanSemakan');
-            Route::get('/kcspt-semakan', 'LicenseReplaceController@kcsptSemakan')->name('kcsptSemakan');
-            Route::get('/ppn-sokongan', 'LicenseReplaceController@ppnSokongan')->name('ppnSokongan');
-            Route::get('/ppn-keputusan', 'LicenseReplaceController@ppnKeputusan')->name('ppnKeputusan');
-            Route::get('/jpls-sokongan', 'LicenseReplaceController@jplsSokongan')->name('jplsSokongan');
-            Route::get('/jpls-keputusan', 'LicenseReplaceController@jplsKeputusan')->name('jplsKeputusan');
-            Route::get('/ppl-semakan', 'LicenseReplaceController@pplSemakan')->name('pplSemakan');
-            Route::get('/kcl-semakan', 'LicenseReplaceController@kclSemakan')->name('kclSemakan');
-            Route::get('/kcl-laporan-lpi', 'LicenseReplaceController@kclLaporanLPI')->name('kclLaporanLPI');
-            Route::get('/pkej-tarikh-lpi', 'LicenseReplaceController@pkejTarikhLPI')->name('pkejTarikhLPI');
-            Route::get('/pkej-laporan-lpi', 'LicenseReplaceController@pkejLaporanLPI')->name('pkejLaporanLPI');
-            Route::get('/pkspt-semakan', 'LicenseReplaceController@pksptSemakan')->name('pksptSemakan');
-            Route::get('/rayuan-senarai', 'LicenseReplaceController@rayuanIndex')->name('rayuanIndex');
-            Route::get('/pembayaran-senarai', 'LicenseReplaceController@pembayaranIndex')->name('pembayaranIndex');
-            Route::get('/gantiLesen', 'LicenseReplaceController@create')->name('gantiLesen');
-            Route::post('/mohon', 'LicenseReplaceController@store')->name('mohon');
-            Route::get('/{id}', 'LicenseReplaceController@show')->name('show');
-            Route::get('/hilang/{id}', 'LicenseReplaceController@editHilang')->name('hilang');
-            Route::get('/rosak/{id}', 'LicenseReplaceController@editRosak')->name('rosak');
-            Route::put('/{id}', 'LicenseReplaceController@update')->name('update');
-            Route::delete('/deleteDocument/{id}', 'LicenseReplaceController@deleteDocument')->name('deleteDocument');
-            Route::get('/semakan/{id}', 'LicenseReplaceController@semakan')->name('semakan');
-            Route::post('/hantarSemakan/{id}', 'LicenseReplaceController@hantarSemakan')->name('hantarSemakan');
-            Route::get('/tarikhLPI/{id}', 'LicenseReplaceController@tarikhLPI')->name('tarikhLPI');
-            Route::post('/hantarTarikhLPI/{id}', 'LicenseReplaceController@hantarTarikhLPI')->name('hantarTarikhLPI');
-            Route::get('/laporanLPI/{id}', 'LicenseReplaceController@laporanLPI')->name('laporanLPI');
-            Route::get('/semaklaporanLPI/{id}', 'LicenseReplaceController@semaklaporanLPI')->name('semaklaporanLPI');
-            Route::post('/hantarMaklumatPemilik/{id}', 'LicenseReplaceController@hantarMaklumatPemilik')->name('hantarMaklumatPemilik');
-            Route::post('/hantarMaklumatVesel/{id}', 'LicenseReplaceController@hantarMaklumatVesel')->name('hantarMaklumatVesel');
-            Route::post('/hantarMaklumatEnjin/{id}', 'LicenseReplaceController@hantarMaklumatEnjin')->name('hantarMaklumatEnjin');
-            Route::post('/hantarPeralatan/{id}', 'LicenseReplaceController@hantarPeralatan')->name('hantarPeralatan');
-            Route::post('/hantarButiranPemeriksaan/{id}', 'LicenseReplaceController@hantarButiranPemeriksaan')->name('hantarButiranPemeriksaan');
-            Route::post('/hantarGambarPemeriksaan/{id}', 'LicenseReplaceController@hantarGambarPemeriksaan')->name('hantarGambarPemeriksaan');
-            Route::get('/lesenLama/{id}', 'LicenseReplaceController@lesenLama')->name('lesenLama');
-            Route::post('/hantarNoSsd/{id}', 'LicenseReplaceController@hantarNoSsd')->name('hantarNoSsd');
-            Route::get('/butiranPembayaran/{id}', 'LicenseReplaceController@butiranBayaran')->name('butiranBayaran');
-            Route::get('/lihatButiranPembayaran/{id}', 'LicenseReplaceController@lihatButiranBayaran')->name('lihatButiranBayaran');
-            Route::post('/hantarButiranBayaran/{id}', 'LicenseReplaceController@hantarButiranBayaran')->name('hantarButiranBayaran');
-            Route::get('/semakanPembayaran/{id}', 'LicenseReplaceController@semakBayaran')->name('semakBayaran');
-            Route::get('/ambilDokumenBayaran/{id}', 'LicenseReplaceController@ambilDokumenBayaran')->name('ambilDokumenBayaran');
-            Route::get('/ambilDokumen/{id}', 'LicenseReplaceController@ambilDokumen')->name('ambilDokumen');
-            Route::post('/hantarSemakanBayaran/{id}', 'LicenseReplaceController@hantarSemakanBayaran')->name('hantarSemakanBayaran');
-            Route::get('/cetakLesen/{id}', 'LicenseReplaceController@cetakLesen')->name('cetakLesen');
-            Route::post('/hantarCetakLesen/{id}', 'LicenseReplaceController@hantarCetakLesen')->name('hantarCetakLesen');
-            Route::get('/rayuan/{id}', 'LicenseReplaceController@rayuan')->name('rayuan');
-            Route::post('/hantarRayuan/{id}', 'LicenseReplaceController@hantarRayuan')->name('hantarRayuan');
-            Route::get('/lihatRayuan/{id}', 'LicenseReplaceController@lihatRayuan')->name('lihatRayuan');
-            Route::get('/semakRayuan/{id}', 'LicenseReplaceController@semakRayuan')->name('semakRayuan');
-            Route::post('/hantarSemakanRayuan/{id}', 'LicenseReplaceController@hantarSemakanRayuan')->name('hantarSemakanRayuan');
-            Route::get('/kejuruteraan/{id}', 'LicenseReplaceController@kejuruteraan')->name('kejuruteraan');
-            Route::post('/hantarKejuruteraan/{id}', 'LicenseReplaceController@hantarKejuruteraan')->name('hantarKejuruteraan');
-            Route::get('/lihatKejuruteraan/{id}', 'LicenseReplaceController@lihatKejuruteraan')->name('lihatKejuruteraan');
-            Route::get('/cetakKeputusan/{id}', 'LicenseReplaceController@cetakKeputusan')->name('cetakKeputusan');
-            Route::get('/janaLesen/{id}', 'LicenseReplaceController@janaLesen')->name('janaLesen');
+        Route::group(['prefix' => 'kickoff-meeting', 'as' => 'kickoff-meeting.'], function () {
+            Route::get('/', 'VeselZonAB\BDN\pemohon\tarikhKickOffController@index')->name('index');
+            Route::get('/create/{id}', 'VeselZonAB\BDN\pemohon\tarikhKickOffController@create')->name('create');
+            Route::post('/submit/{id}', 'VeselZonAB\BDN\pemohon\tarikhKickOffController@submit')->name('submit');
         });
 
-        // PP-LVP-03
-        Route::group(['prefix' => 'vessel', 'as' => 'vessel.'], function () {
-            Route::get('/vessel-change-request', 'VesselNoChangeController@vesselChangeRequest')->name('vessel-change-request');
-            Route::get('/vessel-change-request/create', 'VesselNoChangeController@createVesselChangeRequest')->name('vessel-change-request.create');
-            Route::post('/vessel-change-request/create', 'VesselNoChangeController@storeVesselChangeRequest')->name('vessel-change-request.store');
-            Route::get('/vessel-change-request/{id}/view', 'VesselNoChangeController@viewVesselChangeRequest')->name('vessel-change-request.view');
-            Route::post('/vessel-change-request/{id}/upload-document', 'VesselNoChangeController@uploadVesselChangeDocument')->name('vessel-change-request.upload-document');
-            Route::delete('/vessel-change-request/{id}/support-docs/{index}', 'VesselNoChangeController@deleteSupportDocument')->name('vessel-change-request.delete-document');
-            Route::post('/vessel-change-request/{id}/resubmit', 'VesselNoChangeController@resubmit')->name('vessel-change-request.resubmit');
-            Route::post('/vessel-change-request/{id}/set-tarikh-lpi', 'VesselNoChangeController@setTarikhLpi')->name('vessel-change-request.settarikhlpi');
-            Route::post('/vessel-change-request/{id}/sahkan-tarikh-lpi', 'VesselNoChangeController@sahkanTarikhLpi')->name('vessel-change-request.sahkantarikhlpi');
-            Route::post('/vessel-change-request/{id}/updatetindakan', 'VesselNoChangeController@updatetindakan')->name('vessel-change-request.updatetindakan');
-            Route::delete('/vessel-change-request/{id}/reject-document', 'VesselNoChangeController@rejectDocument')->name('vessel-change-request.reject-document');
-            Route::put('/vessel-change-request/{id}/toggle-verification', 'VesselNoChangeController@toggleVerification')->name('vessel-change-request.toggle-verification');
-            Route::put('/vessel-change-request/{id}/updatetarikhpemeriksaan', 'VesselNoChangeController@updatetarikhpemeriksaan')->name('vessel-change-request.updatetarikhpemeriksaan');
-            Route::put('/vessel-change-request/{id}/updatessdlama', 'VesselNoChangeController@updatessdlama')->name('vessel-change-request.updatessdlama');
-            Route::post('/vessel-change-request/{id}/updateresit', 'VesselNoChangeController@updateResit')->name('vessel-change-request.updateresit');
-            Route::post('/vessel-change-request/{id}/updatepengesahanbayaran', 'VesselNoChangeController@updatePengesahanBayaran')->name('vessel-change-request.updatepengesahanbayaran');
-
-            // Permohonan Pelupusan Vesel - PP-LVP-08
-            Route::get('/vessel-discard-request', 'VesselDiscardController@vesselDiscardRequest')->name('vessel-discard-request');
-            Route::get('/vessel-discard-request/create', 'VesselDiscardController@createVesselDiscardRequest')->name('vessel-discard-request.create');
-            Route::post('/vessel-discard-request/create', 'VesselDiscardController@storeVesselDiscardRequest')->name('vessel-discard-request.store');
-            Route::get('/vessel-discard-request/{id}/view', 'VesselDiscardController@viewVesselDiscardRequest')->name('vessel-discard-request.view');
-            Route::post('/vessel-discard-request/{id}/updatetindakan', 'VesselDiscardController@updatetindakan')->name('vessel-discard-request.updatetindakan');
-
-            // Predefined vessels management (non-Pemohon roles)
-            Route::group(['prefix' => 'predefined-vessels', 'as' => 'predefined-vessels.'], function () {
-                Route::get('/', 'PredefinedVesselController@index')->name('index');
-                Route::get('/create', 'PredefinedVesselController@create')->name('create');
-                Route::post('/', 'PredefinedVesselController@store')->name('store');
-                Route::put('/{id}/deactivate', 'PredefinedVesselController@deactivate')->name('deactivate');
-                Route::delete('/{id}', 'PredefinedVesselController@destroy')->name('destroy');
-            });
-
-            // LPI Report routes
-            Route::post('/vessel-lpi-report/{vesselChangeApp}', [App\Http\Controllers\VesselLpiReportController::class, 'store'])->name('vessel-lpi-report.store');
-            Route::post('/vessel-discard-lpi-report/{vesselDiscard}', [App\Http\Controllers\VesselLpiReportController::class, 'storeForDiscard'])->name('vessel-lpi-report.store.discard');
-            Route::put('/vessel-lpi-report/{vesselLpiReport}', [App\Http\Controllers\VesselLpiReportController::class, 'update'])->name('vessel-lpi-report.update');
+        Route::group(['prefix' => 'confirm-meeting', 'as' => 'confirm-meeting.'], function () {
+            Route::get('/', 'VeselZonAB\BDN\pegawai\janasuratKickoffController@index')->name('index');
+            Route::get('/{id}', 'VeselZonAB\BDN\pegawai\janasuratKickoffController@create')->name('create');
+            Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\janasuratKickoffController@save')->name('save');
+            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\janasuratKickoffController@submit')->name('submit');
         });
-        // Zaf------------------------------------------------------------------------------------------------------------
 
+        Route::group(['prefix' => 'kickoff-minute-review', 'as' => 'kickoff-minute-review.'], function () {
+            Route::get('/', 'VeselZonAB\BDN\pegawai\semakanminitMesyuaratController@index')->name('index');
+            Route::get('/create/{id}', 'VeselZonAB\BDN\pegawai\semakanminitMesyuaratController@create')->name('create');
+            Route::get('/preview/{id}', 'VeselZonAB\BDN\pegawai\semakanminitMesyuaratController@preview')->name('preview');
+            Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\semakanminitMesyuaratController@save')->name('save');
+            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\semakanminitMesyuaratController@submit')->name('submit');
+        });
 
-        // Rais ------------------------------------------------------------------------------------------------------------
+        Route::group(['prefix' => 'kickoff-minute-decision', 'as' => 'kickoff-minute-decision.'], function () {
+            Route::get('/', 'VeselZonAB\BDN\pegawai\pengesahanminitMesyuaratController@index')->name('index');
+            Route::get('/{id}', 'VeselZonAB\BDN\pegawai\pengesahanminitMesyuaratController@create')->name('create');
+            Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\pengesahanminitMesyuaratController@save')->name('save');
+            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\pengesahanminitMesyuaratController@submit')->name('submit');
+        });
 
-		Route::group(['prefix' => 'mppi-vessel-application-veselzonab', 'as' => 'mppi-vessel-application-veselzonab.'], function () {
- 
-			//
-			Route::group(['prefix' => 'form', 'as' => 'form.'], function () {
-                Route::get('/', 'VeselZonAB\BDN\pemohon\permohonanController@index')->name('index');
-				Route::get('/create', 'VeselZonAB\BDN\pemohon\permohonanController@create')->name('create');
-				Route::post('/submit', 'VeselZonAB\BDN\pemohon\permohonanController@store')->name('submit');
-			});
+        Route::group(['prefix' => '50-vessel-construction-meeting', 'as' => '50-vessel-construction-meeting.'], function () {
+            Route::get('/', 'VeselZonAB\BDN\pemohon\tarikh50pembinaanController@index')->name('index');
+            Route::get('/create/{id}', 'VeselZonAB\BDN\pemohon\tarikh50pembinaanController@create')->name('create');
+            Route::post('/submit/{id}', 'VeselZonAB\BDN\pemohon\tarikh50pembinaanController@submit')->name('submit');
+        });
 
-			Route::group(['prefix' => 'form-review', 'as' => 'form-review.'], function () {
-				Route::get('/', 'VeselZonAB\BDN\pegawai\semakanFADController@index')->name('index');
-				Route::get('/{id}', 'VeselZonAB\BDN\pegawai\semakanFADController@create')->name('create');
-				Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\semakanFADController@save')->name('save');
-				Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\semakanFADController@submit')->name('submit');
-			});
+        Route::group(['prefix' => '50-vessel-construction-meeting-confirm', 'as' => '50-vessel-construction-meeting-confirm.'], function () {
+            Route::get('/', 'VeselZonAB\BDN\pegawai\janasurat50pembinaanController@index')->name('index');
+            Route::get('/{id}', 'VeselZonAB\BDN\pegawai\janasurat50pembinaanController@create')->name('create');
+            Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\janasurat50pembinaanController@save')->name('save');
+            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\janasurat50pembinaanController@submit')->name('submit');
+        });
 
-			Route::group(['prefix' => 'ga-review', 'as' => 'ga-review.'], function () {
-				Route::get('/', 'VeselZonAB\BDN\pegawai\semakanGAController@index')->name('index');
-				Route::get('/{id}', 'VeselZonAB\BDN\pegawai\semakanGAController@create')->name('create');
-				Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\semakanGAController@save')->name('save');
-				Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\semakanGAController@submit')->name('submit');
-			});
+        Route::group(['prefix' => '50-vessel-construction-report', 'as' => '50-vessel-construction-report.'], function () {
+            Route::get('/', 'VeselZonAB\BDN\pegawai\laporan50Controller@index')->name('index');
+            Route::get('/{id}', 'VeselZonAB\BDN\pegawai\laporan50Controller@create')->name('create');
+            Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\laporan50Controller@save')->name('save');
+            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\laporan50Controller@submit')->name('submit');
+        });
 
-			Route::group(['prefix' => 'kickoff-meeting', 'as' => 'kickoff-meeting.'], function () {
-				Route::get('/', 'VeselZonAB\BDN\pemohon\tarikhKickOffController@index')->name('index');
-				Route::get('/create/{id}', 'VeselZonAB\BDN\pemohon\tarikhKickOffController@create')->name('create');
-				Route::post('/submit/{id}', 'VeselZonAB\BDN\pemohon\tarikhKickOffController@submit')->name('submit');
-			});
+        Route::group(['prefix' => '100-vessel-construction-meeting', 'as' => '100-vessel-construction-meeting.'], function () {
+            Route::get('/', 'VeselZonAB\BDN\pemohon\tarikh100pembinaanController@index')->name('index');
+            Route::get('/create/{id}', 'VeselZonAB\BDN\pemohon\tarikh100pembinaanController@create')->name('create');
+            Route::post('/submit/{id}', 'VeselZonAB\BDN\pemohon\tarikh100pembinaanController@submit')->name('submit');
+        });
 
-			Route::group(['prefix' => 'confirm-meeting', 'as' => 'confirm-meeting.'], function () {
-				Route::get('/', 'VeselZonAB\BDN\pegawai\janasuratKickoffController@index')->name('index');
-				Route::get('/{id}', 'VeselZonAB\BDN\pegawai\janasuratKickoffController@create')->name('create');
-				Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\janasuratKickoffController@save')->name('save');
-				Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\janasuratKickoffController@submit')->name('submit');
-			});
+        Route::group(['prefix' => '100-vessel-construction-confirmation', 'as' => '100-vessel-construction-confirmation.'], function () {
+            Route::get('/', 'VeselZonAB\BDN\pegawai\janasurat100pembinaanController@index')->name('index');
+            Route::get('/{id}', 'VeselZonAB\BDN\pegawai\janasurat100pembinaanController@create')->name('create');
+            Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\janasurat100pembinaanController@save')->name('save');
+            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\janasurat100pembinaanController@submit')->name('submit');
+        });
 
+        Route::group(['prefix' => '100-vessel-construction-report', 'as' => '100-vessel-construction-report.'], function () {
+            Route::get('/', 'VeselZonAB\BDN\pegawai\laporan100Controller@index')->name('index');
+            Route::get('/{id}', 'VeselZonAB\BDN\pegawai\laporan100Controller@create')->name('create');
+            Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\laporan100Controller@save')->name('save');
+            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\laporan100Controller@submit')->name('submit');
+        });
 
-			Route::group(['prefix' => 'kickoff-minute-review', 'as' => 'kickoff-minute-review.'], function () {
-				Route::get('/', 'VeselZonAB\BDN\pegawai\semakanminitMesyuaratController@index')->name('index');
-				Route::get('/create/{id}', 'VeselZonAB\BDN\pegawai\semakanminitMesyuaratController@create')->name('create');
-				Route::get('/preview/{id}', 'VeselZonAB\BDN\pegawai\semakanminitMesyuaratController@preview')->name('preview');
-				Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\semakanminitMesyuaratController@save')->name('save');
-				Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\semakanminitMesyuaratController@submit')->name('submit');
-			});
+        Route::group(['prefix' => '100-vessel-construction-report-review', 'as' => '100-vessel-construction-report-review.'], function () {
+            Route::get('/', 'VeselZonAB\BDN\pegawai\semakanlaporan100Controller@index')->name('index');
+            Route::get('/{id}', 'VeselZonAB\BDN\pegawai\semakanlaporan100Controller@create')->name('create');
+            Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\semakanlaporan100Controller@save')->name('save');
+            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\semakanlaporan100Controller@submit')->name('submit');
+        });
 
-			Route::group(['prefix' => 'kickoff-minute-decision', 'as' => 'kickoff-minute-decision.'], function () {
-				Route::get('/', 'VeselZonAB\BDN\pegawai\pengesahanminitMesyuaratController@index')->name('index');
-				Route::get('/{id}', 'VeselZonAB\BDN\pegawai\pengesahanminitMesyuaratController@create')->name('create');
-				Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\pengesahanminitMesyuaratController@save')->name('save');
-				Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\pengesahanminitMesyuaratController@submit')->name('submit');
-			});
+        Route::group(['prefix' => 'review-and-support', 'as' => 'review-and-support.'], function () {
+            Route::get('/', 'VeselZonAB\BDN\pegawai\semakDanSokongController@index')->name('index');
+            Route::get('/{id}', 'VeselZonAB\BDN\pegawai\semakDanSokongController@create')->name('create');
+            Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\semakDanSokongController@save')->name('save');
+            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\semakDanSokongController@submit')->name('submit');
+        });
 
-			Route::group(['prefix' => '50-vessel-construction-meeting', 'as' => '50-vessel-construction-meeting.'], function () {
-				Route::get('/', 'VeselZonAB\BDN\pemohon\tarikh50pembinaanController@index')->name('index');
-				Route::get('/create/{id}', 'VeselZonAB\BDN\pemohon\tarikh50pembinaanController@create')->name('create');
-				Route::post('/submit/{id}', 'VeselZonAB\BDN\pemohon\tarikh50pembinaanController@submit')->name('submit');
-			});
+        Route::group(['prefix' => 'kickoff-minute-files', 'as' => 'kickoff-minute-files.'], function () {
+            Route::get('/{id}', 'VeselZonAB\BDN\pegawai\semakDanSokongController@getKickoffMinuteFiles')->name('get');
+        });
 
-			Route::group(['prefix' => '50-vessel-construction-meeting-confirm', 'as' => '50-vessel-construction-meeting-confirm.'], function () {
-				Route::get('/', 'VeselZonAB\BDN\pegawai\janasurat50pembinaanController@index')->name('index');
-				Route::get('/{id}', 'VeselZonAB\BDN\pegawai\janasurat50pembinaanController@create')->name('create');
-				Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\janasurat50pembinaanController@save')->name('save');
-				Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\janasurat50pembinaanController@submit')->name('submit');
-			});
+        Route::group(['prefix' => 'result-letter-generation', 'as' => 'result-letter-generation.'], function () {
+            Route::get('/', 'VeselZonAB\BDN\pegawai\janasuratKeputusanController@index')->name('index');
+            Route::get('/{id}', 'VeselZonAB\BDN\pegawai\janasuratKeputusanController@create')->name('create');
+            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\janasuratKeputusanController@submit')->name('submit');
+        });
 
-			Route::group(['prefix' => '50-vessel-construction-report', 'as' => '50-vessel-construction-report.'], function () {
-				Route::get('/', 'VeselZonAB\BDN\pegawai\laporan50Controller@index')->name('index');
-				Route::get('/{id}', 'VeselZonAB\BDN\pegawai\laporan50Controller@create')->name('create');
-				Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\laporan50Controller@save')->name('save');
-				Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\laporan50Controller@submit')->name('submit');
-			});
+        Route::group(['prefix' => 'slp-activity-declaration', 'as' => 'slp-activity-declaration.'], function () {
+            Route::get('/', 'VeselZonAB\BDN\pemohon\mengisiSLPController@index')->name('index');
+            Route::get('/create/{id}', 'VeselZonAB\BDN\pemohon\mengisiSLPController@create')->name('create');
+            Route::post('/submit/{id}', 'VeselZonAB\BDN\pemohon\mengisiSLPController@submit')->name('submit');
+        });
 
-			Route::group(['prefix' => '100-vessel-construction-meeting', 'as' => '100-vessel-construction-meeting.'], function () {
-				Route::get('/', 'VeselZonAB\BDN\pemohon\tarikh100pembinaanController@index')->name('index');
-				Route::get('/create/{id}', 'VeselZonAB\BDN\pemohon\tarikh100pembinaanController@create')->name('create');
-				Route::post('/submit/{id}', 'VeselZonAB\BDN\pemohon\tarikh100pembinaanController@submit')->name('submit');
-			});
+        Route::group(['prefix' => 'slp-activity-review', 'as' => 'slp-activity-review.'], function () {
+            Route::get('/', 'VeselZonAB\BDN\pegawai\semakanSlpController@index')->name('index');
+            Route::get('/{id}', 'VeselZonAB\BDN\pegawai\semakanSlpController@create')->name('create');
+            Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\semakanSlpController@save')->name('save');
+            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\semakanSlpController@submit')->name('submit');
+        });
 
-			Route::group(['prefix' => '100-vessel-construction-confirmation', 'as' => '100-vessel-construction-confirmation.'], function () {
-				Route::get('/', 'VeselZonAB\BDN\pegawai\janasurat100pembinaanController@index')->name('index');
-				Route::get('/{id}', 'VeselZonAB\BDN\pegawai\janasurat100pembinaanController@create')->name('create');
-				Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\janasurat100pembinaanController@save')->name('save');
-				Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\janasurat100pembinaanController@submit')->name('submit');
-			});
+        Route::group(['prefix' => 'vessel-inspection-meeting', 'as' => 'vessel-inspection-meeting.'], function () {
+            Route::get('/', 'VeselZonAB\BDN\pemohon\tarikhPeriksaController@index')->name('index');
+            Route::get('/create/{id}', 'VeselZonAB\BDN\pemohon\tarikhPeriksaController@create')->name('create');
+            Route::post('/submit/{id}', 'VeselZonAB\BDN\pemohon\tarikhPeriksaController@submit')->name('submit');
+        });
 
-			Route::group(['prefix' => '100-vessel-construction-report', 'as' => '100-vessel-construction-report.'], function () {
-				Route::get('/', 'VeselZonAB\BDN\pegawai\laporan100Controller@index')->name('index');
-				Route::get('/{id}', 'VeselZonAB\BDN\pegawai\laporan100Controller@create')->name('create');
-				Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\laporan100Controller@save')->name('save');
-				Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\laporan100Controller@submit')->name('submit');
-			});
+        Route::group(['prefix' => 'vessel-inspection-meeting-decision', 'as' => 'vessel-inspection-meeting-decision.'], function () {
+            Route::get('/', 'VeselZonAB\BDN\pegawai\janasuratPendaftaranVeselController@index')->name('index');
+            Route::get('/{id}', 'VeselZonAB\BDN\pegawai\janasuratPendaftaranVeselController@create')->name('create');
+            Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\janasuratPendaftaranVeselController@save')->name('save');
+            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\janasuratPendaftaranVeselController@submit')->name('submit');
+        });
 
-			Route::group(['prefix' => '100-vessel-construction-report-review', 'as' => '100-vessel-construction-report-review.'], function () {
-				Route::get('/', 'VeselZonAB\BDN\pegawai\semakanlaporan100Controller@index')->name('index');
-				Route::get('/{id}', 'VeselZonAB\BDN\pegawai\semakanlaporan100Controller@create')->name('create');
-				Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\semakanlaporan100Controller@save')->name('save');
-				Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\semakanlaporan100Controller@submit')->name('submit');
-			});
+        Route::group(['prefix' => 'lpi-form', 'as' => 'lpi-form.'], function () {
+            Route::get('/', 'VeselZonAB\BDN\pegawai\borangLpiController@index')->name('index');
+            Route::get('/{id}', 'VeselZonAB\BDN\pegawai\borangLpiController@create')->name('create');
+            Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\borangLpiController@save')->name('save');
+            Route::post('/deleteFile/{id}', 'VeselZonAB\BDN\pegawai\borangLpiController@deleteFile')->name('deleteFile');
+            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\borangLpiController@submit')->name('submit');
+        });
 
-			Route::group(['prefix' => 'review-and-support', 'as' => 'review-and-support.'], function () {
-				Route::get('/', 'VeselZonAB\BDN\pegawai\semakDanSokongController@index')->name('index');
-				Route::get('/{id}', 'VeselZonAB\BDN\pegawai\semakDanSokongController@create')->name('create');
-				Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\semakDanSokongController@save')->name('save');
-				Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\semakDanSokongController@submit')->name('submit');
-			});
+        Route::group(['prefix' => 'lpi-review', 'as' => 'lpi-review.'], function () {
+            Route::get('/', 'VeselZonAB\BDN\pegawai\semakanLpiController@index')->name('index');
+            Route::get('/{id}', 'VeselZonAB\BDN\pegawai\semakanLpiController@create')->name('create');
+            Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\semakanLpiController@save')->name('save');
+            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\semakanLpiController@submit')->name('submit');
+        });
 
-			Route::group(['prefix' => 'kickoff-minute-files', 'as' => 'kickoff-minute-files.'], function () {
-				Route::get('/{id}', 'VeselZonAB\BDN\pegawai\semakDanSokongController@getKickoffMinuteFiles')->name('get');
-			});
+        Route::group(['prefix' => 'ssd-number', 'as' => 'ssd-number.'], function () {
+            Route::get('/', 'VeselZonAB\BDN\pegawai\ssdGeranLamaController@index')->name('index');
+            Route::get('/{id}', 'VeselZonAB\BDN\pegawai\ssdGeranLamaController@create')->name('create');
+            Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\ssdGeranLamaController@save')->name('save');
+            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\ssdGeranLamaController@submit')->name('submit');
+        });
 
-			Route::group(['prefix' => 'result-letter-generation', 'as' => 'result-letter-generation.'], function () {
-				Route::get('/', 'VeselZonAB\BDN\pegawai\janasuratKeputusanController@index')->name('index');
-				Route::get('/{id}', 'VeselZonAB\BDN\pegawai\janasuratKeputusanController@create')->name('create');
-				Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\janasuratKeputusanController@submit')->name('submit');
-			});
+        Route::group(['prefix' => 'payment-filling', 'as' => 'payment-filling.'], function () {
+            Route::get('/', 'VeselZonAB\BDN\pegawai\terimaResitController@index')->name('index');
+            Route::get('/{id}', 'VeselZonAB\BDN\pegawai\terimaResitController@create')->name('create');
+            Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\terimaResitController@save')->name('save');
+            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\terimaResitController@submit')->name('submit');
+        });
 
-			Route::group(['prefix' => 'slp-activity-declaration', 'as' => 'slp-activity-declaration.'], function () {
-				Route::get('/', 'VeselZonAB\BDN\pemohon\mengisiSLPController@index')->name('index');
-				Route::get('/create/{id}', 'VeselZonAB\BDN\pemohon\mengisiSLPController@create')->name('create');
-				Route::post('/submit/{id}', 'VeselZonAB\BDN\pemohon\mengisiSLPController@submit')->name('submit');
-			});
+        Route::group(['prefix' => 'payment-confirm', 'as' => 'payment-confirm.'], function () {
+            Route::get('/', 'VeselZonAB\BDN\pegawai\semakanBayaranController@index')->name('index');
+            Route::get('/{encrypted_id}', 'VeselZonAB\BDN\pegawai\semakanBayaranController@create')->name('create');
+            Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\semakanBayaranController@save')->name('save');
+            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\semakanBayaranController@submit')->name('submit');
+        });
 
-			Route::group(['prefix' => 'slp-activity-review', 'as' => 'slp-activity-review.'], function () {
-				Route::get('/', 'VeselZonAB\BDN\pegawai\semakanSlpController@index')->name('index');
-				Route::get('/{id}', 'VeselZonAB\BDN\pegawai\semakanSlpController@create')->name('create');
-				Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\semakanSlpController@save')->name('save');
-				Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\semakanSlpController@submit')->name('submit');
-			});
+        Route::group(['prefix' => 'generate-card', 'as' => 'generate-card.'], function () {
+            Route::get('/', 'VeselZonAB\BDN\pegawai\cetakanKadController@index')->name('index');
+            Route::get('/{id}', 'VeselZonAB\BDN\pegawai\cetakanKadController@create')->name('create');
+            Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\cetakanKadController@save')->name('save');
+            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\cetakanKadController@submit')->name('submit');
+            Route::post('/verify-pin/{id}', 'VeselZonAB\BDN\pegawai\cetakanKadController@verifyPin')->name('verify-pin');
+            Route::get('/print-card/{id}', 'VeselZonAB\BDN\pegawai\cetakanKadController@printCard')->name('print-card');
+        });
 
-			Route::group(['prefix' => 'vessel-inspection-meeting', 'as' => 'vessel-inspection-meeting.'], function () {
-				Route::get('/', 'VeselZonAB\BDN\pemohon\tarikhPeriksaController@index')->name('index');
-				Route::get('/create/{id}', 'VeselZonAB\BDN\pemohon\tarikhPeriksaController@create')->name('create');
-				Route::post('/submit/{id}', 'VeselZonAB\BDN\pemohon\tarikhPeriksaController@submit')->name('submit');
-			});
+        Route::group(['prefix' => 'kickoff-minute-meeting', 'as' => 'kickoff-minute-meeting.'], function () {
+            Route::get('/', 'VeselZonAB\BDN\pegawai\meetingController@index')->name('index');
+            Route::get('/index2', 'VeselZonAB\BDN\pegawai\meetingController@index2')->name('index2');
+            Route::post('/meetings', 'VeselZonAB\BDN\pegawai\meetingController@store')->name('meetings.store');
+            Route::post('/meetingsContent', 'VeselZonAB\BDN\pegawai\meetingController@store2')->name('meetingsContent.store');
+            Route::get('/preview/{meeting_id}', 'VeselZonAB\BDN\pegawai\meetingController@preview')->name('preview');
+            Route::get('/documents/{application_id}', 'VeselZonAB\BDN\pegawai\meetingController@getMinuteMeetingDocuments')->name('documents');
+        });
 
-			Route::group(['prefix' => 'vessel-inspection-meeting-decision', 'as' => 'vessel-inspection-meeting-decision.'], function () {
-				Route::get('/', 'VeselZonAB\BDN\pegawai\janasuratPendaftaranVeselController@index')->name('index');
-				Route::get('/{id}', 'VeselZonAB\BDN\pegawai\janasuratPendaftaranVeselController@create')->name('create');
-				Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\janasuratPendaftaranVeselController@save')->name('save');
-				Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\janasuratPendaftaranVeselController@submit')->name('submit');
-			});
+    });
 
-			Route::group(['prefix' => 'lpi-form', 'as' => 'lpi-form.'], function () {
-				Route::get('/', 'VeselZonAB\BDN\pegawai\borangLpiController@index')->name('index');
-				Route::get('/{id}', 'VeselZonAB\BDN\pegawai\borangLpiController@create')->name('create');
-				Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\borangLpiController@save')->name('save');
-				Route::post('/deleteFile/{id}', 'VeselZonAB\BDN\pegawai\borangLpiController@deleteFile')->name('deleteFile');
-				Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\borangLpiController@submit')->name('submit');
-			});
+    // Test routes for meeting functionality
+    Route::group(['prefix' => 'test', 'as' => 'test.'], function () {
 
-			Route::group(['prefix' => 'lpi-review', 'as' => 'lpi-review.'], function () {
-				Route::get('/', 'VeselZonAB\BDN\pegawai\semakanLpiController@index')->name('index');
-				Route::get('/{id}', 'VeselZonAB\BDN\pegawai\semakanLpiController@create')->name('create');
-				Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\semakanLpiController@save')->name('save');
-				Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\semakanLpiController@submit')->name('submit');
-			});
+        Route::group(['prefix' => 'test1', 'as' => 'test1.'], function () {
+            Route::get('/', 'VeselZonAB\BDN\pegawai\meetingController@index')->name('index');
+            Route::get('/index2', 'VeselZonAB\BDN\pegawai\meetingController@index2')->name('index2');
+            Route::post('/meetings', 'VeselZonAB\BDN\pegawai\meetingController@store')->name('meetings.store');
+            Route::post('/meetingsContent', 'VeselZonAB\BDN\pegawai\meetingController@store2')->name('meetingsContent.store');
+            Route::get('/preview/{meeting_id}', 'VeselZonAB\BDN\pegawai\meetingController@preview')->name('preview');
+            Route::get('/documents/{application_id}', 'VeselZonAB\BDN\pegawai\meetingController@getMinuteMeetingDocuments')->name('documents');
+        });
+    });
 
-			Route::group(['prefix' => 'ssd-number', 'as' => 'ssd-number.'], function () {
-				Route::get('/', 'VeselZonAB\BDN\pegawai\ssdGeranLamaController@index')->name('index');
-				Route::get('/{id}', 'VeselZonAB\BDN\pegawai\ssdGeranLamaController@create')->name('create');
-				Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\ssdGeranLamaController@save')->name('save');
-				Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\ssdGeranLamaController@submit')->name('submit');
-			});
+    // Rais ------------------------------------------------------------------------------------------------------------
 
-			Route::group(['prefix' => 'payment-filling', 'as' => 'payment-filling.'], function () {
-				Route::get('/', 'VeselZonAB\BDN\pegawai\terimaResitController@index')->name('index');
-				Route::get('/{id}', 'VeselZonAB\BDN\pegawai\terimaResitController@create')->name('create');
-				Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\terimaResitController@save')->name('save');
-				Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\terimaResitController@submit')->name('submit');
-			});
+    // DB_Tools
+    Route::prefix('DB')->as('DB.')->group(function () {
+        Route::get('/', [DBController::class, 'index'])->name('index');
+        Route::get('/export', [DBController::class, 'index'])->name('export.ui');
+        Route::middleware('throttle:10,1')->post('/export', [DBController::class, 'exportTable'])->name('export');
+        Route::middleware('throttle:3,1')->post('/export-db', [DBController::class, 'exportDb'])->name('export.db');
+        Route::post('/sql', [DBController::class, 'runSql'])->name('sql.run');
+        Route::post('/DB/sql', [DBController::class, 'runSql'])->name('DB.sql.run');
+        Route::post('/terminal', [DBController::class, 'runTerminal'])->name('terminal.run');
+    });
 
-			Route::group(['prefix' => 'payment-confirm', 'as' => 'payment-confirm.'], function () {
-				Route::get('/', 'VeselZonAB\BDN\pegawai\semakanBayaranController@index')->name('index');
-				Route::get('/{encrypted_id}', 'VeselZonAB\BDN\pegawai\semakanBayaranController@create')->name('create');
-				Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\semakanBayaranController@save')->name('save');
-				Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\semakanBayaranController@submit')->name('submit');
-			});
+    // PP-PT-01 Peralatan Tambahan Routes - Hazman (Zafir)
 
-			Route::group(['prefix' => 'generate-card', 'as' => 'generate-card.'], function () {
-				Route::get('/', 'VeselZonAB\BDN\pegawai\cetakanKadController@index')->name('index');
-				Route::get('/{id}', 'VeselZonAB\BDN\pegawai\cetakanKadController@create')->name('create');
-				Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\cetakanKadController@save')->name('save');
-				Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\cetakanKadController@submit')->name('submit');
-				Route::post('/verify-pin/{id}', 'VeselZonAB\BDN\pegawai\cetakanKadController@verifyPin')->name('verify-pin');
-				Route::get('/print-card/{id}', 'VeselZonAB\BDN\pegawai\cetakanKadController@printCard')->name('print-card');
-			});
+    // MIGRATION FILES
+    // database\migrations\2025_10_24_000000_create_peralatan_tambahan_schema_tables.php
 
-           Route::group(['prefix' => 'kickoff-minute-meeting', 'as' => 'kickoff-minute-meeting.'], function () {
-				Route::get('/', 'VeselZonAB\BDN\pegawai\meetingController@index')->name('index');
-				Route::get('/index2', 'VeselZonAB\BDN\pegawai\meetingController@index2')->name('index2');
-				Route::post('/meetings', 'VeselZonAB\BDN\pegawai\meetingController@store')->name('meetings.store');
-				Route::post('/meetingsContent', 'VeselZonAB\BDN\pegawai\meetingController@store2')->name('meetingsContent.store');
-				Route::get('/preview/{meeting_id}', 'VeselZonAB\BDN\pegawai\meetingController@preview')->name('preview');
-				Route::get('/documents/{application_id}', 'VeselZonAB\BDN\pegawai\meetingController@getMinuteMeetingDocuments')->name('documents');
-			});
+    // SEEDER FILES
+    // database\seeders\PeralatanTambahanSeederFull.php
+    // database\seeders\PeralatanTambahanRolesSeeder.php
+    require __DIR__.'/peralatan-tambahan.php';
 
-		});
+    Route::post('/button-action', [App\Http\Controllers\Systems\AppointmentController::class, 'handleButton'])->name('button.action');
 
-		// Test routes for meeting functionality
-		Route::group(['prefix' => 'test', 'as' => 'test.'], function () {
+    Route::prefix('peralatan-tambahan')->name('peralatan-tambahan.')->middleware(['auth'])->group(function () {
+        // Application routes (for users)
+        Route::get('/', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'index'])->name('index');
+        Route::get('/create', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'create'])->name('create');
+        Route::post('/', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'store'])->name('store');
+        Route::get('/result', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'result'])->name('result');
 
-			Route::group(['prefix' => 'test1', 'as' => 'test1.'], function () {
-				Route::get('/', 'VeselZonAB\BDN\pegawai\meetingController@index')->name('index');   
-				Route::get('/index2', 'VeselZonAB\BDN\pegawai\meetingController@index2')->name('index2');
-				Route::post('/meetings', 'VeselZonAB\BDN\pegawai\meetingController@store')->name('meetings.store');
-				Route::post('/meetingsContent', 'VeselZonAB\BDN\pegawai\meetingController@store2')->name('meetingsContent.store');
-				Route::get('/preview/{meeting_id}', 'VeselZonAB\BDN\pegawai\meetingController@preview')->name('preview');
-				Route::get('/documents/{application_id}', 'VeselZonAB\BDN\pegawai\meetingController@getMinuteMeetingDocuments')->name('documents');
-			});
-		});
-        
-        // Rais ------------------------------------------------------------------------------------------------------------
+        // Rayuan routes (MUST be before wildcard routes)
+        Route::get('/rayuan', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'rayuan'])->name('rayuan');
+        Route::post('/rayuan', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'submitRayuan'])->name('rayuan.submit');
+        Route::get('/rayuan/{rayuan}/edit', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'editRayuan'])->name('rayuan.edit');
+        Route::post('/rayuan/{rayuan}/update', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'updateRayuan'])->name('rayuan.update');
 
-        // DB_Tools
-            Route::prefix('DB')->as('DB.')->group(function () {
-                Route::get('/', [DBController::class, 'index'])->name('index');
-                Route::get('/export', [DBController::class, 'index'])->name('export.ui');
-                Route::middleware('throttle:10,1')->post('/export', [DBController::class, 'exportTable'])->name('export');
-                Route::middleware('throttle:3,1')->post('/export-db', [DBController::class, 'exportDb'])->name('export.db');
-                Route::post('/sql', [DBController::class, 'runSql'])->name('sql.run');
-                Route::post('/DB/sql', [DBController::class, 'runSql'])->name('DB.sql.run');
-                Route::post('/terminal', [DBController::class, 'runTerminal'])->name('terminal.run');
-            });
+        // Wildcard routes (MUST be after specific routes)
+        Route::get('/{id}/edit', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'edit'])->name('edit');
+        Route::post('/{id}', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'update'])->name('update');
+        Route::post('/{id}/submit', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'submit'])->name('submit');
+    });
 
+    Route::prefix('peralatan-tambahan/semakan')
+        ->name('peralatan-tambahan.semakan.')
+        ->middleware(['auth'])
+        ->group(function () {
+            Route::get('/', [ReviewController::class, 'index'])->name('index');
+            Route::get('{id}/show', [ReviewController::class, 'show'])->name('show');
+            Route::get('rayuan/{id}/show', [ReviewController::class, 'showRayuan'])->name('show-rayuan');
+            Route::post('{id}/submit-action', [ReviewController::class, 'submitAction'])->name('submit-action');
+            Route::post('rayuan/{id}/submit-action', [ReviewController::class, 'submitRayuanAction'])->name('submit-rayuan-action');
+        });
+
+    // TEMPORARY: For development testing only - REMOVE IN PRODUCTION
+    Route::get('/test-switch-role/{role}', function ($role) {
+
+        if (app()->environment() !== 'local') {
+            abort(404);
+        }
+
+        $user = Auth::user();
+        if (! $user) {
+            return 'Please login first';
+        }
+
+        // mapping for role names
+        $roleMapping = [
+            'FAD' => ['FA (D)', 'FAD(D)', 'FA(D)'],
+            'KDP' => ['KDP', 'KETUA DAERAH PERIKANAN'],
+            'FAN' => ['FAN', 'FA (N)'], // Add when this role exists
+            'KCSPTN' => ['KCSPT(N)', 'KETUA CAWANGAN SUMBER PERIKANAN TANGKAPAN (NEGERI)'],
+            'PPN' => ['PPN', 'PENGARAH PERIKANAN NEGERI'],
+        ];
+
+        $possibleNames = $roleMapping[$role] ?? [$role];
+
+        $validRoles = ['FAD', 'KDP', 'PPW', 'FAN', 'KCSPTN', 'PPN_JPLS', 'PPL_PPLD_PPT', 'KCL_KCLD_KCT', 'PK_SPT', 'KDP_THREE', 'FAD_THREE', 'PPN'];
+        if (! in_array($role, $validRoles)) {
+            return 'Invalid role';
+        }
+        // Clear existing roles
+        DB::table('user_role')->where('user_id', $user->id)->delete();
+
+        // Assign new role - try all possible name variations
+        $roleRecord = DB::table('roles')->whereIn('name', $possibleNames)->first();
+        if ($roleRecord) {
+            DB::table('user_role')->insert([
+                'user_id' => $user->id,
+                'role_id' => $roleRecord->id,
+            ]);
+            $links = "<a href='/tukar-zon/semakan'>Go to tukar-zon review page</a>";
+
+            // Peralatan-tambahan roles: FAD, KDP, FAN, KCSPTN, PPN
+            $peralatanTambahanRoles = ['FAD', 'KDP', 'FAN', 'KCSPTN', 'PPN'];
+            if (in_array($role, $peralatanTambahanRoles)) {
+                $links .= " | <a href='/peralatan-tambahan/semakan'>Go to peralatan-tambahan review page</a>";
+            }
+
+            // Permohonan LVP roles: FAD, KDP, FAN, KCSPTN, PPN
+            // $permohonanLvpRoles = ['FAD', 'KDP', 'FAN', 'KCSPTN', 'PPN'];
+            // if (in_array($role, $permohonanLvpRoles)) {
+            //     $links .= " | <a href='/permohonan-lvp/semakan'>Go to permohonan-lvp review page</a>";
+            // }
+
+            return 'Role switched to: '.$role.'. '.$links;
+        }
+
+        return 'Role not found';
+    })->middleware('auth');
+
+    // TEMPORARY: For development testing vessel location - REMOVE IN PRODUCTION
+    Route::get('/test-switch-negeri/{negeri}', function ($negeri) {
+        if (app()->environment() !== 'local') {
+            abort(404);
+        }
+
+        $user = Auth::user();
+        if (! $user) {
+            return 'Please login first';
+        }
+
+        $validNegeri = ['sarawak', 'sabah', 'johor', 'kedah', 'kelantan', 'melaka', 'negeri-sembilan', 'pahang', 'perak', 'perlis', 'penang', 'selangor', 'terengganu', 'kuala-lumpur', 'labuan', 'putrajaya'];
+        if (! in_array(strtolower($negeri), $validNegeri)) {
+            return 'Invalid negeri. Valid options: '.implode(', ', $validNegeri);
+        }
+
+        // Get latest application for testing
+        $latestApp = DB::table('pp_tz_01_applications as app')
+            ->join('vessels as v', 'v.id', '=', 'app.vessel_id')
+            ->orderBy('app.created_at', 'desc')
+            ->select('app.id', 'v.id as vessel_id', 'v.no_pendaftaran', 'v.negeri')
+            ->first();
+
+        if (! $latestApp) {
+            return 'No applications found for testing';
+        }
+
+        // Update vessel negeri
+        $updatedNegeri = ucfirst(str_replace('-', ' ', $negeri));
+        DB::table('vessels')
+            ->where('id', $latestApp->vessel_id)
+            ->update(['negeri' => $updatedNegeri]);
+
+        // Re-route existing applications based on new negeri
+        $rerouted = DB::table('pp_tz_01_applications as app')
+            ->join('vessels as v', 'v.id', '=', 'app.vessel_id')
+            ->where('v.id', $latestApp->vessel_id)
+            ->whereIn('app.current_stage', ['PPW', 'FAN'])
+            ->select('app.id', 'app.current_stage', 'v.negeri')
+            ->get();
+
+        $rerouteCount = 0;
+        foreach ($rerouted as $app) {
+            $shouldBePPW = strtolower($updatedNegeri) === 'sarawak';
+            $currentStage = $app->current_stage;
+
+            if ($shouldBePPW && $currentStage === 'FAN') {
+                // Move from FAN to PPW
+                DB::table('pp_tz_01_applications')
+                    ->where('id', $app->id)
+                    ->update(['current_stage' => 'PPW']);
+                $rerouteCount++;
+            } elseif (! $shouldBePPW && $currentStage === 'PPW') {
+                // Move from PPW to FAN
+                DB::table('pp_tz_01_applications')
+                    ->where('id', $app->id)
+                    ->update(['current_stage' => 'FAN']);
+                $rerouteCount++;
+            }
+        }
+
+        $message = 'Vessel negeri switched to: '.$updatedNegeri.' for vessel '.$latestApp->no_pendaftaran;
+        if ($rerouteCount > 0) {
+            $message .= ". Re-routed {$rerouteCount} application(s) to correct stage.";
+        }
+        $message .= ". <a href='/tukar-zon/semakan'>Go to tukar-zon review page</a>";
+
+        return $message;
+    })->middleware('auth');
+
+});
 
 // Route::group(['prefix' => 'Mydid', 'as' => 'Mydid.'], function () {
 
-        // Route::group(['prefix' => 'MydidTest', 'as' => 'MydidTest.'], function () {
-           
-    //     });
-    // });
+// Route::group(['prefix' => 'MydidTest', 'as' => 'MydidTest.'], function () {
+
+//     });
+// });
 
 // Define the route
 // Route::post('/button-action', [AppointmentController::class, 'handleButton'])->name('button.action');
-
-
-
