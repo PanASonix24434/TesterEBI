@@ -14,8 +14,11 @@ class SemakanStokController extends Controller
     {
         $user = auth()->user();
         \Log::info('SemakanStokController user peranan: ' . ($user->peranan ?? 'NULL'));
-        if (!$user || stripos($user->peranan ?? '', 'KETUA CAWANGAN') === false) {
-            abort(403, 'Unauthorized');
+        \Log::info('User is_admin: ' . ($user->is_admin ?? 'false'));
+        
+        // Allow super admin or KETUA CAWANGAN
+        if (!$user->is_admin && stripos($user->peranan ?? '', 'KETUA CAWANGAN') === false) {
+            abort(403, 'Anda tidak mempunyai kebenaran untuk mengakses halaman ini. Peranan anda: ' . ($user->peranan ?? 'Tiada'));
         }
 
         // Get all available years from status_stocks
@@ -45,8 +48,10 @@ class SemakanStokController extends Controller
     public function senaraiStatus()
     {
         $user = auth()->user();
-        if (!$user || stripos($user->peranan ?? '', 'KETUA CAWANGAN') === false) {
-            abort(403, 'Unauthorized');
+        
+        // Allow super admin or KETUA CAWANGAN
+        if (!$user->is_admin && stripos($user->peranan ?? '', 'KETUA CAWANGAN') === false) {
+            abort(403, 'Anda tidak mempunyai kebenaran untuk mengakses halaman ini. Peranan anda: ' . ($user->peranan ?? 'Tiada'));
         }
 
         $years = \App\Models\StatusStock::whereNotNull('tahun')->distinct()->orderBy('tahun', 'desc')->pluck('tahun');

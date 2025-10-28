@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::table('status_stocks', function (Blueprint $table) {
             if (!Schema::hasColumn('status_stocks', 'final_decision_by')) {
-                $table->char('final_decision_by', 36)->nullable()->after('final_decision');
+                $table->char('final_decision_by', 36)->nullable()->after('submitted_by');
             }
             if (!Schema::hasColumn('status_stocks', 'final_decision_at')) {
                 $table->timestamp('final_decision_at')->nullable()->after('final_decision_by');

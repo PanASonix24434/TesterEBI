@@ -9,7 +9,9 @@ class AddVerificationModalShownToProfileUsersTable extends Migration
     public function up()
     {
         Schema::table('profile_users', function (Blueprint $table) {
-            $table->boolean('verification_modal_shown')->default(false)->after('verify_status');
+            if (!Schema::hasColumn('profile_users', 'verification_modal_shown')) {
+                $table->boolean('verification_modal_shown')->default(false)->after('is_active');
+            }
         });
     }
 

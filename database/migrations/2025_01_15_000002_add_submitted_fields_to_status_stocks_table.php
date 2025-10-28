@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::table('status_stocks', function (Blueprint $table) {
             // Add submitted fields if they don't exist
             if (!Schema::hasColumn('status_stocks', 'submitted_at')) {
-                $table->timestamp('submitted_at')->nullable()->after('final_decision');
+                $table->timestamp('submitted_at')->nullable()->after('deleted_by');
             }
             if (!Schema::hasColumn('status_stocks', 'submitted_by')) {
                 $table->char('submitted_by', 36)->nullable()->after('submitted_at');

@@ -12,8 +12,11 @@ class KeputusanStatusController extends Controller
     {
         $user = auth()->user();
         \Log::info('KeputusanStatusController user peranan: ' . ($user->peranan ?? 'NULL'));
-        if (!$user || stripos($user->peranan ?? '', 'PENGARAH KANAN') === false) {
-            abort(403, 'Unauthorized');
+        \Log::info('User is_admin: ' . ($user->is_admin ?? 'false'));
+        
+        // Allow super admin or PENGARAH KANAN
+        if (!$user->is_admin && stripos($user->peranan ?? '', 'PENGARAH KANAN') === false) {
+            abort(403, 'Anda tidak mempunyai kebenaran untuk mengakses halaman ini. Peranan anda: ' . ($user->peranan ?? 'Tiada'));
         }
         
         // Get all fish types from database

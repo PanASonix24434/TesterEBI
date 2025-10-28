@@ -16,7 +16,15 @@ class StatusStockController extends Controller
         $user = auth()->user();
         $peranan = strtoupper($user->peranan ?? '');
         \Log::info('User peranan (index): ' . $peranan);
-        if (strpos($peranan, 'PEGAWAI PERIKANAN NEGERI') !== false) {
+        \Log::info('User ID: ' . $user->id);
+        \Log::info('User name: ' . $user->name);
+        \Log::info('User is_admin: ' . ($user->is_admin ?? 'false'));
+        
+        // Allow super admin access
+        if ($user->is_admin) {
+            \Log::info('Access granted to status-stock.kemaskini (Super Admin)');
+            // continue to show the page
+        } elseif (strpos($peranan, 'PEGAWAI PERIKANAN NEGERI') !== false) {
             \Log::info('Access granted to status-stock.kemaskini');
             // continue to show the page
         } elseif (strpos($peranan, 'KETUA CAWANGAN') !== false) {
@@ -26,7 +34,8 @@ class StatusStockController extends Controller
             \Log::info('Redirecting to keputusan-status.index from index');
             return redirect()->route('keputusan-status.index');
         } else {
-            abort(403, 'Unauthorized');
+            \Log::error('Access denied for user: ' . $user->name . ' with peranan: ' . $peranan);
+            abort(403, 'Anda tidak mempunyai kebenaran untuk mengakses halaman ini. Peranan anda: ' . ($user->peranan ?? 'Tiada'));
         }
         $fishTypes = FishType::all();
         $selectedYear = request('tahun');

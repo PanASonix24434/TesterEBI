@@ -2962,3 +2962,51 @@ Route::get('/keputusan_status/download_dokumen_kelulusan_kpp', [KeputusanStatusC
 
 // Define the route
 Route::post('/button-action', [AppointmentController::class, 'handleButton'])->name('button.action');
+
+// ===================================================================================================
+// SSD STOCK MANAGEMENT ROUTES - PP-MS-04
+// ===================================================================================================
+Route::prefix('ssd-stock-management')->name('ssd-stock.')->middleware('auth')->group(function () {
+    
+    // KDP Routes
+    Route::prefix('kdp')->name('kdp.')->group(function () {
+        Route::get('/mohon-stok', [App\Http\Controllers\SsdStockController::class, 'index'])->name('mohon-stok');
+        Route::post('/mohon-stok/add-item', [App\Http\Controllers\SsdStockController::class, 'addItem'])->name('mohon-stok.add-item');
+        Route::post('/mohon-stok/store', [App\Http\Controllers\SsdStockController::class, 'store'])->name('mohon-stok.store');
+        Route::get('/terima-stok', function () { return view('app.ssd_stock.kdp.terima_stok'); })->name('terima-stok');
+        Route::get('/terima-penyerahan', function () { return view('app.ssd_stock.kdp.terima_penyerahan'); })->name('terima-penyerahan');
+        Route::get('/key-in-serahan', function () { return view('app.ssd_stock.kdp.key_in_serahan'); })->name('key-in-serahan');
+        Route::get('/key-out-bulanan', function () { return view('app.ssd_stock.kdp.key_out_bulanan'); })->name('key-out-bulanan');
+    });
+    
+        // KCSPT(N) Routes
+        Route::prefix('kcstp')->name('kcstp.')->group(function () {
+            Route::get('/sokongan-stok', [App\Http\Controllers\SsdStockController::class, 'sokonganStok'])->name('sokongan-stok');
+            Route::post('/sokongan-stok/store', [App\Http\Controllers\SsdStockController::class, 'storeSokongan'])->name('sokongan-stok.store');
+            Route::get('/terima-stok', [App\Http\Controllers\SsdStockController::class, 'terimaStok'])->name('terima-stok');
+            Route::post('/terima-stok/store', [App\Http\Controllers\SsdStockController::class, 'storeTerimaStok'])->name('terima-stok.store');
+            Route::get('/serahan-stok-kdp', [App\Http\Controllers\SsdStockController::class, 'serahanStokKdp'])->name('serahan-stok-kdp');
+            Route::post('/serahan-stok-kdp/store', [App\Http\Controllers\SsdStockController::class, 'storeSerahanKdp'])->name('serahan-stok-kdp.store');
+            Route::get('/terima-data-bulanan', function () { return view('app.ssd_stock.kcstp.terima_data_bulanan'); })->name('terima-data-bulanan');
+            Route::get('/senarai-pelupusan', function () { return view('app.ssd_stock.kcstp.senarai_pelupusan'); })->name('senarai-pelupusan');
+            Route::get('/key-out-pelupusan', function () { return view('app.ssd_stock.kcstp.key_out_pelupusan'); })->name('key-out-pelupusan');
+        });
+    
+    // PPN Routes
+    Route::prefix('ppn')->name('ppn.')->group(function () {
+        Route::get('/pengesahan-pelupusan', function () { return view('app.ssd_stock.ppn.pengesahan_pelupusan'); })->name('pengesahan-pelupusan');
+    });
+    
+    // FA(HQ) Routes
+    Route::prefix('fa-hq')->name('fa-hq.')->group(function () {
+        Route::get('/serahan-stok-ppn', [App\Http\Controllers\SsdStockController::class, 'serahanStokPpn'])->name('serahan-stok-ppn');
+        Route::post('/serahan-stok-ppn/store', [App\Http\Controllers\SsdStockController::class, 'storeSerahanPpn'])->name('serahan-stok-ppn.store');
+    });
+    
+        // PPL Routes
+        Route::prefix('ppl')->name('ppl.')->group(function () {
+            Route::get('/kelulusan-stok', [App\Http\Controllers\SsdStockController::class, 'kelulusanStok'])->name('kelulusan-stok');
+            Route::post('/kelulusan-stok/store', [App\Http\Controllers\SsdStockController::class, 'storeKelulusan'])->name('kelulusan-stok.store');
+        });
+});
+// ===================================================================================================

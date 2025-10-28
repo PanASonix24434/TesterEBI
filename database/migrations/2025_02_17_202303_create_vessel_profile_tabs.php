@@ -61,7 +61,7 @@ class CreateVesselProfileTabs extends Migration
             $table->string('catatan')->nullable();
             $table->boolean('baru');
             $table->boolean('asal');
-            $table->foreign('no_pendaftaran_kapal')->references('no_pendaftaran')->on('vessels')->onDelete('cascade');
+            $table->foreign('no_pendaftaran_kapal')->references('vessel_no')->on('vessels')->onDelete('cascade');
             $table->timestamps();
         });
 
@@ -84,7 +84,7 @@ class CreateVesselProfileTabs extends Migration
             $table->string('gambar_pev')->nullable();
             $table->string('gambar_turbo')->nullable();
             $table->string('gambar_generator')->nullable();
-            $table->foreign('no_pendaftaran_kapal')->references('no_pendaftaran')->on('vessels')->onDelete('cascade');
+            $table->foreign('no_pendaftaran_kapal')->references('vessel_no')->on('vessels')->onDelete('cascade');
             $table->timestamps();
         });
 
@@ -98,7 +98,7 @@ class CreateVesselProfileTabs extends Migration
             $table->string('daerah');
             $table->date('tarikh_aktif_pemilikan');
             $table->string('status_pemilikan');
-            $table->foreign('no_pendaftaran_kapal')->references('no_pendaftaran')->on('vessels')->onDelete('cascade');
+            $table->foreign('no_pendaftaran_kapal')->references('vessel_no')->on('vessels')->onDelete('cascade');
             $table->timestamps();
         });
 
@@ -118,7 +118,7 @@ class CreateVesselProfileTabs extends Migration
             $table->date('tarikh_tamat_plks')->nullable();
             $table->string('negara')->nullable();
             $table->integer('warganegara');
-            $table->foreign('no_pendaftaran_kapal')->references('no_pendaftaran')->on('vessels')->onDelete('cascade');
+            $table->foreign('no_pendaftaran_kapal')->references('vessel_no')->on('vessels')->onDelete('cascade');
             $table->timestamps();
         });
 
@@ -133,7 +133,7 @@ class CreateVesselProfileTabs extends Migration
             $table->string('kesalahan');
             $table->date('tarikh');
             $table->string('keputusan');
-            $table->foreign('no_pendaftaran_kapal')->references('no_pendaftaran')->on('vessels')->onDelete('cascade');
+            $table->foreign('no_pendaftaran_kapal')->references('vessel_no')->on('vessels')->onDelete('cascade');
             $table->timestamps();
         });
     }
