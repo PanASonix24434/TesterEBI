@@ -1,323 +1,351 @@
-@php
-    // Allow multiple instances safely
-    $wrapId = $wrapId ?? '1';
-    $licenseNo = $licenseNo ?? 'LIC-2025-000123';
-    $histId = "hist-{$wrapId}";
-    $modalId = "printResultModal-{$wrapId}";
-@endphp
+{{-- 
+    Partial: License Printing Form with History
+    Props: $application (ApplicationSampan model instance)
+--}}
 
-<!-- Cetakan Section (hide/lock it from the parent until PIN verified) -->
-<div class="cetakan-wrap d-none" data-wrap-id="{{ $wrapId }}">
+<!-- Header + Sub-header -->
+<h5 class="fw-bold mb-0">Cetak Lesen & Rekod Keputusan</h5>
+<small class="text-muted">
+    Masukkan No. SSD, jalankan cetakan, kemudian rekod keputusan (Lulus/Rosak). Jika rosak, nyatakan sebab & catatan.
+</small>
+<hr>
 
-    {{-- <div class="alert alert-primary d-flex align-items-center" role="alert">
-        <i class="fa fa-shield-alt me-2"></i>
-        <div>Setiap siri kertas lesen adalah unik dan akan direkod untuk setiap cubaan cetakan.</div>
-    </div> --}}
-
-    <div class="table-responsive rounded border p-2">
-        <table class="table-borderless cetakan-table table align-middle">
-            <thead class="table-primary">
-                <tr>
-                    <th style="min-width:160px;">No Lesen</th>
-                    <th style="min-width:220px;">Siri Kertas Lesen</th>
-                    <th style="width:160px;">Tindakan</th>
-                    <th>Status</th>
-                    <th style="width:110px;">Rekod</th>
-                </tr>
-            </thead>
-            <tbody>
-                <!-- Single row (demo) -->
-                <tr data-row-id="{{ $wrapId }}">
-                    <td class="lic-no">{{ $licenseNo }}</td>
-                    <td>
-                        <input type="text" class="form-control form-control-sm serial-input" placeholder="Contoh: SLP-001234" required>
-                        <div class="invalid-feedback">Siri diperlukan & tidak boleh diguna semula.</div>
-                    </td>
-                    <td>
-                        <!-- DEFAULT button: plain Bootstrap modal trigger (no loading state) -->
-                        <button type="button" class="btn btn-sm btn-primary action-print" data-bs-toggle="modal"
-                            data-bs-target="#{{ $modalId }}">
-                            Cetak
+<div class="responsive rounded border">
+    <table class="mb-2 table align-middle">
+        <thead class="table-primary">
+            <tr>
+                <th style="width:280px;">Medan</th>
+                <th>Nilai</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Siri Kertas + Cetak inline -->
+            <tr>
+                <td class="fw-semibold py-1">No. SSD</td>
+                <td class="py-1">
+                    <div class="input-group">
+                        <input id="serial_no" type="text" class="form-control my-3" placeholder="SLP-001234" required>
+                        <button id="print-btn" type="button" class="btn btn-primary my-3" title="Cetak Lesen">
+                            <i class="fas fa-print me-1"></i> Cetak
                         </button>
-                    </td>
-                    <td class="status-cell">
-                        <span class="badge bg-secondary">Belum dicetak</span>
-                    </td>
-                    <td class="text-center">
-                        <button class="btn btn-sm btn-outline-secondary view-history" data-bs-toggle="collapse" data-bs-target="#{{ $histId }}">
-                            <i class="fa fa-list"></i>
-                        </button>
-                    </td>
-                </tr>
+                    </div>
+                </td>
+            </tr>
 
-                <!-- Collapsible history (nested row preserved) -->
-                <tr class="bg-light collapse" id="{{ $histId }}">
-                    <td colspan="5">
-                        <div class="p-2">
-                            <div class="fw-bold mb-2">Rekod Cetakan</div>
-                            <div class="table-responsive">
-                                <table class="table-sm table-borderless history-table mb-0 table">
-                                    <thead class="table-primary">
-                                        <tr>
-                                            <th>Bil</th>
-                                            <th>Masa</th>
-                                            <th>Siri Kertas</th>
-                                            <th>Keputusan</th>
-                                            <th>Sebab Rosak</th>
-                                            <th>Catatan</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody></tbody>
-                                </table>
+            <!-- Keputusan + Butiran Rosak (inline) -->
+            <tr>
+                <td class="fw-semibold py-1">Keputusan</td>
+                <td class="controls py-1">
+                    <div class="d-flex align-items-center my-3 mb-2 flex-wrap gap-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="result_radio" id="result_lulus" value="lulus" checked>
+                            <label class="form-check-label" for="result_lulus">Lulus</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="result_radio" id="result_rosak" value="rosak">
+                            <label class="form-check-label" for="result_rosak">Rosak</label>
+                        </div>
+                    </div>
+
+                    <!-- Hidden by default; shown when "Rosak" -->
+                    <div class="defect-fields" style="display:none">
+                        <div class="row g-2">
+                            <div class="col-12 col-md-6">
+                                <label for="defect_reason" class="form-label fw-semibold mb-1">Sebab Kecacatan</label>
+                                <select id="defect_reason" class="form-select">
+                                    <option value="">-- Pilih --</option>
+                                    <option value="pudar">Cetakan pudar/bergaris</option>
+                                    <option value="koyak">Kertas koyak/kedut</option>
+                                    <option value="jam">Kertas tersumbat</option>
+                                    <option value="senget">Penjajaran senget</option>
+                                    <option value="lain">Lain-lain</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="defect_note" class="form-label fw-semibold mb-1">Catatan</label>
+                                <input id="defect_note" type="text" class="form-control" placeholder="Butiran ringkas (pilihan)">
                             </div>
                         </div>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
+                    </div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
 </div>
 
-<!-- Modal (scoped to this instance via $modalId) -->
-<div class="modal fade" id="{{ $modalId }}" tabindex="-1" aria-labelledby="{{ $modalId }}Label" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h6 class="modal-title fw-bold" id="{{ $modalId }}Label"><i class="fa fa-print me-1"></i> Sahkan Hasil Cetakan</h6>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
-            </div>
-            <div class="modal-body">
-                <div class="small text-muted mb-2">
-                    No Lesen: <span class="fw-semibold cetakan-modal-lic">—</span><br>
-                    Siri Kertas: <span class="fw-semibold cetakan-modal-serial">—</span>
-                </div>
-
-                <div class="rounded border p-2">
-                    <div class="form-check">
-                        <input class="form-check-input cetakan-res-ok" type="radio" name="print_result_{{ $wrapId }}" value="ok" checked>
-                        <label class="form-check-label">Lulus (Tiada Kecacatan)</label>
-                    </div>
-                    <hr class="my-2">
-                    <div class="form-check mb-2">
-                        <input class="form-check-input cetakan-res-defect" type="radio" name="print_result_{{ $wrapId }}" value="defect">
-                        <label class="form-check-label">Rosak / Kecacatan</label>
-                    </div>
-
-                    <div class="cetakan-defect-fields ps-4" style="display:none;">
-                        <div class="mb-2">
-                            <label class="form-label small fw-semibold">Sebab Kecacatan</label>
-                            <select class="form-select form-select-sm cetakan-defect-reason">
-                                <option value="">-- Pilih sebab --</option>
-                                <option>Cetakan pudar/bergaris</option>
-                                <option>Kertas koyak/kedut</option>
-                                <option>Kertas tersumbat</option>
-                                <option>Penjajaran senget</option>
-                                <option>Lain-lain</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="form-label small fw-semibold">Catatan (pilihan)</label>
-                            <textarea class="form-control form-control-sm cetakan-defect-note" rows="2" placeholder="Nyatakan butiran ringkas..."></textarea>
-                        </div>
-                        <div class="text-danger small d-none cetakan-defect-error">Sebab kecacatan diperlukan.</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="modal-footer">
-                <button class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                <button class="btn btn-primary cetakan-confirm-btn">Sahkan & Rekod</button>
-            </div>
-        </div>
-    </div>
+<div class="d-flex justify-content-end my-2">
+    <button id="save-record-btn" type="button" class="btn btn-primary btn-sm">
+        <i class="fas fa-save me-1"></i> Sahkan Rekod
+    </button>
 </div>
 
-<!-- Minimal styles used by the partial -->
+<!-- Alert messages -->
+<div id="alert-container"></div>
+
+<!-- Sejarah -->
+<h5 class="fw-bold mb-0 mt-4">Sejarah Cetakan</h5>
+<small class="text-muted">
+    Senarai percubaan cetakan beserta siri kertas, keputusan, sebab rosak dan catatan.
+</small>
+<hr>
+<div class="responsive rounded border">
+    <table id="history-table" class="mb-0 table align-middle">
+        <thead class="table-primary">
+            <tr>
+                <th style="width:60px;">Bil</th>
+                <th style="min-width:160px;">Masa</th>
+                <th style="min-width:160px;">Siri Kertas</th>
+                <th style="min-width:120px;">Keputusan</th>
+                <th style="min-width:180px;">Sebab Rosak</th>
+                <th>Catatan</th>
+            </tr>
+        </thead>
+        <tbody id="history-tbody">
+            <tr class="text-muted">
+                <td colspan="6" class="py-3 text-center">Memuatkan...</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
 <style>
-    .history-table td,
-    .history-table th {
+    .table td,
+    .table th {
         white-space: nowrap;
     }
 
-    .serial-input.disabled {
-        background: #f8f9fa;
-    }
-
-    .d-none {
-        display: none !important;
+    @media print {
+        .btn {
+            display: none !important;
+        }
     }
 </style>
 
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
 <script>
-    // cetakan.js
-    (function() {
-        // Public API for parent (PIN flow) to unlock/show a specific instance
-        window.Cetakan = window.Cetakan || {};
-        window.Cetakan.unlock = function(wrapId) {
-            const wrap = document.querySelector(`.cetakan-wrap[data-wrap-id="${wrapId}"]`);
-            if (!wrap) return;
+(function($) {
+    'use strict';
 
-            wrap.classList.remove('d-none');
+    // Configuration
+    const APP_ID = @json($application->id ?? '');
+    const PRINT_URL = @json(route('sampan-application.kdp.card_print.print_card', ['id' => $application->id ?? '']));
+    const SAVE_URL = @json(route('sampan-application.kdp.card_print.license_print_record.save'));
+    const HISTORY_URL = @json(route('sampan-application.kdp.card_print.license_print_history'));
+    const CSRF_TOKEN = $('meta[name="csrf-token"]').attr('content') || '';
 
-            const row = wrap.querySelector('tr[data-row-id]');
-            const serialInput = row.querySelector('.serial-input');
-            const btn = row.querySelector('.action-print');
+    // Elements
+    const $serialNo = $('#serial_no');
+    const $printBtn = $('#print-btn');
+    const $resultRadios = $('input[name="result_radio"]');
+    const $defectFields = $('.defect-fields');
+    const $defectReason = $('#defect_reason');
+    const $defectNote = $('#defect_note');
+    const $saveBtn = $('#save-record-btn');
+    const $alertContainer = $('#alert-container');
+    const $historyTbody = $('#history-tbody');
 
-            serialInput.disabled = false;
-            btn.disabled = false;
-            btn.classList.remove('btn-secondary');
-            btn.classList.add('btn-primary');
-        };
+    // Show alert message
+    function showAlert(message, type = 'success') {
+        const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+        const icon = type === 'success' ? 'check-circle' : 'exclamation-triangle';
+        
+        const $alert = $(`
+            <div class="alert ${alertClass} alert-dismissible fade show" role="alert">
+                <i class="fas fa-${icon} me-2"></i>${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        `);
+        
+        $alertContainer.html($alert);
+        
+        // Auto-dismiss after 5 seconds
+        setTimeout(() => {
+            $alert.fadeOut(300, function() { $(this).remove(); });
+        }, 5000);
+    }
 
-        // Initialize every .cetakan-wrap on the page
-        document.addEventListener('DOMContentLoaded', () => {
-            document.querySelectorAll('.cetakan-wrap').forEach(initCetakanInstance);
-        });
-
-        function initCetakanInstance(wrap) {
-            const wrapId = wrap.getAttribute('data-wrap-id') || '1';
-            const row = wrap.querySelector('tr[data-row-id]');
-            if (!row) return;
-
-            const serialInput = row.querySelector('.serial-input');
-            const btn = row.querySelector('.action-print');
-            const licNo = row.querySelector('.lic-no')?.textContent?.trim() || '';
-            const statusCell = row.querySelector('.status-cell');
-            const modal = document.getElementById(`printResultModal-${wrapId}`);
-
-            // start locked; parent will call Cetakan.unlock(wrapId) after PIN verified
-            lock(true);
-
-            const usedSerials = new Set();
-            row.dataset.attempt = '0';
-
-            // Validate before modal opens; block if invalid/duplicate
-            btn.addEventListener('click', (e) => {
-                if (btn.dataset.locked === '1') return;
-                const serial = (serialInput.value || '').trim();
-                const valid = serial.length > 0 && !usedSerials.has(serial);
-                serialInput.classList.toggle('is-invalid', !valid);
-                if (!valid) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                }
-            });
-
-            // Populate modal on open
-            modal.addEventListener('show.bs.modal', () => {
-                modal.querySelector('.cetakan-modal-lic').textContent = licNo;
-                modal.querySelector('.cetakan-modal-serial').textContent = (serialInput.value || '').trim() || '—';
-
-                modal.querySelector('.cetakan-res-ok').checked = true;
-                modal.querySelector('.cetakan-res-defect').checked = false;
-                modal.querySelector('.cetakan-defect-fields').style.display = 'none';
-                modal.querySelector('.cetakan-defect-reason').value = '';
-                modal.querySelector('.cetakan-defect-note').value = '';
-                modal.querySelector('.cetakan-defect-error').classList.add('d-none');
-            });
-
-            // Toggle defect fields
-            modal.querySelector('.cetakan-res-defect').addEventListener('change', (e) => {
-                modal.querySelector('.cetakan-defect-fields').style.display = e.target.checked ? '' : 'none';
-            });
-            modal.querySelector('.cetakan-res-ok').addEventListener('change', (e) => {
-                if (e.target.checked) modal.querySelector('.cetakan-defect-fields').style.display = 'none';
-            });
-
-            // Confirm & record
-            modal.querySelector('.cetakan-confirm-btn').addEventListener('click', () => {
-                const serial = (serialInput.value || '').trim();
-                if (!serial || usedSerials.has(serial)) {
-                    serialInput.classList.add('is-invalid');
-                    return;
-                }
-
-                const isDefect = modal.querySelector('.cetakan-res-defect').checked;
-                const reasonSel = modal.querySelector('.cetakan-defect-reason');
-                const noteEl = modal.querySelector('.cetakan-defect-note');
-                const errEl = modal.querySelector('.cetakan-defect-error');
-
-                if (isDefect && !reasonSel.value) {
-                    errEl.classList.remove('d-none');
-                    return;
-                }
-                errEl.classList.add('d-none');
-
-                const attemptNo = (parseInt(row.dataset.attempt, 10) || 0) + 1;
-                row.dataset.attempt = String(attemptNo);
-
-                const histTbody = row.nextElementSibling.querySelector('.history-table tbody');
-                const tr = document.createElement('tr');
-                const time = nowFmt();
-                const decisionBadge = isDefect ? '<span class="badge bg-danger">Batal</span>' :
-                    '<span class="badge bg-success">Lulus</span>';
-                const reason = isDefect ? reasonSel.value : '';
-                const note = isDefect ? (noteEl.value || '-') : '-';
-
-                tr.innerHTML = `
-        <td>${attemptNo}</td>
-        <td>${time}</td>
-        <td>${escapeHtml(serial)}</td>
-        <td>${decisionBadge}</td>
-        <td>${escapeHtml(reason || '-')}</td>
-        <td>${escapeHtml(note)}</td>
-      `;
-                histTbody.appendChild(tr);
-
-                usedSerials.add(serial);
-
-                if (isDefect) {
-                    statusCell.innerHTML = `
-          <span class="badge bg-warning text-dark">Kecacatan dilapor</span>
-          <small class="text-muted ms-1">Sedia untuk cetak semula #${attemptNo + 1}</small>
-        `;
-                    btn.classList.remove('btn-success');
-                    btn.classList.add('btn-primary');
-                    serialInput.value = '';
-                    serialInput.classList.remove('is-invalid');
-                    serialInput.focus();
-                } else {
-                    statusCell.innerHTML = `
-          <span class="badge bg-success">Selesai</span>
-          <small class="text-muted ms-1">Siri: ${escapeHtml(serial)}</small>
-        `;
-                    btn.classList.remove('btn-primary');
-                    btn.classList.add('btn-success');
-                    btn.dataset.locked = '1';
-                    serialInput.setAttribute('readonly', 'readonly');
-                    serialInput.classList.add('disabled');
-                    btn.disabled = true; // finalize demo
-                }
-
-                const bsModal = bootstrap.Modal.getInstance(modal);
-                if (bsModal) bsModal.hide();
-            });
-
-            // helpers
-            function lock(on) {
-                serialInput.disabled = on;
-                btn.disabled = on;
-                btn.classList.toggle('btn-secondary', on);
-                btn.classList.toggle('btn-primary', !on);
-                if (on) btn.title = 'Sahkan PIN untuk mencetak';
-                else btn.title = '';
-            }
-
-            function nowFmt() {
-                const d = new Date();
-                const pad = n => String(n).padStart(2, '0');
-                return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-            }
-
-            function escapeHtml(s) {
-                return String(s).replace(/[&<>"']/g, m => ({
-                    '&': '&amp;',
-                    '<': '&lt;',
-                    '>': '&gt;',
-                    '"': '&quot;',
-                    "'": '&#39;'
-                } [m]));
-            }
+    // Toggle defect fields based on result selection
+    function updateDefectFields() {
+        const isDefect = $('input[name="result_radio"]:checked').val() === 'rosak';
+        if (isDefect) {
+            $defectFields.stop(true, true).slideDown(150);
+        } else {
+            $defectFields.stop(true, true).slideUp(150);
+            $defectReason.val('');
+            $defectNote.val('');
         }
-    })();
+    }
+
+    // Print button handler
+    $printBtn.on('click', function() {
+        const serialNo = $serialNo.val().trim();
+        
+        if (!serialNo) {
+            showAlert('Sila masukkan No. SSD terlebih dahulu.', 'error');
+            $serialNo.focus();
+            return;
+        }
+        
+        // Open print window with serial number as query parameter
+        const printUrlWithSerial = PRINT_URL + '?type=lesen&siri=' + encodeURIComponent(serialNo);
+        window.open(printUrlWithSerial, 'licensePrint', 'width=900,height=750,scrollbars=yes,resizable=yes');
+    });
+
+    // Save record button handler
+    $saveBtn.on('click', async function() {
+        const serialNo = $serialNo.val().trim();
+        const result = $('input[name="result_radio"]:checked').val();
+        const defectReason = $defectReason.val();
+        const defectNote = $defectNote.val().trim();
+
+        // Validation
+        if (!serialNo) {
+            showAlert('Sila masukkan No. SSD.', 'error');
+            $serialNo.focus();
+            return;
+        }
+
+        if (result === 'rosak' && !defectReason) {
+            showAlert('Sila pilih sebab kecacatan.', 'error');
+            $defectReason.focus();
+            return;
+        }
+
+        // Disable button during save
+        $saveBtn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span> Menyimpan...');
+
+        try {
+            const response = await fetch(SAVE_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': CSRF_TOKEN
+                },
+                body: JSON.stringify({
+                    application_id: APP_ID,
+                    serial_no: serialNo,
+                    result: result,
+                    defect_reason: result === 'rosak' ? defectReason : null,
+                    defect_note: result === 'rosak' ? defectNote : null
+                })
+            });
+
+            const data = await response.json();
+
+            if (response.ok && data.success) {
+                showAlert(data.message || 'Rekod berjaya disimpan!', 'success');
+                
+                // Clear form if successful
+                if (result === 'rosak') {
+                    // Only clear serial for defect, allow retry
+                    $serialNo.val('');
+                } else {
+                    // Clear all for successful print
+                    $serialNo.val('');
+                    $defectReason.val('');
+                    $defectNote.val('');
+                    $('#result_lulus').prop('checked', true);
+                    updateDefectFields();
+                }
+                
+                // Reload history
+                loadHistory();
+            } else {
+                showAlert(data.message || 'Ralat menyimpan rekod.', 'error');
+            }
+
+        } catch (error) {
+            console.error('Save error:', error);
+            showAlert('Ralat rangkaian. Sila cuba lagi.', 'error');
+        } finally {
+            $saveBtn.prop('disabled', false).html('<i class="fas fa-save me-1"></i> Sahkan Rekod');
+        }
+    });
+
+    // Load print history
+    async function loadHistory() {
+        try {
+            const response = await fetch(HISTORY_URL + '?application_id=' + APP_ID, {
+                method: 'GET',
+                headers: {
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': CSRF_TOKEN
+                }
+            });
+
+            const data = await response.json();
+
+            if (response.ok && data.success) {
+                renderHistory(data.records);
+            } else {
+                $historyTbody.html(`
+                    <tr class="text-danger">
+                        <td colspan="6" class="py-3 text-center">Ralat memuatkan sejarah.</td>
+                    </tr>
+                `);
+            }
+
+        } catch (error) {
+            console.error('Load history error:', error);
+            $historyTbody.html(`
+                <tr class="text-danger">
+                    <td colspan="6" class="py-3 text-center">Ralat rangkaian.</td>
+                </tr>
+            `);
+        }
+    }
+
+    // Render history table
+    function renderHistory(records) {
+        if (!records || records.length === 0) {
+            $historyTbody.html(`
+                <tr class="text-muted">
+                    <td colspan="6" class="py-3 text-center">Tiada rekod.</td>
+                </tr>
+            `);
+            return;
+        }
+
+        const rows = records.map((record, index) => {
+            const resultBadge = record.result === 'lulus' 
+                ? '<span class="badge bg-success">Lulus</span>' 
+                : '<span class="badge bg-danger">Rosak</span>';
+            
+            const datetime = new Date(record.created_at);
+            const formattedDate = datetime.toLocaleString('ms-MY', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            return `
+                <tr>
+                    <td class="text-center">${index + 1}</td>
+                    <td>${formattedDate}</td>
+                    <td><strong>${record.serial_no}</strong></td>
+                    <td>${resultBadge}</td>
+                    <td>${record.defect_reason || '-'}</td>
+                    <td>${record.defect_note || '-'}</td>
+                </tr>
+            `;
+        }).join('');
+
+        $historyTbody.html(rows);
+    }
+
+    // Event listeners
+    $resultRadios.on('change', updateDefectFields);
+
+    // Initialize
+    $(function() {
+        updateDefectFields();
+        loadHistory();
+    });
+
+})(jQuery);
 </script>

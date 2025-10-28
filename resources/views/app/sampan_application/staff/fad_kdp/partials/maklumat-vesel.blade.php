@@ -447,10 +447,10 @@
         </table>
 
         <!-- Action Button-->
-        <div class="d-flex justify-content-end gap-2 mt-8">
-            <button type="button" class="btn btn-custom" id="simpanBtn1">
+        <div class="d-flex justify-content-center gap-2 mt-8">
+            <button type="button" class="btn" id="simpanBtn1" style="background-color: #007BFF; color: white;">
                 <i class="fa fa-save"></i> Simpan</button>
-            <button id="seterusnyaBtn1" type="button" class="btn btn-primary nextBtn">Seterusnya 
+            <button id="seterusnyaBtn1" type="button" class="btn nextBtn" style="background-color: #3c2387; color: white; border-color: #3c2387;">Seterusnya 
                 <i class="fa fa-arrow-right"></i></button>
         </div>
     </div>
@@ -505,14 +505,6 @@ document.addEventListener('DOMContentLoaded', function () {
         console.error('Button with ID "seterusnyaBtn1" not found');
     }
 
-    // Setup save button for this tab
-    const simpanBtn1 = document.getElementById('simpanBtn1');
-    if (simpanBtn1) {
-        simpanBtn1.addEventListener('click', function() {
-            console.log('Save button 1 clicked');
-            alert('Fungsi simpan akan ditambah kemudian.');
-        });
-        console.log('Save button 1 initialized');
-    }
+    // Save button handled by global saveDraft() function in main file
 });
 </script>

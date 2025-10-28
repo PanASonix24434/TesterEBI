@@ -127,13 +127,13 @@
         </table>
 
         <!-- Action Button-->
-        <div class="d-flex justify-content-end gap-2 mt-8">
+        <div class="d-flex justify-content-center gap-2 mt-8">
             <button type="button" class="btn btn-dark prevBtn" id="kembaliBtn3">
                 <i class="fa fa-arrow-left"></i> Kembali
             </button>
-            <button type="button" class="btn btn-custom">
+            <button type="button" class="btn" style="background-color: #007BFF; color: white;">
                 <i class="fa fa-save"></i> Simpan</button>
-            <button type="button" class="btn btn-primary nextBtn" id="seterusnyaBtn4">
+            <button type="button" class="btn nextBtn" id="seterusnyaBtn4" style="background-color: #3c2387; color: white; border-color: #3c2387;">
                 Seterusnya <i class="fa fa-arrow-right"></i>
             </button>
         </div>
