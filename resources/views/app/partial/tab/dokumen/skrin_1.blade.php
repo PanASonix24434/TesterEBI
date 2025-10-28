@@ -1,62 +1,68 @@
-<!-- Maklumat Dokumen -->
-<h5 class="fw-bold mb-0">Maklumat Dokumen</h5>
-<small class="text-muted">Senarai dokumen sokongan yang dimuat naik oleh pemohon</small>
-<hr>
+{{-- Tab Dokumen --}}
+<div class="card">
+    <div class="card-header bg-light">
+        <h6 class="mb-0">Dokumen Dimuat Naik</h6>
+    </div>
+    <div class="card-body">
+        @php
+            $hasDocuments = false;
+        @endphp
 
-<div class="rounded border p-1">
-    <table class="table-borderless table">
-        <thead class="table-primary">
-            <tr>
-                <th scope="col">Bil.</th>
-                <th scope="col">Jenis Dokumen</th>
-                <th scope="col">Nama Fail</th>
-                <th scope="col">Tarikh Muat Naik</th>
-                <th scope="col">Tindakan</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>1</td>
-                <td>Geran Vesel</td>
-                <td>geran_vesel.pdf</td>
-                <td>10 Sept 2025</td>
-                <td>
-                    <button class="btn btn-primary btn-sm" onclick="window.open('/vessel/3', '_blank')">
-                        <i class="fa fa-search"></i>
-                    </button>
-                    <button class="btn btn-success btn-sm ms-1">
-                        <i class="fa fa-download"></i>
-                    </button>
-                </td>
-            </tr>
-            <tr>
-                <td>2</td>
-                <td>Surat Kelulusan Pembatalan Lesen</td>
-                <td>kelulusan_pembatalan.pdf</td>
-                <td>12 Sept 2025</td>
-                <td>
-                    <button class="btn btn-primary btn-sm" onclick="window.open('/vessel/3', '_blank')">
-                        <i class="fa fa-search"></i>
-                    </button>
-                    <button class="btn btn-success btn-sm ms-1">
-                        <i class="fa fa-download"></i>
-                    </button>
-                </td>
-            </tr>
-            <tr>
-                <td>3</td>
-                <td>Surat Jual Beli / Akuan Sumpah</td>
-                <td>surat_jualbeli.pdf</td>
-                <td>11 Sept 2025</td>
-                <td>
-                    <button class="btn btn-primary btn-sm" onclick="window.open('/vessel/3', '_blank')">
-                        <i class="fa fa-search"></i>
-                    </button>
-                    <button class="btn btn-success btn-sm ms-1">
-                        <i class="fa fa-download"></i>
-                    </button>
-                </td>
-            </tr>
-        </tbody>
-    </table>
+        @if ($application->resit_pembelian_enjin)
+            @php 
+                $hasDocuments = true;
+                // Remove 'public/' prefix if exists
+                $enjinPath = str_replace('public/', '', $application->resit_pembelian_enjin);
+            @endphp
+            <div class="mb-3">
+                <strong>Resit Pembelian Enjin:</strong><br>
+                <a href="{{ asset('storage/' . $enjinPath) }}" target="_blank" class="btn btn-sm mt-2" style="background-color: #40e0d0; border-color: #40e0d0; color: white;">
+                    <i class="fas fa-download"></i> Muat Turun
+                </a>
+            </div>
+        @endif
+
+        @if ($application->resit_pembelian_bot)
+            @php 
+                $hasDocuments = true;
+                $botPath = str_replace('public/', '', $application->resit_pembelian_bot);
+            @endphp
+            <div class="mb-3">
+                <strong>Resit Pembelian Bot:</strong><br>
+                <a href="{{ asset('storage/' . $botPath) }}" target="_blank" class="btn btn-sm mt-2" style="background-color: #40e0d0; border-color: #40e0d0; color: white;">
+                    <i class="fas fa-download"></i> Muat Turun
+                </a>
+            </div>
+        @endif
+
+        @if ($application->dokumen_jual_beli)
+            @php 
+                $hasDocuments = true;
+                $jualBeliPath = str_replace('public/', '', $application->dokumen_jual_beli);
+            @endphp
+            <div class="mb-3">
+                <strong>Dokumen Jual Beli:</strong><br>
+                <a href="{{ asset('storage/' . $jualBeliPath) }}" target="_blank" class="btn btn-sm mt-2" style="background-color: #40e0d0; border-color: #40e0d0; color: white;">
+                    <i class="fas fa-download"></i> Muat Turun
+                </a>
+            </div>
+        @endif
+
+        @if ($application->payment_receipt_path)
+            @php 
+                $hasDocuments = true;
+                $receiptPath = str_replace('public/', '', $application->payment_receipt_path);
+            @endphp
+            <div class="mb-3">
+                <strong>Resit Bayaran:</strong><br>
+                <a href="{{ asset('storage/' . $receiptPath) }}" target="_blank" class="btn btn-sm mt-2" style="background-color: #40e0d0; border-color: #40e0d0; color: white;">
+                    <i class="fas fa-download"></i> Muat Turun
+                </a>
+            </div>
+        @endif
+
+        @if (!$hasDocuments)
+            <p class="text-muted">Tiada dokumen dimuat naik.</p>
+        @endif
+    </div>
 </div>
