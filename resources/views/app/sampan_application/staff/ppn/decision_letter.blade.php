@@ -1,267 +1,265 @@
 @extends('layouts.app')
 
+@push('styles')
+    <style type="text/css">
+        .bg-primary {
+            background-color: #3C2387 !important;
+        }
+        .nav-tabs .nav-link.active {
+            background-color: #3C2387;
+            color: white;
+        }
+    </style>
+@endpush
+
 @section('content')
-<style>
-  .bg-primary {
-    background-color: #0d6efd !important;
-  }
-  .btn-secondary {
-    background-color: #6c757d !important;
-    color: white;
-    border: 0;
-  }
-  .nav-tabs {
-    border-bottom: 2px solid #dee2e6; /* Add bottom border to tab header */
-  }
-  .nav-tabs .nav-link {
-    color: #0d6efd !important; /* Blue text by default */
-    border: 1px solid transparent;
-    border-top-left-radius: 0.25rem;
-    border-top-right-radius: 0.25rem;
-  }
-  .nav-tabs .nav-link.active {
-    background-color: white;
-    color: #000 !important; /* Black when active */
-    border-color: #dee2e6 #dee2e6 white; /* Top, left, right border only */
-  }
-  .tab-header {
-    padding: 10px 0;
-  }
-  .full-width-input {
-    width: 100%;
-  }
-  .card-header h5 {
-    padding-left: 15px;
-  }
-
-  .timeline-ul {
-  list-style-type: disc;
-  padding-left: 1.5rem;
-}
-
-.timeline-ul li {
-  margin-bottom: 0.5rem;
-}
-
-</style>
-
 <div id="app-content">
   <div class="app-content-area">
     <div class="container-fluid">
       <div class="row">
         <div class="col-12">
+
+          <!-- Main Card -->
           <div class="card shadow mb-4">
-            <div class="card-header tab-header bg-primary text-start">
+            <div class="card-header bg-primary text-white">
               <h5 class="mb-0 text-white">Keputusan Permohonan</h5>
             </div>
-            <div class="card-body text-start">
+            
+            @include('app.partial.basicInfo', ['application' => $application])
 
-              <!-- Two Column Form -->
-              <div class="row">
-                <div class="col-md-6 mb-3">
-                  <label class="form-label fw-bold">Nama Pemilik Vesel</label>
-                  <input type="text" class="form-control" readonly placeholder="{{ $application->applicant->name }}">
-                </div>
-                <div class="col-md-6 mb-3">
-                  <label class="form-label fw-bold">No. Kad Pengenalan</label>
-                  <input type="text" class="form-control" readonly placeholder="{{ $noKp }}">
-                </div>
-                <div class="col-md-6 mb-3">
-                  <label class="form-label fw-bold">Nama Permohonan</label>
-                  <input type="text" class="form-control" readonly placeholder="{{ $namaPermohonan }}">
-                </div>
-                <div class="col-md-6 mb-3">
-                  <label class="form-label fw-bold">No. Rujukan Permohonan</label>
-                  <input type="text" class="form-control" readonly placeholder="{{ $noRujukan }}">
-                </div>
-                <div class="col-md-6 mb-3">
-                  <label class="form-label fw-bold">Tarikh Permohonan</label>
-                  <input type="text" class="form-control" readonly placeholder="{{ $tarikhPermohonan->format('Y-m-d H:i:s') }}">
-                </div>
-                <div class="col-md-6 mb-3">
-                  <label class="form-label fw-bold">No. Pendaftaran Vesel</label>
-                  <input type="text" class="form-control" readonly placeholder="{{ $application->generated_vessel_no ?? '-' }}">
-                </div>
-              </div>
+            <div class="card-body">
+              <!--Tabs-->
+              <div class="mb-3">
+                <ul class="nav nav-tabs" id="myTab" role="tablist">
+                  <li class="nav-item">
+                    <a class="nav-link active" id="pemohon-tab" data-bs-toggle="tab" href="#pemohon" role="tab"
+                      aria-controls="pemohon" aria-selected="true">Pemohon</a>
+                  </li>
 
-              <!-- Tabs -->
-              <ul class="nav nav-tabs mt-4" id="myTab" role="tablist">
-                <li class="nav-item" role="presentation">
-                  <button class="nav-link active" id="dokumen-tab" data-bs-toggle="tab" data-bs-target="#dokumen" type="button" role="tab">Dokumen Permohonan</button>
-                </li>
-                <li class="nav-item" role="presentation">
-                  <button class="nav-link" id="status-tab" data-bs-toggle="tab" data-bs-target="#status" type="button" role="tab">Status Permohonan</button>
-                </li>
-                <li class="nav-item" role="presentation">
-                  <button class="nav-link" id="tindakan-tab" data-bs-toggle="tab" data-bs-target="#tindakan" type="button" role="tab">Tindakan</button>
-                </li>
-              </ul>
+                  <li class="nav-item">
+                    <a class="nav-link" id="vesel-tab" data-bs-toggle="tab" href="#vesel" role="tab"
+                      aria-controls="vesel" aria-selected="false">Vesel</a>
+                  </li>
 
-              <div class="tab-content">
-                <!-- Tab 1 -->
-                <div class="tab-pane fade show active" id="dokumen" role="tabpanel">
-                  <div class="mt-3">
-                    <h5 class="fw-bold">Dokumen Dimuat Naik</h5>
-                    <ul>
-                      {{-- Static application file fields --}}
-                      @if ($application->resit_pembelian_enjin)
-                        <li>
-                          <a href="{{ Storage::url($application->resit_pembelian_enjin) }}" target="_blank">
-                            Resit Pembelian Enjin
-                          </a>
-                        </li>
-                      @endif
+                  <li class="nav-item">
+                    <a class="nav-link" id="permohonan-tab" data-bs-toggle="tab" href="#permohonan" role="tab"
+                      aria-controls="permohonan" aria-selected="false">Permohonan</a>
+                  </li>
 
-                      @if ($application->resit_pembelian_bot)
-                        <li>
-                          <a href="{{ Storage::url($application->resit_pembelian_bot) }}" target="_blank">
-                            Resit Pembelian Bot
-                          </a>
-                        </li>
-                      @endif
+                  <li class="nav-item">
+                    <a class="nav-link" id="dokumen-tab" data-bs-toggle="tab" href="#dokumen" role="tab"
+                      aria-controls="dokumen" aria-selected="false">Dokumen</a>
+                  </li>
 
-                      @if ($application->dokumen_jual_beli)
-                        <li>
-                          <a href="{{ Storage::url($application->dokumen_jual_beli) }}" target="_blank">
-                            Dokumen Jual Beli
-                          </a>
-                        </li>
-                      @endif
+                  <li class="nav-item">
+                    <a class="nav-link" id="kesalahan-tab" data-bs-toggle="tab" href="#kesalahan" role="tab"
+                      aria-controls="kesalahan" aria-selected="false">Rekod Kesalahan</a>
+                  </li>
 
-                      {{-- Dynamic LPI file fields --}}
-                      @php
-                        $lpi = $application->lpiReport;
-                        $lpiPaths = [
-                          'qr_picture_path' => 'QR Picture',
-                          'vessel_picture_left_path' => 'Vessel Picture (Left)',
-                          'vessel_picture_right_path' => 'Vessel Picture (Right)',
-                          'vessel_picture_front_path' => 'Vessel Picture (Front)',
-                          'vessel_picture_back_path' => 'Vessel Picture (Back)',
-                          'vessel_picture_overall_path' => 'Vessel Picture (Overall)',
-                          'engine_picture_path' => 'Engine Picture',
-                          'engine_no_picture_path' => 'Engine No Picture',
-                          'turbo_picture_path' => 'Turbo Picture',
-                          'generator_picture_path' => 'Generator Picture',
-                          'mtu_ais_picture_path' => 'MTU/AIS Picture',
-                          'shipping_lights_picture_path' => 'Shipping Lights Picture',
-                          'jacket_picture_path' => 'Jacket Picture',
-                          'fire_extinguisher_picture_path' => 'Fire Extinguisher Picture',
-                          'inspection_form_path' => 'Inspection Form',
-                          'vessel_picture_during_path' => 'Vessel Picture (During)',
-                          'inspector_owner_picture_path' => 'Inspector/Owner Picture',
-                        ];
-                      @endphp
-                      @foreach ($lpiPaths as $field => $label)
-                        @if (!empty($lpi?->$field))
-                          <li>
-                            <a href="{{ Storage::url($lpi->$field) }}" target="_blank">
-                              {{ $label }}
-                            </a>
-                          </li>
-                        @endif
-                      @endforeach
-                    </ul>
+                  <li class="nav-item">
+                    <a class="nav-link" id="lpi-tab" data-bs-toggle="tab" href="#lpi" role="tab" aria-controls="lpi"
+                      aria-selected="false">Laporan LPI</a>
+                  </li>
 
-                    <div class="d-flex justify-content-center gap-2 mt-4">
-                      <button type="button" class="btn btn-primary" onclick="nextTab('status-tab')">Seterusnya</button>
+                  <li class="nav-item">
+                    <a class="nav-link" id="laporanKejuruteraan-tab" data-bs-toggle="tab" href="#laporanKejuruteraan"
+                      role="tab" aria-controls="laporanKejuruteraan" aria-selected="false">Laporan Kejuruteraan</a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a class="nav-link" id="status-tab" data-bs-toggle="tab" href="#status" role="tab"
+                      aria-controls="status" aria-selected="false">Status Permohonan</a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a class="nav-link" id="tindakan-tab" data-bs-toggle="tab" href="#tindakan" role="tab"
+                      aria-controls="tindakan" aria-selected="false">Tindakan</a>
+                  </li>
+                </ul>
+
+                <div class="tab-content p-4 border border-top-0" id="myTabContent">
+                  <div class="tab-pane fade show active" id="pemohon" role="tabpanel" aria-labelledby="pemohon-tab">
+                    @include('app.partial.tab.pemilik.skrin_1', ['application' => $application])
+                  </div>
+
+                  <div class="tab-pane fade" id="vesel" role="tabpanel" aria-labelledby="vesel-tab">
+                    @include('app.partial.tab.vesel.skrin_1', ['application' => $application])
+                  </div>
+
+                  <div class="tab-pane fade" id="permohonan" role="tabpanel" aria-labelledby="permohonan-tab">
+                    @include('app.partial.tab.permohonan.skrin_1', ['application' => $application])
+                  </div>
+
+                  <div class="tab-pane fade" id="dokumen" role="tabpanel" aria-labelledby="dokumen-tab">
+                    @include('app.partial.tab.dokumen.skrin_1', ['application' => $application])
+                  </div>
+
+                  <div class="tab-pane fade" id="kesalahan" role="tabpanel" aria-labelledby="kesalahan-tab">
+                    @include('app.partial.tab.rekodKesalahan.skrin_1', ['application' => $application])
+                  </div>
+
+                  <div class="tab-pane fade" id="lpi" role="tabpanel" aria-labelledby="lpi-tab">
+                    @include('app.partial.tab.rekodLPI.skrin_1', ['application' => $application])
+                  </div>
+
+                  <div class="tab-pane fade" id="laporanKejuruteraan" role="tabpanel"
+                    aria-labelledby="laporanKejuruteraan-tab">
+                    @include('app.partial.tab.rekodGA.skrin_1', ['application' => $application])
+                  </div>
+
+                  <div class="tab-pane fade" id="status" role="tabpanel" aria-labelledby="status-tab">
+                    @include('app.partial.tab.statusPermohonan.skrin_1', ['application' => $application])
+                  </div>
+
+                  <div class="tab-pane fade" id="tindakan" role="tabpanel" aria-labelledby="tindakan-tab">
+                    {{-- Tindakan Tab Content --}}
+                    <div class="card">
+                      <div class="card-header bg-light">
+                        <h6 class="mb-0">Keputusan (PPN)</h6>
+                      </div>
+                      <div class="card-body">
+                        <form method="POST" action="{{ route('sampan-application.ppn.generate_decision_letter.submit') }}">
+                          @csrf
+                          <input type="hidden" name="application_id" value="{{ $application->id }}">
+
+                          <!-- Keputusan -->
+                          <h5 class="fw-bold mb-0">Tindakan: Keputusan</h5>
+                          <small class="text-muted">
+                            Pilih hasil semakan dan nyatakan ulasan. Keputusan hanya diperlukan jika semakan adalah lengkap.
+                          </small>
+                          <hr class="mb-3">
+
+                          <!-- Semakan -->
+                          <div class="mb-3 pl-0">
+                            <label class="fw-bold mb-0">Semakan <span class="text-danger">*</span></label><br>
+                            <small class="text-muted">Sila pilih status semakan untuk permohonan ini</small>
+                          </div>
+
+                          <div class="d-flex mb-4 gap-4">
+                            <div class="form-check">
+                              <input class="form-check-input" type="radio" name="semakan" id="semakanLengkap_keputusan" value="1" required>
+                              <label class="form-check-label" for="semakanLengkap_keputusan">Lengkap</label>
+                            </div>
+                            <div class="form-check">
+                              <input class="form-check-input" type="radio" name="semakan" id="semakanTidakLengkap_keputusan" value="0">
+                              <label class="form-check-label" for="semakanTidakLengkap_keputusan">Tidak Lengkap</label>
+                            </div>
+                          </div>
+
+                          <!-- Keputusan (muncul hanya jika Semakan = Lengkap) -->
+                          <div id="keputusanSection" style="display: none;">
+                            <div class="mb-3 pl-0">
+                              <label class="fw-bold mb-0">Keputusan <span class="text-danger">*</span></label><br>
+                              <small class="text-muted">Sila pilih keputusan untuk permohonan ini</small>
+                            </div>
+
+                            <div class="d-flex mb-4 gap-4">
+                              <div class="form-check">
+                                <input class="form-check-input" type="radio" name="keputusan" id="keputusan_lulus" value="1">
+                                <label class="form-check-label" for="keputusan_lulus">Lulus</label>
+                              </div>
+                              <div class="form-check">
+                                <input class="form-check-input" type="radio" name="keputusan" id="keputusan_tidak" value="0">
+                                <label class="form-check-label" for="keputusan_tidak">Tidak Lulus</label>
+                              </div>
+                            </div>
+                          </div>
+
+                          <!-- Ulasan -->
+                          <div class="mb-3 pl-0">
+                            <label class="fw-bold mb-0">Ulasan <span class="text-danger">*</span></label><br>
+                            <small class="text-muted">Sila nyatakan ulasan berkaitan keputusan ini</small>
+                          </div>
+                          <textarea name="ulasan" rows="4" class="form-control mb-4" placeholder="Masukkan ulasan..." required></textarea>
+
+                          <div class="text-center">
+                            <button type="submit" class="btn btn-success" style="background-color: #198754; border-color: #198754;">
+                              <i class="fas fa-save"></i> Simpan
+                            </button>
+                            <button type="button" 
+                              id="hantarCetakBtn"
+                              class="btn btn-primary {{ $application->ppn_decision === null ? 'disabled' : '' }}"
+                              {{ $application->ppn_decision === null ? 'disabled' : '' }}
+                              style="background-color: #3C2387; border-color: #3C2387;">
+                              <i class="fas fa-paper-plane"></i> Hantar & Cetak Surat
+                            </button>
+                          </div>
+                        </form>
+
+                        <!-- Hidden form for sending email -->
+                        <form id="sendEmailForm" method="POST" action="{{ route('sampan-application.ppn.decision_letter.send') }}" style="display: none;">
+                          @csrf
+                          <input type="hidden" name="application_id" value="{{ $application->id }}">
+                        </form>
+
+                        <script>
+                          (function () {
+                            const semakanLengkap = document.getElementById('semakanLengkap_keputusan');
+                            const semakanTidak   = document.getElementById('semakanTidakLengkap_keputusan');
+                            const section        = document.getElementById('keputusanSection');
+                            const keputusanYa    = document.getElementById('keputusan_lulus');
+                            const keputusanTidak = document.getElementById('keputusan_tidak');
+                            const keputusanRadios = [keputusanYa, keputusanTidak];
+
+                            function syncKeputusanVisibility() {
+                              const lengkap = semakanLengkap.checked;
+                              section.style.display = lengkap ? 'block' : 'none';
+
+                              // Jadikan "Keputusan" wajib hanya bila Semakan = Lengkap
+                              keputusanRadios.forEach(r => {
+                                r.required = lengkap;
+                                if (!lengkap) r.checked = false; // kosongkan pilihan bila tidak lengkap
+                              });
+                            }
+
+                            semakanLengkap.addEventListener('change', syncKeputusanVisibility);
+                            semakanTidak.addEventListener('change', syncKeputusanVisibility);
+
+                            // Init on load (untuk kes edit / reload)
+                            syncKeputusanVisibility();
+
+                            // Handle "Hantar & Cetak Surat" button
+                            const hantarCetakBtn = document.getElementById('hantarCetakBtn');
+                            if (hantarCetakBtn) {
+                              hantarCetakBtn.addEventListener('click', function() {
+                                if (confirm('Adakah anda pasti untuk menghantar surat keputusan kepada pemohon?')) {
+                                  // Submit the email form
+                                  const sendForm = document.getElementById('sendEmailForm');
+                                  
+                                  // Open print window in new tab
+                                  const printUrl = '{{ route("sampan-application.ppn.decision_letter.print", ["id" => $application->id]) }}';
+                                  const printWindow = window.open(printUrl, '_blank');
+                                  
+                                  // Trigger print dialog when window loads
+                                  if (printWindow) {
+                                    printWindow.onload = function() {
+                                      printWindow.print();
+                                    };
+                                  }
+                                  
+                                  // Submit form to send email
+                                  sendForm.submit();
+                                }
+                              });
+                            }
+                          })();
+                        </script>
+                      </div>
                     </div>
                   </div>
                 </div>
-
-
-                  <!-- Tab 2 -->
-                   @php
-                    use App\Enums\SampanApplication\ApplicationStatus;
-
-                    // Eager load logs in controller to avoid N+1 queries
-                    $logs = $application->logs->sortByDesc('created_at');
-
-                @endphp
-
-                <div class="tab-pane fade" id="status" role="tabpanel">
-                  <div class="mt-3">
-                    <h5 class="fw-bold mb-3">Status Permohonan</h5>
-
-                  <ul class="timeline-ul">
-                    @foreach ($logs as $index => $log)
-                      <li class="{{ $loop->first ? 'fw-bold text-primary' : '' }}">
-                        {{ ApplicationStatus::toString($log->status) }} <b>({{ $log->created_at->format('d/m/Y h:i A') }})</b>
-                      </li>
-                    @endforeach
-                  </ul>
-
-
-                    <div class="d-flex justify-content-center gap-2 mt-4">
-                      <button type="button" class="btn btn-secondary" onclick="prevTab('dokumen-tab')">
-                        <i class="fas fa-arrow-left"></i> Kembali
-                      </button>
-                      <button type="button" class="btn btn-primary" onclick="nextTab('tindakan-tab')">Seterusnya</button>
-                    </div>
-                  </div>
-                </div>
-
-
-
-               <!-- Tab 3 -->
-              <div class="tab-pane fade" id="tindakan" role="tabpanel">
-                <form method="POST" action="{{ route('sampan-application.ppn.generate_decision_letter.submit') }}">
-                  @csrf
-                  <input type="hidden" name="application_id" value="{{ $application->id }}">
-                  <h5 class="fw-bold mt-3" style="color:#0d6efd;">Keputusan Permohonan</h5>
-                  <hr style="border: 2px solid #0d6efd;">
-
-                  <label class="form-label fw-bold">Keputusan bagi permohonan ini adalah:</label>
-                  <div class="form-check">
-                    <input class="form-check-input" type="radio" name="keputusan" id="approved" value="1" required>
-                    <label class="form-check-label" for="approved">Diluluskan</label>
-                  </div>
-                  <div class="form-check">
-                    <input class="form-check-input" type="radio" name="keputusan" id="rejected" value="0" required>
-                    <label class="form-check-label" for="rejected">Tidak Diluluskan</label>
-                  </div>
-                  <div class="form-check mb-4">
-                    <input class="form-check-input" type="radio" name="keputusan" id="incomplete" value="-1" required>
-                    <label class="form-check-label" for="incomplete">Tidak Lengkap</label>
-                  </div>
-
-                  <div class="d-flex justify-content-center gap-2 mt-5">
-                    <button type="button" class="btn btn-light" onclick="prevTab('status-tab')">Kembali</button>
-                    <button type="submit" class="btn btn-primary">Simpan</button><!-- Cetak & Hantar Surat Button -->
-                    <a href="{{ route('sampan-application.ppn.decision_letter.print', ['id' => $application->id]) }}"
-                      target="_blank"
-                      class="btn btn-secondary {{ $application->ppn_decision === null ? 'disabled' : '' }}">
-                      Cetak Surat
-                    </a>
-
-                  </div>
-                </form>
               </div>
 
+            </div>
+          </div>
 
-            </div> <!-- card-body -->
-          </div> <!-- card -->
         </div>
       </div>
     </div>
   </div>
 </div>
-
-
-
-<script>
-  function nextTab(tabId) {
-    var nextTab = new bootstrap.Tab(document.getElementById(tabId));
-    nextTab.show();
-  }
-
-  function prevTab(tabId) {
-    var prevTab = new bootstrap.Tab(document.getElementById(tabId));
-    prevTab.show();
-  }
-</script>
 @endsection
 
-
 @push('scripts')
-    @include('inc.sweetalert')
+  @include('inc.sweetalert')
 @endpush

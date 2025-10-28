@@ -402,6 +402,8 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 			Route::post('/card_print/check_pin', [SampanApplicationController::class, 'check_pin'])->name('kdp.card_print.check_pin');
 			Route::get('/card_print/print/{id}', [SampanApplicationController::class, 'print_card'])->name('kdp.card_print.print_card');
 			Route::post('/card_print/ssd_save', [SampanApplicationController::class, 'save_card_print_ssd'])->name('kdp.card_print.ssd.save');
+			Route::post('/card_print/license_print_record', [SampanApplicationController::class, 'save_license_print_record'])->name('kdp.card_print.license_print_record.save');
+			Route::get('/card_print/license_print_history', [SampanApplicationController::class, 'get_license_print_history'])->name('kdp.card_print.license_print_history');
 			Route::post('/card_print/finish_application', [SampanApplicationController::class, 'finish_application'])->name('kdp.card_print.finish_application');
 
 		//ppn 		

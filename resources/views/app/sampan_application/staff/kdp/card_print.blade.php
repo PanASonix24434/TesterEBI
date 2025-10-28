@@ -1,146 +1,155 @@
 @extends('layouts.app')
 
-@section('content')
-<style>
-  .btn-block {
-    display: block;
-    width: 100%;
-  }
-  .alert-warning {
-    background-color: #fff3cd;
-    border-color: #ffeeba;
-    color: #856404;
-  }
-  hr.hr-blue {
-    border: 2px solid #0d6efd;
+@push('styles')
+    <style type="text/css">
+        .bg-primary {
+            background-color: #3C2387 !important;
+        }
+        .nav-tabs .nav-link.active {
+            background-color: #3C2387;
+            color: white;
   }
 </style>
+@endpush
 
+@section('content')
 <div id="app-content">
   <div class="app-content-area">
     <div class="container-fluid">
       <div class="row">
-        <div class="col-12 col-md-12">
+        <div class="col-12">
+
+          <!-- Main Card -->
           <div class="card shadow mb-4">
+            <div class="card-header bg-primary text-white">
+              <h5 class="mb-0 text-white">Cetak Lesen & Geran</h5>
+            </div>
+            
+            @include('app.partial.basicInfo', ['application' => $application])
 
-            <div class="card-body text-start">
+            <div class="card-body">
+              <!--Tabs-->
+              <div class="mb-3">
+                <ul class="nav nav-tabs" id="myTab" role="tablist">
+                  <li class="nav-item">
+                    <a class="nav-link active" id="pemohon-tab" data-bs-toggle="tab" href="#pemohon" role="tab"
+                      aria-controls="pemohon" aria-selected="true">Pemohon</a>
+                  </li>
 
-              <h5 class="fw-bold text-blue">Cetakan</h5>
-              <hr class="hr-blue">
+                  <li class="nav-item">
+                    <a class="nav-link" id="vesel-tab" data-bs-toggle="tab" href="#vesel" role="tab"
+                      aria-controls="vesel" aria-selected="false">Vesel</a>
+                  </li>
 
-              <!-- Nombor Pin -->
-              <div class="row">
-                <div class="col-md-6 mb-3">
-                  <label class="form-label fw-bold">Nombor Pin</label>
-                  <input type="text" class="form-control" id="pinInput" placeholder="Masukkan Nombor Pin">
-                </div>
-              </div>
+                  <li class="nav-item">
+                    <a class="nav-link" id="permohonan-tab" data-bs-toggle="tab" href="#permohonan" role="tab"
+                      aria-controls="permohonan" aria-selected="false">Permohonan</a>
+                  </li>
 
-              <!-- Semak Button -->
-              <button type="button" id="checkPinBtn" class="btn btn-primary mb-3">Semak</button>
+                  <li class="nav-item">
+                    <a class="nav-link" id="dokumen-tab" data-bs-toggle="tab" href="#dokumen" role="tab"
+                      aria-controls="dokumen" aria-selected="false">Dokumen</a>
+                  </li>
 
-              <!-- Verified Section (hidden by default) -->
-              <div id="verifiedSection" style="display: none;">
+                  <li class="nav-item">
+                    <a class="nav-link" id="kesalahan-tab" data-bs-toggle="tab" href="#kesalahan" role="tab"
+                      aria-controls="kesalahan" aria-selected="false">Rekod Kesalahan</a>
+                  </li>
 
-                <!-- Cetak Button -->
-                <a href="{{ route('sampan-application.kdp.card_print.print_card', ['id' => $permohonanId]) }}"
-                   target="_blank"
-                   class="btn btn-primary btn-block mb-3">
-                   Cetak
-                </a>
+                  <li class="nav-item">
+                    <a class="nav-link" id="lpi-tab" data-bs-toggle="tab" href="#lpi" role="tab" aria-controls="lpi"
+                      aria-selected="false">Laporan LPI</a>
+                  </li>
 
-                <!-- Alert / Notice -->
-                <div class="alert alert-warning">
-                  <h3><i class="fas fa-exclamation-triangle"></i> Perhatian!</h3>
-                  <p>*Pastikan cetakan berjaya dahulu sebelum memasukkan no SSD</p>
-                </div>
+                  <li class="nav-item">
+                    <a class="nav-link" id="laporanKejuruteraan-tab" data-bs-toggle="tab" href="#laporanKejuruteraan"
+                      role="tab" aria-controls="laporanKejuruteraan" aria-selected="false">Laporan Kejuruteraan</a>
+                  </li>
 
-                <!-- Input No SSD Baru -->
-                <div class="row">
-                  <div class="col-md-6 mb-3">
-                    <label class="form-label fw-bold">No. SSD Baru</label>
-                    <input type="text" id="newSsdInput" class="form-control" required>
+                  <li class="nav-item">
+                    <a class="nav-link" id="status-tab" data-bs-toggle="tab" href="#status" role="tab"
+                      aria-controls="status" aria-selected="false">Status Permohonan</a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a class="nav-link" id="tindakan-tab" data-bs-toggle="tab" href="#tindakan" role="tab"
+                      aria-controls="tindakan" aria-selected="false">Tindakan</a>
+                  </li>
+                </ul>
+
+                <div class="tab-content p-4 border border-top-0" id="myTabContent">
+                  <div class="tab-pane fade show active" id="pemohon" role="tabpanel" aria-labelledby="pemohon-tab">
+                    @include('app.partial.tab.pemilik.skrin_1', ['application' => $application])
+                  </div>
+
+                  <div class="tab-pane fade" id="vesel" role="tabpanel" aria-labelledby="vesel-tab">
+                    @include('app.partial.tab.vesel.skrin_1', ['application' => $application])
+                  </div>
+
+                  <div class="tab-pane fade" id="permohonan" role="tabpanel" aria-labelledby="permohonan-tab">
+                    @include('app.partial.tab.permohonan.skrin_1', ['application' => $application])
+                  </div>
+
+                  <div class="tab-pane fade" id="dokumen" role="tabpanel" aria-labelledby="dokumen-tab">
+                    @include('app.partial.tab.dokumen.skrin_1', ['application' => $application])
+                  </div>
+
+                  <div class="tab-pane fade" id="kesalahan" role="tabpanel" aria-labelledby="kesalahan-tab">
+                    @include('app.partial.tab.rekodKesalahan.skrin_1', ['application' => $application])
+                  </div>
+
+                  <div class="tab-pane fade" id="lpi" role="tabpanel" aria-labelledby="lpi-tab">
+                    @include('app.partial.tab.rekodLPI.skrin_1', ['application' => $application])
+                  </div>
+
+                  <div class="tab-pane fade" id="laporanKejuruteraan" role="tabpanel"
+                    aria-labelledby="laporanKejuruteraan-tab">
+                    @include('app.partial.tab.rekodGA.skrin_1', ['application' => $application])
+                  </div>
+
+                  <div class="tab-pane fade" id="status" role="tabpanel" aria-labelledby="status-tab">
+                    @include('app.partial.tab.statusPermohonan.skrin_1', ['application' => $application])
+                  </div>
+
+                  <div class="tab-pane fade" id="tindakan" role="tabpanel" aria-labelledby="tindakan-tab">
+                    {{-- Tindakan Tab Content --}}
+                    <div class="card">
+                      <div class="card-header bg-light">
+                        <h6 class="mb-0">Cetak Lesen & Geran (KDP)</h6>
+                      </div>
+                      <div class="card-body">
+                        
+                        {{-- License Printing with PIN and History --}}
+                        @include('app.partial.tab.tindakan.skrin_cetak_lesen_main', ['application' => $application])
+
+                        <hr class="my-5">
+
+                        {{-- Grant Printing (future implementation) --}}
+                        @if(View::exists('app.partial.tab.tindakan.skrin_cetak_geran_main'))
+                            @include('app.partial.tab.tindakan.skrin_cetak_geran_main', ['application' => $application])
+                        @else
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle me-2"></i>
+                                Cetak Geran akan dilaksanakan tidak lama lagi.
+                            </div>
+                        @endif
+
+                      </div>
+                    </div>
+                  </div>
                   </div>
                 </div>
 
-                <!-- Save SSD Button -->
-                <button type="button" id="saveSsdBtn" class="btn btn-primary mb-4">Simpan</button>
-
-                <!-- Kembali & Selesai Permohonan Buttons -->
-                <form method="POST" action="{{ route('sampan-application.kdp.card_print.finish_application') }}">
-                  @csrf
-                  <input type="hidden" name="permohonan_id" value="{{ $permohonanId }}">
-                  <div class="d-flex justify-content-center gap-2">
-                    <button type="button" class="btn btn-light">Kembali</button>
-                    <button type="submit" class="btn btn-primary">Selesai Permohonan</button>
+            </div>
                   </div>
-                </form>
 
-              </div> <!-- verifiedSection -->
-
-            </div> <!-- card-body -->
-          </div> <!-- card -->
         </div>
       </div>
     </div>
   </div>
 </div>
-
-<script>
-  document.getElementById('checkPinBtn').addEventListener('click', function() {
-    const pin = document.getElementById('pinInput').value;
-    const permohonanId = '{{ $permohonanId }}';
-
-    fetch("{{ route('sampan-application.kdp.card_print.check_pin') }}", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "X-CSRF-TOKEN": "{{ csrf_token() }}"
-      },
-      body: JSON.stringify({
-        permohonan_id: permohonanId,
-        pin: pin
-      })
-    })
-    .then(response => {
-      if (response.ok) {
-        // Show verified section
-        document.getElementById('verifiedSection').style.display = 'block';
-      } else {
-        alert('Nombor PIN tidak sah!');
-      }
-    })
-    .catch(error => {
-      console.error('Error:', error);
-    });
-  });
-
-  document.getElementById('saveSsdBtn').addEventListener('click', function() {
-    const newSsd = document.getElementById('newSsdInput').value;
-    const permohonanId = '{{ $permohonanId }}';
-
-    fetch("{{ route('sampan-application.kdp.card_print.ssd.save') }}", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "X-CSRF-TOKEN": "{{ csrf_token() }}"
-      },
-      body: JSON.stringify({
-        permohonan_id: permohonanId,
-        new_ssd_no: newSsd
-      })
-    })
-    .then(response => {
-      if (response.ok) {
-        alert('No SSD berjaya disimpan!');
-      } else {
-        alert('Gagal simpan No SSD!');
-      }
-    })
-    .catch(error => {
-      console.error('Error:', error);
-    });
-  });
-</script>
-
 @endsection
+
+@push('scripts')
+  @include('inc.sweetalert')
+@endpush
