@@ -3,22 +3,7 @@
 @section('content')
 <style>
   .bg-primary {
-    background-color: #0d6efd !important;
-  }
-  .nav-tabs .nav-link {
-    color: white;
-    border: 0;
-  }
-  .nav-tabs .nav-link.active {
-    background-color: white;
-    color: blue;
-    border: 0;
-  }
-  .tab-header {
-    padding: 2px 0; /* Reduced height by lowering padding */
-  }
-  .nav-tabs {
-    border-bottom: none; /* Removes the white line underneath the ul */
+    background-color: #3C2387 !important;
   }
 </style>
 
@@ -33,26 +18,29 @@
         </div>
         <div class="card-body">
           <div class="card">
-            <!-- Tabs -->
-            <div class="card-header tab-header bg-primary">
-              <ul class="nav nav-tabs" id="myTab" role="tablist">
-                <li class="nav-item" role="presentation">
-                  <button class="nav-link active" id="baru-tab" data-bs-toggle="tab" data-bs-target="#baru" type="button" role="tab" aria-controls="baru" aria-selected="true">Bina Baru</button>
-                </li>
-                <li class="nav-item" role="presentation">
-                  <button class="nav-link" id="terpakai-tab" data-bs-toggle="tab" data-bs-target="#terpakai" type="button" role="tab" aria-controls="terpakai" aria-selected="false">Terpakai</button>
-                </li>
-              </ul>
+            @php
+              $type = request()->get('type', 'bina_baru');
+            @endphp
+
+            <!-- Display selected type as header -->
+            <div class="card-header bg-primary text-white">
+              <h5 class="mb-0" style="color: white;">
+                @if($type == 'bina_baru')
+                  Permohonan Bina Baru
+                @else
+                  Permohonan Terpakai Tempatan
+                @endif
+              </h5>
             </div>
 
             <div class="card-body">
               <form method="POST" action="{{ route('sampan-application.pemohon.application_form.store')}}" enctype="multipart/form-data">
                 @csrf
 
-                <!-- Tabs content -->
-                <div class="tab-content" id="permohonanTabsContent">
-                  <!-- Bina Baru tab -->
-                  <div class="tab-pane fade show active" id="baru" role="tabpanel" aria-labelledby="baru-tab">
+                <!-- Show only the selected type content -->
+                @if($type == 'bina_baru')
+                  <!-- Bina Baru section -->
+                  <div class="mb-4">
                     <div class="row mb-3">
                       <div class="col-md-6 mb-3">
                         <label for="resit_pembelian_enjin" class="form-label">
@@ -74,9 +62,9 @@
                       <input type="text" class="form-control" id="nama_limbungan" name="nama_limbungan" placeholder="Nama Limbungan" required>
                     </div>
                   </div>
-
-                  <!-- Terpakai tab -->
-                  <div class="tab-pane fade" id="terpakai" role="tabpanel" aria-labelledby="terpakai-tab">
+                @else
+                  <!-- Terpakai section -->
+                  <div class="mb-4">
                     <div class="row mb-3">
                       <span class="text-danger mb-1">*Resit mestilah mempunyai setem mati</span>
                       <div class="mb-3">
@@ -95,31 +83,39 @@
                       </div>
                     </div>
                   </div>
-                </div>
+                @endif
 
                 <!-- Ukuran Dimensi Vessel (UDV) -->
                 <div class="card mb-4">
                   <div class="card-header bg-primary text-white">
-                    Ukuran Dimensi Vessel (UDV)
+                    Ukuran Dimensi Vesel (UDV)
                   </div>
                   <div class="table-responsive">
-                    <table class="table table-bordered table-striped mb-0">
-                      <tr>
-                        <td>Panjang (m)</td>
-                        <td><input type="text" class="form-control" name="panjang" placeholder="Panjang"></td>
-                      </tr>
-                      <tr>
-                        <td>Lebar (m)</td>
-                        <td><input type="text" class="form-control" name="lebar" placeholder="Lebar"></td>
-                      </tr>
-                      <tr>
-                        <td>Dalam</td>
-                        <td><input type="text" class="form-control" name="dalam" placeholder="Dalam"></td>
-                      </tr>
-                      <tr>
-                        <td>Tanan (GRT)</td>
-                        <td><input type="text" class="form-control" name="tanan" placeholder="Tanan"></td>
-                      </tr>
+                    <table class="table table-bordered mb-0">
+                      <thead>
+                        <tr style="border-bottom: 2px solid #999;">
+                          <th style="background-color: #E6E6FA; width: 50%; border-bottom: 2px solid #999;">Saiz</th>
+                          <th style="background-color: #FFFFFF; width: 50%; border-bottom: 2px solid #999;">Semasa Diperiksa</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td style="background-color: #E6E6FA;">Panjang (m) <span class="text-danger">*</span></td>
+                          <td><input type="text" class="form-control" name="panjang" placeholder="Panjang (m)" required></td>
+                        </tr>
+                        <tr>
+                          <td style="background-color: #E6E6FA;">Lebar (m) <span class="text-danger">*</span></td>
+                          <td><input type="text" class="form-control" name="lebar" placeholder="Lebar (m)" required></td>
+                        </tr>
+                        <tr>
+                          <td style="background-color: #E6E6FA;">Dalam (m) <span class="text-danger">*</span></td>
+                          <td><input type="text" class="form-control" name="dalam" placeholder="Dalam (m)" required></td>
+                        </tr>
+                        <tr>
+                          <td style="background-color: #E6E6FA;">Muatan (GRT) <span class="text-danger">*</span></td>
+                          <td><input type="text" class="form-control" name="tanan" placeholder="Muatan (GRT)" disabled></td>
+                        </tr>
+                      </tbody>
                     </table>
                   </div>
                 </div>
@@ -132,87 +128,91 @@
                     Butiran Enjin
                   </div>
                   <div class="table-responsive">
-                    <table class="table table-bordered table-striped mb-0">
-                      <colgroup>
-                        <col style="width: 33%;">
-                        <col style="width: 67%;">
-                      </colgroup>
-                      <tr>
-                        <td>Jenama</td>
-                        <td><input type="text" class="form-control" name="jenama" placeholder="Jenama"></td>
-                      </tr>
-                      <tr>
-                        <td>Model</td>
-                        <td><input type="text" class="form-control" name="model" placeholder="Model"></td>
-                      </tr>
-                      <tr>
-                        <td>Kuasa Kuda</td>
-                        <td><input type="text" class="form-control" name="kuasa_kuda" placeholder="Kuasa Kuda"></td>
-                      </tr>
-                      <tr>
-                        <td>No. Enjin</td>
-                        <td><input type="text" class="form-control" name="no_enjin" placeholder="No. Enjin"></td>
-                      </tr>
-                      <tr>
-                        <td>Turbo</td>
-                        <td>
-                          <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" name="turbo" value="Ada"> Ada
-                          </div>
-                          <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" name="turbo" value="Tiada"> Tiada
-                          </div>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>Keadaan Enjin</td>
-                        <td>
-                          <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" name="keadaan_enjin" value="Baru"> Baru
-                          </div>
-                          <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" name="keadaan_enjin" value="Terpakai"> Terpakai
-                          </div>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>Penandaan Enjin Vessel (PEV)</td>
-                        <td>
-                          <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" name="penandaan_pev" value="Ada"> Ada
-                          </div>
-                          <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" name="penandaan_pev" value="Tiada"> Tiada
-                          </div>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>No. PEV</td>
-                        <td><input type="text" class="form-control" name="no_pev" placeholder="No. PEV"></td>
-                      </tr>
-                      <tr>
-                        <td>Tangki Minyak (Unit)</td>
-                        <td><input type="text" class="form-control" name="tangki_minyak_unit" placeholder="Unit"></td>
-                      </tr>
-                      <tr>
-                        <td>Isi Padu Tangki Minyak (Liter)</td>
-                        <td><input type="text" class="form-control" name="tangki_minyak_liter" placeholder="Liter"></td>
-                      </tr>
-                      <tr>
-                        <td>Generator (k.k.)</td>
-                        <td><input type="text" class="form-control" name="generator_kk" placeholder="k.k."></td>
-                      </tr>
-                      <tr>
-                        <td>Generator (kW)</td>
-                        <td><input type="text" class="form-control" name="generator_kw" placeholder="kW"></td>
-                      </tr>
+                    <table class="table table-bordered mb-0">
+                      <thead>
+                        <tr style="border-bottom: 2px solid #999;">
+                          <th style="background-color: #E6E6FA; width: 50%; border-bottom: 2px solid #999;">Saiz</th>
+                          <th style="background-color: #FFFFFF; width: 50%; border-bottom: 2px solid #999;">Semasa Diperiksa</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td style="background-color: #E6E6FA;">Jenama</td>
+                          <td><input type="text" class="form-control" name="jenama" placeholder="Jenama"></td>
+                        </tr>
+                        <tr>
+                          <td style="background-color: #E6E6FA;">Model</td>
+                          <td><input type="text" class="form-control" name="model" placeholder="Model"></td>
+                        </tr>
+                        <tr>
+                          <td style="background-color: #E6E6FA;">Kuasa Kuda</td>
+                          <td><input type="text" class="form-control" name="kuasa_kuda" placeholder="Kuasa Kuda"></td>
+                        </tr>
+                        <tr>
+                          <td style="background-color: #E6E6FA;">No. Enjin</td>
+                          <td><input type="text" class="form-control" name="no_enjin" placeholder="No. Enjin"></td>
+                        </tr>
+                        <tr>
+                          <td style="background-color: #E6E6FA;">Turbo</td>
+                          <td>
+                            <div class="form-check form-check-inline">
+                              <input class="form-check-input" type="radio" name="turbo" value="Ada"> Ada
+                            </div>
+                            <div class="form-check form-check-inline">
+                              <input class="form-check-input" type="radio" name="turbo" value="Tiada"> Tiada
+                            </div>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td style="background-color: #E6E6FA;">Keadaan Enjin</td>
+                          <td>
+                            <div class="form-check form-check-inline">
+                              <input class="form-check-input" type="radio" name="keadaan_enjin" value="Baru"> Baru
+                            </div>
+                            <div class="form-check form-check-inline">
+                              <input class="form-check-input" type="radio" name="keadaan_enjin" value="Terpakai"> Terpakai
+                            </div>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td style="background-color: #E6E6FA;">Penandaan Enjin Vessel (PEV)</td>
+                          <td>
+                            <div class="form-check form-check-inline">
+                              <input class="form-check-input" type="radio" name="penandaan_pev" value="Ada"> Ada
+                            </div>
+                            <div class="form-check form-check-inline">
+                              <input class="form-check-input" type="radio" name="penandaan_pev" value="Tiada"> Tiada
+                            </div>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td style="background-color: #E6E6FA;">No. PEV</td>
+                          <td><input type="text" class="form-control" name="no_pev" placeholder="No. PEV"></td>
+                        </tr>
+                        <tr>
+                          <td style="background-color: #E6E6FA;">Tangki Minyak (Unit)</td>
+                          <td><input type="text" class="form-control" name="tangki_minyak_unit" placeholder="Unit"></td>
+                        </tr>
+                        <tr>
+                          <td style="background-color: #E6E6FA;">Isi Padu Tangki Minyak (Liter)</td>
+                          <td><input type="text" class="form-control" name="tangki_minyak_liter" placeholder="Liter"></td>
+                        </tr>
+                        <tr>
+                          <td style="background-color: #E6E6FA;">Generator (k.k.)</td>
+                          <td><input type="text" class="form-control" name="generator_kk" placeholder="k.k."></td>
+                        </tr>
+                        <tr>
+                          <td style="background-color: #E6E6FA;">Generator (kW)</td>
+                          <td><input type="text" class="form-control" name="generator_kw" placeholder="kW"></td>
+                        </tr>
+                      </tbody>
                     </table>
                   </div>
                 </div>
 
                 <!-- Submit Button -->
                 <div class="p-3 text-center">
-                  <button type="submit" class="btn btn-primary">Hantar</button>
+                  <button type="submit" class="btn btn-success" style="background-color: #198754;">Hantar</button>
                 </div>
               </form>
             </div>
@@ -224,33 +224,38 @@
 </div>
 </div></div>
 
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const baruTab = document.getElementById('baru-tab');
-    const terpakaiTab = document.getElementById('terpakai-tab');
-
-    function toggleFields(active) {
-      // Bina Baru tab
-      document.querySelectorAll('#baru input').forEach(el => {
-        el.disabled = active !== 'baru';
-      });
-
-      // Terpakai tab
-      document.querySelectorAll('#terpakai input').forEach(el => {
-        el.disabled = active !== 'terpakai';
-      });
-    }
-
-    // Init
-    toggleFields('baru');
-
-    baruTab.addEventListener('click', () => toggleFields('baru'));
-    terpakaiTab.addEventListener('click', () => toggleFields('terpakai'));
-  });
-</script>
 
 @endsection
 
 @push('scripts')
     @include('inc.sweetalert')
+    
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const panjangInput = document.querySelector('input[name="panjang"]');
+        const lebarInput = document.querySelector('input[name="lebar"]');
+        const dalamInput = document.querySelector('input[name="dalam"]');
+        const muatanInput = document.querySelector('input[name="tanan"]');
+        
+        function calculateMuatan() {
+            const panjang = parseFloat(panjangInput.value) || 0;
+            const lebar = parseFloat(lebarInput.value) || 0;
+            const dalam = parseFloat(dalamInput.value) || 0;
+            
+            if (panjang > 0 && lebar > 0 && dalam > 0) {
+                // GRT formula: (L × B × D) / 2.83
+                // where L = length, B = breadth (width), D = depth
+                const grt = (panjang * lebar * dalam) / 2.83;
+                muatanInput.value = grt.toFixed(2);
+            } else {
+                muatanInput.value = '';
+            }
+        }
+        
+        // Add event listeners to calculate on input
+        panjangInput.addEventListener('input', calculateMuatan);
+        lebarInput.addEventListener('input', calculateMuatan);
+        dalamInput.addEventListener('input', calculateMuatan);
+    });
+    </script>
 @endpush

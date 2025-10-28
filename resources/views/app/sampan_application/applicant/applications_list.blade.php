@@ -7,9 +7,9 @@
                 <div class="row">
                     <div class="col-12 mb-4 d-flex justify-content-between align-items-center">
                         <h3 class="mb-0">Senarai Permohonan Vesel Sampan Pengguna</h3>
-                        <a href="{{ route('sampan-application.pemohon.application_form.view') }}" class="btn btn-secondary">
-                            + Permohonan Baru
-                        </a>
+                        <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#applicationTypeModal">
+                            + Permohonan
+                        </button>
                     </div>
                 </div>
 
@@ -91,6 +91,45 @@
                     </div>
                 </div>
 
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Type Selection Modal -->
+    <div class="modal fade" id="applicationTypeModal" tabindex="-1" aria-labelledby="applicationTypeModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="applicationTypeModalLabel">Pilih Jenis Permohonan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-ship fa-3x text-primary mb-3"></i>
+                                    <h5 class="card-title">Bina Baru</h5>
+                                    <p class="card-text">Permohonan untuk vesel sampan yang dibina baru</p>
+                                    <a href="{{ route('sampan-application.pemohon.application_form.view') }}?type=bina_baru" class="btn btn-primary">Pilih Bina Baru</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-exchange-alt fa-3x text-success mb-3"></i>
+                                    <h5 class="card-title">Terpakai Tempatan</h5>
+                                    <p class="card-text">Permohonan untuk vesel sampan terpakai tempatan</p>
+                                    <a href="{{ route('sampan-application.pemohon.application_form.view') }}?type=terpakai_tempatan" class="btn btn-success">Pilih Terpakai Tempatan</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                </div>
             </div>
         </div>
     </div>

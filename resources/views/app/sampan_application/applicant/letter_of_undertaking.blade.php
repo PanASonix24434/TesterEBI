@@ -3,7 +3,7 @@
 @section('content')
 <style>
   .bg-primary {
-    background-color: #0d6efd !important;
+    background-color:  #3C2387 !important;
   }
 </style>
 
@@ -30,7 +30,7 @@
                 </div>
 
                 <div class="text-center">
-                  <button type="submit" class="btn btn-primary mt-2" id="submitBtn" disabled>Hantar</button>
+                  <button type="submit" class="btn btn-success mt-2" id="submitBtn" style="background-color: #198754; border-color: #198754;" disabled>Hantar</button>
                 </div>
               </form>
             </div>

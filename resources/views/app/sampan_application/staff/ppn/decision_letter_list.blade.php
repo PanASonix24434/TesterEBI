@@ -48,14 +48,9 @@
                                                     <td>
                                                         @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::PERS_KAPAL_NO_VESEL_PEMOHON && $application->applicant_agree_vessel_no)
                                                         <a href="{{ route('sampan-application.ppn.generate_decision_letter.view', ['id' => $application->id]) }}"
-                                                           class="btn btn-sm btn-primary">Surat Keputusan</a>
-                                                        @endif
-                                                        @if ($application->status == \App\Enums\SampanApplication\ApplicationStatus::KEPUTUSAN_PPN && $application->ppn_decision !== null)
-                                                        <form method="POST" action="{{ route('sampan-application.ppn.decision_letter.send') }}">
-                                                        @csrf
-                                                        <input type="hidden" name="application_id" value="{{ $application->id }}">
-                                                        <button type="submit" class="btn btn-primary">Hantar Surat Keputusan</button>
-                                                        </form>
+                                                           class="btn btn-sm btn-primary">
+                                                           <i class="fas fa-file-alt"></i> Surat Keputusan
+                                                        </a>
                                                         @endif
                                                     </td>
                                                 </tr>

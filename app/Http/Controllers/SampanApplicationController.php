@@ -318,9 +318,16 @@ class SampanApplicationController extends Controller
     {
         $request->validate([
             'application_id'   => 'required|exists:application_sampans,id',
-            'date_option'      => 'required|in:proceed,override',
-            'new_lpi_date'     => 'nullable|date|after_or_equal:today',
-            'assigned_fad_id'  => 'required|exists:users,id',
+            'inspection_confirm_flag' => 'required|in:sah,pinda',
+            'inspection_date_new' => 'nullable|date|after_or_equal:today',
+            'inspection_time_new' => 'nullable',
+            'lokasi_confirm_flag' => 'required|in:sah,pinda',
+            'inspection_place_new' => 'nullable|string',
+            'inspection_change_remarks' => 'required|string',
+            'assigned_internal_fixed' => 'required|array|min:2',
+            'assigned_internal_fixed.*.user_id' => 'required|exists:users,id',
+            'assigned_internal_extra' => 'nullable|array',
+            'assigned_external_extra' => 'nullable|array',
         ]);
     
         DB::beginTransaction();
@@ -328,11 +335,33 @@ class SampanApplicationController extends Controller
         try {
             $application = ApplicationSampan::findOrFail($request->application_id);
     
-            if ($request->date_option === 'override') {
-                $application->lpi_set_date = $request->new_lpi_date !== null ? $request->new_lpi_date : $application->lpi_set_date;
+            // Handle date change
+            if ($request->inspection_confirm_flag === 'pinda' && $request->inspection_date_new) {
+                $dateTime = $request->inspection_date_new;
+                if ($request->inspection_time_new) {
+                    $dateTime .= ' ' . $request->inspection_time_new;
+                }
+                $application->lpi_set_date = $dateTime;
             }
-    
-            $application->assigned_fad_id = $request->assigned_fad_id;
+
+            // Handle location change - store in fad_comment for now until migration is created
+            if ($request->lokasi_confirm_flag === 'pinda' && $request->inspection_place_new) {
+                $application->fad_comment = ($application->fad_comment ?? '') . ' | Lokasi: ' . $request->inspection_place_new;
+            }
+
+            // Store remarks in fad_comment for now
+            if ($request->inspection_change_remarks) {
+                $application->fad_comment = ($application->fad_comment ?? '') . ' | Ulasan: ' . $request->inspection_change_remarks;
+            }
+
+            // Assign first pegawai pemeriksa (for backward compatibility)
+            if (isset($request->assigned_internal_fixed[0]['user_id'])) {
+                $application->assigned_fad_id = $request->assigned_internal_fixed[0]['user_id'];
+            }
+
+            // TODO: Store other assigned officers in separate table if needed
+            // For now, we just store the primary officer
+
             $application->status = ApplicationStatus::TARIKH_LPI_DISAHKAN;
             ApplicationLog::create([
                 'application_id' => $application->id,
@@ -370,7 +399,16 @@ class SampanApplicationController extends Controller
         // Get existing fishing equipment data if it exists
         $fishingEquipment = ApplicationSampanLpiPeralatan::where('application_id', $application->id)->get();
 
-        return view('app.sampan_application.staff.fad_kdp.lpi_form_new', compact('application', 'lpiData', 'fishingEquipment', 'brands', 'pangkalan', 'nama_pemilik', 'no_kp'));
+        // Fishing equipment groups (dummy data)
+        $fishingEquipmentsGroup = [
+            'PUKAT' => 'Pukat',
+            'JARING' => 'Jaring',
+            'PANCING' => 'Pancing',
+            'PERANGKAP' => 'Perangkap',
+            'LAIN_LAIN' => 'Lain-lain',
+        ];
+
+        return view('app.sampan_application.staff.fad_kdp.lpi_form_new', compact('application', 'lpiData', 'fishingEquipment', 'fishingEquipmentsGroup', 'brands', 'pangkalan', 'nama_pemilik', 'no_kp'));
     }
 
     public function store_lpi_form(Request $request, $id)
@@ -592,7 +630,12 @@ class SampanApplicationController extends Controller
             
             // Butiran Pemeriksaan
             $lpi->vessel_condition = $validated['keadaan_vesel'] ?? null;
-            $lpi->vessel_purity = $validated['ketulinan_vesel'] ?? null;
+            // Convert ketulinan_vesel string to boolean: 'asal' = 1, 'bukanasal' = 0
+            if (isset($validated['ketulinan_vesel'])) {
+                $lpi->vessel_purity = $validated['ketulinan_vesel'] === 'asal' ? 1 : 0;
+            } else {
+                $lpi->vessel_purity = null;
+            }
             $lpi->vessel_skin_type = $validated['jenis_kulit'] ?? null;
             $lpi->vessel_skin_status = $validated['jenis_vesel'] ?? null;
             $lpi->inspection_date = $validated['tarikh_pemeriksaan'] ?? null;
@@ -996,16 +1039,27 @@ class SampanApplicationController extends Controller
 
     public function store_payment_receipt_no(Request $request)
     {
+        // Validate multi-receipt format
         $validator = Validator::make($request->all(), [
             'application_id' => 'required|exists:application_sampans,id',
-            'payment_receipt_no' => 'required|string|max:255',
-            'payment_receipt' => 'required|file|mimes:pdf,jpg,jpeg,png|max:5120',
-            'items' => 'required|array|min:1',
-            'items.*.name' => 'required|string|max:255',
-            'items.*.cost' => 'required|numeric|min:0|max:9999999999999.99',
+            'receipts' => 'required|array|min:1',
+            'receipts.*.no' => 'required|string|max:255',
+            'receipts.*.date' => 'required|date',
+            'receipts.*.total' => 'required|numeric|min:0',
+            'receipts.*.file' => 'required|file|mimes:pdf,jpg,jpeg,png|max:10240', // 10MB
+            'receipts.*.items' => 'required|array|min:1',
+            'receipts.*.items.*.desc' => 'required|string|max:255',
+            'receipts.*.items.*.amount' => 'required|numeric|min:0|max:9999999999999.99',
         ]);
     
         if ($validator->fails()) {
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json([
+                    'error' => true,
+                    'message' => 'Maklumat tidak lengkap atau tidak sah.',
+                    'errors' => $validator->errors()
+                ], 422);
+            }
             return redirect()->back()
                 ->withErrors($validator)
                 ->withInput()
@@ -1017,11 +1071,19 @@ class SampanApplicationController extends Controller
         try {
             $application = ApplicationSampan::findOrFail($request->application_id);
     
-            // Store the uploaded receipt file in storage/app/public/payment_receipts
-            $filePath = $request->file('payment_receipt')->store('public/permohonan_sampan');
+            // Store all receipts - using first receipt for main application fields
+            $receipts = $request->input('receipts');
+            $firstReceipt = $receipts[0];
+            
+            // Store the first receipt file
+            if ($request->hasFile('receipts.0.file')) {
+                $filePath = $request->file('receipts.0.file')->store('public/permohonan_sampan');
+            } else {
+                throw new \Exception('Fail resit pertama tidak ditemui.');
+            }
     
-            // Update Application record
-            $application->payment_receipt_no = $request->payment_receipt_no;
+            // Update Application record with first receipt info
+            $application->payment_receipt_no = $firstReceipt['no'];
             $application->payment_receipt_path = $filePath;
             $application->status = ApplicationStatus::RESIT_BAYARAN_FAD;
             ApplicationLog::create([
@@ -1032,21 +1094,44 @@ class SampanApplicationController extends Controller
             $application->updated_by = $request->user()->id ?? null;
             $application->save();
     
-            // Save each payment item row
-            foreach ($request->items as $item) {
-                ApplicationSampanPaymentReceiptItem::create([
-                    'id' => Str::uuid(),
-                    'application_id' => $application->id,
-                    'item_name' => $item['name'],
-                    'item_cost' => $item['cost'],
-                ]);
+            // Save all items from all receipts
+            foreach ($receipts as $receiptIndex => $receipt) {
+                // You can optionally store additional receipt files here if needed
+                // For now, we combine all items from all receipts
+                
+                foreach ($receipt['items'] as $item) {
+                    ApplicationSampanPaymentReceiptItem::create([
+                        'id' => Str::uuid(),
+                        'application_id' => $application->id,
+                        'item_name' => strtoupper($item['desc']), // Uppercase as per frontend
+                        'item_cost' => $item['amount'],
+                    ]);
+                }
             }
     
             DB::commit();
     
-            return redirect()->route('sampan-application.fad.payment_receipt_no.index')->with('sa_success', 'Resit bayaran dan senarai item berjaya disimpan.');
+            // Return appropriate response based on request type
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Resit bayaran dan senarai item berjaya disimpan.'
+                ]);
+            }
+    
+            return redirect()->route('sampan-application.fad.payment_receipt_no.index')
+                ->with('sa_success', 'Resit bayaran dan senarai item berjaya disimpan.');
+                
         } catch (\Exception $e) {
             DB::rollBack();
+            
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json([
+                    'error' => true,
+                    'message' => 'Ralat: ' . $e->getMessage()
+                ], 500);
+            }
+            
             return redirect()->back()->with('sa_error', 'Ralat: ' . $e->getMessage());
         }
     }
@@ -1061,8 +1146,9 @@ class SampanApplicationController extends Controller
     {
         $request->validate([
             'application_id' => 'required|exists:application_sampans,id',
-            'payment_receipt_status' => 'required|in:0,1',
-            'new_ssd_license_no' => 'required|string|max:255',
+            'support_review_flag' => 'required|in:0,1',
+            'payment_confirmation' => 'required_if:support_review_flag,1|nullable|in:0,1',
+            'support_remarks' => 'required|string|max:1000',
         ]);
 
         DB::beginTransaction();
@@ -1070,20 +1156,35 @@ class SampanApplicationController extends Controller
         try {
             $application = \App\Models\ApplicationSampan::findOrFail($request->application_id);
 
-            $application->payment_receipt_complete_status = $request->payment_receipt_status;
-            $application->new_ssd_license_no = $request->new_ssd_license_no;
+            // Store review and payment confirmation status
+            $application->payment_receipt_complete_status = $request->support_review_flag;
+            
+            // Store remarks in kdp_comment (temporarily until we add dedicated columns)
+            $remarks = $request->support_remarks;
+            
+            // Append payment confirmation status to remarks if review is complete
+            if ($request->support_review_flag == 1 && $request->has('payment_confirmation')) {
+                $confirmationText = $request->payment_confirmation == 1 ? 'Sah' : 'Tidak Sah';
+                $remarks = "Pengesahan: {$confirmationText} | " . $remarks;
+            }
+            
+            $application->kdp_comment = $remarks;
             $application->updated_by = $request->user()->id ?? null;
             $application->status = ApplicationStatus::BAYARAN_DISAHKAN_KDP;
+            
             ApplicationLog::create([
                 'application_id' => $application->id,
                 'status' => ApplicationStatus::BAYARAN_DISAHKAN_KDP,
                 'created_by' => $request->user()->id ?? null,
             ]);            
+            
             $application->save();
 
             DB::commit();
 
-            return redirect()->route('sampan-application.kdp.payment_verification.index')->with('sa_success', 'Pengesahan bayaran berjaya disimpan!');
+            return redirect()->route('sampan-application.kdp.payment_verification.index')
+                ->with('sa_success', 'Pengesahan bayaran berjaya disimpan!');
+                
         } catch (\Exception $e) {
             DB::rollBack();
 
@@ -1179,6 +1280,75 @@ class SampanApplicationController extends Controller
         $application->save();
     
         return redirect()->route('sampan-application.kdp.card_print.index')->with('sa_success', 'Permohonan ditanda selesai!');
+    }
+
+    /**
+     * Save license print record
+     */
+    public function save_license_print_record(Request $request)
+    {
+        $request->validate([
+            'application_id' => 'required|exists:application_sampans,id',
+            'serial_no' => 'required|string|max:255',
+            'result' => 'required|in:lulus,rosak',
+            'defect_reason' => 'nullable|required_if:result,rosak|string|max:255',
+            'defect_note' => 'nullable|string|max:1000',
+        ]);
+
+        DB::beginTransaction();
+
+        try {
+            $record = \App\Models\LicensePrintRecord::create([
+                'id' => \Illuminate\Support\Str::uuid(),
+                'application_id' => $request->application_id,
+                'serial_no' => $request->serial_no,
+                'result' => $request->result,
+                'defect_reason' => $request->defect_reason,
+                'defect_note' => $request->defect_note,
+                'created_by' => $request->user()->id ?? null,
+            ]);
+
+            // If result is "lulus", update the application with the serial number
+            if ($request->result === 'lulus') {
+                $application = ApplicationSampan::findOrFail($request->application_id);
+                $application->license_ssd_no = $request->serial_no;
+                $application->save();
+            }
+
+            DB::commit();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Rekod cetakan berjaya disimpan.',
+                'record' => $record
+            ], 200);
+
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json([
+                'success' => false,
+                'message' => 'Ralat menyimpan rekod: ' . $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * Get license print history
+     */
+    public function get_license_print_history(Request $request)
+    {
+        $request->validate([
+            'application_id' => 'required|exists:application_sampans,id',
+        ]);
+
+        $records = \App\Models\LicensePrintRecord::where('application_id', $request->application_id)
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        return response()->json([
+            'success' => true,
+            'records' => $records
+        ], 200);
     }
 
     

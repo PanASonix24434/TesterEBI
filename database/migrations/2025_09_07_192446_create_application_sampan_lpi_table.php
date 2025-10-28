@@ -68,7 +68,7 @@ return new class extends Migration
             $table->string('engine_brand')->nullable();
             $table->string('engine_model')->nullable();
             $table->boolean('engine_has_turbo')->nullable();
-            $table->integer('turbo_hp')->nulllable();
+            $table->integer('turbo_hp')->nullable();
             $table->string('engine_no')->nullable();
             $table->boolean('has_pev')->nullable();
             $table->string('pev_no')->nullable();
