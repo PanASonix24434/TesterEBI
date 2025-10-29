@@ -140,5 +140,18 @@ class ModuleSeeder extends Seeder
             // PPN can confirm SSD disposal
             Module::seedChild('Pengesahan Pelupusan SSD', 'Confirm SSD Disposal', 'pengesahan-pelupusan', '/ssd-stock-management/ppn/pengesahan-pelupusan', 14, 'Pengurusan Stok SSD');
 
+        // STATUS STOK SEMASA MODULE - PP-MS-05
+        // Current Stock Status - Workflow for 3 roles: PPL, KCL, PK(SPT)
+        Module::seed('Status Stok Semasa', 'Current Stock Status', 'status-stok-semasa', '/status-stok-semasa', 'fas fa-chart-line', 57, true);
+        
+            // Phase 1: PPL enters KPP decision and uploads approval letter
+            Module::seedChild('Key-In Keputusan KPP', 'Key-In KPP Decision', 'key-in-keputusan-kpp', '/status-stok-semasa/ppl/key-in-keputusan', 1, 'Status Stok Semasa');
+            
+            // Phase 2: KCL reviews KPP recommendation
+            Module::seedChild('Semakan Perakuan KPP', 'Review KPP Recommendation', 'semakan-perakuan-kpp', '/status-stok-semasa/kcl/semakan-perakuan', 2, 'Status Stok Semasa');
+            
+            // Phase 3: PK(SPT) approves KPP decision
+            Module::seedChild('Peraku Keputusan KPP', 'Approve KPP Decision', 'peraku-keputusan-kpp', '/status-stok-semasa/pk-spt/peraku-keputusan', 3, 'Status Stok Semasa');
+
     }
 }

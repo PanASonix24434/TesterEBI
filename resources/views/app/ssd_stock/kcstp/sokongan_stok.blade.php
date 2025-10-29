@@ -273,12 +273,12 @@
                                     @endif
 
                                     <!-- Action Buttons -->
-                                    <div class="d-flex justify-content-end gap-2 mt-3">
-                                        <button type="button" class="btn btn-secondary" onclick="window.history.back()">
-                                            <i class="fas fa-times"></i> Batal
+                                    <div class="d-flex justify-content-center gap-2 mt-3">
+                                        <button type="button" class="btn text-white" style="background-color: #1E293B;" onclick="window.history.back()">
+                                            <i class="fas fa-arrow-left me-2"></i> Kembali
                                         </button>
-                                        <button type="button" class="btn btn-success" id="btnHantar">
-                                            <i class="fas fa-check"></i> Hantar
+                                        <button type="button" class="btn text-white" style="background-color: #198754;" id="btnHantar">
+                                            <i class="fas fa-paper-plane me-2"></i> Hantar
                                         </button>
                                     </div>
                                 </div>
@@ -449,27 +449,10 @@ function prosesTindakan() {
     
     let summaryText = `Anda akan ${actionText} ${totalCount} item permohonan`;
 
-    // Check if SweetAlert2 is available
-    if (typeof Swal !== 'undefined') {
-        Swal.fire({
-            title: 'Adakah anda pasti?',
-            html: `<p>${summaryText}</p>`,
-            icon: 'question',
-            showCancelButton: true,
-            confirmButtonText: 'Ya, Hantar',
-            cancelButtonText: 'Batal'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                submitActions(actions);
-            }
-        });
-    } else {
-        // Fallback to standard confirm dialog
-        const confirmMessage = `Adakah anda pasti?\n\n${summaryText}`;
-        if (confirm(confirmMessage)) {
-            submitActions(actions);
-        }
-    }
+    // Show confirmation modal
+    showConfirmationModal(`<p>${summaryText}</p>`, function() {
+        submitActions(actions);
+    });
 }
 
 function submitActions(actions) {

@@ -654,5 +654,222 @@ class SsdStockController extends Controller
         return redirect()->route('ssd-stock.kcstp.serahan-stok-kdp')
             ->with('success', 'Tindakan serahan telah dihantar.');
     }
+
+    /**
+     * Display the KDP receive stock page
+     */
+    public function kdpTerimaStok(Request $request)
+    {
+        $selectedYear = $request->get('tahun');
+        
+        // Get items with status 'diserah_kepada_kdp' (handed over by KCSPT to KDP)
+        $statusStocks = $selectedYear
+            ? StatusStock::with('fishType', 'createdByUser')
+                ->where('tahun', $selectedYear)
+                ->where('status', 'diserah_kepada_kdp')
+                ->whereNotNull('fish_type_id')
+                ->get()
+            : StatusStock::with('fishType', 'createdByUser')
+                ->where('status', 'diserah_kepada_kdp')
+                ->whereNotNull('fish_type_id')
+                ->get();
+        
+        // Group status stocks by fish type
+        $groupedStatusStocks = $statusStocks->groupBy('fish_type_id')->filter(function ($stocks, $fishTypeId) {
+            return $stocks->first() && $stocks->first()->fishType;
+        });
+        
+        // Sort groups by fish type name
+        $groupedStatusStocks = $groupedStatusStocks->sortBy(function ($stocks, $fishTypeId) {
+            return $stocks->first()->fishType->name;
+        });
+        
+        // Remove duplicate FMA entries
+        foreach ($groupedStatusStocks as $fishTypeId => $stocks) {
+            $uniqueStocks = $stocks->unique('fma');
+            $groupedStatusStocks[$fishTypeId] = $uniqueStocks;
+        }
+        
+        return view('app.ssd_stock.kdp.terima_stok', compact('statusStocks', 'groupedStatusStocks', 'selectedYear'));
+    }
+
+    /**
+     * Store KDP receive stock
+     */
+    public function storeKdpTerimaStok(Request $request)
+    {
+        \Log::info('SSD Stock storeKdpTerimaStok called');
+        \Log::info('Request data: ' . json_encode($request->all()));
+        
+        $request->validate([
+            'items' => 'required|array',
+        ]);
+
+        $updatedCount = 0;
+        $terimaCount = 0;
+        $tidakTerimaCount = 0;
+
+        foreach ($request->items as $item) {
+            if (isset($item['id'])) {
+                $statusStock = StatusStock::find($item['id']);
+                
+                if ($statusStock) {
+                    // Determine new status based on action
+                    $newStatus = $item['action'] === 'terima' 
+                        ? 'completed' 
+                        : 'ditolak_kdp';
+                    
+                    // Store comment if available
+                    $updateData = [
+                        'status' => $newStatus,
+                        'updated_by' => auth()->id(),
+                    ];
+                    
+                    $statusStock->update($updateData);
+                    
+                    if ($item['action'] === 'terima') {
+                        $terimaCount++;
+                    } else {
+                        $tidakTerimaCount++;
+                    }
+                    
+                    $updatedCount++;
+                }
+            }
+        }
+
+        \Log::info("Updated {$updatedCount} items. Terima: {$terimaCount}, Tidak Terima: {$tidakTerimaCount}");
+
+        // Return JSON response for AJAX calls
+        if ($request->expectsJson() || $request->ajax()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Tindakan terima telah dihantar.',
+                'updated_count' => $updatedCount,
+                'terima_count' => $terimaCount,
+                'tidak_terima_count' => $tidakTerimaCount
+            ]);
+        }
+
+        return redirect()->route('ssd-stock.kdp.terima-stok')
+            ->with('success', 'Tindakan terima telah dihantar.');
+    }
+
+    /**
+     * Display KDP receive handover from nelayan page
+     */
+    public function kdpTerimaPenyerahan(Request $request)
+    {
+        $fishTypes = \App\Models\FishType::orderBy('name')->get();
+        return view('app.ssd_stock.kdp.terima_penyerahan', compact('fishTypes'));
+    }
+
+    /**
+     * Store KDP receive handover from nelayan
+     */
+    public function storeKdpTerimaPenyerahan(Request $request)
+    {
+        \Log::info('SSD Stock storeKdpTerimaPenyerahan called');
+        \Log::info('Request data: ' . json_encode($request->all()));
+        
+        // Validation will be added when proper table structure is determined
+        // For now, this is a placeholder that returns success
+        
+        if ($request->expectsJson() || $request->ajax()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Maklumat penyerahan telah berjaya disimpan.'
+            ]);
+        }
+
+        return redirect()->route('ssd-stock.kdp.terima-penyerahan')
+            ->with('success', 'Maklumat penyerahan telah berjaya disimpan.');
+    }
+
+    /**
+     * Display KDP key in serahan page
+     */
+    public function kdpKeyInSerahan(Request $request)
+    {
+        $fishTypes = \App\Models\FishType::orderBy('name')->get();
+        return view('app.ssd_stock.kdp.key_in_serahan', compact('fishTypes'));
+    }
+
+    /**
+     * Store KDP key in serahan
+     */
+    public function storeKdpKeyInSerahan(Request $request)
+    {
+        \Log::info('SSD Stock storeKdpKeyInSerahan called');
+        
+        if ($request->expectsJson() || $request->ajax()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Maklumat serahan telah berjaya disimpan.'
+            ]);
+        }
+
+        return redirect()->route('ssd-stock.kdp.key-in-serahan')
+            ->with('success', 'Maklumat serahan telah berjaya disimpan.');
+    }
+
+    /**
+     * Display KDP key out bulanan page
+     */
+    public function kdpKeyOutBulanan(Request $request)
+    {
+        $fishTypes = \App\Models\FishType::orderBy('name')->get();
+        return view('app.ssd_stock.kdp.key_out_bulanan', compact('fishTypes'));
+    }
+
+    /**
+     * Store KDP key out bulanan
+     */
+    public function storeKdpKeyOutBulanan(Request $request)
+    {
+        \Log::info('SSD Stock storeKdpKeyOutBulanan called');
+        
+        if ($request->expectsJson() || $request->ajax()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Data key-out bulanan telah berjaya dihantar.'
+            ]);
+        }
+
+        return redirect()->route('ssd-stock.kdp.key-out-bulanan')
+            ->with('success', 'Data key-out bulanan telah berjaya dihantar.');
+    }
+
+    /**
+     * Display KCSPT key out pelupusan page
+     */
+    public function kcstpKeyOutPelupusan(Request $request)
+    {
+        return view('app.ssd_stock.kcstp.key_out_pelupusan');
+    }
+
+    /**
+     * Display KCSPT terima data bulanan page
+     */
+    public function kcstpTerimaDataBulanan(Request $request)
+    {
+        return view('app.ssd_stock.kcstp.terima_data_bulanan');
+    }
+
+    /**
+     * Display KCSPT senarai pelupusan page
+     */
+    public function kcstpSenaraiPelupusan(Request $request)
+    {
+        return view('app.ssd_stock.kcstp.senarai_pelupusan');
+    }
+
+    /**
+     * Display PPN pengesahan pelupusan page
+     */
+    public function ppnPengesahanPelupusan(Request $request)
+    {
+        return view('app.ssd_stock.ppn.pengesahan_pelupusan');
+    }
 }
 

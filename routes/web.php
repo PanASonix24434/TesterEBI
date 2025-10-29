@@ -2973,10 +2973,14 @@ Route::prefix('ssd-stock-management')->name('ssd-stock.')->middleware('auth')->g
         Route::get('/mohon-stok', [App\Http\Controllers\SsdStockController::class, 'index'])->name('mohon-stok');
         Route::post('/mohon-stok/add-item', [App\Http\Controllers\SsdStockController::class, 'addItem'])->name('mohon-stok.add-item');
         Route::post('/mohon-stok/store', [App\Http\Controllers\SsdStockController::class, 'store'])->name('mohon-stok.store');
-        Route::get('/terima-stok', function () { return view('app.ssd_stock.kdp.terima_stok'); })->name('terima-stok');
-        Route::get('/terima-penyerahan', function () { return view('app.ssd_stock.kdp.terima_penyerahan'); })->name('terima-penyerahan');
-        Route::get('/key-in-serahan', function () { return view('app.ssd_stock.kdp.key_in_serahan'); })->name('key-in-serahan');
-        Route::get('/key-out-bulanan', function () { return view('app.ssd_stock.kdp.key_out_bulanan'); })->name('key-out-bulanan');
+        Route::get('/terima-stok', [App\Http\Controllers\SsdStockController::class, 'kdpTerimaStok'])->name('terima-stok');
+        Route::post('/terima-stok/store', [App\Http\Controllers\SsdStockController::class, 'storeKdpTerimaStok'])->name('terima-stok.store');
+        Route::get('/terima-penyerahan', [App\Http\Controllers\SsdStockController::class, 'kdpTerimaPenyerahan'])->name('terima-penyerahan');
+        Route::post('/terima-penyerahan/store', [App\Http\Controllers\SsdStockController::class, 'storeKdpTerimaPenyerahan'])->name('terima-penyerahan.store');
+        Route::get('/key-in-serahan', [App\Http\Controllers\SsdStockController::class, 'kdpKeyInSerahan'])->name('key-in-serahan');
+        Route::post('/key-in-serahan/store', [App\Http\Controllers\SsdStockController::class, 'storeKdpKeyInSerahan'])->name('key-in-serahan.store');
+        Route::get('/key-out-bulanan', [App\Http\Controllers\SsdStockController::class, 'kdpKeyOutBulanan'])->name('key-out-bulanan');
+        Route::post('/key-out-bulanan/store', [App\Http\Controllers\SsdStockController::class, 'storeKdpKeyOutBulanan'])->name('key-out-bulanan.store');
     });
     
         // KCSPT(N) Routes
@@ -2987,14 +2991,14 @@ Route::prefix('ssd-stock-management')->name('ssd-stock.')->middleware('auth')->g
             Route::post('/terima-stok/store', [App\Http\Controllers\SsdStockController::class, 'storeTerimaStok'])->name('terima-stok.store');
             Route::get('/serahan-stok-kdp', [App\Http\Controllers\SsdStockController::class, 'serahanStokKdp'])->name('serahan-stok-kdp');
             Route::post('/serahan-stok-kdp/store', [App\Http\Controllers\SsdStockController::class, 'storeSerahanKdp'])->name('serahan-stok-kdp.store');
-            Route::get('/terima-data-bulanan', function () { return view('app.ssd_stock.kcstp.terima_data_bulanan'); })->name('terima-data-bulanan');
-            Route::get('/senarai-pelupusan', function () { return view('app.ssd_stock.kcstp.senarai_pelupusan'); })->name('senarai-pelupusan');
-            Route::get('/key-out-pelupusan', function () { return view('app.ssd_stock.kcstp.key_out_pelupusan'); })->name('key-out-pelupusan');
+            Route::get('/terima-data-bulanan', [App\Http\Controllers\SsdStockController::class, 'kcstpTerimaDataBulanan'])->name('terima-data-bulanan');
+            Route::get('/senarai-pelupusan', [App\Http\Controllers\SsdStockController::class, 'kcstpSenaraiPelupusan'])->name('senarai-pelupusan');
+            Route::get('/key-out-pelupusan', [App\Http\Controllers\SsdStockController::class, 'kcstpKeyOutPelupusan'])->name('key-out-pelupusan');
         });
     
     // PPN Routes
     Route::prefix('ppn')->name('ppn.')->group(function () {
-        Route::get('/pengesahan-pelupusan', function () { return view('app.ssd_stock.ppn.pengesahan_pelupusan'); })->name('pengesahan-pelupusan');
+        Route::get('/pengesahan-pelupusan', [App\Http\Controllers\SsdStockController::class, 'ppnPengesahanPelupusan'])->name('pengesahan-pelupusan');
     });
     
     // FA(HQ) Routes
@@ -3008,5 +3012,30 @@ Route::prefix('ssd-stock-management')->name('ssd-stock.')->middleware('auth')->g
             Route::get('/kelulusan-stok', [App\Http\Controllers\SsdStockController::class, 'kelulusanStok'])->name('kelulusan-stok');
             Route::post('/kelulusan-stok/store', [App\Http\Controllers\SsdStockController::class, 'storeKelulusan'])->name('kelulusan-stok.store');
         });
+});
+
+// ===================================================================================================
+// STATUS STOK SEMASA ROUTES - PP-MS-05
+// ===================================================================================================
+Route::prefix('status-stok-semasa')->name('status-stok-semasa.')->middleware('auth')->group(function () {
+    
+    // PPL Routes
+    Route::prefix('ppl')->name('ppl.')->group(function () {
+        Route::get('/key-in-keputusan', [App\Http\Controllers\StatusStokSemasaController::class, 'pplKeyInKeputusan'])->name('key-in-keputusan');
+        Route::post('/key-in-keputusan/add-item', [App\Http\Controllers\StatusStokSemasaController::class, 'addItem'])->name('add-item');
+        Route::post('/key-in-keputusan/store', [App\Http\Controllers\StatusStokSemasaController::class, 'storePplKeyInKeputusan'])->name('key-in-keputusan.store');
+    });
+    
+    // KCL Routes
+    Route::prefix('kcl')->name('kcl.')->group(function () {
+        Route::get('/semakan-perakuan', [App\Http\Controllers\StatusStokSemasaController::class, 'kclSemakanPerakuan'])->name('semakan-perakuan');
+        Route::post('/semakan-perakuan/store', [App\Http\Controllers\StatusStokSemasaController::class, 'storeKclSemakan'])->name('semakan-perakuan.store');
+    });
+    
+    // PK(SPT) Routes
+    Route::prefix('pk-spt')->name('pk-spt.')->group(function () {
+        Route::get('/peraku-keputusan', [App\Http\Controllers\StatusStokSemasaController::class, 'pkSptPerakuKeputusan'])->name('peraku-keputusan');
+        Route::post('/peraku-keputusan/store', [App\Http\Controllers\StatusStokSemasaController::class, 'storePkSptPeraku'])->name('peraku-keputusan.store');
+    });
 });
 // ===================================================================================================

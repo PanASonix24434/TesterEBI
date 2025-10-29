@@ -140,11 +140,10 @@
                                     </tbody>
                                 </table>
                         </div>
-                            <div class="d-flex justify-content-center mt-4 mb-3">
-                                <button type="button" class="btn btn-white border border-primary fa fa-arrow-left me-2">Kembali</button>
-                                <button type="button" class="btn btn-white border-primary fa fa-save me-2">Simpan</button>
-                                <!-- Hantar button -->
-                                <button type="button" class="btn btn-primary" style="background-color: #3C2387;" id="hantarBtn"><i class="fa fa-paper-plane"></i> Hantar</button>
+                            <div class="d-flex justify-content-center mt-4 mb-3 gap-2">
+                                <button type="button" class="btn text-white" style="background-color: #1E293B;"><i class="fa fa-arrow-left me-2"></i> Kembali</button>
+                                <button type="button" class="btn text-white" style="background-color: #007BFF;" id="simpanBtn"><i class="fa fa-save me-2"></i> Simpan</button>
+                                <button type="button" class="btn text-white" style="background-color: #198754;" id="hantarBtn"><i class="fa fa-paper-plane me-2"></i> Hantar</button>
                             </div>
                         </div> <!-- end card-body -->
                                 </div>
@@ -253,11 +252,7 @@ $(document).ready(function() {
         console.log('Year value:', tahun);
         
         if (!tahun) {
-            if (typeof Swal !== 'undefined') {
-                Swal.fire('Ralat', 'Sila pilih tahun terlebih dahulu sebelum menambah item.', 'error');
-            } else {
-                alert('Sila pilih tahun terlebih dahulu sebelum menambah item.');
-            }
+            showErrorModal('Sila pilih tahun terlebih dahulu sebelum menambah item.');
             if (tahunEl) tahunEl.focus();
             return;
         }
@@ -363,21 +358,12 @@ $(document).ready(function() {
                 success: function(response) {
                     console.log('Response:', response);
                     if (response.success) {
-                        if (typeof Swal !== 'undefined') {
-                            Swal.fire('Berjaya', 'Item berjaya ditambah', 'success').then(() => {
-                                location.reload();
-                            });
-                        } else {
-                            alert('Item berjaya ditambah');
+                        showSuccessModal('Item berjaya ditambah', function() {
                             location.reload();
-                        }
+                        });
                     } else {
                         const message = response.message || 'Terdapat masalah semasa menambah item';
-                        if (typeof Swal !== 'undefined') {
-                            Swal.fire('Ralat', message, 'error');
-                        } else {
-                            alert('Ralat: ' + message);
-                        }
+                        showErrorModal(message);
                     }
                 },
                 error: function(xhr) {
@@ -391,11 +377,7 @@ $(document).ready(function() {
                             errorMessage = errors.join('\n');
                         }
                     }
-                    if (typeof Swal !== 'undefined') {
-                        Swal.fire('Ralat', errorMessage, 'error');
-                    } else {
-                        alert('Ralat: ' + errorMessage);
-                    }
+                    showErrorModal(errorMessage);
                 }
             });
         } else {
@@ -439,7 +421,7 @@ $(document).ready(function() {
     }
 
     // Kembali button click handler
-    $('.btn-white.border.border-primary.me-2').first().on('click', function() {
+    $('button:contains("Kembali")').on('click', function() {
         window.history.back();
     });
 
@@ -451,42 +433,27 @@ $(document).ready(function() {
         const tahun = $('#tahun').val();
         
         if (!tahun) {
-            if (typeof Swal !== 'undefined') {
-                Swal.fire('Ralat', 'Sila pilih tahun terlebih dahulu', 'error');
-            } else {
-                alert('Sila pilih tahun terlebih dahulu');
-            }
+            showErrorModal('Sila pilih tahun terlebih dahulu');
             return;
         }
         
         // Count existing items
         const itemCount = $('#tableBody tr[data-id]').length;
         if (itemCount === 0) {
-            if (typeof Swal !== 'undefined') {
-                Swal.fire('Ralat', 'Sila tambah item terlebih dahulu', 'error');
-            } else {
-                alert('Sila tambah item terlebih dahulu');
-            }
+            showErrorModal('Sila tambah item terlebih dahulu');
             return;
         }
         
-        // Check if SweetAlert2 is available
-        if (typeof Swal !== 'undefined') {
-        Swal.fire({
-            title: 'Adakah anda pasti?',
-            text: 'Anda akan menghantar permohonan stok SSD',
-            icon: 'question',
-            showCancelButton: true,
-            confirmButtonText: 'Ya, Hantar',
-            cancelButtonText: 'Batal'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                // Collect all item IDs
-                const items = [];
-                $('#tableBody tr[data-id]').each(function() {
-                    items.push({ id: $(this).data('id') });
-                });
+        // Collect all item IDs
+        const items = [];
+        $('#tableBody tr[data-id]').each(function() {
+            items.push({ id: $(this).data('id') });
+        });
 
+        // Show confirmation modal
+        showConfirmationModal(
+            '<p>Anda akan menghantar permohonan stok SSD</p>',
+            function() {
                 $.ajax({
                     url: '{{ route("ssd-stock.kdp.mohon-stok.store") }}',
                     method: 'POST',
@@ -496,7 +463,8 @@ $(document).ready(function() {
                         _token: $('meta[name="csrf-token"]').attr('content')
                     },
                     success: function(response) {
-                        Swal.fire('Berjaya', response.message || 'Permohonan stok SSD telah dihantar untuk sokongan.', 'success').then(() => {
+                        const message = response.message || 'Permohonan stok SSD telah dihantar untuk sokongan.';
+                        showSuccessModal(message, function() {
                             location.reload();
                         });
                     },
@@ -505,47 +473,11 @@ $(document).ready(function() {
                         if (xhr.responseJSON && xhr.responseJSON.message) {
                             errorMessage = xhr.responseJSON.message;
                         }
-                        if (typeof Swal !== 'undefined') {
-                            Swal.fire('Ralat', errorMessage, 'error');
-                        } else {
-                            alert('Ralat: ' + errorMessage);
-                        }
+                        showErrorModal('Ralat: ' + errorMessage);
                     }
                 });
             }
-        });
-        } else {
-            // Fallback to standard confirm
-            const confirmMessage = 'Adakah anda pasti?\n\nAnda akan menghantar permohonan stok SSD';
-            if (confirm(confirmMessage)) {
-                // Collect all item IDs
-                const items = [];
-                $('#tableBody tr[data-id]').each(function() {
-                    items.push({ id: $(this).data('id') });
-                });
-
-                $.ajax({
-                    url: '{{ route("ssd-stock.kdp.mohon-stok.store") }}',
-                    method: 'POST',
-                    data: {
-                        tahun: tahun,
-                        items: items,
-                        _token: $('meta[name="csrf-token"]').attr('content')
-                    },
-                    success: function(response) {
-                        alert(response.message || 'Permohonan stok SSD telah dihantar untuk sokongan.');
-                        location.reload();
-                    },
-                    error: function(xhr) {
-                        let errorMessage = 'Terdapat masalah semasa menghantar permohonan';
-                        if (xhr.responseJSON && xhr.responseJSON.message) {
-                            errorMessage = xhr.responseJSON.message;
-                        }
-                        alert('Ralat: ' + errorMessage);
-                    }
-                });
-            }
-        }
+        );
     });
 });
 </script>
