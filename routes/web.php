@@ -4331,3 +4331,80 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 
 // Define the route
 // Route::post('/button-action', [AppointmentController::class, 'handleButton'])->name('button.action');
+
+// ===================================================================================================
+// SSD STOCK MANAGEMENT ROUTES - PP-MS-04
+// ===================================================================================================
+Route::prefix('ssd-stock-management')->name('ssd-stock.')->middleware('auth')->group(function () {
+    
+    // KDP Routes
+    Route::prefix('kdp')->name('kdp.')->group(function () {
+        Route::get('/mohon-stok', [App\Http\Controllers\SsdStockController::class, 'index'])->name('mohon-stok');
+        Route::post('/mohon-stok/add-item', [App\Http\Controllers\SsdStockController::class, 'addItem'])->name('mohon-stok.add-item');
+        Route::post('/mohon-stok/store', [App\Http\Controllers\SsdStockController::class, 'store'])->name('mohon-stok.store');
+        Route::get('/terima-stok', [App\Http\Controllers\SsdStockController::class, 'kdpTerimaStok'])->name('terima-stok');
+        Route::post('/terima-stok/store', [App\Http\Controllers\SsdStockController::class, 'storeKdpTerimaStok'])->name('terima-stok.store');
+        Route::get('/terima-penyerahan', [App\Http\Controllers\SsdStockController::class, 'kdpTerimaPenyerahan'])->name('terima-penyerahan');
+        Route::post('/terima-penyerahan/store', [App\Http\Controllers\SsdStockController::class, 'storeKdpTerimaPenyerahan'])->name('terima-penyerahan.store');
+        Route::get('/key-in-serahan', [App\Http\Controllers\SsdStockController::class, 'kdpKeyInSerahan'])->name('key-in-serahan');
+        Route::post('/key-in-serahan/store', [App\Http\Controllers\SsdStockController::class, 'storeKdpKeyInSerahan'])->name('key-in-serahan.store');
+        Route::get('/key-out-bulanan', [App\Http\Controllers\SsdStockController::class, 'kdpKeyOutBulanan'])->name('key-out-bulanan');
+        Route::post('/key-out-bulanan/store', [App\Http\Controllers\SsdStockController::class, 'storeKdpKeyOutBulanan'])->name('key-out-bulanan.store');
+    });
+    
+        // KCSPT(N) Routes
+        Route::prefix('kcstp')->name('kcstp.')->group(function () {
+            Route::get('/sokongan-stok', [App\Http\Controllers\SsdStockController::class, 'sokonganStok'])->name('sokongan-stok');
+            Route::post('/sokongan-stok/store', [App\Http\Controllers\SsdStockController::class, 'storeSokongan'])->name('sokongan-stok.store');
+            Route::get('/terima-stok', [App\Http\Controllers\SsdStockController::class, 'terimaStok'])->name('terima-stok');
+            Route::post('/terima-stok/store', [App\Http\Controllers\SsdStockController::class, 'storeTerimaStok'])->name('terima-stok.store');
+            Route::get('/serahan-stok-kdp', [App\Http\Controllers\SsdStockController::class, 'serahanStokKdp'])->name('serahan-stok-kdp');
+            Route::post('/serahan-stok-kdp/store', [App\Http\Controllers\SsdStockController::class, 'storeSerahanKdp'])->name('serahan-stok-kdp.store');
+            Route::get('/terima-data-bulanan', [App\Http\Controllers\SsdStockController::class, 'kcstpTerimaDataBulanan'])->name('terima-data-bulanan');
+            Route::get('/senarai-pelupusan', [App\Http\Controllers\SsdStockController::class, 'kcstpSenaraiPelupusan'])->name('senarai-pelupusan');
+            Route::get('/key-out-pelupusan', [App\Http\Controllers\SsdStockController::class, 'kcstpKeyOutPelupusan'])->name('key-out-pelupusan');
+        });
+    
+    // PPN Routes
+    Route::prefix('ppn')->name('ppn.')->group(function () {
+        Route::get('/pengesahan-pelupusan', [App\Http\Controllers\SsdStockController::class, 'ppnPengesahanPelupusan'])->name('pengesahan-pelupusan');
+    });
+    
+    // FA(HQ) Routes
+    Route::prefix('fa-hq')->name('fa-hq.')->group(function () {
+        Route::get('/serahan-stok-ppn', [App\Http\Controllers\SsdStockController::class, 'serahanStokPpn'])->name('serahan-stok-ppn');
+        Route::post('/serahan-stok-ppn/store', [App\Http\Controllers\SsdStockController::class, 'storeSerahanPpn'])->name('serahan-stok-ppn.store');
+    });
+    
+        // PPL Routes
+        Route::prefix('ppl')->name('ppl.')->group(function () {
+            Route::get('/kelulusan-stok', [App\Http\Controllers\SsdStockController::class, 'kelulusanStok'])->name('kelulusan-stok');
+            Route::post('/kelulusan-stok/store', [App\Http\Controllers\SsdStockController::class, 'storeKelulusan'])->name('kelulusan-stok.store');
+        });
+});
+
+// ===================================================================================================
+// STATUS STOK SEMASA ROUTES - PP-MS-05
+// ===================================================================================================
+Route::prefix('status-stok-semasa')->name('status-stok-semasa.')->middleware('auth')->group(function () {
+    
+    // PPL Routes
+    Route::prefix('ppl')->name('ppl.')->group(function () {
+        Route::get('/key-in-keputusan', [App\Http\Controllers\StatusStokSemasaController::class, 'pplKeyInKeputusan'])->name('key-in-keputusan');
+        Route::post('/key-in-keputusan/add-item', [App\Http\Controllers\StatusStokSemasaController::class, 'addItem'])->name('add-item');
+        Route::post('/key-in-keputusan/store', [App\Http\Controllers\StatusStokSemasaController::class, 'storePplKeyInKeputusan'])->name('key-in-keputusan.store');
+    });
+    
+    // KCL Routes
+    Route::prefix('kcl')->name('kcl.')->group(function () {
+        Route::get('/semakan-perakuan', [App\Http\Controllers\StatusStokSemasaController::class, 'kclSemakanPerakuan'])->name('semakan-perakuan');
+        Route::post('/semakan-perakuan/store', [App\Http\Controllers\StatusStokSemasaController::class, 'storeKclSemakan'])->name('semakan-perakuan.store');
+    });
+    
+    // PK(SPT) Routes
+    Route::prefix('pk-spt')->name('pk-spt.')->group(function () {
+        Route::get('/peraku-keputusan', [App\Http\Controllers\StatusStokSemasaController::class, 'pkSptPerakuKeputusan'])->name('peraku-keputusan');
+        Route::post('/peraku-keputusan/store', [App\Http\Controllers\StatusStokSemasaController::class, 'storePkSptPeraku'])->name('peraku-keputusan.store');
+    });
+});
+// ===================================================================================================
