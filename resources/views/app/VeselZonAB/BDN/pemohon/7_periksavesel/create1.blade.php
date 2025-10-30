@@ -16,7 +16,7 @@
                     <div class="col-md-6">
                         <!-- Page header -->
                         <div class="mb-5">
-                            <h3 class="mb-0">Permohonan Tarikh Pemeriksaan Pendaftaran Vesel Zon A/B</h3>
+                            <h3 class="mb-0">Permohonan Tarikh Pemeriksaan Pendaftaran Vesel</h3>
                             <small>Permohonan Vesel Zon A/B (Bina Baru Dalam Negara) - Pemohon</small>
                         </div>
                     </div>
@@ -38,26 +38,29 @@
 
                                     <!-- Meeting Date Section -->
                                     <div class="form-group">
-                                        <label for="meeting_date">Cadangan Tarikh</label>
+                                        <label for="meeting_date">Cadangan Tarikh <span class="text-danger">*</span></label>
                                         <input type="date" class="form-control" id="meeting_date" name="meeting_date" min="{{ $today }}"
                                             required>
                                     </div>
 
                                     <div class="form-group">
-                                        <label for="meeting_time">Cadangan Masa</label>
+                                        <label for="meeting_time">Cadangan Masa <span class="text-danger">*</span></label>
                                         <input type="time" class="form-control" id="meeting_time" name="meeting_time" 
                                             required>
                                     </div>
 
                                     <div class="form-group">
-                                        <label for="shipyard_suggestion">Lokasi Pemeriksaan</label>
+                                        <label for="shipyard_suggestion">Lokasi Pemeriksaan <span class="text-danger">*</span></label>
                                         <input type="text" class="form-control" id="shipyard_suggestion" name="shipyard_suggestion"
                                             required>
                                     </div>
+                                    <hr>
 
                                     <!-- Submit Button -->
                                     <div class="d-flex justify-content-end mt-4">
-                                        <button type="submit" class="btn btn-primary">Hantar</button>
+                                        <button type="submit" class="btn btn-success">
+                                            <i class="fa fa-paper-plane"></i> Hantar
+                                        </button>
                                     </div>
 
                                 </div>

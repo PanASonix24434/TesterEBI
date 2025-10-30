@@ -71,9 +71,9 @@ public function index()
         
         // Get shipyard proposals (you may need to adjust this based on your data structure)
         $shipyardProposals = collect([
-            (object)['value' => 'shipyard1', 'label' => 'Limbungan 1'],
-            (object)['value' => 'shipyard2', 'label' => 'Limbungan 2'],
-            (object)['value' => 'shipyard3', 'label' => 'Limbungan 3'],
+            (object)['value' => 'Klang', 'label' => 'Klang'],
+            (object)['value' => 'Putrajaya', 'label' => 'Putrajaya'],
+            (object)['value' => 'Kuala Berang', 'label' => 'Kuala Berang'],
             // Add more shipyards as needed
         ]);
 

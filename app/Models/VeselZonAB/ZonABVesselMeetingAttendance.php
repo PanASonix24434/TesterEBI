@@ -63,8 +63,7 @@ class ZonABVesselMeetingAttendance extends Pivot
      */
     public function minuteMeeting(): BelongsTo
     {
-        // Assuming the model is named ZonABVesselMinuteMeeting
-        return $this->belongsTo(ZonABVesselMinuteMeeting::class, 'minute_meeting_id');
+        return $this->belongsTo(ZonABVesselMeeting::class, 'minute_meeting_id');
     }
 
     /**

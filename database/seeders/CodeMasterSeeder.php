@@ -178,6 +178,57 @@ class CodeMasterSeeder extends Seeder
         // CodeMaster::seed('application_status', '911-1', 'TIDAK LENGKAP RAYUAN - NEGERI', 'TIDAK LENGKAP RAYUAN - NEGERI', 917);
         // CodeMaster::seed('application_status', '911-2', 'TIDAK LULUS RAYUAN - NEGERI', 'TIDAK LULUS RAYUAN - NEGERI', 918);
         
+        //muhaimin
+              // // PPV 04A application type and default status codes (for BDN)
+        // // Application Type
+        // // PPV 04A application type and status codes (BDN)
+        // CodeMaster::seed('ppv04a', 'ppv04a-BDN', 'PPV 04A - BDN', 'PPV 04A - BDN', 1);
+        // CodeMaster::seed('ppv04a-BDN', '100', 'Tidak Sah', 'Tidak Sah', 100);
+        // CodeMaster::seed('ppv04a-BDN', '101', 'Permohonan Diterima', 'Permohonan Diterima', 101);
+        // CodeMaster::seed('ppv04a-BDN', '102', 'Semakan Berjaya', 'Semakan Berjaya', 102);
+        // CodeMaster::seed('ppv04a-BDN', '103', 'Pengesahan Diterima', 'Pengesahan Diterima', 103);
+        // CodeMaster::seed('ppv04a-BDN', '104', 'Tarikh Diterima', 'Tarikh Diterima', 104);
+        // CodeMaster::seed('ppv04a-BDN', '105', 'Surat Dihantar', 'Surat Dihantar', 105);
+        // CodeMaster::seed('ppv04a-BDN', '106', 'Minit Tidak Disahkan', 'Minit Tidak Disahkan', 106);
+        // CodeMaster::seed('ppv04a-BDN', '107', 'Semakan Berjaya', 'Semakan Berjaya', 107);
+        // CodeMaster::seed('ppv04a-BDN', '108', 'Minit Disahkan', 'Minit Disahkan', 108);
+        // CodeMaster::seed('ppv04a-BDN', '109', 'Tarikh Diterima', 'Tarikh Diterima', 109);
+        // CodeMaster::seed('ppv04a-BDN', '110', 'Surat Dihantar', 'Surat Dihantar', 110);
+        // CodeMaster::seed('ppv04a-BDN', '111', 'Laporan 50% Disahkan', 'Laporan 50% Disahkan', 111);
+        // CodeMaster::seed('ppv04a-BDN', '112', 'Tarikh Diterima', 'Tarikh Diterima', 112);
+        // CodeMaster::seed('ppv04a-BDN', '113', 'Surat Jemputan Mesyuarat Dihantar', 'Surat Jemputan Mesyuarat Dihantar', 113);
+        // CodeMaster::seed('ppv04a-BDN', '114', 'Laporan 100% Pembinaan Vesel', 'Laporan 100% Pembinaan Vesel', 114);
+        // CodeMaster::seed('ppv04a-BDN', '115', 'Semakan Laporan', 'Semakan Laporan', 115);
+        // CodeMaster::seed('ppv04a-BDN', '116', 'Diluluskan', 'Diluluskan', 116);
+        // CodeMaster::seed('ppv04a-BDN', '117', 'Surat Keputusan Dihantar', 'Surat Keputusan Dihantar', 117);
+        // CodeMaster::seed('ppv04a-BDN', '118', 'Aktiviti SLP Didaftarkan', 'Aktiviti SLP Didaftarkan', 118);
+        // CodeMaster::seed('ppv04a-BDN', '119', 'Aktiviti SLP Diisi', 'Aktiviti SLP Diisi', 119);
+        // CodeMaster::seed('ppv04a-BDN', '120', 'Tarikh Diterima', 'Tarikh Diterima', 120);
+        // CodeMaster::seed('ppv04a-BDN', '121', 'Pengesahan Tarikh Pemeriksaan Pendaftaran Vesel', 'Pengesahan Tarikh Pemeriksaan Pendaftaran Vesel', 121);
+        // CodeMaster::seed('ppv04a-BDN', '122', 'Semakan Lesen', 'Semakan Lesen', 122);
+        // CodeMaster::seed('ppv04a-BDN', '123', 'Semakan Berjaya', 'Semakan Berjaya', 123);
+        // CodeMaster::seed('ppv04a-BDN', '124', 'Maklumat SSD Lama Telah Diterima', 'Maklumat SSD Lama Telah Diterima', 124);
+        // CodeMaster::seed('ppv04a-BDN', '125', 'Terimaan Bayaran Berjaya', 'Terimaan Bayaran Berjaya', 125);
+        // CodeMaster::seed('ppv04a-BDN', '126', 'Semakan Berjaya', 'Semakan Berjaya', 126);
+        // CodeMaster::seed('ppv04a-BDN', '127', 'Laporan 100% Pembinaan Vesel Ditolak', 'Laporan 100% Pembinaan Vesel Ditolak', 127);
+        // CodeMaster::seed('ppv04a-BDN', '128', 'Permohonan Ditolak', 'Permohonan Ditolak', 128);
+        // CodeMaster::seed('ppv04a-BDN', '129', 'Aktiviti SLP Tidak Lengkap', 'Aktiviti SLP Tidak Lengkap', 129);        
+        // CodeMaster::seed('ppv04a-BDN', '130', 'Permohonan Lulus', 'Permohonan Lulus', 130);
+        // CodeMaster::seed('ppv04a-BDN', '131', 'Laporan HOB Disimpan', 'Laporan HOB Disimpan', 131);
+        // CodeMaster::seed('ppv04a-BDN', '132', 'Tidak Lengkap - Semakan Dokumen', 'Tidak Lengkap - Semakan Dokumen', 132);
+        // CodeMaster::seed('ppv04a-BDN', '133', 'Tidak Sah - Pengesahan GA', 'Tidak Sah - Pengesahan GA', 133);
+        // CodeMaster::seed('ppv04a-BDN', '134', 'Tidak Lengkap - Semakan Ulasan', 'Tidak Lengkap - Semakan Ulasan', 134);
+        // CodeMaster::seed('ppv04a-BDN', '135', 'Tidak Lengkap - Pengesahan Minit Mesyuarat', 'Tidak Lengkap - Pengesahan Minit Mesyuarat', 135);
+        // CodeMaster::seed('ppv04a-BDN', '136', 'Tidak Lengkap - Semakan Ulasan KCSPT', 'Tidak Lengkap - Semakan Ulasan KCSPT', 136);
+        // CodeMaster::seed('ppv04a-BDN', '137', 'Tidak Lengkap - Semakan Ulasan PKSPT', 'Tidak Lengkap - Semakan Ulasan PKSPT', 137);
+        // CodeMaster::seed('ppv04a-BDN', '138', 'Tidak Lengkap - Laporan LPI', 'Tidak Lengkap - Laporan LPI', 138);
+        // CodeMaster::seed('ppv04a-BDN', '139', 'Tidak Lengkap - Semakan Ulasan KPP', 'Tidak Lengkap - Semakan Ulasan KPP', 139);
+        // CodeMaster::seed('ppv04a-BDN', '141', 'Tidak Lengkap - Semakan Pengesahan', 'Tidak Lengkap - Semakan Pengesahan', 141);
+        // CodeMaster::seed('ppv04a-BDN', '143', 'Laporan Tidak Lengkap', 'Laporan Tidak Lengkap', 143);
+        // CodeMaster::seed('ppv04a-BDN', '140', 'Kad Telah Dicetak', 'Kad Telah Dicetak', 140);
+
+
+
 
      // KAEDAH SUNGAI
         // CodeMaster::seed('kaedah_sungai', 1, 'KAEDAH-KAEDAH PERIKANAN (SUNGAI) JOHOR 1984', 'KAEDAH-KAEDAH PERIKANAN (SUNGAI) JOHOR 1984', 1);

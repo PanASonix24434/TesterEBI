@@ -31,6 +31,7 @@ class ZonABVesselLog extends Model
         'support_flag',
         'decision_flag',
         'confirmation_flag',
+        'payment_flag',
         'additional_files',
         'created_by',
         'updated_by',

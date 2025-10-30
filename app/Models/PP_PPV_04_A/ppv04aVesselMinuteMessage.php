@@ -1,32 +1,32 @@
 <?php
 
-namespace App\Models\VeselZonAB;
+namespace App\Models\PP_PPV_04_A;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Str;
 
-class ZonABVesselPaymentInfo extends Model
+class ppv04aVesselMinuteMessage extends Model
 {
     use HasFactory, SoftDeletes;
 
-    protected $table = 'mppi_vessel_payment_info';
+    protected $table = 'ppv04a_vessel_minute_message';
     public $incrementing = false;
     protected $keyType = 'string';
 
     protected $fillable = [
         'id',
-        'payment_id',
-        'items',
-        'amount',
+        'minute_meeting_id',
+        'issue',
+        'action',
         'created_by',
         'updated_by',
     ];
 
-    public function payment()
+    public function meeting()
     {
-        return $this->belongsTo(ZonABVesselPayment::class, 'payment_id');
+        return $this->belongsTo(ppv04aVesselMinuteMeeting::class, 'minute_meeting_id');
     }
 
     protected static function boot()

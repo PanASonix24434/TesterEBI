@@ -14,7 +14,7 @@ use App\Models\VeselZonAB\ZonABVesselLpi;
 use App\Models\VeselZonAB\ZonABVesselLog;
 use App\Models\VeselZonAB\ZonABVesselKickoff;
 use App\Models\VeselZonAB\ZonABVesselPayment;
-use App\Models\VeselZonAB\ZonABVesselPaymentInfo;
+use App\Models\VeselZonAB\ZonABVesselPaymentItem;
 use App\Mail\JanaSuratKickoffMeeting;
 use App\Models\Vessel;
 use App\Models\User;
@@ -58,21 +58,37 @@ class semakanBayaranController extends Controller
             // Decrypt the ID
             $id = decrypt($encrypted_id);
             
-            $application = ZonABVesselApplication::with(['user', 'vessel', 'applicationStatus'])->findOrFail($id);
+            // Load application with related data
+            $application = ZonABVesselApplication::with([
+                'user', 
+                'vessel', 
+                'applicationStatus',
+                'applicationType'
+            ])->findOrFail($id);
 
-            $log = ZonABVesselLog::where('application_id', $id)->where('application_status_id', $application->application_status_id)->where('is_active', 0)->orderBy('created_at', 'desc')->first();
+            // Get the current active log
+            $log = ZonABVesselLog::where('application_id', $id)
+                ->where('application_status_id', $application->application_status_id)
+                ->where('is_active', 0)
+                ->orderBy('created_at', 'desc')
+                ->first();
 
-            $payment = ZonABVesselPayment::with(['creator'])->where('application_id', $id)->first();
+            // Load payment with items and creator
+            $payment = ZonABVesselPayment::with(['creator', 'items'])
+                ->where('application_id', $id)
+                ->first();
 
+            // Get payment items (for backward compatibility)
             $paymentInfo = collect(); // Initialize as empty collection
             if ($payment) {
-                $paymentInfo = ZonABVesselPaymentInfo::where('payment_id', $payment->id)->get();
+                $paymentInfo = $payment->items;
             }
 
+            // Load laporan and lpi
             $laporan = ZonABVesselLaporan::where('application_id', $id)->first();
-
             $lpi = ZonABVesselLpi::where('application_id', $id)->first();
 
+            // Get all logs for status history
             $logs = ZonABVesselLog::with(['applicationStatus', 'creator'])
                 ->where('application_id', $id)
                 ->orderBy('created_at', 'desc')
@@ -80,20 +96,20 @@ class semakanBayaranController extends Controller
 
             return view('app.VeselZonAB.BDN.pegawai.21_semakBayaran.create', compact('application', 'log', 'payment', 'paymentInfo', 'laporan', 'lpi', 'logs'));
         } catch (\Exception $e) {
-            Log::error('Error decrypting ID in semakanBayaranController: ' . $e->getMessage());
+            Log::error('Error in semakanBayaranController@create: ' . $e->getMessage());
             return redirect()->route('mppi-vessel-application-veselzonab.payment-confirm.index')
                 ->with('error', 'Invalid or corrupted link. Please try again.');
         }
     }
 
-    public function save(Request $request)
+    public function save(Request $request, $id)
     {
         $request->validate([
             'review_status' => 'required|boolean',
             'ulasan' => 'required_if:review_status,0|string|nullable',
         ]);
 
-        $application = ZonABVesselApplication::findOrFail($request->id);
+        $application = ZonABVesselApplication::findOrFail($id);
 
         $validated = $request->validate([
             'review_status' => 'required|in:1,0',
@@ -118,58 +134,77 @@ class semakanBayaranController extends Controller
         return redirect()->route('mppi-vessel-application-veselzonab.payment-confirm.index')->with('success', 'Draf berjaya disimpan!');
     }
 
-    public function submit(Request $request)
+    public function submit(Request $request, $id)
     {
+        $application = ZonABVesselApplication::findOrFail($id);
 
-        $application = ZonABVesselApplication::findOrFail($request->id);
-
+        // Validate based on review_status
         $validated = $request->validate([
             'review_status' => 'required|in:1,0',
-            'ulasan' => 'nullable|string|max:255',
+            'payment_confirmation' => 'required_if:review_status,1|in:1,0|nullable',
+            'ulasan' => 'required|string|max:1000',
         ]);
 
+        // Check if there's an existing draft log
         $log = ZonABVesselLog::where([
             'application_id' => $application->id,
             'sequence_no' => '125',
             'is_active' => 0,
         ])->first();
         
+        // Prepare log data
+        $logData = [
+            'application_status_id' => $application->application_status_id,
+            'review_flag' => $validated['review_status'],
+            'remarks' => $validated['ulasan'],
+            'is_active' => 1,
+            'updated_at' => now(),
+        ];
+
+        // Add payment_flag if review_status is 1 (Lengkap)
+        if ($validated['review_status'] == '1') {
+            $logData['payment_flag'] = $validated['payment_confirmation'];
+        }
+        
         if ($log) {
-            $log->update([
-                'application_status_id' => $application->application_status_id,
-                'review_flag' => $validated['review_status'],
-                'remarks' => $validated['ulasan'],
-                'is_active' => 1,
-                'created_at' => now(),
-            ]);
+            $log->update($logData);
         } else {
-            $log = ZonABVesselLog::create([
-                'application_id' => $application->id,
-                'created_by' => Auth::user()->id,
-                'is_active' => 1,
-                'application_status_id' => $application->application_status_id,
-                'review_flag' => $validated['review_status'],
-                'remarks' => $validated['ulasan'],
-                'created_at' => now(),
-            ]);
+            $logData['application_id'] = $application->id;
+            $logData['created_by'] = Auth::user()->id;
+            $logData['sequence_no'] = '125';
+            $logData['created_at'] = now();
+            $log = ZonABVesselLog::create($logData);
         }
 
+        // Update application status based on review and payment confirmation
         if ($validated['review_status'] == '1') {
-            $application->update([
-                'application_status_id' => CodeMaster::where('code', '126')->where('type', 'VeselZonAB-BDN')->first()->id,
-                'updated_at' => now(),
-                'sequence_no' => '126',
-                'status' => 'Semakan Berjaya',
-            ]);
+            // If review is complete, check payment confirmation
+            if ($validated['payment_confirmation'] == '1') {
+                // Payment confirmed - move to next sequence
+                $nextStatus = CodeMaster::where('code', '126')->where('type', 'VeselZonAB-BDN')->first();
+                $application->update([
+                    'application_status_id' => $nextStatus ? $nextStatus->id : $application->application_status_id,
+                    'updated_at' => now(),
+                    'sequence_no' => '126',
+                    'status' => 'Pembayaran Disahkan',
+                ]);
+            } else {
+                // Payment not confirmed - return to payment submission
+                $application->update([
+                    'updated_at' => now(),
+                    'sequence_no' => '124', // Back to payment submission
+                    'status' => 'Pembayaran Tidak Sah',
+                ]);
+            }
         } else {
+            // Review not complete - return to earlier stage
             $application->update([
-                // Do NOT update application_status_id
                 'updated_at' => now(),
                 'sequence_no' => '100', // or your chosen value for 'incomplete'
                 'status' => 'Tidak Lengkap',
             ]);
         }
 
-        return redirect()->route('mppi-vessel-application-veselzonab.payment-confirm.index')->with('success', 'Semakan berjaya disimpan!');
+        return redirect()->route('mppi-vessel-application-veselzonab.payment-confirm.index')->with('success', 'Semakan bayaran berjaya disimpan!');
     }
 }

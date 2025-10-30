@@ -103,6 +103,7 @@ class semakanGAController extends Controller
 
     public function submit(Request $request, $id)
     {
+        // quest->all());
         
         $application = ZonABVesselApplication::findOrFail($id);
 
@@ -131,6 +132,8 @@ class semakanGAController extends Controller
                     }
                 }
             }
+            // 
+
 
             if ($validated['review_status'] == 1 && $validated['approval_no']) {
                 // Status: Sah (Lulus)
@@ -144,7 +147,8 @@ class semakanGAController extends Controller
                 ]);
                 
                 // Generate PDF and send email for approved status
-                $uu = $this->generateAndSendSuratGA($application, $validated['approval_no'], 'LULUS', '');
+                $this->generateAndSendSuratGA($application, null, 'TIDAK LULUS', $validated['ulasan']);
+                
 
             } elseif ($validated['review_status'] == -1) {
                 // Status: Tidak Sah (Tidak Lulus)
@@ -155,9 +159,12 @@ class semakanGAController extends Controller
                     'is_complete' => 0,
                     'updated_at' => now(),
                 ]);
+                
 
                 // Generate PDF and send email for rejected status
                 $this->generateAndSendSuratGA($application, null, 'TIDAK LULUS', $validated['ulasan']);
+               
+                
             } elseif ($validated['review_status'] == 0) {
                 // Status: Tidak Lengkap
                 $yy = $application->update([
@@ -167,7 +174,7 @@ class semakanGAController extends Controller
                     'is_complete' => 0,
                     'updated_at' => now(),
                 ]);
-
+                
             }
 
             $log = ZonABVesselLog::where([
@@ -203,6 +210,7 @@ class semakanGAController extends Controller
             return redirect()->route('mppi-vessel-application-veselzonab.ga-review.index')->with('success', 'Semakan berjaya dihantar!');
 
         } catch (\Exception $e) {
+             
             DB::rollBack();
             Log::error('Error submitting GA review: ' . $e->getMessage());
             return redirect()->back()->with('error', 'Ralat berlaku semasa menghantar semakan. Sila cuba lagi.')->withInput();

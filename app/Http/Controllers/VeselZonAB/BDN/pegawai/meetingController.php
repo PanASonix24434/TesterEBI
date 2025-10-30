@@ -161,7 +161,7 @@ class meetingController extends Controller
         }
 
         return redirect()
-            ->route('test.test1.index2', ['meeting_id' => $meeting->id])
+            ->route('test.test1.index2', ['meeting_id' => $meeting->id, 'tab' => 'lainlain'])
             ->with('success', 'Butiran mesyuarat & kehadiran berjaya disimpan.');
     }
 

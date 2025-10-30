@@ -19,127 +19,85 @@
                 </div>
             </div>
 
-            <!-- Search/Filter Section -->
-            <div class="card mb-4">
-                <div class="card-body">
-                    <form id="search_application_form" method="POST" action="{{ route('pptpu.list') }}">
-                        @csrf
-                            <div class="row">
-                                <div class="col-md-3">
-                                    <label>No. Pendaftaran Vesel:</label>
-                                    <input type="text" name="no_pendaftaran_vesel" id="no_pendaftaran_vesel" class="form-control" value="{{ request('no_pendaftaran_vesel') }}" placeholder="Masukkan No. Pendaftaran Vesel">
-                                </div>
-                                <div class="col-md-3">
-                                    <label>Status Permohonan:</label>
-                                    <select name="status_permohonan" class="form-control" id="status_permohonan">
-                                        <option value="" selected>Pilih Status</option>
-                                        <option value="1" {{ request('status_permohonan') === '1' ? 'selected' : '' }}>Dihantar</option>
-                                    </select>
-                                </div>
-                                <div class="col-md-12 mt-3">
-                                    <button type="button" id="search-button" class="btn btn-primary">
-                                        <i class="fas fa-search"></i> Cari
-                                    </button>
-                                    <button type="button" id="reset-button" class="btn btn-secondary">
-                                        <i class="fas fa-sync-alt"></i> Reset
-                                    </button>
-                                </div>
-                            </div>
-                    </form>
-                </div>
-            </div>
-
             <!-- Table Section -->
             <div class="row">
                 <div class="col-12">
-                    <div class="card">
-                        <div class="table-responsive">
-                            <table class="table table-sm mb-0 text-nowrap table-centered">
-                                <thead class="table-light">
-                                    <tr>
-                                        <th>Bil</th>
-                                        <th>No. Rujukan</th>
-                                        <th>No. Pendaftaran Vesel</th>
-                                        <th>Pemilik Vesel</th>
-                                        <th>Peralatan Asal</th>
-                                        <th>Peralatan Ditukar</th>
-                                        <th>Jenis Peralatan Penangkapan</th>
-                                        <th>Tarikh Permohonan</th>
-                                        <th>Status Permohonan</th>
-                                        <th>Tarikh Kelulusan</th>
-                                        <th>Pegawai Penyemak</th>
-                                        <!-- <th>Status Semakan Pegawai</th> -->
-                                        <th>Tindakan</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach($applications as $index => $item)
-                                    <tr>
-                                        <td>{{ $index + 1 }}</td>
-                                        <td>{{ $item['no_rujukan'] }}</td>
-                                        <td>{{ $item['vessel_no'] }}</td>
-                                        <td>{{ $item['user_name'] }}</td>
-                                        <td>{{ $item['peralatan_utama_name'] }}</td>
-                                        <td>{{ $item['peralatan_name'] }}</td>
-                                        <td>
-                                            @if($item['jenis_peralatan'] == 1)
-                                                Tradisi
-                                            @elseif($item['jenis_peralatan'] == 2)
-                                                Moden
-                                            @else
-                                                -
-                                            @endif
-                                        </td>
-                                        <td>{{ \Carbon\Carbon::parse($item['created_at'])->format('d/m/Y') }}</td>
-                                        <td>
+                    <div class="card mb-4">
+                        <div class="card-header bg-primary">
+                            Senarai Permohonan
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table-borderless table-hover table">
+                                    <thead class="thead-light">
+                                        <tr>
+                                            <th>Bil</th>
+                                            <th>No. Rujukan</th>
+                                            <th>No. Vesel</th>
+                                            <th>Zon</th>
+                                            <th>Nama Permohonan</th>
+                                            <th>Tarikh Permohonan</th>
+                                            <th>Status</th>
+                                            <th>Tindakan</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach($applications as $index => $item)
+                                        <tr>
+                                            <td>{{ $index + 1 }}</td>
+                                            <td>{{ $item['no_rujukan'] }}</td>
+                                            <td>{{ $item['zon'] }}</td>
+                                            <td>{{ $item['vessel_no'] }}</td>
+                                            <td>{{ $item['user_name'] }}</td>
+                                            <td>{{ \Carbon\Carbon::parse($item['created_at'])->format('d/m/Y') }}</td>
                                             @php
-                                                $statusList = [
-                                                    0 => 'Belum Dihantar',
-                                                    1 => 'Dihantar untuk Semakan',
-                                                    2 => 'Lengkap',
-                                                    3 => 'Tidak Lengkap',
-                                                    6 => 'Tidak Lulus',
-                                                    5 => 'Lulus',
-                                                    13 => 'Rayuan',
-                                                    14 => 'Rayuan Tidak Lulus',
-                                                    15 => 'Rayuan Lulus',
-                                                ];
-                                            @endphp
-                                            {{ $statusList[$item['status_permohonan']] ?? '-' }}
-                                        </td>
-                                        <td>
-                                            @if($item['tarikh_kelulusan'])
-                                                {{ \Carbon\Carbon::parse($item['tarikh_kelulusan'])->format('d/m/Y') }}
-                                            @else
-                                                -
-                                            @endif
-                                        </td>
-                                        <td>
-                                            @php
-                                                $pegawaiSemakanList = [
+                                                $semakanList = [
                                                     1 => 'Semakan Fishery Assistant (Daerah)',
                                                     2 => 'Semakan Ketua Daerah Perikanan',
                                                     3 => 'Semakan Pejabat Perikanan Wilayah',
                                                     4 => 'Semakan Fishery Assistant Negeri',
                                                     5 => 'Semakan Ketua Cawangan Negeri',
-                                                    6 => 'Semakan Pusat Perikanan Negeri',
-                                                    7 => 'Semakan Jabatan Perikanan Laut',
-                                                    8 => 'Semakan Penolong Pegawai Perikanan Laut Dalam HQ / Pegawai Pelesenan HQ / Pegawai Tuna HQ',
-                                                    9 => 'Semakan Ketua Cawangan Pelesenan HQ / Ketua Cawangan Laut Dalam HQ / Ketua Cawangan Tuna HQ',
+                                                    6 => 'Semakan Pusat Perikanan Negeri / Jabatan Perikanan Laut Sarawak',
+                                                    8 => 'Semakan Semakan PEG. PL / PPPLD / PT (HQ)',
+                                                    9 => 'Semakan KC PL / PLD / PT (HQ)',
                                                     14 => 'Semakan Pegawai Kanan Bahagian Sumber Perikanan Tangkapan ',
                                                 ];
                                             @endphp
-                                            {{ $pegawaiSemakanList[$item['pegawai_semakan']] ?? '-' }}
-                                        </td>
-                                        <td>
-                                            <button onclick="window.location.href='{{ route('pptpu.tambahButiranPembayaran', [$item['id'], $item['user_id']]) }}'" class="btn btn-sm btn-warning">
-                                                <i class="fas fa-edit"></i> Tambah Butiran Pembayaran
-                                            </button>
-                                        </td>
-                                    </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
+                                            <td>
+                                                @if($item['status_permohonan'] == 0)
+                                                    <span class="btn bg-info col-md">Sila Lengkapkan</span>
+                                                @elseif($item['status_permohonan'] == 1)
+                                                    <span class="btn bg-success col-md">Dihantar <br> {{ $semakanList[$item['pegawai_semakan']] ?? '-' }}</span>
+                                                @elseif($item['status_permohonan'] == 2)
+                                                    <span class="btn bg-warning col-md">Tidak Lengkap <br> {{ $semakanList[$item['pegawai_semakan']] ?? '-' }}</span>
+                                                @elseif($item['status_permohonan'] == 3)
+                                                    <span class="btn bg-success col-md">Disokong <br> {{ $semakanList[$item['pegawai_semakan']] ?? '-' }}</span>
+                                                @elseif($item['status_permohonan'] == 4)
+                                                    <span class="btn bg-danger col-md">Tidak Disokong <br> {{ $semakanList[$item['pegawai_semakan']] ?? '-' }}</span>
+                                                @elseif($item['status_permohonan'] == 5)
+                                                    <span class="btn bg-success col-md">Lulus <br> {{ $semakanList[$item['pegawai_semakan']] ?? '-' }}</span>
+                                                @elseif($item['status_permohonan'] == 6)
+                                                    <span class="btn bg-danger col-md">Tidak Lulus <br> {{ $semakanList[$item['pegawai_semakan']] ?? '-' }}</span>
+                                                @elseif($item['status_permohonan'] == 13)
+                                                    <span class="btn bg-warning col-md">Rayuan <br> {{ $semakanList[$item['pegawai_semakan']] ?? '-' }}</span>
+                                                @elseif($item['status_permohonan'] == 14)
+                                                    <span class="btn bg-success col-md">Lulus Rayuan <br> {{ $semakanList[$item['pegawai_semakan']] ?? '-' }}</span>
+                                                @elseif($item['status_permohonan'] == 15)
+                                                    <span class="btn bg-danger col-md">Tidak Lulus Rayuan <br> {{ $semakanList[$item['pegawai_semakan']] ?? '-' }}</span>
+                                                @else 
+                                                    <span class="btn bg-secondary col-md">-</span>
+                                                @endif
+                                            </td>
+                                            <td>
+                                                <button onclick="window.location.href='{{ route('pptpu.tambahButiranPembayaran', [$item['id'], $item['user_id']]) }}'" class="btn btn-warning" title="Tambah Butiran Pembayaran">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
                 </div>

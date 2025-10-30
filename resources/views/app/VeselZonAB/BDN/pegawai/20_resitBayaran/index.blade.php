@@ -69,7 +69,7 @@
                                 <th>Bil.</th>
                                 <th>No. Rujukan Permohonan</th>
                                 <th>No. Vesel</th>
-                                <th>No. Kelulusan Perolehan</th>
+                                <th>Zon Vesel</th>
                                 <th>Nama Permohonan</th>
                                 <th>Tarikh Permohonan</th>
                                 <th>Status</th>
@@ -82,13 +82,7 @@
                                 <td>{{ $reviews->firstItem() + $index }}</td>
                                 <td>{{ $review->ref_no ?? 'N/A' }}</td>
                                 <td>{{ $review->vessel->no_pendaftaran ?? 'N/A' }}</td>
-                                <td>
-                                    <b class="approval-no-link" style="cursor: pointer; color: #007bff; text-decoration: underline;" 
-                                       data-bs-toggle="modal" data-bs-target="#approvalModal" 
-                                       data-document-url="{{ isset($review->general_arrangement_path) && $review->general_arrangement_path ? Storage::url($review->general_arrangement_path) : '' }}">
-                                        {{ $review->approval_no ?? '-' }}
-                                    </b>
-                                </td>
+                                <td>{{ $review->vessel->zon ?? 'N/A' }}</td>
                                 <td>Permohonan Pendaftaran Vesel Zon A/B (Bina Baru dalam Negara)</td>
                                 <td>{{ $review->created_at->format('d-m-Y') }}</td>
                                 <td><span class="badge badge-secondary">-</span></td>
@@ -100,7 +94,7 @@
                             </tr>
                             @empty
                             <tr>
-                                <td colspan="8" class="text-center">Tiada data semakan.</td>
+                                <td colspan="9" class="text-center">Tiada data semakan.</td>
                             </tr>
                             @endforelse
                         </tbody>
@@ -120,7 +114,7 @@
   <div class="modal-dialog modal-xl modal-fullscreen-lg-down">
     <div class="modal-content" style="border: none; box-shadow: none;">
       <div class="modal-header" style="border: none; background: #f8f9fa;">
-        <h5 class="modal-title" id="approvalModalLabel">Dokumen Kelulusan Perolehan</h5>
+        <h5 class="modal-title" id="approvalModalLabel">Dokumen Kelulusan Ganti Kulit</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
       </div>
       <div class="modal-body p-0" id="approvalModalBody" style="height: calc(100vh - 120px); background: #f8f9fa;">
@@ -151,26 +145,30 @@ document.addEventListener('DOMContentLoaded', function () {
             if (documentUrl && documentUrl !== '') {
                 // Show loading spinner
                 approvalModalBody.innerHTML = `
-                    <div class="text-center">
-                        <div class="spinner-border text-primary" role="status">
-                            <span class="visually-hidden">Loading...</span>
+                    <div class="text-center d-flex align-items-center justify-content-center" style="height: 100%;">
+                        <div>
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <p class="mt-2">Memuatkan dokumen...</p>
                         </div>
-                        <p class="mt-2">Memuatkan dokumen...</p>
                     </div>
                 `;
                 
                 // Load PDF document
                 setTimeout(() => {
                     approvalModalBody.innerHTML = `
-                        <iframe src="${documentUrl}" width="100%" height="100%" style="border:none;display:block;" title="Dokumen Kelulusan Perolehan"></iframe>
+                        <iframe src="${documentUrl}" width="100%" height="100%" style="border:none;display:block;" title="Dokumen Kelulusan Ganti Kulit"></iframe>
                     `;
                 }, 500);
             } else {
                 // Show no document message
                 approvalModalBody.innerHTML = `
-                    <div class="text-center">
-                        <i class="fas fa-file-pdf fa-3x text-muted mb-3"></i>
-                        <p class="text-muted">Tiada dokumen kelulusan perolehan tersedia</p>
+                    <div class="text-center d-flex align-items-center justify-content-center" style="height: 100%;">
+                        <div>
+                            <i class="fas fa-file-pdf fa-3x text-muted mb-3"></i>
+                            <p class="text-muted">Tiada dokumen kelulusan ganti kulit tersedia</p>
+                        </div>
                     </div>
                 `;
             }
@@ -180,11 +178,13 @@ document.addEventListener('DOMContentLoaded', function () {
     // Reset modal content when closed
     approvalModal.addEventListener('hidden.bs.modal', function () {
         approvalModalBody.innerHTML = `
-            <div class="text-center">
-                <div class="spinner-border text-primary" role="status">
-                    <span class="visually-hidden">Loading...</span>
+            <div class="text-center d-flex align-items-center justify-content-center" style="height: 100%;">
+                <div>
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2">Memuatkan dokumen...</p>
                 </div>
-                <p class="mt-2">Memuatkan dokumen...</p>
             </div>
         `;
     });

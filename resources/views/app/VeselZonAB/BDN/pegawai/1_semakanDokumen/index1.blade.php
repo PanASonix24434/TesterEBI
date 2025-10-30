@@ -51,8 +51,8 @@
             <div class="row">
                 <div class="col-md">
                     <div class="mb-5">
-                        <h3 class="mb-0">Semakan Permohonan Vesel Zon A/B </h3>
-                        <small>Permohonan Vesel Zon A/B (Bina Baru Dalam Negara) - FA(D)</small>
+                        <h3 class="mb-0">Semakan Permohonan Pendaftaran Vesel</h3>
+                        <small>Permohonan Pendaftaran Vesel Zon A/B (Bina Baru Dalam Negara) - FA(D)</small>
                     </div>
                 </div>
             </div>
@@ -82,7 +82,7 @@
                                 <td>{{ $reviews->firstItem() + $index }}</td>
                                 <td>{{ $review->ref_no ?? 'N/A' }}</td>
                                 <td>{{ $review->vessel->no_pendaftaran ?? 'N/A' }}</td>
-                                <td>A/B</td>
+                                <td>{{ $review->vessel->zon ?? 'N/A' }}</td>
                                 <td>Permohonan Pendaftaran Vesel Zon A/B (Bina Baru dalam Negara)</td>
                                 <td>{{ $review->created_at->format('d-m-Y') }}</td>
                                 <td>

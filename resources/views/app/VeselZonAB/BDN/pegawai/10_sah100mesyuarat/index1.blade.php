@@ -11,7 +11,8 @@
         background-color: #1dbc60;
     }
 
-    .table th, .table td {
+    .table th,
+    .table td {
         vertical-align: middle;
     }
 
@@ -41,6 +42,7 @@
         color: black;
         border: none;
     }
+
 </style>
 @endpush
 
@@ -51,7 +53,7 @@
             <div class="row">
                 <div class="col-md">
                     <div class="mb-5">
-                        <h3 class="mb-0">Pengesahan Tarikh Mesyuarat 100% Pembinaan Vesel Zon A/B</h3>
+                        <h3 class="mb-0">Pengesahan Tarikh Mesyuarat 100% Pembinaan Vesel</h3>
                         <small>Permohonan Vesel Zon A/B (Bina Baru Dalam Negara) - P(KEJ)</small>
                     </div>
                 </div>
@@ -69,7 +71,7 @@
                                 <th>Bil.</th>
                                 <th>No. Rujukan Permohonan</th>
                                 <th>No. Vesel</th>
-                                <th>Zon Vesel</th>
+                                <th>Zon</th>
                                 <th>Nama Permohonan</th>
                                 <th>Tarikh Permohonan</th>
                                 <th>Status</th>
@@ -87,9 +89,9 @@
                                 <td>{{ $review->created_at->format('d-m-Y') }}</td>
                                 <td>
                                     @if($review->sequence_no == '112')
-                                        <span class="btn btn-warning btn-sm" style="pointer-events: none; cursor: default;">Sahkan Tarikh Mesyuarat 100%</span>
+                                    <span class="btn col-md bg-warning" style="pointer-events: none; cursor: default;">Sahkan Tarikh Mesyuarat 100%</span>
                                     @else
-                                        <span class="btn btn-secondary btn-sm" style="pointer-events: none; cursor: default;">-</span>
+                                    <span class="btn btn-secondary btn-sm" style="pointer-events: none; cursor: default;">-</span>
                                     @endif
                                 </td>
                                 <td>
@@ -119,5 +121,6 @@
 @push('scripts')
 <script>
     // Add JS if needed
+
 </script>
 @endpush

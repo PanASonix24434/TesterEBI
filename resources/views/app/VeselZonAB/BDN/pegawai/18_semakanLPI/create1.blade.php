@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @push('styles')
@@ -41,8 +40,20 @@
         background-color: white !important;
     }
 
-    #LPITab .nav-link {
+    /* Sequential tab flow - disable direct tab clicks initially */
+    .nav-tabs .nav-link {
+        cursor: pointer;
+    }
+    
+    .nav-tabs .nav-link.locked {
         pointer-events: none;
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+    
+    .nav-tabs .nav-link.locked:hover {
+        background-color: #f8f9fa !important;
+        border-color: #dee2e6 !important;
     }
 
 </style>
@@ -51,58 +62,40 @@
 @section('content')
 <!-- Page Content -->
 <div id="app-content">
+
+    <!-- Container fluid -->
     <div class="app-content-area">
         <div class="container-fluid">
-            <!-- Header Section -->
             <div class="row">
-                <div class="col-md">
+                <div class="col-md-6">
+                    <!-- Page header -->
                     <div class="mb-5">
-                        <h3 class="mb-0">Laporan LPI 1B/95</h3>
-                        <small>Laporan LPI - FA(D)</small>
+                        <h3 class="mb-0">Semakan Borang LPI 1B/95</h3>
+                        <small>Permohonan Vesel Zon A/B (Bina Baru Dalam Negara) - KDP</small>
                     </div>
                 </div>
-                <!-- <div class="col-md-3 align-content-center">
-                    <nav aria-label="breadcrumb" class="d-flex justify-content-end">
-                        <ol class="breadcrumb text-center">
-                            <li class="breadcrumb-item"><a href="#">Laporan Pemantauan Kemajuan Pembinaan Vesel</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Ship Surveyor</li>
-                        </ol>
-                    </nav>
-                </div> -->
-            </div>
-
-            <!-- Applicant Information Card -->
-            <div class="card shadow-sm mb-4">
-                <div class="card-header bg-primary">
-                    <h5 class="mb-0" style="color:white;">Maklumat Pemohon</h5>
-                </div>
-                <div class="card-body">
-                    <div class="row">
-                        <div class="col-md-6 applicant-info-item">
-                            <p class="info-label">Nama Pemohon/ Syarikat:</p>
-                            <p class="info-value"><b>{{ $application->user->name ?? '-' }}</b></p>
-                        </div>
-                        <div class="col-md-6 applicant-info-item">
-                            <p class="info-label">Kad Pengenalan / No Syarikat:</p>
-                            <p class="info-value"><b>{{ $application->user->username ?? '-' }}</b></p>
-                        </div>
-                        <div class="col-md-6 applicant-info-item">
-                            <p class="info-label">Vessel:</p>
-                            <p class="info-value"><b>{{ $application->vessel->no_pendaftaran ?? '-' }}</b></p>
-                        </div>
-                        <div class="col-md-6 applicant-info-item">
-                            <p class="info-label">Zon Tangkapan:</p>
-                            <p class="info-value"><b>{{ $application->vessel->zon ?? '-' }}</b></p>
-                        </div>
-                        <div class="col-md-6 applicant-info-item">
-                            <p class="info-label">No Perolehan:</p>
-                            <p class="info-value"><b>{{ $application->approval_no ?? '-' }}</b></p>
-                        </div>
-                    </div>
+                <div class="col-md-6">
                 </div>
             </div>
+            @php
+            $today = \Carbon\Carbon::now()->toDateString();
+            @endphp
 
-            <div class="card">
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card mb-4">
+                        <div class="card-header bg-primary">
+                            Maklumat Pemohon
+                        </div>
+
+                        <div class="card-body">
+
+                            @include('app.VeselZonAB.BDN.pegawai.basicInfo', [])
+
+                        </div>
+
+            
                 <div class="card-header bg-primary">
                     <h4 class="mb-0" style="color:white;">Borang Laporan LPI</h4>
                 </div>
@@ -138,12 +131,11 @@
                     <!-- Tab Content -->
                     <div class="tab-content mt-3" id="LPITabContent">
 
-                
+
 
 
                         <!-- 2.Maklumat Vesel Tab-->
-                        <div class="tab-pane fade show active" id="maklumatveselLPI" role="tabpanel"
-                            aria-labelledby="maklumatveselLPI-tab">
+                        <div class="tab-pane fade show active" id="maklumatveselLPI" role="tabpanel" aria-labelledby="maklumatveselLPI-tab">
 
                             <div class="card-body">
 
@@ -184,8 +176,7 @@
                                     <tbody>
 
                                         <tr>
-                                            <td style="width: 23%;">Dicat dengan betul <span
-                                                    class="text-danger">*</span></td>
+                                            <td style="width: 23%;">Dicat dengan betul <span class="text-danger">*</span></td>
                                             <td>
                                                 <span>
                                                     {{ $lpiData->pilot_house_paint_true == 1 ? 'Ya' : ($lpiData->pilot_house_paint_true == 0 ? 'Tidak' : '-') }}
@@ -194,8 +185,7 @@
                                         </tr>
 
                                         <tr>
-                                            <td style="width: 23%;">Dicat dengan terang <span
-                                                    class="text-danger">*</span></td>
+                                            <td style="width: 23%;">Dicat dengan terang <span class="text-danger">*</span></td>
                                             <td>
                                                 <span>
                                                     {{ $lpiData->pilot_house_paint_bright == 1 ? 'Ya' : ($lpiData->pilot_house_paint_bright == 0 ? 'Tidak' : '-') }}
@@ -254,8 +244,7 @@
                                 <table class="table table-bordered mt-3">
                                     <tbody>
                                         <tr>
-                                            <td style="width: 23%;">Tanda di Bahagian Laluan <span
-                                                    class="text-danger">*</span></td>
+                                            <td style="width: 23%;">Tanda di Bahagian Laluan <span class="text-danger">*</span></td>
                                             <td>
                                                 <span>{{ $lpiData->iron_hammer_marker == 1 ? 'Ya' : ($lpiData->iron_hammer_marker == 0 ? 'Tidak' : '-') }}</span>
                                             </td>
@@ -295,8 +284,7 @@
                                         </tr>
 
                                         <tr>
-                                            <td style="width: 23%;">Dicat Dengan Terang <span
-                                                    class="text-danger">*</span></td>
+                                            <td style="width: 23%;">Dicat Dengan Terang <span class="text-danger">*</span></td>
                                             <td>
                                                 <span>{{ $lpiData->registration_number_is_paint == 1 ? 'Ya' : ($lpiData->registration_number_is_paint == 0 ? 'Tidak' : '-') }}</span>
                                             </td>
@@ -335,12 +323,12 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                        <td style="width: 23%;">Gambar Kod QR</td>
+                                            <td style="width: 23%;">Gambar Kod QR</td>
                                             <td>
                                                 @if(!empty($lpiData->qr_picture_path))
-                                                    <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->qr_picture_path) }}'); return false;">Lihat Gambar</a>
+                                                <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->qr_picture_path) }}'); return false;">Lihat Gambar</a>
                                                 @else
-                                                    <span>-</span>
+                                                <span>-</span>
                                                 @endif
                                             </td>
                                         </tr>
@@ -351,8 +339,7 @@
                                     <tbody>
                                         <tr>
                                             <td>
-                                                <textarea name="ulasan_qr" class="form-control" rows="3"
-                                                    placeholder="Ulasan..."></textarea>
+                                                <textarea name="ulasan_qr" class="form-control" rows="3" placeholder="Ulasan..."></textarea>
                                             </td>
                                         </tr>
                                     </tbody>
@@ -368,8 +355,7 @@
                                         <tr>
                                             <td style="width: 23%;">Jalur Putih di rumah kemudi</td>
                                             <td>
-                                                    <span>{{ $lpiData->has_white_stripes == 1 ? 'Ya' : ($lpiData->has_white_stripes == 0 ? 'Tidak' : '-') }}</span
-                                            </td>
+                                                <span>{{ $lpiData->has_white_stripes == 1 ? 'Ya' : ($lpiData->has_white_stripes == 0 ? 'Tidak' : '-') }}</span </td>
                                         </tr>
 
                                         <tr>
@@ -485,9 +471,9 @@
                                             </td>
                                             <td>
                                                 @if(!empty($lpiData->vessel_picture_left_path))
-                                                    <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->vessel_picture_left_path) }}'); return false;">Lihat Gambar</a>
+                                                <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->vessel_picture_left_path) }}'); return false;">Lihat Gambar</a>
                                                 @else
-                                                    <span>-</span>
+                                                <span>-</span>
                                                 @endif
                                             </td>
                                         </tr>
@@ -496,9 +482,9 @@
                                             </td>
                                             <td>
                                                 @if(!empty($lpiData->vessel_picture_right_path))
-                                                    <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->vessel_picture_right_path) }}'); return false;">Lihat Gambar</a>
+                                                <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->vessel_picture_right_path) }}'); return false;">Lihat Gambar</a>
                                                 @else
-                                                    <span>-</span>
+                                                <span>-</span>
                                                 @endif
                                             </td>
                                         </tr>
@@ -506,9 +492,9 @@
                                             <td style="width: 23%;">Gambar Hadapan</td>
                                             <td>
                                                 @if(!empty($lpiData->vessel_picture_front_path))
-                                                    <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->vessel_picture_front_path) }}'); return false;">Lihat Gambar</a>
+                                                <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->vessel_picture_front_path) }}'); return false;">Lihat Gambar</a>
                                                 @else
-                                                    <span>-</span>
+                                                <span>-</span>
                                                 @endif
                                             </td>
                                         </tr>
@@ -516,9 +502,9 @@
                                             <td style="width: 23%;">Gambar Belakang</td>
                                             <td>
                                                 @if(!empty($lpiData->vessel_picture_back_path))
-                                                    <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->vessel_picture_back_path) }}'); return false;">Lihat Gambar</a>
+                                                <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->vessel_picture_back_path) }}'); return false;">Lihat Gambar</a>
                                                 @else
-                                                    <span>-</span>
+                                                <span>-</span>
                                                 @endif
                                             </td>
                                         </tr>
@@ -526,18 +512,19 @@
                                             <td style="width: 23%;">Gambar Keseluruhan</td>
                                             <td>
                                                 @if(!empty($lpiData->vessel_picture_overall_path))
-                                                    <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->vessel_picture_overall_path) }}'); return false;">Lihat Gambar</a>
+                                                <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->vessel_picture_overall_path) }}'); return false;">Lihat Gambar</a>
                                                 @else
-                                                    <span>-</span>
+                                                <span>-</span>
                                                 @endif
                                             </td>
                                         </tr>
                                     </tbody>
                                 </table>
+                                <hr>
 
                                 <!-- Action Button-->
                                 <div class="d-flex justify-content-end gap-2 mt-4">
-                                    <button type="button" class="btn btn-primary" id="seterusnyaBtn1" data-bs-toggle="tab" data-bs-target="#maklumatenjin">
+                                    <button type="button" class="btn btn-dark" onclick="navigateToNextTab()">
                                         Seterusnya <i class="fa fa-arrow-right"></i>
                                     </button>
                                 </div>
@@ -610,9 +597,9 @@
                                             <td style="width: 23%;">Gambar Enjin <span class="text-danger">*</span></td>
                                             <td>
                                                 @if(!empty($lpiData->engine_picture_path))
-                                                    <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->engine_picture_path) }}'); return false;">Lihat Gambar</a>
+                                                <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->engine_picture_path) }}'); return false;">Lihat Gambar</a>
                                                 @else
-                                                    <span>-</span>
+                                                <span>-</span>
                                                 @endif
                                             </td>
                                         </tr>
@@ -620,9 +607,9 @@
                                             <td style="width: 23%;">Gambar No. Enjin <span class="text-danger">*</span></td>
                                             <td>
                                                 @if(!empty($lpiData->engine_no_picture_path))
-                                                    <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->engine_no_picture_path) }}'); return false;">Lihat Gambar</a>
+                                                <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->engine_no_picture_path) }}'); return false;">Lihat Gambar</a>
                                                 @else
-                                                    <span>-</span>
+                                                <span>-</span>
                                                 @endif
                                             </td>
                                         </tr>
@@ -630,9 +617,9 @@
                                             <td style="width: 23%;">Gambar Penanda Enjin Vesel (PEV)</td>
                                             <td>
                                                 @if(!empty($lpiData->pev_no_picture_comment))
-                                                    <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->pev_no_picture_comment) }}'); return false;">Lihat Gambar</a>
+                                                <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->pev_no_picture_comment) }}'); return false;">Lihat Gambar</a>
                                                 @else
-                                                    <span>-</span>
+                                                <span>-</span>
                                                 @endif
                                             </td>
                                         </tr>
@@ -640,9 +627,9 @@
                                             <td style="width: 23%;">Gambar Turbo</td>
                                             <td>
                                                 @if(!empty($lpiData->turbo_picture_path))
-                                                    <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->turbo_picture_path) }}'); return false;">Lihat Gambar</a>
+                                                <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->turbo_picture_path) }}'); return false;">Lihat Gambar</a>
                                                 @else
-                                                    <span>-</span>
+                                                <span>-</span>
                                                 @endif
                                             </td>
                                         </tr>
@@ -650,20 +637,21 @@
                                             <td style="width: 23%;">Gambar Generator</td>
                                             <td>
                                                 @if(!empty($lpiData->generator_picture_path))
-                                                    <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->generator_picture_path) }}'); return false;">Lihat Gambar</a>
+                                                <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->generator_picture_path) }}'); return false;">Lihat Gambar</a>
                                                 @else
-                                                    <span>-</span>
+                                                <span>-</span>
                                                 @endif
                                             </td>
                                         </tr>
                                     </tbody>
                                 </table>
+                                <hr>
                                 <!-- Add navigation buttons to Maklumat Enjin tab -->
                                 <div class="d-flex justify-content-end gap-2 mt-4">
-                                    <button type="button" class="btn btn-dark" data-bs-toggle="tab" data-bs-target="#maklumatveselLPI">
+                                    <button type="button" class="btn btn-dark" onclick="navigateToPreviousTab()">
                                         <i class="fa fa-arrow-left"></i> Kembali
                                     </button>
-                                    <button type="button" class="btn btn-primary" id="seterusnyaBtn2" data-bs-toggle="tab" data-bs-target="#alatpelayaran">
+                                    <button type="button" class="btn btn-dark" onclick="navigateToNextTab()">
                                         Seterusnya <i class="fa fa-arrow-right"></i>
                                     </button>
                                 </div>
@@ -747,9 +735,9 @@
                                             <td style="width: 23%;">Gambar MTU/AIS</td>
                                             <td>
                                                 @if(!empty($lpiData->mtu_ais_picture_path))
-                                                    <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->mtu_ais_picture_path) }}'); return false;">Lihat Gambar</a>
+                                                <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->mtu_ais_picture_path) }}'); return false;">Lihat Gambar</a>
                                                 @else
-                                                    <span>-</span>
+                                                <span>-</span>
                                                 @endif
                                             </td>
                                         </tr>
@@ -757,9 +745,9 @@
                                             <td style="width: 23%;">Gambar Lampu Pelayaran</td>
                                             <td>
                                                 @if(!empty($lpiData->shipping_lights_picture_path))
-                                                    <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->shipping_lights_picture_path) }}'); return false;">Lihat Gambar</a>
+                                                <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->shipping_lights_picture_path) }}'); return false;">Lihat Gambar</a>
                                                 @else
-                                                    <span>-</span>
+                                                <span>-</span>
                                                 @endif
                                             </td>
                                         </tr>
@@ -767,19 +755,20 @@
                                             <td style="width: 23%;">Gambar CCTV/EMS</td>
                                             <td>
                                                 @if(!empty($lpiData->cctv_picture_path))
-                                                    <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->cctv_picture_path) }}'); return false;">Lihat Gambar</a>
+                                                <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->cctv_picture_path) }}'); return false;">Lihat Gambar</a>
                                                 @else
-                                                    <span>-</span>
+                                                <span>-</span>
                                                 @endif
                                             </td>
                                         </tr>
                                     </tbody>
                                 </table>
+                                <hr>
                                 <div class="d-flex justify-content-end gap-2 mt-4">
-                                    <button type="button" class="btn btn-dark" data-bs-toggle="tab" data-bs-target="#maklumatenjin">
+                                    <button type="button" class="btn btn-dark" onclick="navigateToPreviousTab()">
                                         <i class="fa fa-arrow-left"></i> Kembali
                                     </button>
-                                    <button type="button" class="btn btn-primary" id="seterusnyaBtn3" data-bs-toggle="tab" data-bs-target="#alatkeselamatan">
+                                    <button type="button" class="btn btn-dark" onclick="navigateToNextTab()">
                                         Seterusnya <i class="fa fa-arrow-right"></i>
                                     </button>
                                 </div>
@@ -867,9 +856,9 @@
                                             <td style="width: 23%;">Gambar Jaket Keselamatan</td>
                                             <td>
                                                 @if(!empty($lpiData->jacket_picture_path))
-                                                    <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->jacket_picture_path) }}'); return false;">Lihat Gambar</a>
+                                                <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->jacket_picture_path) }}'); return false;">Lihat Gambar</a>
                                                 @else
-                                                    <span>-</span>
+                                                <span>-</span>
                                                 @endif
                                             </td>
                                         </tr>
@@ -877,19 +866,20 @@
                                             <td style="width: 23%;">Gambar Alat Pemadam Api</td>
                                             <td>
                                                 @if(!empty($lpiData->fire_extinguisher_picture_path))
-                                                    <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->fire_extinguisher_picture_path) }}'); return false;">Lihat Gambar</a>
+                                                <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->fire_extinguisher_picture_path) }}'); return false;">Lihat Gambar</a>
                                                 @else
-                                                    <span>-</span>
+                                                <span>-</span>
                                                 @endif
                                             </td>
                                         </tr>
                                     </tbody>
                                 </table>
+                                <hr>
                                 <div class="d-flex justify-content-end gap-2 mt-4">
-                                    <button type="button" class="btn btn-dark" data-bs-toggle="tab" data-bs-target="#alatpelayaran">
+                                    <button type="button" class="btn btn-dark" onclick="navigateToPreviousTab()">
                                         <i class="fa fa-arrow-left"></i> Kembali
                                     </button>
-                                    <button type="button" class="btn btn-primary" id="seterusnyaBtn4" data-bs-toggle="tab" data-bs-target="#kelengkapan">
+                                    <button type="button" class="btn btn-dark" onclick="navigateToNextTab()">
                                         Seterusnya <i class="fa fa-arrow-right"></i>
                                     </button>
                                 </div>
@@ -945,11 +935,12 @@
                                         </tr>
                                     </tbody>
                                 </table>
+                                <hr>
                                 <div class="d-flex justify-content-end gap-2 mt-4">
-                                    <button type="button" class="btn btn-dark" data-bs-toggle="tab" data-bs-target="#alatkeselamatan">
+                                    <button type="button" class="btn btn-dark" onclick="navigateToPreviousTab()">
                                         <i class="fa fa-arrow-left"></i> Kembali
                                     </button>
-                                    <button type="button" class="btn btn-primary" id="seterusnyaBtn5" data-bs-toggle="tab" data-bs-target="#butiranpemeriksaan">
+                                    <button type="button" class="btn btn-dark" onclick="navigateToNextTab()">
                                         Seterusnya <i class="fa fa-arrow-right"></i>
                                     </button>
                                 </div>
@@ -1025,9 +1016,9 @@
                                             <td style="width: 25%;">Borang kehadiran</td>
                                             <td>
                                                 @if(!empty($lpiData->inspection_form_path))
-                                                    <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->inspection_form_path) }}'); return false;">Lihat Gambar</a>
+                                                <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->inspection_form_path) }}'); return false;">Lihat Gambar</a>
                                                 @else
-                                                    <span>-</span>
+                                                <span>-</span>
                                                 @endif
                                             </td>
                                         </tr>
@@ -1035,9 +1026,9 @@
                                             <td style="width: 25%;">Gambar Vesel Semasa Pemeriksaan</td>
                                             <td>
                                                 @if(!empty($lpiData->vessel_picture_during_path))
-                                                    <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->vessel_picture_during_path) }}'); return false;">Lihat Gambar</a>
+                                                <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->vessel_picture_during_path) }}'); return false;">Lihat Gambar</a>
                                                 @else
-                                                    <span>-</span>
+                                                <span>-</span>
                                                 @endif
                                             </td>
                                         </tr>
@@ -1045,20 +1036,21 @@
                                             <td style="width: 25%;">Gambar Pemeriksa dan Pemilik</td>
                                             <td>
                                                 @if(!empty($lpiData->inspector_owner_picture_path))
-                                                    <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->inspector_owner_picture_path) }}'); return false;">Lihat Gambar</a>
+                                                <a href="#" onclick="showImageModal('{{ asset('storage/' . $lpiData->inspector_owner_picture_path) }}'); return false;">Lihat Gambar</a>
                                                 @else
-                                                    <span>-</span>
+                                                <span>-</span>
                                                 @endif
                                             </td>
                                         </tr>
                                     </tbody>
                                 </table>
+                                <hr>
                                 <div class="d-flex justify-content-end gap-2 mt-4">
-                                    <button type="button" class="btn btn-dark" data-bs-toggle="tab" data-bs-target="#butiranpemeriksaan">
+                                    <button type="button" class="btn btn-dark" onclick="navigateToPreviousTab()">
                                         <i class="fa fa-arrow-left"></i> Kembali
                                     </button>
-                                    <button type="button" class="btn btn-primary" id="seterusnyaBtn6" data-bs-toggle="tab" data-bs-target="#semakan">
-                                    Seterusnya <i class="fa fa-arrow-right"></i>
+                                    <button type="button" class="btn btn-dark" onclick="navigateToNextTab()">
+                                        Seterusnya <i class="fa fa-arrow-right"></i>
                                     </button>
                                 </div>
                             </div>
@@ -1068,175 +1060,329 @@
                         <div class="tab-pane fade" id="semakan" role="tabpanel" aria-labelledby="semakan-tab">
                             <div class="card-body">
                                 <form method="POST" action="{{ route('mppi-vessel-application-veselzonab.lpi-review.submit', $application->id) }}" enctype="multipart/form-data">
-                                @csrf
-                    
-                            <!-- Review Decision -->
-                            <div class="mb-4">
-                                <label class="form-label fw-bold">Semakan</label>
-                                    <div class="mt-2">
-                                        <div class="form-check form-check-inline">
-                                            <input class="form-check-input" type="radio" name="review_status" id="lulus" value="1" 
-                                                {{ old('review_flag', $log->review_flag ?? '') == '1' ? 'checked' : '' }} onclick="toggleUlasan()" required>
-                                            <label class="form-check-label" for="lulus">
-                                                Lengkap
-                                            </label>
-                                        </div>
-                                        <div class="form-check form-check-inline">
-                                            <input class="form-check-input" type="radio" name="review_status" id="tidak_lulus" value="0" 
-                                                {{ old('review_flag', $log->review_flag ?? '') == '0' ? 'checked' : '' }} onclick="toggleUlasan()" required>
-                                            <label class="form-check-label" for="tidak_lulus">
-                                                Tidak Lengkap
-                                            </label>
+                                    @csrf
+
+                                    <!-- Review Decision -->
+                                    <div class="mb-4">
+                                        <label class="form-label fw-bold">Semakan</label>
+                                        <div class="mt-2">
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="review_status" id="lulus" value="1" {{ old('review_flag', $log->review_flag ?? '') == '1' ? 'checked' : '' }} onclick="toggleUlasan()" required>
+                                                <label class="form-check-label" for="lulus">
+                                                    Lengkap
+                                                </label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="review_status" id="tidak_lulus" value="0" {{ old('review_flag', $log->review_flag ?? '') == '0' ? 'checked' : '' }} onclick="toggleUlasan()" required>
+                                                <label class="form-check-label" for="tidak_lulus">
+                                                    Tidak Lengkap
+                                                </label>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                @error('review_status')
+                                    @error('review_status')
                                     <div class="text-danger mt-1">{{ $message }}</div>
-                                @enderror
+                                    @enderror
                             </div>
 
                             <!-- Comments -->
                             <div class="form-group mb-4" id="ulasanDiv" style="display: none;">
                                 <label for="ulasan" class="form-label fw-bold">Ulasan <span class="text-danger">*</span></label>
-                                <textarea class="form-control @error('ulasan') is-invalid @enderror" 
-                                    id="ulasan" name="ulasan" rows="4" 
-                                    placeholder="Ulasan....">{{ old('remarks', $log->remarks ?? '') }}</textarea>
+                                <textarea class="form-control @error('ulasan') is-invalid @enderror" id="ulasan" name="ulasan" rows="4" placeholder="Ulasan....">{{ old('remarks', $log->remarks ?? '') }}</textarea>
                                 @error('ulasan')
-                                    <div class="invalid-feedback">{{ $message }}</div>
+                                <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
                             @error('review_status')
-                                <div class="text-danger mt-1">{{ $message }}</div>
+                            <div class="text-danger mt-1">{{ $message }}</div>
                             @enderror
+                            <hr>
 
                             <!-- Action Buttons -->
-                    <div class="d-flex justify-content-end gap-2 mt-4">
-                        <button type="button" class="btn btn-secondary" onclick="handleSaveDraft(event)">
-                            <i class="fa fa-save"></i> Simpan
-                        </button>
-                        <button type="submit" class="btn btn-primary">
-                            <i class="fa fa-check"></i> Hantar
-                        </button>
-                    </div>
-                </form>
-                        </div>
-                
-                <!-- Hidden form for save draft -->
-                <form id="saveForm" method="POST" action="{{ route('mppi-vessel-application-veselzonab.lpi-review.save', $application->id) }}" style="display: none;">
-                    @csrf
-                    <input type="hidden" name="review_status" id="save_review_status">
-                    <input type="hidden" name="ulasan" id="save_ulasan">
-                </form>
-            </div>
+                            <div class="d-flex justify-content-end gap-2 mt-4">
+                                <button type="button" class="btn btn-dark" onclick="navigateToPreviousTab()">
+                                    <i class="fa fa-arrow-left"></i> Kembali
+                                </button>
+                                <button type="button" class="btn btn-primary" onclick="handleSaveDraft(event)">
+                                    <i class="fa fa-save"></i> Simpan
+                                </button>
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fa fa-paper-plane"></i> Hantar
+                                </button>
+                            </div>
+                            </form>
                         </div>
 
+                        <!-- Hidden form for save draft -->
+                        <form id="saveForm" method="POST" action="{{ route('mppi-vessel-application-veselzonab.lpi-review.save', $application->id) }}" style="display: none;">
+                            @csrf
+                            <input type="hidden" name="review_status" id="save_review_status">
+                            <input type="hidden" name="ulasan" id="save_ulasan">
+                        </form>
                     </div>
-
                 </div>
+
             </div>
 
         </div>
     </div>
+
+</div>
+</div>
 </div>
 <!-- Image Preview Modal -->
 <div class="modal fade" id="imagePreviewModal" tabindex="-1" aria-labelledby="imagePreviewModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-lg">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="imagePreviewModalLabel">Lihat Gambar</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
-      </div>
-      <div class="modal-body text-center">
-        <img id="imagePreviewModalImg" src="" alt="Gambar" class="img-fluid" style="max-height: 70vh;">
-      </div>
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="imagePreviewModalLabel">Lihat Gambar</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img id="imagePreviewModalImg" src="" alt="Gambar" class="img-fluid" style="max-height: 70vh;">
+            </div>
+        </div>
     </div>
-  </div>
+</div>
+
+<!-- Approval Document Modal -->
+<div class="modal fade" id="approvalModal" tabindex="-1" aria-labelledby="approvalModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-fullscreen-lg-down">
+        <div class="modal-content" style="border: none; box-shadow: none;">
+            <div class="modal-header" style="border: none; background: #f8f9fa;">
+                <h5 class="modal-title" id="approvalModalLabel">Dokumen Kelulusan Ganti Kulit</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <div class="modal-body p-0" id="approvalModalBody" style="height: calc(100vh - 120px); background: #f8f9fa;">
+                <div class="text-center d-flex align-items-center justify-content-center" style="height: 100%;">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2 ms-2">Memuatkan dokumen...</p>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 @endsection
 
 
 @push('scripts')
 <script>
-// Disable tab header clicks
-const tabButtons = document.querySelectorAll('#LPITab .nav-link');
-tabButtons.forEach(btn => btn.addEventListener('click', e => e.preventDefault()));
+    document.addEventListener('DOMContentLoaded', function() {
+        // Tab order with tab IDs
+        const tabOrder = [
+            'maklumatveselLPI-tab',
+            'maklumatenjin-tab',
+            'alatpelayaran-tab',
+            'alatkeselamatan-tab',
+            'kelengkapan-tab',
+            'butiranpemeriksaan-tab',
+            'semakan-tab'
+        ];
+        
+        let currentTabIndex = 0;
+        let allTabsUnlocked = false;
+        
+        // Initialize tab locking
+        function initializeTabLocking() {
+            const tabButtons = document.querySelectorAll('#LPITab .nav-link');
+            
+            // Lock ALL tabs initially
+            tabButtons.forEach((btn, index) => {
+                btn.classList.add('locked');
+            });
+            
+            // Unlock only the first tab to start
+            if (tabButtons.length > 0) {
+                tabButtons[0].classList.remove('locked');
+            }
+            
+            // Prevent direct tab clicks initially
+            tabButtons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    if (!allTabsUnlocked && this.classList.contains('locked')) {
+                        e.preventDefault();
+                        return false;
+                    }
+                });
+            });
+        }
+        
+        // Function to show a specific tab
+        function showTab(tabId) {
+            const tabButtons = document.querySelectorAll('#LPITab .nav-link');
+            
+            // Remove active from all tabs
+            tabButtons.forEach(tab => {
+                tab.classList.remove('active');
+                tab.setAttribute('aria-selected', 'false');
+            });
+            
+            // Lock all tabs (unless all tabs are unlocked)
+            if (!allTabsUnlocked) {
+                tabButtons.forEach(tab => {
+                    tab.classList.add('locked');
+                });
+            }
+            
+            // Hide all tab content
+            document.querySelectorAll('.tab-pane').forEach(content => {
+                content.classList.remove('show', 'active');
+            });
+            
+            // Activate selected tab
+            const targetTab = document.getElementById(tabId);
+            if (targetTab) {
+                targetTab.classList.add('active');
+                targetTab.setAttribute('aria-selected', 'true');
+                
+                // Unlock only the current tab
+                if (!allTabsUnlocked) {
+                    targetTab.classList.remove('locked');
+                }
+                
+                // Show corresponding content
+                const targetId = targetTab.getAttribute('data-bs-target');
+                const targetContent = document.querySelector(targetId);
+                if (targetContent) {
+                    targetContent.classList.add('show', 'active');
+                }
+                
+                // Update current tab index
+                currentTabIndex = tabOrder.indexOf(tabId);
+            }
+        }
+        
+        // Function to unlock all tabs (when reaching the last tab)
+        function unlockAllTabs() {
+            allTabsUnlocked = true;
+            document.querySelectorAll('.nav-link').forEach(tab => {
+                tab.classList.remove('locked');
+            });
+        }
+        
+        // Global function to handle tab navigation (for buttons)
+        window.navigateToTab = function(tabId) {
+            // Only allow navigation if all tabs are unlocked
+            if (allTabsUnlocked) {
+                showTab(tabId);
+            }
+        };
 
-// Tab order
-const tabOrder = [
-    'maklumatveselLPI',
-    'maklumatenjin',
-    'alatpelayaran',
-    'alatkeselamatan',
-    'kelengkapan',
-    'butiranpemeriksaan',
-    'semakan'
-];
-
-function showTab(tabId) {
-    // Remove active from all
-    tabButtons.forEach(btn => btn.classList.remove('active'));
-    document.querySelectorAll('.tab-pane').forEach(pane => {
-        pane.classList.remove('show', 'active');
+        // Function to navigate to next tab
+        window.navigateToNextTab = function() {
+            if (currentTabIndex < tabOrder.length - 1) {
+                const nextTabId = tabOrder[currentTabIndex + 1];
+                showTab(nextTabId);
+                
+                // Only unlock all tabs when reaching the LAST tab
+                if (currentTabIndex === tabOrder.length - 1) {
+                    unlockAllTabs();
+                }
+            }
+        };
+        
+        // Global function for "Kembali" button navigation
+        window.navigateToPreviousTab = function() {
+            if (currentTabIndex > 0) {
+                const prevTabId = tabOrder[currentTabIndex - 1];
+                showTab(prevTabId);
+            }
+        };
+        
+        // Initialize the tab locking system
+        initializeTabLocking();
     });
-    // Activate selected
-    document.querySelector(`[data-bs-target="#${tabId}"]`).classList.add('active');
-    document.getElementById(tabId).classList.add('show', 'active');
-}
 
-// Seterusnya buttons
-for (let i = 0; i < tabOrder.length - 1; i++) {
-    const btn = document.getElementById(`seterusnyaBtn${i+1}`);
-    if (btn) {
-        btn.addEventListener('click', function() {
-            showTab(tabOrder[i+1]);
+    function showImageModal(imageUrl) {
+        var modalImg = document.getElementById('imagePreviewModalImg');
+        modalImg.src = imageUrl;
+        var modal = new bootstrap.Modal(document.getElementById('imagePreviewModal'));
+        modal.show();
+    }
+
+    function toggleUlasan() {
+        var ulasanDiv = document.getElementById('ulasanDiv');
+        var tidakLengkap = document.getElementById('tidak_lulus');
+        if (tidakLengkap && tidakLengkap.checked) {
+            ulasanDiv.style.display = '';
+        } else {
+            ulasanDiv.style.display = 'none';
+        }
+    }
+    // On page load, set the correct visibility
+    window.addEventListener('DOMContentLoaded', function() {
+        toggleUlasan();
+        var radios = document.getElementsByName('review_status');
+        radios.forEach(function(radio) {
+            radio.addEventListener('change', toggleUlasan);
         });
-    }
-}
-// Kembali buttons
-for (let i = 1; i < tabOrder.length; i++) {
-    const btn = document.querySelector(`#${tabOrder[i]} .btn-dark`);
-    if (btn) {
-        btn.addEventListener('click', function() {
-            showTab(tabOrder[i-1]);
-        });
-    }
-}
-
-function showImageModal(imageUrl) {
-    var modalImg = document.getElementById('imagePreviewModalImg');
-    modalImg.src = imageUrl;
-    var modal = new bootstrap.Modal(document.getElementById('imagePreviewModal'));
-    modal.show();
-}
-
-function toggleUlasan() {
-    var ulasanDiv = document.getElementById('ulasanDiv');
-    var tidakLengkap = document.getElementById('tidak_lulus');
-    if (tidakLengkap && tidakLengkap.checked) {
-        ulasanDiv.style.display = '';
-    } else {
-        ulasanDiv.style.display = 'none';
-    }
-}
-// On page load, set the correct visibility
-window.addEventListener('DOMContentLoaded', function() {
-    toggleUlasan();
-    var radios = document.getElementsByName('review_status');
-    radios.forEach(function(radio) {
-        radio.addEventListener('change', toggleUlasan);
     });
-});
 
-function handleSaveDraft(e) {
-    e.preventDefault();
-    // Get values from visible form
-    var reviewStatus = document.querySelector('input[name="review_status"]:checked');
-    var ulasan = document.getElementById('ulasan');
-    // Set values in hidden form
-    document.getElementById('save_review_status').value = reviewStatus ? reviewStatus.value : '';
-    document.getElementById('save_ulasan').value = ulasan ? ulasan.value : '';
-    // Submit hidden form
-    document.getElementById('saveForm').submit();
-}
+    function handleSaveDraft(e) {
+        e.preventDefault();
+        // Get values from visible form
+        var reviewStatus = document.querySelector('input[name="review_status"]:checked');
+        var ulasan = document.getElementById('ulasan');
+        // Set values in hidden form
+        document.getElementById('save_review_status').value = reviewStatus ? reviewStatus.value : '';
+        document.getElementById('save_ulasan').value = ulasan ? ulasan.value : '';
+        // Submit hidden form
+        document.getElementById('saveForm').submit();
+    }
+
+    // Approval Modal functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const approvalModal = document.getElementById('approvalModal');
+        const approvalModalBody = document.getElementById('approvalModalBody');
+        const approvalNoLinks = document.querySelectorAll('.approval-no-link');
+
+        approvalNoLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                const documentUrl = this.getAttribute('data-document-url');
+                
+                if (documentUrl && documentUrl !== '') {
+                    // Show loading spinner
+                    approvalModalBody.innerHTML = `
+                        <div class="text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <p class="mt-2">Memuatkan dokumen...</p>
+                        </div>
+                    `;
+                    
+                    // Load PDF document
+                    setTimeout(() => {
+                        approvalModalBody.innerHTML = `
+                            <iframe src="${documentUrl}" width="100%" height="100%" style="border:none;display:block;" title="Dokumen Kelulusan Ganti Kulit"></iframe>
+                        `;
+                    }, 500);
+                } else {
+                    // Show no document message
+                    approvalModalBody.innerHTML = `
+                        <div class="text-center">
+                            <i class="fas fa-file-pdf fa-3x text-muted mb-3"></i>
+                            <p class="text-muted">Tiada dokumen kelulusan ganti kulit tersedia</p>
+                        </div>
+                    `;
+                }
+            });
+        });
+
+        // Reset modal content when closed
+        approvalModal.addEventListener('hidden.bs.modal', function() {
+            approvalModalBody.innerHTML = `
+                <div class="text-center">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2">Memuatkan dokumen...</p>
+                </div>
+            `;
+        });
+    });
+
 </script>
 @endpush

@@ -55,11 +55,32 @@ class cetakanKadController extends Controller
 
     public function create($id)
     {
-        $application = ZonABVesselApplication::with(['user', 'vessel', 'applicationStatus'])->findOrFail($id);
+        // Load application with related data
+        $application = ZonABVesselApplication::with([
+            'user',
+            'vessel',
+            'applicationStatus',
+            'applicationType'
+        ])->findOrFail($id);
 
-        $log = ZonABVesselLog::where('application_id', $id)->where('application_status_id', $application->application_status_id)->where('is_active', 0)->orderBy('created_at', 'desc')->first();
+        // Get the current draft log
+        $log = ZonABVesselLog::where('application_id', $id)
+            ->where('application_status_id', $application->application_status_id)
+            ->where('is_active', 0)
+            ->orderBy('created_at', 'desc')
+            ->first();
 
-        return view('app.VeselZonAB.BDN.pegawai.22_cetakanKad.create', compact('application', 'log'));
+        // Load laporan and lpi for the tabs
+        $laporan = ZonABVesselLaporan::where('application_id', $id)->first();
+        $lpi = ZonABVesselLpi::where('application_id', $id)->first();
+
+        // Get all logs for status history
+        $logs = ZonABVesselLog::with(['applicationStatus', 'creator'])
+            ->where('application_id', $id)
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        return view('app.VeselZonAB.BDN.pegawai.22_cetakanKad.create', compact('application', 'log', 'laporan', 'lpi', 'logs'));
     }
 
     public function verifyPin(Request $request, $id)
@@ -89,7 +110,6 @@ class cetakanKadController extends Controller
     {
         $request->validate([
             'pin_no' => 'required|string',
-            'successful_ssd' => 'required|string',
         ]);
 
         DB::beginTransaction();
@@ -101,32 +121,37 @@ class cetakanKadController extends Controller
                 return redirect()->back()->with('error', 'Pin tidak sah. Sila sahkan semula.');
             }
 
-            // Find and update the vessel with the new SSD number
-            $vessel = MppiVessel::find($application->vessel_id);
-            if ($vessel) {
-                $vessel->ssd_no = $request->ssd_no_baru; // Assuming the column is 'ssd_no'
-                $vessel->save();
-            } else {
-                throw new \Exception('Vessel not found for this application.');
-            }
+            // Note: The card printing system with serial numbers is handled by the partial
+            // The successful print is tracked in the frontend before submission
+            // The vessel's card has been printed and this submission confirms the completion
 
             // Update application status to 'Kad Telah Dicetak'
-            $status = CodeMaster::where('code', 'VeselZonAB-BDN-140')->firstOrFail();
-            $application->application_status_id = $status->id;
-            $application->sequence_no = 140;
-            $application->save();
+            $nextStatus = CodeMaster::where('code', '126')
+                ->where('type', 'VeselZonAB-BDN')
+                ->first();
+            
+            if ($nextStatus) {
+                $application->application_status_id = $nextStatus->id;
+                $application->sequence_no = '127'; // Next sequence after card printing
+                $application->status = 'Kad Telah Dicetak';
+                $application->save();
 
-            // Create log entry
-            ZonABVesselLog::create([
-                'application_id' => $application->id,
-                'application_status_id' => $status->id,
-                'created_by' => Auth::id(),
-                'ulasan' => 'Kad telah dicetak dengan No SSD Baru: ' . $request->ssd_no_baru,
-            ]);
+                // Create log entry
+                ZonABVesselLog::create([
+                    'application_id' => $application->id,
+                    'application_status_id' => $nextStatus->id,
+                    'sequence_no' => '127',
+                    'created_by' => Auth::id(),
+                    'is_active' => 1,
+                    'remarks' => 'Kad telah berjaya dicetak dan direkodkan.',
+                    'created_at' => now(),
+                ]);
+            }
 
             DB::commit();
 
-            return redirect()->route('mppi-vessel-application-veselzonab.generate-card.index')->with('success', 'Cetakan kad telah berjaya direkodkan.');
+            return redirect()->route('mppi-vessel-application-veselzonab.generate-card.index')
+                ->with('success', 'Cetakan kad telah berjaya direkodkan.');
 
         } catch (\Exception $e) {
             DB::rollBack();

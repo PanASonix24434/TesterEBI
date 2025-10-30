@@ -21,19 +21,18 @@
 
         .page-container {
             width: 138mm;
-            height: 200mm;
+            
             margin: 0 auto;
             position: relative;
         }
 
         .header-section {
-            height: 20mm;
+            /* height: 20mm; */
             border-bottom: 1px solid #ccc;
             margin-bottom: 5mm;
         }
 
         .content-section {
-            height: 175mm;
             overflow: hidden;
         }
 
@@ -110,10 +109,10 @@
         }
 
         /* Background Colors */
-        .bg-orange { background-color: #fce5cd !important; }
-        .bg-green { background-color: #d9ead3 !important; }
-        .bg-blue { background-color: #cfe2f3 !important; }
-        .bg-grey { background-color: #d9d9d9 !important; }
+        .bg-orange { background-color: #ffffff !important; }
+        .bg-green { background-color: #ffffff !important; }
+        .bg-blue { background-color: #ffffff !important; }
+        .bg-grey { background-color: #ffffff !important; }
 
         .text-center { text-align: center; }
         .text-center .sub-label { text-align: center; }
@@ -127,7 +126,8 @@
         }
     </style>
 </head>
-<body>
+<body onload="window.print()">
+<!-- <body> -->
     <div class="page-container">
         <!-- Header Section (Blank) -->
         <div class="header-section">
@@ -308,14 +308,14 @@
                         <span class="sub-label">(Vessel Base)</span>
                     </td>
                     <td class="data" colspan="3">
-                        {{ $licence->vessel_base ?? 'TOK BALI, PASIR PUTEH' }}
+                        {{ $licence->vessel_base ?? '-' }}
                     </td>
                     <td class="bg-grey">
                         <span class="label">Negeri</span>
                         <span class="sub-label">(State)</span>
                     </td>
                     <td class="data">
-                        {{ $licence->state ?? 'KELANTAN' }}
+                        {{ $licence->state ?? '-' }}
                     </td>
                 </tr>
                 <!-- Row 14: Additional Base -->
@@ -338,7 +338,7 @@
                         <span class="label">Utama</span><span class="sub-label">(Main)</span>
                     </td>
                     <td class="data" colspan="4">
-                        {{ $licence->main_appliance ?? $vessels->peralatan_utama_name }}
+                        {{ $licence->main_appliance ?? $applications->peralatan_ditukar_name ?? '-' }}
                     </td>
                 </tr>
                 <tr>
@@ -346,18 +346,36 @@
                         <span class="label">Tambahan</span><span class="sub-label">(Additional)</span>
                     </td>
                     <td class="data" colspan="4">
-                        {{ $licence->additional_appliance ?? 'PUKAT TUNDA MUSIM TENGKUJUH' }}
+                        {{ $licence->additional_appliance ?? '-' }}
                     </td>
                 </tr>
             </tbody>
         </table>
-
+        
         <!-- QR Codes Section -->
-        <div class="qr-section">
-            <div class="qr-placeholder">QR Code 1</div>
-            <div class="qr-placeholder">QR Code 2</div>
-            <div class="qr-placeholder">QR Code 3</div>
+        <div class="text-center qr-section" style="justify-content: center;">
+            <div style="border:1px solid #000; padding:6px; border-radius:4px; display:flex; flex-direction:column; align-items:center; width:170px; box-sizing:border-box; margin:0 8px;">
+                <img width="140" height="140" src="{{ $qrImage }}" alt="QR Code" style="display:block;" />
+                <button class="btn" style="margin-top:8px; padding:8px 14px; font-size:12px; background:#fff; color:#000; border:1px solid #000; border-radius:4px; cursor:pointer;">Gambar Vesel</button>
+            </div>
+            <div style="border:1px solid #000; padding:6px; border-radius:4px; display:flex; flex-direction:column; align-items:center; width:170px; box-sizing:border-box; margin:0 8px;">
+                <img width="140" height="140" src="{{ $qrImage }}" alt="QR Code" style="display:block;" />
+                <button class="btn" style="margin-top:8px; padding:8px 14px; font-size:12px; background:#fff; color:#000; border:1px solid #000; border-radius:4px; cursor:pointer;">Gambar Pemilik</button>
+            </div>
+            <div style="border:1px solid #000; padding:6px; border-radius:4px; display:flex; flex-direction:column; align-items:center; width:170px; box-sizing:border-box; margin:0 8px;">
+                <img width="140" height="140" src="{{ $qrImage }}" alt="QR Code" style="display:block;" />
+                <button class="btn" style="margin-top:8px; padding:8px 14px; font-size:12px; background:#fff; color:#000; border:1px solid #000; border-radius:4px; cursor:pointer;">Rekod Kesalahan</button>
+            </div>
         </div>
+        
+        <br><br>
+
+        <div class="text-center">
+            <img src="{{ asset('images/sign_sample.jpg') }}" alt="DOF Logo" width="110" height="60" />
+            <p style="font-size: 12px;"><strong>DATO’ HAJI ADNAN BIN HUSSAIN</strong></p>
+            <p style="font-size: 12px; margin-top: -10px;"><strong>Ketua Pengarah Perikanan</strong></p>
+            <p style="font-size: 12px;">LESEN INI ADALAH HAK MILIK JABATAN PERIKANAN MALAYSIA</p>
+
         </div>
     </div>
 

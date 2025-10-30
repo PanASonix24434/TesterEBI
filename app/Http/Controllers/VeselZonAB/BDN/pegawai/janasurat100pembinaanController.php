@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\VeselZonAB\ZonABVesselApplication;
 use App\Models\VeselZonAB\ZonABVesselLog;
 use App\Models\VeselZonAB\ZonABVesselKickoff;
+use App\Models\VeselZonAB\ZonABVesselMeeting;
+use App\Models\VeselZonAB\ZonABVesselMeetingAttendee;
 use App\Mail\JanaSuratKickoffMeeting;
 use App\Models\Vessel;
 use App\Models\User;
@@ -38,7 +40,7 @@ class janasurat100pembinaanController extends Controller
         // before calling paginate()
         $reviews = ZonABVesselApplication::with(['user', 'vessel', 'applicationStatus']) // Include 'vessel' and 'applicationStatus' if used in the view
             ->where('application_type_id', $mppiTtCodeId)
-            ->where('sequence_no', '122')
+            ->where('sequence_no', '112')
             ->orderBy('created_at', 'desc')
             ->paginate(10); // THIS IS THE ONLY PLACE YOU CALL A TERMINAL METHOD (get() or paginate())
 
@@ -53,25 +55,39 @@ class janasurat100pembinaanController extends Controller
 
         $today = date('Y-m-d');
 
-        $users = User::all();
+        $users = User::where('id', $application->user_id);
 
-        //PEGAWAI 1
+        //PK(KEJ)
         $entity_vessel = Vessel::where('id', $application->vessel_id) -> latest() -> first();
-        $entity_level = Entity::where('id', $entity_vessel->entity_id) ->where('entity_level', '4') -> latest() -> first();
-        $pegawai1 = User::where('entity_id', $entity_level->id) -> get();
+        $entity_level = $entity_vessel ? Entity::where('id', $entity_vessel->entity_id) ->where('entity_level', '4') -> latest() -> first() : null;
+        $pkkej = $entity_level ? User::where('entity_id', $entity_level->id) -> get() : collect();
 
-        //PEGAWAI 2
+        //KCL
         $entity_vessel = Vessel::where('id', $application->vessel_id) -> latest() -> first();
-        $entity_level = Entity::where('id', $entity_vessel->entity_id) ->where('entity_level', '4') -> latest() -> first();
-        $pegawai2 = User::where('entity_id', $entity_level->id) -> get();
+        $entity_level = $entity_vessel ? Entity::where('id', $entity_vessel->entity_id) ->where('entity_level', '4') -> latest() -> first() : null;
+        $kcl = $entity_level ? User::where('entity_id', $entity_level->id) -> get() : collect();
 
-        //PEGAWAI 3
+        //PPN
         $entity_vessel = Vessel::where('id', $application->vessel_id) -> latest() -> first();
-        $entity_level = Entity::where('id', $entity_vessel->entity_id) ->where('entity_level', '4') -> latest() -> first();
-        $pegawai3 = User::where('entity_id', $entity_level->id) -> get();
+        $entity_level = $entity_vessel ? Entity::where('id', $entity_vessel->entity_id) ->where('entity_level', '4') -> latest() -> first() : null;
+        $ppn = $entity_level ? User::where('entity_id', $entity_level->id) -> get() : collect();
+
+        //KDP/FA (Daerah)
+        $entity_vessel = Vessel::where('id', $application->vessel_id) -> latest() -> first();
+        $entity_level = $entity_vessel ? Entity::where('id', $entity_vessel->entity_id) ->where('entity_level', '4') -> latest() -> first() : null;
+        $kdpfa = $entity_level ? User::where('entity_id', $entity_level->id) -> get() : collect();
+
+        //KC(KEJ)/P(KEJ)
+        $entity_vessel = Vessel::where('id', $application->vessel_id) -> latest() -> first();
+        $entity_level = $entity_vessel ? Entity::where('id', $entity_vessel->entity_id) ->where('entity_level', '4') -> latest() -> first() : null;
+        $kcpkej = $entity_level ? User::where('entity_id', $entity_level->id) -> get() : collect();
+
+        //PEMOHON
+        $vesel = Vessel::where('id', $application->vessel_id) -> latest() -> first();
+        $pemohon = $vesel ? User::where('id', $vesel->user_id) -> latest() -> get() : collect(); 
 
 
-        return view('app.VeselZonAB.BDN.pegawai.8_sah50mesyuarat.create1', compact('application', 'kickoff', 'today', 'users', 'pegawai1', 'pegawai2', 'pegawai3'));
+        return view('app.VeselZonAB.BDN.pegawai.10_sah100mesyuarat.create1', compact('application', 'kickoff', 'today', 'users', 'pkkej', 'kcl', 'ppn', 'kdpfa', 'kcpkej', 'pemohon'));
     }
 
     public function save($id, Request $request)
@@ -114,13 +130,12 @@ class janasurat100pembinaanController extends Controller
             'new_meeting_time' => 'nullable',
             'new_shipyard_suggestion' => 'nullable',
 
-            'pk_spt_id' => 'required',
-            'kcld_kcl_id' => 'required',
+            'pkkej_id' => 'required',
+            'kcl_id' => 'required',
             'ppn_id' => 'required',
             'kdp_fa_daerah_id' => 'required',
-            'kdp_fa_limbungan_id' => 'required',
-            'kc_kej_daerah_id' => 'required',
-            'kc_kej_limbungan_id' => 'required',
+            'kcpkej_id' => 'required',
+            'pemohon_id' => 'required',
         ]);
 
         // dd($request->all());
@@ -136,13 +151,12 @@ class janasurat100pembinaanController extends Controller
 
         // Gather all selected participant IDs
         $recipientIds = [
-            $request->pk_spt_id,
-            $request->kcld_kcl_id,
+            $request->pkkej_id,
+            $request->kcl_id,
             $request->ppn_id,
             $request->kdp_fa_daerah_id,
-            $request->kdp_fa_limbungan_id,
-            $request->kc_kej_daerah_id,
-            $request->kc_kej_limbungan_id,
+            $request->kcpkej_id,
+            $request->pemohon_id,
         ];
         $recipientIds = array_unique(array_filter($recipientIds));
         $recipients = User::whereIn('id', $recipientIds)->get();
@@ -152,7 +166,7 @@ class janasurat100pembinaanController extends Controller
 
         // Prepare meeting info
         $meeting_title = 'JEMPUTAN KE MESYUARAT 100% PEMBINAAN'; // or get from $kickoff if dynamic
-        $meeting_date = $kickoff->new_date ?? $kickoff->meeting_date;
+        $meeting_date = $kickoff->new_date ?? $kickoff->suggested_date;
         $meeting_time = $kickoff->new_meeting_time ?? $kickoff->meeting_time;
         $meeting_place = $kickoff->new_shipyard_suggestion ?? $kickoff->shipyard_suggestion ?? 'Jabatan Perikanan Malaysia';
         $staff = Auth::user()->name; // or set as needed
@@ -189,6 +203,52 @@ class janasurat100pembinaanController extends Controller
             ]));
         }
 
+        // Create minute meeting record
+        $minuteMeeting = ZonABVesselMeeting::create([
+            'application_id' => $application->id,
+            'title' => $meeting_title,
+            'date' => $meeting_date,
+            'time' => $meeting_time,
+            'location' => $meeting_place,
+            'mc' => Auth::user()->name,
+            'note_taker' => Auth::user()->name,
+            'reference_no' => ZonABVesselMeeting::generateReferenceNumber(),
+            'created_by' => Auth::user()->id,
+        ]);
+
+        // Save attendance records for all selected participants
+        $positions = [
+            'pkkej_id' => 'PK(KEJ)',
+            'kcl_id' => 'KCLD/KCL',
+            'ppn_id' => 'PPN',
+            'kdp_fa_daerah_id' => 'KDP/FA Daerah',
+            'kcpkej_id' => 'KC(KEJ)/P(KEJ)',
+            'pemohon_id' => 'Pemohon',
+        ];
+
+        $attendanceCount = 0;
+        foreach ($positions as $field => $position) {
+            if ($request->has($field) && $request->$field) {
+                try {
+                    $user = User::find($request->$field);
+                    ZonABVesselMeetingAttendee::create([
+                        'meeting_id' => $minuteMeeting->id,
+                        'application_id' => $application->id,
+                        'name' => $user ? $user->name : 'Unknown',
+                        'position' => $position,
+                        'type' => 'fixed',
+                        'status' => 'tidak_hadir', // Will be updated when meeting is conducted
+                        'display_order' => $attendanceCount + 1,
+                    ]);
+                    $attendanceCount++;
+                } catch (\Exception $e) {
+                    Log::error('Error creating attendance record for user ' . $request->$field . ': ' . $e->getMessage());
+                }
+            }
+        }
+
+        Log::info('Created minute meeting ' . $minuteMeeting->id . ' with ' . $attendanceCount . ' attendance records');
+
         $application->update([
             'application_status_id' => CodeMaster::where('code', '113')->where('type', 'VeselZonAB-BDN')->first()->id,
             'sequence_no' => '113',
@@ -198,5 +258,24 @@ class janasurat100pembinaanController extends Controller
 
         return redirect()->route('mppi-vessel-application-veselzonab.100-vessel-construction-confirmation.index')->with('success', 'Tarikh mesyuarat berjaya dikemaskini dan emel telah dihantar.');
 
+    }
+
+    /**
+     * Get attendance records for a specific meeting
+     */
+    public function getAttendance($meetingId)
+    {
+        $meeting = ZonABVesselMeeting::with(['attendance.user'])->findOrFail($meetingId);
+        
+        return response()->json([
+            'meeting' => $meeting,
+            'attendance' => $meeting->attendance->map(function($attendance) {
+                return [
+                    'user_name' => $attendance->user->name,
+                    'position' => $attendance->position,
+                    'is_present' => $attendance->is_present,
+                ];
+            })
+        ]);
     }
 }

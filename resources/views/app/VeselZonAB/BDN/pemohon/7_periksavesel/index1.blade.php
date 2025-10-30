@@ -51,7 +51,7 @@
             <div class="row">
                 <div class="col-md">
                     <div class="mb-5">
-                        <h3 class="mb-0">Maklumat Tarikh Pendaftaran Vesel Zon A/B</h3>
+                        <h3 class="mb-0">Maklumat Tarikh Pendaftaran Vesel Zon</h3>
                         <small>Permohonan Vesel Zon A/B (Bina Baru Dalam Negara) - Pemohon</small>
                     </div>
                 </div>
