@@ -121,7 +121,7 @@
                             @endforeach
                         </ol>
                     @else
-                        <span class="placeholder">[boleh rujuk senarai jemputan]</span>
+                        <span class="placeholder"></span>
                     @endif
                 </td>
             </tr>
@@ -135,7 +135,7 @@
                             @endforeach
                         </ol>
                     @else
-                        <span class="placeholder">[boleh rujuk senarai jemputan]</span>
+                        <span class="placeholder"></span>
                     @endif
                 </td>
             </tr>

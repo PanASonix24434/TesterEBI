@@ -49,6 +49,7 @@
                                             <th scope="col">Nama Pemohon</th>
                                             <th scope="col">No. Rujukan</th>
                                             <th scope="col">No. Kelulusan Perolehan</th>
+                                            <th scope="col">Zon Vesel</th>
                                             <th scope="col">Status</th>
                                             <th scope="col">Tindakan</th>
                                         </tr>

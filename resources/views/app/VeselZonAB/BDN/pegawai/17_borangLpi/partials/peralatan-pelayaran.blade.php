@@ -134,16 +134,17 @@
                 </tr>
             </tbody>
         </table>
+        <hr>
 
         <!-- Action Buttons for Peralatan Pelayaran Tab -->
         <div class="d-flex justify-content-end gap-2 mt-8">
-                <button type="button" class="btn btn-secondary" onclick="navigateToPreviousTab()">
+                <button type="button" class="btn btn-dark" onclick="navigateToPreviousTab()">
                     <i class="fa fa-arrow-left"></i> Kembali
                 </button>
-            <button type="button" class="btn btn-custom" onclick="submitForm('save')">
+            <button type="button" class="btn btn-primary" onclick="submitForm('save')">
                 <i class="fa fa-save"></i> Simpan
             </button>
-            <button type="button" class="btn btn-primary" onclick="navigateToNextTab()">
+            <button type="button" class="btn btn-dark" onclick="navigateToNextTab()">
                 Seterusnya <i class="fa fa-arrow-right"></i>
             </button>
         </div>

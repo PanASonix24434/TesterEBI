@@ -108,10 +108,14 @@
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
                                 </div>
+                                <br>
+                                <hr>
                                 
                                 <!-- Hantar button to submit the form -->
                                 <div class="d-flex justify-content-end mt-4">
-                                    <button type="submit" class="btn btn-primary">Hantar</button>
+                                    <button type="submit" class="btn btn-success">
+                                        <i class="fa fa-paper-plane"></i> Hantar
+                                    </button>
                                 </div>
                             </form>
                             {{-- Form End --}}

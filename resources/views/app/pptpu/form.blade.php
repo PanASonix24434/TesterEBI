@@ -1,8 +1,6 @@
-@extends('layouts.app')
+@extends('layouts.app_new')
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('plugins/jstree/dist/themes/default/style.min.css') }}">
-    <link rel="stylesheet" href="{{asset('plugins/bootstrap-datepicker/dist/css/bootstrap-datepicker3.css')}}">
     <link rel="stylesheet" href="{{ asset('plugins/sweetalert2/sweetalert2.min.css') }}">
 @endpush
 
@@ -13,179 +11,140 @@
 
         <!-- Container fluid -->
         <div class="app-content-area">
-            <div class="container-fluid">
-                <div class="row">
-                    <div class="col-md-9">
-                        <!-- Page header -->
-                        <div class="mb-5">
-                            <h3 class="mb-0">Permohonan Tukar Peralatan Menangkap Ikan Utama</h3>
-                        </div>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="text-right">
-                        </div>
-                    </div>
-                </div>
-                <div>       
+            <div class="container-fluid"> 
                     <div class="row">
-                        <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+                        <div class="col-12">
                             <!-- Card -->
-                            <div class="card mb-10">                                      
-                                <!-- Tab content -->
-                                <div class="tab-content p-4" id="pills-tabContent-javascript-behavior">
-                                    <div class="tab-pane tab-example-design fade show active" id="pills-javascript-behavior-design"
-                                        role="tabpanel" aria-labelledby="pills-javascript-behavior-design-tab">
-                                        <ul class="nav nav-tabs mb-3" id="myTab" role="tablist">
-                                            <li class="nav-item">
-                                                <a class="nav-link active" id="user-tab" data-bs-toggle="tab" href="#user" role="tab"
-                                                aria-controls="user" aria-selected="true">Butiran Permohon</a>
-                                            </li>
-                                        </ul>
-                                        <form id="form_pptpu" >
-                                        <div class="tab-content p-4" id="myTabContent">
-                                            <div class="tab-pane fade show active" id="user" role="tabpanel" aria-labelledby="user-tab">
-                                                    <input type="hidden" name="user_id" value="{{ Auth::user()->id }}">
-                                                    @csrf
-                                                    <div class="row">
-                                                        <div class="col-12 mb-2">
-                                                            <label class="form-label text-primary">Permohonan Tukar Peralatan Menangkap Ikan Utama</label>
-                                                            <hr class="mt-0 text-primary" style="border-top: 2px solid;">
-                                                        </div>
-                                                    </div>
-                                                    <div class="row">
-                                                        <div class="col-6 mb-2">
-                                                            <label for="no_pendaftaran_vesel" class="form-label">1. Vessel</label>
-                                                            <select id="no_pendaftaran_vesel" name="no_pendaftaran_vesel" class="form-control" onchange="getVesselTools(this.value)">
-                                                                <option value="">-- Sila Pilih Vessel --</option>
-                                                                @foreach ($vessels as $vessel)
-                                                                    <option value="{{ $vessel['id'] }}">{{ $vessel['no_pendaftaran'] }} - {{ $vessel['peralatan_utama_name'] }}</option>
-                                                                @endforeach
-                                                                <!-- Tambah pilihan vessel lain di sini -->
-                                                            </select>
-                                                            <input type="hidden" id="peralatan_asal" name="peralatan_asal" size="50">
-                                                            <input type="hidden" id="no_pendaftaran" name="no_pendaftaran" size="50">
-                                                            <input type="hidden" id="vessel_id" name="vessel_id" size="50">
-                                                        </div>
-                                                        <div class="col-6 mb-2">
-                                                            <label for="peralatan_ditukar" class="form-label">2. Peralatan</label>
-                                                            <select id="peralatan_ditukar" name="peralatan_ditukar" class="form-control">
-                                                                <option value="">-- Sila Pilih Peralatan --</option>
-                                                                @foreach ($tools as $tool)
-                                                                    <option value="{{ $tool['id'] }}">{{ $tool['name'] }}</option>
-                                                                @endforeach
-                                                                <!-- Tambah pilihan peralatan lain di sini -->
-                                                            </select>
-                                                        </div>
-                                                    </div>
-                                                    <div class="row">
-                                                        <div class="col-6 mb-2">
-                                                            <label for="jenis_peralatan" class="form-label">Jenis Peralatan Penangkapan Ikan</label>
-                                                            <input id="jenis_peralatan" name="jenis_peralatan" class="form-control" readonly>
-                                                        </div>
-                                                    </div>
-                                                    <div class="row">
-                                                        <div class="col-12 mb-4">
-                                                            <label for="alasan_tukar" class="form-label">Alasan Penukaran Peralatan Utama</label>
-                                                            <textarea id="alasan_tukar" name="alasan_tukar" class="form-control" rows="3" placeholder="Sila nyatakan alasan penukaran peralatan utama" style="margin-bottom: 10px;"></textarea>
-                                                        </div>
-                                                    </div>
+                            <div class="card mb-4">
+                                <div class="card-header bg-primary text-white">
+                                    Permohonan
+                                </div>                                   
+                                <div class="card-body">
+                                    <!-- Tajuk borang -->
+                                     <h5 class="mb-0">Permohonan Tukar Peralatan Menangkap Ikan Utama</h5>
+                                    <small class="text-muted">Sila isi semua ruangan bertanda <span class="text-danger">*</span>.</small>
+                                    <hr class="mb-4">
+                                    <!-- Tab content -->
+                                        <form id="form_pptpu">
+                                        
+                                            <input type="hidden" name="user_id" value="{{ Auth::user()->id }}">
+                                            @csrf
+                                            <div class="row">
+                                                <div class="col-6 mb-2">
+                                                    <label for="no_pendaftaran_vesel" class="form-label">1. Vesel <span class="text-danger">*</span></label>
+                                                    <select id="no_pendaftaran_vesel" name="no_pendaftaran_vesel" class="form-select" onchange="getVesselTools(this.value)" required>
+                                                        <option value="">-- Sila Pilih Vesel --</option>
+                                                        @foreach ($vessels as $vessel)
+                                                            <option value="{{ $vessel['id'] }}">{{ $vessel['no_pendaftaran'] }} - {{ $vessel['peralatan_utama_name'] }}</option>
+                                                        @endforeach
+                                                        <!-- Tambah pilihan vessel lain di sini -->
+                                                    </select>
+                                                    <input type="hidden" id="peralatan_asal" name="peralatan_asal" size="50">
+                                                    <input type="hidden" id="no_pendaftaran" name="no_pendaftaran" size="50">
+                                                    <input type="hidden" id="vessel_id" name="vessel_id" size="50">
+                                                </div>
+                                                <div class="col-6 mb-2">
+                                                    <label for="peralatan_ditukar" class="form-label">2. Peralatan</label> <span class="text-danger">*</span>
+                                                    <select id="peralatan_ditukar" name="peralatan_ditukar" class="form-select" required>
+                                                        <option value="">-- Sila Pilih Peralatan --</option>
+                                                        @foreach ($tools as $tool)
+                                                            <option value="{{ $tool['id'] }}">{{ $tool['name'] }}</option>
+                                                        @endforeach
+                                                        <!-- Tambah pilihan peralatan lain di sini -->
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-6 mb-2">
+                                                    <label for="jenis_peralatan" class="form-label">Jenis Peralatan Penangkapan Ikan (Sila pilih vesel)</label> <span class="text-danger">*</span>
+                                                    <input id="jenis_peralatan" name="jenis_peralatan" class="form-control bg-grey" readonly required>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-12 mb-4">
+                                                    <label for="alasan_tukar" class="form-label">Alasan Penukaran Peralatan Utama</label> <span class="text-danger">*</span>
+                                                    <textarea id="alasan_tukar" name="alasan_tukar" class="form-control" rows="5" placeholder="Sila nyatakan alasan penukaran peralatan utama" style="margin-bottom: 10px;" required></textarea>
+                                                </div>
+                                            </div>
 
-                                                    <div class="row">
-                                                        <div class="col-12 mb-2">
-                                                            <label class="form-label text-primary">Perakuan</label>
-                                                            <hr class="mt-0 text-primary" style="border-top: 2px solid;">
-                                                        </div>
-                                                    </div>
-                                                    <div class="row">
-                                                        <div class="col-12 mb-2 d-flex align-items-start">
-                                                            <label class="form-label" for="perakuan">
-                                                                Saya dengan ini mengakui dan mengesahkan bahawa semua maklumat yang diberikan oleh saya adalah benar.
-                                                                Sekiranya terdapat maklumat yang tidak benar, pihak jabatan boleh menolak permohonan saya dan tindakan
-                                                                undang-undang boleh dikenakan ke atas saya.
+                                            <hr class="mt-0 text-primary" style="border-top: 2px solid;">
+                                               
+                                            <div class="row">
+                                                <div class="col-12 mb-2 d-flex align-items-start">
+                                                    
 
-                                                                <br><br>
-                                                                <div class="d-flex justify-content-center mb-3">
-                                                                    <div class="form-check form-check-inline mx-3">
-                                                                        <input class="form-check-input" type="radio" name="perakuan_permohonan" id="setuju" value="1">
-                                                                        <label class="form-check-label" for="setuju">Setuju</label>
-                                                                    </div>
-                                                                    <div class="form-check form-check-inline mx-3">
-                                                                        <input class="form-check-input" type="radio" name="perakuan_permohonan" id="tidak_setuju" value="0">
-                                                                        <label class="form-check-label" for="tidak_setuju">Tidak Setuju</label>
-                                                                    </div>
-                                                                </div>
-
-                                                            </label>
-                                                            
-                                                        </div>
-                                                    </div>
-
-                                                    <div id="bersyarat" style="display: none;">
-                                                        <div class="row">
-                                                            <div class="col-12 mb-2">
-                                                                <label class="form-label text-primary">Permohonan Bersyarat</label>
-                                                                <hr class="mt-0 text-primary" style="border-top: 2px solid;">
-                                                            </div>
-                                                        </div>
-                                                        <div class="row">
-                                                            <div class="col-12 mb-2 d-flex align-items-start">
-                                                                <label class="form-label" for="perakuan">
-                                                                    Permohonan ini jika diluluskan akan menjadi <strong>kelulusan bersyarat</strong> iaitu <strong>perlu membuat permohonan ubah suai vesel / ganti kulit.</strong>
-                                                                    <br> <br>
-                                                                    <p style="color: red;"> * bagi Tukar Peralatan Komersil ke Komersil</p>
-                                                                </label>
-                                                            </div>
-                                                            <div class="row">
-                                                                <div class="col-12 justify-content-center">
-                                                                    <div class="d-flex justify-content-center mb-3">
-                                                                        <div class="form-check form-check-inline mx-3">
-                                                                            <input class="form-check-input" type="radio" name="perakuan_bersyarat" id="setuju" value="1">
-                                                                            <label class="form-check-label" for="setuju"><strong>Setuju</strong></label>
-                                                                        </div>
-                                                                        <div class="form-check form-check-inline mx-3">
-                                                                            <input class="form-check-input" type="radio" name="perakuan_bersyarat" id="tidak_setuju" value="0">
-                                                                            <label class="form-check-label" for="tidak_setuju"><strong>Tidak Setuju</strong></label>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
+                                                    <!-- Pengesahan -->
+                                                    <div class="form-check mb-3 text-center">
+                                                        <input class="form-check-input" type="checkbox" id="perakuan_permohonan" name="perakuan_permohonan" value="1" required>
+                                                        <label class="form-check-label required mb-3">
+                                                            Saya dengan ini mengakui dan mengesahkan bahawa semua maklumat yang diberikan oleh saya adalah benar.
+                                                            Sekiranya terdapat maklumat yang tidak benar, pihak Jabatan boleh menolak permohonan saya dan tindakan
+                                                            undang-undang boleh dikenakan ke atas saya.
+                                                        </label>
                                                     </div>
                                                     
-                                                    <div class="row">
-                                                        <div class="col-lg-12 text-lg-center mt-3 mt-lg-0" style="margin-top:-10px;">
-                                                                <button type="button" class="btn btn-primary btn-sm" onclick="nextTab('user-tab')"> 
-                                                                    <i class="fas fa-arrow-left"></i> Kembali
-                                                                </button>
+                                                </div>
+                                            </div>
 
-                                                                <button type="button" class="btn btn-secondary btn-sm" id="saveBtn">
-                                                                    <i class="fas fa-save"></i> Simpan
-                                                                </button>
-                                                                <button type="button" class="btn btn-success btn-sm" id="sentBtn">
-                                                                    <i class="fas fa-save"></i> Simpan & Hantar
-                                                                </button>
-                                                        
-                                                            <br/>
+                                            <div id="bersyarat" style="display: none;">
+                                                <div class="row">
+                                                    <div class="col-12 mb-2">
+                                                        <label class="form-label text-primary">Permohonan Bersyarat</label>
+                                                        <hr class="mt-0 text-primary" style="border-top: 2px solid;">
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-12 mb-2 d-flex align-items-start">
+                                                        <label class="form-label" for="perakuan">
+                                                            Permohonan ini jika diluluskan akan menjadi <strong>kelulusan bersyarat</strong> iaitu <strong>perlu membuat permohonan ubah suai vesel / ganti kulit.</strong>
+                                                            <br> <br>
+                                                            <p style="color: red;"> * bagi Tukar Peralatan Komersil ke Komersil</p>
+                                                        </label>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-12 justify-content-center">
+                                                            <div class="d-flex justify-content-center mb-3">
+                                                                <div class="form-check form-check-inline mx-3">
+                                                                    <input class="form-check-input" type="radio" name="perakuan_bersyarat" id="setuju" value="1">
+                                                                    <label class="form-check-label" for="setuju"><strong>Setuju</strong></label>
+                                                                </div>
+                                                                <div class="form-check form-check-inline mx-3">
+                                                                    <input class="form-check-input" type="radio" name="perakuan_bersyarat" id="tidak_setuju" value="0">
+                                                                    <label class="form-check-label" for="tidak_setuju"><strong>Tidak Setuju</strong></label>
+                                                                </div>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
+                                            
+                                            <div class="row">
+                                                <div class="col-lg-12 text-lg-center mt-3 mt-lg-0" style="margin-top:-10px;">
+                                                       
+                                                        <button type="button" class="btn btn-secondary" id="saveBtn">
+                                                            <i class="fas fa-save"></i> Simpan
+                                                        </button>
+                                                        <button type="button" class="btn btn-primary" id="sentBtn">
+                                                            <i class="fas fa-plane"></i> Simpan & Hantar
+                                                        </button>
+                                                
+                                                    <br/>
+                                                </div>
+                                            </div>
+                                                
                                         </form>
-                                    </div>
+                                    
                                 </div>
                             </div>
                         </div>
-                    </div>   
-                </div>
+                    </div>
             </div>
         </div>
     </div>
 @endsection
 
-@push('scripts')     
-<script src="{{ asset('plugins/bootstrap-datepicker/dist/js/bootstrap-datepicker.js') }}"></script>     
-<script src="{{ asset('plugins/sweetalert2/sweetalert2.min.js') }}"></script>     
-<script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>     
+@push('scripts')         
+<script src="{{ asset('plugins/sweetalert2/sweetalert2.min.js') }}"></script>      
 
 <script type="text/javascript">         
       
@@ -217,10 +176,9 @@
         let vId = vesselId;
         
         $.ajax({
-            // url: "{{ route('pptpu.getVesselTools', ['_ID_']) }}".replace('_ID_', vId),
             url: "{{ route('pptpu.getVesselTools') }}",
             type: 'GET',
-             data: {
+            data: {
                     id: vId
                 },
             success: function(response) {
@@ -287,7 +245,7 @@
         let perakuan_permohonan = $('input[name="perakuan_permohonan"]:checked').val();
         let perakuan_bersyarat = $('input[name="perakuan_bersyarat"]:checked').val();
 
-         // Validasi sebelum hantar
+         // Validate sebelum hantar
 
         if(!idVessel){
             showAlert('error', 'Sila pilih vessel terlebih dahulu.', 'Ralat');
@@ -302,7 +260,7 @@
             return;
         }
         if(!perakuan_permohonan){
-            showAlert('error', 'Sila nyatakan persetujuan atau tidak sebelum meneruskan permohonan ini.', 'Ralat');
+            showAlert('error', 'Sila nyatakan sahkan perakuan sebelum meneruskan permohonan ini.', 'Ralat');
             return;
         }
         if(!perakuan_bersyarat && $('#jenis_peralatan').val() == 'Moden'){
@@ -407,11 +365,18 @@ function showAlert(type, message, title = "", callback = null) {
         options.cancelButtonColor = "#dc3545";
     }
     Swal.fire(options).then((result) => {
-        if (callback && result.isConfirmed) {
+        if (result.isConfirmed) {
+            if (typeof callback === 'function') {
+            // If a callback is provided, execute it (do not auto-reload)
             callback();
-        } else if (!callback && result.isConfirmed) {
-            Swal.close();
-            window.location.href = "{{ route('pptpu.form') }}";
+            } else {
+            // No callback: reload page only on success, do nothing on error
+            if (type === 'success') {
+                location.reload();
+            } else {
+                Swal.close();
+            }
+            }
         }
     });
 }      

@@ -76,6 +76,84 @@ class ModuleSeeder extends Seeder
     //     Module::seedChild('Cetakan Kad', 'Card Generation', 'generate-card', '/mppi-vessel-application-veselzonab/generate-card', 27, 'Permohonan Vesel Zon A/B (Bina Baru Dalam Negara)');
 
 
+
+// pp-ppv-04-A 
+// //  Parent
+// Module::seed('Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara','Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara','permohonan-vesel',                 '/permohonan-vesel','fas fa-ship',100,true);
+
+// // Child 1
+// Module::seedChild(
+//     'Permohonan','Application Form','permohonan','/permohonan-vesel/permohonan',     1,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
+
+// // Child 2 (fixed URL to match slug)
+// Module::seedChild(
+//     'Semakan Dokumen Permohonan','Document Review & Comments','semakan-dokumen','/permohonan-vesel/semakan-dokumen',2,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
+
+// Child 3
+Module::seedChild('Pengesahan GA','GA Verification','pengesahan-ga','/permohonan-vesel/pengesahan-ga',3,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
+
+// child 5
+Module::seedChild('Sah Pinda Tarikh Kickoff ','Confirm / Amend Date','tarikh-kickoff-pinda','/permohonan-vesel/tarikh-kickoff-pinda',5,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
+
+// child 7
+Module::seedChild('Keputusan Minit Mesyuarat Kickoff','Meeting Minutes Decision','keputusan-minit-mesyuarat','/permohonan-vesel/keputusan-minit-mesyuarat',7,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
+
+// child 8
+Module::seedChild('Semakan Minit Mesyuarat','Review & Feedback','semakan-ulasan','/permohonan-vesel/semakan-ulasan',8,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
+
+// child 9
+Module::seedChild('Pengesahan Minit Mesyuarat','Verify Meeting Minutes','pengesahan-minit-mesyuarat','/permohonan-vesel/pengesahan-minit-mesyuarat',9,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
+
+
+// child 11
+Module::seedChild('Sah Pinda Tarikh Pemeriksaan 50%','Confirm / Amend Date & Generate Letter','surat-jemputan-50','/permohonan-vesel/surat-jemputan-50',11,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
+
+// child 13
+Module::seedChild('Laporan Kemajuan Pembinaan 50%','Construction Progress Report','kemajuan-50','/permohonan-vesel/kemajuan-50',13,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
+
+// child 15
+Module::seedChild('Sah Pinda Tarikh Pemeriksaan 100%','Confirm / Amend Date & Generate Letter 100%','surat-jemputan-100','/permohonan-vesel/surat-jemputan-100',15,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
+
+// child 16
+Module::seedChild('Laporan Kemajuan Pembinaan 100%','Construction Progress Report 100%','kemajuan-100','/permohonan-vesel/kemajuan-100',16,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
+
+// child 17
+Module::seedChild('Laporan HOB','HOB Report','laporan-hob','/permohonan-vesel/laporan-hob',17,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
+
+// child 18
+Module::seedChild('Semakan','Review & Feedback FA','semakan-ulasan-fa','/permohonan-vesel/semakan-ulasan-fa',18,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
+
+// child 19
+Module::seedChild('Semakan dan Sokongan','Review & Feedback KCSPT','semakan-ulasan-kcspt','/permohonan-vesel/semakan-ulasan-kcspt',19,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
+
+// child 23
+Module::seedChild('Keputusan','Review & Feedback PKSPT','semakan-ulasan-pkspt','/permohonan-vesel/semakan-ulasan-pkspt',23,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
+
+// child 25
+Module::seedChild('Semakan Borang Aktiviti','Activity Review','semakan-aktiviti','/permohonan-vesel/semakan-aktiviti',25,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
+
+// child 27
+Module::seedChild('Sah Pinda Tarikh Laporan LPI','Inspection Attendance Date','tarikh-hadir-pemeriksaan','/permohonan-vesel/tarikh-hadir-pemeriksaan',27,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
+
+// child 28
+Module::seedChild('Laporan LPI','LPI Report','laporan-lpi','/permohonan-vesel/laporan-lpi',28,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
+
+// child 29
+Module::seedChild('Semakan Laporan LPI','Final Review & Feedback KPP','semakan-ulasan-kpp','/permohonan-vesel/semakan-ulasan-kpp',29,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
+
+// child 31
+Module::seedChild('Serah Lesen & Geran Lama','SSD License & Grant Number','no-ssd-geran','/permohonan-vesel/no-ssd-geran',31,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
+
+// child 32
+Module::seedChild('Resit Pembayaran','Payment Receipt & Tinplate Installation','resit-pemasangan-tinplate','/permohonan-vesel/resit-pemasangan-tinplate',32,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
+
+// child 33
+Module::seedChild('Semakan Resit Pembayaran','Review and Verification','semakan-pengesahan','/permohonan-vesel/semakan-pengesahan',33,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
+
+// child 34
+Module::seedChild('Cetakan Lesen & Geran','Physical License & Grant','lesen-geran-fizikal','/permohonan-vesel/lesen-geran-fizikal',34,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
+
+
     // DB_Tools
     //  Module::seed('Pangkalan Data Elesen 2.0','Utiliti pangkalan data: senarai jadual & eksport','db-elesen2','/DB','fa fa-database',9999,true);
     //  Module::seedChild('DB Tools', 'Senarai jadual + muat turun (CSV/JSON/SQL & seluruh DB)','db-tools','/DB',1,'Pangkalan Data Elesen 2.0');

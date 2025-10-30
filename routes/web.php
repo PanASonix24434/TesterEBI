@@ -26,6 +26,7 @@ use App\Http\Controllers\Kdp\KdpController;
 use App\Http\Controllers\Kdp\SampleAreaController;
 use App\Http\Controllers\Kdp\LicenseController;
 use App\Http\Controllers\Kdp\CulturedShellsController;
+use App\Http\Controllers\PptpuController;
 
 use App\Http\Controllers\Landing\TicketController as LandingTicketController;
 use App\Models\Application;
@@ -115,6 +116,9 @@ Route::prefix('complaint')->name('complaint.')->group(function () {
 Route::get('/sendMailTest/', 'MailController@sendMailTest')->name('sendMailTest');
 
 require __DIR__ . '/auth.php';
+
+//muhaimin ppv 04 a
+require __DIR__ . '/ppv04a.php';
 
 Route::post('/getIcno', 'UserController@getIcno')->name('getIcno');
 
@@ -3572,34 +3576,53 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
     });
     //azim
  
-    // Azrul------------------------------------------------------------------------------------------------------------
-    //Modul PPTPU
+    //Modul PPTPU - AZRUL
     Route::prefix('pptpu')->name('pptpu.')->controller("PptpuController")->group(function () {
         Route::get('/borang', 'pptpu')->name('form');
         Route::match(['get', 'post'], '/senarai', 'pptpu_list')->name('list');
         Route::get('/edit/{id}', 'pptpu_edit')->name('edit');
-        Route::get('/get-vessel-tool', 'getVesselTools')->name('getVesselTools');
         // Route::get('/get-vessel-tool/{id}', 'getVesselTools')->name('getVesselTools');
-         Route::get('/get-application-list', 'getApplicationList')->name('getApplicationList');
+        Route::get('/get-vessel-tool', 'getVesselTools')->name('getVesselTools');
+        Route::get('/get-application-list', 'getApplicationList')->name('getApplicationList');
         Route::post('/saveform', 'store')->name('saveform');
         Route::post('/deleteform', 'destroy')->name('deleteform');
         Route::post('/updateformpptpu', 'update')->name('updateformpptpu');
         Route::get('/surat-keputusan/{id}', 'suratKeputusan')->name('suratKeputusan');
-        Route::post('/rayuan', 'rayuan_submit')->name('rayuan');
+        // Route::post('/rayuan', 'rayuan_submit')->name('rayuan');
+        Route::get('/atf-cetak', 'atf')->name('atf');
+        Route::get('/atf', 'senaraiKelulusanAtf')->name('senaraiKelulusanAtf');
+        Route::get('/perakuan-atf/{id}/{uuid}', 'perakuanAtf')->name('perakuanAtf');
+        Route::post('/perakuan-atf-submit', 'perakuanAtfTerima')->name('perakuanAtfTerima');
+        Route::get('/rayuan-permohonan/{id}', 'rayuanForm')->name('rayuanForm');
+        Route::post('/rayuan-submit', 'rayuan_submit')->name('rayuanSubmit');
+
+        //sample
+        Route::get('/sample-form', 'form_sample')->name('form_sample');
 
         //pegawai semakan
         Route::get('/senarai_semak_permohonan', 'fadList')->name('fad_list');
         Route::get('/serahan_ssd_lama', 'ssdLama')->name('ssd_lama');
         Route::post('/semakan/submit', 'review_submit')->name('reviewSubmit');
         Route::get('/semakan/{id}/{user_id}', 'pptpu_review')->name('review');
+        Route::get('/semakan_atf/{id}/{user_id}', 'atf_review')->name('atf_review');
         Route::get('/semakan_serahan_ssd_lama/{id}/{user_id}', 'ssd_review')->name('ssdReview');
         Route::match(['get', 'post'], '/tambah_butiran_pembayaran/{id}/{user_id}', 'tambahButiranPembayaran')->name('tambahButiranPembayaran');
+        Route::match(['get', 'post'], '/tambah_butiran_pembayaran_atf/{id}/{user_id}', 'tambahButiranPembayaranAtf')->name('tambahButiranPembayaranAtf');
         Route::get('/pembayaran_pptpu', 'pembayaranList')->name('pembayaran_list');
         Route::post('/pembayaran/tambah', 'pembayaran_submit')->name('pembayaranSubmit');
+        Route::post('/pembayaran/tambah-atf', 'pembayaran_submit_atf')->name('pembayaran_submit_atf');
         Route::post('/serahan_ssd_lama', 'serahSsdLama')->name('serahSsdLama');
         Route::post('/kemaskini_ssd_baru', 'ssdBaru')->name('ssdBaru');
         Route::get('/cetak_ssd/{id}', 'cetakKad')->name('cetak_ssd');
         Route::post('/carian_permohonan_pin', 'checkPinApp')->name('checkPinApp');
+        Route::get('/senarai-kelulusan-atf', 'senaraiAtf')->name('senaraiAtf');
+        Route::get('/kelulusan-atf', 'cetakAtf')->name('cetakAtf');
+        Route::get('/sijil-atf', 'sijilAtf')->name('sijilAtf');
+        Route::post('/upload-sijil-atf', 'uploadSijilAtf')->name('uploadSijilAtf');
+        Route::get('/pembayaran-atf', 'bayarAtf')->name('bayarAtf');
+        Route::post('/update-atf-received', 'updateAtfReceived')->name('updateAtfReceived');
+    });
+
     // Azrul------------------------------------------------------------------------------------------------------------
 
 
@@ -3997,7 +4020,6 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
                 Route::post('/terminal', [DBController::class, 'runTerminal'])->name('terminal.run');
             });
 
-});
 
 // Route::group(['prefix' => 'Mydid', 'as' => 'Mydid.'], function () {
 

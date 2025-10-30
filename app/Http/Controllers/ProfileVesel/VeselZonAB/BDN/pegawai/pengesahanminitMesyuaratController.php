@@ -1,0 +1,204 @@
+<?php
+
+namespace App\Http\Controllers\VeselZonAB\BDN\pegawai;
+
+use App\Http\Controllers\Controller;
+use App\Models\VeselZonAB\ZonABVesselApplication;
+use App\Models\VeselZonAB\ZonABVesselLog;
+use App\Models\VeselZonAB\ZonABVesselKickoff;
+use App\Models\VeselZonAB\ZonABVesselMinuteMeeting;
+use App\Models\VeselZonAB\ZonABVesselMinuteDiscussion;
+use App\Models\VeselZonAB\ZonABVesselMinuteMessage;
+use App\Models\VeselZonAB\MppiVesselMinuteOtherMatters;
+use App\Models\VeselZonAB\MppiVesselMinutePostponement;
+use App\Models\MppiVesselMeetingInvitation;
+use App\Mail\JanaSuratKickoffMeeting;
+use App\Models\Vessel;
+use App\Models\User;
+use App\Models\CodeMaster;
+use App\Models\ProfileUsers;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Http\Request;
+use Carbon\Carbon;
+
+class pengesahanminitMesyuaratController extends Controller
+{
+
+    public function index()
+    {
+        // 1. Get the ID for the 'VeselZonAB-TT' application type from CodeMaster
+        $mppiTtCodeId = CodeMaster::where('code', 'VeselZonAB-BDN')->value('id');
+
+        // Handle case where 'VeselZonAB-TT' code might not exist (important for robustness)
+        if (is_null($mppiTtCodeId)) {
+            Log::error("Code 'VeselZonAB-TT' not found in CodeMaster table. Cannot filter applications.");
+            // Return an empty paginated collection to prevent errors on the view
+            return ZonABVesselApplication::whereRaw('0 = 1')->paginate(10); // Return empty paginator
+        }
+
+        // 2. Build the main query, chaining all filters and eager loads
+        // before calling paginate()
+        $reviews = ZonABVesselApplication::with(['user', 'vessel', 'applicationStatus']) // Include 'vessel' and 'applicationStatus' if used in the view
+            ->where('application_type_id', $mppiTtCodeId)
+            ->where('sequence_no', '107')
+            ->orderBy('created_at', 'desc')
+            ->paginate(10); // THIS IS THE ONLY PLACE YOU CALL A TERMINAL METHOD (get() or paginate())
+
+        return view('app.VeselZonAB.BDN.pegawai.7_sahminutemeeting.index1', compact('reviews'));
+    }
+
+    public function create($id)
+    {
+        $application = ZonABVesselApplication::findOrFail($id);
+
+        // Get the meeting data from meetings table (not mppi_vessel_minute_meeting)
+        $meeting = \App\Models\VeselZonAB\ZonABVesselMeeting::where('application_id', $id)->first();
+        
+        // Get fixed attendees from meeting_attendees table
+        $invitations = collect();
+        if ($meeting) {
+            $invitations = \App\Models\VeselZonAB\ZonABVesselMeetingAttendee::where('meeting_id', $meeting->id)
+                ->where('type', 'fixed')
+                ->orderBy('display_order')
+                ->get();
+        }
+
+        // Get extra attendees from meeting_attendees table
+        $extraAttendees = collect();
+        if ($meeting) {
+            $extraAttendees = \App\Models\VeselZonAB\ZonABVesselMeetingAttendee::where('meeting_id', $meeting->id)
+                ->where('type', 'extra')
+                ->orderBy('display_order')
+                ->get();
+        }
+
+        // Get meeting contents from meeting_contents table
+        $contents = collect();
+        if ($meeting) {
+            $contents = \App\Models\VeselZonAB\ZonABVesselMeetingContent::where('meeting_id', $meeting->id)->get();
+        }
+
+        $log = ZonABVesselLog::where('application_id', $id)
+            ->where('application_status_id', $application->application_status_id)
+            ->where('is_active', 0)
+            ->orderBy('created_at', 'desc')
+            ->first();
+
+        return view('app.VeselZonAB.BDN.pegawai.7_sahminutemeeting.create1', compact(
+            'application', 
+            'meeting', 
+            'invitations', 
+            'extraAttendees', 
+            'contents', 
+            'log'
+        ));
+    }
+
+    public function save(Request $request, $id)
+    {
+        $application = ZonABVesselApplication::findOrFail($request->id);
+
+        $validated = $request->validate([
+            'review_status' => 'required|in:1,0,-1',
+            'ulasan' => 'nullable|string|max:255',
+        ]);
+
+        $existingDraft = ZonABVesselLog::where([
+            'application_id' => $application->id,
+            'created_by' => Auth::user()->id,
+            'is_active' => 0,
+        ])->latest('created_at')->first();
+
+        if ($existingDraft) {
+            $existingDraft->update([
+                'application_status_id' => $application->application_status_id,
+                'confirmation_flag' => $validated['review_status'],
+                'remarks' => $validated['ulasan'],
+                'created_at' => now(),
+            ]);
+        } else {
+            ZonABVesselLog::create([
+                'application_id' => $application->id,
+                'created_by' => Auth::user()->id,
+                'is_active' => 0, // Draft
+                'application_status_id' => $application->application_status_id,
+                'confirmation_flag' => $validated['review_status'],
+                'sequence_no' => '106',
+                'remarks' => $validated['ulasan'],
+                'created_at' => now(),
+            ]);
+        }
+
+        return redirect()->route('mppi-vessel-application-veselzonab.kickoff-minute-decision.index')->with('success', 'Draf berjaya disimpan!');
+    }
+
+    public function submit(Request $request)
+    {
+        $application = ZonABVesselApplication::findOrFail($request->id);
+
+        $validated = $request->validate([
+            'review_status' => 'required|in:1,0,-1',
+            'ulasan' => 'nullable|string|max:255',
+        ]);
+
+        // Create/update log entry
+        $existingDraft = ZonABVesselLog::where([
+            'application_id' => $application->id,
+            'created_by' => Auth::user()->id,
+            'is_active' => 0,
+        ])->latest('created_at')->first();
+
+        if ($existingDraft) {
+            $existingDraft->update([
+                'application_status_id' => $application->application_status_id,
+                'confirmation_flag' => $validated['review_status'],
+                'remarks' => $validated['ulasan'],
+                'created_at' => now(),
+            ]);
+        } else {
+            ZonABVesselLog::create([
+                'application_id' => $application->id,
+                'created_by' => Auth::user()->id,
+                'is_active' => 1, // Draft
+                'application_status_id' => $application->application_status_id,
+                'confirmation_flag' => $validated['review_status'],
+                'sequence_no' => '106',
+                'remarks' => $validated['ulasan'],
+                'created_at' => now(),
+            ]);
+        }
+
+        if ($validated['review_status'] == 1) {
+            // Sah
+            $application->update([
+                'application_status_id' => CodeMaster::where('code', '108')->where('type', 'VeselZonAB-BDN')->first()->id,
+                'sequence_no' => '108',
+                'status' => 'Minit Disahkan',
+                'updated_at' => now(),
+            ]);
+        } elseif ($validated['review_status'] == -1) {
+            // Tidak Sah
+            $application->update([
+                'application_status_id' => CodeMaster::where('code', '100')->where('type', 'VeselZonAB-BDN')->first()->id,
+                'sequence_no' => '100',
+                'status' => 'Tidak Sah',
+                'updated_at' => now(),
+            ]);
+        } elseif ($validated['review_status'] == 0) {
+            // Tidak Lengkap
+            $application->update([
+                'application_status_id' => CodeMaster::where('code', '106')->where('type', 'VeselZonAB-BDN')->first()->id,
+                'sequence_no' => '106',
+                'status' => 'Minit Tidak Disahkan',
+                'updated_at' => now(),
+            ]);
+        }
+
+        
+
+        return redirect()->route('mppi-vessel-application-veselzonab.kickoff-minute-decision.index')->with('success', 'Semakan berjaya disimpan!');
+    }
+}

@@ -69,6 +69,7 @@
                                 <th>Bil.</th>
                                 <th>No. Rujukan Permohonan</th>
                                 <th>No. Vesel</th>
+                                <th>Zon Vesel</th>
                                 <th>Nama Permohonan</th>
                                 <th>Tarikh Permohonan</th>
                                 <th>Status</th>
@@ -81,11 +82,12 @@
                                 <td>{{ $reviews->firstItem() + $index }}</td>
                                 <td>{{ $review->ref_no ?? 'N/A' }}</td>
                                 <td>{{ $review->vessel->no_pendaftaran ?? 'N/A' }}</td>
+                                <td>{{ $review->vessel->zon ?? 'N/A' }}</td>
                                 <td>Permohonan Pendaftaran Vesel Zon A/B (Bina Baru dalam Negara)</td>
                                 <td>{{ $review->created_at->format('d-m-Y') }}</td>
                                 <td>
                                     @if($review->sequence_no == '120')
-                                        <span class="btn btn-warning" style="pointer-events: none; cursor: default;">Sahkan Tarikh Pemeriksaan</span>
+                                        <span class="btn col-md bg-warning" style="pointer-events: none; cursor: default;">Sahkan Tarikh Pemeriksaan</span>
                                     @else
                                         <span class="badge badge-secondary">-</span>
                                     @endif

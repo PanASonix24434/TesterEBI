@@ -94,7 +94,7 @@
                                 <td>{{ $reviews->firstItem() + $index }}</td>
                                 <td>{{ $review->ref_no ?? 'N/A' }}</td>
                                 <td>{{ $review->vessel->no_pendaftaran ?? 'N/A' }}</td>
-                                <td>A/B</td>
+                                <td>{{ $review->vessel->zon ?? 'N/A' }}</td>
                                 <td>Permohonan Pendaftaran Vesel Zon A/B (Bina Baru dalam Negara)</td>
                                 <td>{{ $review->created_at->format('d-m-Y') }}</td>
                                 <td>

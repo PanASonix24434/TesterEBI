@@ -2,34 +2,39 @@
 
 @push('styles')
 <style>
-.applicant-info-item {
-    margin-bottom: 15px;
-}
-.info-label {
-    font-weight: 600;
-    color: #495057;
-    margin-bottom: 5px;
-}
-.info-value {
-    color: #212529;
-    margin-bottom: 0;
-}
-.nav-tabs .nav-link.disabled {
-    color: #6c757d;
-    pointer-events: none;
-    cursor: default;
-    background-color: transparent;
-    border-color: transparent;
-}
-.form-control-static {
-    padding: 0.375rem 0.75rem;
-    background-color: #f8f9fa;
-    border: 1px solid #dee2e6;
-    border-radius: 0.375rem;
-    min-height: 38px;
-    display: flex;
-    align-items: center;
-}
+    .applicant-info-item {
+        margin-bottom: 15px;
+    }
+
+    .info-label {
+        font-weight: 600;
+        color: #495057;
+        margin-bottom: 5px;
+    }
+
+    .info-value {
+        color: #212529;
+        margin-bottom: 0;
+    }
+
+    .nav-tabs .nav-link.disabled {
+        color: #6c757d;
+        pointer-events: none;
+        cursor: default;
+        background-color: transparent;
+        border-color: transparent;
+    }
+
+    .form-control-static {
+        padding: 0.375rem 0.75rem;
+        background-color: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 0.375rem;
+        min-height: 38px;
+        display: flex;
+        align-items: center;
+    }
+
 </style>
 @endpush
 
@@ -69,9 +74,7 @@
                         <div class="col-md-6 applicant-info-item">
                             <p class="info-label">No Perolehan Ganti Kulit:</p>
                             <p class="info-value">
-                                <b class="approval-no-link" style="cursor: pointer; color: #007bff; text-decoration: underline;" 
-                                   data-bs-toggle="modal" data-bs-target="#approvalModal" 
-                                   data-document-url="{{ isset($application->general_arrangement_path) && $application->general_arrangement_path ? Storage::url($application->general_arrangement_path) : '' }}">
+                                <b class="approval-no-link" style="cursor: pointer; color: #007bff; text-decoration: underline;" data-bs-toggle="modal" data-bs-target="#approvalModal" data-document-url="{{ isset($application->general_arrangement_path) && $application->general_arrangement_path ? Storage::url($application->general_arrangement_path) : '' }}">
                                     {{ $application->approval_no ?? '-' }}
                                 </b>
                             </p>
@@ -114,10 +117,10 @@
                                             <td class="fw-bold" style="width: 350px;">Dokumen Pelan Lakaran Vesel</td>
                                             <td>
                                                 @if(isset($application->general_arrangement_path) && $application->general_arrangement_path)
-                                                    @php $ext = pathinfo($application->general_arrangement_path, PATHINFO_EXTENSION); @endphp
-                                                    <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#filePreviewModal" data-url="{{ Storage::url($application->general_arrangement_path) }}" data-ext="{{ $ext }}">Lihat Dokumen</button>
+                                                @php $ext = pathinfo($application->general_arrangement_path, PATHINFO_EXTENSION); @endphp
+                                                <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#filePreviewModal" data-url="{{ Storage::url($application->general_arrangement_path) }}" data-ext="{{ $ext }}">Lihat Dokumen</button>
                                                 @else
-                                                    <input class="form-control" value="Tiada fail" readonly>
+                                                <input class="form-control" value="Tiada fail" readonly>
                                                 @endif
                                             </td>
                                         </tr>
@@ -125,10 +128,10 @@
                                             <td class="fw-bold">Dokumen Surat Tempahan Limbungan</td>
                                             <td>
                                                 @if(isset($application->appointment_shipyard_letter_path) && $application->appointment_shipyard_letter_path)
-                                                    @php $ext = pathinfo($application->appointment_shipyard_letter_path, PATHINFO_EXTENSION); @endphp
-                                                    <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#filePreviewModal" data-url="{{ Storage::url($application->appointment_shipyard_letter_path) }}" data-ext="{{ $ext }}">Lihat Dokumen</button>
+                                                @php $ext = pathinfo($application->appointment_shipyard_letter_path, PATHINFO_EXTENSION); @endphp
+                                                <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#filePreviewModal" data-url="{{ Storage::url($application->appointment_shipyard_letter_path) }}" data-ext="{{ $ext }}">Lihat Dokumen</button>
                                                 @else
-                                                    <input class="form-control" value="Tiada fail" readonly>
+                                                <input class="form-control" value="Tiada fail" readonly>
                                                 @endif
                                             </td>
                                         </tr>
@@ -144,7 +147,7 @@
                                 </table>
                             </div>
                             <div class="d-flex justify-content-end mt-4">
-                                <button type="button" class="btn btn-primary" data-nav-to="laporan-akhir">Seterusnya <i class="fas fa-arrow-right"></i></button>
+                                <button type="button" class="btn btn-dark" data-nav-to="laporan-akhir">Seterusnya <i class="fa fa-arrow-right"></i></button>
                             </div>
                         </div>
 
@@ -331,10 +334,10 @@
                             @else
                             <div class="alert alert-info">Tiada laporan pembinaan vesel ditemui.</div>
                             @endif
-                            
+
                             <div class="d-flex justify-content-end gap-2 mt-4">
-                                <button type="button" class="btn btn-secondary" data-nav-to="maklumat-permohonan"><i class="fas fa-arrow-left"></i> Kembali</button>
-                                <button type="button" class="btn btn-primary" data-nav-to="laporan-lpi">Seterusnya <i class="fas fa-arrow-right"></i></button>
+                                <button type="button" class="btn btn-dark" data-nav-to="maklumat-permohonan"><i class="fa fa-arrow-left"></i> Kembali</button>
+                                <button type="button" class="btn btn-dark" data-nav-to="laporan-lpi">Seterusnya <i class="fa fa-arrow-right"></i></button>
                             </div>
                         </div>
 
@@ -355,7 +358,7 @@
                                                     <td>
                                                         <input class="form-control" value="{{ $lpi->width_marker_nail ? 'Ada' : 'Tiada' }}" readonly>
                                                         @if($lpi->width_marker_nail_comment)
-                                                            <small class="text-muted">{{ $lpi->width_marker_nail_comment }}</small>
+                                                        <small class="text-muted">{{ $lpi->width_marker_nail_comment }}</small>
                                                         @endif
                                                     </td>
                                                 </tr>
@@ -376,7 +379,7 @@
                                                     <td>
                                                         <input class="form-control" value="{{ $lpi->pilot_house_has_zone_code ? 'Ada' : 'Tiada' }}" readonly>
                                                         @if($lpi->pilot_house_alphabet)
-                                                            <small class="text-muted">Huruf: {{ $lpi->pilot_house_alphabet }}</small>
+                                                        <small class="text-muted">Huruf: {{ $lpi->pilot_house_alphabet }}</small>
                                                         @endif
                                                     </td>
                                                 </tr>
@@ -385,7 +388,7 @@
                                                     <td>
                                                         <input class="form-control" value="{{ $lpi->iron_hammer_marker ? 'Ada' : 'Tiada' }}" readonly>
                                                         @if($lpi->iron_hammer_alphabet)
-                                                            <small class="text-muted">Huruf: {{ $lpi->iron_hammer_alphabet }}</small>
+                                                        <small class="text-muted">Huruf: {{ $lpi->iron_hammer_alphabet }}</small>
                                                         @endif
                                                     </td>
                                                 </tr>
@@ -632,154 +635,229 @@
                             @else
                             <div class="alert alert-info">Tiada laporan LPI ditemui.</div>
                             @endif
-                            
+
                             <div class="d-flex justify-content-end gap-2 mt-4">
-                                <button type="button" class="btn btn-secondary" data-nav-to="laporan-akhir"><i class="fas fa-arrow-left"></i> Kembali</button>
-                                <button type="button" class="btn btn-primary" data-nav-to="status-permohonan">Seterusnya <i class="fas fa-arrow-right"></i></button>
+                                <button type="button" class="btn btn-dark" data-nav-to="laporan-akhir"><i class="fa fa-arrow-left"></i> Kembali</button>
+                                <button type="button" class="btn btn-dark" data-nav-to="status-permohonan">Seterusnya <i class="fa fa-arrow-right"></i></button>
                             </div>
                         </div>
 
                         <!-- Status Permohonan Tab -->
                         <div class="tab-pane fade" id="status-permohonan" role="tabpanel">
                             <div class="card card-body shadow-sm bg-light">
-                            <h5>Status Permohonan</h5>
+                                <h5>Status Permohonan</h5>
                                 @if(isset($logs) && $logs->count())
-                                    @foreach($logs as $logEntry)
-                                        <div class="mb-4">
-                                            <table class="table table-bordered">
-                                                <tr>
-                                                    <th colspan="2" class="bg-light">
-                                                        {{ $logEntry->applicationStatus->name ?? '-' }}
-                                                        <span class="float-end text-muted" style="font-weight:normal;">
-                                                            {{ $logEntry->created_at ? $logEntry->created_at->format('d/m/Y H:i') : '' }}
-                                                        </span>
-                                                    </th>
-                                                </tr>
-                                                <tr>
-                                                    <td style="width: 20%;"><strong>Status:</strong></td>
-                                                    <td>
-                                                        @php
-                                                            $status = null;
-                                                            $label = null;
-                                                            $value = null;
-                                                            if (!is_null($logEntry->review_flag)) {
-                                                                $status = $logEntry->review_flag;
-                                                                $label = 'Semakan';
-                                                                $value = $status == 1 ? 'Lengkap' : 'Tidak Lengkap';
-                                                            } elseif (!is_null($logEntry->confirmation_flag)) {
-                                                                $status = $logEntry->confirmation_flag;
-                                                                $label = 'Pengesahan';
-                                                                $value = $status == 1 ? 'Sah' : 'Tidak Sah';
-                                                            } elseif (!is_null($logEntry->support_flag)) {
-                                                                $status = $logEntry->support_flag;
-                                                                $label = 'Sokongan';
-                                                                $value = $status == 1 ? 'Sokong' : 'Tidak Sokong';
-                                                            } elseif (!is_null($logEntry->decision_flag)) {
-                                                                $status = $logEntry->decision_flag;
-                                                                $label = 'Keputusan';
-                                                                $value = $status == 1 ? 'Sah' : 'Tidak Sah';
-                                                            } elseif (!is_null($logEntry->payment_flag)) {
-                                                                $status = $logEntry->payment_flag;
-                                                                $label = 'Bayaran';
-                                                                $value = $status == 1 ? 'Lengkap' : 'Tidak Lengkap';
-                                                            }
-                                                        @endphp
-                                                        @if($label)
-                                                            <span class="badge {{ $status == 1 ? 'bg-success' : 'bg-danger' }}">
-                                                                {{ $label }}: {{ $value }}
-                                                            </span>
-                                                        @else
-                                                            <span class="badge bg-secondary">-</span>
-                                                        @endif
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td><strong>Ulasan:</strong></td>
-                                                    <td>
-                                                        <div class="border rounded p-2 bg-light">{{ $logEntry->remarks ?? '-' }}</div>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td><strong>Nama Pegawai:</strong></td>
-                                                    <td>{{ $logEntry->creator->name ?? '-' }}</td>
-                                                </tr>
-                                            </table>
-                                        </div>
-                                    @endforeach
+                                @foreach($logs as $logEntry)
+                                <div class="mb-4">
+                                    <table class="table table-bordered">
+                                        <tr>
+                                            <th colspan="2" class="bg-light">
+                                                {{ $logEntry->applicationStatus->name ?? '-' }}
+                                                <span class="float-end text-muted" style="font-weight:normal;">
+                                                    {{ $logEntry->created_at ? $logEntry->created_at->format('d/m/Y H:i') : '' }}
+                                                </span>
+                                            </th>
+                                        </tr>
+                                        <tr>
+                                            <td style="width: 20%;"><strong>Status:</strong></td>
+                                            <td>
+                                                @php
+                                                $status = null;
+                                                $label = null;
+                                                $value = null;
+                                                if (!is_null($logEntry->review_flag)) {
+                                                $status = $logEntry->review_flag;
+                                                $label = 'Semakan';
+                                                $value = $status == 1 ? 'Lengkap' : 'Tidak Lengkap';
+                                                } elseif (!is_null($logEntry->confirmation_flag)) {
+                                                $status = $logEntry->confirmation_flag;
+                                                $label = 'Pengesahan';
+                                                $value = $status == 1 ? 'Sah' : 'Tidak Sah';
+                                                } elseif (!is_null($logEntry->support_flag)) {
+                                                $status = $logEntry->support_flag;
+                                                $label = 'Sokongan';
+                                                $value = $status == 1 ? 'Sokong' : 'Tidak Sokong';
+                                                } elseif (!is_null($logEntry->decision_flag)) {
+                                                $status = $logEntry->decision_flag;
+                                                $label = 'Keputusan';
+                                                $value = $status == 1 ? 'Sah' : 'Tidak Sah';
+                                                } elseif (!is_null($logEntry->payment_flag)) {
+                                                $status = $logEntry->payment_flag;
+                                                $label = 'Bayaran';
+                                                $value = $status == 1 ? 'Lengkap' : 'Tidak Lengkap';
+                                                }
+                                                @endphp
+                                                @if($label)
+                                                <span class="badge {{ $status == 1 ? 'bg-success' : 'bg-danger' }}">
+                                                    {{ $label }}: {{ $value }}
+                                                </span>
+                                                @else
+                                                <span class="badge bg-secondary">-</span>
+                                                @endif
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Ulasan:</strong></td>
+                                            <td>
+                                                <div class="border rounded p-2 bg-light">{{ $logEntry->remarks ?? '-' }}</div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Nama Pegawai:</strong></td>
+                                            <td>{{ $logEntry->creator->name ?? '-' }}</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                @endforeach
                                 @else
-                                    <div class="alert alert-info">Tiada log permohonan ditemui.</div>
+                                <div class="alert alert-info">Tiada log permohonan ditemui.</div>
                                 @endif
                             </div>
-                            
+
                             <div class="d-flex justify-content-end gap-2 mt-4">
-                                <button type="button" class="btn btn-secondary" data-nav-to="laporan-lpi"><i class="fas fa-arrow-left"></i> Kembali</button>
-                                <button type="button" class="btn btn-primary" data-nav-to="tindakan">Seterusnya <i class="fas fa-arrow-right"></i></button>
+                                <button type="button" class="btn btn-dark" data-nav-to="laporan-lpi"><i class="fa fa-arrow-left"></i> Kembali</button>
+                                <button type="button" class="btn btn-dark" data-nav-to="tindakan">Seterusnya <i class="fa fa-arrow-right"></i></button>
                             </div>
                         </div>
 
                         <!-- Tindakan Tab -->
                         <div class="tab-pane fade" id="tindakan" role="tabpanel">
-                            <h5 class="text-primary">Semakan Bayaran</h5>
-                            <hr class="border-primary">
-                            <form method="POST" action="{{ route('mppi-vessel-application-veselzonab.payment-confirm.submit', $application->id) }}">
+
+                            <form method="POST" action="{{ route('mppi-vessel-application-veselzonab.payment-confirm.submit', $application->id) }}" id="paymentConfirmationForm">
                                 @csrf
-                                <table class="table table-bordered mb-4">
-                                    <thead class="table-light">
-                                        <tr>
-                                            <th>Item Bayaran</th>
-                                            <th>Amaun (RM)</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @if($paymentInfo && $paymentInfo->count() > 0)
-                                            @foreach($paymentInfo as $item)
+
+                                <h5 class="fw-bold mb-0">Tindakan: Pengesahan Resit Pembayaran</h5>
+                                <small class="text-muted">Semakan & Pengesahan Resit Pembayaran</small>
+                                <hr>
+
+                                <!-- BUTIRAN RESIT (READONLY) -->
+                                <h5 class="fw-bold mb-1">Butiran Resit</h5>
+                                <div class="mb-3 rounded border p-2">
+                                    <table class="table-borderless mb-0 table">
+                                        <tbody>
                                             <tr>
-                                                <td>{{ $item->items }}</td>
-                                                <td>{{ number_format($item->amount, 2) }}</td>
+                                                <td class="col-md-4 table-primary">No. Resit</td>
+                                                <td>{{ $payment->receipt_no ?? '-' }}</td>
                                             </tr>
-                                            @endforeach
-                                        @else
                                             <tr>
-                                                <td colspan="2" class="text-center">Tiada maklumat bayaran.</td>
+                                                <td class="table-primary">Tarikh Resit</td>
+                                                <td>{{ $payment->receipt_date ? \Carbon\Carbon::parse($payment->receipt_date)->format('d-m-Y') : '-' }}</td>
                                             </tr>
-                                        @endif
-                                    </tbody>
-                                </table>
+                                            <tr>
+                                                <td class="table-primary">Lampiran Resit</td>
+                                                <td>
+                                                    @if(isset($payment->attachment_path) && $payment->attachment_path)
+                                                    @php $ext = pathinfo($payment->attachment_path, PATHINFO_EXTENSION); @endphp
+                                                    <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#filePreviewModal" data-url="{{ Storage::url($payment->attachment_path) }}" data-ext="{{ $ext }}">
+                                                        <i class="fa fa-file"></i> Lihat
+                                                    </button>
+                                                    @else
+                                                    <span class="text-muted">Tiada fail</span>
+                                                    @endif
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="table-primary">Jumlah (RM)</td>
+                                                <td>RM {{ $payment->total_amount ? number_format($payment->total_amount, 2) : '0.00' }}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
 
-                                <div class="row mb-4">
-                                    <div class="col-md-6">
-                                        <label class="form-label fw-bold">Nama Penerima Bayaran:</label>
-                                        <p class="form-control-static">{{ $payment && $payment->creator ? $payment->creator->name : 'N/A' }}</p>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label class="form-label fw-bold">Nombor Resit:</label>
-                                        <p class="form-control-static">{{ $payment ? $payment->resit_no : 'N/A' }}</p>
+                                <!-- SENARAI ITEM (READONLY) -->
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <h5 class="fw-bold mb-1">Senarai Item</h5>
+                                </div>
+                                <div class="mb-3 rounded border p-2">
+                                    <div class="table-responsive">
+                                        <table class="table-borderless mb-0 table align-middle">
+                                            <thead class="table-primary">
+                                                <tr>
+                                                    <th style="width:60px;">Bil.</th>
+                                                    <th>Item / Perihal</th>
+                                                    <th style="width:200px;">Amaun (RM)</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @if(isset($paymentInfo) && $paymentInfo->count() > 0)
+                                                @foreach($paymentInfo as $index => $paymentItem)
+                                                <tr>
+                                                    <td class="text-center">{{ $index + 1 }}</td>
+                                                    <td>{{ $paymentItem->item ?? '-' }}</td>
+                                                    <td>RM {{ $paymentItem->amount ? number_format($paymentItem->amount, 2) : '0.00' }}</td>
+                                                </tr>
+                                                @endforeach
+                                                @else
+                                                <tr>
+                                                    <td class="text-center">1</td>
+                                                    <td>{{ $application->applicationType->name_ms ?? '-' }}</td>
+                                                    <td>RM {{ $application->applicationType->fee ? number_format($application->applicationType->fee, 2) : '0.00' }}</td>
+                                                </tr>
+                                                @endif
+                                            </tbody>
+                                            <tfoot class="table-light">
+                                                <tr>
+                                                    <td colspan="2" class="text-end fw-bold">Jumlah Keseluruhan:</td>
+                                                    <td class="fw-bold">RM {{ $payment->total_amount ? number_format($payment->total_amount, 2) : '0.00' }}</td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
                                     </div>
                                 </div>
 
-                                <div class="mb-4">
-                                    <label class="form-label fw-bold">Semakan <span class="text-danger">*</span></label>
-                                    <div>
-                                        <div class="form-check form-check-inline">
-                                            <input class="form-check-input" type="radio" name="review_status" id="lengkap" value="1" required>
-                                            <label class="form-check-label" for="lengkap">Lengkap</label>
+                                <hr class="mb-3">
+
+                                <!-- SEMAKAN -->
+                                <div class="mb-3 pl-0">
+                                    <label class="fw-bold mb-0">Semakan <span class="text-danger">*</span></label><br>
+                                    <small class="text-muted">Sila pilih semakan untuk permohonan ini</small>
+                                </div>
+                                <div class="d-flex mb-4 gap-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="review_status" id="semakanLengkap_sokongan" value="1" required>
+                                        <label class="form-check-label" for="semakanLengkap_sokongan">Lengkap</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="review_status" id="semakanTidakLengkap_sokongan" value="0">
+                                        <label class="form-check-label" for="semakanTidakLengkap_sokongan">Tidak Lengkap</label>
+                                    </div>
+                                </div>
+
+                                <!-- PENGESAHAN BAYARAN (conditional) -->
+                                <div id="pengesahanSection" style="display:none;">
+                                    <div class="mb-3 pl-0">
+                                        <label class="fw-bold mb-0">Pengesahan Bayaran <span class="text-danger">*</span></label><br>
+                                        <small class="text-muted">Sila pilih status pengesahan bayaran</small>
+                                    </div>
+                                    <div class="d-flex mb-4 gap-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="payment_confirmation" id="sah" value="1">
+                                            <label class="form-check-label" for="sah">Sah</label>
                                         </div>
-                                        <div class="form-check form-check-inline">
-                                            <input class="form-check-input" type="radio" name="review_status" id="tidak-lengkap" value="0">
-                                            <label class="form-check-label" for="tidak-lengkap">Tidak Lengkap</label>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="payment_confirmation" id="tidak_sah" value="0">
+                                            <label class="form-check-label" for="tidak_sah">Tidak Sah</label>
                                         </div>
                                     </div>
                                 </div>
 
-                                <div class="mb-4" id="ulasan-container" style="display: none;">
-                                    <label for="ulasan" class="form-label fw-bold">Ulasan <span class="text-danger">*</span></label>
-                                    <textarea class="form-control" id="ulasan" name="ulasan" rows="3"></textarea>
+                                <!-- ULASAN -->
+                                <div class="mb-3 pl-0">
+                                    <label class="fw-bold mb-0">Ulasan <span class="text-danger">*</span></label><br>
+                                    <small class="text-muted">Sila nyatakan ulasan berkaitan dengan semakan/sokongan ini</small>
                                 </div>
+                                <textarea name="ulasan" rows="4" class="form-control mb-4" placeholder="Masukkan ulasan..." required></textarea>
 
+                                <!-- ACTION BUTTONS -->
                                 <div class="d-flex justify-content-end gap-2 mt-4">
-                                    <button type="button" class="btn btn-secondary" data-nav-to="status-permohonan"><i class="fas fa-arrow-left"></i> Kembali</button>
-                                    <button type="submit" class="btn btn-primary">
-                                        <i class="fa fa-check"></i> Hantar
+                                    <button type="button" class="btn btn-dark" data-nav-to="status-permohonan">
+                                        <i class="fa fa-arrow-left"></i> Kembali
+                                    </button>
+                                    <button type="button" class="btn btn-primary" id="btnSimpan">
+                                        <i class="fa fa-save"></i> Simpan
+                                    </button>
+                                    <button type="submit" class="btn btn-success">
+                                        <i class="fa fa-paper-plane"></i> Hantar
                                     </button>
                                 </div>
                             </form>
@@ -794,58 +872,143 @@
 
 @push('scripts')
 <script>
-document.addEventListener('DOMContentLoaded', function () {
-    // Tab navigation
-    function switchTab(targetTabId) {
-        const targetTabButton = document.getElementById(targetTabId + '-tab');
-        if (targetTabButton) {
-            targetTabButton.classList.remove('disabled');
-            const tab = new bootstrap.Tab(targetTabButton);
-            tab.show();
+    document.addEventListener('DOMContentLoaded', function() {
+        // Tab navigation
+        function switchTab(targetTabId) {
+            const targetTabButton = document.getElementById(targetTabId + '-tab');
+            if (targetTabButton) {
+                targetTabButton.classList.remove('disabled');
+                const tab = new bootstrap.Tab(targetTabButton);
+                tab.show();
+            }
         }
-    }
 
-    const navButtons = document.querySelectorAll('[data-nav-to]');
-    navButtons.forEach(button => {
-        button.addEventListener('click', function () {
-            const targetTabId = this.getAttribute('data-nav-to');
-            switchTab(targetTabId);
+        const navButtons = document.querySelectorAll('[data-nav-to]');
+        navButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const targetTabId = this.getAttribute('data-nav-to');
+                switchTab(targetTabId);
+            });
         });
+
+        // Payment Confirmation Section - Show/Hide based on Semakan selection
+        const rLengkap = document.getElementById('semakanLengkap_sokongan');
+        const rTidak = document.getElementById('semakanTidakLengkap_sokongan');
+        const pengesahanSection = document.getElementById('pengesahanSection');
+        const pengesahanRadios = document.querySelectorAll('input[name="payment_confirmation"]');
+
+        function setPengesahanRequired(isRequired) {
+            pengesahanRadios.forEach(radio => {
+                if (isRequired) {
+                    radio.setAttribute('required', 'required');
+                } else {
+                    radio.removeAttribute('required');
+                    radio.checked = false;
+                }
+            });
+        }
+
+        function togglePengesahanSection() {
+            const showSection = rLengkap && rLengkap.checked;
+            if (pengesahanSection) {
+                pengesahanSection.style.display = showSection ? 'block' : 'none';
+                setPengesahanRequired(showSection);
+            }
+        }
+
+        if (rLengkap) {
+            rLengkap.addEventListener('change', togglePengesahanSection);
+        }
+        if (rTidak) {
+            rTidak.addEventListener('change', togglePengesahanSection);
+        }
+
+        // Initialize on page load
+        togglePengesahanSection();
+
+        // Save as Draft button
+        const btnSimpan = document.getElementById('btnSimpan');
+        if (btnSimpan) {
+            btnSimpan.addEventListener('click', function() {
+                const form = document.getElementById('paymentConfirmationForm');
+                if (!form) return;
+
+                // Temporarily remove required attributes for draft save
+                const requiredFields = form.querySelectorAll('[required]');
+                const requiredStates = [];
+                requiredFields.forEach(field => {
+                    requiredStates.push(field.hasAttribute('required'));
+                    field.removeAttribute('required');
+                });
+
+                // Change form action to save route
+                const originalAction = form.action;
+                form.action = form.action.replace('/submit/', '/save/');
+
+                // Submit the form
+                form.submit();
+
+                // Restore required attributes and action (in case of error)
+                setTimeout(() => {
+                    requiredFields.forEach((field, index) => {
+                        if (requiredStates[index]) {
+                            field.setAttribute('required', 'required');
+                        }
+                    });
+                    form.action = originalAction;
+                }, 100);
+            });
+        }
+
+        // Form submission confirmation
+        const paymentForm = document.getElementById('paymentConfirmationForm');
+        if (paymentForm) {
+            paymentForm.addEventListener('submit', function(e) {
+                const reviewFlag = document.querySelector('input[name="review_status"]:checked');
+                const remarks = document.querySelector('textarea[name="ulasan"]').value.trim();
+
+                if (!reviewFlag) {
+                    e.preventDefault();
+                    alert('Sila pilih status semakan.');
+                    return false;
+                }
+
+                if (!remarks) {
+                    e.preventDefault();
+                    alert('Sila masukkan ulasan.');
+                    return false;
+                }
+
+                if (reviewFlag.value === '1') {
+                    const paymentConfirmation = document.querySelector('input[name="payment_confirmation"]:checked');
+                    if (!paymentConfirmation) {
+                        e.preventDefault();
+                        alert('Sila pilih status pengesahan bayaran.');
+                        return false;
+                    }
+                }
+
+                if (!confirm('Adakah anda pasti untuk menghantar pengesahan ini?')) {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+        }
     });
 
-    // Ulasan field visibility
-    const ulasanContainer = document.getElementById('ulasan-container');
-    const ulasanTextarea = document.getElementById('ulasan');
-    const radioLengkap = document.getElementById('lengkap');
-    const radioTidakLengkap = document.getElementById('tidak-lengkap');
+    // Approval Modal functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const approvalModal = document.getElementById('approvalModal');
+        const approvalModalBody = document.getElementById('approvalModalBody');
+        const approvalNoLinks = document.querySelectorAll('.approval-no-link');
 
-    function toggleUlasan() {
-        if (radioTidakLengkap.checked) {
-            ulasanContainer.style.display = 'block';
-            ulasanTextarea.required = true;
-        } else {
-            ulasanContainer.style.display = 'none';
-            ulasanTextarea.required = false;
-        }
-    }
+        approvalNoLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                const documentUrl = this.getAttribute('data-document-url');
 
-    radioLengkap.addEventListener('change', toggleUlasan);
-    radioTidakLengkap.addEventListener('change', toggleUlasan);
-});
-
-// Approval Modal functionality
-document.addEventListener('DOMContentLoaded', function () {
-    const approvalModal = document.getElementById('approvalModal');
-    const approvalModalBody = document.getElementById('approvalModalBody');
-    const approvalNoLinks = document.querySelectorAll('.approval-no-link');
-
-    approvalNoLinks.forEach(link => {
-        link.addEventListener('click', function() {
-            const documentUrl = this.getAttribute('data-document-url');
-            
-            if (documentUrl && documentUrl !== '') {
-                // Show loading spinner
-                approvalModalBody.innerHTML = `
+                if (documentUrl && documentUrl !== '') {
+                    // Show loading spinner
+                    approvalModalBody.innerHTML = `
                     <div class="text-center">
                         <div class="spinner-border text-primary" role="status">
                             <span class="visually-hidden">Loading...</span>
@@ -853,28 +1016,28 @@ document.addEventListener('DOMContentLoaded', function () {
                         <p class="mt-2">Memuatkan dokumen...</p>
                     </div>
                 `;
-                
-                // Load PDF document
-                setTimeout(() => {
-                    approvalModalBody.innerHTML = `
+
+                    // Load PDF document
+                    setTimeout(() => {
+                        approvalModalBody.innerHTML = `
                         <iframe src="${documentUrl}" width="100%" height="100%" style="border:none;display:block;" title="Dokumen Kelulusan Ganti Kulit"></iframe>
                     `;
-                }, 500);
-            } else {
-                // Show no document message
-                approvalModalBody.innerHTML = `
+                    }, 500);
+                } else {
+                    // Show no document message
+                    approvalModalBody.innerHTML = `
                     <div class="text-center">
                         <i class="fas fa-file-pdf fa-3x text-muted mb-3"></i>
                         <p class="text-muted">Tiada dokumen kelulusan ganti kulit tersedia</p>
                     </div>
                 `;
-            }
+                }
+            });
         });
-    });
 
-    // Reset modal content when closed
-    approvalModal.addEventListener('hidden.bs.modal', function () {
-        approvalModalBody.innerHTML = `
+        // Reset modal content when closed
+        approvalModal.addEventListener('hidden.bs.modal', function() {
+            approvalModalBody.innerHTML = `
             <div class="text-center">
                 <div class="spinner-border text-primary" role="status">
                     <span class="visually-hidden">Loading...</span>
@@ -882,64 +1045,65 @@ document.addEventListener('DOMContentLoaded', function () {
                 <p class="mt-2">Memuatkan dokumen...</p>
             </div>
         `;
+        });
+
+        // File Preview Modal functionality
+        const filePreviewModal = document.getElementById('filePreviewModal');
+        const filePreviewModalBody = document.getElementById('filePreviewModalBody');
+
+        filePreviewModal.addEventListener('show.bs.modal', function(event) {
+            const button = event.relatedTarget;
+            const url = button.getAttribute('data-url');
+            const ext = (button.getAttribute('data-ext') || '').toLowerCase();
+            let content = '';
+
+            if (['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp'].includes(ext)) {
+                content = `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:auto;"><img src="${url}" alt="Pratonton Gambar" style="max-width:none;max-height:none;width:auto;height:auto;object-fit:contain;" /></div>`;
+            } else if (ext === 'pdf') {
+                content = `<iframe src="${url}" width="100%" height="100%" style="border:none;display:block;"></iframe>`;
+            } else {
+                content = `<div class="d-flex align-items-center justify-content-center" style="height:100%;"><a href="${url}" target="_blank" class="btn btn-primary">Muat turun fail</a></div>`;
+            }
+            filePreviewModalBody.innerHTML = content;
+        });
+
+        filePreviewModal.addEventListener('hidden.bs.modal', function() {
+            filePreviewModalBody.innerHTML = '';
+        });
     });
 
-    // File Preview Modal functionality
-    const filePreviewModal = document.getElementById('filePreviewModal');
-    const filePreviewModalBody = document.getElementById('filePreviewModalBody');
-
-    filePreviewModal.addEventListener('show.bs.modal', function (event) {
-        const button = event.relatedTarget;
-        const url = button.getAttribute('data-url');
-        const ext = (button.getAttribute('data-ext') || '').toLowerCase();
-        let content = '';
-        
-        if(['jpg','jpeg','png','gif','bmp','webp'].includes(ext)) {
-            content = `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:auto;"><img src="${url}" alt="Pratonton Gambar" style="max-width:none;max-height:none;width:auto;height:auto;object-fit:contain;" /></div>`;
-        } else if(ext === 'pdf') {
-            content = `<iframe src="${url}" width="100%" height="100%" style="border:none;display:block;"></iframe>`;
-        } else {
-            content = `<div class="d-flex align-items-center justify-content-center" style="height:100%;"><a href="${url}" target="_blank" class="btn btn-primary">Muat turun fail</a></div>`;
-        }
-        filePreviewModalBody.innerHTML = content;
-    });
-
-    filePreviewModal.addEventListener('hidden.bs.modal', function () {
-        filePreviewModalBody.innerHTML = '';
-    });
-});
 </script>
 
 <!-- File Preview Modal -->
 <div class="modal fade" id="filePreviewModal" tabindex="-1" aria-labelledby="filePreviewModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-xl modal-fullscreen-lg-down">
-    <div class="modal-content" style="border: none; box-shadow: none;">
-      <div class="modal-header" style="border: none; background: #f8f9fa;">
-        <h5 class="modal-title" id="filePreviewModalLabel">Pratonton Fail</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
-      </div>
-      <div class="modal-body p-0" id="filePreviewModalBody" style="height: calc(100vh - 120px); background: #f8f9fa;"></div>
+    <div class="modal-dialog modal-xl modal-fullscreen-lg-down">
+        <div class="modal-content" style="border: none; box-shadow: none;">
+            <div class="modal-header" style="border: none; background: #f8f9fa;">
+                <h5 class="modal-title" id="filePreviewModalLabel">Pratonton Fail</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <div class="modal-body p-0" id="filePreviewModalBody" style="height: calc(100vh - 120px); background: #f8f9fa;"></div>
+        </div>
     </div>
-  </div>
 </div>
 
 <!-- Approval Document Modal -->
 <div class="modal fade" id="approvalModal" tabindex="-1" aria-labelledby="approvalModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-xl modal-fullscreen-lg-down">
-    <div class="modal-content" style="border: none; box-shadow: none;">
-      <div class="modal-header" style="border: none; background: #f8f9fa;">
-        <h5 class="modal-title" id="approvalModalLabel">Dokumen Kelulusan Ganti Kulit</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
-      </div>
-      <div class="modal-body p-0" id="approvalModalBody" style="height: calc(100vh - 120px); background: #f8f9fa;">
-        <div class="text-center d-flex align-items-center justify-content-center" style="height: 100%;">
-          <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-          </div>
-          <p class="mt-2 ms-2">Memuatkan dokumen...</p>
+    <div class="modal-dialog modal-xl modal-fullscreen-lg-down">
+        <div class="modal-content" style="border: none; box-shadow: none;">
+            <div class="modal-header" style="border: none; background: #f8f9fa;">
+                <h5 class="modal-title" id="approvalModalLabel">Dokumen Kelulusan Ganti Kulit</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <div class="modal-body p-0" id="approvalModalBody" style="height: calc(100vh - 120px); background: #f8f9fa;">
+                <div class="text-center d-flex align-items-center justify-content-center" style="height: 100%;">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2 ms-2">Memuatkan dokumen...</p>
+                </div>
+            </div>
         </div>
-      </div>
     </div>
-  </div>
 </div>
 @endpush

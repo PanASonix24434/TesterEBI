@@ -115,6 +115,18 @@
             border-radius: 8px;
             overflow: hidden;
         }
+
+        /* Tab flow control styles */
+        .nav-link.disabled {
+            opacity: 0.5;
+            pointer-events: none;
+            cursor: not-allowed;
+        }
+
+        .nav-link.disabled:hover {
+            background-color: transparent !important;
+            border-color: transparent !important;
+        }
     </style>
 @endpush
 
@@ -128,8 +140,8 @@
                     <div class="d-flex justify-content-between align-items-center mb-5">
                         <!-- Page header -->
                         <div>
-                            <h3 class="mb-0">Pengesahan Minit Mesyuarat Kick-off</h3>
-                            <small>Permohonan Vesel Zon A/B (Bina Baru Dalam Negara) - PK(SPT)</small>
+                            <h3 class="mb-0">Pengesahan Minit Mesyuarat Kick-off Pembinaan Vesel</h3>
+                        <small>Permohonan Pendaftaran Vesel Zon A/B (Bina Baru Dalam Negara) - PPN</small>
                         </div>
                     </div>
                 </div>
@@ -138,10 +150,19 @@
                 <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 
                 <div>
-                    <!-- row -->
-                    <div class="row">
-                        <div class="col-12">
-                            <div class="card mb-4">
+                   <!-- row -->
+               <div class="row">
+                <div class="col-12">
+                    <div class="card mb-4">
+                        <div class="card-header bg-primary">
+                            Semakan Pegawai
+                        </div>
+
+                        <div class="card-body">
+
+                            @include('app.VeselZonAB.BDN.pegawai.basicInfo', [])
+
+                        </div>
                                 <div class="card-header bg-primary">
                                     Minit Mesyuarat - Pengesahan
                                 </div>
@@ -170,6 +191,7 @@
                                     <div class="tab-content" id="meetingTabsContent">
                                         <!-- Tab 1: Maklumat Pendahuluan -->
                                         <div class="tab-pane fade show active" id="pendahuluan" role="tabpanel" aria-labelledby="pendahuluan-tab">
+                                            <br>
                                             <!-- Nombor Rujukan (read-only) -->
                                             <div class="mb-3">
                                                 <label for="reference_no" class="form-label">Nombor Rujukan Mesyuarat</label>
@@ -206,11 +228,11 @@
                                                 </div>
                                             </div>
 
-                                            <!-- Pencatat -->
+                                            <!-- Pengerusi -->
                                             <div class="mb-3">
-                                                <label for="note_taker" class="form-label">Pencatat</label>
+                                                <label for="mc" class="form-label">Pengerusi</label>
                                                 <div class="readonly-field">
-                                                    {{ $meeting->note_taker ?? '-' }}
+                                                    {{ $meeting->mc ?? '-' }}
                                                 </div>
                                             </div>
 
@@ -222,11 +244,11 @@
                                                 </div>
                                             </div>
 
-                                            <!-- Pengerusi -->
+                                            <!-- Pencatat -->
                                             <div class="mb-3">
-                                                <label for="mc" class="form-label">Pengerusi</label>
+                                                <label for="note_taker" class="form-label">Pencatat</label>
                                                 <div class="readonly-field">
-                                                    {{ $meeting->mc ?? '-' }}
+                                                    {{ $meeting->note_taker ?? '-' }}
                                                 </div>
                                             </div>
 
@@ -316,11 +338,13 @@
                                                     </tbody>
                                                 </table>
                                             </div>
+                                            <br>
+                                            <hr>
 
                                             <!-- Navigation Buttons -->
                                             <div class="d-flex justify-content-end gap-2 mt-4">
                                                 <button type="button" class="btn btn-dark" onclick="goToNextTab()">
-                                                    Seterusnya <i class="fa fa-arrow-right ms-1"></i>
+                                                    Seterusnya <i class="fa fa-arrow-right"></i>
                                                 </button>
                                             </div>
                                         </div>
@@ -465,20 +489,24 @@
                                                 </table>
                                             </div>
 
+                                            <br>
+                                            <hr>
+
                                             <!-- Navigation Buttons -->
                                             <div class="d-flex justify-content-end gap-2 mt-4">
                                                 <button type="button" class="btn btn-dark" onclick="goToPreviousTab()">
-                                                    <i class="fa fa-arrow-left me-1"></i> Kembali
+                                                    <i class="fa fa-arrow-left"></i> Kembali
                                                 </button>
                                                 <button type="button" class="btn btn-dark" onclick="goToNextTab()">
-                                                    Seterusnya <i class="fa fa-arrow-right ms-1"></i>
+                                                    Seterusnya <i class="fa fa-arrow-right"></i>
                                                 </button>
                                             </div>
                                         </div>
 
                                         <!-- Tab 3: Tindakan -->
                                         <div class="tab-pane fade" id="tindakan" role="tabpanel" aria-labelledby="tindakan-tab">
-                                            <h5 class="mb-3">Status Pengesahan</h5>
+                                            <br>
+                                            <h5 class="mb-3">Status Pengesahan <span class="text-danger">*</span></h5>
                                             
                                             <form action="{{ route('mppi-vessel-application-veselzonab.kickoff-minute-decision.submit', $application->id) }}" method="POST" id="semakan_form">
                                                 @csrf
@@ -488,19 +516,19 @@
                                                 <div class="form-group">
                                                     <div class="mt-2">
                                                         <div class="form-check form-check-inline">
-                                                            <input class="form-check-input" type="radio" name="review_status" id="status_sah" value="1" {{ old('confirmation_flag', $log->confirmation_flag ?? '') == '1' ? 'checked' : '' }}>
+                                                            <input class="form-check-input" type="radio" name="review_status" id="status_sah" value="1" {{ old('confirmation_flag', $log->confirmation_flag ?? '') == '1' ? 'checked' : '' }} required>
                                                             <label class="form-check-label" for="status_sah">
                                                                 Sah
                                                             </label>
                                                         </div>
                                                         <div class="form-check form-check-inline">
-                                                            <input class="form-check-input" type="radio" name="review_status" id="status_tidak_sah" value="2" {{ old('confirmation_flag', $log->confirmation_flag ?? '') == '2' ? 'checked' : '' }}>
+                                                            <input class="form-check-input" type="radio" name="review_status" id="status_tidak_sah" value="2" {{ old('confirmation_flag', $log->confirmation_flag ?? '') == '2' ? 'checked' : '' }} required>
                                                             <label class="form-check-label" for="status_tidak_sah">
                                                                 Tidak Sah
                                                             </label>
                                                         </div>
                                                         <div class="form-check form-check-inline">
-                                                            <input class="form-check-input" type="radio" name="review_status" id="status_tidak_lengkap" value="0" {{ old('confirmation_flag', $log->confirmation_flag ?? '') == '0' ? 'checked' : '' }}>
+                                                            <input class="form-check-input" type="radio" name="review_status" id="status_tidak_lengkap" value="0" {{ old('confirmation_flag', $log->confirmation_flag ?? '') == '0' ? 'checked' : '' }} required>
                                                             <label class="form-check-label" for="status_tidak_lengkap">
                                                                 Tidak Lengkap
                                                             </label>
@@ -509,18 +537,26 @@
                                                 </div>
 
                                                 <div class="form-group">
-                                                    <label for="semakan_remarks">Ulasan</label>
-                                                    <textarea class="form-control" id="semakan_remarks" name="ulasan" rows="4" placeholder="Masukkan ulasan pengesahan...">{{ old('ulasan', $log->remarks ?? '') }}</textarea>
+                                                    <label for="semakan_remarks">Ulasan <span class="text-danger">*</span></label>
+                                                    <textarea class="form-control" id="semakan_remarks" name="ulasan" rows="4" placeholder="Masukkan ulasan pengesahan..." required>{{ old('ulasan', $log->remarks ?? '') }}</textarea>
                                                 </div>
-                                                
+                                                <br>
+                                                <hr>
+
                                                 <div class="d-flex justify-content-between gap-2 mt-4">
                                                     <button type="button" class="btn btn-dark" onclick="goToPreviousTab()">
-                                                        <i class="fa fa-arrow-left me-1"></i> Kembali
+                                                        <i class="fa fa-arrow-left"></i> Kembali
                                                     </button>
                                                     <div class="d-flex gap-2">
-                                                        <button type="button" class="btn btn-secondary" onclick="saveAsDraft()">Simpan</button>
-                                                        <button type="button" class="btn btn-info" onclick="previewSemakan()">Previu</button>
-                                                        <button type="button" class="btn btn-primary" onclick="submitSemakan()">Hantar</button>
+                                                        <button type="button" class="btn btn-primary" onclick="saveAsDraft()">
+                                                            <i class="fa fa-save"></i> Simpan
+                                                        </button>
+                                                        <button type="button" class="btn btn-info" onclick="previewSemakan()">
+                                                            <i class="fa fa-eye"></i> Previu
+                                                        </button>
+                                                        <button type="button" class="btn btn-success" onclick="submitSemakan()">
+                                                            <i class="fa fa-paper-plane"></i> Hantar
+                                                        </button>
                                                     </div>
                                                 </div>
                                             </form>
@@ -538,75 +574,150 @@
 
 @push('scripts')
 <script>
-// Global variables for tab navigation
-let tabButtons;
-let currentTabIndex = 0;
-let tabsUnlocked = true; // Allow free navigation between tabs
-
 document.addEventListener('DOMContentLoaded', function() {
-    // Ulasan field is now always visible, no need for show/hide logic
-    
-    // Tab navigation functionality
-    tabButtons = document.querySelectorAll('#meetingTabs button[data-bs-toggle="tab"]');
-    
-    // Track current tab
-    tabButtons.forEach((button, index) => {
-        button.addEventListener('shown.bs.tab', function() {
-            currentTabIndex = index;
-        });
-    });
-    
-    // Block tab navigation if needed (currently allowing free navigation)
-    tabButtons.forEach((button, index) => {
-        button.addEventListener('click', function(event) {
-            const clickedTab = event.target.closest('button[data-bs-toggle="tab"]');
-            const tabIndex = Array.from(tabButtons).indexOf(clickedTab);
-            
-            // If tabs are not unlocked, block ALL navigation except the current tab
-            if (!tabsUnlocked) {
-                if (tabIndex !== currentTabIndex) {
-                    event.preventDefault();
-                    event.stopPropagation();
-                    return false;
-                }
+    // Tab flow control
+    let currentTabIndex = 0;
+    let tabsUnlocked = false;
+    const tabButtons = document.querySelectorAll('#meetingTabs button[data-bs-toggle="tab"]');
+    const totalTabs = tabButtons.length;
+
+    // Initialize tab states
+    function initializeTabs() {
+        tabButtons.forEach((tab, index) => {
+            if (index === 0) {
+                // First tab is enabled initially
+                tab.classList.remove('disabled');
+                tab.style.pointerEvents = 'auto';
+                tab.style.opacity = '1';
+            } else {
+                // All other tabs are disabled initially
+                tab.classList.add('disabled');
+                tab.style.pointerEvents = 'none';
+                tab.style.opacity = '0.5';
             }
         });
+    }
+
+    // Enable next tab
+    function enableNextTab() {
+        if (currentTabIndex < totalTabs - 1) {
+            currentTabIndex++;
+            const nextTab = tabButtons[currentTabIndex];
+            nextTab.classList.remove('disabled');
+            nextTab.style.pointerEvents = 'auto';
+            nextTab.style.opacity = '1';
+            
+            // Lock all previous tabs when moving to next tab
+            for (let i = 0; i < currentTabIndex; i++) {
+                const prevTab = tabButtons[i];
+                prevTab.classList.add('disabled');
+                prevTab.style.pointerEvents = 'none';
+                prevTab.style.opacity = '0.5';
+            }
+        }
+    }
+
+    // Unlock all tabs
+    function unlockAllTabs() {
+        tabsUnlocked = true;
+        tabButtons.forEach(tab => {
+            tab.classList.remove('disabled');
+            tab.style.pointerEvents = 'auto';
+            tab.style.opacity = '1';
+        });
+    }
+
+    // Tab click handler
+    function handleTabClick(event) {
+        const clickedTab = event.target.closest('button[data-bs-toggle="tab"]');
+        const tabIndex = Array.from(tabButtons).indexOf(clickedTab);
+        
+        // If tabs are not unlocked, block ALL navigation except the current tab
+        if (!tabsUnlocked) {
+            if (tabIndex !== currentTabIndex) {
+                event.preventDefault();
+                event.stopPropagation();
+                alert('Sila lengkapkan tab semasa terlebih dahulu sebelum beralih ke tab seterusnya.');
+                return false;
+            }
+        }
+        
+        // Always block disabled tabs
+        if (clickedTab.classList.contains('disabled')) {
+            event.preventDefault();
+            event.stopPropagation();
+            alert('Sila lengkapkan tab semasa terlebih dahulu sebelum beralih ke tab seterusnya.');
+            return false;
+        }
+    }
+
+    // Add click listeners to all tab buttons
+    tabButtons.forEach(tab => {
+        tab.addEventListener('click', handleTabClick);
     });
+
+    // Listen for tab show events to detect when user reaches the last tab
+    document.addEventListener('shown.bs.tab', function(event) {
+        const activeTab = event.target;
+        const tabIndex = Array.from(tabButtons).indexOf(activeTab);
+        
+        if (tabIndex !== -1) {
+            currentTabIndex = tabIndex;
+            
+            // If user reaches the last tab (Tindakan), unlock all tabs
+            if (tabIndex === totalTabs - 1) {
+                unlockAllTabs();
+            }
+        }
+    });
+
+    // Initialize tabs
+    initializeTabs();
+
+    // Function to unlock all tabs when user reaches the last tab
+    window.unlockAllTabs = function() {
+        unlockAllTabs();
+    };
+
+    // Function to enable next tab (call this when user completes current tab)
+    window.enableNextTab = function() {
+        enableNextTab();
+    };
+
+    // Function to go to next tab (for Seterusnya button)
+    window.goToNextTab = function() {
+        if (currentTabIndex < totalTabs - 1) {
+            // Enable next tab first
+            enableNextTab();
+            // Navigate to next tab
+            const nextTab = tabButtons[currentTabIndex];
+            if (nextTab) {
+                const tab = new bootstrap.Tab(nextTab);
+                tab.show();
+                // Check if we've reached the last tab and unlock all tabs
+                if (currentTabIndex === totalTabs - 1) {
+                    unlockAllTabs();
+                }
+            }
+        }
+    };
+
+    // Function to go to previous tab (for Kembali button)
+    window.goToPreviousTab = function() {
+        // Only allow navigation if tabs are unlocked
+        if (tabsUnlocked && currentTabIndex > 0) {
+            // Navigate to previous tab
+            const prevTab = tabButtons[currentTabIndex - 1];
+            if (prevTab) {
+                const tab = new bootstrap.Tab(prevTab);
+                tab.show();
+                currentTabIndex = currentTabIndex - 1;
+            }
+        } else if (!tabsUnlocked) {
+            alert('Sila lengkapkan tab semasa terlebih dahulu sebelum beralih ke tab seterusnya.');
+        }
+    };
 });
-
-// Function to go to previous tab (for Kembali button)
-window.goToPreviousTab = function() {
-    console.log('goToPreviousTab called, currentTabIndex:', currentTabIndex);
-    // Only allow navigation if tabs are unlocked
-    if (tabsUnlocked && currentTabIndex > 0) {
-        // Navigate to previous tab
-        const prevTab = tabButtons[currentTabIndex - 1];
-        console.log('Previous tab:', prevTab);
-        if (prevTab) {
-            const tab = new bootstrap.Tab(prevTab);
-            tab.show();
-        }
-    } else {
-        console.log('Cannot go to previous tab - at first tab or tabs locked');
-    }
-};
-
-// Function to go to next tab (for Seterusnya button)
-window.goToNextTab = function() {
-    console.log('goToNextTab called, currentTabIndex:', currentTabIndex);
-    // Only allow navigation if tabs are unlocked
-    if (tabsUnlocked && currentTabIndex < tabButtons.length - 1) {
-        // Navigate to next tab
-        const nextTab = tabButtons[currentTabIndex + 1];
-        console.log('Next tab:', nextTab);
-        if (nextTab) {
-            const tab = new bootstrap.Tab(nextTab);
-            tab.show();
-        }
-    } else {
-        console.log('Cannot go to next tab - at last tab or tabs locked');
-    }
-};
 
 function saveAsDraft() {
     document.getElementById('action_type').value = 'draft';

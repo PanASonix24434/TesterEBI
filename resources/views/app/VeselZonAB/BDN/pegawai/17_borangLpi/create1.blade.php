@@ -113,62 +113,43 @@ use Illuminate\Support\Facades\Storage;
 @endpush
 
 @section('content')
-
-
 <!-- Page Content -->
 <div id="app-content">
+
+    <!-- Container fluid -->
     <div class="app-content-area">
         <div class="container-fluid">
-            <!-- Header Section -->
             <div class="row">
-                <div class="col-md">
+                <div class="col-md-6">
+                    <!-- Page header -->
                     <div class="mb-5">
-                        <h3 class="mb-0">Laporan LPI 1B/95</h3>
+                        <h3 class="mb-0">Borang LPI 1B/95</h3>
                         <small>Permohonan Vesel Zon A/B (Bina Baru Dalam Negara) - FA(D)</small>
                     </div>
                 </div>
+                <div class="col-md-6">
+                </div>
             </div>
+            @php
+            $today = \Carbon\Carbon::now()->toDateString();
+            @endphp
 
-            <!-- Applicant Information Card -->
-            <div class="card shadow-sm mb-4">
-                <div class="card-header bg-primary">
-                    <h5 class="mb-0" style="color:white;">Maklumat Pemohon</h5>
-                </div>
-                <div class="card-body">
-                    <div class="row">
-                        <div class="col-md-6 applicant-info-item">
-                            <p class="info-label">Nama Pemohon/ Syarikat:</p>
-                            <p class="info-value"><b>{{ $application->user->name ?? '-' }}</b></p>
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card mb-4">
+                        <div class="card-header bg-primary">
+                            Maklumat Pemohon
                         </div>
-                        <div class="col-md-6 applicant-info-item">
-                            <p class="info-label">Kad Pengenalan / No Syarikat:</p>
-                            <p class="info-value"><b>{{ $application->user->username ?? '-' }}</b></p>
+
+                        <div class="card-body">
+
+                            @include('app.VeselZonAB.BDN.pegawai.basicInfo', [])
+
                         </div>
-                        <div class="col-md-6 applicant-info-item">
-                            <p class="info-label">Vessel:</p>
-                            <p class="info-value"><b>{{ $application->vessel->no_pendaftaran ?? '-' }}</b></p>
-                        </div>
-                        <div class="col-md-6 applicant-info-item">
-                            <p class="info-label">No Perolehan:</p>
-                            <p class="info-value">
-                                <b class="approval-no-link" style="cursor: pointer; color: #007bff; text-decoration: underline;" 
-                                   data-bs-toggle="modal" data-bs-target="#approvalModal" 
-                                   data-document-url="{{ isset($application->general_arrangement_path) && $application->general_arrangement_path ? Storage::url($application->general_arrangement_path) : '' }}">
-                                    {{ $application->approval_no ?? '-' }}
-                                </b>
-                            </p>
-                        </div>
-                        <div class="col-md-6 applicant-info-item">
-                            <p class="info-label">Zon Tangkapan:</p>
-                            <p class="info-value"><b>{{ $application->vessel->zon ?? '-' }}</b></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
 
             <form method="POST" action="javascript:void(0);" enctype="multipart/form-data" id="lpiForm">
                 @csrf
-            <div class="card">
                 <div class="card-header bg-primary">
                     <h4 class="mb-0" style="color:white;">Borang Laporan LPI</h4>
                 </div>
@@ -238,11 +219,11 @@ use Illuminate\Support\Facades\Storage;
                 </div>
 
                 <!-- Dynamic Form Action Buttons -->
-                <div class="card-footer text-center">
+                
                     <div class="d-flex justify-content-center gap-3" id="form-buttons" style="display: none;">
                         <!-- Buttons are now handled in individual tab partials -->
                     </div>
-                </div>
+                
             </form>
         </div>
                 </div>
@@ -364,12 +345,15 @@ document.addEventListener('DOMContentLoaded', function() {
     function initializeTabLocking() {
         const tabButtons = document.querySelectorAll('#LPITab .nav-link');
         
-        // Lock all tabs except the first one
+        // Lock ALL tabs initially
         tabButtons.forEach((btn, index) => {
-            if (index > 0) {
-                btn.classList.add('locked');
-            }
+            btn.classList.add('locked');
         });
+        
+        // Unlock only the first tab to start
+        if (tabButtons.length > 0) {
+            tabButtons[0].classList.remove('locked');
+        }
         
         // Prevent direct tab clicks initially
         tabButtons.forEach(btn => {
@@ -390,6 +374,13 @@ document.addEventListener('DOMContentLoaded', function() {
             tab.setAttribute('aria-selected', 'false');
         });
         
+        // Lock all tabs (unless all tabs are unlocked)
+        if (!allTabsUnlocked) {
+            document.querySelectorAll('.nav-link').forEach(tab => {
+                tab.classList.add('locked');
+            });
+        }
+        
         // Hide all tab content
         document.querySelectorAll('.tab-pane').forEach(content => {
             content.classList.remove('show', 'active');
@@ -400,6 +391,11 @@ document.addEventListener('DOMContentLoaded', function() {
         if (targetTab) {
             targetTab.classList.add('active');
             targetTab.setAttribute('aria-selected', 'true');
+            
+            // Unlock only the current tab
+            if (!allTabsUnlocked) {
+                targetTab.classList.remove('locked');
+            }
             
             // Show corresponding content
             const targetId = targetTab.getAttribute('data-bs-target');
@@ -413,17 +409,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
     
-    // Function to unlock next tab
-    function unlockNextTab() {
-        if (currentTabIndex < tabOrder.length - 1) {
-            const nextTabId = tabOrder[currentTabIndex + 1];
-            const nextTab = document.getElementById(nextTabId);
-            if (nextTab) {
-                nextTab.classList.remove('locked');
-            }
-        }
-    }
-    
     // Function to unlock all tabs (when reaching the last tab)
     function unlockAllTabs() {
         allTabsUnlocked = true;
@@ -434,7 +419,8 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Global function to handle tab navigation (for buttons)
     window.navigateToTab = function(tabId) {
-        if (allTabsUnlocked || tabOrder.indexOf(tabId) <= currentTabIndex) {
+        // Only allow navigation if all tabs are unlocked
+        if (allTabsUnlocked) {
             showTab(tabId);
         }
     };
@@ -444,9 +430,8 @@ document.addEventListener('DOMContentLoaded', function() {
         if (currentTabIndex < tabOrder.length - 1) {
             const nextTabId = tabOrder[currentTabIndex + 1];
             showTab(nextTabId);
-            unlockNextTab();
             
-            // If we've reached the last tab, unlock all tabs
+            // Only unlock all tabs when reaching the LAST tab
             if (currentTabIndex === tabOrder.length - 1) {
                 unlockAllTabs();
             }

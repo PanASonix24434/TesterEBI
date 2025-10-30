@@ -14,7 +14,7 @@ use App\Models\VeselZonAB\ZonABVesselLpi;
 use App\Models\VeselZonAB\ZonABVesselLog;
 use App\Models\VeselZonAB\ZonABVesselKickoff;
 use App\Models\VeselZonAB\ZonABVesselPayment;
-use App\Models\VeselZonAB\ZonABVesselPaymentInfo;
+use App\Models\VeselZonAB\ZonABVesselPaymentItem;
 use App\Mail\JanaSuratKickoffMeeting;
 use App\Models\Vessel;
 use App\Models\User;
@@ -26,18 +26,19 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
+use Illuminate\Support\Str;
 
 class terimaResitController extends Controller
 {
 
     public function index()
     {
-        // 1. Get the ID for the 'VeselZonAB-TT' application type from CodeMaster
+        // 1. Get the ID for the 'VeselZonAB-BDN' application type from CodeMaster
         $mppiTtCodeId = CodeMaster::where('code', 'VeselZonAB-BDN')->value('id');
 
-        // Handle case where 'VeselZonAB-TT' code might not exist (important for robustness)
+        // Handle case where 'VeselZonAB-BDN' code might not exist (important for robustness)
         if (is_null($mppiTtCodeId)) {
-            Log::error("Code 'VeselZonAB-TT' not found in CodeMaster table. Cannot filter applications.");
+            Log::error("Code 'VeselZonAB-BDN' not found in CodeMaster table. Cannot filter applications.");
             // Return an empty paginated collection to prevent errors on the view
             return ZonABVesselApplication::whereRaw('0 = 1')->paginate(10); // Return empty paginator
         }
@@ -56,6 +57,14 @@ class terimaResitController extends Controller
     public function create($id)
     {
         $application = ZonABVesselApplication::find($id);
+
+        if (!$application) {
+            return redirect()->route('mppi-vessel-application-veselzonab.payment-filling.index')
+                ->with('error', 'Permohonan tidak dijumpai.');
+        }
+
+        // Get vessel data for BasicInfo
+        $vessels = Vessel::find($application->vessel_id);
 
         // $meeting = ZonABVesselMinuteMeeting::where('application_id', $id)->first();
 
@@ -80,61 +89,135 @@ class terimaResitController extends Controller
             'Yuran Lain-lain' => 'Yuran Lain-lain',
         ];
 
-        return view('app.VeselZonAB.BDN.pegawai.20_resitBayaran.test', compact('application','pemantauan', 'laporan', 'lpi', 'logs', 'paymentItems'));
+        return view('app.VeselZonAB.BDN.pegawai.20_resitBayaran.create1', compact('application', 'vessels', 'pemantauan', 'laporan', 'lpi', 'logs', 'paymentItems'));
             //  'meeting', 'message', 'discussion', 'otherMatters',
     }
 
-    public function submit(Request $request, $id)
+    public function save(Request $request, $id)
     {
         $application = ZonABVesselApplication::find($id);
 
-        $validated = $request->validate([
-            'paymentReceiptNo' => 'required|string|max:255',
-            'paymentReceipt' => 'required|file|mimes:jpg,jpeg,png,pdf|max:16384',
-            'item_id' => 'required|array',
-            'item_id.*' => 'required|string',
-            'amount' => 'required|array',
-            'amount.*' => 'required|numeric|min:0',
-        ]);
+        if (!$application) {
+            return redirect()->route('mppi-vessel-application-veselzonab.payment-filling.index')
+                ->with('error', 'Permohonan tidak dijumpai.');
+        }
 
         DB::beginTransaction();
         try {
-            // Handle file upload
-            $receiptPath = $request->file('paymentReceipt')->store('payment_receipts', 'public');
+            // Process all receipts using the helper method
+            $result = $this->processReceipts($request, $application);
 
-            // Save to ZonABVesselPayment
-            $payment = ZonABVesselPayment::create([
-                'application_id' => $application->id,
-                'resit_no' => $validated['paymentReceiptNo'],
-                'resit_pic_path' => $receiptPath,
-                'created_by' => Auth::id(),
-            ]);
-
-            // Save to ZonABVesselPaymentInfo
-            foreach ($validated['item_id'] as $index => $itemId) {
-                ZonABVesselPaymentInfo::create([
-                    'payment_id' => $payment->id,
-                    'item' => $itemId,
-                    'amount' => $validated['amount'][$index],
-                    'created_by' => Auth::id(),
-                ]);
+            // Get the next status code
+            $nextStatus = CodeMaster::where('code', '125')->where('type', 'VeselZonAB-BDN')->first();
+            
+            if (!$nextStatus) {
+                throw new \Exception('Status code 125 tidak dijumpai dalam CodeMaster.');
             }
 
-            DB::commit();
-
+            // Update application status
             $application->update([
-                'application_status_id' => CodeMaster::where('code', '125')->where('type', 'VeselZonAB-BDN')->first()->id,
+                'application_status_id' => $nextStatus->id,
                 'updated_at' => now(),
                 'sequence_no' => '125',
                 'status' => 'Terimaan Bayaran Berjaya',
             ]);
 
-            return redirect()->route('mppi-vessel-application-veselzonab.payment-filling.index')->with('success', 'Maklumat bayaran berjaya dihantar.');
+            DB::commit();
 
+            $receiptCount = count($result['saved_ids']);
+            $grandTotal = number_format($result['grand_total'], 2);
+
+            return redirect()->route('mppi-vessel-application-veselzonab.payment-filling.index')
+                ->with('success', "{$receiptCount} resit bayaran berjaya disimpan. Jumlah keseluruhan: RM {$grandTotal}");
+
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            DB::rollBack();
+            throw $e; // Let Laravel handle validation errors
         } catch (\Exception $e) {
             DB::rollBack();
-            Log::error('Error submitting payment: ' . $e->getMessage());
-            return redirect()->back()->with('error', 'Ralat berlaku semasa menghantar maklumat bayaran. Sila cuba lagi.')->withInput();
+            Log::error('Error saving payment receipts: ' . $e->getMessage());
+            return redirect()->back()
+                ->with('error', 'Ralat berlaku semasa menyimpan maklumat resit bayaran. Sila cuba lagi.')
+                ->withInput();
         }
+    }
+
+    public function submit(Request $request, $id)
+    {
+        // Redirect to save method for backward compatibility
+        return $this->save($request, $id);
+    }
+
+    /**
+     * Process receipts with validation and custom error messages
+     * Enhanced version with better error handling
+     */
+    private function processReceipts(Request $request, ZonABVesselApplication $application): array
+    {
+        $data = $request->validate([
+            'receipts' => ['required', 'array', 'min:1'],
+            'receipts.*.no' => ['required', 'string', 'max:100'],
+            'receipts.*.date' => ['required', 'date'],
+            'receipts.*.file' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
+            'receipts.*.items' => ['required', 'array', 'min:1'],
+            'receipts.*.items.*.desc' => ['required', 'string', 'max:255'],
+            'receipts.*.items.*.amount' => ['required', 'numeric', 'min:0'],
+        ], [
+            'receipts.required' => 'Sila tambah sekurang-kurangnya satu resit.',
+            'receipts.*.no.required' => 'No. resit diperlukan.',
+            'receipts.*.date.required' => 'Tarikh resit diperlukan.',
+            'receipts.*.file.required' => 'Lampiran resit diperlukan.',
+            'receipts.*.items.required' => 'Sila tambah sekurang-kurangnya satu item.',
+            'receipts.*.items.*.desc.required' => 'Perihal item diperlukan.',
+            'receipts.*.items.*.amount.required' => 'Amaun item diperlukan.',
+        ]);
+
+        $savedReceiptIds = [];
+        $grandTotal = 0.0;
+
+        foreach ($data['receipts'] as $idx => $receiptData) {
+            // Handle file upload
+            $receiptPath = null;
+            if ($request->hasFile("receipts.{$idx}.file")) {
+                $file = $request->file("receipts.{$idx}.file");
+                $receiptPath = $file->store("payment_receipts/{$application->id}", 'public');
+            }
+
+            // Calculate total for this receipt
+            $receiptTotal = 0.0;
+            foreach ($receiptData['items'] as $item) {
+                $receiptTotal += (float) $item['amount'];
+            }
+
+            // Save to ZonABVesselPayment (Header)
+            $payment = ZonABVesselPayment::create([
+                'application_id' => $application->id,
+                'receipt_no' => $receiptData['no'],
+                'receipt_date' => $receiptData['date'],
+                'attachment_path' => $receiptPath,
+                'total_amount' => $receiptTotal,
+                'created_by' => Auth::id(),
+                'updated_by' => Auth::id(),
+            ]);
+
+            // Save each item for this receipt
+            foreach ($receiptData['items'] as $item) {
+                ZonABVesselPaymentItem::create([
+                    'payment_id' => $payment->id,
+                    'item' => $item['desc'],
+                    'amount' => $item['amount'],
+                    'created_by' => Auth::id(),
+                    'updated_by' => Auth::id(),
+                ]);
+            }
+
+            $savedReceiptIds[] = $payment->id;
+            $grandTotal += $receiptTotal;
+        }
+
+        return [
+            'saved_ids' => $savedReceiptIds,
+            'grand_total' => $grandTotal,
+        ];
     }
 }

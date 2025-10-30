@@ -11,7 +11,8 @@
         background-color: #1dbc60;
     }
 
-    .table th, .table td {
+    .table th,
+    .table td {
         vertical-align: middle;
     }
 
@@ -41,6 +42,7 @@
         color: black;
         border: none;
     }
+
 </style>
 @endpush
 
@@ -69,6 +71,7 @@
                                 <th>Bil.</th>
                                 <th>No. Rujukan Permohonan</th>
                                 <th>No. Vesel</th>
+                                <th>Zon Vesel</th>
                                 <th>Nama Permohonan</th>
                                 <th>Tarikh Permohonan</th>
                                 <th>Status</th>
@@ -81,19 +84,20 @@
                                 <td>{{ $reviews->firstItem() + $index }}</td>
                                 <td>{{ $review->ref_no ?? 'N/A' }}</td>
                                 <td>{{ $review->vessel->no_pendaftaran ?? 'N/A' }}</td>
+                                <td>{{ $review->vessel->zon ?? 'N/A' }}</td>
                                 <td>Permohonan Pendaftaran Vesel Zon A/B (Bina Baru dalam Negara)</td>
                                 <td>{{ $review->created_at->format('d-m-Y') }}</td>
                                 <td>
                                     @if($review->sequence_no == '118')
-                                        <span class="btn btn-warning" style="pointer-events: none; cursor: default;">Semak SLP</span>
+                                    <span class="btn col-md bg-warning" style="pointer-events: none; cursor: default;">Semak SLP</span>
                                     @elseif (isset($review->is_complete))
-                                        @if ($review->is_complete == 0)
-                                        <span class="badge badge-danger">Tidak Lengkap</span>
-                                        @else
-                                        <span class="badge badge-success">Lengkap</span>
-                                        @endif
+                                    @if ($review->is_complete == 0)
+                                    <span class="badge badge-danger">Tidak Lengkap</span>
                                     @else
-                                        <span class="badge badge-secondary">-</span>
+                                    <span class="badge badge-success">Lengkap</span>
+                                    @endif
+                                    @else
+                                    <span class="badge badge-secondary">-</span>
                                     @endif
                                 </td>
                                 <td>
@@ -123,5 +127,6 @@
 @push('scripts')
 <script>
     // Add JS if needed
+
 </script>
 @endpush

@@ -11,7 +11,8 @@
         background-color: #1dbc60;
     }
 
-    .table th, .table td {
+    .table th,
+    .table td {
         vertical-align: middle;
     }
 
@@ -41,6 +42,7 @@
         color: black;
         border: none;
     }
+
 </style>
 @endpush
 
@@ -51,7 +53,7 @@
             <div class="row">
                 <div class="col-md">
                     <div class="mb-5">
-                        <h3 class="mb-0">Surat Keputusan Pembinaan Vesel Zon A/B</h3>
+                        <h3 class="mb-0">Surat Keputusan Pembinaan Vesel Zon</h3>
                         <small>Permohonan Vesel Zon A/B (Bina Baru Dalam Negara) - PK(SPT)</small>
                     </div>
                 </div>
@@ -69,6 +71,7 @@
                                 <th>Bil.</th>
                                 <th>No. Rujukan Permohonan</th>
                                 <th>No. Vesel</th>
+                                <th>Zon Vesel</th>
                                 <th>Nama Permohonan</th>
                                 <th>Tarikh Permohonan</th>
                                 <th>Status</th>
@@ -81,13 +84,14 @@
                                 <td>{{ $reviews->firstItem() + $index }}</td>
                                 <td>{{ $review->ref_no ?? 'N/A' }}</td>
                                 <td>{{ $review->vessel->no_pendaftaran ?? 'N/A' }}</td>
+                                <td>{{ $review->vessel->zon ?? 'N/A' }}</td>
                                 <td>Permohonan Pendaftaran Vesel Zon A/B (Bina Baru dalam Negara)</td>
                                 <td>{{ $review->created_at->format('d-m-Y') }}</td>
                                 <td>
                                     @if($review->sequence_no == '116')
-                                        <span class="btn btn-warning btn-sm" style="pointer-events: none; cursor: default;">Semak untuk Jana Surat Keputusan</span>
+                                    <span class="btn col-md bg-warning" style="pointer-events: none; cursor: default;">Semak untuk Jana Surat Keputusan</span>
                                     @else
-                                        <span class="badge badge-secondary">-</span>
+                                    <span class="badge badge-secondary">-</span>
                                     @endif
                                 </td>
                                 <td>
@@ -117,5 +121,6 @@
 @push('scripts')
 <script>
     // Add JS if needed
+
 </script>
 @endpush

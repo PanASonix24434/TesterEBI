@@ -93,11 +93,12 @@
                             </div>
                         </div>
                     </div>
+                    <hr>
 
                     <!-- Action Buttons -->
                     <div class="d-flex justify-content-end gap-2 mt-4">
-                        <button type="submit" class="btn btn-primary">
-                            Hantar
+                        <button type="submit" class="btn btn-success">
+                            <i class="fa fa-paper-plane"></i> Hantar
                         </button>
                     </div>
                 </form>

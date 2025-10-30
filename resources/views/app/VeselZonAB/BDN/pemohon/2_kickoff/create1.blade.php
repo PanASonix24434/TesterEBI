@@ -16,8 +16,8 @@
                     <div class="col-md-6">
                         <!-- Page header -->
                         <div class="mb-5">
-                            <h3 class="mb-0">Permohonan Tarikh Mesyuarat Kick-off Pembinaan Vesel Zon A/B</h3>
-                            <small>Permohonan Vesel Zon A/B (Bina Baru Dalam Negara) - Pemohon</small>
+                            <h3 class="mb-0">Permohonan Tarikh Mesyuarat Kick-off Pembinaan</h3>
+                            <small>Permohonan Pendaftaran Vesel Zon A/B (Bina Baru Dalam Negara) - Pemohon</small>
                         </div>
                     </div>
                     <div class="col-md-6">
@@ -54,10 +54,14 @@
                                             <input type="time" class="form-control" id="meeting_time" name="meeting_time" 
                                                 required>
                                         </div>
+                                        <br>
+                                        <hr>
 
                                         <!-- Submit Button aligned bottom right -->
                                         <div class="d-flex justify-content-end mt-4">
-                                            <button type="submit" class="btn btn-primary">Hantar</button>
+                                            <button type="submit" class="btn btn-success">
+                                                <i class="fa fa-paper-plane me-1"></i> Hantar
+                                            </button>
                                         </div>
                                     </form>
                                 </div>

@@ -141,8 +141,8 @@
                 <div class="d-flex justify-content-between align-items-center mb-5">
                     <!-- Page header -->
                     <div>
-                        <h3 class="mb-0">Semakan Minit Mesyuarat Kick-off</h3>
-                        <small>Permohonan Vesel Zon A/B (Bina Baru Dalam Negara) - KCL/KCLD</small>
+                        <h3 class="mb-0">Semakan Minit Mesyuarat Kick-off Pembinaan Vesel</h3>
+                        <small>Permohonan Pendaftaran Vesel Zon A/B (Bina Baru Dalam Negara) - KCSPT(N)</small>
                     </div>
                 </div>
             </div>
@@ -151,10 +151,20 @@
             <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 
             <div>
-                <!-- row -->
-                <div class="row">
-                    <div class="col-12">
-                        <div class="card mb-4">
+               <!-- row -->
+               <div class="row">
+                <div class="col-12">
+                    <div class="card mb-4">
+                        <div class="card-header bg-primary">
+                            Semakan Pegawai
+                        </div>
+
+                        <div class="card-body">
+
+                            @include('app.VeselZonAB.BDN.pegawai.basicInfo', [])
+
+                        </div>
+
                             <div class="card-header bg-primary">
                                 Minit Mesyuarat - Semakan
                             </div>
@@ -222,11 +232,11 @@
                                             </div>
                                         </div>
 
-                                        <!-- Pencatat -->
+                                        <!-- Pengerusi -->
                                         <div class="mb-3">
-                                            <label for="note_taker" class="form-label">Pencatat</label>
+                                            <label for="mc" class="form-label">Pengerusi</label>
                                             <div class="readonly-field">
-                                                {{ $meeting->note_taker ?? '-' }}
+                                                {{ $meeting->mc ?? '-' }}
                                             </div>
                                         </div>
 
@@ -238,11 +248,11 @@
                                             </div>
                                         </div>
 
-                                        <!-- Pengerusi -->
+                                        <!-- Pencatat -->
                                         <div class="mb-3">
-                                            <label for="mc" class="form-label">Pengerusi</label>
+                                            <label for="note_taker" class="form-label">Pencatat</label>
                                             <div class="readonly-field">
-                                                {{ $meeting->mc ?? '-' }}
+                                                {{ $meeting->note_taker ?? '-' }}
                                             </div>
                                         </div>
 
@@ -332,11 +342,13 @@
                                                 </tbody>
                                             </table>
                                         </div>
+                                        <br>
+                                        <hr>
 
                                         <!-- Seterusnya Button -->
                                         <div class="d-flex justify-content-end mt-4">
                                             <button type="button" class="btn btn-dark" onclick="goToNextTab()">
-                                                Seterusnya <i class="fa fa-arrow-right ms-1"></i>
+                                                Seterusnya <i class="fa fa-arrow-right"></i>
                                             </button>
                                         </div>
                                     </div>
@@ -480,14 +492,16 @@
                                                 </tbody>
                                             </table>
                                         </div>
+                                        <br>
+                                        <hr>
 
                                         <!-- Navigation Buttons -->
                                         <div class="d-flex justify-content-end gap-2 mt-4">
                                             <button type="button" class="btn btn-dark" onclick="goToPreviousTab()">
-                                                <i class="fa fa-arrow-left me-1"></i> Kembali
+                                                <i class="fa fa-arrow-left"></i> Kembali
                                             </button>
                                             <button type="button" class="btn btn-dark" onclick="goToNextTab()">
-                                                Seterusnya <i class="fa fa-arrow-right ms-1"></i>
+                                                Seterusnya <i class="fa fa-arrow-right"></i>
                                             </button>
                                         </div>
                                     </div>
@@ -496,7 +510,7 @@
 
                                     <!-- Tab 3: Tindakan -->
                                     <div class="tab-pane fade" id="tindakan" role="tabpanel" aria-labelledby="tindakan-tab">
-                                        <h5 class="mb-3">Status Semakan</h5>
+                                        <h5 class="mb-3">Status Semakan <span class="text-danger">*</span></h5>
 
                                         <form action="{{ route('mppi-vessel-application-veselzonab.kickoff-minute-review.save', $application->id) }}" method="POST" id="semakan_form">
                                             @csrf
@@ -506,13 +520,13 @@
                                             <div class="form-group">
                                                 <div class="mt-2">
                                                     <div class="form-check form-check-inline">
-                                                        <input class="form-check-input" type="radio" name="review_status" id="status_lengkap" value="1" {{ old('review_status', $log->review_flag ?? '') == '1' ? 'checked' : '' }}>
+                                                        <input class="form-check-input" type="radio" name="review_status" id="status_lengkap" value="1" {{ old('review_status', $log->review_flag ?? '') == '1' ? 'checked' : '' }} required>
                                                         <label class="form-check-label" for="status_lengkap">
                                                             Lengkap
                                                         </label>
                                                     </div>
                                                     <div class="form-check form-check-inline">
-                                                        <input class="form-check-input" type="radio" name="review_status" id="status_tidak_lengkap" value="0" {{ old('review_status', $log->review_flag ?? '') == '0' ? 'checked' : '' }}>
+                                                        <input class="form-check-input" type="radio" name="review_status" id="status_tidak_lengkap" value="0" {{ old('review_status', $log->review_flag ?? '') == '0' ? 'checked' : '' }} required>
                                                         <label class="form-check-label" for="status_tidak_lengkap">
                                                             Tidak Lengkap
                                                         </label>
@@ -521,14 +535,22 @@
                                             </div>
 
                                             <div class="form-group">
-                                                <label for="semakan_remarks">Ulasan</label>
-                                                <textarea class="form-control" id="semakan_remarks" name="ulasan" rows="4" placeholder="Masukkan ulasan semakan...">{{ old('ulasan', $log->remarks ?? '') }}</textarea>
+                                                <label for="semakan_remarks">Ulasan <span class="text-danger">*</span></label>
+                                                <textarea class="form-control" id="semakan_remarks" name="ulasan" rows="4" placeholder="Masukkan ulasan semakan..." required>{{ old('ulasan', $log->remarks ?? '') }}</textarea>
                                             </div>
+                                            <br>
+                                            <hr>
 
                                             <div class="d-flex justify-content-end gap-2 mt-4">
-                                                <button type="button" class="btn btn-secondary" onclick="saveAsDraft()">Simpan</button>
-                                                <button type="button" class="btn btn-info" onclick="previewSemakan()">Previu</button>
-                                                <button type="button" class="btn btn-primary" onclick="submitSemakan()">Hantar</button>
+                                                <button type="button" class="btn btn-primary" onclick="saveAsDraft()">
+                                                    <i class="fa fa-save"></i> Simpan
+                                                </button>
+                                                <button type="button" class="btn btn-info" onclick="previewSemakan()">
+                                                    <i class="fa fa-eye"></i> Previu
+                                                </button>
+                                                <button type="button" class="btn btn-success" onclick="submitSemakan()">
+                                                    <i class="fa fa-paper-plane"></i> Hantar
+                                                </button>
                                             </div>
                                         </form>
                                     </div>

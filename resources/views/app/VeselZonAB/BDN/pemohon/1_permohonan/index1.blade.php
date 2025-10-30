@@ -54,7 +54,7 @@
             <div class="row">
                 <div class="col-md">
                     <div class="mb-5">
-                        <h3 class="mb-0">Senarai Permohonan Pendaftaran Vesel Zon A/B (Bina Baru dalam Negara)</h3>
+                        <h3 class="mb-0">Senarai Permohonan Pendaftaran Vesel </h3>
                         <small>Permohonan Pendaftaran Vesel Zon A/B (Bina Baru Dalam Negara) - Pemohon</small>
                     </div>
                 </div>
@@ -118,7 +118,7 @@
                                         @case(111)
                                         <span class="btn col-md bg-warning" style="pointer-events: none; cursor: default;">Sila Isi Tarikh Mesyuarat 100%</span>@break
                                         @case(112)
-                                        <span class="btn col-md bg-warning" style="pointer-events: none; cursor: default;">Mohon Tarikh Mesyuarat 100%</span>@break
+                                        <span class="btn col-md bg-warning" style="pointer-events: none; cursor: default;">Tarikh Mesyuarat 100% sedang Disahkan</span>@break
                                         @case(113)
                                         <span class="btn col-md bg-success" style="pointer-events: none; cursor: default;">Diproses Peringkat Negeri</span>@break
                                         @case(114)
@@ -134,9 +134,9 @@
                                         @case(119)
                                         <span class="btn col-md bg-warning" style="pointer-events: none; cursor: default;">Isi Tarikh Pendaftaran Vesel</span>@break
                                         @case(120)
-                                        <span class="btn col-md bg-warning" style="pointer-events: none; cursor: default;">Mohon Tarikh Pendaftaran Vesel</span>@break
+                                        <span class="btn col-md bg-warning" style="pointer-events: none; cursor: default;">Tarikh Pendaftaran Vesel Sedang Disemak</span>@break
                                         @case(121)
-                                        <span class="btn col-md bg-success" style="pointer-events: none; cursor: default;">Diproses Peringkat Ibu Pejabat</span>@break
+                                        <span class="btn col-md bg-warning" style="pointer-events: none; cursor: default;">Sila Hadir Pemeriksaan Pendaftaran Vesel</span>@break
                                         @case(122)
                                         <span class="btn col-md bg-warning" style="pointer-events: none; cursor: default;">Diproses Peringkat Daerah</span>@break
                                         @case(123)
@@ -148,7 +148,7 @@
                                         @case(126)
                                         <span class="btn col-md bg-success" style="pointer-events: none; cursor: default;">Diproses Peringkat Ibu Pejabat</span>@break
                                         @case(127)
-                                        <span class="btn col-md bg-success" style="pointer-events: none; cursor: default;">Diproses Peringkat Ibu Pejabat</span>@break
+                                        <span class="btn col-md bg-success" style="pointer-events: none; cursor: default;">Permohonan Berjaya!</span>@break
                                         @case(128)
                                         <span class="btn col-md bg-success" style="pointer-events: none; cursor: default;">Permohonan Berjaya!</span>@break
                                         @default
