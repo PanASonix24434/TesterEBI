@@ -36,7 +36,6 @@ use App\Http\Controllers\SubsistenceAllowancePayment\SubPayGenerateAllocationCon
 use App\Http\Controllers\SubsistenceAllowancePayment\SubPayGenerateNameController;
 use App\Http\Controllers\SubsistenceAllowancePayment\SubPayGenerateNameHqController;
 use App\Http\Controllers\SubsistenceAllowancePayment\SubPayGenerateNameStateController;
-use App\Http\Controllers\SubsistenceAllowancePayment\SubPaySupportDistrictController;
 use App\Http\Controllers\SubsistenceAllowancePayment\SubPayPaymentOutcomeController;
 use App\Http\Controllers\SubsistenceAllowancePayment\SubPaySupportDistrictController;
 use App\Http\Controllers\SubsistenceAllowancePayment\SubPayVerificationDistrictController;
@@ -4185,8 +4184,6 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 
         return $message;
     })->middleware('auth');
-
-});
 
 // Route::group(['prefix' => 'Mydid', 'as' => 'Mydid.'], function () {
 
