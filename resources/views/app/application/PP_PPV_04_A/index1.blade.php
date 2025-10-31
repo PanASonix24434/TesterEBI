@@ -340,7 +340,7 @@
                             @endforelse
                         </tbody>
                     </table>
-<h1>faris 31 okt 2025</h1>
+
                     <!-- Pagination Section -->
                     <div class="mt-4">
                         {{ $applications->links() }}
