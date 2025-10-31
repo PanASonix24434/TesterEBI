@@ -31,7 +31,7 @@
                     </div>
                 </div>
             </div>
-<h1>test ci/cd</h1>
+
             <!-- row -->
             <div class="row">
                 <div class="col-12">
