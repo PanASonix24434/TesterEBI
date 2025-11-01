@@ -333,7 +333,7 @@
                                                         </div>
 
                                                         <div class="tab-pane fade" id="dokumen" role="tabpanel" aria-labelledby="dokumen-tab">
-                                                            @include('app.pptpu.partial.dokumen', [])
+                                                            @include('app.partial.tab.dokumen.skrin_1', [])
                                                         </div>
 
                                                         <div class="tab-pane fade" id="ukuran_vessel" role="tabpanel" aria-labelledby="ukuran_vessel_tab">
@@ -399,37 +399,37 @@
                                                                                     <tr>
                                                                                         <td>A</td>
                                                                                         <td>
-                                                                                            <input type="text" name="a" id="a" class="form-control" value="{{ optional($vesselSpec)->ugv_a ?? '' }}" readonly>
+                                                                                            <input type="text" name="a" id="a" class="form-control" value="{{ $vesselSpec->ugv_a ?? '' }}" readonly>
                                                                                         </td>
                                                                                     </tr>
                                                                                     <tr>
                                                                                         <td>B</td>
                                                                                         <td>
-                                                                                            <input type="text" name="b" id="b" class="form-control" value="{{ optional($vesselSpec)->ugv_b ?? '' }}" readonly>
+                                                                                            <input type="text" name="b" id="b" class="form-control" value="{{ $vesselSpec->ugv_b ?? '' }}" readonly>
                                                                                         </td>
                                                                                     </tr>
                                                                                     <tr>
                                                                                         <td>C</td>
                                                                                         <td>
-                                                                                            <input type="text" name="c" id="c" class="form-control" value="{{ optional($vesselSpec)->ugv_c ?? '' }}" readonly>
+                                                                                            <input type="text" name="c" id="c" class="form-control" value="{{ $vesselSpec->ugv_c ?? '' }}" readonly>
                                                                                         </td>
                                                                                     </tr>
                                                                                     <tr>
                                                                                         <td>D</td>
                                                                                         <td>
-                                                                                            <input type="text" name="d" id="d" class="form-control" value="{{ optional($vesselSpec)->ugv_d ?? '' }}" readonly>
+                                                                                            <input type="text" name="d" id="d" class="form-control" value="{{ $vesselSpec->ugv_d ?? '' }}" readonly>
                                                                                         </td>
                                                                                     </tr>
                                                                                     <tr>
                                                                                         <td>E</td>
                                                                                         <td>
-                                                                                            <input type="text" name="e" id="e" class="form-control" value="{{ optional($vesselSpec)->ugv_e ?? '' }}" readonly>
+                                                                                            <input type="text" name="e" id="e" class="form-control" value="{{ $vesselSpec->ugv_e ?? '' }}" readonly>
                                                                                         </td>
                                                                                     </tr>
                                                                                     <tr>
                                                                                         <td>F</td>
                                                                                         <td>
-                                                                                            <input type="text" name="f" id="f" class="form-control" value="{{ optional($vesselSpec)->ugv_f ?? '' }}" readonly>
+                                                                                            <input type="text" name="f" id="f" class="form-control" value="{{ $vesselSpec->ugv_f ?? '' }}" readonly>
                                                                                         </td>
                                                                                     </tr>
                                                                                 </tbody>
@@ -456,31 +456,31 @@
                                                                                 <tr>
                                                                                     <td>Jenama</td>
                                                                                     <td>
-                                                                                        <input type="text" name="jenama" id="jenama" class="form-control" value="{{ optional($vesselSpec)->brand ?? '' }}" readonly>
+                                                                                        <input type="text" name="jenama" id="jenama" class="form-control" value="{{ $vesselSpec->brand ?? '' }}" readonly>
                                                                                     </td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td>Model</td>
                                                                                     <td>
-                                                                                        <input type="text" name="model" id="model" class="form-control" value="{{ optional($vesselSpec)->model ?? '' }}" readonly>
+                                                                                        <input type="text" name="model" id="model" class="form-control" value="{{ $vesselSpec->model ?? '' }}" readonly>
                                                                                     </td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td>Turbo</td>
                                                                                     <td>
-                                                                                        <input type="text" name="turbo" id="turbo" class="form-control" value="{{ optional($vesselSpec)->turbo !== null ? (optional($vesselSpec)->turbo ? 'Ya' : 'Tidak') : '' }}" readonly>
+                                                                                        <input type="text" name="turbo" id="turbo" class="form-control" value="{{ isset($vesselSpec->turbo) ? ($vesselSpec->turbo ? 'Ya' : 'Tidak') : '' }}" readonly>
                                                                                     </td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td>Kuasa Kuda (hp)</td>
                                                                                     <td>
-                                                                                        <input type="text" name="kuasa_kuda" id="kuasa_kuda" class="form-control" value="{{ optional($vesselSpec)->power_hp ?? '' }}" readonly>
+                                                                                        <input type="text" name="kuasa_kuda" id="kuasa_kuda" class="form-control" value="{{ $vesselSpec->power_hp ?? '' }}" readonly>
                                                                                     </td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td>No. Enjin</td>
                                                                                     <td>
-                                                                                        <input type="text" name="no_enjin" id="no_enjin" class="form-control" value="{{ optional($vesselSpec)->engine_number ?? '' }}" readonly>
+                                                                                        <input type="text" name="no_enjin" id="no_enjin" class="form-control" value="{{ $vesselSpec->engine_number ?? '' }}" readonly>
                                                                                     </td>
                                                                                 </tr>
                                                                         </tbody>
@@ -495,12 +495,11 @@
                                                                     <div>
                                                                         <h5 class="fw-bold mb-0">Status Permohonan</h5>
                                                                         <small class="text-muted">
-                                                                            Perjalanan status permohonan dari mula dihantar sehingga keputusan dibuat
+                                                                        Perjalanan status permohonan dari mula dihantar sehingga keputusan dibuat
                                                                         </small>
                                                                     </div>
                                                                 </div>
                                                                 <hr class="mt-2">
-
                                                                 @if ($approvalHistory->count() > 0)
                                                                     @php
                                                                         $isRayuan = !empty($applications->rayuan_at);
@@ -593,11 +592,11 @@
                                                             </div>
                                                         </div>
 
-                                                        @if(!empty($rayuan) && is_iterable($rayuan) && count($rayuan) > 0)
+                                                        @if($rayuan != null)
                                                         <div class="tab-pane fade" id="rayuan" role="tabpanel" aria-labelledby="rayuan-tab">
 
                                                             <h5 class="fw-bold mb-0">Alasan Rayuan Pemohon</h5>
-                                                                <p>{{ $applications->rayuan_detail ?? '-' }}</p>
+                                                                <p>{{ $applications->rayuan_detail }}</p>
                                                             <hr>
 
                                                             <h5 class="fw-bold mb-0">Maklumat Dokumen</h5>
@@ -619,22 +618,14 @@
                                                                         @foreach($rayuan as $dokumen)
                                                                         <tr>
                                                                             <td>{{ $loop->iteration }}</td>
-                                                                            <td>{{ $dokumen->rayuan_doc ?? '-' }}</td>
-                                                                            <td>{{ $dokumen->rayuan_doc_details ?? '-' }}</td>
-                                                                            <td>{{ !empty($dokumen->created_at) ? \Carbon\Carbon::parse($dokumen->created_at)->format('d-m-Y H:i:s a') : '-' }}</td>
+                                                                            <td>{{ $dokumen->rayuan_doc }}</td>
+                                                                            <td>{{ $dokumen->rayuan_doc_details }}</td>
+                                                                            <td>{{ $dokumen->created_at }}</td>
                                                                             <td>
                                                                                 @if(!empty($dokumen->rayuan_doc))
-                                                                                    {{-- show link even if file may not exist on disk; optional file_exists check avoids broken links --}}
-                                                                                    @php $filePath = public_path('rayuan/' . $dokumen->rayuan_doc); @endphp
-                                                                                    @if(file_exists($filePath))
-                                                                                        <a href="{{ asset('rayuan/' . $dokumen->rayuan_doc) }}" target="_blank" class="btn btn-primary ms-1" title="Lihat Fail">
-                                                                                            <i class="fa fa-search"></i>
-                                                                                        </a>
-                                                                                    @else
-                                                                                        <a href="{{ asset('rayuan/' . $dokumen->rayuan_doc) }}" target="_blank" class="btn btn-primary ms-1" title="Lihat Fail (mungkin tidak wujud di server)">
-                                                                                            <i class="fa fa-search"></i>
-                                                                                        </a>
-                                                                                    @endif
+                                                                                    <a href="{{ asset('rayuan/' . $dokumen->rayuan_doc) }}" target="_blank" class="btn btn-primary ms-1" title="Lihat Fail">
+                                                                                        <i class="fa fa-search"></i>
+                                                                                    </a>
                                                                                 @else
                                                                                     -
                                                                                 @endif
@@ -643,12 +634,6 @@
                                                                         @endforeach
                                                                     </tbody>
                                                                 </table>
-                                                            </div>
-                                                        </div>
-                                                        @else
-                                                        <div class="tab-pane fade" id="rayuan" role="tabpanel" aria-labelledby="rayuan-tab">
-                                                            <div class="p-3 text-center text-muted">
-                                                                Tiada dokumen rayuan untuk permohonan ini.
                                                             </div>
                                                         </div>
                                                         @endif
@@ -671,322 +656,463 @@
                                                                         @csrf
                                                                         <input type="hidden" name="id_application" value="{{ $applications->id }}">
                                                                         <input type="hidden" name="user_id_pegawai" value="{{ auth()->user()->id }}">
+                                                                                
+                                                                                @if($applications->jenis_peralatan == 2)
+                                                                                    <p class="text-danger">* bagi Tukar Peralatan <strong>Komersil ke Komersil</strong>, jika diluluskan permohonan ini akan menjadi <strong>kelulusan bersyarat</strong> iaitu <strong>pemohon perlu membuat permohonan ubah suai vesel / ganti kulit</strong></p>
+                                                                                @endif
 
-                                                                        @if($applications->jenis_peralatan == 2)
-                                                                            <p class="text-danger">* bagi Tukar Peralatan <strong>Komersil ke Komersil</strong>, jika diluluskan permohonan ini akan menjadi <strong>kelulusan bersyarat</strong> iaitu <strong>pemohon perlu membuat permohonan ubah suai vesel / ganti kulit</strong></p>
-                                                                        @endif
+                                                                            
+                                                                                @if(auth()->user()->hasRole('FA (D)'))
+                                                                                    @php $idPegawai = 2; @endphp
+                                                                                    <p class="text-muted">Maklumat dan Dokumen Permohonan :</p>
+                                                                                    <div class="d-flex mb-4 gap-4">
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="1" required>
+                                                                                            <label class="form-check-label" for="semakan_1">Lengkap</label>
+                                                                                        </div>
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="2" required>
+                                                                                            <label class="form-check-label" for="semakan_2">Tidak Lengkap</label>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div class="mb-3">
+                                                                                        <div class="mb-3 pl-0">
+                                                                                            <label class="fw-bold mb-0">Ulasan <span class="text-danger">*</span></label><br>
+                                                                                            <small class="text-muted">Sila nyatakan ulasan berkaitan dengan semakan ini</small>
+                                                                                        </div>
+                                                                                        
+                                                                                        <textarea id="ulasan_pegawai_penggesahan" name="ulasan_pegawai_penggesahan" class="form-control" rows="5" placeholder="Masukkan ulasan" style="margin-bottom: 10px; text-transform:uppercase;" oninput="this.value = this.value.toUpperCase();"></textarea>
+                                                                                    </div>
+                                                                                    
+                                                                                @endif
+                                                                                @if(auth()->user()->hasRole('KDP'))
+                                                                                    @php $idPegawai = 3; @endphp
+                                                                                    <div class="d-flex mb-4 gap-4">
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="3" required>
+                                                                                            <label class="form-check-label" for="semakan_1">Disokong</label>
+                                                                                        </div>
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="4" required>
+                                                                                            <label class="form-check-label" for="semakan_1">Tidak Disokong</label>
+                                                                                        </div>
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="2" required>
+                                                                                            <label class="form-check-label" for="semakan_2">Tidak Lengkap</label>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div class="mb-3">
+                                                                                        <div class="mb-3 pl-0">
+                                                                                            <label class="fw-bold mb-0">Ulasan <span class="text-danger">*</span></label><br>
+                                                                                            <small class="text-muted">Sila nyatakan ulasan berkaitan dengan semakan ini</small>
+                                                                                        </div>
+                                                                                        <textarea id="ulasan_pegawai_penggesahan" name="ulasan_pegawai_penggesahan" class="form-control" rows="5" placeholder="Masukkan ulasan" style="margin-bottom: 10px; text-transform:uppercase;" oninput="this.value = this.value.toUpperCase();"></textarea>
+                                                                                        <input type="hidden" name="vesel_id" value="{{ $applications->no_pendaftaran_vesel }}">
+                                                                                    </div>
+                                                                                @endif
+                                                                                @if(auth()->user()->hasRole('PPW'))
+                                                                                    @php $idPegawai = 4; @endphp
+                                                                                        <div class="d-flex mb-4 gap-4">
+                                                                                            <div class="form-check">
+                                                                                                <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="3" required>
+                                                                                                <label class="form-check-label" for="semakan_1">Disokong</label>
+                                                                                            </div>
+                                                                                            <div class="form-check">
+                                                                                                <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="4" required>
+                                                                                                <label class="form-check-label" for="semakan_1">Tidak Disokong</label>
+                                                                                            </div>
+                                                                                            <div class="form-check">
+                                                                                                <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="2" required>
+                                                                                                <label class="form-check-label" for="semakan_2">Tidak Lengkap</label>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="mb-3">
+                                                                                            <div class="mb-3 pl-0">
+                                                                                                <label class="fw-bold mb-0">Ulasan <span class="text-danger">*</span></label><br>
+                                                                                                <small class="text-muted">Sila nyatakan ulasan berkaitan dengan semakan ini</small>
+                                                                                            </div>
+                                                                                            <textarea id="ulasan_pegawai_penggesahan" name="ulasan_pegawai_penggesahan" class="form-control" rows="5" placeholder="Masukkan ulasan" style="margin-bottom: 10px; text-transform:uppercase;" oninput="this.value = this.value.toUpperCase();"></textarea>
+                                                                                        </div>
+                                                                                @endif
+                                                                                @if(auth()->user()->hasRole('FA (N)'))
+                                                                                    @php $idPegawai = 5; @endphp
+                                                                                    <div class="d-flex mb-4 gap-4">
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="1" required>
+                                                                                            <label class="form-check-label" for="semakan_1">Lengkap</label>
+                                                                                        </div>
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="2" required>
+                                                                                            <label class="form-check-label" for="semakan_2">Tidak Lengkap</label>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div class="mb-3">
+                                                                                        <div class="mb-3 pl-0">
+                                                                                            <label class="fw-bold mb-0">Ulasan <span class="text-danger">*</span></label><br>
+                                                                                            <small class="text-muted">Sila nyatakan ulasan berkaitan dengan semakan ini</small>
+                                                                                        </div>
+                                                                                        <textarea id="ulasan_pegawai_penggesahan" name="ulasan_pegawai_penggesahan" class="form-control" rows="5" placeholder="Masukkan ulasan" style="margin-bottom: 10px; text-transform:uppercase;" oninput="this.value = this.value.toUpperCase();"></textarea>
+                                                                                    </div>
+                                                                                @endif
+                                                                                @if(auth()->user()->hasRole('KC (N)'))
+                                                                                    @php $idPegawai = 6; @endphp
+                                                                                    <div class="d-flex mb-4 gap-4">
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="3" required>
+                                                                                            <label class="form-check-label" for="semakan_1">Disokong</label>
+                                                                                        </div>
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="4" required>
+                                                                                            <label class="form-check-label" for="semakan_1">Tidak Disokong</label>
+                                                                                        </div>
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="2" required>
+                                                                                            <label class="form-check-label" for="semakan_2">Tidak Lengkap</label>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div class="mb-3">
+                                                                                        <div class="mb-3 pl-0">
+                                                                                            <label class="fw-bold mb-0">Ulasan <span class="text-danger">*</span></label><br>
+                                                                                            <small class="text-muted">Sila nyatakan ulasan berkaitan dengan semakan ini</small>
+                                                                                        </div>
+                                                                                        <textarea id="ulasan_pegawai_penggesahan" name="ulasan_pegawai_penggesahan" class="form-control" rows="5" placeholder="Masukkan ulasan" style="margin-bottom: 10px; text-transform:uppercase;" oninput="this.value = this.value.toUpperCase();"></textarea>
+                                                                                    </div>
+                                                                                @endif
+                                                                                @if(auth()->user()->hasRole('PPN'))
+                                                                                    @php $idPegawai = 7; @endphp
+                                                                                    @if($applications->jenis_peralatan == 1)
+                                                                                    
+                                                                                    <div class="d-flex mb-4 gap-4">
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="5" required>
+                                                                                            <label class="form-check-label" for="semakan_1">Diluluskan</label>
+                                                                                        </div>
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="6" required>
+                                                                                            <label class="form-check-label" for="semakan_1">Tidak Diluluskan</label>
+                                                                                        </div>
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="1" required>
+                                                                                            <label class="form-check-label" for="semakan_2">Lengkap</label>
+                                                                                        </div>
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="2" required>
+                                                                                            <label class="form-check-label" for="semakan_2">Tidak Lengkap</label>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div class="mb-3">
+                                                                                        <div class="mb-3 pl-0">
+                                                                                            <label class="fw-bold mb-0">Ulasan <span class="text-danger">*</span></label><br>
+                                                                                            <small class="text-muted">Sila nyatakan ulasan berkaitan dengan semakan ini</small>
+                                                                                        </div>
+                                                                                        <textarea id="ulasan_pegawai_penggesahan" name="ulasan_pegawai_penggesahan" class="form-control" rows="5" placeholder="Masukkan ulasan" style="margin-bottom: 10px; text-transform:uppercase;" oninput="this.value = this.value.toUpperCase();"></textarea>
+                                                                                        <input type="hidden" name="vesel_grt" value="{{ $applications->grt }}">
+                                                                                    </div>
+                                                                                    @else 
+                                                                                    <div class="d-flex mb-4 gap-4">
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="1" required>
+                                                                                            <label class="form-check-label" for="semakan_2">Lengkap</label>
+                                                                                        </div>
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="2" required>
+                                                                                            <label class="form-check-label" for="semakan_2">Tidak Lengkap</label>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div class="mb-3">
+                                                                                        <div class="mb-3 pl-0">
+                                                                                            <label class="fw-bold mb-0">Ulasan <span class="text-danger">*</span></label><br>
+                                                                                            <small class="text-muted">Sila nyatakan ulasan berkaitan dengan semakan ini</small>
+                                                                                        </div>
+                                                                                        <textarea id="ulasan_pegawai_penggesahan" name="ulasan_pegawai_penggesahan" class="form-control" rows="5" placeholder="Masukkan ulasan" style="margin-bottom: 10px; text-transform:uppercase;" oninput="this.value = this.value.toUpperCase();"></textarea>
+                                                                                        <input type="hidden" name="jenis_peralatan" value="{{ $applications->jenis_peralatan }}">            
+                                                                                    </div>
+                                                                                    
+                                                                                    @endif
+                                                                                @endif
+                                                                                @if(auth()->user()->hasRole('JPLS'))
+                                                                                    @php $idPegawai = 8; @endphp
+                                                                                    @if($applications->jenis_peralatan == 1)
+                                                                                    
+                                                                                    <div class="d-flex mb-4 gap-4">
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="5" required>
+                                                                                            <label class="form-check-label" for="semakan_1">Diluluskan</label>
+                                                                                        </div>
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="6" required>
+                                                                                            <label class="form-check-label" for="semakan_1">Tidak Diluluskan</label>
+                                                                                        </div>
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="1" required>
+                                                                                            <label class="form-check-label" for="semakan_2">Lengkap</label>
+                                                                                        </div>
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="2" required>
+                                                                                            <label class="form-check-label" for="semakan_2">Tidak Lengkap</label>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div class="mb-3">
+                                                                                        <div class="mb-3 pl-0">
+                                                                                            <label class="fw-bold mb-0">Ulasan <span class="text-danger">*</span></label><br>
+                                                                                            <small class="text-muted">Sila nyatakan ulasan berkaitan dengan semakan ini</small>
+                                                                                        </div>
+                                                                                        <textarea id="ulasan_pegawai_penggesahan" name="ulasan_pegawai_penggesahan" class="form-control" rows="5" placeholder="Masukkan ulasan" style="margin-bottom: 10px; text-transform:uppercase;" oninput="this.value = this.value.toUpperCase();"></textarea>
+                                                                                        <input type="hidden" name="vesel_grt" value="{{ $applications->grt }}">
+                                                                                    </div>
+                                                                                    @else 
+                                                                                    <div class="d-flex mb-4 gap-4">
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="1" required>
+                                                                                            <label class="form-check-label" for="semakan_2">Lengkap</label>
+                                                                                        </div>
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="2" required>
+                                                                                            <label class="form-check-label" for="semakan_2">Tidak Lengkap</label>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div class="mb-3">
+                                                                                        <div class="mb-3 pl-0">
+                                                                                            <label class="fw-bold mb-0">Ulasan <span class="text-danger">*</span></label><br>
+                                                                                            <small class="text-muted">Sila nyatakan ulasan berkaitan dengan semakan ini</small>
+                                                                                        </div>
+                                                                                        <textarea id="ulasan_pegawai_penggesahan" name="ulasan_pegawai_penggesahan" class="form-control" rows="5" placeholder="Masukkan ulasan" style="margin-bottom: 10px; text-transform:uppercase;" oninput="this.value = this.value.toUpperCase();"></textarea>
+                                                                                        <input type="hidden" name="jenis_peralatan" value="{{ $applications->jenis_peralatan }}">            
+                                                                                    </div>
+                                                                                    
+                                                                                    @endif
+                                                                                @endif
+                                                                                @if(auth()->user()->hasRole('PL (HQ)'))
+                                                                                    @php $idPegawai = 9; @endphp
+                                                                                    @if($applications->jenis_peralatan == 1)
+                                                                                    <div class="d-flex mb-4 gap-4">
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="1" required>
+                                                                                            <label class="form-check-label" for="semakan_2">Lengkap</label>
+                                                                                        </div>
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="2" required>
+                                                                                            <label class="form-check-label" for="semakan_2">Tidak Lengkap</label>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div class="mb-3">
+                                                                                        <div class="mb-3 pl-0">
+                                                                                            <label class="fw-bold mb-0">Ulasan <span class="text-danger">*</span></label><br>
+                                                                                            <small class="text-muted">Sila nyatakan ulasan berkaitan dengan semakan ini</small>
+                                                                                        </div>
+                                                                                        <textarea id="ulasan_pegawai_penggesahan" name="ulasan_pegawai_penggesahan" class="form-control" rows="5" placeholder="Masukkan ulasan" style="margin-bottom: 10px; text-transform:uppercase;" oninput="this.value = this.value.toUpperCase();"></textarea>
+                                                                                                
+                                                                                    </div>
 
-                                                                        {{-- Role-specific radio options and extra hidden fields --}}
-                                                                        @if(auth()->user()->hasRole('FA (D)'))
-                                                                            <div class="d-flex mb-4 gap-4">
-                                                                                <div class="form-check">
-                                                                                    <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_fad_1" value="1" required>
-                                                                                    <label class="form-check-label" for="status_fad_1">Lengkap</label>
-                                                                                </div>
-                                                                                <div class="form-check">
-                                                                                    <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_fad_2" value="2" required>
-                                                                                    <label class="form-check-label" for="status_fad_2">Tidak Lengkap</label>
-                                                                                </div>
-                                                                            </div>
-                                                                        @endif
+                                                                                    @else
+                                                                                    <div class="d-flex mb-4 gap-4">
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="3" required>
+                                                                                            <label class="form-check-label" for="semakan_1">Disokong</label>
+                                                                                        </div>
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="4" required>
+                                                                                            <label class="form-check-label" for="semakan_1">Tidak Disokong</label>
+                                                                                        </div>
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="2" required>
+                                                                                            <label class="form-check-label" for="semakan_2">Tidak Lengkap</label>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div class="mb-3">
+                                                                                        <div class="mb-3 pl-0">
+                                                                                            <label class="fw-bold mb-0">Ulasan <span class="text-danger">*</span></label><br>
+                                                                                            <small class="text-muted">Sila nyatakan ulasan berkaitan dengan semakan ini</small>
+                                                                                        </div>
+                                                                                        <textarea id="ulasan_pegawai_penggesahan" name="ulasan_pegawai_penggesahan" class="form-control" rows="5" placeholder="Masukkan ulasan" style="margin-bottom: 10px; text-transform:uppercase;" oninput="this.value = this.value.toUpperCase();"></textarea>
+                                                                                        <input type="hidden" name="jenis_peralatan" value="{{ $applications->jenis_peralatan }}">
+                                                                                    </div>
+                                                                                    @endif
+                                                                                @endif
+                                                                                @if(auth()->user()->hasRole('PPPLD (HQ)'))
+                                                                                    @php $idPegawai = 10; @endphp
+                                                                                    @if($applications->jenis_peralatan == 1)
+                                                                                    <div class="d-flex mb-4 gap-4">
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="1" required>
+                                                                                            <label class="form-check-label" for="semakan_2">Lengkap</label>
+                                                                                        </div>
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="2" required>
+                                                                                            <label class="form-check-label" for="semakan_2">Tidak Lengkap</label>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div class="mb-3">
+                                                                                        <div class="mb-3 pl-0">
+                                                                                            <label class="fw-bold mb-0">Ulasan <span class="text-danger">*</span></label><br>
+                                                                                            <small class="text-muted">Sila nyatakan ulasan berkaitan dengan semakan ini</small>
+                                                                                        </div>
+                                                                                        <textarea id="ulasan_pegawai_penggesahan" name="ulasan_pegawai_penggesahan" class="form-control" rows="5" placeholder="Masukkan ulasan" style="margin-bottom: 10px; text-transform:uppercase;" oninput="this.value = this.value.toUpperCase();"></textarea>
+                                                                                                
+                                                                                    </div>
 
-                                                                        @if(auth()->user()->hasRole('KDP'))
-                                                                            <div class="d-flex mb-4 gap-4">
-                                                                                <div class="form-check">
-                                                                                    <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_kdp_3" value="3" required>
-                                                                                    <label class="form-check-label" for="status_kdp_3">Disokong</label>
-                                                                                </div>
-                                                                                <div class="form-check">
-                                                                                    <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_kdp_4" value="4" required>
-                                                                                    <label class="form-check-label" for="status_kdp_4">Tidak Disokong</label>
-                                                                                </div>
-                                                                                <div class="form-check">
-                                                                                    <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_kdp_2" value="2" required>
-                                                                                    <label class="form-check-label" for="status_kdp_2">Tidak Lengkap</label>
-                                                                                </div>
-                                                                            </div>
-                                                                            <input type="hidden" name="vesel_id" value="{{ $applications->no_pendaftaran_vesel }}">
-                                                                        @endif
+                                                                                    @else
+                                                                                    <div class="d-flex mb-4 gap-4">
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="3" required>
+                                                                                            <label class="form-check-label" for="semakan_1">Disokong</label>
+                                                                                        </div>
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="4" required>
+                                                                                            <label class="form-check-label" for="semakan_1">Tidak Disokong</label>
+                                                                                        </div>
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="2" required>
+                                                                                            <label class="form-check-label" for="semakan_2">Tidak Lengkap</label>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div class="mb-3">
+                                                                                        <div class="mb-3 pl-0">
+                                                                                            <label class="fw-bold mb-0">Ulasan <span class="text-danger">*</span></label><br>
+                                                                                            <small class="text-muted">Sila nyatakan ulasan berkaitan dengan semakan ini</small>
+                                                                                        </div>
+                                                                                        <textarea id="ulasan_pegawai_penggesahan" name="ulasan_pegawai_penggesahan" class="form-control" rows="5" placeholder="Masukkan ulasan" style="margin-bottom: 10px; text-transform:uppercase;" oninput="this.value = this.value.toUpperCase();"></textarea>
+                                                                                        <input type="hidden" name="jenis_peralatan" value="{{ $applications->jenis_peralatan }}">
+                                                                                    </div>
+                                                                                    @endif
+                                                                                @endif
+                                                                                @if(auth()->user()->hasRole('PT (HQ)'))
+                                                                                    @php $idPegawai = 11; @endphp
+                                                                                    @if($applications->jenis_peralatan == 1)
+                                                                                    <div class="d-flex mb-4 gap-4">
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="1" required>
+                                                                                            <label class="form-check-label" for="semakan_2">Lengkap</label>
+                                                                                        </div>
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="2" required>
+                                                                                            <label class="form-check-label" for="semakan_2">Tidak Lengkap</label>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div class="mb-3">
+                                                                                        <div class="mb-3 pl-0">
+                                                                                            <label class="fw-bold mb-0">Ulasan <span class="text-danger">*</span></label><br>
+                                                                                            <small class="text-muted">Sila nyatakan ulasan berkaitan dengan semakan ini</small>
+                                                                                        </div>
+                                                                                        <textarea id="ulasan_pegawai_penggesahan" name="ulasan_pegawai_penggesahan" class="form-control" rows="5" placeholder="Masukkan ulasan" style="margin-bottom: 10px; text-transform:uppercase;" oninput="this.value = this.value.toUpperCase();"></textarea>
+                                                                                                
+                                                                                    </div>
 
-                                                                        @if(auth()->user()->hasRole('PPW'))
-                                                                            <div class="d-flex mb-4 gap-4">
-                                                                                <div class="form-check">
-                                                                                    <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_ppw_3" value="3" required>
-                                                                                    <label class="form-check-label" for="status_ppw_3">Disokong</label>
-                                                                                </div>
-                                                                                <div class="form-check">
-                                                                                    <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_ppw_4" value="4" required>
-                                                                                    <label class="form-check-label" for="status_ppw_4">Tidak Disokong</label>
-                                                                                </div>
-                                                                                <div class="form-check">
-                                                                                    <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_ppw_2" value="2" required>
-                                                                                    <label class="form-check-label" for="status_ppw_2">Tidak Lengkap</label>
-                                                                                </div>
-                                                                            </div>
-                                                                        @endif
-
-                                                                        @if(auth()->user()->hasRole('FA (N)'))
-                                                                            <div class="d-flex mb-4 gap-4">
-                                                                                <div class="form-check">
-                                                                                    <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_fan_1" value="1" required>
-                                                                                    <label class="form-check-label" for="status_fan_1">Lengkap</label>
-                                                                                </div>
-                                                                                <div class="form-check">
-                                                                                    <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_fan_2" value="2" required>
-                                                                                    <label class="form-check-label" for="status_fan_2">Tidak Lengkap</label>
-                                                                                </div>
-                                                                            </div>
-                                                                        @endif
-
-                                                                        @if(auth()->user()->hasRole('KC (N)'))
-                                                                            <div class="d-flex mb-4 gap-4">
-                                                                                <div class="form-check">
-                                                                                    <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_kcn_3" value="3" required>
-                                                                                    <label class="form-check-label" for="status_kcn_3">Disokong</label>
-                                                                                </div>
-                                                                                <div class="form-check">
-                                                                                    <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_kcn_4" value="4" required>
-                                                                                    <label class="form-check-label" for="status_kcn_4">Tidak Disokong</label>
-                                                                                </div>
-                                                                                <div class="form-check">
-                                                                                    <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_kcn_2" value="2" required>
-                                                                                    <label class="form-check-label" for="status_kcn_2">Tidak Lengkap</label>
-                                                                                </div>
-                                                                            </div>
-                                                                        @endif
-
-                                                                        @if(auth()->user()->hasRole('PPN'))
-                                                                            @if($applications->jenis_peralatan == 1)
-                                                                                <div class="d-flex mb-4 gap-4">
-                                                                                    <div class="form-check">
-                                                                                        <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_ppn_5" value="5" required>
-                                                                                        <label class="form-check-label" for="status_ppn_5">Diluluskan</label>
+                                                                                    @else
+                                                                                    <div class="d-flex mb-4 gap-4">
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="3" required>
+                                                                                            <label class="form-check-label" for="semakan_1">Disokong</label>
+                                                                                        </div>
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="4" required>
+                                                                                            <label class="form-check-label" for="semakan_1">Tidak Disokong</label>
+                                                                                        </div>
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="2" required>
+                                                                                            <label class="form-check-label" for="semakan_2">Tidak Lengkap</label>
+                                                                                        </div>
                                                                                     </div>
-                                                                                    <div class="form-check">
-                                                                                        <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_ppn_6" value="6" required>
-                                                                                        <label class="form-check-label" for="status_ppn_6">Tidak Diluluskan</label>
+                                                                                    <div class="mb-3">
+                                                                                        <div class="mb-3 pl-0">
+                                                                                            <label class="fw-bold mb-0">Ulasan <span class="text-danger">*</span></label><br>
+                                                                                            <small class="text-muted">Sila nyatakan ulasan berkaitan dengan semakan ini</small>
+                                                                                        </div>
+                                                                                        <textarea id="ulasan_pegawai_penggesahan" name="ulasan_pegawai_penggesahan" class="form-control" rows="5" placeholder="Masukkan ulasan" style="margin-bottom: 10px; text-transform:uppercase;" oninput="this.value = this.value.toUpperCase();"></textarea>
+                                                                                        <input type="hidden" name="jenis_peralatan" value="{{ $applications->jenis_peralatan }}">
                                                                                     </div>
-                                                                                    <div class="form-check">
-                                                                                        <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_ppn_1" value="1" required>
-                                                                                        <label class="form-check-label" for="status_ppn_1">Lengkap</label>
+                                                                                    @endif
+                                                                                @endif
+                                                                                @if(auth()->user()->hasRole('KCPL (HQ)'))
+                                                                                    @php $idPegawai = 12; @endphp
+                                                                                    <div class="d-flex mb-4 gap-4">
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="1" required>
+                                                                                            <label class="form-check-label" for="semakan_2">Lengkap</label>
+                                                                                        </div>
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="2" required>
+                                                                                            <label class="form-check-label" for="semakan_2">Tidak Lengkap</label>
+                                                                                        </div>
                                                                                     </div>
-                                                                                    <div class="form-check">
-                                                                                        <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_ppn_2" value="2" required>
-                                                                                        <label class="form-check-label" for="status_ppn_2">Tidak Lengkap</label>
+                                                                                    <div class="mb-3">
+                                                                                        <div class="mb-3 pl-0">
+                                                                                            <label class="fw-bold mb-0">Ulasan <span class="text-danger">*</span></label><br>
+                                                                                            <small class="text-muted">Sila nyatakan ulasan berkaitan dengan semakan ini</small>
+                                                                                        </div>
+                                                                                        <textarea id="ulasan_pegawai_penggesahan" name="ulasan_pegawai_penggesahan" class="form-control" rows="5" placeholder="Masukkan ulasan" style="margin-bottom: 10px; text-transform:uppercase;" oninput="this.value = this.value.toUpperCase();"></textarea>
+                                                                                                
                                                                                     </div>
-                                                                                </div>
-                                                                                <input type="hidden" name="vesel_grt" value="{{ $applications->grt }}">
-                                                                            @else
-                                                                                <div class="d-flex mb-4 gap-4">
-                                                                                    <div class="form-check">
-                                                                                        <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_ppn_1b" value="1" required>
-                                                                                        <label class="form-check-label" for="status_ppn_1b">Lengkap</label>
+                                                                                @endif
+                                                                                @if(auth()->user()->hasRole('PLD (HQ)'))
+                                                                                    @php $idPegawai = 13; @endphp
+                                                                                    <div class="d-flex mb-4 gap-4">
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="1" required>
+                                                                                            <label class="form-check-label" for="semakan_2">Lengkap</label>
+                                                                                        </div>
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="2" required>
+                                                                                            <label class="form-check-label" for="semakan_2">Tidak Lengkap</label>
+                                                                                        </div>
                                                                                     </div>
-                                                                                    <div class="form-check">
-                                                                                        <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_ppn_2b" value="2" required>
-                                                                                        <label class="form-check-label" for="status_ppn_2b">Tidak Lengkap</label>
+                                                                                    <div class="mb-3">
+                                                                                        <div class="mb-3 pl-0">
+                                                                                            <label class="fw-bold mb-0">Ulasan <span class="text-danger">*</span></label><br>
+                                                                                            <small class="text-muted">Sila nyatakan ulasan berkaitan dengan semakan ini</small>
+                                                                                        </div>
+                                                                                        <textarea id="ulasan_pegawai_penggesahan" name="ulasan_pegawai_penggesahan" class="form-control" rows="5" placeholder="Masukkan ulasan" style="margin-bottom: 10px; text-transform:uppercase;" oninput="this.value = this.value.toUpperCase();"></textarea>
+                                                                                                
                                                                                     </div>
-                                                                                </div>
-                                                                                <input type="hidden" name="jenis_peralatan" value="{{ $applications->jenis_peralatan }}">
-                                                                            @endif
-                                                                        @endif
-
-                                                                        @if(auth()->user()->hasRole('JPLS'))
-                                                                            @if($applications->jenis_peralatan == 1)
-                                                                                <div class="d-flex mb-4 gap-4">
-                                                                                    <div class="form-check">
-                                                                                        <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_jpls_5" value="5" required>
-                                                                                        <label class="form-check-label" for="status_jpls_5">Diluluskan</label>
+                                                                                @endif
+                                                                                @if(auth()->user()->hasRole('KC PT (HQ)'))
+                                                                                    @php $idPegawai = 14; @endphp
+                                                                                    <div class="d-flex mb-4 gap-4">
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="1" required>
+                                                                                            <label class="form-check-label" for="semakan_2">Lengkap</label>
+                                                                                        </div>
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="2" required>
+                                                                                            <label class="form-check-label" for="semakan_2">Tidak Lengkap</label>
+                                                                                        </div>
                                                                                     </div>
-                                                                                    <div class="form-check">
-                                                                                        <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_jpls_6" value="6" required>
-                                                                                        <label class="form-check-label" for="status_jpls_6">Tidak Diluluskan</label>
+                                                                                    <div class="mb-3">
+                                                                                        <div class="mb-3 pl-0">
+                                                                                            <label class="fw-bold mb-0">Ulasan <span class="text-danger">*</span></label><br>
+                                                                                            <small class="text-muted">Sila nyatakan ulasan berkaitan dengan semakan ini</small>
+                                                                                        </div>
+                                                                                        <textarea id="ulasan_pegawai_penggesahan" name="ulasan_pegawai_penggesahan" class="form-control" rows="5" placeholder="Masukkan ulasan" style="margin-bottom: 10px; text-transform:uppercase;" oninput="this.value = this.value.toUpperCase();"></textarea>
+                                                                                                
                                                                                     </div>
-                                                                                    <div class="form-check">
-                                                                                        <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_jpls_1" value="1" required>
-                                                                                        <label class="form-check-label" for="status_jpls_1">Lengkap</label>
+                                                                                @endif
+                                                                                @if(auth()->user()->hasRole('PKBSPT'))
+                                                                                    @php $idPegawai = 15; @endphp
+                                                                                    <div class="d-flex mb-4 gap-4">
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="5" required>
+                                                                                            <label class="form-check-label" for="semakan_1">Diluluskan</label>
+                                                                                        </div>
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="6" required>
+                                                                                            <label class="form-check-label" for="semakan_1">Tidak Diluluskan</label>
+                                                                                        </div>
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="2" required>
+                                                                                            <label class="form-check-label" for="semakan_2">Tidak Lengkap</label>
+                                                                                        </div>
                                                                                     </div>
-                                                                                    <div class="form-check">
-                                                                                        <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_jpls_2" value="2" required>
-                                                                                        <label class="form-check-label" for="status_jpls_2">Tidak Lengkap</label>
+                                                                                    <div class="mb-3">
+                                                                                        <div class="mb-3 pl-0">
+                                                                                            <label class="fw-bold mb-0">Ulasan <span class="text-danger">*</span></label><br>
+                                                                                            <small class="text-muted">Sila nyatakan ulasan berkaitan dengan semakan ini</small>
+                                                                                        </div>
+                                                                                        <textarea id="ulasan_pegawai_penggesahan" name="ulasan_pegawai_penggesahan" class="form-control" rows="5" placeholder="Masukkan ulasan" style="margin-bottom: 10px; text-transform:uppercase;" oninput="this.value = this.value.toUpperCase();"></textarea>
+                                                                                        <input type="hidden" name="vesel_grt" value="{{ $applications->grt }}">          
                                                                                     </div>
-                                                                                </div>
-                                                                                <input type="hidden" name="vesel_grt" value="{{ $applications->grt }}">
-                                                                            @else
-                                                                                <div class="d-flex mb-4 gap-4">
-                                                                                    <div class="form-check">
-                                                                                        <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_jpls_1b" value="1" required>
-                                                                                        <label class="form-check-label" for="status_jpls_1b">Lengkap</label>
-                                                                                    </div>
-                                                                                    <div class="form-check">
-                                                                                        <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_jpls_2b" value="2" required>
-                                                                                        <label class="form-check-label" for="status_jpls_2b">Tidak Lengkap</label>
-                                                                                    </div>
-                                                                                </div>
-                                                                                <input type="hidden" name="jenis_peralatan" value="{{ $applications->jenis_peralatan }}">
-                                                                            @endif
-                                                                        @endif
-
-                                                                        @if(auth()->user()->hasRole('PL (HQ)'))
-                                                                            @if($applications->jenis_peralatan == 1)
-                                                                                <div class="d-flex mb-4 gap-4">
-                                                                                    <div class="form-check">
-                                                                                        <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_plhq_1" value="1" required>
-                                                                                        <label class="form-check-label" for="status_plhq_1">Lengkap</label>
-                                                                                    </div>
-                                                                                    <div class="form-check">
-                                                                                        <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_plhq_2" value="2" required>
-                                                                                        <label class="form-check-label" for="status_plhq_2">Tidak Lengkap</label>
-                                                                                    </div>
-                                                                                </div>
-                                                                            @else
-                                                                                <div class="d-flex mb-4 gap-4">
-                                                                                    <div class="form-check">
-                                                                                        <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_plhq_3" value="3" required>
-                                                                                        <label class="form-check-label" for="status_plhq_3">Disokong</label>
-                                                                                    </div>
-                                                                                    <div class="form-check">
-                                                                                        <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_plhq_4" value="4" required>
-                                                                                        <label class="form-check-label" for="status_plhq_4">Tidak Disokong</label>
-                                                                                    </div>
-                                                                                    <div class="form-check">
-                                                                                        <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_plhq_2" value="2" required>
-                                                                                        <label class="form-check-label" for="status_plhq_2">Tidak Lengkap</label>
-                                                                                    </div>
-                                                                                </div>
-                                                                                <input type="hidden" name="jenis_peralatan" value="{{ $applications->jenis_peralatan }}">
-                                                                            @endif
-                                                                        @endif
-
-                                                                        @if(auth()->user()->hasRole('PPPLD (HQ)'))
-                                                                            @if($applications->jenis_peralatan == 1)
-                                                                                <div class="d-flex mb-4 gap-4">
-                                                                                    <div class="form-check">
-                                                                                        <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_pppld_1" value="1" required>
-                                                                                        <label class="form-check-label" for="status_pppld_1">Lengkap</label>
-                                                                                    </div>
-                                                                                    <div class="form-check">
-                                                                                        <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_pppld_2" value="2" required>
-                                                                                        <label class="form-check-label" for="status_pppld_2">Tidak Lengkap</label>
-                                                                                    </div>
-                                                                                </div>
-                                                                            @else
-                                                                                <div class="d-flex mb-4 gap-4">
-                                                                                    <div class="form-check">
-                                                                                        <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_pppld_3" value="3" required>
-                                                                                        <label class="form-check-label" for="status_pppld_3">Disokong</label>
-                                                                                    </div>
-                                                                                    <div class="form-check">
-                                                                                        <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_pppld_4" value="4" required>
-                                                                                        <label class="form-check-label" for="status_pppld_4">Tidak Disokong</label>
-                                                                                    </div>
-                                                                                    <div class="form-check">
-                                                                                        <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_pppld_2" value="2" required>
-                                                                                        <label class="form-check-label" for="status_pppld_2">Tidak Lengkap</label>
-                                                                                    </div>
-                                                                                </div>
-                                                                                <input type="hidden" name="jenis_peralatan" value="{{ $applications->jenis_peralatan }}">
-                                                                            @endif
-                                                                        @endif
-
-                                                                        @if(auth()->user()->hasRole('PT (HQ)'))
-                                                                            @if($applications->jenis_peralatan == 1)
-                                                                                <div class="d-flex mb-4 gap-4">
-                                                                                    <div class="form-check">
-                                                                                        <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_pt_1" value="1" required>
-                                                                                        <label class="form-check-label" for="status_pt_1">Lengkap</label>
-                                                                                    </div>
-                                                                                    <div class="form-check">
-                                                                                        <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_pt_2" value="2" required>
-                                                                                        <label class="form-check-label" for="status_pt_2">Tidak Lengkap</label>
-                                                                                    </div>
-                                                                                </div>
-                                                                            @else
-                                                                                <div class="d-flex mb-4 gap-4">
-                                                                                    <div class="form-check">
-                                                                                        <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_pt_3" value="3" required>
-                                                                                        <label class="form-check-label" for="status_pt_3">Disokong</label>
-                                                                                    </div>
-                                                                                    <div class="form-check">
-                                                                                        <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_pt_4" value="4" required>
-                                                                                        <label class="form-check-label" for="status_pt_4">Tidak Disokong</label>
-                                                                                    </div>
-                                                                                    <div class="form-check">
-                                                                                        <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_pt_2" value="2" required>
-                                                                                        <label class="form-check-label" for="status_pt_2">Tidak Lengkap</label>
-                                                                                    </div>
-                                                                                </div>
-                                                                                <input type="hidden" name="jenis_peralatan" value="{{ $applications->jenis_peralatan }}">
-                                                                            @endif
-                                                                        @endif
-
-                                                                        @if(auth()->user()->hasRole('KCPL (HQ)'))
-                                                                            <div class="d-flex mb-4 gap-4">
-                                                                                <div class="form-check">
-                                                                                    <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_kcpl_1" value="1" required>
-                                                                                    <label class="form-check-label" for="status_kcpl_1">Lengkap</label>
-                                                                                </div>
-                                                                                <div class="form-check">
-                                                                                    <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_kcpl_2" value="2" required>
-                                                                                    <label class="form-check-label" for="status_kcpl_2">Tidak Lengkap</label>
-                                                                                </div>
-                                                                            </div>
-                                                                        @endif
-
-                                                                        @if(auth()->user()->hasRole('PLD (HQ)'))
-                                                                            <div class="d-flex mb-4 gap-4">
-                                                                                <div class="form-check">
-                                                                                    <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_pld_1" value="1" required>
-                                                                                    <label class="form-check-label" for="status_pld_1">Lengkap</label>
-                                                                                </div>
-                                                                                <div class="form-check">
-                                                                                    <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_pld_2" value="2" required>
-                                                                                    <label class="form-check-label" for="status_pld_2">Tidak Lengkap</label>
-                                                                                </div>
-                                                                            </div>
-                                                                        @endif
-
-                                                                        @if(auth()->user()->hasRole('KC PT (HQ)'))
-                                                                            <div class="d-flex mb-4 gap-4">
-                                                                                <div class="form-check">
-                                                                                    <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_kcpt_1" value="1" required>
-                                                                                    <label class="form-check-label" for="status_kcpt_1">Lengkap</label>
-                                                                                </div>
-                                                                                <div class="form-check">
-                                                                                    <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_kcpt_2" value="2" required>
-                                                                                    <label class="form-check-label" for="status_kcpt_2">Tidak Lengkap</label>
-                                                                                </div>
-                                                                            </div>
-                                                                        @endif
-
-                                                                        @if(auth()->user()->hasRole('PKBSPT'))
-                                                                            <div class="d-flex mb-4 gap-4">
-                                                                                <div class="form-check">
-                                                                                    <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_pkbspt_5" value="5" required>
-                                                                                    <label class="form-check-label" for="status_pkbspt_5">Diluluskan</label>
-                                                                                </div>
-                                                                                <div class="form-check">
-                                                                                    <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_pkbspt_6" value="6" required>
-                                                                                    <label class="form-check-label" for="status_pkbspt_6">Tidak Diluluskan</label>
-                                                                                </div>
-                                                                                <div class="form-check">
-                                                                                    <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_pkbspt_2" value="2" required>
-                                                                                    <label class="form-check-label" for="status_pkbspt_2">Tidak Lengkap</label>
-                                                                                </div>
-                                                                            </div>
-                                                                            <input type="hidden" name="vesel_grt" value="{{ $applications->grt }}">
-                                                                        @endif
-
-                                                                        {{-- Single textarea (avoid duplicated IDs) --}}
-                                                                        <div class="mb-3">
-                                                                            <div class="mb-3 pl-0">
-                                                                                <label class="fw-bold mb-0">Ulasan <span class="text-danger">*</span></label><br>
-                                                                                <small class="text-muted">Sila nyatakan ulasan berkaitan dengan semakan ini</small>
-                                                                            </div>
-                                                                            <textarea id="ulasan_pegawai_penggesahan" name="ulasan_pegawai_penggesahan" class="form-control" rows="5" placeholder="Masukkan ulasan" style="margin-bottom: 10px; text-transform:uppercase;" oninput="this.value = this.value.toUpperCase();"></textarea>
-                                                                        </div>
-
-                                                                        <input type="hidden" name="status_permohonan_checker" value="{{ $applications->status_permohonan }}">
+                                                                                @endif
+                                                                                
+                                                                            <input type="hidden" name="status_permohonan_checker" value="{{ $applications->status_permohonan }}"> 
                                                                     </form>
                                                                 </div>    
                                                             </div>      

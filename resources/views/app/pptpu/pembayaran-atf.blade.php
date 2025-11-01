@@ -75,7 +75,7 @@
                                                 {{ $statusText }}
                                             </td>
                                             <td>
-                                                <button onclick="window.location.href='{{ route('pptpu.tambahButiranPembayaranAtf', [$item->id_application, $item->user_id]) }}'" class="btn btn-success">
+                                                <button onclick="window.location.href='{{ route('pptpu.tambahButiranPembayaranAtf', [$item->no_pendaftaran_vesel, $item->user_id]) }}'" class="btn btn-success">
                                                     <i class="fa fa-search"></i>
                                                 </button>
                                             </td>

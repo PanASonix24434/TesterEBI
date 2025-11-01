@@ -121,7 +121,7 @@
                                                         </div>
                                                     </div>
                                                     </div>
-                                                    <input type="hidden" id="id_application" name="id_application" value="{{ $applications_atf->id_application }}">
+                                                    <input type="hidden" id="id_application" name="id_application" value="{{ $applications_atf->vessel_id }}">
                                             </form>
                                             @endif
                                         </div>

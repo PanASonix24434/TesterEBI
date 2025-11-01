@@ -80,7 +80,7 @@
                                                 {{ $statusText }}
                                             </td>
                                             <td>
-                                                <button onclick="window.location.href='{{ route('pptpu.perakuanAtf', ['id' => $item->id_application, 'uuid' => $item->uuid ?? $item->user_id]) }}'" class="btn btn-success">
+                                                <button onclick="window.location.href='{{ route('pptpu.perakuanAtf', ['id' => $item->vessel_id, 'uuid' => $item->uuid ?? $item->user_id]) }}'" class="btn btn-success">
                                                     <i class="fa fa-search"></i>
                                                 </button>
                                             </td>

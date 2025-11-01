@@ -96,7 +96,7 @@
                                             </td>
                                         
                                             <td>
-                                                <button onclick="window.location.href='{{ route('pptpu.atf_review', [$item['id'], $item['user_id']]) }}'" class="btn btn-success">
+                                                <button onclick="window.location.href='{{ route('pptpu.atf_review', [$item['id'], $item['no_pendaftaran_vesel']]) }}'" class="btn btn-success">
                                                     <i class="fa fa-search"></i>
                                                 </button>
 
