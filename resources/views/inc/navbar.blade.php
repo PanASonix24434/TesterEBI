@@ -13,9 +13,11 @@
 			<!-- Collapse -->
 			<div class="navbar-collapse px-6 px-lg-0 collapse" id="navbar-default">
 				<ul class="navbar-nav corporate-nav">
+                    @if (Auth::user()->hasAccess('dashboard'))
 					<li class="nav-item">
 						<a class="nav-link corporate-nav-link" href="{{ route('dashboard2') }}">Utama</a>
 					</li>
+                    @endif
                     <li class="nav-item">
                         <a class="nav-link corporate-nav-link" href="{{ route('pelesenan2.index') }}">Modul</a>
                     </li>

@@ -158,6 +158,7 @@
 @endpush
 
 @section('content')
+
     <div id="app-content">
         <div class="app-content-area">
             <div class="container-fluid">
@@ -223,6 +224,7 @@
                             </a>
                         </div>
                     </div>
+                    @if(Auth::user()->hasRole('PEMOHON LESEN VESEL (NELAYAN DARAT)'))
                     <div class="col-xl-3 col-lg-6 col-md-12 col-12 mb-5">
                         <!-- card -->
                         <div class="card interactive-card">
@@ -238,6 +240,7 @@
                             </a>
                         </div>
                     </div>
+                    @endif
                     <div class="col-xl-3 col-lg-6 col-md-12 col-12 mb-5">
                         <!-- card -->
                         <div class="card interactive-card">
@@ -253,6 +256,7 @@
                             </a>
                         </div>
                     </div>
+                    @if(session('user_roles_admin'))
                     <div class="col-xl-3 col-lg-6 col-md-12 col-12 mb-5">
                         <!-- card -->
                         <div class="card interactive-card">
@@ -268,6 +272,7 @@
                             </a>
                         </div>
                     </div>
+                    @endif
                 </div>
 
             </div>

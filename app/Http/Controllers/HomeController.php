@@ -41,6 +41,19 @@ class HomeController extends Controller
             }
             return redirect()->route('dashboard2');
         }
+        if(Auth::user()->hasRole('PEMOHON LESEN VESEL (NELAYAN LAUT)') || Auth::user()->hasRole('PEMOHON LESEN VESEL (NELAYAN DARAT)')){
+        
+            $auth_user = User::find(Auth::id());
+
+            //Admin
+            if($auth_user->username == '111111111111'){
+                session(['user_roles_admin' => true]);
+            }else{
+                session(['user_roles_admin' => false]);
+            }
+            
+            return redirect()->route('pelesenan2.index');
+        }
         return view('home', ['page_title' => __('module.home')]);
     }
 
@@ -403,6 +416,11 @@ class HomeController extends Controller
 	    ]);
     }
 
+    public function menu_PertukaranPeralatanUtama()
+    {
+        return view('menu_PertukaranPeralatanUtama', [
 
+	    ]);
+    }
 
 }

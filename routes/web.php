@@ -319,6 +319,10 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 
     Route::get('/menu_NDPengisytiharanPendaratan', [HomeController::class, 'menu_NDPengisytiharanPendaratan'])->name('menu_NDPengisytiharanPendaratan');
 
+    //menu pptpu
+    Route::get('/menu_PertukaranPeralatanUtama', [HomeController::class, 'menu_PertukaranPeralatanUtama'])->name('menu_PertukaranPeralatanUtama');
+
+
     // Modul Profil
     Route::get('/profile', [UserController::class, 'profile'])->name('profile');
 

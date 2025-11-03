@@ -1,18 +1,15 @@
-@extends('layouts.app_new')
+@extends('layouts.app_new_ui')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('plugins/sweetalert2/sweetalert2.min.css') }}">
 @endpush
 
 @section('content')
-
-    <!-- Page Content -->
-    <div id="app-content">
-
-        <!-- Container fluid -->
+<div id="app-content">
         <div class="app-content-area">
-            <div class="container-fluid"> 
-                    <div class="row">
+            <div class="container-fluid">
+
+                    <div class="row justify-content-center">
                         <div class="col-12">
                             <!-- Card -->
                             <div class="card mb-4">
@@ -120,12 +117,16 @@
                                             
                                             <div class="row">
                                                 <div class="col-lg-12 text-lg-center mt-3 mt-lg-0" style="margin-top:-10px;">
-                                                       
-                                                        <button type="button" class="btn btn-secondary" id="saveBtn">
-                                                            <i class="fas fa-save"></i> Simpan
+                                                        <a href="{{ route('menu_PertukaranPeralatanUtama') }}">
+                                                            <button type="button" class="btn btn-dark">
+                                                                <i class="fa fa-arrow-left"></i> Kembali
+                                                            </button>
+                                                        </a>
+                                                        <button type="button" class="btn btn-primary" id="saveBtn">
+                                                            <i class="fa fa-save"></i> Simpan
                                                         </button>
-                                                        <button type="button" class="btn btn-primary" id="sentBtn">
-                                                            <i class="fas fa-plane"></i> Simpan & Hantar
+                                                        <button type="button" class="btn btn-success" id="sentBtn">
+                                                            <i class="fa fa-paper-plane"></i> Hantar
                                                         </button>
                                                 
                                                     <br/>
@@ -141,6 +142,7 @@
             </div>
         </div>
     </div>
+
 @endsection
 
 @push('scripts')         
@@ -200,8 +202,8 @@
                     $('#jenis_peralatan').val('Tradisi');
                     $('#bersyarat').hide();
                 } else if(moden.includes(peralatanUtamaName)){
-                    jenis_peralatan = 'Moden';
-                    $('#jenis_peralatan').val('Moden');
+                    jenis_peralatan = 'Komersil';
+                    $('#jenis_peralatan').val('Komersil');
                     $('#bersyarat').show();
                 } else {
                     jenis_peralatan = '';
@@ -219,11 +221,13 @@
                     $('#peralatan_ditukar').find('option').filter(function() {
                         return $(this).text() === peralatanUtamaName || moden.includes($(this).text());
                     }).remove();
-                } else if (jenis_peralatan == 'Moden') {
-                    $('#peralatan_ditukar').find('option').filter(function() {
-                        return $(this).text() === peralatanUtamaName || tradisi.includes($(this).text());
-                    }).remove();
-                } // No need for else, already restored above
+                } 
+                
+                // else if (jenis_peralatan == 'Moden') {
+                //     $('#peralatan_ditukar').find('option').filter(function() {
+                //         return $(this).text() === peralatanUtamaName || tradisi.includes($(this).text());
+                //     }).remove();
+                // } // No need for else, already restored above
             },
             error: function() {
                 // showAlert('error', 'Gagal mendapatkan peralatan untuk vessel ini. Sila cuba lagi.', 'Ralat');
