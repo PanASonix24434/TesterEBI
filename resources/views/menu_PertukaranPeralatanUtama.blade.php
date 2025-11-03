@@ -194,109 +194,14 @@
                                             </tr>
 					    <tr>
                                                 <td>2</td>
-                                                <td>Semakan Daerah</td>
+                                                <td>Semakan permohonan</td>
                                                 <td>
-							<a href="{{ route('kadpendaftarannelayan.semakandaerah.index') }}" {{-- target="_blank" --}} title="Kemaskini" class="btn btn-default btn-sm">
+							<a href="{{ route('pptpu.fad_list') }}" {{-- target="_blank" --}} title="Kemaskini" class="btn btn-default btn-sm">
                                                                 <i class="fas fa-edit"></i>
                                                         </a>
                                                 </td>
                                             </tr>
-					    <tr>
-                                                <td>3</td>
-                                                <td>Sokongan Daerah</td>
-                                                <td>
-							<a href="{{ route('kadpendaftarannelayan.sokongandaerah.index') }}" {{-- target="_blank" --}} title="Kemaskini" class="btn btn-default btn-sm">
-                                                                <i class="fas fa-edit"></i>
-                                                        </a>
-                                                </td>
-                                            </tr>
-				            <tr>
-                                                <td>4</td>
-                                                <td>Keputusan Daerah</td>
-                                                <td>
-							<a href="{{ route('kadpendaftarannelayan.keputusandaerah.index') }}" {{-- target="_blank" --}} title="Kemaskini" class="btn btn-default btn-sm">
-                                                                <i class="fas fa-edit"></i>
-                                                        </a>
-                                                </td>
-                                            </tr>
-						 <tr>
-                                                <td>5</td>
-                                                <td>Sokongan Wilayah</td>
-                                                <td>
-							<a href="{{ route('kadpendaftarannelayan.sokonganwilayah.index') }}" {{-- target="_blank" --}} title="Kemaskini" class="btn btn-default btn-sm">
-                                                                <i class="fas fa-edit"></i>
-                                                        </a>
-                                                </td>
-                                            </tr>
-						 <tr>
-                                                <td>6</td>
-                                                <td>Keputusan Wilayah</td>
-                                                <td>
-							<a href="{{ route('kadpendaftarannelayan.keputusanwilayah.index') }}" {{-- target="_blank" --}} title="Kemaskini" class="btn btn-default btn-sm">
-                                                                <i class="fas fa-edit"></i>
-                                                        </a>
-                                                </td>
-                                            </tr>
-						 <tr>
-                                                <td>7</td>
-                                                <td>Semakan Negeri</td>
-                                                <td>
-							<a href="{{ route('kadpendaftarannelayan.semakannegeri.index') }}" {{-- target="_blank" --}} title="Kemaskini" class="btn btn-default btn-sm">
-                                                                <i class="fas fa-edit"></i>
-                                                        </a>
-                                                </td>
-                                            </tr>
-					 <tr>
-                                                <td>8</td>
-                                                <td>Sokongan Negeri</td>
-                                                <td>
-							<a href="{{ route('kadpendaftarannelayan.sokongannegeri.index') }}" {{-- target="_blank" --}} title="Kemaskini" class="btn btn-default btn-sm">
-                                                                <i class="fas fa-edit"></i>
-                                                        </a>
-                                                </td>
-                                            </tr>
-					 <tr>
-                                                <td>9</td>
-                                                <td>Keputusan Negeri</td>
-                                                <td>
-							<a href="{{ route('kadpendaftarannelayan.keputusannegeri.index') }}" {{-- target="_blank" --}} title="Kemaskini" class="btn btn-default btn-sm">
-                                                                <i class="fas fa-edit"></i>
-                                                        </a>
-                                                </td>
-                                            </tr>
-						<tr>
-                                                <td>10</td>
-                                                <td>Terimaan Bayaran</td>
-                                                <td>
-							<a href="{{ route('kadpendaftarannelayan.terimaanbayaran.index') }}" {{-- target="_blank" --}} title="Kemaskini" class="btn btn-default btn-sm">
-                                                                <i class="fas fa-edit"></i>
-                                                        </a>
-                                                </td>
-                                            </tr>
-					<tr>
-                                                <td>11</td>
-                                                <td>Pengesahan Bayaran</td>
-                                                <td>
-							<a href="{{ route('kadpendaftarannelayan.pengesahanbayaran.index') }}" {{-- target="_blank" --}} title="Kemaskini" class="btn btn-default btn-sm">
-                                                                <i class="fas fa-edit"></i>
-                                                        </a>
-                                                </td>
-                                            </tr>
-					<tr>
-                                                <td>12</td>
-                                                <td>Cetakan Kad</td>
-                                                <td>
-							<a href="{{ route('kadpendaftarannelayan.cetakankad.index') }}" {{-- target="_blank" --}} title="Kemaskini" class="btn btn-default btn-sm">
-                                                                <i class="fas fa-edit"></i>
-                                                        </a>
-                                                </td>
-                                            </tr>
-
-
-
-
-
-
+					    
                                          </tbody>
                                     </table>
                                 </div>

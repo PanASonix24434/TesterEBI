@@ -41,7 +41,7 @@ class HomeController extends Controller
             }
             return redirect()->route('dashboard2');
         }
-        if(Auth::user()->hasRole('PEMOHON LESEN VESEL (NELAYAN LAUT)') || Auth::user()->hasRole('PEMOHON LESEN VESEL (NELAYAN DARAT)')){
+        elseif(Auth::user()->hasRole('PEMOHON LESEN VESEL (NELAYAN LAUT)') || Auth::user()->hasRole('PEMOHON LESEN VESEL (NELAYAN DARAT)')){
         
             $auth_user = User::find(Auth::id());
 
@@ -54,7 +54,10 @@ class HomeController extends Controller
             
             return redirect()->route('pelesenan2.index');
         }
-        return view('home', ['page_title' => __('module.home')]);
+        else {
+            return view('home', ['page_title' => __('module.home')]);
+        }
+        
     }
 
    public function checkVerificationModal()
