@@ -1,16 +1,31 @@
-name: Test CI/CD
+name: Deploy from Main
 
-# Trigger workflow on push to main branch
 on:
   push:
     branches:
       - main
 
 jobs:
-  test:
+  deploy:
     runs-on: ubuntu-latest
 
     steps:
-      # Step 1: Display success message
-      - name: Test Workflow
-        run: echo "CI/CD workflow ran successfully!"
+      # ⿡ Checkout code
+      - name: Checkout repository code
+        uses: actions/checkout@v3
+
+      # ⿢ Setup SSH key in custom folder on runner
+      - name: Setup SSH
+        run: |
+          mkdir -p /github/home/elesen2/.ssh
+          echo "${{ secrets.DEPLOY_KEY }}" > /github/home/elesen2/.ssh/id_rsa
+          chmod 600 /github/home/elesen2/.ssh/id_rsa
+          ssh-keyscan -H ${{ secrets.SERVER_IP }} >> /github/home/elesen2/.ssh/known_hosts
+
+      # ⿣ Run deploy.sh on server
+      - name: Run deploy.sh on server
+        run: |
+          ssh -i /github/home/elesen2/.ssh/id_rsa \
+              -o UserKnownHostsFile=/github/home/elesen2/.ssh/known_hosts \
+              ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_IP }} \
+              "/var/www/html/elesen2/deploy.sh"
