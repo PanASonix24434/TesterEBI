@@ -1,4 +1,4 @@
-name: Deploy to Server
+name: Test CI/CD
 
 # Trigger workflow on push to main branch
 on:
@@ -7,22 +7,10 @@ on:
       - main
 
 jobs:
-  deploy:
+  test:
     runs-on: ubuntu-latest
 
     steps:
-      # Step 1: Checkout repository code
-      - name: Checkout code
-        uses: actions/checkout@v3
-
-      # Step 2: Setup SSH
-      - name: Setup SSH
-        run: |
-          mkdir -p /var/www/html/elesen2/.ssh
-          echo "${{ secrets.DEPLOY_KEY }}" > ~/.ssh/id_rsa
-          chmod 600 /var/www/html/elesen2/.ssh/id_rsa
-          ssh-keyscan -H ${{ secrets.SERVER_IP }} >> /var/www/html/elesen2/.ssh/known_hosts
-
-      # Step 3: Run the deployment script on the server
-      - name: Deploy via SSH
-        run: ssh ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_IP }} "/var/www/html/elesen2/deploy.sh"
+      # Step 1: Display success message
+      - name: Test Workflow
+        run: echo "CI/CD workflow ran successfully!"
