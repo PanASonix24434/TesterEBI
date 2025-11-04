@@ -1,4 +1,4 @@
-name: Deploy from Main
+name: Deploy to Server
 
 on:
   push:
@@ -10,22 +10,19 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # ⿡ Checkout code
-      - name: Checkout repository code
+      # 1️⃣ Checkout repository code
+      - name: Checkout repository
         uses: actions/checkout@v3
 
-      # ⿢ Setup SSH key in custom folder on runner
-      - name: Setup SSH
+      # 2️⃣ Deploy via SSH without temporary files
+      - name: Deploy via SSH
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+          SERVER_IP: ${{ secrets.SERVER_IP }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
         run: |
-          mkdir -p /github/home/elesen2/.ssh
-          echo "${{ secrets.DEPLOY_KEY }}" > /github/home/elesen2/.ssh/id_rsa
-          chmod 600 /github/home/elesen2/.ssh/id_rsa
-          ssh-keyscan -H ${{ secrets.SERVER_IP }} >> /github/home/elesen2/.ssh/known_hosts
-
-      # ⿣ Run deploy.sh on server
-      - name: Run deploy.sh on server
-        run: |
-          ssh -i /github/home/elesen2/.ssh/id_rsa \
-              -o UserKnownHostsFile=/github/home/elesen2/.ssh/known_hosts \
-              ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_IP }} \
+          # Use SSH with key from environment variable
+          ssh -i <(echo "$DEPLOY_KEY") \
+              -o StrictHostKeyChecking=no \
+              "$SERVER_USER@$SERVER_IP" \
               "/var/www/html/elesen2/deploy.sh"
