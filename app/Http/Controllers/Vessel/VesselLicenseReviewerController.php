@@ -21,9 +21,12 @@ class VesselLicenseReviewerController extends Controller
 {
     public function index()
     {
+        $usr_entity = Auth::user()->entity_id;
+
         $applications = VesselLicenseApplication::withCount('vessels')
             ->where('status', '!=', 0)
             ->orderBy('application_date', 'asc')
+            ->where('app_entities_id', $usr_entity)
             ->paginate(20);
 
         return view('app.vessel_license_reviewer.list', compact('applications'));

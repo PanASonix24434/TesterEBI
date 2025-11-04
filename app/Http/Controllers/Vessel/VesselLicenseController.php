@@ -27,6 +27,8 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 
+use App\Models\Entity;
+
 class VesselLicenseController extends Controller
 {
     public function index()
@@ -612,7 +614,11 @@ class VesselLicenseController extends Controller
     {
         $id = $request->query('id');
 
-        return view('app.vessel_license_applicant.edit-stage-4');
+
+
+        return view('app.vessel_license_applicant.edit-stage-4', [
+            'entities' => Entity::where('entity_level','4')->get(),
+        ]);
     }
 
     public function agreeTerms(Request $request)
@@ -628,6 +634,7 @@ class VesselLicenseController extends Controller
         $vesselLicenseApplication->stage = 5;
         $vesselLicenseApplication->ref_no = self::generateRefNo();
         $vesselLicenseApplication->application_date = Carbon::now();
+        $vesselLicenseApplication->app_entities_id = $request->selEntity;
         $vesselLicenseApplication->save();
 
         $auditTrails = new VesselLicenseApplicationTrail;

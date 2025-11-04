@@ -1,4 +1,47 @@
-@extends('layouts.app')
+@extends('layouts.app_new_ui')
+
+@push('styles')
+    <style type="text/css">
+        #app-content {
+            background-color: #3c2387!important;
+        }
+        .corporate-navbar {
+            margin-bottom: 0 !important;
+        }
+
+        /* Breadcrumb separator styling */
+        .breadcrumb-item + .breadcrumb-item::before {
+            color: white !important;
+        }
+
+        /* Equal height cards */
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .row > [class*='col-'] {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-body ul {
+            flex: 1;
+        }
+    </style>
+@endpush
 
 @section('content')
     <div id="app-content">
@@ -7,16 +50,16 @@
                 <div class="row">
                     <div class="col-md-9">
                         <div class="mb-5">
-                            <h3 class="mb-0">Permohonan Perolehan Lesen Vesel Dan Peralatan Menangkap Ikan C3/Angkut</h3>
+                            <h3 class="mb-0" style="color: white;">Permohonan Perolehan Lesen Vesel Dan Peralatan Menangkap Ikan C3/Angkut</h3>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="text-right">
                             <nav aria-label="breadcrumb">
                                 <ol class="breadcrumb">
-                                    <li class="breadcrumb-item"><a href="{{ route('permohonanLesenVesel.index') }}">Senarai
+                                    <li class="breadcrumb-item"><a href="{{ route('permohonanLesenVesel.index') }}" style="color: white;">Senarai
                                             Permohonan</a></li>
-                                    <li class="breadcrumb-item active" aria-current="page">Permohonan Baru</li>
+                                    <li class="breadcrumb-item active" aria-current="page" style="color: white;">Permohonan Baru</li>
                                 </ol>
                             </nav>
                         </div>
@@ -101,16 +144,39 @@
             submitButton.addEventListener('click', function(e) {
                 e.preventDefault();
 
+                // Clear previous validation states
                 const checkbox = document.getElementById('agree_terms');
+                const selectEntity = document.getElementById('selEntity');
+                
                 checkbox.classList.remove('is-invalid');
+                selectEntity.classList.remove('is-invalid');
+                
                 const checkboxFeedback = checkbox.parentElement.querySelector('.invalid-feedback');
+                const selectFeedback = selectEntity.parentElement.querySelector('.invalid-feedback');
+                
                 if (checkboxFeedback) checkboxFeedback.textContent = '';
+                if (selectFeedback) selectFeedback.textContent = '';
 
+                let hasError = false;
+
+                // Validate Select2 dropdown
+                if (!selectEntity.value || selectEntity.value === '') {
+                    selectEntity.classList.add('is-invalid');
+                    if (selectFeedback) selectFeedback.textContent = 'Sila pilih cawangan.';
+                    selectEntity.focus();
+                    hasError = true;
+                }
+
+                // Validate checkbox
                 if (!checkbox.checked) {
                     checkbox.classList.add('is-invalid');
                     if (checkboxFeedback) checkboxFeedback.textContent =
                         'Anda mesti mengaku dan mengesahkan sebelum menghantar.';
-                    checkbox.focus();
+                    if (!hasError) checkbox.focus(); // Only focus if no previous error
+                    hasError = true;
+                }
+
+                if (hasError) {
                     return;
                 }
 
