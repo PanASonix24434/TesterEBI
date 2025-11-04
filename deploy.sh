@@ -1,24 +1,23 @@
-name: Push Marker (ssh-agent)
-on:
-  push:
-    branches: [ main ]
+#!/bin/bash
 
-jobs:
-  mark:
-    runs-on: ubuntu-latest
-    env:
-      APP_DIR: /var/www/html/elesen2   # <- optional if your deploy.sh uses it
+# Exit immediately if a command fails
+set -e
 
-    steps:
-      - name: Checkout repo (to get deploy.sh)
-        uses: actions/checkout@v4
+# Navigate to your project folder
+cd /var/www/html/elesen2
 
-      - name: Setup SSH agent
-        uses: webfactory/ssh-agent@v0.9.0
-        with:
-          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+# Pull the latest code from Git
+echo "Pulling latest code..."
+git pull origin main
 
-      - name: Deploy to server
-        run: |
-          ssh -o StrictHostKeyChecking=no -p "${{ secrets.SSH_PORT || 22 }}" \
-            "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" 'bash -s' < ./deploy.sh
+# Install dependencies (adjust for your stack)
+echo "Installing dependencies..."
+npm install        # For Node.js
+# pip install -r requirements.txt   # Uncomment if using Python
+
+# Restart your app/service (adjust for your setup)
+echo "Restarting service..."
+systemctl restart myapp.service   # Replace with your service name
+
+# Optional: log deployment completion
+echo "Deployment completed at $(date)"
