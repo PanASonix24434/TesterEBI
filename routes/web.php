@@ -4006,8 +4006,6 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 
     });
 
-<<<<<<< HEAD
-=======
     //KPV01 dan KPV02 START  NAZRAN
     Route::group(['prefix' => 'permohonanLesenVesel', 'as' => 'permohonanLesenVesel.'], function () {
         Route::get('/', [VesselLicenseController::class, 'index'])->name('index');
@@ -4089,20 +4087,6 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
     });
     //KPV01 dan KPV02 END NAZRAN
 
-    // Test routes for meeting functionality
-    Route::group(['prefix' => 'test', 'as' => 'test.'], function () {
-
-        Route::group(['prefix' => 'test1', 'as' => 'test1.'], function () {
-            Route::get('/', 'VeselZonAB\BDN\pegawai\meetingController@index')->name('index');
-            Route::get('/index2', 'VeselZonAB\BDN\pegawai\meetingController@index2')->name('index2');
-            Route::post('/meetings', 'VeselZonAB\BDN\pegawai\meetingController@store')->name('meetings.store');
-            Route::post('/meetingsContent', 'VeselZonAB\BDN\pegawai\meetingController@store2')->name('meetingsContent.store');
-            Route::get('/preview/{meeting_id}', 'VeselZonAB\BDN\pegawai\meetingController@preview')->name('preview');
-            Route::get('/documents/{application_id}', 'VeselZonAB\BDN\pegawai\meetingController@getMinuteMeetingDocuments')->name('documents');
-        });
-    });
-
->>>>>>> 30e7d58a (kpv02tomain1)
     // Rais ------------------------------------------------------------------------------------------------------------
 
     // DB_Tools
