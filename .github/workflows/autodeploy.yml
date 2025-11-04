@@ -1,5 +1,4 @@
 name: Push Marker
-
 on:
   push:
     branches: [ main ]
@@ -8,7 +7,7 @@ jobs:
   mark:
     runs-on: ubuntu-latest
     env:
-      APP_DIR: /var/www/html/elesen2   # <-- change to your server path
+      APP_DIR: /var/www/html/elesen2   # <- your server path
 
     steps:
       - name: Mark push on server + check git link
@@ -22,11 +21,9 @@ jobs:
           script: |
             set -e
             cd "$APP_DIR"
-
             mkdir -p storage/deploy-markers
             TS="$(date -u +%Y%m%dT%H%M%SZ)"
             FILE="storage/deploy-markers/push-${TS}.txt"
-
             {
               echo "=== GitHub Push Detected ==="
               echo "Time (UTC): ${TS}"
@@ -41,5 +38,4 @@ jobs:
                 echo "Git linked: NO"
               fi
             } > "$FILE"
-
             echo "Wrote marker: $FILE"
