@@ -2,27 +2,24 @@ name: Deploy to Server
 
 on:
   push:
-    branches:
-      - main
+    branches: [ main ]
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-
     steps:
-      # 1️⃣ Checkout repository code
       - name: Checkout repository
         uses: actions/checkout@v3
 
-      # 2️⃣ Deploy via SSH without temporary files
-      - name: Deploy via SSH
+      - name: Deploy via SSH (port 443)
         env:
           DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
           SERVER_IP: ${{ secrets.SERVER_IP }}
           SERVER_USER: ${{ secrets.SERVER_USER }}
         run: |
-          # Use SSH with key from environment variable
-          ssh -i <(echo "$DEPLOY_KEY") \
+          SSH_PORT=443
+          ssh -i <(printf '%s\n' "$DEPLOY_KEY") \
+              -p "$SSH_PORT" \
               -o StrictHostKeyChecking=no \
               "$SERVER_USER@$SERVER_IP" \
               "/var/www/html/elesen2/deploy.sh"
