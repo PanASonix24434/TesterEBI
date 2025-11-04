@@ -1,22 +1,24 @@
-#!/bin/bash
+name: Push Marker (ssh-agent)
+on:
+  push:
+    branches: [ main ]
 
-# Navigate to project directory
-cd /var/www/html/elesen2 || exit
+jobs:
+  mark:
+    runs-on: ubuntu-latest
+    env:
+      APP_DIR: /var/www/html/elesen2   # <- optional if your deploy.sh uses it
 
-# Pull latest code from main branch only
-git checkout main
-git pull origin main
+    steps:
+      - name: Checkout repo (to get deploy.sh)
+        uses: actions/checkout@v4
 
-# Set permissions
-sudo chown -R apache:apache storage bootstrap/cache
-sudo chmod -R 775 storage bootstrap/cache
+      - name: Setup SSH agent
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
 
-# Clear and cache configs/routes/views
-php artisan config:clear
-php artisan config:cache
-php artisan route:cache
-php artisan view:clear
-php artisan view:cache
-
-echo "Deployment finished successfully!"
-
+      - name: Deploy to server
+        run: |
+          ssh -o StrictHostKeyChecking=no -p "${{ secrets.SSH_PORT || 22 }}" \
+            "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" 'bash -s' < ./deploy.sh
