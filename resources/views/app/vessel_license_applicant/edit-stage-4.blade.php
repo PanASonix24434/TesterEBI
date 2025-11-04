@@ -1,0 +1,168 @@
+@extends('layouts.app')
+
+@section('content')
+    <div id="app-content">
+        <div class="app-content-area">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-9">
+                        <div class="mb-5">
+                            <h3 class="mb-0">Permohonan Perolehan Lesen Vesel Dan Peralatan Menangkap Ikan C3/Angkut</h3>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-right">
+                            <nav aria-label="breadcrumb">
+                                <ol class="breadcrumb">
+                                    <li class="breadcrumb-item"><a href="{{ route('permohonanLesenVesel.index') }}">Senarai
+                                            Permohonan</a></li>
+                                    <li class="breadcrumb-item active" aria-current="page">Permohonan Baru</li>
+                                </ol>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="row">
+                        <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+                            <div class="card mb-10">
+                                <div class="tab-content p-4">
+                                    <div class="tab-pane fade show active">
+                                        <ul class="nav nav-tabs mb-3" id="myTab" role="tablist">
+                                            <li class="nav-item">
+                                                <a class="nav-link disabled" id="application-tab" data-bs-toggle="tab"
+                                                    href="#application" role="tab" aria-controls="application"
+                                                    aria-selected="false">Maklumat Pemohon</a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a class="nav-link disabled" id="application-info-tab" data-bs-toggle="tab"
+                                                    href="#application-info-tab" role="tab"
+                                                    aria-controls="application-info" aria-selected="false" tabindex="-1"
+                                                    aria-disabled="true">Maklumat
+                                                    Permohonan</a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a class="nav-link disabled" id="document-tab" data-bs-toggle="tab"
+                                                    href="#document-tab" role="tab" aria-controls="document-tab"
+                                                    aria-selected="true" tabindex="-1" aria-disabled="true">Dokumen</a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a class="nav-link active" id="application-info-tab" data-bs-toggle="tab"
+                                                    href="#application-info" role="tab" aria-controls="application-info"
+                                                    aria-selected="false" tabindex="-1" aria-disabled="true">Perakuan</a>
+                                            </li>
+                                        </ul>
+                                        <div class="tab-content p-4" id="myTabContent">
+                                            <div class="tab-pane fade show active" id="application" role="tabpanel"
+                                                aria-labelledby="document-tab">
+                                                @php
+                                                    $id = request()->get('id');
+                                                @endphp
+                                                <form method="POST"
+                                                    action="{{ route('permohonanLesenVesel.step-4.agreeTerms', ['id' => $id]) }}"
+                                                    id="applicationForm" novalidate enctype="multipart/form-data">
+                                                    @csrf
+                                                    @include('app.vessel_license_applicant.partials.perakuan')
+                                                    <div class="row">
+                                                        <div class="col-lg-12 text-lg-center mt-3 mt-lg-0">
+                                                            <a href="{{ route('permohonanLesenVesel.step3', ['id' => $id]) }}"
+                                                                class="btn btn-info btn-sm">
+                                                                Kembali
+                                                            </a>
+                                                            <button type="button" class="btn btn-secondary btn-sm"
+                                                                id="btnSave">
+                                                                <i class="fas fa-save"></i> Hantar
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @include('app.vessel_license_applicant.partials.toast')
+    @include('app.vessel_license_applicant.partials.confirm-modal')
+@endsection
+
+@push('scripts')
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('applicationForm');
+            const submitButton = document.getElementById('btnSave');
+
+            submitButton.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                const checkbox = document.getElementById('agree_terms');
+                checkbox.classList.remove('is-invalid');
+                const checkboxFeedback = checkbox.parentElement.querySelector('.invalid-feedback');
+                if (checkboxFeedback) checkboxFeedback.textContent = '';
+
+                if (!checkbox.checked) {
+                    checkbox.classList.add('is-invalid');
+                    if (checkboxFeedback) checkboxFeedback.textContent =
+                        'Anda mesti mengaku dan mengesahkan sebelum menghantar.';
+                    checkbox.focus();
+                    return;
+                }
+
+                const confirmModalEl = document.getElementById('confirmModal');
+                const confirmModal = new bootstrap.Modal(confirmModalEl);
+                confirmModal.show();
+
+                const confirmBtn = document.getElementById('modalConfirmBtn');
+                const newConfirmBtn = confirmBtn.cloneNode(true);
+                confirmBtn.parentNode.replaceChild(newConfirmBtn, confirmBtn);
+
+                newConfirmBtn.addEventListener('click', function() {
+                    confirmModal.hide();
+                    form.submit();
+                });
+            });
+
+            var alertMsg = @json(session('alert'));
+            var hasAlert = @json(session()->has('alert'));
+            if (hasAlert && alertMsg) {
+                var toastEl = document.getElementById('alertToast');
+                var toastBody = document.getElementById('toastMessage');
+                toastBody.textContent = alertMsg;
+                var toast = new bootstrap.Toast(toastEl, {
+                    delay: 3000
+                });
+                toast.show();
+            }
+
+            var errorMsg = @json(session('error'));
+            var hasError = @json(session()->has('error'));
+            if (hasError && errorMsg) {
+                var errorToastEl = document.getElementById('errorToast');
+                var errorToastMsg = document.getElementById('errorToastMessage');
+                errorToastMsg.textContent = errorMsg;
+                var errorToast = new bootstrap.Toast(errorToastEl, {
+                    delay: 5000
+                });
+                errorToast.show();
+            }
+
+            var successMsg = @json(session('success'));
+            var hasSuccess = @json(session()->has('success'));
+            if (hasSuccess && successMsg) {
+                var successToastEl = document.getElementById('successToast');
+                var successToastMsg = document.getElementById('successToastMessage');
+                successToastMsg.textContent = successMsg;
+                var successToast = new bootstrap.Toast(successToastEl, {
+                    delay: 3000
+                });
+                successToast.show();
+            }
+        });
+    </script>
+@endpush
