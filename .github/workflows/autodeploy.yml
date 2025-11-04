@@ -1,41 +1,38 @@
-name: Push Marker
+name: Deploy to Server
+
 on:
   push:
-    branches: [ main ]
+    branches:
+      - main   # Trigger deployment only on pushes to main
+  workflow_dispatch:  # Optional manual trigger
 
 jobs:
-  mark:
+  deploy:
     runs-on: ubuntu-latest
-    env:
-      APP_DIR: /var/www/html/elesen2   # <- your server path
+    timeout-minutes: 20  # Maximum allowed run time
 
     steps:
-      - name: Mark push on server + check git link
-        uses: appleboy/ssh-action@v1.0.3
+      # Step 1: Checkout the repository
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      # Step 2: Setup SSH agent with private key
+      - name: Setup SSH Agent
+        uses: webfactory/ssh-agent@v0.9.0
         with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          port: ${{ secrets.SSH_PORT || 22 }}
-          script_stop: true
-          script: |
-            set -e
-            cd "$APP_DIR"
-            mkdir -p storage/deploy-markers
-            TS="$(date -u +%Y%m%dT%H%M%SZ)"
-            FILE="storage/deploy-markers/push-${TS}.txt"
-            {
-              echo "=== GitHub Push Detected ==="
-              echo "Time (UTC): ${TS}"
-              echo "Commit SHA: ${{ github.sha }}"
-              echo
-              if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-                echo "Git linked: YES"
-                echo "Branch: $(git rev-parse --abbrev-ref HEAD || echo 'unknown')"
-                echo "Latest: $(git log -1 --pretty='format:%H %s' || echo 'n/a')"
-                echo "Remotes:"; git remote -v || true
-              else
-                echo "Git linked: NO"
-              fi
-            } > "$FILE"
-            echo "Wrote marker: $FILE"
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      # Step 3: Debug SSH variables (optional, safe without printing secrets)
+      - name: Print SSH variables
+        run: |
+          echo "SSH User: ${{ secrets.SSH_USER }}"
+          echo "SSH Host: ${{ secrets.SSH_HOST }}"
+
+      # Step 4: Deploy via SSH
+      - name: Deploy to server
+        run: |
+          ssh -o StrictHostKeyChecking=no -o ConnectTimeout=10 ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} 'bash -s' < ./deploy.sh
+
+      # Step 5: Confirm deployment finished
+      - name: Deployment finished
+        run: echo "✅ Deployment completed successfully!"
