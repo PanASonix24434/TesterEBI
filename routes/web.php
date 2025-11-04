@@ -55,6 +55,12 @@ use App\Http\Controllers\VesselLicenseCancellationController;
 use App\Http\Controllers\VesselLicenseReactivationController;
 use App\Http\Controllers\VesselLicenseTerminationController;
 
+//KPV01 dan KPV02 START NAZRAN
+use App\Http\Controllers\Vessel\VesselLicenseController;
+use App\Http\Controllers\Vessel\VesselLicenseReviewerController;
+use App\Http\Controllers\Vessel\VesselLicenseInterviewController;
+//KPV01 dan KPV02 END NAZRAN
+
 use App\Http\Controllers\VeselZonAB\BDN\pemohon;
 
 /*
@@ -4000,6 +4006,103 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 
     });
 
+<<<<<<< HEAD
+=======
+    //KPV01 dan KPV02 START  NAZRAN
+    Route::group(['prefix' => 'permohonanLesenVesel', 'as' => 'permohonanLesenVesel.'], function () {
+        Route::get('/', [VesselLicenseController::class, 'index'])->name('index');
+        Route::get('/create', [VesselLicenseController::class, 'create'])->name('create.vessel.license');
+        Route::post('/store', [VesselLicenseController::class, 'newApplication'])->name('store.vessel.license');
+        Route::get('/edit/step-2', [VesselLicenseController::class, 'applicationInfo'])->name('step2');
+        Route::get('/edit/step-3', [VesselLicenseController::class, 'submitDocument'])->name('step3');
+        Route::get('/edit/step-4', [VesselLicenseController::class, 'confirmation'])->name('step4');
+        Route::get('/edit/step-1', [VesselLicenseController::class, 'editStep1'])->name('step-1.edit');
+
+        //View
+        Route::get('/view/step-1/{id}', [VesselLicenseController::class, 'viewStage1'])->name('step-1.view');
+        Route::get('/view/step-2/{id}', [VesselLicenseController::class, 'viewStage2'])->name('step-2.view');
+        Route::get('/view/step-3/{id}', [VesselLicenseController::class, 'viewStage3'])->name('step-3.view');
+        Route::get('/view/step-4/{id}', [VesselLicenseController::class, 'viewStage4'])->name('step-4.view');
+        Route::get('/view/interview-result/{id}', [VesselLicenseController::class, 'viewInterviewResult'])->name('interview.result.view');
+        Route::get('/view/interview/{id}', [VesselLicenseController::class, 'viewInterview'])->name('interview.view');
+
+        Route::post('/update/step-1', [VesselLicenseController::class, 'editApplicationStage1'])->name('step-1.update');
+        Route::post('/update/step-2', [VesselLicenseController::class, 'editApplicationStage2'])->name('step-2.update');
+        Route::post('/update/step-3', [VesselLicenseController::class, 'storeDocument'])->name('step-3.document');
+        Route::post('/update/step-4', [VesselLicenseController::class, 'agreeTerms'])->name('step-4.agreeTerms');
+        Route::get('/vessel-form/binabaru', function (Illuminate\Http\Request $request) {
+            $jenisPerolehan = $request->query('jenis_perolehan');
+            return view('app.vessel_license_applicant.partials.binabaru', compact('jenisPerolehan'));
+        });
+
+        Route::get('/vessel-form/terpakai', function (Illuminate\Http\Request $request) {
+            $jenisPerolehan = $request->query('jenis_perolehan');
+            return view('app.vessel_license_applicant.partials.terpakai', compact('jenisPerolehan'));
+        });
+
+        // AJAX endpoint for district population
+        Route::get('/districts/{state}', [VesselLicenseController::class, 'getDistrictsByState'])->name('districts.by.state');
+
+        Route::get('/interview/{id}', [VesselLicenseController::class, 'interview'])->name('interview');
+        Route::post('/update/interview/{id}', [VesselLicenseController::class, 'updateInterview'])->name('interview.update');
+        Route::post('/update/application-result/{id}', [VesselLicenseController::class, 'updateInterviewResult'])->name('application.result.update');
+
+        //Pertukaran Syarat Diluluskan
+        Route::get('/change-condition/approve/{id}', [VesselLicenseController::class, 'viewInterviewResultUpdated'])->name('change.condition.approve');
+    });
+
+    Route::group(['prefix' => 'permohonanLesenVesel/internal', 'as' => 'permohonanLesenVesel.internal.'], function () {
+        Route::get('/', [VesselLicenseReviewerController::class, 'index'])->name('index');
+        Route::get('/review/applicant/{id}', [VesselLicenseReviewerController::class, 'applicantInformation'])->name('review.pemohon');
+        Route::get('/review/application/{id}', [VesselLicenseReviewerController::class, 'applicationInformation'])->name('review.permohonan');
+        Route::get('/review/document/{id}', [VesselLicenseReviewerController::class, 'document'])->name('review.dokumen');
+        Route::post('/review/verify-document/{id}', [VesselLicenseReviewerController::class, 'verifyDocument'])->name('verify.document');
+        Route::get('/review/status/{id}', [VesselLicenseReviewerController::class, 'applicationStatus'])->name('review.status');
+        Route::get('/review/action/{id}', [VesselLicenseReviewerController::class, 'action'])->name('review.action');
+        Route::get('/review/interview-action/{id}', [VesselLicenseReviewerController::class, 'getInterviewResult'])->name('interview.action');
+        Route::post('/update/review/{id}', [VesselLicenseReviewerController::class, 'submitAction'])->name('review.submit');
+        Route::post('/interview/result-update/{id}', [VesselLicenseReviewerController::class, 'updateInterviewResult'])->name('interview.result.update');
+        Route::get('/review/check-interview-result/{id}', [VesselLicenseReviewerController::class, 'checkInterviewResult'])->name('check.interview.result');
+        Route::post('/update/check-interview-result/{id}', [VesselLicenseReviewerController::class, 'updateCheckInterviewResult'])->name('check.interview.result.update');
+        Route::get('/list/interview', [VesselLicenseInterviewController::class, 'interviewList'])->name('interview.list');
+        Route::post('/confirm/interview/{id}', [VesselLicenseInterviewController::class, 'confirmInterview'])->name('interview.confirm');
+        Route::post('/interview/ulasan/bulk', [VesselLicenseInterviewController::class, 'bulkUpdateUlasan'])->name('interview.ulasan');
+
+        Route::get('/interview/result/{id}', [VesselLicenseInterviewController::class, 'applicationResult'])->name('interview.result');
+        Route::post('/interview/final/result/update/{id}', [VesselLicenseInterviewController::class, 'updateFinalResult'])->name('interview.final.update');
+
+        Route::get('/review/offer/reject/{id}', [VesselLicenseReviewerController::class, 'applicantRejectOffer'])->name('offer.reject');
+        Route::post('/update/offer-kct/reject/{id}', [VesselLicenseReviewerController::class, 'changeRequestSupportKCT'])->name('offer.validate.kct');
+
+        Route::get('/review/changes/pk/{id}', [VesselLicenseReviewerController::class, 'pkApprovalChangeCondition'])->name('offer.pk');
+        Route::post('/review/update/pk/{id}', [VesselLicenseReviewerController::class, 'pkApprovalChangeUpdate'])->name('offer.pk.update');
+
+        Route::get('/interview/reschedule/{id}', [VesselLicenseInterviewController::class, 'rescheduleInterview'])->name('interview.reschedule');
+        Route::post('/interview/reschedule/update/{id}', [VesselLicenseInterviewController::class, 'updateRescheduleInterview'])->name('interview.reschedule.update');
+
+        Route::get('/application/change-condition/{id}', [VesselLicenseReviewerController::class, 'pptChangeCondition'])->name('ppt.change.condition');
+        Route::post('/application/change-condition/update/{id}', [VesselLicenseReviewerController::class, 'pptChangeConditionUpdate'])->name('ppt.change.condition.update');
+    });
+    Route::group(['prefix' => 'bakul-temuduga', 'as' => 'bakulTemuduga.internal.'], function () {
+        Route::get('/', [VesselLicenseInterviewController::class, 'index'])->name('index');
+        Route::post('/update/{id}', [VesselLicenseInterviewController::class, 'update'])->name('update');
+    });
+    //KPV01 dan KPV02 END NAZRAN
+
+    // Test routes for meeting functionality
+    Route::group(['prefix' => 'test', 'as' => 'test.'], function () {
+
+        Route::group(['prefix' => 'test1', 'as' => 'test1.'], function () {
+            Route::get('/', 'VeselZonAB\BDN\pegawai\meetingController@index')->name('index');
+            Route::get('/index2', 'VeselZonAB\BDN\pegawai\meetingController@index2')->name('index2');
+            Route::post('/meetings', 'VeselZonAB\BDN\pegawai\meetingController@store')->name('meetings.store');
+            Route::post('/meetingsContent', 'VeselZonAB\BDN\pegawai\meetingController@store2')->name('meetingsContent.store');
+            Route::get('/preview/{meeting_id}', 'VeselZonAB\BDN\pegawai\meetingController@preview')->name('preview');
+            Route::get('/documents/{application_id}', 'VeselZonAB\BDN\pegawai\meetingController@getMinuteMeetingDocuments')->name('documents');
+        });
+    });
+
+>>>>>>> 30e7d58a (kpv02tomain1)
     // Rais ------------------------------------------------------------------------------------------------------------
 
     // DB_Tools
