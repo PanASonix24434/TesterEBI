@@ -1,4 +1,4 @@
-## ⚙️ Project Setup Instructions - testingg duluuuuu
+## ⚙️ Project Setup Instructions - testingg
 
 ### 🧩 Requirements
 - **PHP Version:** 8.1 only  
