@@ -17,7 +17,7 @@
         <div class="mb-3">
             <label class="form-label">No Kad Pengenalan</label><span class="text-danger">*</span>
             <input type="text" name="applicant_ic" class="form-control" readonly
-                value="{{ Auth::user()->profile->icno ?? '' }}">
+                value="{{ Helper::getUsersIcById($application->user_id) ?? '' }}">
         </div>
     </div>
 </div>

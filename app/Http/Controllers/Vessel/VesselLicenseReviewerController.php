@@ -74,6 +74,7 @@ class VesselLicenseReviewerController extends Controller
         $application = VesselLicenseApplication::with([
             'vessels',
         ])->findOrFail($id);
+        
         return view('app.vessel_license_reviewer.permohonan', compact(['application', 'id']));
     }
 
@@ -82,6 +83,7 @@ class VesselLicenseReviewerController extends Controller
        $application = VesselLicenseApplication::select('status')->findOrFail($id);
         $document = VesselLicenseDocument::where('vessel_license_app_id', $id)
             ->first();
+        
         return view('app.vessel_license_reviewer.document', compact(['document', 'id', 'application']));
     }
 

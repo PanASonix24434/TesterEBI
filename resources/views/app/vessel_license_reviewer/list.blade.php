@@ -124,6 +124,16 @@
                             </div>
                         </div>
                     </div>
+                    <!-- Back Button -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="d-flex align-items-center">
+                                <a href="{{ url()->previous() }}" class="btn btn-outline-light btn-sm d-flex align-items-center">
+                                    <i class="fas fa-arrow-left me-2"></i> Kembali
+                                </a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
