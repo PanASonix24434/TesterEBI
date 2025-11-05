@@ -17,17 +17,34 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
+use App\Models\Entity;
+
 class VesselLicenseReviewerController extends Controller
 {
     public function index()
     {
         $usr_entity = Auth::user()->entity_id;
+        $usr_is_admin = Auth::user()->is_admin;
 
         $applications = VesselLicenseApplication::withCount('vessels')
-            ->where('status', '!=', 0)
-            ->orderBy('application_date', 'asc')
-            ->where('app_entities_id', $usr_entity)
+            ->leftJoin('entities', 'vessel_license_applications.app_entities_id', '=', 'entities.id')
+            ->where('vessel_license_applications.status', '!=', 0)
+            ->orderBy('vessel_license_applications.application_date', 'asc')
+            ->where(function($query) use ($usr_entity) {
+                $query->where('vessel_license_applications.app_entities_id', $usr_entity)
+                      ->orWhere('entities.parent_id', $usr_entity);
+            })
+            ->select('vessel_license_applications.*')
             ->paginate(20);
+
+        if($usr_is_admin){
+            $applications = VesselLicenseApplication::withCount('vessels')
+                ->leftJoin('entities', 'vessel_license_applications.app_entities_id', '=', 'entities.id')
+                ->where('vessel_license_applications.status', '!=', 0)
+                ->orderBy('vessel_license_applications.application_date', 'asc')
+                ->select('vessel_license_applications.*')
+                ->paginate(20);
+        }
 
         return view('app.vessel_license_reviewer.list', compact('applications'));
     }
