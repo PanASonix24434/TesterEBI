@@ -1,4 +1,47 @@
-@extends('layouts.app')
+@extends('layouts.app_new_ui')
+
+@push('styles')
+    <style type="text/css">
+        #app-content {
+            background-color: #3c2387!important;
+        }
+        .corporate-navbar {
+            margin-bottom: 0 !important;
+        }
+
+        /* Breadcrumb separator styling */
+        .breadcrumb-item + .breadcrumb-item::before {
+            color: white !important;
+        }
+
+        /* Equal height cards */
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .row > [class*='col-'] {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-body ul {
+            flex: 1;
+        }
+    </style>
+@endpush
 @php
     $id = request()->route('id');
 @endphp
@@ -9,7 +52,7 @@
                 <div class="row">
                     <div class="col-md-9">
                         <div class="mb-5">
-                            <h3 class="mb-0">Permohonan Perolehan Lesen Vesel Dan Peralatan Menangkap Ikan C3/Angkut</h3>
+                            <h3 class="mb-0" style="color: white;">Permohonan Perolehan Lesen Vesel Dan Peralatan Menangkap Ikan C3/Angkut</h3>
                         </div>
                     </div>
                     <div class="col-md-3">
@@ -17,9 +60,9 @@
                             <nav aria-label="breadcrumb">
                                 <ol class="breadcrumb">
                                     <li class="breadcrumb-item"><a
-                                            href="{{ route('permohonanLesenVesel.internal.index') }}">Senarai
+                                            href="{{ route('permohonanLesenVesel.internal.index') }}" style="color: white;">Senarai
                                             Permohonan</a></li>
-                                    <li class="breadcrumb-item active" aria-current="page">Permohonan Baru</li>
+                                    <li class="breadcrumb-item active" aria-current="page" style="color: white;">Permohonan Baru</li>
                                 </ol>
                             </nav>
                         </div>

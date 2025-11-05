@@ -1,7 +1,41 @@
-@extends('layouts.app')
+@extends('layouts.app_new_ui')
 
 @push('styles')
     <style type="text/css">
+        #app-content {
+            background-color: #3c2387!important;
+        }
+        .corporate-navbar {
+            margin-bottom: 0 !important;
+        }
+
+        /* Equal height cards */
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .row > [class*='col-'] {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-body ul {
+            flex: 1;
+        }
+
         @media print {
             .no-print {
                 display: none !important;
@@ -23,7 +57,7 @@
                 <div class="row">
                     <div class="col-md-8">
                         <div class="mb-5">
-                            <h3 class="mb-0">Senarai Temuduga</h3>
+                            <h3 class="mb-0" style="color: white;">Senarai Temuduga</h3>
                         </div>
                     </div>
                 </div>

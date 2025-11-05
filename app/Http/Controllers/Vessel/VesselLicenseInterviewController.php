@@ -10,6 +10,7 @@ use App\Models\VesselLicenseInterview;
 use App\Models\VesselLicenseVessel;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
@@ -18,9 +19,25 @@ class VesselLicenseInterviewController extends Controller
 {
     public function index()
     {
+        $usr_entity = Auth::user()->entity_id;
+        $usr_is_admin = Auth::user()->is_admin;
+
         $interviews = VesselLicenseInterview::with('application')
-            ->orderBy('created_at', 'asc')
+            ->leftJoin('vessel_license_applications', 'vessel_license_interview.vessel_license_app_id', '=', 'vessel_license_applications.id')
+            ->leftJoin('entities', 'vessel_license_applications.app_entities_id', '=', 'entities.id')
+            ->orderBy('vessel_license_interview.created_at', 'asc')
+            ->where(function($query) use ($usr_entity) {
+                $query->where('vessel_license_applications.app_entities_id', $usr_entity)
+                      ->orWhere('entities.parent_id', $usr_entity);
+            })
+            ->select('vessel_license_interview.*')
             ->paginate(20);
+
+        if($usr_is_admin){
+            $interviews = VesselLicenseInterview::with('application')
+                ->orderBy('created_at', 'asc')
+                ->paginate(20);
+        }
 
         return view('app.vessel_license_interview.list', compact('interviews'));
     }
