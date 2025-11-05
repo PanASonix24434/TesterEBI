@@ -1,9 +1,4 @@
-@extends('layouts.app')
-
-@push('styles')
-<link href="{{ asset('node_modules/dropzone/dist/dropzone.css') }}" rel="stylesheet">
-<link rel="stylesheet" href="{{ asset('plugins/sweetalert2/sweetalert2.min.css') }}">
-@endpush
+@extends('layouts.app_new_ui')
 
 @section('content')
 
@@ -106,7 +101,7 @@
                                                         <i class="fa fa-trash"></i>
                                                     </button>
                                                 @elseif($item['status_permohonan'] == 5 || $item['status_permohonan'] == 6 || $item['status_permohonan'] == 14 || $item['status_permohonan'] == 15)
-                                                    <button onclick="window.open('{{ route('pptpu.suratKeputusan', $item['id']) }}','_blank')" class="btn btn-info" title="Lihat Surat Keputusan">
+                                                    <button onclick="window.open('{{ route('pptpu.suratKeputusan', $item['id']) }}','_blank')" class="btn btn-primary" title="Lihat Surat Keputusan">
                                                         <i class="fa fa-search"></i>
                                                     </button>
                                                 @endif
@@ -127,12 +122,19 @@
                             </div>    
                         </div>
                     </div>
+                    <a href="{{ route('menu_PertukaranPeralatanUtama') }}">
+                        <button type="button" class="btn btn-dark">
+                            <i class="fa fa-arrow-left"></i> Kembali
+                        </button>
+                    </a>
                 </div>
             </div>
 
             <!-- Pagination -->
             <div class="d-flex justify-content-center mt-4">
             </div>
+
+
         </div>
     </div>
 </div>

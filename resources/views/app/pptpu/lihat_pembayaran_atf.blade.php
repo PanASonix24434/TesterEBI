@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.app_new_ui')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('plugins/jstree/dist/themes/default/style.min.css') }}">
@@ -65,262 +65,265 @@
                         </div>
                     </div>
                 </div>
-                <div>       
-                    <div class="row">
-                        <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
-                            <!-- Card -->
-                            <div class="card mb-10">                                      
-                                <!-- Tab content -->
-                                <div class="tab-content p-4" id="pills-tabContent-javascript-behavior">
-                                    <div class="tab-pane tab-example-design fade show active" id="pills-javascript-behavior-design"
-                                        role="tabpanel" aria-labelledby="pills-javascript-behavior-design-tab">
-                                        <div class="tab-content p-4" id="myTabContent">
-                                            <div class="row">
-                                                    <div class="row mb-3">
-                                                        <div class="col-6 mb-2">
-                                                            <label for="no_pendaftaran_vessel" class="form-label fw-bold">No. Pendaftaran Vesel</label>
-                                                            <input type="text" id="no_pendaftaran_vessel" name="no_pendaftaran_vessel" class="form-control fs-5 fw-bold" value="{{ $applications->vessel_no ?? '' }}" readonly>
-                                                        </div>
-                                                        <div class="col-6 mb-2">
-                                                            <label for="vessel_owner" class="form-label">Di Mohon Oleh</label>
-                                                            <input type="text" id="vessel_owner" name="vessel_owner" class="form-control fs-5" value="{{ trim((($role ?? '') . ' - ' . ($applications->user_name ?? ''))) }}" readonly>
-                                                        </div>
+                <div class="row">
+                    <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+                        <!-- Card -->
+                        <div class="card mb-10">                                      
+                            <!-- Tab content -->
+                            <div class="tab-content p-4" id="pills-tabContent-javascript-behavior">
+                                <div class="tab-pane tab-example-design fade show active" id="pills-javascript-behavior-design"
+                                    role="tabpanel" aria-labelledby="pills-javascript-behavior-design-tab">
+                                    <div class="tab-content p-4" id="myTabContent">
+                                        <div class="row">
+                                                <div class="row mb-3">
+                                                    <div class="col-6 mb-2">
+                                                        <label for="no_pendaftaran_vessel" class="form-label fw-bold">No. Pendaftaran Vesel</label>
+                                                        <input type="text" id="no_pendaftaran_vessel" name="no_pendaftaran_vessel" class="form-control fs-5 fw-bold" value="{{ $applications->vessel_no ?? '' }}" readonly>
                                                     </div>
+                                                    <div class="col-6 mb-2">
+                                                        <label for="vessel_owner" class="form-label">Di Mohon Oleh</label>
+                                                        <input type="text" id="vessel_owner" name="vessel_owner" class="form-control fs-5" value="{{ trim((($role ?? '') . ' - ' . ($applications->user_name ?? ''))) }}" readonly>
+                                                    </div>
+                                                </div>
 
-                                                    <div class="row mb-3">
-                                                        <div class="col-6 mb-2">
-                                                            <label for="no_pendaftaran_vessel" class="form-label fw-bold">Nama Pemilik</label>
-                                                            <input type="text" id="no_pendaftaran_vessel" name="no_pendaftaran_vessel" class="form-control fs-5" value="{{ $applications->user_name ?? '' }}" readonly>
-                                                        </div>
-                                                        <div class="col-6 mb-2">
-                                                            <label for="no_kp_pemilik_vessel" class="form-label">No. Kad Pengenalan / No. Pendaftaran Syarikat</label>
-                                                            <input type="text" id="no_kp_pemilik_vessel" name="no_kp_pemilik_vessel" class="form-control fs-5" value="{{ $applications->nokp ?? '' }}" readonly>
-                                                        </div>
+                                                <div class="row mb-3">
+                                                    <div class="col-6 mb-2">
+                                                        <label for="no_pendaftaran_vessel" class="form-label fw-bold">Nama Pemilik</label>
+                                                        <input type="text" id="no_pendaftaran_vessel" name="no_pendaftaran_vessel" class="form-control fs-5" value="{{ $applications->user_name ?? '' }}" readonly>
                                                     </div>
-                                                    <div class="row mb-3">
-                                                        
-                                                        <div class="col-6 mb-2">
-                                                            <label for="no_rujukan_permohonan" class="form-label">No. Rujukan</label>
-                                                            <input type="text" id="no_rujukan_permohonan" name="no_rujukan_permohonan" class="form-control fs-5" value="{{ $applications->no_rujukan ?? '' }}" readonly>
-                                                        </div>
-                                                        <div class="col-6 mb-2">
-                                                            <label for="tarikh_permohonan" class="form-label">Tarikh Permohonan</label>
-                                                            <input type="text" id="tarikh_permohonan" name="tarikh_permohonan" class="form-control fs-5" value="{{ $applications->created_at ? \Carbon\Carbon::parse($applications->created_at)->format('d-m-Y h:i:s a') : '' }}" readonly>
-                                                        </div>
+                                                    <div class="col-6 mb-2">
+                                                        <label for="no_kp_pemilik_vessel" class="form-label">No. Kad Pengenalan / No. Pendaftaran Syarikat</label>
+                                                        <input type="text" id="no_kp_pemilik_vessel" name="no_kp_pemilik_vessel" class="form-control fs-5" value="{{ $applications->nokp ?? '' }}" readonly>
                                                     </div>
-
-                                                    <div class="row">
-                                                        <div class="col-6 mb-2">
-                                                            <label for="kawasan_tangkapan_asal" class="form-label">Kawasan Tangkapan Asal</label>
-                                                            <input type="text" id="kawasan_tangkapan_asal" name="kawasan_tangkapan_asal" class="form-control" value="{{ $atf->place_original_fishing ?? '' }}" readonly>
-                                                        </div>
-                                                        <div class="col-6 mb-2">
-                                                            <label for="kawasan_tangkapan_dimohon" class="form-label">Kawasan Tangkapan yang Dimohon</label>
-                                                            <input type="text" id="kawasan_tangkapan_dimohon" name="kawasan_tangkapan_dimohon" class="form-control" value="{{ $atf->place_change_fishing ?? '' }}" readonly>
-                                                        </div>
-                                                    </div>
-                                                    <div class="row">
-                                                        <div class="col-6 mb-2">
-                                                            <label for="spesis_ikan_asal" class="form-label">Spesis Ikan Asal</label>
-                                                            <input type="text" id="spesis_ikan_asal" name="spesis_ikan_asal" class="form-control" value="{{ $atf->fish_species_origin ?? '' }}" readonly>
-                                                        </div>
-                                                        <div class="col-6 mb-2">
-                                                            <label for="spesis_ikan_dimohon" class="form-label">Spesis Ikan yang Dimohon</label>
-                                                            <input type="text" id="spesis_ikan_dimohon" name="spesis_ikan_dimohon" class="form-control" value="{{ $atf->fish_species_fishing_request ?? '' }}" readonly>
-                                                        </div>
-                                                    </div>
+                                                </div>
+                                                <div class="row mb-3">
                                                     
-                                            </div> 
-                                            
-                                            <br>
+                                                    <div class="col-6 mb-2">
+                                                        <label for="no_rujukan_permohonan" class="form-label">No. Rujukan</label>
+                                                        <input type="text" id="no_rujukan_permohonan" name="no_rujukan_permohonan" class="form-control fs-5" value="{{ $applications->no_rujukan ?? '' }}" readonly>
+                                                    </div>
+                                                    <div class="col-6 mb-2">
+                                                        <label for="tarikh_permohonan" class="form-label">Tarikh Permohonan</label>
+                                                        <input type="text" id="tarikh_permohonan" name="tarikh_permohonan" class="form-control fs-5" value="{{ $applications->created_at ? \Carbon\Carbon::parse($applications->created_at)->format('d-m-Y h:i:s a') : '' }}" readonly>
+                                                    </div>
+                                                </div>
 
-                                            <div class="row">
-                                                <div class="col-12 mb-2">
+                                                <div class="row">
+                                                    <div class="col-6 mb-2">
+                                                        <label for="kawasan_tangkapan_asal" class="form-label">Kawasan Tangkapan Asal</label>
+                                                        <input type="text" id="kawasan_tangkapan_asal" name="kawasan_tangkapan_asal" class="form-control" value="{{ $atf->place_original_fishing ?? '' }}" readonly>
+                                                    </div>
+                                                    <div class="col-6 mb-2">
+                                                        <label for="kawasan_tangkapan_dimohon" class="form-label">Kawasan Tangkapan yang Dimohon</label>
+                                                        <input type="text" id="kawasan_tangkapan_dimohon" name="kawasan_tangkapan_dimohon" class="form-control" value="{{ $atf->place_change_fishing ?? '' }}" readonly>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-6 mb-2">
+                                                        <label for="spesis_ikan_asal" class="form-label">Spesis Ikan Asal</label>
+                                                        <input type="text" id="spesis_ikan_asal" name="spesis_ikan_asal" class="form-control" value="{{ $atf->fish_species_origin ?? '' }}" readonly>
+                                                    </div>
+                                                    <div class="col-6 mb-2">
+                                                        <label for="spesis_ikan_dimohon" class="form-label">Spesis Ikan yang Dimohon</label>
+                                                        <input type="text" id="spesis_ikan_dimohon" name="spesis_ikan_dimohon" class="form-control" value="{{ $atf->fish_species_fishing_request ?? '' }}" readonly>
+                                                    </div>
+                                                </div>
+                                                
+                                        </div> 
+                                        
+                                        <br>
+
+                                        <div class="row">
+                                            <div class="col-12 mb-2">
+                                                
+                                                <div class="tab-content p-4" id="myTabContent">
                                                     
-                                                    <div class="tab-content p-4" id="myTabContent">
-                                                        
-                                                        <div class="tab-pane fade show active" id="tindakan" role="tabpanel" aria-labelledby="tindakan-tab">
-                                                            <div id="receiptSection" class="tab-pane-content">
+                                                    <div class="tab-pane fade show active" id="tindakan" role="tabpanel" aria-labelledby="tindakan-tab">
+                                                        <div id="receiptSection" class="tab-pane-content">
 
 
-                                                                <div class="card-header mb-3 pl-0 d-flex align-items-end">
-                                                            <div> <h5 class="fw-bold mb-0">Tindakan: Rekod Resit</h5>
-                                                                <small class="text-muted">Rekod nombor resit, tarikh, jumlah dan senarai item (draf).</small></div>
-                                                            <button type="button" class="btn btn-primary btn-sm ms-auto" id="btnAddReceipt">Tambah Resit</button> <!-- ms-auto -->
+                                                            <div class="card-header mb-3 pl-0 d-flex align-items-end">
+                                                        <div> <h5 class="fw-bold mb-0">Tindakan: Rekod Resit</h5>
+                                                            <small class="text-muted">Rekod nombor resit, tarikh, jumlah dan senarai item (draf).</small></div>
+                                                        <button type="button" class="btn btn-primary btn-sm ms-auto" id="btnAddReceipt">Tambah Resit</button> <!-- ms-auto -->
 
+                                                        </div>
+
+                                                        <div id="rcp_receipts_wrap"></div>
+
+                                                        <hr class="my-3">
+                                                        <div class="d-flex justify-content-end">
+                                                            <div class="text-end">
+                                                            <div class="fw-bold">Jumlah Semua Resit (RM)</div>
+                                                            <input type="text" id="grand_total" class="form-control text-end" readonly value="0.00">
                                                             </div>
+                                                        </div>
+                                                        </div>
 
-                                                            <div id="rcp_receipts_wrap"></div>
-
-                                                            <hr class="my-3">
-                                                            <div class="d-flex justify-content-end">
-                                                                <div class="text-end">
-                                                                <div class="fw-bold">Jumlah Semua Resit (RM)</div>
-                                                                <input type="text" id="grand_total" class="form-control text-end" readonly value="0.00">
+                                                        <!-- MODAL: Tambah Item -->
+                                                        <div class="modal fade" id="rcp_modal" tabindex="-1" aria-labelledby="rcp_modal_label" aria-hidden="true">
+                                                            <div class="modal-dialog">
+                                                                <div class="modal-content">
+                                                                <div class="modal-header py-2">
+                                                                    <h5 class="modal-title" id="rcp_modal_label">Tambah Item</h5>
+                                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                                                                 </div>
-                                                            </div>
-                                                            </div>
-
-                                                            <!-- MODAL: Tambah Item -->
-                                                            <div class="modal fade" id="rcp_modal" tabindex="-1" aria-labelledby="rcp_modal_label" aria-hidden="true">
-                                                                <div class="modal-dialog">
-                                                                    <div class="modal-content">
-                                                                    <div class="modal-header py-2">
-                                                                        <h5 class="modal-title" id="rcp_modal_label">Tambah Item</h5>
-                                                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                                                                <div class="modal-body">
+                                                                    <div class="mb-3">
+                                                                    <label class="form-label fw-bold mb-1">Item / Perihal <span class="text-danger">*</span></label>
+                                                                    <input type="text" id="rcp_item_desc" class="form-control" placeholder="Contoh: ENJIN 4 STROKE MODEL F115" required>
                                                                     </div>
-                                                                    <div class="modal-body">
-                                                                        <div class="mb-3">
-                                                                        <label class="form-label fw-bold mb-1">Item / Perihal <span class="text-danger">*</span></label>
-                                                                        <input type="text" id="rcp_item_desc" class="form-control" placeholder="Contoh: ENJIN 4 STROKE MODEL F115" required>
-                                                                        </div>
-                                                                        <div class="mb-0">
-                                                                        <label class="form-label fw-bold mb-1">Amaun (RM) <span class="text-danger">*</span></label>
-                                                                        <input type="number" id="rcp_item_amt" class="form-control" min="0" step="0.01" placeholder="0.00" required>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="modal-footer py-2">
-                                                                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
-                                                                        <button type="button" class="btn btn-primary" id="rcp_btn_insert" data-bs-dismiss="modal">
-                                                                        <i class="fa fa-check me-1"></i> Masukkan
-                                                                        </button>
-                                                                    </div>
+                                                                    <div class="mb-0">
+                                                                    <label class="form-label fw-bold mb-1">Amaun (RM) <span class="text-danger">*</span></label>
+                                                                    <input type="number" id="rcp_item_amt" class="form-control" min="0" step="0.01" placeholder="0.00" required>
                                                                     </div>
                                                                 </div>
-                                                            </div>
-
-
-                                                            <div class="card-footer bg-white mt-4">
-                                                                <div class="d-flex justify-content-end gap-2">
-                                                                    
-                                                                    <button type="button" id="submitBtn" class="btn btn-success">
-                                                                        <i class="fa fa-paper-plane me-1"></i> Hantar
+                                                                <div class="modal-footer py-2">
+                                                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
+                                                                    <button type="button" class="btn btn-primary" id="rcp_btn_insert" data-bs-dismiss="modal">
+                                                                    <i class="fa fa-check me-1"></i> Masukkan
                                                                     </button>
                                                                 </div>
-                                                            </div>
-                                                            @if(count($dataPembayaran) > 0)
-                                                                <div class="col-12 mt-4">
-                                                                    <h5 class="fw-bold mb-0">Maklumat Bayaran</h5>
-                                                                    <small class="text-muted">Senarai butiran pembayaran oleh pemohon</small>
-                                                                    <hr>
-
-                                                                    <div class="rounded border p-1">
-                                                                        <table class="table-borderless table">
-                                                                            <thead class="table-primary">
-                                                                                <tr>
-                                                                                    <th style="width: 5%;">Bil</th>
-                                                                                    <th style="width: 25%;">No. Resit</th>
-                                                                                    <th style="width: 25%;">Tarikh Resit</th>
-                                                                                    <th style="width: 55%;">Item</th>
-                                                                                    <th style="width: 55%;">RM</th>
-                                                                                    <th style="width: 20%;">Bukti Bayaran</th>
-                                                                                </tr>
-                                                                            </thead>
-                                                                            <tbody>
-                                                                                @foreach($dataPembayaran as $payment)
-                                                                                    <tr>
-                                                                                        <td>{{ $loop->iteration }}</td>
-                                                                                        <td>{{ $payment['receipt_no'] ?? '-' }}</td>
-                                                                                        <td>{{ $payment['receipt_date'] ? \Carbon\Carbon::parse($payment['receipt_date'])->format('d-m-Y') : '-' }}</td>
-                                                                                        <td>@php
-                                                                                             
-                                                                                                echo '<ul class="mb-0 ps-3">';
-                                                                                                foreach($payment['items'] as $it) {
-                                                                                                        echo '<li>' . $it['description'] . ' - RM ' . number_format($it['amount'], 2) . '</li>';
-                                                                                                }
-                                                                                                echo '</ul>';
-                                                                                            
-                                                                                            @endphp
-                                                                                        </td>
-                                                                                        <td>{{ number_format($payment['total_amount'] ?? 0, 2) }}</td>
-                                                                                        <td>
-                                                                                            @if($payment['attachment_path'])
-                                                                                                <a href="{{ asset('receipts/' . $payment['attachment_path']) }}" target="_blank" class="btn btn-sm btn-primary ms-1" title="Lihat Fail">
-                                                                                                    <i class="fa fa-search"></i>
-                                                                                                </a>
-                                                                                            @else
-                                                                                                -
-                                                                                            @endif
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                @endforeach
-                                                                            </tbody>
-                                                                        </table>
-                                                                    </div>
-
                                                                 </div>
+                                                            </div>
+                                                        </div>
+
+
+                                                        <div class="card-footer bg-white mt-4">
+                                                            <div class="d-flex justify-content-end gap-2">
                                                                 
-                                                                <div class="col-12 mt-4">
+                                                                <button type="button" id="submitBtn" class="btn btn-success">
+                                                                    <i class="fa fa-paper-plane me-1"></i> Hantar
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                        @if(count($dataPembayaran) > 0)
+                                                            <div class="col-12 mt-4">
+                                                                <h5 class="fw-bold mb-0">Maklumat Bayaran</h5>
+                                                                <small class="text-muted">Senarai butiran pembayaran oleh pemohon</small>
+                                                                <hr>
 
-                                                                    <h5 class="fw-bold mb-0">Butiran ATF</h5>
-                                                                    <small class="text-muted">Maklumat RFMO & Tarikh Serahan Sijil ATF</small>
-                                                                    <hr>
-
-                                                                    <form id="rfmoForm">
-                                                                        @csrf
-                                                                        <input type="hidden" name="id_application" value="{{ $applications->id }}">
-                                                                        <div class="row">
-                                                                            
-                                                                            <div class="col-6 mb-2">
-                                                                                <div class="form-group">
-                                                                                    <label for="no_pendaftaran_rfmo">No. Pendaftaran RFMO</label>
-                                                                                    <input type="text" class="form-control" id="no_pendaftaran_rfmo" name="no_pendaftaran_rfmo">
-                                                                                </div>
-                                                                            </div>
-                                                                            <div class="col-6 mb-2">
-                                                                                <div class="form-group">
-                                                                                    <label for="tarikh_serahan_sijil_atf">Tarikh Serahan Sijil ATF</label>
-                                                                                    <input type="date" class="form-control" id="tarikh_serahan_sijil_atf" name="tarikh_serahan_sijil_atf">
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>  
-                                                                        <div class="row">
-                                                                            <div class="col-12 text-lg-right mb-2">
-                                                                                <button type="button" class="btn btn-primary btn-sm" id="addSerahanAtf">Simpan</button>
-                                                                            </div>
-                                                                        </div> 
-                                                                    </form> 
-                                                                    @if($atf->rfmo_number || $atf->date_return_old_atf)                
-                                                                    <div class="col-12">
-                                                                        <label class="form-label text-primary">Maklumat RFMO & Tarikh Serahan Sijil ATF Terdahulu</label>
-                                                                        <hr class="mt-0 text-primary" style="border-top: 2px solid;">
-                                                                        <table class="table table-bordered">
-                                                                            <thead>
+                                                                <div class="rounded border p-1">
+                                                                    <table class="table-borderless table">
+                                                                        <thead class="table-primary">
+                                                                            <tr>
+                                                                                <th style="width: 5%;">Bil</th>
+                                                                                <th style="width: 25%;">No. Resit</th>
+                                                                                <th style="width: 25%;">Tarikh Resit</th>
+                                                                                <th style="width: 55%;">Item</th>
+                                                                                <th style="width: 55%;">RM</th>
+                                                                                <th style="width: 20%;">Bukti Bayaran</th>
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            @foreach($dataPembayaran as $payment)
                                                                                 <tr>
-                                                                                    <th style="width: 50%;">No. Pendaftaran RFMO</th>
-                                                                                    <th style="width: 50%;">Tarikh Serahan Sijil ATF</th>
-                                                                                    <th style="width: 50%;">Cetakkan ATF</th>
-                                                                                </tr>
-                                                                            </thead>
-                                                                            <tbody>
-                                                                                <tr>
-                                                                                    <td>{{ $atf->rfmo_number ?? '-' }}</td>
-                                                                                    <td>{{ $atf->date_return_old_atf ? \Carbon\Carbon::parse($atf->date_return_old_atf)->format('d-m-Y') : '-' }}</td>
+                                                                                    <td>{{ $loop->iteration }}</td>
+                                                                                    <td>{{ $payment['receipt_no'] ?? '-' }}</td>
+                                                                                    <td>{{ $payment['receipt_date'] ? \Carbon\Carbon::parse($payment['receipt_date'])->format('d-m-Y') : '-' }}</td>
+                                                                                    <td>@php
+                                                                                            
+                                                                                            echo '<ul class="mb-0 ps-3">';
+                                                                                            foreach($payment['items'] as $it) {
+                                                                                                    echo '<li>' . $it['description'] . ' - RM ' . number_format($it['amount'], 2) . '</li>';
+                                                                                            }
+                                                                                            echo '</ul>';
+                                                                                        
+                                                                                        @endphp
+                                                                                    </td>
+                                                                                    <td>{{ number_format($payment['total_amount'] ?? 0, 2) }}</td>
                                                                                     <td>
-                                                                                        <a href="{{ route('pptpu.atf', [$applications->id, $applications->user_id]) }}" target="_blank" rel="noopener noreferrer" class="btn btn-success">
-                                                                                        <i class="fa fa-print"></i> </a>
+                                                                                        @if($payment['attachment_path'])
+                                                                                            <a href="{{ asset('receipts/' . $payment['attachment_path']) }}" target="_blank" class="btn btn-sm btn-primary ms-1" title="Lihat Fail">
+                                                                                                <i class="fa fa-search"></i>
+                                                                                            </a>
+                                                                                        @else
+                                                                                            -
+                                                                                        @endif
                                                                                     </td>
                                                                                 </tr>
-                                                                            </tbody>
-                                                                        </table>
-                                                                    </div>
-                                                                    @endif
+                                                                            @endforeach
+                                                                        </tbody>
+                                                                    </table>
                                                                 </div>
-                                                            @endif
-                                                        </div>
-                                                        
+
+                                                            </div>
+                                                            
+                                                            <div class="col-12 mt-4">
+
+                                                                <h5 class="fw-bold mb-0">Butiran ATF</h5>
+                                                                <small class="text-muted">Maklumat RFMO & Tarikh Serahan Sijil ATF</small>
+                                                                <hr>
+
+                                                                <form id="rfmoForm">
+                                                                    @csrf
+                                                                    <input type="hidden" name="id_application" value="{{ $applications->id }}">
+                                                                    <div class="row">
+                                                                        
+                                                                        <div class="col-6 mb-2">
+                                                                            <div class="form-group">
+                                                                                <label for="no_pendaftaran_rfmo">No. Pendaftaran RFMO</label>
+                                                                                <input type="text" class="form-control" id="no_pendaftaran_rfmo" name="no_pendaftaran_rfmo">
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-6 mb-2">
+                                                                            <div class="form-group">
+                                                                                <label for="tarikh_serahan_sijil_atf">Tarikh Serahan Sijil ATF</label>
+                                                                                <input type="date" class="form-control" id="tarikh_serahan_sijil_atf" name="tarikh_serahan_sijil_atf">
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>  
+                                                                    <div class="row">
+                                                                        <div class="col-12 text-lg-right mb-2">
+                                                                            <button type="button" class="btn btn-primary btn-sm" id="addSerahanAtf">Simpan</button>
+                                                                        </div>
+                                                                    </div> 
+                                                                </form> 
+                                                                @if($atf->rfmo_number || $atf->date_return_old_atf)                
+                                                                <div class="col-12">
+                                                                    <label class="form-label text-primary">Maklumat RFMO & Tarikh Serahan Sijil ATF Terdahulu</label>
+                                                                    <hr class="mt-0 text-primary" style="border-top: 2px solid;">
+                                                                    <table class="table table-bordered">
+                                                                        <thead>
+                                                                            <tr>
+                                                                                <th style="width: 50%;">No. Pendaftaran RFMO</th>
+                                                                                <th style="width: 50%;">Tarikh Serahan Sijil ATF</th>
+                                                                                <th style="width: 50%;">Cetakkan ATF</th>
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            <tr>
+                                                                                <td>{{ $atf->rfmo_number ?? '-' }}</td>
+                                                                                <td>{{ $atf->date_return_old_atf ? \Carbon\Carbon::parse($atf->date_return_old_atf)->format('d-m-Y') : '-' }}</td>
+                                                                                <td>
+                                                                                    <a href="{{ route('pptpu.atf', [$applications->id, $applications->user_id]) }}" target="_blank" rel="noopener noreferrer" class="btn btn-success">
+                                                                                    <i class="fa fa-print"></i> </a>
+                                                                                </td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                                @endif
+                                                            </div>
+                                                        @endif
                                                     </div>
                                                     
                                                 </div>
+                                                
                                             </div>
-                                            
                                         </div>
+                                        
                                     </div>
-                                </div>   
-                            </div>
+                                </div>
+                            </div>   
                         </div>
-                    </div>   
+                    </div>
                 </div>
+                <a href="{{ route('menu_PertukaranPeralatanUtama') }}">
+                    <button type="button" class="btn btn-dark">
+                        <i class="fa fa-arrow-left"></i> Kembali
+                    </button>
+                </a>
             </div>
         </div>
     </div>

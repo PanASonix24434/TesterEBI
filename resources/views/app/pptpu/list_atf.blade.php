@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.app_new_ui')
 
 @push('styles')
 <link href="{{ asset('node_modules/dropzone/dist/dropzone.css') }}" rel="stylesheet">
@@ -113,7 +113,11 @@
                     </div>
                 </div>
             </div>
-
+            <a href="{{ route('menu_PertukaranPeralatanUtama') }}">
+                <button type="button" class="btn btn-dark">
+                    <i class="fa fa-arrow-left"></i> Kembali
+                </button>
+            </a>
             <!-- Pagination -->
             <div class="d-flex justify-content-center mt-4">
             </div>

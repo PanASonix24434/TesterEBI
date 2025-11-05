@@ -192,8 +192,19 @@
                                                         </a>
                                                 </td>
                                             </tr>
-					    <tr>
+
+                                            
+                                            <tr>
                                                 <td>2</td>
+                                                <td>Senarai Permohonan</td>
+                                                <td>
+							<a href="{{ route('pptpu.list') }}" {{-- target="_blank" --}} title="Kemaskini" class="btn btn-default btn-sm">
+                                                                <i class="fas fa-edit"></i>
+                                                        </a>
+                                                </td>
+                                            </tr>
+					    <tr>
+                                                <td>3</td>
                                                 <td>Semakan permohonan</td>
                                                 <td>
 							<a href="{{ route('pptpu.fad_list') }}" {{-- target="_blank" --}} title="Kemaskini" class="btn btn-default btn-sm">
@@ -201,12 +212,70 @@
                                                         </a>
                                                 </td>
                                             </tr>
-					    
+
+                                            <tr>
+                                                <td>4</td>
+                                                <td>Maklumat Pembayaran</td>
+                                                <td>
+							<a href="{{ route('pptpu.pembayaran_list') }}" {{-- target="_blank" --}} title="Kemaskini" class="btn btn-default btn-sm">
+                                                                <i class="fas fa-edit"></i>
+                                                        </a>
+                                                </td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>5</td>
+                                                <td>Serahan SSD</td>
+                                                <td>
+							<a href="{{ route('pptpu.ssd_lama') }}" {{-- target="_blank" --}} title="Kemaskini" class="btn btn-default btn-sm">
+                                                                <i class="fas fa-edit"></i>
+                                                        </a>
+                                                </td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>6</td>
+                                                <td>Kelulusan ATF</td>
+                                                <td>
+							<a href="{{ route('pptpu.senaraiKelulusanAtf') }}" {{-- target="_blank" --}} title="Kemaskini" class="btn btn-default btn-sm">
+                                                                <i class="fas fa-edit"></i>
+                                                        </a>
+                                                </td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>7</td>
+                                                <td>Semakan Kelulusan ATF</td>
+                                                <td>
+							<a href="{{ route('pptpu.senaraiAtf') }}" {{-- target="_blank" --}} title="Kemaskini" class="btn btn-default btn-sm">
+                                                                <i class="fas fa-edit"></i>
+                                                        </a>
+                                                </td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>8</td>
+                                                <td>Maklumat Pembayaran ATF</td>
+                                                <td>
+							<a href="{{ route('pptpu.bayarAtf') }}" {{-- target="_blank" --}} title="Kemaskini" class="btn btn-default btn-sm">
+                                                                <i class="fas fa-edit"></i>
+                                                        </a>
+                                                </td>
+                                            </tr>
+					        
                                          </tbody>
                                     </table>
                                 </div>
                             </div>
                         </div>
+                    </div>
+                </div>
+
+                <div class="col-12 mt-4 mb-5">
+                    <div class="d-flex align-items-center">
+                        <a href="{{ url()->previous() }}" class="btn btn-outline-light btn-sm d-flex align-items-center">
+                            <i class="fas fa-arrow-left me-2"></i> Kembali
+                        </a>
                     </div>
                 </div>
 

@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.app_new_ui')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('plugins/jstree/dist/themes/default/style.min.css') }}">
@@ -65,453 +65,456 @@
                             </h3>
                         </div>
                     </div>
-                </div>
-                <div>       
-                    <div class="row">
-                        <div class="col-12">
-                            <div class="card mb-4">
-                                <div class="card-header bg-primary">
-                                    Semakan Pegawai
-                                </div>                                      
-                                <!-- Tab content -->
-                                <div class="card-body"> 
-                                    <div class="tab-content p-4" id="pills-tabContent-javascript-behavior">
-                                        <div class="tab-pane tab-example-design fade show active" id="pills-javascript-behavior-design"
-                                            role="tabpanel" aria-labelledby="pills-javascript-behavior-design-tab">
-                                            <div class="tab-content p-4" id="myTabContent">
-                                                <div class="row">
-                                                        <div class="row mb-3">
-                                                            <div class="col-6 mb-2">
-                                                                <label for="no_pendaftaran_vessel" class="form-label fw-bold">No. Pendaftaran Vesel</label>
-                                                                <input type="text" id="no_pendaftaran_vessel" name="no_pendaftaran_vessel" class="form-control fs-5 fw-bold" value="{{ $applications->vessel_no ?? '' }}" readonly>
-                                                            </div>
-                                                            <div class="col-6 mb-2">
-                                                                <label for="vessel_owner" class="form-label">Di Mohon Oleh</label>
-                                                                <input type="text" id="vessel_owner" name="vessel_owner" class="form-control fs-5" value="{{ trim((($role ?? '') . ' - ' . ($applications->user_name ?? ''))) }}" readonly>
-                                                            </div>
+                </div>     
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card mb-4">
+                            <div class="card-header bg-primary">
+                                Semakan Pegawai
+                            </div>                                      
+                            <!-- Tab content -->
+                            <div class="card-body"> 
+                                <div class="tab-content p-4" id="pills-tabContent-javascript-behavior">
+                                    <div class="tab-pane tab-example-design fade show active" id="pills-javascript-behavior-design"
+                                        role="tabpanel" aria-labelledby="pills-javascript-behavior-design-tab">
+                                        <div class="tab-content p-4" id="myTabContent">
+                                            <div class="row">
+                                                    <div class="row mb-3">
+                                                        <div class="col-6 mb-2">
+                                                            <label for="no_pendaftaran_vessel" class="form-label fw-bold">No. Pendaftaran Vesel</label>
+                                                            <input type="text" id="no_pendaftaran_vessel" name="no_pendaftaran_vessel" class="form-control fs-5 fw-bold" value="{{ $applications->vessel_no ?? '' }}" readonly>
                                                         </div>
-
-                                                        <div class="row mb-3">
-                                                            <div class="col-6 mb-2">
-                                                                <label for="no_pendaftaran_vessel" class="form-label fw-bold">Nama Pemilik</label>
-                                                                <input type="text" id="no_pendaftaran_vessel" name="no_pendaftaran_vessel" class="form-control fs-5" value="{{ $applications->user_name ?? '' }}" readonly>
-                                                            </div>
-                                                            <div class="col-6 mb-2">
-                                                                <label for="no_kp_pemilik_vessel" class="form-label">No. Kad Pengenalan / No. Pendaftaran Syarikat</label>
-                                                                <input type="text" id="no_kp_pemilik_vessel" name="no_kp_pemilik_vessel" class="form-control fs-5" value="{{ $applications->nokp ?? '' }}" readonly>
-                                                            </div>
+                                                        <div class="col-6 mb-2">
+                                                            <label for="vessel_owner" class="form-label">Di Mohon Oleh</label>
+                                                            <input type="text" id="vessel_owner" name="vessel_owner" class="form-control fs-5" value="{{ trim((($role ?? '') . ' - ' . ($applications->user_name ?? ''))) }}" readonly>
                                                         </div>
-                                                        <div class="row mb-3">
-                                                            
-                                                            <div class="col-6 mb-2">
-                                                                <label for="no_rujukan_permohonan" class="form-label">No. Rujukan</label>
-                                                                <input type="text" id="no_rujukan_permohonan" name="no_rujukan_permohonan" class="form-control fs-5" value="{{ $applications->no_rujukan ?? '' }}" readonly>
-                                                            </div>
-                                                            <div class="col-6 mb-2">
-                                                                <label for="tarikh_permohonan" class="form-label">Tarikh Permohonan</label>
-                                                                <input type="text" id="tarikh_permohonan" name="tarikh_permohonan" class="form-control fs-5" value="{{ $applications->created_at ? \Carbon\Carbon::parse($applications->created_at)->format('d-m-Y h:i:s a') : '' }}" readonly>
-                                                            </div>
-                                                        </div>
-                                                        
-                                                </div> 
-
-                                                <div class="row">
-                                                        
-                                                        
-                                                        <div class="row">
-                                                            <div class="col-6 mb-2">
-                                                                <label for="kawasan_tangkapan_asal" class="form-label">Kawasan Tangkapan Asal</label>
-                                                                <input type="text" id="kawasan_tangkapan_asal" name="kawasan_tangkapan_asal" class="form-control" value="{{ $atf->place_original_fishing ?? '' }}" readonly>
-                                                            </div>
-                                                            <div class="col-6 mb-2">
-                                                                <label for="kawasan_tangkapan_dimohon" class="form-label">Kawasan Tangkapan yang Dimohon</label>
-                                                                <input type="text" id="kawasan_tangkapan_dimohon" name="kawasan_tangkapan_dimohon" class="form-control" value="{{ $atf->place_change_fishing ?? '' }}" readonly>
-                                                            </div>
-                                                        </div>
-                                                        <div class="row">
-                                                            <div class="col-6 mb-2">
-                                                                <label for="spesis_ikan_asal" class="form-label">Spesis Ikan Asal</label>
-                                                                <input type="text" id="spesis_ikan_asal" name="spesis_ikan_asal" class="form-control" value="{{ $atf->fish_species_origin ?? '' }}" readonly>
-                                                            </div>
-                                                            <div class="col-6 mb-2">
-                                                                <label for="spesis_ikan_dimohon" class="form-label">Spesis Ikan yang Dimohon</label>
-                                                                <input type="text" id="spesis_ikan_dimohon" name="spesis_ikan_dimohon" class="form-control" value="{{ $atf->fish_species_fishing_request ?? '' }}" readonly>
-                                                            </div>
-                                                        </div>
-                                                </div> 
-
-                                                <br>
-
-                                                <div class="row">
-                                                    <div class="col-12">
-                                                        @if($applications->status_permohonan == 13 )
-                                                            <div class="alert alert-info" role="alert">
-                                                                <h4 class="alert-heading">Rayuan telah di hantar oleh Pemohon</h4>
-                                                            </div>
-                                                        @endif
                                                     </div>
-                                                </div>
 
+                                                    <div class="row mb-3">
+                                                        <div class="col-6 mb-2">
+                                                            <label for="no_pendaftaran_vessel" class="form-label fw-bold">Nama Pemilik</label>
+                                                            <input type="text" id="no_pendaftaran_vessel" name="no_pendaftaran_vessel" class="form-control fs-5" value="{{ $applications->user_name ?? '' }}" readonly>
+                                                        </div>
+                                                        <div class="col-6 mb-2">
+                                                            <label for="no_kp_pemilik_vessel" class="form-label">No. Kad Pengenalan / No. Pendaftaran Syarikat</label>
+                                                            <input type="text" id="no_kp_pemilik_vessel" name="no_kp_pemilik_vessel" class="form-control fs-5" value="{{ $applications->nokp ?? '' }}" readonly>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row mb-3">
+                                                        
+                                                        <div class="col-6 mb-2">
+                                                            <label for="no_rujukan_permohonan" class="form-label">No. Rujukan</label>
+                                                            <input type="text" id="no_rujukan_permohonan" name="no_rujukan_permohonan" class="form-control fs-5" value="{{ $applications->no_rujukan ?? '' }}" readonly>
+                                                        </div>
+                                                        <div class="col-6 mb-2">
+                                                            <label for="tarikh_permohonan" class="form-label">Tarikh Permohonan</label>
+                                                            <input type="text" id="tarikh_permohonan" name="tarikh_permohonan" class="form-control fs-5" value="{{ $applications->created_at ? \Carbon\Carbon::parse($applications->created_at)->format('d-m-Y h:i:s a') : '' }}" readonly>
+                                                        </div>
+                                                    </div>
                                                     
-                                                <br>
+                                            </div> 
 
-                                                <div class="row">
-                                                    <div class="col-12 mb-2">
-                                                        <ul class="nav nav-tabs mb-3" id="myTab" role="tablist">
-                                                            <li class="nav-item">
-                                                                @php
-                                                                    $statusActive = auth()->user()->hasRole('FAT (HQ)') ? 'active' : '';
-                                                                    $tindakanActive = !auth()->user()->hasRole('FAT (HQ)') ? 'active' : '';
-                                                                @endphp
-                                                                <a class="nav-link {{ $statusActive }}" id="status_tab" data-bs-toggle="tab" href="#status" role="tab"
-                                                                aria-controls="status" aria-selected="{{ $statusActive ? 'true' : 'false' }}">Status Permohonan</a>
-                                                            </li>
-                                                            <li class="nav-item">
-                                                                <a class="nav-link {{ $tindakanActive }}" id="tindakan_tab" data-bs-toggle="tab" href="#tindakan" role="tab"
-                                                                aria-controls="tindakan" aria-selected="{{ $tindakanActive ? 'true' : 'false' }}">Tindakan</a>
-                                                            </li>
-                                                        </ul>
+                                            <div class="row">
+                                                    
+                                                    
+                                                    <div class="row">
+                                                        <div class="col-6 mb-2">
+                                                            <label for="kawasan_tangkapan_asal" class="form-label">Kawasan Tangkapan Asal</label>
+                                                            <input type="text" id="kawasan_tangkapan_asal" name="kawasan_tangkapan_asal" class="form-control" value="{{ $atf->place_original_fishing ?? '' }}" readonly>
+                                                        </div>
+                                                        <div class="col-6 mb-2">
+                                                            <label for="kawasan_tangkapan_dimohon" class="form-label">Kawasan Tangkapan yang Dimohon</label>
+                                                            <input type="text" id="kawasan_tangkapan_dimohon" name="kawasan_tangkapan_dimohon" class="form-control" value="{{ $atf->place_change_fishing ?? '' }}" readonly>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-6 mb-2">
+                                                            <label for="spesis_ikan_asal" class="form-label">Spesis Ikan Asal</label>
+                                                            <input type="text" id="spesis_ikan_asal" name="spesis_ikan_asal" class="form-control" value="{{ $atf->fish_species_origin ?? '' }}" readonly>
+                                                        </div>
+                                                        <div class="col-6 mb-2">
+                                                            <label for="spesis_ikan_dimohon" class="form-label">Spesis Ikan yang Dimohon</label>
+                                                            <input type="text" id="spesis_ikan_dimohon" name="spesis_ikan_dimohon" class="form-control" value="{{ $atf->fish_species_fishing_request ?? '' }}" readonly>
+                                                        </div>
+                                                    </div>
+                                            </div> 
 
+                                            <br>
 
-                                                        <div class="tab-content p-4" id="myTabContent">
+                                            <div class="row">
+                                                <div class="col-12">
+                                                    @if($applications->status_permohonan == 13 )
+                                                        <div class="alert alert-info" role="alert">
+                                                            <h4 class="alert-heading">Rayuan telah di hantar oleh Pemohon</h4>
+                                                        </div>
+                                                    @endif
+                                                </div>
+                                            </div>
+
+                                                
+                                            <br>
+
+                                            <div class="row">
+                                                <div class="col-12 mb-2">
+                                                    <ul class="nav nav-tabs mb-3" id="myTab" role="tablist">
+                                                        <li class="nav-item">
                                                             @php
-                                                                $statusActive2 = auth()->user()->hasRole('FAT (HQ)') ? 'show active' : '';
-                                                                $tindakanActive2 = !auth()->user()->hasRole('FAT (HQ)') ? 'show active' : '';
+                                                                $statusActive = auth()->user()->hasRole('FAT (HQ)') ? 'active' : '';
+                                                                $tindakanActive = !auth()->user()->hasRole('FAT (HQ)') ? 'active' : '';
                                                             @endphp
-                                                            <div class="tab-pane fade {{ $statusActive2 }}" id="status" role="tabpanel" aria-labelledby="status_tab">
-                                                                <div class="col-12 mb-2">
-                                                                    <div class="w-100 d-flex justify-content-between align-items-start">
-                                                                        <div>
-                                                                            <h5 class="fw-bold mb-0">Status Permohonan</h5>
-                                                                            <small class="text-muted">
-                                                                            Perjalanan status permohonan dari mula dihantar sehingga keputusan dibuat
-                                                                            </small>
-                                                                        </div>
-                                                                    </div>
-                                                                    <hr class="mt-2">
-                                                                    @if(count($approvalHistory) > 0)
-                                                                        @php
-                                                                            $rayuanLabel = (!empty($applications->rayuan_at)) ? 'Permohonan Rayuan oleh Pemohon' : 'Hantar Permohonan oleh Pemohon';
-                                                                            $rayuanTxt = (!empty($applications->rayuan_at)) ? '(Rayuan) ' : '';
-                                                                            if($applications->jenis_peralatan == 2) {
-                                                                                $labelATF = 'Semakan syarat ATF oleh PT / KCT (HQ) ';
-                                                                                $labelATF2 = 'Syarat ATF ';
-                                                                            } else {
-                                                                                $labelATF = 'Semakan PEG. PL / PPPLD / PT (HQ)';
-                                                                                $labelATF2 = '';
-                                                                            };
-                                                                        @endphp
-                                                                        
-                                                                            @foreach($approvalHistory as $history)
-                                                                                    @php
-                                                                                    
-                                                                                        $semakanList = [
-                                                                                            0 => $rayuanLabel,
-                                                                                            1 => 'Semakan Fishery Assistant (Daerah)',
-                                                                                            2 => 'Semakan Ketua Daerah Perikanan',
-                                                                                            3 => 'Semakan Pejabat Perikanan Wilayah',
-                                                                                            4 => 'Semakan Fishery Assistant Negeri',
-                                                                                            5 => 'Semakan Ketua Cawangan Negeri',
-                                                                                            6 => 'Pusat Perikanan Negeri / Jabatan Perikanan Laut Sarawak',
-                                                                                            8 =>  $labelATF,
-                                                                                            9 => 'Semakan KC PL / PLD / PT (HQ)',
-                                                                                            14 => $labelATF2 .'Semakan Pegawai Kanan Bahagian Sumber Perikanan Tangkapan ',
-                                                                                            15 => $labelATF2 .'Semakan Ketua Pengarah Perikanan',
-                                                                                        ];
-                                                                                    @endphp
-                                                                                    <div class="status-box status-box--caps rounded-3 mb-3 border">
-                                                                                
-                                                                                        <div class="status-box__header d-flex justify-content-between align-items-center border-bottom px-3 py-2">
-                                                                                            <h6 class="mb-0">
-                                                                                                {{ $rayuanTxt }}{{ $semakanList[$history->id_log_pegawai] ?? '-' }}
-                                                                                                <small class="text-muted">
-                                                                                                    oleh - {{ $history->pegawai_name }}
-                                                                                                </small>
-                                                                                            </h6>
+                                                            <a class="nav-link {{ $statusActive }}" id="status_tab" data-bs-toggle="tab" href="#status" role="tab"
+                                                            aria-controls="status" aria-selected="{{ $statusActive ? 'true' : 'false' }}">Status Permohonan</a>
+                                                        </li>
+                                                        <li class="nav-item">
+                                                            <a class="nav-link {{ $tindakanActive }}" id="tindakan_tab" data-bs-toggle="tab" href="#tindakan" role="tab"
+                                                            aria-controls="tindakan" aria-selected="{{ $tindakanActive ? 'true' : 'false' }}">Tindakan</a>
+                                                        </li>
+                                                    </ul>
 
-                                                                                            <div class="d-flex align-items-center gap-3">
-                                                                                                <small class="text-muted">{{ \Carbon\Carbon::parse($history->created_at)->format('d M Y') }}</small>
-                                                                                                <button class="btn btn-sm btn-outline-secondary status-toggle collapsed" type="button" data-bs-toggle="collapse"
-                                                                                                    data-bs-target="#{{ $history->id }}" aria-expanded="false" aria-controls="{{ $history->id }}">
-                                                                                                    <i class="fa fa-chevron-right chev"></i>
-                                                                                                </button>
+
+                                                    <div class="tab-content p-4" id="myTabContent">
+                                                        @php
+                                                            $statusActive2 = auth()->user()->hasRole('FAT (HQ)') ? 'show active' : '';
+                                                            $tindakanActive2 = !auth()->user()->hasRole('FAT (HQ)') ? 'show active' : '';
+                                                        @endphp
+                                                        <div class="tab-pane fade {{ $statusActive2 }}" id="status" role="tabpanel" aria-labelledby="status_tab">
+                                                            <div class="col-12 mb-2">
+                                                                <div class="w-100 d-flex justify-content-between align-items-start">
+                                                                    <div>
+                                                                        <h5 class="fw-bold mb-0">Status Permohonan</h5>
+                                                                        <small class="text-muted">
+                                                                        Perjalanan status permohonan dari mula dihantar sehingga keputusan dibuat
+                                                                        </small>
+                                                                    </div>
+                                                                </div>
+                                                                <hr class="mt-2">
+                                                                @if(count($approvalHistory) > 0)
+                                                                    @php
+                                                                        $rayuanLabel = (!empty($applications->rayuan_at)) ? 'Permohonan Rayuan oleh Pemohon' : 'Hantar Permohonan oleh Pemohon';
+                                                                        $rayuanTxt = (!empty($applications->rayuan_at)) ? '(Rayuan) ' : '';
+                                                                        if($applications->jenis_peralatan == 2) {
+                                                                            $labelATF = 'Semakan syarat ATF oleh PT / KCT (HQ) ';
+                                                                            $labelATF2 = 'Syarat ATF ';
+                                                                        } else {
+                                                                            $labelATF = 'Semakan PEG. PL / PPPLD / PT (HQ)';
+                                                                            $labelATF2 = '';
+                                                                        };
+                                                                    @endphp
+                                                                    
+                                                                        @foreach($approvalHistory as $history)
+                                                                                @php
+                                                                                
+                                                                                    $semakanList = [
+                                                                                        0 => $rayuanLabel,
+                                                                                        1 => 'Semakan Fishery Assistant (Daerah)',
+                                                                                        2 => 'Semakan Ketua Daerah Perikanan',
+                                                                                        3 => 'Semakan Pejabat Perikanan Wilayah',
+                                                                                        4 => 'Semakan Fishery Assistant Negeri',
+                                                                                        5 => 'Semakan Ketua Cawangan Negeri',
+                                                                                        6 => 'Pusat Perikanan Negeri / Jabatan Perikanan Laut Sarawak',
+                                                                                        8 =>  $labelATF,
+                                                                                        9 => 'Semakan KC PL / PLD / PT (HQ)',
+                                                                                        14 => $labelATF2 .'Semakan Pegawai Kanan Bahagian Sumber Perikanan Tangkapan ',
+                                                                                        15 => $labelATF2 .'Semakan Ketua Pengarah Perikanan',
+                                                                                    ];
+                                                                                @endphp
+                                                                                <div class="status-box status-box--caps rounded-3 mb-3 border">
+                                                                            
+                                                                                    <div class="status-box__header d-flex justify-content-between align-items-center border-bottom px-3 py-2">
+                                                                                        <h6 class="mb-0">
+                                                                                            {{ $rayuanTxt }}{{ $semakanList[$history->id_log_pegawai] ?? '-' }}
+                                                                                            <small class="text-muted">
+                                                                                                oleh - {{ $history->pegawai_name }}
+                                                                                            </small>
+                                                                                        </h6>
+
+                                                                                        <div class="d-flex align-items-center gap-3">
+                                                                                            <small class="text-muted">{{ \Carbon\Carbon::parse($history->created_at)->format('d M Y') }}</small>
+                                                                                            <button class="btn btn-sm btn-outline-secondary status-toggle collapsed" type="button" data-bs-toggle="collapse"
+                                                                                                data-bs-target="#{{ $history->id }}" aria-expanded="false" aria-controls="{{ $history->id }}">
+                                                                                                <i class="fa fa-chevron-right chev"></i>
+                                                                                            </button>
+                                                                                        </div>
+                                                                                            
+                                                                                    </div>
+
+                                                                                    <div class="status-box__body p-3">
+                                                                                        <div class="kv-row">
+                                                                                            <div class="kv-label">Status</div>
+                                                                                            <div class="kv-colon">:</div>
+                                                                                            <div class="kv-value">
+                                                                                                @if($history->status_semakan_pegawai == 0 && !$atf)
+                                                                                                    Dihantar
+                                                                                                @elseif($history->status_semakan_pegawai == 0 && $atf && $atf->terms_change == 0)
+                                                                                                    Kekal Syarat Asal ATF
+                                                                                                @elseif($history->status_semakan_pegawai == 1 && $atf && $atf->terms_change == 1)
+                                                                                                    Penukaran Syarat ATF
+                                                                                                @elseif($history->status_semakan_pegawai == 1 && $atf && $atf->terms_change == 0)
+                                                                                                    Kekal Syarat Asal ATF      
+                                                                                                @elseif($history->status_semakan_pegawai == 1)
+                                                                                                    Lengkap
+                                                                                                @elseif($history->status_semakan_pegawai == 2)
+                                                                                                    Tidak Lengkap
+                                                                                                @elseif($history->status_semakan_pegawai == 3)
+                                                                                                    Disokong
+                                                                                                @elseif($history->status_semakan_pegawai == 4)
+                                                                                                    Tidak Disokong
+                                                                                                @elseif($history->status_semakan_pegawai == 5)
+                                                                                                    Diluluskan
+                                                                                                @elseif($history->status_semakan_pegawai == 6)
+                                                                                                    Tidak Diluluskan
+                                                                                                @endif
+                                                                                                
                                                                                             </div>
-                                                                                             
                                                                                         </div>
 
-                                                                                        <div class="status-box__body p-3">
-                                                                                            <div class="kv-row">
-                                                                                                <div class="kv-label">Status</div>
+                                                                                        <div class="kv-row">
+                                                                                            <div class="kv-label">Ulasan</div>
+                                                                                            <div class="kv-colon">:</div>
+                                                                                            <div class="kv-value">{{ $history->ulasan_pegawai_penggesahan ?? '-' }}</div>
+
+                                                                                            @if($history->jenis_peralatan == 2 && $history->status_semakan_pegawai == 5 && $history->id_log_pegawai == 15)
+
+                                                                                                <div class="kv-label">Cetak Sijil ATF</div>
                                                                                                 <div class="kv-colon">:</div>
                                                                                                 <div class="kv-value">
-                                                                                                    @if($history->status_semakan_pegawai == 0 && !$atf)
-                                                                                                        Dihantar
-                                                                                                    @elseif($history->status_semakan_pegawai == 0 && $atf && $atf->terms_change == 0)
-                                                                                                        Kekal Syarat Asal ATF
-                                                                                                    @elseif($history->status_semakan_pegawai == 1 && $atf && $atf->terms_change == 1)
-                                                                                                        Penukaran Syarat ATF
-                                                                                                    @elseif($history->status_semakan_pegawai == 1 && $atf && $atf->terms_change == 0)
-                                                                                                        Kekal Syarat Asal ATF      
-                                                                                                    @elseif($history->status_semakan_pegawai == 1)
-                                                                                                        Lengkap
-                                                                                                    @elseif($history->status_semakan_pegawai == 2)
-                                                                                                        Tidak Lengkap
-                                                                                                    @elseif($history->status_semakan_pegawai == 3)
-                                                                                                        Disokong
-                                                                                                    @elseif($history->status_semakan_pegawai == 4)
-                                                                                                        Tidak Disokong
-                                                                                                    @elseif($history->status_semakan_pegawai == 5)
-                                                                                                        Diluluskan
-                                                                                                    @elseif($history->status_semakan_pegawai == 6)
-                                                                                                        Tidak Diluluskan
-                                                                                                    @endif
-                                                                                                    
+                                                                                                    <a href="{{ route('pptpu.atf', ['id' => $applications->id]) }}" class="btn btn-primary " target="_blank">
+                                                                                                        <i class="fa fa-print"></i>
+                                                                                                    </a>
                                                                                                 </div>
-                                                                                            </div>
 
-                                                                                            <div class="kv-row">
-                                                                                                <div class="kv-label">Ulasan</div>
+                                                                                                <div class="kv-label">No. Rujukan Sijil ATF</div>
                                                                                                 <div class="kv-colon">:</div>
-                                                                                                <div class="kv-value">{{ $history->ulasan_pegawai_penggesahan ?? '-' }}</div>
-
-                                                                                                @if($history->jenis_peralatan == 2 && $history->status_semakan_pegawai == 5 && $history->id_log_pegawai == 15)
-
-                                                                                                    <div class="kv-label">Cetak Sijil ATF</div>
-                                                                                                    <div class="kv-colon">:</div>
-                                                                                                    <div class="kv-value">
-                                                                                                        <a href="{{ route('pptpu.atf', ['id' => $applications->id]) }}" class="btn btn-primary " target="_blank">
-                                                                                                            <i class="fa fa-print"></i>
-                                                                                                        </a>
-                                                                                                    </div>
-
-                                                                                                    <div class="kv-label">No. Rujukan Sijil ATF</div>
-                                                                                                    <div class="kv-colon">:</div>
-                                                                                                    <div class="kv-value">
-                                                                                                        {{ $applications->no_rujukan ?? '' }}
-                                                                                                    </div>
-                                                                                                @endif
-                                                                                            </div>
-
-                                                                                            <div id="{{ $history->id }}" class="collapse mt-1">
-                                                                                                <div class="kv-row">
-                                                                                                    <div class="kv-label">Nama</div>
-                                                                                                    <div class="kv-colon">:</div>
-                                                                                                    <div class="kv-value">{{ $history->pegawai_name }}</div>
+                                                                                                <div class="kv-value">
+                                                                                                    {{ $applications->no_rujukan ?? '' }}
                                                                                                 </div>
+                                                                                            @endif
+                                                                                        </div>
+
+                                                                                        <div id="{{ $history->id }}" class="collapse mt-1">
+                                                                                            <div class="kv-row">
+                                                                                                <div class="kv-label">Nama</div>
+                                                                                                <div class="kv-colon">:</div>
+                                                                                                <div class="kv-value">{{ $history->pegawai_name }}</div>
                                                                                             </div>
                                                                                         </div>
                                                                                     </div>
+                                                                                </div>
 
-                                                                            @endforeach
-                                                                    @else  
-                                                                        <div class="text-center">Tiada ulasan bagi permohonan ini.</div>
-                                                                    @endif
-                                                                </div>
+                                                                        @endforeach
+                                                                @else  
+                                                                    <div class="text-center">Tiada ulasan bagi permohonan ini.</div>
+                                                                @endif
                                                             </div>
+                                                        </div>
 
-                                                            <div class="tab-pane fade {{ $tindakanActive2 }}" id="tindakan" role="tabpanel" aria-labelledby="tindakan_tab">
-                                                                <form id="ulasan_atf">
-                                                                    @csrf
-                                                                    <input type="hidden" name="id_application" value="{{ $applications->id }}">
-                                                                    <input type="hidden" name="user_id_pegawai" value="{{ auth()->user()->id }}">
+                                                        <div class="tab-pane fade {{ $tindakanActive2 }}" id="tindakan" role="tabpanel" aria-labelledby="tindakan_tab">
+                                                            <form id="ulasan_atf">
+                                                                @csrf
+                                                                <input type="hidden" name="id_application" value="{{ $applications->id }}">
+                                                                <input type="hidden" name="user_id_pegawai" value="{{ auth()->user()->id }}">
+                                                                    
+                                                                    <div class="col-12 mb-2">
+                                                                        @if(auth()->user()->hasRole('PT (HQ)') || auth()->user()->hasRole('PKBSPT') || auth()->user()->hasRole('KP'))
+                                                                        <label class="text-muted">Semakan Syarat ATF</label>
+
+                                                                        <hr class="mt-0 text-primary" style="border-top: 2px solid;">
                                                                         
-                                                                        <div class="col-12 mb-2">
-                                                                            @if(auth()->user()->hasRole('PT (HQ)') || auth()->user()->hasRole('PKBSPT') || auth()->user()->hasRole('KP'))
-                                                                            <label class="text-muted">Semakan Syarat ATF</label>
+                                                                            <div class="mb-3">
+                                                                                
 
-                                                                            <hr class="mt-0 text-primary" style="border-top: 2px solid;">
-                                                                            
-                                                                                <div class="mb-3">
-                                                                                    
+                                                                                <div class="d-flex mb-4 gap-4">
+                                                                                    <div class="form-check">
+                                                                                        <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="kekal" value="0" {{ $atf->terms_change == 0 ? 'checked' : '' }} {{ (auth()->user()->hasRole('PKBSPT') || auth()->user()->hasRole('KP')) ? 'disabled' : '' }}>
+                                                                                        <label class="form-check-label" for="kekal">Kekal Syarat Asal ATF</label>
+                                                                                    </div>
+                                                                                    <div class="form-check">
+                                                                                        <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="tukar_syarat" value="1" {{ $atf->terms_change == 1 ? 'checked' : '' }} {{ (auth()->user()->hasRole('PKBSPT') || auth()->user()->hasRole('KP')) ? 'disabled' : '' }}>
+                                                                                        <label class="form-check-label" for="tukar_syarat">Penukaran Syarat ATF</label>
+                                                                                    </div>
+                                                                                </div>
 
-                                                                                    <div class="d-flex mb-4 gap-4">
-                                                                                        <div class="form-check">
-                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="kekal" value="0" {{ $atf->terms_change == 0 ? 'checked' : '' }} {{ (auth()->user()->hasRole('PKBSPT') || auth()->user()->hasRole('KP')) ? 'disabled' : '' }}>
-                                                                                            <label class="form-check-label" for="kekal">Kekal Syarat Asal ATF</label>
-                                                                                        </div>
-                                                                                        <div class="form-check">
-                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="tukar_syarat" value="1" {{ $atf->terms_change == 1 ? 'checked' : '' }} {{ (auth()->user()->hasRole('PKBSPT') || auth()->user()->hasRole('KP')) ? 'disabled' : '' }}>
-                                                                                            <label class="form-check-label" for="tukar_syarat">Penukaran Syarat ATF</label>
+                                                                                <br>
+                                                                        @endif      
+                                                                                <div id="tukar_syarat_div" style="display: none;">
+                                                                                    @if($atf->terms_change == 1)
+                                                                                    <div class="row">
+                                                                                        <div class="col-6 mb-2">
+                                                                                            <label for="kwsn_ikan">Kawasan Penangkapan Ikan</label>
+                                                                                            <input type="text" id="kwsn_ikan" name="kawasan_ikan" class="form-control" value="{{ $atf->place_change_fishing ?? '' }}">
                                                                                         </div>
                                                                                     </div>
 
-                                                                                    <br>
-                                                                            @endif      
-                                                                                    <div id="tukar_syarat_div" style="display: none;">
-                                                                                        @if($atf->terms_change == 1)
-                                                                                        <div class="row">
-                                                                                            <div class="col-6 mb-2">
-                                                                                                <label for="kwsn_ikan">Kawasan Penangkapan Ikan</label>
-                                                                                                <input type="text" id="kwsn_ikan" name="kawasan_ikan" class="form-control" value="{{ $atf->place_change_fishing ?? '' }}">
-                                                                                            </div>
+                                                                                    <div class="row">
+                                                                                        <div class="col-6 mb-2">
+                                                                                            <label for="spesis_ikan">Spesis Ikan</label>
+                                                                                            <input type="text" id="spesis_ikan" name="spesis_ikan" class="form-control" value="{{ $atf->fish_species_fishing_request ?? '' }}">
                                                                                         </div>
-
-                                                                                        <div class="row">
-                                                                                            <div class="col-6 mb-2">
-                                                                                                <label for="spesis_ikan">Spesis Ikan</label>
-                                                                                                <input type="text" id="spesis_ikan" name="spesis_ikan" class="form-control" value="{{ $atf->fish_species_fishing_request ?? '' }}">
-                                                                                            </div>
-                                                                                        </div> 
-                                                                                        @else 
-                                                                                        <div class="row">
-                                                                                            <div class="col-6 mb-2">
-                                                                                                <label for="kwsn_ikan">Kawasan Penangkapan Ikan</label>
-                                                                                                <input type="text" id="kwsn_ikan" name="kawasan_ikan" class="form-control" value="{{ $atf->place_original_fishing ?? '' }}">
-                                                                                            </div>
+                                                                                    </div> 
+                                                                                    @else 
+                                                                                    <div class="row">
+                                                                                        <div class="col-6 mb-2">
+                                                                                            <label for="kwsn_ikan">Kawasan Penangkapan Ikan</label>
+                                                                                            <input type="text" id="kwsn_ikan" name="kawasan_ikan" class="form-control" value="{{ $atf->place_original_fishing ?? '' }}">
                                                                                         </div>
+                                                                                    </div>
 
-                                                                                        <div class="row">
-                                                                                            <div class="col-6 mb-2">
-                                                                                                <label for="spesis_ikan">Spesis Ikan</label>
-                                                                                                <input type="text" id="spesis_ikan" name="spesis_ikan" class="form-control" value="{{ $atf->fish_species_origin ?? '' }}">
-                                                                                            </div>
-                                                                                        </div> 
-                                                                                        
-                                                                                        @endif
+                                                                                    <div class="row">
+                                                                                        <div class="col-6 mb-2">
+                                                                                            <label for="spesis_ikan">Spesis Ikan</label>
+                                                                                            <input type="text" id="spesis_ikan" name="spesis_ikan" class="form-control" value="{{ $atf->fish_species_origin ?? '' }}">
+                                                                                        </div>
                                                                                     </div> 
                                                                                     
-                                                                                        <script>
-                                                                                            document.getElementById('tukar_syarat_div').style.display = 'block';
-                                                                                        </script>
-                                                                                    @if(auth()->user()->hasRole('PT (HQ)')) 
+                                                                                    @endif
+                                                                                </div> 
+                                                                                
+                                                                                    <script>
+                                                                                        document.getElementById('tukar_syarat_div').style.display = 'block';
+                                                                                    </script>
+                                                                                @if(auth()->user()->hasRole('PT (HQ)')) 
+                                                                                <div class="mb-3">
+                                                                                    <div class="mb-3 pl-0">
+                                                                                        <label class="fw-bold mb-0">Ulasan <span class="text-danger">*</span></label><br>
+                                                                                        <small class="text-muted">Sila nyatakan ulasan berkaitan dengan semakan ini</small>
+                                                                                    </div>
+                                                                                    
+                                                                                    <textarea id="ulasan_pegawai_penggesahan" name="ulasan_pegawai_penggesahan" class="form-control" rows="5" placeholder="Masukkan ulasan" style="margin-bottom: 10px; text-transform:uppercase;" oninput="this.value = this.value.toUpperCase();"></textarea>
+                                                                                </div>
+
+                                                                                @endif
+                                                                            </div>
+
+                                                                            @if(auth()->user()->hasRole('PKBSPT'))
+                                                                                <label class="text-muted">Sokongan ATF</label> <span class="text-danger">*</span>
+
+                                                                                <hr class="mt-0 text-primary" style="border-top: 2px solid;">
+                                                                                @php $idPegawai = 14; @endphp
+                                                                                <p class="text-muted">Sokongan bagi syarat ATF :</p>
+                                                                                <div class="mb-3">
+                                                                                    <div class="d-flex mb-4 gap-4">
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai_atf" id="disokong" value="3">
+                                                                                            <label class="form-check-label" for="disokong">Disokong</label>
+                                                                                        </div>
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai_atf" id="tidak_disokong" value="4">
+                                                                                            <label class="form-check-label" for="tidak_disokong">Tidak Disokong</label>
+                                                                                        </div>
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai_atf" id="tidak_lengkap" value="2">
+                                                                                            <label class="form-check-label" for="tidak_lengkap">Tidak Lengkap</label>
+                                                                                        </div>
+                                                                                    </div>
+
                                                                                     <div class="mb-3">
                                                                                         <div class="mb-3 pl-0">
                                                                                             <label class="fw-bold mb-0">Ulasan <span class="text-danger">*</span></label><br>
                                                                                             <small class="text-muted">Sila nyatakan ulasan berkaitan dengan semakan ini</small>
                                                                                         </div>
                                                                                         
-                                                                                        <textarea id="ulasan_pegawai_penggesahan" name="ulasan_pegawai_penggesahan" class="form-control" rows="5" placeholder="Masukkan ulasan" style="margin-bottom: 10px; text-transform:uppercase;" oninput="this.value = this.value.toUpperCase();"></textarea>
-                                                                                    </div>
-
-                                                                                    @endif
+                                                                                        <textarea id="ulasan_pegawai_penggesahan_atf" name="ulasan_pegawai_penggesahan_atf" class="form-control" rows="5" placeholder="Masukkan ulasan" style="margin-bottom: 10px; text-transform:uppercase;" oninput="this.value = this.value.toUpperCase();"></textarea>
+                                                                                    </div>            
                                                                                 </div>
+                                                                            @endif
 
-                                                                                @if(auth()->user()->hasRole('PKBSPT'))
-                                                                                    <label class="text-muted">Sokongan ATF</label> <span class="text-danger">*</span>
+                                                                            @if(auth()->user()->hasRole('KP'))
+                                                                                <label class="text-muted">Kelulusan ATF</label>
 
-                                                                                    <hr class="mt-0 text-primary" style="border-top: 2px solid;">
-                                                                                    @php $idPegawai = 14; @endphp
-                                                                                    <p class="text-muted">Sokongan bagi syarat ATF :</p>
-                                                                                    <div class="mb-3">
-                                                                                        <div class="d-flex mb-4 gap-4">
-                                                                                            <div class="form-check">
-                                                                                                <input class="form-check-input" type="radio" name="status_semakan_pegawai_atf" id="disokong" value="3">
-                                                                                                <label class="form-check-label" for="disokong">Disokong</label>
-                                                                                            </div>
-                                                                                            <div class="form-check">
-                                                                                                <input class="form-check-input" type="radio" name="status_semakan_pegawai_atf" id="tidak_disokong" value="4">
-                                                                                                <label class="form-check-label" for="tidak_disokong">Tidak Disokong</label>
-                                                                                            </div>
-                                                                                            <div class="form-check">
-                                                                                                <input class="form-check-input" type="radio" name="status_semakan_pegawai_atf" id="tidak_lengkap" value="2">
-                                                                                                <label class="form-check-label" for="tidak_lengkap">Tidak Lengkap</label>
-                                                                                            </div>
+                                                                                <hr class="mt-0 text-primary" style="border-top: 2px solid;">
+                                                                                @php $idPegawai = 15; @endphp
+                                                                                <p class="text-muted">Keputusan bagi permohonan ini adalah : <span class="text-danger">*</span></p>
+                                                                                <div class="mb-3">
+
+                                                                                    <div class="d-flex mb-4 gap-4">
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai_atf" id="diluluskan" value="5">
+                                                                                            <label class="form-check-label" for="diluluskan">Diluluskan</label>
                                                                                         </div>
-
-                                                                                        <div class="mb-3">
-                                                                                            <div class="mb-3 pl-0">
-                                                                                                <label class="fw-bold mb-0">Ulasan <span class="text-danger">*</span></label><br>
-                                                                                                <small class="text-muted">Sila nyatakan ulasan berkaitan dengan semakan ini</small>
-                                                                                            </div>
-                                                                                            
-                                                                                            <textarea id="ulasan_pegawai_penggesahan_atf" name="ulasan_pegawai_penggesahan_atf" class="form-control" rows="5" placeholder="Masukkan ulasan" style="margin-bottom: 10px; text-transform:uppercase;" oninput="this.value = this.value.toUpperCase();"></textarea>
-                                                                                        </div>            
-                                                                                    </div>
-                                                                                @endif
-
-                                                                                @if(auth()->user()->hasRole('KP'))
-                                                                                    <label class="text-muted">Kelulusan ATF</label>
-
-                                                                                    <hr class="mt-0 text-primary" style="border-top: 2px solid;">
-                                                                                    @php $idPegawai = 15; @endphp
-                                                                                    <p class="text-muted">Keputusan bagi permohonan ini adalah : <span class="text-danger">*</span></p>
-                                                                                    <div class="mb-3">
-
-                                                                                        <div class="d-flex mb-4 gap-4">
-                                                                                            <div class="form-check">
-                                                                                                <input class="form-check-input" type="radio" name="status_semakan_pegawai_atf" id="diluluskan" value="5">
-                                                                                                <label class="form-check-label" for="diluluskan">Diluluskan</label>
-                                                                                            </div>
-                                                                                            <div class="form-check">
-                                                                                                <input class="form-check-input" type="radio" name="status_semakan_pegawai_atf" id="tidak_diluluskan" value="6">
-                                                                                                <label class="form-check-label" for="tidak_diluluskan">Tidak Diluluskan</label>
-                                                                                            </div>
-                                                                                            <div class="form-check">
-                                                                                                <input class="form-check-input" type="radio" name="status_semakan_pegawai_atf" id="tidak_lengkap" value="2">
-                                                                                                <label class="form-check-label" for="tidak_lengkap">Tidak Lengkap</label>
-                                                                                            </div>
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai_atf" id="tidak_diluluskan" value="6">
+                                                                                            <label class="form-check-label" for="tidak_diluluskan">Tidak Diluluskan</label>
                                                                                         </div>
-                                                                                        
-                                                                                        <div class="mb-3">
-                                                                                            <div class="mb-3 pl-0">
-                                                                                                <label class="fw-bold mb-0">Ulasan <span class="text-danger">*</span></label><br>
-                                                                                                <small class="text-muted">Sila nyatakan ulasan berkaitan dengan semakan ini</small>
-                                                                                            </div>
-                                                                                            
-                                                                                            <textarea id="ulasan_pegawai_penggesahan_atf" name="ulasan_pegawai_penggesahan_atf" class="form-control" rows="5" placeholder="Masukkan ulasan" style="margin-bottom: 10px; text-transform:uppercase;" oninput="this.value = this.value.toUpperCase();"></textarea>
-                                                                                        </div>              
-                                                                                    </div>
-                                                                                @endif
-
-                                                                                @if(auth()->user()->hasRole('FAT (HQ)'))
-                                                                                    <label class="form-label text-primary">Sijil ATF yang ditandatangani oleh KP</label>
-
-                                                                                    <hr class="mt-0 text-primary" style="border-top: 2px solid;">
-                                                                                    <div class="mb-3">
-                                                                                            @if($atf->document_atf != "")
-                                                                                                <a href="{{ asset($atf->document_atf) }}" target="_blank" class="btn btn-info btn-sm mt-2">
-                                                                                                    <i class="fas fa-file-pdf"></i> Lihat Sijil ATF
-                                                                                                </a>
-                                                                                            @else
-                                                                                                <input type="file" id="sijil_atf" name="sijil_atf" class="form-control" accept="application/pdf">
-                                                                                            @endif
+                                                                                        <div class="form-check">
+                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai_atf" id="tidak_lengkap" value="2">
+                                                                                            <label class="form-check-label" for="tidak_lengkap">Tidak Lengkap</label>
+                                                                                        </div>
                                                                                     </div>
                                                                                     
-                                                                                @endif
+                                                                                    <div class="mb-3">
+                                                                                        <div class="mb-3 pl-0">
+                                                                                            <label class="fw-bold mb-0">Ulasan <span class="text-danger">*</span></label><br>
+                                                                                            <small class="text-muted">Sila nyatakan ulasan berkaitan dengan semakan ini</small>
+                                                                                        </div>
+                                                                                        
+                                                                                        <textarea id="ulasan_pegawai_penggesahan_atf" name="ulasan_pegawai_penggesahan_atf" class="form-control" rows="5" placeholder="Masukkan ulasan" style="margin-bottom: 10px; text-transform:uppercase;" oninput="this.value = this.value.toUpperCase();"></textarea>
+                                                                                    </div>              
+                                                                                </div>
+                                                                            @endif
+
+                                                                            @if(auth()->user()->hasRole('FAT (HQ)'))
+                                                                                <label class="form-label text-primary">Sijil ATF yang ditandatangani oleh KP</label>
+
+                                                                                <hr class="mt-0 text-primary" style="border-top: 2px solid;">
+                                                                                <div class="mb-3">
+                                                                                        @if($atf->document_atf != "")
+                                                                                            <a href="{{ asset($atf->document_atf) }}" target="_blank" class="btn btn-info btn-sm mt-2">
+                                                                                                <i class="fas fa-file-pdf"></i> Lihat Sijil ATF
+                                                                                            </a>
+                                                                                        @else
+                                                                                            <input type="file" id="sijil_atf" name="sijil_atf" class="form-control" accept="application/pdf">
+                                                                                        @endif
+                                                                                </div>
                                                                                 
+                                                                            @endif
                                                                             
-                                                                        </div>
-
                                                                         
-                                                                        
+                                                                    </div>
 
-                                                                        <input type="hidden" name="atf" value="1">
-                                                                        <input type="hidden" name="status_permohonan_checker" value="{{ $applications->status_permohonan }}"> 
-                                                                </form>        
-                                                            </div>
+                                                                    
+                                                                    
+
+                                                                    <input type="hidden" name="atf" value="1">
+                                                                    <input type="hidden" name="status_permohonan_checker" value="{{ $applications->status_permohonan }}"> 
+                                                            </form>        
                                                         </div>
-                                                        <div class="card-footer bg-white">
-                                                            <div class="d-flex justify-content-end gap-2">
-                                                                <button type="button" id="btnPrevTab" class="btn btn-dark d-none">
-                                                                    <i class="fa fa-arrow-left me-1"></i> Kembali
-                                                                </button>
-                                                                <button type="button" id="btnNextTab" class="btn btn-light">
-                                                                    Seterusnya <i class="fa fa-arrow-right ms-1"></i>
-                                                                </button>
-                                                                <!-- <button type="button" id="saveBtn" class="btn btn-success d-none">
-                                                                    <i class="fa fa-paper-plane me-1"></i> Hantar
-                                                                </button> -->
-                                                                @if(!auth()->user()->hasRole('FAT (HQ)'))
-                                                                <button type="button" class="btn btn-success btn-sm" id="saveBtnAtf">
-                                                                    <i class="fa fa-paper-plane me-1"></i> Hantar
-                                                                </button>
-                                                                @endif
-                                                                @if(auth()->user()->hasRole('FAT (HQ)'))
-                                                                <button type="button" class="btn btn-success btn-sm" id="uploadSijilAtf">
-                                                                    <i class="fa fa-paper-plane me-1"></i> Muat Naik Sijil ATF
-                                                                </button>
-                                                                @endif
-                                                            </div>
-                                                        </div>                                
-                                                </div>
+                                                    </div>
+                                                    <div class="card-footer bg-white">
+                                                        <div class="d-flex justify-content-end gap-2">
+                                                            <button type="button" id="btnPrevTab" class="btn btn-dark d-none">
+                                                                <i class="fa fa-arrow-left me-1"></i> Kembali
+                                                            </button>
+                                                            <button type="button" id="btnNextTab" class="btn btn-light">
+                                                                Seterusnya <i class="fa fa-arrow-right ms-1"></i>
+                                                            </button>
+                                                            <!-- <button type="button" id="saveBtn" class="btn btn-success d-none">
+                                                                <i class="fa fa-paper-plane me-1"></i> Hantar
+                                                            </button> -->
+                                                            @if(!auth()->user()->hasRole('FAT (HQ)'))
+                                                            <button type="button" class="btn btn-success btn-sm" id="saveBtnAtf">
+                                                                <i class="fa fa-paper-plane me-1"></i> Hantar
+                                                            </button>
+                                                            @endif
+                                                            @if(auth()->user()->hasRole('FAT (HQ)'))
+                                                            <button type="button" class="btn btn-success btn-sm" id="uploadSijilAtf">
+                                                                <i class="fa fa-paper-plane me-1"></i> Muat Naik Sijil ATF
+                                                            </button>
+                                                            @endif
+                                                        </div>
+                                                    </div>                                
                                             </div>
                                         </div>
-                                    </div>   
-                                </div>    
-                            </div>
+                                    </div>
+                                </div>   
+                            </div>    
                         </div>
-                    </div>   
+                    </div>
                 </div>
+                <a href="{{ route('menu_PertukaranPeralatanUtama') }}">
+                    <button type="button" class="btn btn-dark">
+                        <i class="fa fa-arrow-left"></i> Kembali
+                    </button>
+                </a>
             </div>
         </div>
     </div>

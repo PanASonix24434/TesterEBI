@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.app_new_ui')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('plugins/sweetalert2/sweetalert2.min.css') }}">
@@ -1141,7 +1141,11 @@
                         </div>
                     </div>
                 </div>   
-                
+                <a href="{{ route('menu_PertukaranPeralatanUtama') }}">
+                    <button type="button" class="btn btn-dark">
+                        <i class="fa fa-arrow-left"></i> Kembali ke Halaman Utama
+                    </button>
+                </a>
             </div>
         </div>
     </div>

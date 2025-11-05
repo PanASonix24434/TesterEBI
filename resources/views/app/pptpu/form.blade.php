@@ -117,11 +117,11 @@
                                             
                                             <div class="row">
                                                 <div class="col-lg-12 text-lg-center mt-3 mt-lg-0" style="margin-top:-10px;">
-                                                        <a href="{{ route('menu_PertukaranPeralatanUtama') }}">
+                                                        <!-- <a href="{{ route('menu_PertukaranPeralatanUtama') }}">
                                                             <button type="button" class="btn btn-dark">
                                                                 <i class="fa fa-arrow-left"></i> Kembali
                                                             </button>
-                                                        </a>
+                                                        </a> -->
                                                         <button type="button" class="btn btn-primary" id="saveBtn">
                                                             <i class="fa fa-save"></i> Simpan
                                                         </button>
@@ -137,7 +137,13 @@
                                     
                                 </div>
                             </div>
+                            <a href="{{ route('menu_PertukaranPeralatanUtama') }}">
+                                <button type="button" class="btn btn-dark">
+                                    <i class="fa fa-arrow-left"></i> Kembali
+                                </button>
+                            </a>
                         </div>
+
                     </div>
             </div>
         </div>

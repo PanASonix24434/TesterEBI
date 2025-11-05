@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.app_new_ui')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('plugins/jstree/dist/themes/default/style.min.css') }}">
@@ -64,85 +64,88 @@
                             </nav> -->
                         </div>
                     </div>
-                </div>
-                <div>       
-                    <div class="row">
-                        <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
-                            <!-- Card -->
-                            <div class="card mb-10">                                      
-                                <div class="card-header bg-primary">
-                                    <h4 class="mb-0" style="color:white;">Perakuan ATF </h4>
-                                </div>
-                                <div class="card-body" style="margin-left:30px;">
-                                    <div class="card mb-10">                                      
-                                        <div class="card-header bg-primary">
-                                            <h4 class="mb-0" style="color:white;">Sijil ATF </h4>
-                                        </div>
-                                        <div class="card-body" style="margin-left:30px;">
-                                            Dengan sukacitanya dimaklumkan bahawa status permohonan anda bagi Kelulusan ATF telah DILULUSKAN mengikut syarat yang 
-                                            telah ditetapkan. Sekiranya anda tidak bersetuju dengan syarat yang telah ditetapkan, anda perlu mengemukakan cadangan 
-                                            syarat baru bagi penilaian seterusnya. Pemohon dikehendaki untuk membaca syarat dan peraturan secara menyeluruh sebelum 
-                                            memperakui dokumen tersebut.
-                                        </div>
+                </div>     
+                <div class="row">
+                    <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+                        <!-- Card -->
+                        <div class="card mb-10">                                      
+                            <div class="card-header bg-primary">
+                                <h4 class="mb-0" style="color:white;">Perakuan ATF </h4>
+                            </div>
+                            <div class="card-body" style="margin-left:30px;">
+                                <div class="card mb-10">                                      
+                                    <div class="card-header bg-primary">
+                                        <h4 class="mb-0" style="color:white;">Sijil ATF </h4>
                                     </div>
-                                    
-                                    <div class="card mb-10">                                      
-                                        <div class="card-header bg-primary">
-                                            <h4 class="mb-0" style="color:white;">Perakuan ATF </h4>
-                                        </div>
-                                        <div class="card-body" style="margin-left:30px;">
-                                            <p style="color:red">Dengan menekan butang ’Hantar’, anda mengesahkan kesahihan maklumat yang telah diisi dan permohonan akan dihantar ke 
-                                            peringkat seterusnya.</p>
+                                    <div class="card-body" style="margin-left:30px;">
+                                        Dengan sukacitanya dimaklumkan bahawa status permohonan anda bagi Kelulusan ATF telah DILULUSKAN mengikut syarat yang 
+                                        telah ditetapkan. Sekiranya anda tidak bersetuju dengan syarat yang telah ditetapkan, anda perlu mengemukakan cadangan 
+                                        syarat baru bagi penilaian seterusnya. Pemohon dikehendaki untuk membaca syarat dan peraturan secara menyeluruh sebelum 
+                                        memperakui dokumen tersebut.
+                                    </div>
+                                </div>
+                                
+                                <div class="card mb-10">                                      
+                                    <div class="card-header bg-primary">
+                                        <h4 class="mb-0" style="color:white;">Perakuan ATF </h4>
+                                    </div>
+                                    <div class="card-body" style="margin-left:30px;">
+                                        <p style="color:red">Dengan menekan butang ’Hantar’, anda mengesahkan kesahihan maklumat yang telah diisi dan permohonan akan dihantar ke 
+                                        peringkat seterusnya.</p>
 
-                                            Saya memperakui bahawa saya telah membaca, memahami dan bersetuju dengan segala syarat dan peraturan yang telah ditetapkan 
-                                            bagi kelulusan ATF seperti yang dinyatakan di dalam surat kelulusan.
-                                        </div>
-                                        <div class="row">
-                                            @if($applications_atf->perakuan_atf == 1)
-                                                <div class="col-12 justify-content-center">
-                                                    <div class="d-flex justify-content-center mb-3">
-                                                        <div class="alert alert-success" role="alert">
-                                                            <i class="fas fa-check-circle"></i> Anda telah memperakui permohonan ini.
-                                                        </div>
+                                        Saya memperakui bahawa saya telah membaca, memahami dan bersetuju dengan segala syarat dan peraturan yang telah ditetapkan 
+                                        bagi kelulusan ATF seperti yang dinyatakan di dalam surat kelulusan.
+                                    </div>
+                                    <div class="row">
+                                        @if($applications_atf->perakuan_atf == 1)
+                                            <div class="col-12 justify-content-center">
+                                                <div class="d-flex justify-content-center mb-3">
+                                                    <div class="alert alert-success" role="alert">
+                                                        <i class="fas fa-check-circle"></i> Anda telah memperakui permohonan ini.
                                                     </div>
                                                 </div>
-                                            @elseif($applications_atf->perakuan_atf == 0 || is_null($applications_atf->perakuan_atf))
-                                            <form id="perakuanForm">
-                                            @csrf
-                                                <div class="col-12 justify-content-center">
-                                                    <div class="d-flex justify-content-center mb-3">
-                                                        <div class="form-check form-check-inline mx-3">
-                                                            <input class="form-check-input" type="radio" name="perakuan_atf" id="setuju" value="1">
-                                                            <label class="form-check-label" for="setuju"><strong>Setuju</strong></label>
-                                                        </div>
-                                                        <div class="form-check form-check-inline mx-3">
-                                                            <input class="form-check-input" type="radio" name="perakuan_atf" id="tidak_setuju" value="0">
-                                                            <label class="form-check-label" for="tidak_setuju"><strong>Tidak Setuju</strong></label>
-                                                        </div>
+                                            </div>
+                                        @elseif($applications_atf->perakuan_atf == 0 || is_null($applications_atf->perakuan_atf))
+                                        <form id="perakuanForm">
+                                        @csrf
+                                            <div class="col-12 justify-content-center">
+                                                <div class="d-flex justify-content-center mb-3">
+                                                    <div class="form-check form-check-inline mx-3">
+                                                        <input class="form-check-input" type="radio" name="perakuan_atf" id="setuju" value="1">
+                                                        <label class="form-check-label" for="setuju"><strong>Setuju</strong></label>
                                                     </div>
+                                                    <div class="form-check form-check-inline mx-3">
+                                                        <input class="form-check-input" type="radio" name="perakuan_atf" id="tidak_setuju" value="0">
+                                                        <label class="form-check-label" for="tidak_setuju"><strong>Tidak Setuju</strong></label>
                                                     </div>
-                                                    <input type="hidden" id="id_application" name="id_application" value="{{ $applications_atf->vessel_id }}">
-                                            </form>
-                                            @endif
-                                        </div>
+                                                </div>
+                                                </div>
+                                                <input type="hidden" id="id_application" name="id_application" value="{{ $applications_atf->vessel_id }}">
+                                        </form>
+                                        @endif
                                     </div>
-                                    @if($applications_atf->perakuan_atf == 0)
-                                    <div class="row">
-                                        <div class="col-lg-12 text-lg-center mt-3 mt-lg-0" style="margin-top:-10px;">
-                                                
-                                                <button type="button" class="btn btn-success btn-sm" id="sentBtn">
-                                                    <i class="fas fa-save"></i> Hantar
-                                                </button>
-                                        
-                                        </div>
-                                    </div>
-                                    @endif
                                 </div>
+                                @if($applications_atf->perakuan_atf == 0)
+                                <div class="row">
+                                    <div class="col-lg-12 text-lg-center mt-3 mt-lg-0" style="margin-top:-10px;">
+                                            
+                                            <button type="button" class="btn btn-success" id="sentBtn">
+                                                <i class="fa fa-paper-plane"></i> Hantar
+                                            </button>
+                                    
+                                    </div>
+                                </div>
+                                @endif
                             </div>
-                            
                         </div>
-                    </div>   
+                        
+                    </div>
                 </div>
+                <a href="{{ route('menu_PertukaranPeralatanUtama') }}">
+                <button type="button" class="btn btn-dark">
+                    <i class="fa fa-arrow-left"></i> Kembali
+                </button>
+            </a>
             </div>
         </div>
     </div>

@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.app_new_ui')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('plugins/sweetalert2/sweetalert2.min.css') }}">
@@ -73,248 +73,252 @@
                             </div>
                         </div>
                     </div>
-                </div>
-                <div>       
-                    <div class="row">
-                        <div class="col-12">
-                            <div class="card mb-4">
-                                <div class="card-header bg-primary">
-                                    Semakan Pegawai    
-                                </div>                                  
-                                <!-- Tab content -->
-                                <div class="tab-pane tab-example-design fade show active" id="pills-javascript-behavior-design"
-                                    role="tabpanel" aria-labelledby="pills-javascript-behavior-design-tab">
-                                    <div class="tab-content p-4" id="myTabContent">
-                                            <div class="row">
-                                                    <div class="row mb-3">
-                                                        <div class="col-6 mb-2">
-                                                            <label for="no_pendaftaran_vessel" class="form-label fw-bold">No. Pendaftaran Vesel</label>
-                                                            <input type="text" id="no_pendaftaran_vessel" name="no_pendaftaran_vessel" class="form-control fs-5 fw-bold" value="{{ $applications->vessel_no ?? '' }}" readonly>
-                                                        </div>
-                                                        <div class="col-6 mb-2">
-                                                            <label for="vessel_owner" class="form-label">Di Mohon Oleh</label>
-                                                            <input type="text" id="vessel_owner" name="vessel_owner" class="form-control fs-5" value="{{ trim((($role ?? '') . ' - ' . ($applications->user_name ?? ''))) }}" readonly>
-                                                        </div>
+                </div>    
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card mb-4">
+                            <div class="card-header bg-primary">
+                                Semakan Pegawai    
+                            </div>                                  
+                            <!-- Tab content -->
+                            <div class="tab-pane tab-example-design fade show active" id="pills-javascript-behavior-design"
+                                role="tabpanel" aria-labelledby="pills-javascript-behavior-design-tab">
+                                <div class="tab-content p-4" id="myTabContent">
+                                        <div class="row">
+                                                <div class="row mb-3">
+                                                    <div class="col-6 mb-2">
+                                                        <label for="no_pendaftaran_vessel" class="form-label fw-bold">No. Pendaftaran Vesel</label>
+                                                        <input type="text" id="no_pendaftaran_vessel" name="no_pendaftaran_vessel" class="form-control fs-5 fw-bold" value="{{ $applications->vessel_no ?? '' }}" readonly>
                                                     </div>
+                                                    <div class="col-6 mb-2">
+                                                        <label for="vessel_owner" class="form-label">Di Mohon Oleh</label>
+                                                        <input type="text" id="vessel_owner" name="vessel_owner" class="form-control fs-5" value="{{ trim((($role ?? '') . ' - ' . ($applications->user_name ?? ''))) }}" readonly>
+                                                    </div>
+                                                </div>
 
-                                                    <div class="row mb-3">
-                                                        <div class="col-6 mb-2">
-                                                            <label for="no_pendaftaran_vessel" class="form-label fw-bold">Nama Pemilik</label>
-                                                            <input type="text" id="no_pendaftaran_vessel" name="no_pendaftaran_vessel" class="form-control fs-5" value="{{ $applications->user_name ?? '' }}" readonly>
-                                                        </div>
-                                                        <div class="col-6 mb-2">
-                                                            <label for="no_kp_pemilik_vessel" class="form-label">No. Kad Pengenalan / No. Pendaftaran Syarikat</label>
-                                                            <input type="text" id="no_kp_pemilik_vessel" name="no_kp_pemilik_vessel" class="form-control fs-5" value="{{ $applications->nokp ?? '' }}" readonly>
-                                                        </div>
+                                                <div class="row mb-3">
+                                                    <div class="col-6 mb-2">
+                                                        <label for="no_pendaftaran_vessel" class="form-label fw-bold">Nama Pemilik</label>
+                                                        <input type="text" id="no_pendaftaran_vessel" name="no_pendaftaran_vessel" class="form-control fs-5" value="{{ $applications->user_name ?? '' }}" readonly>
                                                     </div>
-                                                    <div class="row mb-3">
-                                                        
-                                                        <div class="col-6 mb-2">
-                                                            <label for="no_rujukan_permohonan" class="form-label">No. Rujukan</label>
-                                                            <input type="text" id="no_rujukan_permohonan" name="no_rujukan_permohonan" class="form-control fs-5" value="{{ $applications->no_rujukan ?? '' }}" readonly>
-                                                        </div>
-                                                        <div class="col-6 mb-2">
-                                                            <label for="tarikh_permohonan" class="form-label">Tarikh Permohonan</label>
-                                                            <input type="text" id="tarikh_permohonan" name="tarikh_permohonan" class="form-control fs-5" value="{{ $applications->created_at ? \Carbon\Carbon::parse($applications->created_at)->format('d-m-Y h:i:s a') : '' }}" readonly>
-                                                        </div>
+                                                    <div class="col-6 mb-2">
+                                                        <label for="no_kp_pemilik_vessel" class="form-label">No. Kad Pengenalan / No. Pendaftaran Syarikat</label>
+                                                        <input type="text" id="no_kp_pemilik_vessel" name="no_kp_pemilik_vessel" class="form-control fs-5" value="{{ $applications->nokp ?? '' }}" readonly>
                                                     </div>
+                                                </div>
+                                                <div class="row mb-3">
                                                     
-                                            </div> 
+                                                    <div class="col-6 mb-2">
+                                                        <label for="no_rujukan_permohonan" class="form-label">No. Rujukan</label>
+                                                        <input type="text" id="no_rujukan_permohonan" name="no_rujukan_permohonan" class="form-control fs-5" value="{{ $applications->no_rujukan ?? '' }}" readonly>
+                                                    </div>
+                                                    <div class="col-6 mb-2">
+                                                        <label for="tarikh_permohonan" class="form-label">Tarikh Permohonan</label>
+                                                        <input type="text" id="tarikh_permohonan" name="tarikh_permohonan" class="form-control fs-5" value="{{ $applications->created_at ? \Carbon\Carbon::parse($applications->created_at)->format('d-m-Y h:i:s a') : '' }}" readonly>
+                                                    </div>
+                                                </div>
                                                 
-                                            <br>
+                                        </div> 
+                                            
+                                        <br>
 
-                                            <div class="mb-3">
-                                                <ul class="nav nav-tabs" id="myTab" role="tablist">
-                                                    <li class="nav-item">
-                                                        <a class="nav-link" id="status-tab" data-bs-toggle="tab" href="#status" role="tab"
-                                                            aria-controls="status" aria-selected="false">Status Permohonan</a>
-                                                    </li>
+                                        <div class="mb-3">
+                                            <ul class="nav nav-tabs" id="myTab" role="tablist">
+                                                <li class="nav-item">
+                                                    <a class="nav-link" id="status-tab" data-bs-toggle="tab" href="#status" role="tab"
+                                                        aria-controls="status" aria-selected="false">Status Permohonan</a>
+                                                </li>
 
-                                                    <li class="nav-item">
-                                                        <a class="nav-link" id="tindakan-tab" data-bs-toggle="tab" href="#tindakan" role="tab"
-                                                            aria-controls="tindakan" aria-selected="false">Tindakan</a>
-                                                    </li>
-                                                </ul>
+                                                <li class="nav-item">
+                                                    <a class="nav-link" id="tindakan-tab" data-bs-toggle="tab" href="#tindakan" role="tab"
+                                                        aria-controls="tindakan" aria-selected="false">Tindakan</a>
+                                                </li>
+                                            </ul>
 
-                                                <div class="tab-content p-4" id="myTabContent">
-                                                    
+                                            <div class="tab-content p-4" id="myTabContent">
+                                                
 
-                                                    <div class="tab-pane fade" id="status" role="tabpanel" aria-labelledby="status_tab">
-                                                        <div class="col-12 mb-2">
-                                                            <div class="w-100 d-flex justify-content-between align-items-start">
-                                                                <div>
-                                                                    <h5 class="fw-bold mb-0">Status Permohonan</h5>
-                                                                    <small class="text-muted">
-                                                                    Perjalanan status permohonan dari mula dihantar sehingga keputusan dibuat
-                                                                    </small>
-                                                                </div>
+                                                <div class="tab-pane fade" id="status" role="tabpanel" aria-labelledby="status_tab">
+                                                    <div class="col-12 mb-2">
+                                                        <div class="w-100 d-flex justify-content-between align-items-start">
+                                                            <div>
+                                                                <h5 class="fw-bold mb-0">Status Permohonan</h5>
+                                                                <small class="text-muted">
+                                                                Perjalanan status permohonan dari mula dihantar sehingga keputusan dibuat
+                                                                </small>
                                                             </div>
-                                                            <hr class="mt-2">
-                                                            @if(count($approvalHistory) > 0)
-                                                                    @php
-                                                                        $rayuanLabel = (!empty($applications->rayuan_at)) ? 'Permohonan Rayuan oleh Pemohon' : 'Hantar Permohonan oleh Pemohon';
-                                                                        $rayuanTxt = (!empty($applications->rayuan_at)) ? '(Rayuan) ' : '';
-                                                                    @endphp
-                                                                    @foreach($approvalHistory as $history)
-                                                                        
-                                                                            @php
-                                                                                $semakanList = [
-                                                                                    0 => 'Hantar Permohonan oleh Pemohon',
-                                                                                    1 => 'Semakan Fishery Assistant (Daerah)',
-                                                                                    2 => 'Semakan Ketua Daerah Perikanan',
-                                                                                    3 => 'Semakan Pejabat Perikanan Wilayah',
-                                                                                    4 => 'Semakan Fishery Assistant Negeri',
-                                                                                    5 => 'Semakan Ketua Cawangan Negeri',
-                                                                                    6 => 'Semakan Pusat Perikanan Negeri / Jabatan Perikanan Laut Sarawak',
-                                                                                    8 => 'Semakan Semakan PEG. PL / PPPLD / PT (HQ)',
-                                                                                    9 => 'Semakan KC PL / PLD / PT (HQ)',
-                                                                                    14 => 'Semakan Pegawai Kanan Bahagian Sumber Perikanan Tangkapan ',
-                                                                                ];
-                                                                            @endphp
-                                                                            <div class="status-box status-box--caps rounded-3 mb-3 border">
-                                                                        
-                                                                                <div class="status-box__header d-flex justify-content-between align-items-center border-bottom px-3 py-2">
-                                                                                    <h6 class="mb-0">
-                                                                                        {{ $rayuanTxt }}{{ $semakanList[$history->id_log_pegawai] ?? '-' }}
-                                                                                        <small class="text-muted">
-                                                                                            oleh - {{ $history->pegawai_name }}
-                                                                                        </small>
-                                                                                    </h6>
+                                                        </div>
+                                                        <hr class="mt-2">
+                                                        @if(count($approvalHistory) > 0)
+                                                                @php
+                                                                    $rayuanLabel = (!empty($applications->rayuan_at)) ? 'Permohonan Rayuan oleh Pemohon' : 'Hantar Permohonan oleh Pemohon';
+                                                                    $rayuanTxt = (!empty($applications->rayuan_at)) ? '(Rayuan) ' : '';
+                                                                @endphp
+                                                                @foreach($approvalHistory as $history)
+                                                                    
+                                                                        @php
+                                                                            $semakanList = [
+                                                                                0 => 'Hantar Permohonan oleh Pemohon',
+                                                                                1 => 'Semakan Fishery Assistant (Daerah)',
+                                                                                2 => 'Semakan Ketua Daerah Perikanan',
+                                                                                3 => 'Semakan Pejabat Perikanan Wilayah',
+                                                                                4 => 'Semakan Fishery Assistant Negeri',
+                                                                                5 => 'Semakan Ketua Cawangan Negeri',
+                                                                                6 => 'Semakan Pusat Perikanan Negeri / Jabatan Perikanan Laut Sarawak',
+                                                                                8 => 'Semakan Semakan PEG. PL / PPPLD / PT (HQ)',
+                                                                                9 => 'Semakan KC PL / PLD / PT (HQ)',
+                                                                                14 => 'Semakan Pegawai Kanan Bahagian Sumber Perikanan Tangkapan ',
+                                                                            ];
+                                                                        @endphp
+                                                                        <div class="status-box status-box--caps rounded-3 mb-3 border">
+                                                                    
+                                                                            <div class="status-box__header d-flex justify-content-between align-items-center border-bottom px-3 py-2">
+                                                                                <h6 class="mb-0">
+                                                                                    {{ $rayuanTxt }}{{ $semakanList[$history->id_log_pegawai] ?? '-' }}
+                                                                                    <small class="text-muted">
+                                                                                        oleh - {{ $history->pegawai_name }}
+                                                                                    </small>
+                                                                                </h6>
 
-                                                                                    <div class="d-flex align-items-center gap-3">
-                                                                                        <small class="text-muted">{{ \Carbon\Carbon::parse($history->created_at)->format('d M Y') }}</small>
-                                                                                        <button class="btn btn-sm btn-outline-secondary status-toggle collapsed" type="button" data-bs-toggle="collapse"
-                                                                                            data-bs-target="#{{ $history->id }}" aria-expanded="false" aria-controls="{{ $history->id }}">
-                                                                                            <i class="fa fa-chevron-right chev"></i>
-                                                                                        </button>
-                                                                                    </div>
-                                                                                </div>
-
-                                                                                <div class="status-box__body p-3">
-                                                                                    <div class="kv-row">
-                                                                                        <div class="kv-label">Status</div>
-                                                                                        <div class="kv-colon">:</div>
-                                                                                        <div class="kv-value">
-                                                                                            @if($history->status_semakan_pegawai == 0)
-                                                                                                Dihantar
-                                                                                            @elseif($history->status_semakan_pegawai == 1)
-                                                                                                Lengkap
-                                                                                            @elseif($history->status_semakan_pegawai == 2)
-                                                                                                Tidak Lengkap
-                                                                                            @elseif($history->status_semakan_pegawai == 3)
-                                                                                                Disokong
-                                                                                            @elseif($history->status_semakan_pegawai == 4)
-                                                                                                Tidak Disokong
-                                                                                            @elseif($history->status_semakan_pegawai == 5)
-                                                                                                Diluluskan
-                                                                                            @elseif($history->status_semakan_pegawai == 6)
-                                                                                                Tidak Diluluskan
-                                                                                            @endif
-                                                                                            
-                                                                                        </div>
-                                                                                    </div>
-
-                                                                                    <div class="kv-row">
-                                                                                        <div class="kv-label">Ulasan</div>
-                                                                                        <div class="kv-colon">:</div>
-                                                                                        <div class="kv-value">{{ $history->ulasan_pegawai_penggesahan ?? '-' }}</div>
-                                                                                    </div>
-
-                                                                                    <div id="{{ $history->id }}" class="collapse mt-1">
-                                                                                        <div class="kv-row">
-                                                                                            <div class="kv-label">Nama</div>
-                                                                                            <div class="kv-colon">:</div>
-                                                                                            <div class="kv-value">{{ $history->pegawai_name }}</div>
-                                                                                        </div>
-                                                                                    </div>
+                                                                                <div class="d-flex align-items-center gap-3">
+                                                                                    <small class="text-muted">{{ \Carbon\Carbon::parse($history->created_at)->format('d M Y') }}</small>
+                                                                                    <button class="btn btn-sm btn-outline-secondary status-toggle collapsed" type="button" data-bs-toggle="collapse"
+                                                                                        data-bs-target="#{{ $history->id }}" aria-expanded="false" aria-controls="{{ $history->id }}">
+                                                                                        <i class="fa fa-chevron-right chev"></i>
+                                                                                    </button>
                                                                                 </div>
                                                                             </div>
 
-                                                                    @endforeach
-                                                            @else  
-                                                                <div class="text-center">Tiada ulasan bagi permohonan ini.</div>
-                                                            @endif
-                                                        </div>
+                                                                            <div class="status-box__body p-3">
+                                                                                <div class="kv-row">
+                                                                                    <div class="kv-label">Status</div>
+                                                                                    <div class="kv-colon">:</div>
+                                                                                    <div class="kv-value">
+                                                                                        @if($history->status_semakan_pegawai == 0)
+                                                                                            Dihantar
+                                                                                        @elseif($history->status_semakan_pegawai == 1)
+                                                                                            Lengkap
+                                                                                        @elseif($history->status_semakan_pegawai == 2)
+                                                                                            Tidak Lengkap
+                                                                                        @elseif($history->status_semakan_pegawai == 3)
+                                                                                            Disokong
+                                                                                        @elseif($history->status_semakan_pegawai == 4)
+                                                                                            Tidak Disokong
+                                                                                        @elseif($history->status_semakan_pegawai == 5)
+                                                                                            Diluluskan
+                                                                                        @elseif($history->status_semakan_pegawai == 6)
+                                                                                            Tidak Diluluskan
+                                                                                        @endif
+                                                                                        
+                                                                                    </div>
+                                                                                </div>
+
+                                                                                <div class="kv-row">
+                                                                                    <div class="kv-label">Ulasan</div>
+                                                                                    <div class="kv-colon">:</div>
+                                                                                    <div class="kv-value">{{ $history->ulasan_pegawai_penggesahan ?? '-' }}</div>
+                                                                                </div>
+
+                                                                                <div id="{{ $history->id }}" class="collapse mt-1">
+                                                                                    <div class="kv-row">
+                                                                                        <div class="kv-label">Nama</div>
+                                                                                        <div class="kv-colon">:</div>
+                                                                                        <div class="kv-value">{{ $history->pegawai_name }}</div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+
+                                                                @endforeach
+                                                        @else  
+                                                            <div class="text-center">Tiada ulasan bagi permohonan ini.</div>
+                                                        @endif
+                                                    </div>
+                                                </div>
+
+                                                <div class="tab-pane fade" id="tindakan" role="tabpanel" aria-labelledby="tindakan-tab">
+                                                    <div id="receiptSection" class="tab-pane-content">
+
+
+                                                        <div class="card-header mb-3 pl-0 d-flex align-items-end">
+                                                    <div> <h5 class="fw-bold mb-0">Tindakan: Rekod Resit</h5>
+                                                        <small class="text-muted">Rekod nombor resit, tarikh, jumlah dan senarai item (draf).</small></div>
+                                                    <button type="button" class="btn btn-primary btn-sm ms-auto" id="btnAddReceipt">Tambah Resit</button> <!-- ms-auto -->
+
                                                     </div>
 
-                                                    <div class="tab-pane fade" id="tindakan" role="tabpanel" aria-labelledby="tindakan-tab">
-                                                        <div id="receiptSection" class="tab-pane-content">
+                                                    <div id="rcp_receipts_wrap"></div>
 
-
-                                                            <div class="card-header mb-3 pl-0 d-flex align-items-end">
-                                                        <div> <h5 class="fw-bold mb-0">Tindakan: Rekod Resit</h5>
-                                                            <small class="text-muted">Rekod nombor resit, tarikh, jumlah dan senarai item (draf).</small></div>
-                                                        <button type="button" class="btn btn-primary btn-sm ms-auto" id="btnAddReceipt">Tambah Resit</button> <!-- ms-auto -->
-
+                                                    <hr class="my-3">
+                                                    <div class="d-flex justify-content-end">
+                                                        <div class="text-end">
+                                                        <div class="fw-bold">Jumlah Semua Resit (RM)</div>
+                                                        <input type="text" id="grand_total" class="form-control text-end" readonly value="0.00">
                                                         </div>
+                                                    </div>
+                                                    </div>
 
-                                                        <div id="rcp_receipts_wrap"></div>
-
-                                                        <hr class="my-3">
-                                                        <div class="d-flex justify-content-end">
-                                                            <div class="text-end">
-                                                            <div class="fw-bold">Jumlah Semua Resit (RM)</div>
-                                                            <input type="text" id="grand_total" class="form-control text-end" readonly value="0.00">
+                                                    <!-- MODAL: Tambah Item -->
+                                                    <div class="modal fade" id="rcp_modal" tabindex="-1" aria-labelledby="rcp_modal_label" aria-hidden="true">
+                                                        <div class="modal-dialog">
+                                                            <div class="modal-content">
+                                                            <div class="modal-header py-2">
+                                                                <h5 class="modal-title" id="rcp_modal_label">Tambah Item</h5>
+                                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                                                             </div>
-                                                        </div>
-                                                        </div>
-
-                                                        <!-- MODAL: Tambah Item -->
-                                                        <div class="modal fade" id="rcp_modal" tabindex="-1" aria-labelledby="rcp_modal_label" aria-hidden="true">
-                                                            <div class="modal-dialog">
-                                                                <div class="modal-content">
-                                                                <div class="modal-header py-2">
-                                                                    <h5 class="modal-title" id="rcp_modal_label">Tambah Item</h5>
-                                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                                                            <div class="modal-body">
+                                                                <div class="mb-3">
+                                                                <label class="form-label fw-bold mb-1">Item / Perihal <span class="text-danger">*</span></label>
+                                                                <input type="text" id="rcp_item_desc" class="form-control" placeholder="Contoh: ENJIN 4 STROKE MODEL F115" required>
                                                                 </div>
-                                                                <div class="modal-body">
-                                                                    <div class="mb-3">
-                                                                    <label class="form-label fw-bold mb-1">Item / Perihal <span class="text-danger">*</span></label>
-                                                                    <input type="text" id="rcp_item_desc" class="form-control" placeholder="Contoh: ENJIN 4 STROKE MODEL F115" required>
-                                                                    </div>
-                                                                    <div class="mb-0">
-                                                                    <label class="form-label fw-bold mb-1">Amaun (RM) <span class="text-danger">*</span></label>
-                                                                    <input type="number" id="rcp_item_amt" class="form-control" min="0" step="0.01" placeholder="0.00" required>
-                                                                    </div>
+                                                                <div class="mb-0">
+                                                                <label class="form-label fw-bold mb-1">Amaun (RM) <span class="text-danger">*</span></label>
+                                                                <input type="number" id="rcp_item_amt" class="form-control" min="0" step="0.01" placeholder="0.00" required>
                                                                 </div>
-                                                                <div class="modal-footer py-2">
-                                                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
-                                                                    <button type="button" class="btn btn-primary" id="rcp_btn_insert" data-bs-dismiss="modal">
-                                                                    <i class="fa fa-check me-1"></i> Masukkan
-                                                                    </button>
-                                                                </div>
-                                                                </div>
+                                                            </div>
+                                                            <div class="modal-footer py-2">
+                                                                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
+                                                                <button type="button" class="btn btn-primary" id="rcp_btn_insert" data-bs-dismiss="modal">
+                                                                <i class="fa fa-check me-1"></i> Masukkan
+                                                                </button>
+                                                            </div>
                                                             </div>
                                                         </div>
                                                     </div>
-
                                                 </div>
 
                                             </div>
 
-                                            <div class="card-footer bg-white">
-                                                <div class="d-flex justify-content-end gap-2">
-                                                    <button type="button" id="btnPrevTab" class="btn btn-dark d-none">
-                                                        <i class="fa fa-arrow-left me-1"></i> Kembali
-                                                    </button>
-                                                    <button type="button" id="btnNextTab" class="btn btn-light">
-                                                        Seterusnya <i class="fa fa-arrow-right ms-1"></i>
-                                                    </button>
-                                                    <!-- <button type="button" id="saveBtn" class="btn btn-success d-none">
-                                                        <i class="fa fa-paper-plane me-1"></i> Hantar
-                                                    </button> -->
-                                                    <button type="button" id="submitBtn" class="btn btn-success d-none">
-                                                        <i class="fa fa-paper-plane me-1"></i> Hantar
-                                                    </button>
-                                                </div>
+                                        </div>
+
+                                        <div class="card-footer bg-white">
+                                            <div class="d-flex justify-content-end gap-2">
+                                                <button type="button" id="btnPrevTab" class="btn btn-dark d-none">
+                                                    <i class="fa fa-arrow-left me-1"></i> Kembali
+                                                </button>
+                                                <button type="button" id="btnNextTab" class="btn btn-light">
+                                                    Seterusnya <i class="fa fa-arrow-right ms-1"></i>
+                                                </button>
+                                                <!-- <button type="button" id="saveBtn" class="btn btn-success d-none">
+                                                    <i class="fa fa-paper-plane me-1"></i> Hantar
+                                                </button> -->
+                                                <button type="button" id="submitBtn" class="btn btn-success d-none">
+                                                    <i class="fa fa-paper-plane me-1"></i> Hantar
+                                                </button>
                                             </div>
                                         </div>
                                     </div>
-                                </div>   
-                            </div>
+                                </div>
+                            </div>   
                         </div>
-                    </div>   
+                    </div>
+                    <a href="{{ route('menu_PertukaranPeralatanUtama') }}">
+                        <button type="button" class="btn btn-dark">
+                            <i class="fa fa-arrow-left"></i> Kembali
+                        </button>
+                    </a>
                 </div>
+                
             </div>
         </div>
     </div>

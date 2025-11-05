@@ -2496,7 +2496,7 @@ class PptpuController extends Controller
             ->pluck('name', 'id');
 
         $atf = DB::table('application_atf')
-            ->whereIn('id_application', $applications->pluck('id'))
+            ->whereIn('vessel_id', $applications->pluck('no_pendaftaran_vesel'))
             ->first();
 
         // 3. Merge manually in PHP
