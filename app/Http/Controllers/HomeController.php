@@ -426,5 +426,16 @@ class HomeController extends Controller
 
 	    ]);
     }
+    //NAZRAN C2/C3/ANGKUT START
+    public function menu_PermohonanC2C3Angkut()
+    {
+        $auth_user = User::find(Auth::id());
 
+        $roles = $auth_user->roles()->where('name', 'like', 'Pemohon Zon%')->first();
+
+        return view('menu_PermohonanC2C3Angkut', [
+            'roles' => $roles
+	]);
+    }
+    //NAZRAN C2/C3/ANGKUT END
 }

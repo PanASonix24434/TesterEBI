@@ -45,7 +45,7 @@
         <div class="mb-3">
             <label for="district" class="form-label">Daerah</label><span class="text-danger">*</span>
             <select id="district" name="district" class="form-control" required>
-                <option value="" disabled>Sila Pilih Daerah</option>
+                <option value="">Sila Pilih Daerah</option>
                 @foreach ($districts as $id => $name)
                     <option value="{{ strtoupper($name) }}"
                         {{ isset($application->district) && strtoupper($application->district) == strtoupper($name) ? 'selected' : '' }}>
@@ -59,7 +59,7 @@
         <div class="mb-3">
             <label for="city" class="form-label">Negeri</label><span class="text-danger">*</span>
             <select id="city" name="city" class="form-control" required>
-                <option value="" disabled>Sila Pilih Negeri</option>
+                <option value="">Sila Pilih Negeri</option>
                 @foreach ($states as $id => $name)
                     <option value="{{ strtoupper($name) }}"
                         {{ isset($application->city) && strtoupper($application->city) == strtoupper($name) ? 'selected' : '' }}>
@@ -67,25 +67,6 @@
                     </option>
                 @endforeach
             </select>
-        </div>
-    </div>
-</div>
-
-<div class="mb-3">
-    <label class="form-label ">Adakah alamat perniagaan sama dengan alamat berdaftar?</label><span
-        class="text-danger">*</span>
-    <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
-        <div class="form-check">
-            <input class="form-check-input" type="radio" name="is_business_address_same"
-                id="is_business_address_same_true" value="1" required
-                {{ isset($application->is_address_same) && $application->is_address_same == 1 ? 'checked' : '' }}>
-            <label class="form-check-label" for="is_business_address_same_true">Ya</label>
-        </div>
-        <div class="form-check">
-            <input class="form-check-input" type="radio" name="is_business_address_same"
-                id="is_business_address_same_false" value="0"
-                {{ isset($application->is_address_same) && $application->is_address_same == 0 ? 'checked' : '' }}>
-            <label class="form-check-label" for="is_business_address_same_false">Tidak</label>
         </div>
     </div>
 </div>
@@ -107,7 +88,7 @@
         <div class="mb-3">
             <label for="business_district" class="form-label">Daerah</label><span class="text-danger">*</span>
             <select id="business_district" name="business_district" class="form-control" required>
-                <option value="" disabled>Sila Pilih Daerah</option>
+                <option value="">Sila Pilih Daerah</option>
                 @foreach ($districts as $id => $name)
                     <option value="{{ strtoupper($name) }}"
                         {{ isset($application->company_district) && strtoupper($application->company_district) == strtoupper($name) ? 'selected' : '' }}>
@@ -121,7 +102,7 @@
         <div class="mb-3">
             <label for="business_city" class="form-label">Negeri</label><span class="text-danger">*</span>
             <select id="business_city" name="business_city" class="form-control" required>
-                <option value="" disabled>Sila Pilih Negeri</option>
+                <option value="">Sila Pilih Negeri</option>
                 @foreach ($states as $id => $name)
                     <option value="{{ strtoupper($name) }}"
                         {{ isset($application->company_city) && strtoupper($application->company_city) == strtoupper($name) ? 'selected' : '' }}>
@@ -139,14 +120,14 @@
             <label for="mobile_no" class="form-label">Nombor Telefon(Bimbit)</label><span
                 class="text-danger">*</span>
             <input type="text" id="mobile_no" name="mobile_no" class="form-control"
-                value="{{ $application->mobile_no ?? '' }}">
+                value="{{ $application->mobile_no ?? '' }}" required>
         </div>
 
         <div class="mb-2">
             <label for="office_no" class="form-label">Nombor Telefon(Pejabat)</label><span
                 class="text-danger">*</span>
             <input type="text" id="office_no" name="office_no" class="form-control"
-                value="{{ $application->office_no ?? '' }}">
+                value="{{ $application->office_no ?? '' }}" required>
         </div>
 
         <div class="mb-2">
@@ -161,7 +142,7 @@
             <label for="applicant_email" class="form-label">Alamat Emel (Pemohon)</label><span
                 class="text-danger">*</span>
             <input type="text" id="applicant_email" name="applicant_email" class="form-control"
-                value="{{ $application->office_email ?? Auth::user()->email }}">
+                value="{{ $application->office_email ?? Auth::user()->email }}" required>
         </div>
 
         <div class="mb-2">
@@ -173,7 +154,7 @@
         <div class="mb-3">
             <label for="ownership_category" class="form-label">Kategori Perniagaan</label><span
                 class="text-danger">*</span>
-            <select id="ownership_category" name="ownership_category" class="form-control">
+            <select id="ownership_category" name="ownership_category" class="form-control" required>
                 <option value="" disabled selected>Sila Pilih Kategori Perniagaan</option>
                 <option value="Pemilikan Tunggal (Enterprise)"
                     {{ isset($application->ownership_category) && $application->ownership_category == 'Pemilikan Tunggal (Enterprise)' ? 'selected' : '' }}>
@@ -212,69 +193,6 @@
         </div>
     </div>
 </div>
-
-<script>
-    document.addEventListener("DOMContentLoaded", function() {
-        const registeredAddress = document.getElementById("registered_address");
-        const registeredPostcode = document.getElementById("postcode");
-        const registeredDistrict = document.getElementById("district");
-        const registeredState = document.getElementById("city");
-
-        const businessAddress = document.getElementById("business_address");
-        const businessPostcode = document.getElementById("business_postcode");
-        const businessDistrict = document.getElementById("business_district");
-        const businessState = document.getElementById("business_city");
-
-        const radioYes = document.getElementById("is_business_address_same_true");
-        const radioNo = document.getElementById("is_business_address_same_false");
-
-
-        function syncBusiness() {
-            businessAddress.value = registeredAddress.value;
-            businessPostcode.value = registeredPostcode.value;
-            if (registeredDistrict.value) {
-                businessDistrict.value = registeredDistrict.value;
-                businessDistrict.dispatchEvent(new Event("change"));
-            }
-            if (registeredState.value) {
-                businessState.value = registeredState.value;
-                businessState.dispatchEvent(new Event("change"));
-            }
-        }
-
-        radioYes.addEventListener("change", function() {
-            if (this.checked) {
-                syncBusiness();
-                businessAddress.readOnly = true;
-                businessPostcode.readOnly = true;
-                businessDistrict.disabled = true;
-                businessState.disabled = true;
-            }
-        });
-
-        radioNo.addEventListener("change", function() {
-            if (this.checked) {
-                businessAddress.value = "";
-                businessPostcode.value = "";
-                businessDistrict.value = "";
-                businessState.value = "";
-                businessAddress.readOnly = false;
-                businessPostcode.readOnly = false;
-                businessDistrict.disabled = false;
-                businessState.disabled = false;
-            }
-        });
-
-        [registeredAddress, registeredPostcode, registeredDistrict, registeredState].forEach(el => {
-            el.addEventListener("input", () => {
-                if (radioYes.checked) syncBusiness();
-            });
-            el.addEventListener("change", () => {
-                if (radioYes.checked) syncBusiness();
-            });
-        });
-    });
-</script>
 
 {{-- Sijil Pendaftaran Syarikat --}}
 <div class="tab-pane fade show active" id="individu" role="tabpanel" aria-labelledby="individu-tab">

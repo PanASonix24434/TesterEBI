@@ -45,7 +45,7 @@
                     <div class="col-md-8">
                         <div class="mb-5">
                             <h3 class="mb-0" style="color: white;">Senarai Permohonan Perolehan Lesen Vesel Dan Peralatan Menangkap Ikan
-                                C3/Angkut</h3>
+                                C2/C3/Angkut</h3>
                         </div>
                     </div>
                     <div class="col-md-4">

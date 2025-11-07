@@ -307,6 +307,10 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
     Route::get('/menu_PembaharuanKruAsing', [HomeController::class, 'menu_PembaharuanKruAsing'])->name('menu_PembaharuanKruAsing');
     Route::get('/menu_PembatalanKruAsing', [HomeController::class, 'menu_PembatalanKruAsing'])->name('menu_PembatalanKruAsing');
 
+    //NAZRAN C2/C3/ANGKUT START
+    Route::get('/menu_PermohonanC2C3Angkut', [HomeController::class, 'menu_PermohonanC2C3Angkut'])->name('menu_PermohonanC2C3Angkut');
+    //NAZRAN C2/C3/ANGKUT END
+
     Route::get('/menu_NDPelesenanBaharu', [HomeController::class, 'menu_NDPelesenanBaharu'])->name('menu_NDPelesenanBaharu');
     Route::get('/menu_NDPembaharuanLesenTahunan', [HomeController::class, 'menu_NDPembaharuanLesenTahunan'])->name('menu_NDPembaharuanLesenTahunan');
     Route::get('/menu_NDPindahPangkalan', [HomeController::class, 'menu_NDPindahPangkalan'])->name('menu_NDPindahPangkalan');
