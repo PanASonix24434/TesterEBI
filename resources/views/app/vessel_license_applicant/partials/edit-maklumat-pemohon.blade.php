@@ -241,8 +241,6 @@
                 syncBusiness();
                 businessAddress.readOnly = true;
                 businessPostcode.readOnly = true;
-                businessDistrict.disabled = true;
-                businessState.disabled = true;
             }
         });
 

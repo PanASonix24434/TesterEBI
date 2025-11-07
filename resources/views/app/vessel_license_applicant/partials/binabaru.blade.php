@@ -107,6 +107,18 @@
         <option value="Pukat Jerut Tuna"
             {{ old('vessels[__INDEX__][request_equipment_group]', $vessel['request_equipment_group'] ?? '') == 'Pukat Jerut Tuna' ? 'selected' : '' }}>
             Pukat Jerut Tuna</option>
+        <option value="Pukat Tunda Laut Dalam"
+            {{ old('vessels[__INDEX__][request_equipment_group]', $vessel['request_equipment_group'] ?? '') == 'Pukat Tunda Laut Dalam' ? 'selected' : '' }}>
+            Pukat Tunda Laut Dalam</option>
+        <option value="Pukat Jerut Laut Dalam"
+            {{ old('vessels[__INDEX__][request_equipment_group]', $vessel['request_equipment_group'] ?? '') == 'Pukat Jerut Laut Dalam' ? 'selected' : '' }}>
+            Pukat Jerut Laut Dalam</option>
+        <option value="Rawai Laut Dalam"
+            {{ old('vessels[__INDEX__][request_equipment_group]', $vessel['request_equipment_group'] ?? '') == 'Rawai Laut Dalam' ? 'selected' : '' }}>
+            Rawai Laut Dalam</option>
+        <option value="Bubu Laut Dalam"
+            {{ old('vessels[__INDEX__][request_equipment_group]', $vessel['request_equipment_group'] ?? '') == 'Bubu Laut Dalam' ? 'selected' : '' }}>
+            Bubu Laut Dalam</option>
     </select>
 </div>
 
@@ -152,7 +164,8 @@
                 (GRT):</label>
             <input type="number" id="vessel_load___INDEX__" name="vessels[__INDEX__][vessel_load]"
                 class="form-control" step="1" min="70"
-                value="{{ old('vessels[__INDEX__][vessel_load]', $vessel['vessel_load'] ?? '') }}">
+                value="{{ old('vessels[__INDEX__][vessel_load]', $vessel['vessel_load'] ?? '') }}"
+                placeholder="70 atau lebih SAHAJA">
         </div>
         <div class="mb-3 d-flex align-items-center">
             <label for="vessel_load_gt___INDEX__" class="form-label me-3 mb-0" style="min-width: 120px;">Muatan
@@ -182,12 +195,15 @@
                 Enjin:</label>
             <select required class="form-select" id="engine_type___INDEX__" name="vessels[__INDEX__][engine_type]">
                 <option selected disabled>Pilih Jenis Enjin</option>
-                <option value="Enjin sangkut"
-                    {{ old('vessels[__INDEX__][engine_type]', $vessel['engine_type'] ?? '') == 'Enjin sangkut' ? 'selected' : '' }}>
-                    Enjin sangkut</option>
-                <option value="Enjin dalam"
-                    {{ old('vessels[__INDEX__][engine_type]', $vessel['engine_type'] ?? '') == 'Enjin dalam' ? 'selected' : '' }}>
-                    Enjin dalam</option>
+                <option value="Enjin sangkut (Zon A)"
+                    {{ old('vessels[__INDEX__][engine_type]', $vessel['engine_type'] ?? '') == 'Enjin sangkut (Zon A)' ? 'selected' : '' }}>
+                    Enjin sangkut (Zon A)</option>
+                <option value="Enjin dalam (Zon C2/C3)"
+                    {{ old('vessels[__INDEX__][engine_type]', $vessel['engine_type'] ?? '') == 'Enjin dalam (Zon C2/C3)' ? 'selected' : '' }}>
+                    Enjin dalam (Zon C2/C3)</option>
+                <option value="Tanpa Enjin (Sampan)"
+                    {{ old('vessels[__INDEX__][engine_type]', $vessel['engine_type'] ?? '') == 'Tanpa Enjin (Sampan)' ? 'selected' : '' }}>
+                    Tanpa Enjin (Sampan)</option>
             </select>
         </div>
         <div class="mb-3 d-flex align-items-center">

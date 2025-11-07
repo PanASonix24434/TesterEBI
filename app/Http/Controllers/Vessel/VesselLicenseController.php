@@ -73,7 +73,7 @@ class VesselLicenseController extends Controller
                 'office_email' => $validated['business_email'] ?? null,
                 'current_address' => $validated['registered_address'] ?? null,
                 'company_address' => $validated['business_address'] ?? null,
-            //    'is_address_same' => $validated['is_business_address_same'] == 1 ? 1 : 0,
+                'is_address_same' => $validated['is_business_address_same'] == 1 ? 1 : 0,
                 'postcode' => $validated['postcode'] ?? null,
                 'district' => $validated['district'] ?? null,
                 'city' => $validated['city'] ?? null,
@@ -260,14 +260,14 @@ class VesselLicenseController extends Controller
                 'office_email' => $validated['business_email'] ?? null,
                 'current_address' => $validated['registered_address'] ?? null,
                 'company_address' => $validated['business_address'] ?? null,
-            //    'is_address_same' => ($validated['is_business_address_same'] ?? 0) == 1 ? 1 : 0,
+                'is_address_same' => ($validated['is_business_address_same'] ?? 0) == 1 ? 1 : 0,
                 'postcode' => $validated['postcode'] ?? null,
                 'district' => $validated['district'] ?? null,
                 'city' => $validated['city'] ?? null,
                 'company_postcode' => $validated['business_postcode'] ?? null,
                 'company_district' => $validated['business_district'] ?? null,
                 'company_city' => $validated['business_city'] ?? null,
-                'ownership_category' => $validated['ownership_category'] ?? null,
+            //    'ownership_category' => $validated['ownership_category'] ?? null,
                 'is_bumiputera' => $validated['is_bumiputera'] ?? null,
                 'mobile_no' => $validated['mobile_no'] ?? null,
                 'office_no' => $validated['office_no'] ?? null,
@@ -401,16 +401,22 @@ class VesselLicenseController extends Controller
                         "vessels.$index.shipyard_district" => ['nullable', 'string'],
                         "vessels.$index.shipyard_address" => ['nullable', 'string'],
                         "vessels.$index.shipyard_postcode" => ['nullable', 'string'],
+                        "vessels.$index.shipyard_country" => ['nullable', 'string'],
                         "vessels.$index.skin_type" => ['nullable', 'string'],
                         "vessels.$index.vessel_length" => ['nullable', 'numeric'],
                         "vessels.$index.vessel_width" => ['nullable', 'numeric'],
                         "vessels.$index.vessel_depth" => ['nullable', 'numeric'],
                         "vessels.$index.vessel_load" => ['nullable', 'numeric', 'min:70'],
+                        "vessels.$index.vessel_load_gt" => ['nullable', 'numeric'],
                         "vessels.$index.engine_brand" => ['nullable', 'string'],
                         "vessels.$index.engine_type" => ['nullable', 'string'],
                         "vessels.$index.engine_model" => ['nullable', 'string'],
                         "vessels.$index.engine_power" => ['nullable', 'numeric'],
                         "vessels.$index.engine_no" => ['nullable', 'string'],
+                        "vessels.$index.vessel_base_name" => ['nullable', 'string'],
+                        "vessels.$index.vessel_base_district" => ['nullable', 'string'],
+                        "vessels.$index.vessel_base_city" => ['nullable', 'string'],
+                        "vessels.$index.fishing_area" => ['nullable', 'string'],
                     ]);
                 }
 
@@ -422,17 +428,24 @@ class VesselLicenseController extends Controller
                         "vessels.$index.vessel_reg_no" => ['nullable', 'string'],
                         "vessels.$index.vessel_state_reg" => ['nullable', 'string'],
                         "vessels.$index.vessel_location" => ['nullable', 'string'],
+                        "vessels.$index.vessel_state" => ['nullable', 'string'],
+                        "vessels.$index.vessel_country" => ['nullable', 'string'],
                         "vessels.$index.request_equipment_group" => ['nullable', 'string'],
                         "vessels.$index.skin_type" => ['nullable', 'string'],
                         "vessels.$index.vessel_length" => ['nullable', 'numeric'],
                         "vessels.$index.vessel_width" => ['nullable', 'numeric'],
                         "vessels.$index.vessel_depth" => ['nullable', 'numeric'],
                         "vessels.$index.vessel_load" => ['nullable', 'numeric', 'min:70'],
+                        "vessels.$index.vessel_load_gt" => ['nullable', 'numeric'],
                         "vessels.$index.engine_brand" => ['nullable', 'string'],
                         "vessels.$index.engine_type" => ['nullable', 'string'],
                         "vessels.$index.engine_model" => ['nullable', 'string'],
                         "vessels.$index.engine_power" => ['nullable', 'numeric'],
                         "vessels.$index.engine_no" => ['nullable', 'string'],
+                        "vessels.$index.vessel_base_name" => ['nullable', 'string'],
+                        "vessels.$index.vessel_base_district" => ['nullable', 'string'],
+                        "vessels.$index.vessel_base_city" => ['nullable', 'string'],
+                        "vessels.$index.fishing_area" => ['nullable', 'string'],
                     ]);
                 }
             }
@@ -453,13 +466,15 @@ class VesselLicenseController extends Controller
             $vesselLicense->is_vessel_same_location = $request->input('is_vessel_same_location');
             $vesselLicense->total_registered_vessels = $request->input('total_registered_vessels');
             $vesselLicense->stage = 3;
+            $vesselLicense->type_zone = $request->input('type_zone');
             $vesselLicense->save();
 
             VesselLicenseVessel::where('vessel_license_app_id', $vesselLicense->id)->delete();
 
             foreach ($request->input('vessels') as $vessel) {
-                Log::info($vessel);
-                VesselLicenseVessel::create([
+                Log::info('Creating vessel with data:', $vessel);
+                try {
+                    $created = VesselLicenseVessel::create([
                     'vessel_license_app_id' => $vesselLicense->id,
                     'acquisition_type' => $vessel['acquisition_type'] ?? null,
                     'location' => $vessel['location'] ?? null,
@@ -468,28 +483,38 @@ class VesselLicenseController extends Controller
                     'shipyard_address' => $vessel['shipyard_address'] ?? null,
                     'shipyard_district' => $vessel['shipyard_district'] ?? null,
                     'shipyard_postcode' => $vessel['shipyard_postcode'] ?? null,
+                    'shipyard_country' => $vessel['shipyard_country'] ?? null,
                     'is_registered' => $vessel['is_registered'] ?? null,
                     'vessel_reg_no' => $vessel['vessel_reg_no'] ?? null,
                     'vessel_state_reg' => $vessel['vessel_state_reg'] ?? null,
                     'vessel_location' => $vessel['vessel_location'] ?? null,
+                    'vessel_state' => $vessel['vessel_state'] ?? null,
+                    'vessel_country' => $vessel['vessel_country'] ?? null,
                     'request_equipment_group' => $vessel['request_equipment_group'] ?? null,
                     'skin_type' => $vessel['skin_type'] ?? null,
-                    'vessel_length' => isset($vessel['vessel_length']) ? (int) $vessel['vessel_length'] : null,
-                    'vessel_width' => isset($vessel['vessel_width']) ? (int) $vessel['vessel_width'] : null,
-                    'vessel_depth' => isset($vessel['vessel_depth']) ? (int) $vessel['vessel_depth'] : null,
-                    'vessel_load' => isset($vessel['vessel_load']) ? (int) $vessel['vessel_load'] : null,
+                    'vessel_length' => isset($vessel['vessel_length']) ? (float) $vessel['vessel_length'] : null,
+                    'vessel_width' => isset($vessel['vessel_width']) ? (float) $vessel['vessel_width'] : null,
+                    'vessel_depth' => isset($vessel['vessel_depth']) ? (float) $vessel['vessel_depth'] : null,
+                    'vessel_load' => isset($vessel['vessel_load']) ? (float) $vessel['vessel_load'] : null,
+                    'vessel_load_gt' => isset($vessel['vessel_load_gt']) ? (float) $vessel['vessel_load_gt'] : null,
                     'engine_brand' => $vessel['engine_brand'] ?? null,
                     'engine_type' => $vessel['engine_type'] ?? null,
                     'engine_model' => $vessel['engine_model'] ?? null,
-                    'engine_power' => isset($vessel['engine_power']) ? (int) $vessel['engine_power'] : null,
+                    'engine_power' => isset($vessel['engine_power']) ? (float) $vessel['engine_power'] : null,
                     'engine_no' => $vessel['engine_no'] ?? null,
-                    'vessel_load_gt' => $vessel['vessel_load_gt'] ?? null,
-                    'shipyard_country' => $vessel['shipyard_country'] ?? null,
                     'vessel_base_name' => $vessel['vessel_base_name'] ?? null,
                     'vessel_base_district' => $vessel['vessel_base_district'] ?? null,
                     'vessel_base_city' => $vessel['vessel_base_city'] ?? null,
                     'fishing_area' => $vessel['fishing_area'] ?? null,
                 ]);
+                Log::info('Vessel created successfully with ID:', ['id' => $created->id]);
+                } catch (Exception $vesselException) {
+                    Log::error('Failed to create vessel:', [
+                        'error' => $vesselException->getMessage(),
+                        'vessel_data' => $vessel
+                    ]);
+                    throw $vesselException;
+                }
             }
 
             DB::commit();
@@ -692,7 +717,7 @@ class VesselLicenseController extends Controller
             'company_name' => 'nullable|string|max:255',
             'registered_address' => 'nullable|string',
             'business_address' => 'nullable|string',
-        //   'is_business_address_same' => 'nullable|boolean',
+           'is_business_address_same' => 'nullable|boolean',
             'postcode' => 'nullable|string|max:10',
             'district' => 'nullable|string',
             'city' => 'nullable|string',

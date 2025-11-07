@@ -4035,12 +4035,12 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         Route::get('/vessel-form/binabaru', function (Illuminate\Http\Request $request) {
             $jenisPerolehan = $request->query('jenis_perolehan');
             return view('app.vessel_license_applicant.partials.binabaru', compact('jenisPerolehan'));
-        });
+        })->name('vessel-form.binabaru');
 
         Route::get('/vessel-form/terpakai', function (Illuminate\Http\Request $request) {
             $jenisPerolehan = $request->query('jenis_perolehan');
             return view('app.vessel_license_applicant.partials.terpakai', compact('jenisPerolehan'));
-        });
+        })->name('vessel-form.terpakai');
 
         // AJAX endpoint for district population
         Route::get('/districts/{state}', [VesselLicenseController::class, 'getDistrictsByState'])->name('districts.by.state');

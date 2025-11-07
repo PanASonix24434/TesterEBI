@@ -46,7 +46,7 @@
         <div style="display: flex; gap: 1.5rem; align-items: center;">
             <div class="form-check" style="display: flex; align-items: center;">
                 <input class="form-check-input" type="radio" name="is_vessel_same_location"
-                    id="is_vessel_same_location_ya" value="1" required
+                    id="is_vessel_same_location_ya" value="1"
                     {{ old('is_vessel_same_location', $application->is_vessel_same_location ?? '') == '1' ? 'checked' : '' }}>
                 <label class="form-check-label mb-0 ms-1" for="is_vessel_same_location_ya">Ya</label>
             </div>
@@ -60,6 +60,19 @@
         <div class="invalid-feedback d-block"></div>
     </div>
 </div>
+<div class="mb-3">
+            <label for="type_zone" class="form-label">Jenis Zon</label><span
+                class="text-danger">*</span>
+            <select id="type_zone" name="type_zone" class="form-control" required>
+                <option value="" disabled selected>Sila Pilih Jenis Zon</option>
+                <option value="C2"
+                    {{ isset($application->type_zone) && $application->type_zone == 'C2' ? 'selected' : '' }}>
+                    C2</option>
+                <option value="C3/Angkut"
+                    {{ isset($application->type_zone) && $application->type_zone == 'C3/Angkut' ? 'selected' : '' }}>
+                    C3/Angkut</option>
+            </select>
+        </div>
 <div class="mb-3">
     <label class="form-label d-block">Bilangan dan Pangkalan Vesel yang Hendak Diusahakan <span
             class="text-danger">*</span></label>
@@ -139,7 +152,6 @@
             allLocationSelects.forEach((select, index) => {
                 if (index > 0) {
                     select.value = location;
-                    select.disabled = true;
                 }
             });
         }
@@ -206,7 +218,7 @@
                                 <div class="invalid-feedback"></div>
                             </td>
                             <td>
-                                <select class="form-select location-select" name="vessels[${currentIndex}][location]" required ${(isSameLocationSelected() && vesselCount > 1) ? 'disabled' : ''}>
+                                <select class="form-select location-select" name="vessels[${currentIndex}][location]" required ${(isSameLocationSelected() && vesselCount > 1) ? '' : ''}>
                                     ${createSelectOptions(pangkalanOptions)}
                                 </select>
                                 <div class="invalid-feedback"></div>
@@ -318,8 +330,14 @@
             formDiv.innerHTML = '';
             extraRow.style.display = 'none';
             let url = null;
-            if (jenisPerolehan.startsWith('Bina baru')) url = '/permohonanLesenVesel/vessel-form/binabaru';
-            else if (jenisPerolehan.startsWith('Terpakai')) url = '/permohonanLesenVesel/vessel-form/terpakai';
+            
+            // Use Laravel route helper instead of hardcoded URLs
+            if (jenisPerolehan.startsWith('Bina baru')) {
+                url = '{{ route("permohonanLesenVesel.vessel-form.binabaru") }}';
+            } else if (jenisPerolehan.startsWith('Terpakai')) {
+                url = '{{ route("permohonanLesenVesel.vessel-form.terpakai") }}';
+            }
+            
             if (url) {
                 url += `?jenis_perolehan=${encodeURIComponent(jenisPerolehan)}`;
                 fetch(url)

@@ -77,7 +77,7 @@
     <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
         <div class="form-check">
             <input class="form-check-input" type="radio" name="is_business_address_same"
-                id="is_business_address_same_true" value="1"
+                id="is_business_address_same_true" value="1" required
                 {{ isset($application->is_address_same) && $application->is_address_same == 1 ? 'checked' : '' }}>
             <label class="form-check-label" for="is_business_address_same_true">Ya</label>
         </div>

@@ -70,7 +70,24 @@
         </div>
     </div>
 </div>
-
+<div class="mb-3">
+    <label class="form-label ">Adakah alamat perniagaan sama dengan alamat berdaftar?</label><span
+        class="text-danger">*</span>
+    <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+        <div class="form-check">
+            <input class="form-check-input" type="radio" name="is_business_address_same"
+                id="is_business_address_same_true" value="1" required
+                {{ isset($application->is_address_same) && $application->is_address_same == 1 ? 'checked' : '' }}>
+            <label class="form-check-label" for="is_business_address_same_true">Ya</label>
+        </div>
+        <div class="form-check">
+            <input class="form-check-input" type="radio" name="is_business_address_same"
+                id="is_business_address_same_false" value="0"
+                {{ isset($application->is_address_same) && $application->is_address_same == 0 ? 'checked' : '' }}>
+            <label class="form-check-label" for="is_business_address_same_false">Tidak</label>
+        </div>
+    </div>
+</div> 
 <div class="mb-3">
     <label for="business_address" class="form-label">Alamat Perniagaan</label><span class="text-danger">*</span>
     <textarea id="business_address" name="business_address" class="form-control" rows="5" required>{{ $application->company_address ?? '' }}</textarea>
@@ -193,7 +210,99 @@
         </div>
     </div>
 </div>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const registeredAddress = document.getElementById("registered_address");
+        const registeredPostcode = document.getElementById("postcode");
+        const registeredDistrict = document.getElementById("district");
+        const registeredState = document.getElementById("city");
 
+        const businessAddress = document.getElementById("business_address");
+        const businessPostcode = document.getElementById("business_postcode");
+        const businessDistrict = document.getElementById("business_district");
+        const businessState = document.getElementById("business_city");
+
+        const radioYes = document.getElementById("is_business_address_same_true");
+        const radioNo = document.getElementById("is_business_address_same_false");
+
+        function syncBusiness() {
+            businessAddress.value = registeredAddress.value;
+            businessPostcode.value = registeredPostcode.value;
+            
+            // For dropdowns, we need to set the selected value
+            if (registeredDistrict.value) {
+                businessDistrict.value = registeredDistrict.value;
+            }
+            if (registeredState.value) {
+                businessState.value = registeredState.value;
+            }
+        }
+
+        function toggleBusinessFields(enable) {
+            if (enable) {
+                // Sync the values first
+                syncBusiness();
+                // Then make fields readonly/disabled but keep the synced values
+                businessAddress.readOnly = true;
+                businessPostcode.readOnly = true;
+
+                
+                // Add visual indication that fields are synced
+                businessAddress.style.backgroundColor = '#f8f9fa';
+                businessPostcode.style.backgroundColor = '#f8f9fa';
+                businessDistrict.style.backgroundColor = '#f8f9fa';
+                businessState.style.backgroundColor = '#f8f9fa';
+            } else {
+                // Clear the fields
+                businessAddress.value = "";
+                businessPostcode.value = "";
+                businessDistrict.value = "";
+                businessState.value = "";
+                
+                // Enable fields
+                businessAddress.readOnly = false;
+                businessPostcode.readOnly = false;
+                businessDistrict.disabled = false;
+                businessState.disabled = false;
+                
+                // Remove visual indication
+                businessAddress.style.backgroundColor = '';
+                businessPostcode.style.backgroundColor = '';
+                businessDistrict.style.backgroundColor = '';
+                businessState.style.backgroundColor = '';
+            }
+        }
+
+        radioYes.addEventListener("change", function() {
+            if (this.checked) {
+                toggleBusinessFields(true);
+            }
+        });
+
+        radioNo.addEventListener("change", function() {
+            if (this.checked) {
+                toggleBusinessFields(false);
+            }
+        });
+
+        // Listen for changes in registered address fields to sync business address
+        [registeredAddress, registeredPostcode, registeredDistrict, registeredState].forEach(el => {
+            el.addEventListener("input", () => {
+                if (radioYes.checked) syncBusiness();
+            });
+            el.addEventListener("change", () => {
+                if (radioYes.checked) syncBusiness();
+            });
+        });
+
+        // Initialize the state based on current radio selection
+        if (radioYes.checked) {
+            toggleBusinessFields(true);
+        } else if (radioNo.checked) {
+            toggleBusinessFields(false);
+        }
+    });
+</script>
 {{-- Sijil Pendaftaran Syarikat --}}
 <div class="tab-pane fade show active" id="individu" role="tabpanel" aria-labelledby="individu-tab">
     <h6 class="section-title"

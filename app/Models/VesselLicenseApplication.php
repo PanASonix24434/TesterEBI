@@ -21,7 +21,7 @@ class VesselLicenseApplication extends Model
         'vessel_company_name',
         'office_email',
         'current_address',
-    //    'is_address_same',
+        'is_address_same',
         'company_address',
         'postcode',
         'company_postcode',

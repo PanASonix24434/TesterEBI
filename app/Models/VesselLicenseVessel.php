@@ -56,6 +56,8 @@ class VesselLicenseVessel extends Model
         'vessel_base_district',
         'vessel_base_city',
         'fishing_area',
+        'vessel_state',
+        'vessel_country'
     ];
 
     public function application(): BelongsTo
