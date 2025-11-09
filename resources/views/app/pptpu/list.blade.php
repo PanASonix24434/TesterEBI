@@ -56,22 +56,22 @@
                                             <td>{{ \Carbon\Carbon::parse($item['created_at'])->format('d/m/Y') }}</td>
                                             @php
                                                 $semakanList = [
-                                                    1 => 'Semakan Fishery Assistant (Daerah)',
-                                                    2 => 'Semakan Ketua Daerah Perikanan',
-                                                    3 => 'Semakan Pejabat Perikanan Wilayah',
-                                                    4 => 'Semakan Fishery Assistant Negeri',
-                                                    5 => 'Semakan Ketua Cawangan Negeri',
+                                                    1 => 'Semakan Daerah',
+                                                    2 => 'Semakan Daerah',
+                                                    3 => 'Semakan Perikanan Wilayah',
+                                                    4 => 'Semakan Negeri',
+                                                    5 => 'Semakan Negeri',
                                                     6 => 'Semakan Pusat Perikanan Negeri / Jabatan Perikanan Laut Sarawak',
-                                                    8 => 'Semakan PEG. PL / PPPLD / PT (HQ)',
-                                                    9 => 'Semakan KC PL / PLD / PT (HQ)',
-                                                    14 => 'Semakan Pegawai Kanan Bahagian Sumber Perikanan Tangkapan ',
+                                                    8 => 'Semakan HQ',
+                                                    9 => 'Semakan HQ',
+                                                    14 => 'Semakan HQ',
                                                 ];
                                             @endphp
                                             <td>
                                                 @if($item['status_permohonan'] == 0)
                                                     <span class="btn bg-info col-md">Sila Lengkapkan</span>
                                                 @elseif($item['status_permohonan'] == 1)
-                                                    <span class="btn bg-success col-md">Dihantar <br> {{ $semakanList[$item['pegawai_semakan']] ?? '-' }}</span>
+                                                    <span class="btn bg-success col-md">{{ $semakanList[$item['pegawai_semakan']] ?? '-' }}</span>
                                                 @elseif($item['status_permohonan'] == 2)
                                                     <span class="btn bg-warning col-md">Tidak Lengkap <br> {{ $semakanList[$item['pegawai_semakan']] ?? '-' }}</span>
                                                 @elseif($item['status_permohonan'] == 3)

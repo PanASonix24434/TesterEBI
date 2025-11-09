@@ -374,7 +374,15 @@ class PptpuController extends Controller
                 ->get();  
         }
 
-       
+        $document = DB::table('application_support_document')
+            ->where('id_application', $applications->id)
+            ->where('type', 1) // 1 = pptpu
+            ->get();
+
+        $document_pegawai = DB::table('application_support_document')
+            ->where('id_application', $applications->id)
+            ->where('type', 2) // 2 = dokumen sokongan pegawai
+            ->get();
 
         $getVesselTools = CodeMaster::select('id', 'name')->where('is_active', 1)->where('type', 'peralatan')->get()->toArray();
 
@@ -476,7 +484,9 @@ class PptpuController extends Controller
             'approvalHistory' => $approvalHistory,
             'vesselSpec' => $vesselSpec,
             'role' => $role,
-            'rayuan' => $rayuan ?? null
+            'rayuan' => $rayuan ?? null,
+            'document' => $document ?? null,
+            'document_pegawai' => $document_pegawai ?? null
         ]);
     }
 
@@ -1502,8 +1512,15 @@ class PptpuController extends Controller
 
     function vesselTools($vessel_id)
     {
-        $vessel = Vessel::select('vessels.id','vessels.no_pendaftaran','vessels.peralatan_utama', 'code_masters.name as peralatan_utama_name')
+        $vessel = Vessel::select('vessels.id','vessels.no_pendaftaran','vessels.peralatan_utama', 'code_masters.name as peralatan_utama_name', 'pp_pt_01_applications.payload as peralatan_tambahan')
             ->leftJoin('code_masters', 'vessels.peralatan_utama', '=', 'code_masters.id')
+            ->leftjoin('pp_pt_01_applications', function($join) {
+                $join->on(
+                    DB::raw('vessels.id collate utf8mb4_unicode_ci'),
+                    '=',
+                    DB::raw('pp_pt_01_applications.vessel_id collate utf8mb4_unicode_ci')
+                );
+            })
             ->where('vessels.user_id', auth()->user()->id)
             ->where('vessels.id', $vessel_id)
             ->where('vessels.is_active', 1)
@@ -1517,7 +1534,8 @@ class PptpuController extends Controller
                     'no_pendaftaran' => $vessel->no_pendaftaran,
                     'peralatan_utama' => $vessel->peralatan_utama,
                     'peralatan_utama_name' => $vessel->peralatan_utama_name,
-                    'id' => $vessel->id
+                    'id' => $vessel->id,
+                    'peralatan_tambahan' => $vessel->peralatan_tambahan
                 ]
             ]);
         } else {
@@ -1619,6 +1637,8 @@ class PptpuController extends Controller
             'peralatan_ditukar'  => 'required|string|max:255',
             'jenis_peralatan'    => 'required|string|max:255',
             'alasan_tukar'       => 'required|string|max:1000',
+            'dokumen_sokongan'     => 'required|array|min:1',
+            'dokumen_sokongan.*'   => 'file|mimes:pdf|max:10240',
             'perakuan_permohonan'=> 'required|integer|digits:1',
             'perakuan_bersyarat' => 'sometimes|integer|digits:1',
             'status_permohonan'  => 'required|integer|min:0|max:10',
@@ -1641,12 +1661,11 @@ class PptpuController extends Controller
             ], 400);
         }
 
-        $tradisi = ['BUBU','RAWAI','PUKAT HANYUT'];
-        $moden = ['PUKAT TUNDA','PUKAT JERUT'];
+        $fileName = null;
 
         if($validated['jenis_peralatan'] == 'Tradisi'){
             $validated['jenis_peralatan'] = 1;
-        } else if($validated['jenis_peralatan'] == 'Moden'){
+        } else if($validated['jenis_peralatan'] == 'Komersil'){
             $validated['jenis_peralatan'] = 2;
         } else {
             $validated['jenis_peralatan'] = null;
@@ -1657,7 +1676,32 @@ class PptpuController extends Controller
             $validated['status_permohonan'] = 1; // status permohonan = 1 dihantar ke FA_D
         }
 
+        $validated['dokumen_sokongan'] = $fileName;
+
+        if(isset($request['type_upload']) && $request['type_upload'] == 1) {
+            $type_upload = 2;
+        }
+        else {
+            $type_upload = 1;
+        }
+
         $pptpu = Pptpu::create($validated);
+
+        if ($request->hasFile('dokumen_sokongan')) {
+            foreach ($request->file('dokumen_sokongan') as $file) {
+                if ($file && $file->isValid()) {
+                    $fileName = time() . '_' . str_replace(' ', '_', $file->getClientOriginalName());
+                    $file->move(public_path('dokumen_sokongan'), $fileName);
+
+                    DB::table('application_support_document')->insert([
+                        'id_application' => $pptpu->id,
+                        'filename' => $fileName,
+                        'type' => $type_upload,
+                    ]);
+
+                }
+            }
+        }
 
         //log 
         ApplicationChangeVesselToolApprovalLog::create([
@@ -1684,6 +1728,44 @@ class PptpuController extends Controller
         }
 
         
+    }
+
+    public function saveDokumen(Request $request)
+    {
+        $rules = [
+            'id_application' => 'required|exists:application_change_vessel_tool,id',
+            'dokumen_sokongan_pegawai' => 'required|array|min:1',
+            'dokumen_sokongan_pegawai.*' => 'file|mimes:pdf|max:10240',
+        ];
+
+        $validated = $request->validate($rules);
+
+        $fileName = null;
+
+        if(isset($request['type_upload']) && $request['type_upload'] == 1) {
+            $type = 2;
+        }
+        else {
+            $type = 1;
+        }
+
+        if ($request->hasFile('dokumen_sokongan_pegawai')) {
+            foreach ($request->file('dokumen_sokongan_pegawai') as $file) {
+                if ($file && $file->isValid()) {
+                    $fileName = time() . '_' . str_replace(' ', '_', $file->getClientOriginalName());
+                    $file->move(public_path('dokumen_sokongan_pegawai'), $fileName);
+                    DB::table('application_support_document')->insert([
+                        'id_application' => $validated['id_application'],
+                        'filename' => $fileName,
+                        'type' => $type,
+                    ]);
+                }
+            }
+        } 
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Dokumen sokongan telah berjaya dimuat naik.',
+        ]);
     }
 
     function suratKeputusan($id)
@@ -1994,72 +2076,6 @@ class PptpuController extends Controller
         // Generate QR into memory, not file
         $data = 'https://yourdomain.com';
         $logoPath = public_path('images/dof_logo.png'); // make sure this file exists
-
-        // 1️⃣ Generate QR code
-        // $tempFile = tempnam(sys_get_temp_dir(), 'qrcode_') . '.png';
-        // $matrixPointSize = 12;
-        // \QRcode::png($data, $tempFile, QR_ECLEVEL_H, $matrixPointSize);
-
-        // // 2️⃣ Load QR & logo
-        // $qrImage   = imagecreatefrompng($tempFile);
-        // $logoImage = imagecreatefrompng($logoPath);
-
-        // // Ensure both images preserve transparency
-        // imagealphablending($qrImage, true);
-        // imagesavealpha($qrImage, true);
-        // imagealphablending($logoImage, true);
-        // imagesavealpha($logoImage, true);
-
-        // $qrWidth  = imagesx($qrImage);
-        // $qrHeight = imagesy($qrImage);
-        // $logoWidth  = imagesx($logoImage);
-        // $logoHeight = imagesy($logoImage);
-
-        // // 3️⃣ Calculate logo size (about 25–35% of QR)
-        // $logoTargetWidth  = $qrWidth * 0.35;
-        // $logoTargetHeight = ($logoHeight / $logoWidth) * $logoTargetWidth;
-        // $logoX = ($qrWidth - $logoTargetWidth) / 2;
-        // $logoY = ($qrHeight - $logoTargetHeight) / 2;
-
-        // // 4️⃣ Create sharp, transparent logo
-        // $sharpLogo = imagecreatetruecolor($logoTargetWidth, $logoTargetHeight);
-        // imagealphablending($sharpLogo, false);
-        // imagesavealpha($sharpLogo, true);
-
-        // // Fill transparent background
-        // $transparent = imagecolorallocatealpha($sharpLogo, 0, 0, 0, 0);
-        // imagefill($sharpLogo, 0, 0, $transparent);
-
-        // // Resize logo preserving alpha
-        // imagecopyresampled(
-        //     $sharpLogo, $logoImage,
-        //     0, 0, 0, 0,
-        //     $logoTargetWidth, $logoTargetHeight,
-        //     $logoWidth, $logoHeight
-        // );
-
-        // // 5️⃣ Merge transparent logo directly (no white background)
-        // imagecopy(
-        //     $qrImage,
-        //     $sharpLogo,
-        //     $logoX,
-        //     $logoY,
-        //     0, 0,
-        //     $logoTargetWidth,
-        //     $logoTargetHeight
-        // );
-
-        // // 6️⃣ Output to base64
-        // ob_start();
-        // imagesavealpha($qrImage, true);
-        // imagepng($qrImage);
-        // $finalQr = base64_encode(ob_get_clean());
-
-        // // Cleanup
-        // imagedestroy($qrImage);
-        // imagedestroy($logoImage);
-        // imagedestroy($sharpLogo);
-        // unlink($tempFile);
 
         // === CONFIG ===
         $data = "https://example.com";

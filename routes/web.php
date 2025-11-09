@@ -3605,6 +3605,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         Route::get('/senarai_semak_permohonan', 'fadList')->name('fad_list');
         Route::get('/serahan_ssd_lama', 'ssdLama')->name('ssd_lama');
         Route::post('/semakan/submit', 'review_submit')->name('reviewSubmit');
+        Route::post('/document', 'saveDokumen')->name('saveDokumen');
         Route::get('/semakan/{id}/{user_id}', 'pptpu_review')->name('review');
         Route::get('/semakan_atf/{id}/{user_id}', 'atf_review')->name('atf_review');
         Route::get('/semakan_serahan_ssd_lama/{id}/{user_id}', 'ssd_review')->name('ssdReview');

@@ -141,15 +141,7 @@
                                                             <a class="nav-link" id="dokumen-tab" data-bs-toggle="tab" href="#dokumen" role="tab"
                                                                 aria-controls="dokumen" aria-selected="false">Dokumen</a>
                                                         </li>
-
-                                                        <li class="nav-item">
-                                                            <a class="nav-link" id="ukuran_vessel_tab" data-bs-toggle="tab" href="#ukuran_vessel" role="tab"
-                                                            aria-controls="ukuran_vessel" aria-selected="false">Ukuran Vesel</a>
-                                                        </li>
-                                                        <li class="nav-item">
-                                                            <a class="nav-link" id="enjin_tab" data-bs-toggle="tab" href="#enjin" role="tab"
-                                                            aria-controls="enjin" aria-selected="false">Maklumat Enjin</a>
-                                                        </li>
+                                                        
                                                         <li class="nav-item">
                                                             <a class="nav-link" id="status_tab" data-bs-toggle="tab" href="#status" role="tab"
                                                             aria-controls="status" aria-selected="false">Status Permohonan</a>
@@ -221,7 +213,155 @@
                                                                         </table>
                                                                     </div>
                                                                 </div>
-                                                            </div>    
+                                                            </div>   
+                                                            
+                                                            <div class="row">
+                                                                    <div class="col-12 mb-2 mt-4">
+                                                                        <label class="form-label text-primary">Ukuran Vesel</label>
+                                                                        <hr class="mt-0 text-primary" style="border-top: 2px solid;">
+
+                                                                        <div class="border rounded p-1">
+                                                                            <table class="table table-borderless">
+                                                                                <thead class="table-primary">
+                                                                                    <tr>
+                                                                                        <th>Saiz</th>
+                                                                                        <th>Semasa Diperiksa</th>
+                                                                                    </tr>
+                                                                                </thead>
+                                                                                <tbody>
+                                                                                    <tr>
+                                                                                        <td>Panjang (m)</td>
+                                                                                        <td>
+                                                                                            <input type="text" name="panjang" id="panjang" class="form-control" value="{{ optional($vesselSpec)->length_udv ?? '' }}" readonly>
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                    <tr>
+                                                                                        <td>Lebar (m)</td>
+                                                                                        <td>
+                                                                                            <input type="text" name="lebar" id="lebar" class="form-control" value="{{ optional($vesselSpec)->width_udv ?? '' }}" readonly>
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                    <tr>
+                                                                                        <td>Dalam (m)</td>
+                                                                                        <td>
+                                                                                            <input type="text" name="dalam" id="dalam" class="form-control" value="{{ optional($vesselSpec)->depth_udv ?? '' }}" readonly>
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                    <tr>
+                                                                                        <td>Muatan (GRT)</td>
+                                                                                        <td>
+                                                                                            <input type="text" name="muatan" id="muatan" class="form-control" value="{{ optional($vesselSpec)->grt_total ?? '' }}" readonly>
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                </tbody>
+                                                                            </table>
+                                                                        </div> 
+                                                                        
+                                                                        <br>
+
+                                                                        <div class="col-12 mb-2">
+                                                                            <label class="form-label text-primary">Ukuran Geometri Vesel (UGV)</label>
+                                                                            <hr class="mt-0 text-primary" style="border-top: 2px solid;">
+                                                                        </div>
+
+                                                                        <div class="border rounded p-1">
+                                                                            <table class="table table-borderless">
+                                                                                <thead class="table-primary">
+                                                                                    <tr>
+                                                                                        <th>Saiz</th>
+                                                                                        <th>Semasa Diperiksa</th>
+                                                                                    </tr>
+                                                                                </thead>
+                                                                                <tbody>
+                                                                                    <tr>
+                                                                                        <td>A</td>
+                                                                                        <td>
+                                                                                            <input type="text" name="a" id="a" class="form-control" value="{{ $vesselSpec->ugv_a ?? '' }}" readonly>
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                    <tr>
+                                                                                        <td>B</td>
+                                                                                        <td>
+                                                                                            <input type="text" name="b" id="b" class="form-control" value="{{ $vesselSpec->ugv_b ?? '' }}" readonly>
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                    <tr>
+                                                                                        <td>C</td>
+                                                                                        <td>
+                                                                                            <input type="text" name="c" id="c" class="form-control" value="{{ $vesselSpec->ugv_c ?? '' }}" readonly>
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                    <tr>
+                                                                                        <td>D</td>
+                                                                                        <td>
+                                                                                            <input type="text" name="d" id="d" class="form-control" value="{{ $vesselSpec->ugv_d ?? '' }}" readonly>
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                    <tr>
+                                                                                        <td>E</td>
+                                                                                        <td>
+                                                                                            <input type="text" name="e" id="e" class="form-control" value="{{ $vesselSpec->ugv_e ?? '' }}" readonly>
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                    <tr>
+                                                                                        <td>F</td>
+                                                                                        <td>
+                                                                                            <input type="text" name="f" id="f" class="form-control" value="{{ $vesselSpec->ugv_f ?? '' }}" readonly>
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                </tbody>
+                                                                            </table>
+                                                                        </div>  
+                                                                        
+                                                                        <div class="col-12 mb-2 mt-4">
+                                                                            <label class="form-label text-primary">Maklumat Enjin</label>
+                                                                            <hr class="mt-0 text-primary" style="border-top: 2px solid;">
+                                                                        </div>
+
+                                                                        <div class="rounded border p-1">
+                                                                            <table class="table table-borderless">
+                                                                                <thead class="table-primary">
+                                                                                    <tr>
+                                                                                        <th>Spesifikasi</th>
+                                                                                        <th>Semasa Diperiksa</th>
+                                                                                    </tr>
+                                                                                </thead>
+                                                                                <tbody>
+                                                                                        <tr>
+                                                                                            <td>Jenama</td>
+                                                                                            <td>
+                                                                                                <input type="text" name="jenama" id="jenama" class="form-control" value="{{ $vesselSpec->brand ?? '' }}" readonly>
+                                                                                            </td>
+                                                                                        </tr>
+                                                                                        <tr>
+                                                                                            <td>Model</td>
+                                                                                            <td>
+                                                                                                <input type="text" name="model" id="model" class="form-control" value="{{ $vesselSpec->model ?? '' }}" readonly>
+                                                                                            </td>
+                                                                                        </tr>
+                                                                                        <tr>
+                                                                                            <td>Turbo</td>
+                                                                                            <td>
+                                                                                                <input type="text" name="turbo" id="turbo" class="form-control" value="{{ isset($vesselSpec->turbo) ? ($vesselSpec->turbo ? 'Ya' : 'Tidak') : '' }}" readonly>
+                                                                                            </td>
+                                                                                        </tr>
+                                                                                        <tr>
+                                                                                            <td>Kuasa Kuda (hp)</td>
+                                                                                            <td>
+                                                                                                <input type="text" name="kuasa_kuda" id="kuasa_kuda" class="form-control" value="{{ $vesselSpec->power_hp ?? '' }}" readonly>
+                                                                                            </td>
+                                                                                        </tr>
+                                                                                        <tr>
+                                                                                            <td>No. Enjin</td>
+                                                                                            <td>
+                                                                                                <input type="text" name="no_enjin" id="no_enjin" class="form-control" value="{{ $vesselSpec->engine_number ?? '' }}" readonly>
+                                                                                            </td>
+                                                                                        </tr>
+                                                                                </tbody>
+                                                                            </table>
+                                                                        </div>
+                                                                    </div>    
+                                                                </div>
                                                         </div>
 
                                                         <div class="tab-pane fade" id="permohonan" role="tabpanel" aria-labelledby="permohonan-tab">
@@ -333,160 +473,11 @@
                                                         </div>
 
                                                         <div class="tab-pane fade" id="dokumen" role="tabpanel" aria-labelledby="dokumen-tab">
-                                                            @include('app.partial.tab.dokumen.skrin_1', [])
-                                                        </div>
-
-                                                        <div class="tab-pane fade" id="ukuran_vessel" role="tabpanel" aria-labelledby="ukuran_vessel_tab">
                                                             <div class="row">
-                                                                <div class="row">
-                                                                    <div class="col-12 mb-2">
-                                                                        <label class="form-label text-primary">Ukuran Vesel</label>
-                                                                        <hr class="mt-0 text-primary" style="border-top: 2px solid;">
-
-                                                                        <div class="border rounded p-1">
-                                                                            <table class="table table-borderless">
-                                                                                <thead class="table-primary">
-                                                                                    <tr>
-                                                                                        <th>Saiz</th>
-                                                                                        <th>Semasa Diperiksa</th>
-                                                                                    </tr>
-                                                                                </thead>
-                                                                                <tbody>
-                                                                                    <tr>
-                                                                                        <td>Panjang (m)</td>
-                                                                                        <td>
-                                                                                            <input type="text" name="panjang" id="panjang" class="form-control" value="{{ optional($vesselSpec)->length_udv ?? '' }}" readonly>
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <td>Lebar (m)</td>
-                                                                                        <td>
-                                                                                            <input type="text" name="lebar" id="lebar" class="form-control" value="{{ optional($vesselSpec)->width_udv ?? '' }}" readonly>
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <td>Dalam (m)</td>
-                                                                                        <td>
-                                                                                            <input type="text" name="dalam" id="dalam" class="form-control" value="{{ optional($vesselSpec)->depth_udv ?? '' }}" readonly>
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <td>Muatan (GRT)</td>
-                                                                                        <td>
-                                                                                            <input type="text" name="muatan" id="muatan" class="form-control" value="{{ optional($vesselSpec)->grt_total ?? '' }}" readonly>
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                </tbody>
-                                                                            </table>
-                                                                        </div> 
-                                                                        
-                                                                        <br>
-
-                                                                        <div class="col-12 mb-2">
-                                                                            <label class="form-label text-primary">Ukuran Geometri Vesel (UGV)</label>
-                                                                            <hr class="mt-0 text-primary" style="border-top: 2px solid;">
-                                                                        </div>
-
-                                                                        <div class="border rounded p-1">
-                                                                            <table class="table table-borderless">
-                                                                                <thead class="table-primary">
-                                                                                    <tr>
-                                                                                        <th>Saiz</th>
-                                                                                        <th>Semasa Diperiksa</th>
-                                                                                    </tr>
-                                                                                </thead>
-                                                                                <tbody>
-                                                                                    <tr>
-                                                                                        <td>A</td>
-                                                                                        <td>
-                                                                                            <input type="text" name="a" id="a" class="form-control" value="{{ $vesselSpec->ugv_a ?? '' }}" readonly>
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <td>B</td>
-                                                                                        <td>
-                                                                                            <input type="text" name="b" id="b" class="form-control" value="{{ $vesselSpec->ugv_b ?? '' }}" readonly>
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <td>C</td>
-                                                                                        <td>
-                                                                                            <input type="text" name="c" id="c" class="form-control" value="{{ $vesselSpec->ugv_c ?? '' }}" readonly>
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <td>D</td>
-                                                                                        <td>
-                                                                                            <input type="text" name="d" id="d" class="form-control" value="{{ $vesselSpec->ugv_d ?? '' }}" readonly>
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <td>E</td>
-                                                                                        <td>
-                                                                                            <input type="text" name="e" id="e" class="form-control" value="{{ $vesselSpec->ugv_e ?? '' }}" readonly>
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <td>F</td>
-                                                                                        <td>
-                                                                                            <input type="text" name="f" id="f" class="form-control" value="{{ $vesselSpec->ugv_f ?? '' }}" readonly>
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                </tbody>
-                                                                            </table>
-                                                                        </div>    
-                                                                    </div>    
+                                                                <div class="col-12">
+                                                                    @include('app.pptpu.partial.dokumen', ['document' => $document, 'applications' => $applications])
                                                                 </div>
-                                                            </div>    
-                                                        </div>
-
-                                                        <div class="tab-pane fade" id="enjin" role="tabpanel" aria-labelledby="enjin-tab">
-                                                            <div class="col-12 mb-2">
-                                                                <label class="form-label text-primary">Maklumat Enjin</label>
-                                                                <hr class="mt-0 text-primary" style="border-top: 2px solid;">
-                                                                <div class="rounded border p-1">
-                                                                    <table class="table table-borderless">
-                                                                        <thead class="table-primary">
-                                                                            <tr>
-                                                                                <th>Spesifikasi</th>
-                                                                                <th>Semasa Diperiksa</th>
-                                                                            </tr>
-                                                                        </thead>
-                                                                        <tbody>
-                                                                                <tr>
-                                                                                    <td>Jenama</td>
-                                                                                    <td>
-                                                                                        <input type="text" name="jenama" id="jenama" class="form-control" value="{{ $vesselSpec->brand ?? '' }}" readonly>
-                                                                                    </td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td>Model</td>
-                                                                                    <td>
-                                                                                        <input type="text" name="model" id="model" class="form-control" value="{{ $vesselSpec->model ?? '' }}" readonly>
-                                                                                    </td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td>Turbo</td>
-                                                                                    <td>
-                                                                                        <input type="text" name="turbo" id="turbo" class="form-control" value="{{ isset($vesselSpec->turbo) ? ($vesselSpec->turbo ? 'Ya' : 'Tidak') : '' }}" readonly>
-                                                                                    </td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td>Kuasa Kuda (hp)</td>
-                                                                                    <td>
-                                                                                        <input type="text" name="kuasa_kuda" id="kuasa_kuda" class="form-control" value="{{ $vesselSpec->power_hp ?? '' }}" readonly>
-                                                                                    </td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td>No. Enjin</td>
-                                                                                    <td>
-                                                                                        <input type="text" name="no_enjin" id="no_enjin" class="form-control" value="{{ $vesselSpec->engine_number ?? '' }}" readonly>
-                                                                                    </td>
-                                                                                </tr>
-                                                                        </tbody>
-                                                                    </table>
-                                                                </div>    
-                                                            </div>    
+                                                            </div>
                                                         </div>
 
                                                         <div class="tab-pane fade" id="status" role="tabpanel" aria-labelledby="status_tab">
@@ -510,7 +501,7 @@
                                                                         $semakanList = [
                                                                             0  => $rayuanLabel,
                                                                             1  => 'Semakan Fishery Assistant (Daerah)',
-                                                                            2  => 'Semakan Ketua Daerah Perikanan',
+                                                                            2  => 'Sokongan Ketua Daerah Perikanan',
                                                                             3  => 'Semakan Pejabat Perikanan Wilayah',
                                                                             4  => 'Semakan Fishery Assistant Negeri',
                                                                             5  => 'Semakan Ketua Cawangan Negeri',
@@ -792,10 +783,6 @@
                                                                                             <label class="form-check-label" for="semakan_1">Tidak Diluluskan</label>
                                                                                         </div>
                                                                                         <div class="form-check">
-                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="1" required>
-                                                                                            <label class="form-check-label" for="semakan_2">Lengkap</label>
-                                                                                        </div>
-                                                                                        <div class="form-check">
                                                                                             <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="2" required>
                                                                                             <label class="form-check-label" for="semakan_2">Tidak Lengkap</label>
                                                                                         </div>
@@ -842,10 +829,6 @@
                                                                                         <div class="form-check">
                                                                                             <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="6" required>
                                                                                             <label class="form-check-label" for="semakan_1">Tidak Diluluskan</label>
-                                                                                        </div>
-                                                                                        <div class="form-check">
-                                                                                            <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="1" required>
-                                                                                            <label class="form-check-label" for="semakan_2">Lengkap</label>
                                                                                         </div>
                                                                                         <div class="form-check">
                                                                                             <input class="form-check-input" type="radio" name="status_semakan_pegawai" id="status_semakan_pegawai" value="2" required>
@@ -1158,6 +1141,21 @@
 
 <script type="text/javascript">  
 
+$(document).ready(function() {
+        // Add new dokumen input
+        $(document).on('click', '.btn-add-dokumen', function() {
+            let newItem = $('.dokumen-item:first').clone(); // clone the first one
+            newItem.find('input').val(''); // clear file input
+            newItem.find('.btn-remove-dokumen').show(); // show remove button
+            $('#dokumen-container').append(newItem); // add to container
+        });
+
+        // Remove dokumen input
+        $(document).on('click', '.btn-remove-dokumen', function() {
+            $(this).closest('.dokumen-item').remove();
+        });
+    });
+
 document.addEventListener('DOMContentLoaded', function() {
     // ====== Controller messages ======
     const msgSuccess = @json(Session::get('success'));
@@ -1420,6 +1418,93 @@ $("#saveBtn").on('click', function() {
     });
 });
 
+$("#saveDokumenBtn").on('click', function() {
+    let dokumen_tambahan_pegawai = [];
+    let valid = true;
+
+    // Reset validation state before checking
+    $('input[name="dokumen_sokongan_pegawai[]"]').removeClass('is-invalid');
+
+    $('input[name="dokumen_sokongan_pegawai[]"]').each(function(index) {
+        const file = this.files[0];
+        const input = $(this);
+
+        // 1️⃣ Check if file is selected
+        if (!file) {
+            valid = false;
+            input.addClass('is-invalid');
+            showAlert('error', `Sila muat naik dokumen pada baris ke-${index + 1}.`, 'Ralat');
+            return false; // Stop further validation
+        }
+
+        // 2️⃣ Check file type
+        if (file.type !== 'application/pdf') {
+            valid = false;
+            input.addClass('is-invalid');
+            showAlert('error', `Fail "${file.name}" mesti dalam format PDF.`, 'Ralat');
+            return false;
+        }
+
+        // 3️⃣ Check file size (max 10MB)
+        if (file.size > 10 * 1024 * 1024) {
+            valid = false;
+            input.addClass('is-invalid');
+            showAlert('error', `Fail "${file.name}" melebihi had 10MB.`, 'Ralat');
+            return false;
+        }
+
+        // 4️⃣ If valid, push into array
+        dokumen_tambahan_pegawai.push(file);
+    });
+
+    // 5️⃣ Ensure at least one file uploaded
+    if (dokumen_tambahan_pegawai.length === 0) {
+        valid = false;
+        showAlert('error', 'Sila muat naik sekurang-kurangnya satu dokumen sokongan.', 'Ralat');
+        return false;
+    }
+
+    // 6️⃣ Final check before submit
+    if (valid) {
+        console.log("✅ Semua fail sah:", dokumen_tambahan_pegawai);
+        // proceed with form submit / AJAX here
+    } else {
+        console.warn("❌ Terdapat ralat pada input fail");
+        showAlert('error', 'Sila muat naik sekurang-kurangnya satu dokumen sokongan.', 'Ralat');
+        return false;
+    }
+
+    var formData = new FormData($("#form_pptpu")[0]);
+        
+    // Append each file individually
+    dokumen_tambahan_pegawai.forEach(function(file, index) {
+        formData.append('dokumen_sokongan_pegawai[]', file);
+    });
+
+    formData.append('id_application', $('input[name="id_application"]').val());
+
+    $.ajax({
+        url: "{{ route('pptpu.saveDokumen') }}",
+        type: "POST",
+        data: formData,
+        processData: false,
+        contentType: false,
+        headers: {                     
+            "X-CSRF-TOKEN": $('input[name="_token"]').val(),                     
+            "Accept": "application/json"                 
+        },                 
+        success: function(response) {                     
+            showAlert("success", "Dokumen Berjaya Disimpan!", "Berjaya");
+            console.log(response);  
+            window.location.reload();
+        },                 
+        error: function(response) {  
+            showAlert("error", response.responseJSON.message, "Ralat");        
+            console.log(response);  
+        }             
+    });
+});
+
 function showAlert(type, message, title = "", callback = null) {             
     let options = {                 
         icon: type, // "success", "error", "warning", "info", "question"                 
@@ -1438,6 +1523,8 @@ function showAlert(type, message, title = "", callback = null) {
             callback();                  
         }             
     });         
-}      
+}
+
+
 </script>              
 @endpush

@@ -22,7 +22,7 @@
                                     <small class="text-muted">Sila isi semua ruangan bertanda <span class="text-danger">*</span>.</small>
                                     <hr class="mb-4">
                                     <!-- Tab content -->
-                                        <form id="form_pptpu">
+                                        <form id="form_pptpu" enctype="multipart/form-data">
                                         
                                             <input type="hidden" name="user_id" value="{{ Auth::user()->id }}">
                                             @csrf
@@ -32,7 +32,7 @@
                                                     <select id="no_pendaftaran_vesel" name="no_pendaftaran_vesel" class="form-select" onchange="getVesselTools(this.value)" required>
                                                         <option value="">-- Sila Pilih Vesel --</option>
                                                         @foreach ($vessels as $vessel)
-                                                            <option value="{{ $vessel['id'] }}">{{ $vessel['no_pendaftaran'] }} - {{ $vessel['peralatan_utama_name'] }}</option>
+                                                            <option value="{{ $vessel['id'] }}">{{ $vessel['no_pendaftaran'] }}</option>
                                                         @endforeach
                                                         <!-- Tambah pilihan vessel lain di sini -->
                                                     </select>
@@ -40,8 +40,26 @@
                                                     <input type="hidden" id="no_pendaftaran" name="no_pendaftaran" size="50">
                                                     <input type="hidden" id="vessel_id" name="vessel_id" size="50">
                                                 </div>
+                                            </div>
+
+                                            <div class="row" id="peralatan_utama_vesel" style="display: none;">
+                                                <div class="col-4 mb-2">
+                                                    <label for="peralatan_utama" class="form-label">Peralatan Utama Vesel</label>
+                                                    <input id="peralatan_utama" name="peralatan_utama" class="form-control bg-grey" readonly>
+                                                </div>
+                                                <div class="col-4 mb-2">
+                                                    <label for="jenis_peralatan_tambahan" class="form-label">Peralatan Tambahan Vesel</label>
+                                                    <input id="jenis_peralatan_tambahan" name="jenis_peralatan_tambahan" class="form-control bg-grey" readonly>
+                                                </div>
+                                                <div class="col-4 mb-2">
+                                                    <label for="jenis_peralatan" class="form-label">Jenis Peralatan Penangkapan Ikan</label>
+                                                    <input id="jenis_peralatan" name="jenis_peralatan" class="form-control bg-grey" readonly>
+                                                </div>
+                                            </div>
+
+                                            <div class="row">
                                                 <div class="col-6 mb-2">
-                                                    <label for="peralatan_ditukar" class="form-label">2. Peralatan</label> <span class="text-danger">*</span>
+                                                    <label for="peralatan_ditukar" class="form-label">2. Jenis Peralatan baru dimohon</label> <span class="text-danger">*</span>
                                                     <select id="peralatan_ditukar" name="peralatan_ditukar" class="form-select" required>
                                                         <option value="">-- Sila Pilih Peralatan --</option>
                                                         @foreach ($tools as $tool)
@@ -51,12 +69,22 @@
                                                     </select>
                                                 </div>
                                             </div>
+
                                             <div class="row">
                                                 <div class="col-6 mb-2">
-                                                    <label for="jenis_peralatan" class="form-label">Jenis Peralatan Penangkapan Ikan (Sila pilih vesel)</label> <span class="text-danger">*</span>
-                                                    <input id="jenis_peralatan" name="jenis_peralatan" class="form-control bg-grey" readonly required>
+                                                    <label for="dokumen_sokongan" class="form-label">3. Dokumen Sokongan</label> <span class="text-danger">*</span>
+                                                    <div id="dokumen-container">
+                                                        <div class="dokumen-item mb-2">
+                                                            <div class="input-group">
+                                                                <input type="file" name="dokumen_sokongan[]" class="form-control dokumen-input" accept="application/pdf" onchange="validateFile(this)" required>
+                                                                <button type="button" class="btn btn-success btn-add-dokumen"><i class="fa fa-plus"></i></button>
+                                                                <button type="button" class="btn btn-danger btn-remove-dokumen" style="display:none;"><i class="fa fa-minus"></i></button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
+
                                             <div class="row">
                                                 <div class="col-12 mb-4">
                                                     <label for="alasan_tukar" class="form-label">Alasan Penukaran Peralatan Utama</label> <span class="text-danger">*</span>
@@ -154,8 +182,22 @@
 @push('scripts')         
 <script src="{{ asset('plugins/sweetalert2/sweetalert2.min.js') }}"></script>      
 
-<script type="text/javascript">         
-      
+<script type="text/javascript">
+
+    $(document).ready(function() {
+        // Add new dokumen input
+        $(document).on('click', '.btn-add-dokumen', function() {
+            let newItem = $('.dokumen-item:first').clone(); // clone the first one
+            newItem.find('input').val(''); // clear file input
+            newItem.find('.btn-remove-dokumen').show(); // show remove button
+            $('#dokumen-container').append(newItem); // add to container
+        });
+
+        // Remove dokumen input
+        $(document).on('click', '.btn-remove-dokumen', function() {
+            $(this).closest('.dokumen-item').remove();
+        });
+    });
 
     function nextTab(tabId,actionType = 'save') {              
         Swal.fire({                 
@@ -194,7 +236,16 @@
                 let noPendaftaran = response.data.no_pendaftaran;
                 let peralatanUtamaName = response.data.peralatan_utama_name;
                 let vesselId = response.data.id;
+                let peralatanTambahan = JSON.parse(response.data.peralatan_tambahan);
 
+                if(peralatanTambahan && peralatanTambahan.equipment_type_label.length > 0){
+                    $('#jenis_peralatan_tambahan').val(peralatanTambahan.equipment_type_label);
+                } else {
+                    $('#jenis_peralatan_tambahan').val('Tiada');
+                }
+
+                $('#peralatan_utama_vesel').show();
+                $('#peralatan_utama').attr('value', peralatanUtamaName);
                 $('#peralatan_asal').attr('value', idPeralatan);
                 $('#no_pendaftaran').attr('value', noPendaftaran);
                 $('#vessel_id').attr('value', vesselId);
@@ -228,12 +279,6 @@
                         return $(this).text() === peralatanUtamaName || moden.includes($(this).text());
                     }).remove();
                 } 
-                
-                // else if (jenis_peralatan == 'Moden') {
-                //     $('#peralatan_ditukar').find('option').filter(function() {
-                //         return $(this).text() === peralatanUtamaName || tradisi.includes($(this).text());
-                //     }).remove();
-                // } // No need for else, already restored above
             },
             error: function() {
                 // showAlert('error', 'Gagal mendapatkan peralatan untuk vessel ini. Sila cuba lagi.', 'Ralat');
@@ -254,8 +299,60 @@
         let alasan_tukar = $('#alasan_tukar').val();
         let perakuan_permohonan = $('input[name="perakuan_permohonan"]:checked').val();
         let perakuan_bersyarat = $('input[name="perakuan_bersyarat"]:checked').val();
+        let dokumen_tambahan = [];
+        let valid = true;
 
-         // Validate sebelum hantar
+        // Reset validation state before checking
+        $('input[name="dokumen_sokongan[]"]').removeClass('is-invalid');
+
+        $('input[name="dokumen_sokongan[]"]').each(function(index) {
+            const file = this.files[0];
+            const input = $(this);
+
+            // 1️⃣ Check if file is selected
+            if (!file) {
+                valid = false;
+                input.addClass('is-invalid');
+                showAlert('error', `Sila muat naik dokumen pada baris ke-${index + 1}.`, 'Ralat');
+                return false; // Stop further validation
+            }
+
+            // 2️⃣ Check file type
+            if (file.type !== 'application/pdf') {
+                valid = false;
+                input.addClass('is-invalid');
+                showAlert('error', `Fail "${file.name}" mesti dalam format PDF.`, 'Ralat');
+                return false;
+            }
+
+            // 3️⃣ Check file size (max 10MB)
+            if (file.size > 10 * 1024 * 1024) {
+                valid = false;
+                input.addClass('is-invalid');
+                showAlert('error', `Fail "${file.name}" melebihi had 10MB.`, 'Ralat');
+                return false;
+            }
+
+            // 4️⃣ If valid, push into array
+            dokumen_tambahan.push(file);
+        });
+
+        // 5️⃣ Ensure at least one file uploaded
+        if (dokumen_tambahan.length === 0) {
+            valid = false;
+            showAlert('error', 'Sila muat naik sekurang-kurangnya satu dokumen sokongan.', 'Ralat');
+            return false;
+        }
+
+        // 6️⃣ Final check before submit
+        if (valid) {
+            console.log("✅ Semua fail sah:", dokumen_tambahan);
+            // proceed with form submit / AJAX here
+        } else {
+            console.warn("❌ Terdapat ralat pada input fail");
+            showAlert('error', 'Sila muat naik sekurang-kurangnya satu dokumen sokongan.', 'Ralat');
+            return false;
+        }
 
         if(!idVessel){
             showAlert('error', 'Sila pilih vessel terlebih dahulu.', 'Ralat');
@@ -273,17 +370,24 @@
             showAlert('error', 'Sila nyatakan sahkan perakuan sebelum meneruskan permohonan ini.', 'Ralat');
             return;
         }
-        if(!perakuan_bersyarat && $('#jenis_peralatan').val() == 'Moden'){
+        if(!perakuan_bersyarat && $('#jenis_peralatan').val() == 'Komersil'){
             showAlert('error', 'Sila nyatakan persetujuan atau tidak untuk permohonan bersyarat.', 'Ralat');
             return;
         }
 
-        var formData = $("#form_pptpu").serialize();
+        var formData = new FormData($("#form_pptpu")[0]);
+        
+        // Append each file individually
+        dokumen_tambahan.forEach(function(file, index) {
+            formData.append('dokumen_sokongan[]', file);
+        });
 
         $.ajax({
             url: "{{ route('pptpu.saveform') }}",
             type: "POST",
-            data: formData, 
+            data: formData,
+            processData: false,
+            contentType: false,
             headers: {                     
                 "X-CSRF-TOKEN": $('input[name="_token"]').val(),                     
                 "Accept": "application/json"                 
@@ -307,6 +411,60 @@
         let alasan_tukar = $('#alasan_tukar').val();
         let perakuan_permohonan = $('input[name="perakuan_permohonan"]:checked').val();
         let perakuan_bersyarat = $('input[name="perakuan_bersyarat"]:checked').val();
+        let dokumen_tambahan = [];
+        let valid = true;
+
+        // Reset validation state before checking
+        $('input[name="dokumen_sokongan[]"]').removeClass('is-invalid');
+
+        $('input[name="dokumen_sokongan[]"]').each(function(index) {
+            const file = this.files[0];
+            const input = $(this);
+
+            // 1️⃣ Check if file is selected
+            if (!file) {
+                valid = false;
+                input.addClass('is-invalid');
+                showAlert('error', `Sila muat naik dokumen pada baris ke-${index + 1}.`, 'Ralat');
+                return false; // Stop further validation
+            }
+
+            // 2️⃣ Check file type
+            if (file.type !== 'application/pdf') {
+                valid = false;
+                input.addClass('is-invalid');
+                showAlert('error', `Fail "${file.name}" mesti dalam format PDF.`, 'Ralat');
+                return false;
+            }
+
+            // 3️⃣ Check file size (max 10MB)
+            if (file.size > 10 * 1024 * 1024) {
+                valid = false;
+                input.addClass('is-invalid');
+                showAlert('error', `Fail "${file.name}" melebihi had 10MB.`, 'Ralat');
+                return false;
+            }
+
+            // 4️⃣ If valid, push into array
+            dokumen_tambahan.push(file);
+        });
+
+        // 5️⃣ Ensure at least one file uploaded
+        if (dokumen_tambahan.length === 0) {
+            valid = false;
+            showAlert('error', 'Sila muat naik sekurang-kurangnya satu dokumen sokongan.', 'Ralat');
+            return false;
+        }
+
+        // 6️⃣ Final check before submit
+        if (valid) {
+            console.log("✅ Semua fail sah:", dokumen_tambahan);
+            // proceed with form submit / AJAX here
+        } else {
+            console.warn("❌ Terdapat ralat pada input fail");
+            showAlert('error', 'Sila muat naik sekurang-kurangnya satu dokumen sokongan.', 'Ralat');
+            return false;
+        }
 
         // Add a hidden input to indicate this is a "sent" action
         if ($('#form_pptpu input[name="sent"]').length === 0) {
@@ -338,12 +496,16 @@
             return;
         }
 
-        var formData = $("#form_pptpu").serialize();
+
+        var formData = new FormData($("#form_pptpu")[0]);
+        formData.append('dokumen_tambahan', dokumen_tambahan);
 
         $.ajax({
             url: "{{ route('pptpu.saveform') }}",
             type: "POST",
-            data: formData, 
+            data: formData,
+            processData: false,
+            contentType: false,
             headers: {                     
                 "X-CSRF-TOKEN": $('input[name="_token"]').val(),                     
                 "Accept": "application/json"                 
@@ -359,6 +521,32 @@
         });
 
     });
+
+function validateFile(input) {
+    const file = input.files[0];
+    if (file) {
+        const fileType = file.type;
+        const fileSize = file.size;
+        const maxSize = 10 * 1024 * 1024; // 10MB
+
+
+        if (fileType !== 'application/pdf') {
+            showAlert('error', 'Sila muat naik fail dalam format PDF sahaja.', 'Ralat');
+            $('#saveBtn').prop('disabled', true);
+            $('#sentBtn').prop('disabled', true);
+            input.value = ''; // Clear the input
+        } else if (fileSize > maxSize) {
+            showAlert('error', 'Saiz fail melebihi 10MB. Sila muat naik fail yang lebih kecil.', 'Ralat');
+            $('#saveBtn').prop('disabled', true);
+            $('#sentBtn').prop('disabled', true);
+            input.value = ''; // Clear the input
+        } else {
+            // File is valid
+            $('#saveBtn').prop('disabled', false);
+            $('#sentBtn').prop('disabled', false);
+        }
+    }
+}    
    
 
 function showAlert(type, message, title = "", callback = null) {
@@ -382,7 +570,7 @@ function showAlert(type, message, title = "", callback = null) {
             } else {
             // No callback: reload page only on success, do nothing on error
             if (type === 'success') {
-                location.reload();
+                location.href = "{{ route('pptpu.list') }}";
             } else {
                 Swal.close();
             }
