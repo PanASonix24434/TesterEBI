@@ -9,7 +9,7 @@
             <select class="dropdown1" style="width: 100%;" data-select2-id="1" tabindex="-1" aria-hidden="true" id="selEntity" name="selEntity" autocomplete="off" required>
 				<option value="">{{ __('app.show_all')}}</option>
                 @foreach($entities as $as)
-                <option value="{{$as->id}}">{{ strtoupper($as->entity_name) }}</option>
+                <option value="{{$as->id}}" {{ $as->id == $application->app_entities_id ? 'selected' : '' }}>{{ strtoupper($as->entity_name) }}</option>
                 @endforeach
 			</select>	
             <div class="invalid-feedback d-block"></div>

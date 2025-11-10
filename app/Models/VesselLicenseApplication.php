@@ -65,6 +65,7 @@ class VesselLicenseApplication extends Model
         'ppt_change_remarks',
         'industry_other',
         'fishing_area',
+        'app_entities_id',
     ];
 
     protected $casts = [

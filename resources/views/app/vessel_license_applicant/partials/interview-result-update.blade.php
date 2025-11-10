@@ -9,7 +9,7 @@
 
 <p class="mb-4 leading-relaxed">
     Dengan {{ $appResult ? 'sukacita' : 'dukacita' }} dimaklumkan bahawa status permohonan anda bagi
-    <strong>Permohonan Perolehan Lesen Vesel Dan Peralatan Menangkap Ikan C3 ({{ $application->ref_no }})</strong>
+    <strong>Permohonan Perolehan Lesen Vesel Dan Peralatan Menangkap Ikan C2/C3/Angkut ({{ $application->ref_no }})</strong>
     telah <strong>{{ $appResult ? 'DILULUSKAN' : 'DITOLAK' }}</strong> mengikut syarat yang telah ditetapkan.
 </p>
 

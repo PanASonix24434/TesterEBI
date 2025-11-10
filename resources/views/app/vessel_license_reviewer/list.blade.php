@@ -46,7 +46,7 @@
                     <div class="col-md-8">
                         <div class="mb-5">
                             <h3 class="mb-0" style="color: white;">Senarai Permohonan Perolehan Lesen Vesel Dan Peralatan Menangkap Ikan
-                                C3/Angkut</h3>
+                                C2/C3/Angkut</h3>
                         </div>
                     </div>
                     <div class="col-md-4">
@@ -73,6 +73,7 @@
                                                     <th>No. Rujukan</th>
                                                     <th>Jumlah Vesel</th>
                                                     <th>Kategori Perniagaan</th>
+                                                    <th>Jenis Zon</th>
                                                     <th>Status</th>
                                                     <th></th>
                                                 </tr>
@@ -86,6 +87,7 @@
                                                             <td>{{ $a->ref_no ?? '-Tiada-' }}</td>
                                                             <td>{{ $a->vessels_count ?? 0 }}</td>
                                                             <td>{{ strtoupper($a->ownership_category ?? '-') }}</td>
+                                                            <td>{{ $a->type_zone ?? '-' }}</td>
                                                             <td>{!! \App\Models\VesselLicenseApplication::renderStatusBadgeInternal($a->status) !!}</td>
                                                             <td>
                                                                 <a class="btn btn-sm btn-warning"
@@ -98,7 +100,7 @@
                                             @else
                                                 <tbody>
                                                     <tr>
-                                                        <td colspan="7" class="text-center">
+                                                        <td colspan="8" class="text-center">
                                                             {{ __('app.no_record_found') }}
                                                         </td>
                                                     </tr>

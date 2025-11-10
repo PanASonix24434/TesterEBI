@@ -52,7 +52,7 @@
                 <div class="row">
                     <div class="col-md-9">
                         <div class="mb-5">
-                            <h3 class="mb-0" style="color: white;">Permohonan Perolehan Lesen Vesel Dan Peralatan Menangkap Ikan C3/Angkut</h3>
+                            <h3 class="mb-0" style="color: white;">Permohonan Perolehan Lesen Vesel Dan Peralatan Menangkap Ikan C2/C3/Angkut</h3>
                         </div>
                     </div>
                     <div class="col-md-3">

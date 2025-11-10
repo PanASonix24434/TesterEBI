@@ -34,7 +34,7 @@
 
 <p class="mb-4 ml-4">
     Dengan sukacitanya dimaklumkan bahawa anda ditawarkan <strong>(1) SATU</strong> sesi temuduga bagi
-    <strong>Permohonan Perolehan Lesen Vesel Dan Peralatan Menangkap Ikan C3</strong>.
+    <strong>Permohonan Perolehan Lesen Vesel Dan Peralatan Menangkap Ikan C2/C3/Angkut</strong>.
     Kehadiran anda adalah penting bagi proses penilaian lanjut terhadap permohonan yang telah dibuat.
 </p>
 

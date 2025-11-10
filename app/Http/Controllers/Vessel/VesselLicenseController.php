@@ -573,7 +573,7 @@ class VesselLicenseController extends Controller
         ]);
 
         $application = VesselLicenseDocument::firstOrNew(['vessel_license_app_id' => $id]);
-        $baseDir = "public/{$userId}/vessel_license_application/{$id}";
+        $baseDir = "{$userId}/vessel_license_application/{$id}";
 
         $fileFields = [
             'project_paper_work',
@@ -593,12 +593,12 @@ class VesselLicenseController extends Controller
 
         foreach ($fileFields as $field) {
             if ($request->hasFile($field)) {
-                if (! empty($application->$field) && Storage::exists($application->$field)) {
-                    Storage::delete($application->$field);
+                if (! empty($application->$field) && Storage::disk('public')->exists($application->$field)) {
+                    Storage::disk('public')->delete($application->$field);
                 }
                 $file = $request->file($field);
                 $filename = $file->getClientOriginalName();
-                $path = $file->storeAs($baseDir, $filename);
+                $path = $file->storeAs($baseDir, $filename, 'public');
                 $application->$field = $path;
             }
         }
@@ -618,7 +618,7 @@ class VesselLicenseController extends Controller
             if ($request->hasFile($inputName)) {
                 foreach ($request->file($inputName) as $file) {
                     $filename = $file->getClientOriginalName();
-                    $path = $file->storeAs($baseDir, $filename);
+                    $path = $file->storeAs($baseDir, $filename, 'public');
 
                     $application->files()->create([
                         'type' => $type,
@@ -638,11 +638,12 @@ class VesselLicenseController extends Controller
     public function confirmation(Request $request)
     {
         $id = $request->query('id');
-
-
+        //here
+        $application = VesselLicenseApplication::select('status', 'app_entities_id')->findOrFail($id);
 
         return view('app.vessel_license_applicant.edit-stage-4', [
             'entities' => Entity::where('entity_level','4')->get(),
+            'application' => $application,
         ]);
     }
 
@@ -883,9 +884,10 @@ class VesselLicenseController extends Controller
 
     public function viewStage4(string $id)
     {
-        $application = VesselLicenseApplication::select('status')->findOrFail($id);
+        $application = VesselLicenseApplication::select('status', 'app_entities_id')->findOrFail($id);
+        $entities = Entity::where('entity_level','4')->get();
 
-        return view('app.vessel_license_applicant.view-stage-4', compact(['id', 'application']));
+        return view('app.vessel_license_applicant.view-stage-4', compact(['id', 'application', 'entities']));
     }
 
     public function viewInterviewResult(string $id)

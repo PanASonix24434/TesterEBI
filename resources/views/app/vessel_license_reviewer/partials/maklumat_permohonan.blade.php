@@ -81,6 +81,20 @@
 </div>
 
 <div class="mb-3">
+            <label for="type_zone" class="form-label">Jenis Zon</label><span
+                class="text-danger">*</span>
+            <select id="type_zone" name="type_zone" class="form-control" required disabled>
+                <option value="" disabled selected>Sila Pilih Jenis Zon</option>
+                <option value="C2"
+                    {{ isset($application->type_zone) && $application->type_zone == 'C2' ? 'selected' : '' }}>
+                    C2</option>
+                <option value="C3/Angkut"
+                    {{ isset($application->type_zone) && $application->type_zone == 'C3/Angkut' ? 'selected' : '' }}>
+                    C3/Angkut</option>
+            </select>
+        </div>
+
+<div class="mb-3">
     <label class="form-label d-block">
         Bilangan dan Pangkalan Vesel yang Hendak Diusahakan <span class="text-danger">*</span>
     </label>

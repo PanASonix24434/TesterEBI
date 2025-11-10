@@ -12,9 +12,9 @@
     <label class="form-label">Surat Kelulusan KPP :</label>
     <div>
         @if (!empty($application?->appr_letter_kp))
-            <div class="d-flex align-items-center mb-2" style="max-width: 40%;">
-                <input type="text" class="form-control me-2" value="{{ basename($application?->appr_letter_kp) }}"
-                    readonly style="background-color: #e9ecef;">
+            <div class="d-flex align-items-center mb-2">
+                <input type="file" id="appr_letter_kp" name="appr_letter_kp" class="form-control mb-2"
+                accept=".pdf,.jpg,.jpeg,.png" style="max-width: 40%;">
                 <a href="{{ Storage::url($application?->appr_letter_kp) }}" target="_blank"
                     class="btn btn-outline-primary btn-sm" title="Lihat / Muat Turun">
                     <i class="fas fa-search"></i>
@@ -166,6 +166,6 @@
 <div class="mb-3">
     <label for="review" class="form-label">Ulasan</label>
     <textarea id="support_review" name="support_review" class="form-control" rows="7"
-        {{ old('support_review', $application->appr_kp_remarks ?? '') ? 'disabled' : '' }} required>{{ old('support_review', $application->appr_kp_remarks ?? '') }}</textarea>
+        {{ old('support_review', $application->appr_kp_remarks ?? '') ? '' : '' }} required>{{ old('support_review', $application->appr_kp_remarks ?? '') }}</textarea>
     <div class="invalid-feedback d-block"></div>
 </div>

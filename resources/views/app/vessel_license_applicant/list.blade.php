@@ -72,6 +72,7 @@
                                                     <th>No. Rujukan</th>
                                                     <th>Jumlah Vesel</th>
                                                     <th>Kategori Perniagaan</th>
+                                                    <th>Jenis Zon</th>
                                                     <th>Status</th>
                                                     <th></th>
                                                 </tr>
@@ -85,6 +86,7 @@
                                                             <td>{{ $a->ref_no ?? '-Tiada-' }}</td>
                                                             <td>{{ $a->registered_vessels_count  ?? 0 }}</td>
                                                             <td>{{ strtoupper($a->business_type ?? '-') }}</td>
+                                                            <td>{{ $a->type_zone ?? '-' }}</td>
                                                             <td>{!! $a::renderStatusBadgeApplicant($a->status) !!}</td>
                                                             <td>
                                                                 <a class="btn btn-sm btn-warning"
@@ -98,7 +100,7 @@
                                             @else
                                                 <tbody>
                                                     <tr>
-                                                        <td colspan="7" class="text-center">
+                                                        <td colspan="8" class="text-center">
                                                             {{ __('app.no_record_found') }}
                                                         </td>
                                                     </tr>
