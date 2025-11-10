@@ -47,6 +47,50 @@
                     <div class="col-md-6 mb-5">
                         <div class="card">
                             <div class="card-body">
+                                <label class="col-form-label" style="font-size:14px"><b>PROFIL</b></label>
+                                <ul>
+                                    @auth
+                                    
+                                        @foreach (Module::getMenus() as $menu)
+                                            
+                                            @php
+                                                if($menu->name == 'Profil') {
+                                                    $childMenus = $menu->getMenus($menu->id);
+                                                    foreach ($childMenus as $childMenu) {
+                                                        echo '<li><a href="'.url(config('app.url_prefix').$childMenu->url).'">'.Module::localize($childMenu->name).'</a></li>';
+                                                    }
+                                                }
+                                            @endphp
+                                            
+                                        @endforeach
+                                    @endauth
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-5">
+                        <div class="card">
+                            <div class="card-body">
+                                <label class="col-form-label" style="font-size:14px"><b>KRU</b></label>
+                                <ul>
+                                    <li><a href="{{ route('menu_PermohonanPendaftaranNelayan') }}">Permohonan Pendaftaran Nelayan</a></li>
+                                    <li><a href="{{ route('menu_PembaharuanKadPendaftaranNelayan') }}">Permohonan Pembaharuan Kad Pendaftaran Nelayan</a></li>
+                                    <li><a href="{{ route('menu_GantianKadPendaftaranNelayan') }}">Permohonan Gantian Kad Pendaftaran Nelayan</a></li>
+                                    <li><a href="{{ route('menu_PembatalanPendaftaranNelayan') }}">Permohonan Pembatalan Pendaftaran Nelayan</a></li>
+                                    <li><a href="{{ route('menu_KebenaranKruAsing') }}">Permohonan Kebenaran Penggunaan Kru Bukan Warganegara</a></li>
+                                    <li><a href="{{ route('menu_KelulusanKruAsing') }}">Permohonan Kelulusan Penggunaan Kru Bukan Warganegara</a></li>
+                                    <li><a href="{{ route('menu_PembaharuanKruAsing') }}">Permohonan Pembaharuan Penggunaan Kru Bukan Warganegara</a></li>
+                                    <li><a href="{{ route('menu_PembatalanKruAsing') }}">Permohonan Pembatalan Penggunaan Kru Bukan Warganegara</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-5">
+                        <div class="card">
+                            <div class="card-body">
                                 <label class="col-form-label" style="font-size:14px"><b>KELULUSAN PEROLEHAN VESEL</b></label>
                                 <ul>
                                     <li><a href="#">Permohonan Perolehan Vesel Dan Peralatan Menangkap Ikan C2</a></li>
@@ -106,23 +150,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-6 mb-5">
-                        <div class="card">
-                            <div class="card-body">
-                                <label class="col-form-label" style="font-size:14px"><b>KRU</b></label>
-                                <ul>
-                                    <li><a href="{{ route('menu_PermohonanPendaftaranNelayan') }}">Permohonan Pendaftaran Nelayan</a></li>
-                                    <li><a href="{{ route('menu_PembaharuanKadPendaftaranNelayan') }}">Permohonan Pembaharuan Kad Pendaftaran Nelayan</a></li>
-                                    <li><a href="{{ route('menu_GantianKadPendaftaranNelayan') }}">Permohonan Gantian Kad Pendaftaran Nelayan</a></li>
-                                    <li><a href="{{ route('menu_PembatalanPendaftaranNelayan') }}">Permohonan Pembatalan Pendaftaran Nelayan</a></li>
-                                    <li><a href="{{ route('menu_KebenaranKruAsing') }}">Permohonan Kebenaran Penggunaan Kru Bukan Warganegara</a></li>
-                                    <li><a href="{{ route('menu_KelulusanKruAsing') }}">Permohonan Kelulusan Penggunaan Kru Bukan Warganegara</a></li>
-                                    <li><a href="{{ route('menu_PembaharuanKruAsing') }}">Permohonan Pembaharuan Penggunaan Kru Bukan Warganegara</a></li>
-                                    <li><a href="{{ route('menu_PembatalanKruAsing') }}">Permohonan Pembatalan Penggunaan Kru Bukan Warganegara</a></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
+                    
                     <div class="col-md-6 mb-5">
                         <div class="card">
                             <div class="card-body">

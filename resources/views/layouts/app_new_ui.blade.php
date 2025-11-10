@@ -24,7 +24,7 @@
         <!-- Color modes -->
         <script src="./assets/js/vendors/color-modes.js"></script>
 
-        @include('inc.style')
+        @include('layouts.style')
         <style type="text/css">
             .corporate-navbar {
                 background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);

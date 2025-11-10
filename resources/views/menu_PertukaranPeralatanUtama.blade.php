@@ -273,7 +273,7 @@
 
                 <div class="col-12 mt-4 mb-5">
                     <div class="d-flex align-items-center">
-                        <a href="{{ url()->previous() }}" class="btn btn-outline-light btn-sm d-flex align-items-center">
+                        <a href="{{ route('pelesenan2.index') }}" class="btn btn-outline-light btn-sm d-flex align-items-center">
                             <i class="fas fa-arrow-left me-2"></i> Kembali
                         </a>
                     </div>
