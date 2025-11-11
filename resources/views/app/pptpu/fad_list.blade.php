@@ -69,9 +69,9 @@
                                                 ];
                                             @endphp
                                             <td>
-                                                @if($item['status_semakan_pegawai'] == 0)
+                                                @if($item['status_semakan_pegawai'] == 0 || $item['status_semakan_pegawai'] == null)
                                                     <span class="btn bg-info col-md">Sila Lengkapkan</span>
-                                                @elseif($item['status_semakan_pegawai'] == 1)
+                                                @elseif($item['status_semakan_pegawai'] == 1 || $item['status_semakan_pegawai'] == null)
                                                     <span class="btn bg-success col-md">Dihantar <br> {{ $semakanList[$item['pegawai_semakan']] ?? '-' }}</span>
                                                 @elseif($item['status_semakan_pegawai'] == 2)
                                                     <span class="btn bg-warning col-md">Tidak Lengkap <br> {{ $semakanList[$item['pegawai_semakan']] ?? '-' }}</span>

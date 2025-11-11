@@ -79,15 +79,15 @@
                                                 @elseif($item['status_permohonan'] == 4)
                                                     <span class="btn bg-danger col-md">Tidak Disokong <br> {{ $semakanList[$item['pegawai_semakan']] ?? '-' }}</span>
                                                 @elseif($item['status_permohonan'] == 5)
-                                                    <span class="btn bg-success col-md">Lulus <br> {{ $semakanList[$item['pegawai_semakan']] ?? '-' }}</span>
+                                                    <span class="btn bg-success col-md">Lulus</span>
                                                 @elseif($item['status_permohonan'] == 6)
-                                                    <span class="btn bg-danger col-md">Tidak Lulus <br> {{ $semakanList[$item['pegawai_semakan']] ?? '-' }}</span>
+                                                    <span class="btn bg-danger col-md">Tidak Lulus <br> </span>
                                                 @elseif($item['status_permohonan'] == 13)
-                                                    <span class="btn bg-warning col-md">Rayuan <br> {{ $semakanList[$item['pegawai_semakan']] ?? '-' }}</span>
+                                                    <span class="btn bg-warning col-md">Rayuan <br> </span>
                                                 @elseif($item['status_permohonan'] == 14)
-                                                    <span class="btn bg-success col-md">Lulus Rayuan <br> {{ $semakanList[$item['pegawai_semakan']] ?? '-' }}</span>
+                                                    <span class="btn bg-success col-md">Lulus Rayuan </span>
                                                 @elseif($item['status_permohonan'] == 15)
-                                                    <span class="btn bg-danger col-md">Tidak Lulus Rayuan <br> {{ $semakanList[$item['pegawai_semakan']] ?? '-' }}</span>
+                                                    <span class="btn bg-danger col-md">Tidak Lulus Rayuan <br> </span>
                                                 @else 
                                                     <span class="btn bg-secondary col-md">-</span>
                                                 @endif

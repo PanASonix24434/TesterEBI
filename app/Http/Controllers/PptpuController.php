@@ -701,6 +701,7 @@ class PptpuController extends Controller
     function addApplicationReview($request)
     {
         $id_log_pegawai = null;
+        $status_semakan_pegawai = null;
         $status_permohonan = null;
         $idPegawai = null;
         $no_pin = null;
@@ -803,7 +804,6 @@ class PptpuController extends Controller
 
         }
         if(auth()->user()->hasRole('PPN')) {
-
             if($request['status_semakan_pegawai'] == 2) {
                 $status_permohonan = 2; // status permohonan = 2 tidak lengkap
                 $idPegawai = 5;
@@ -814,14 +814,16 @@ class PptpuController extends Controller
                 $no_pin = $this->generatePinNo();
             }
             if($request['status_semakan_pegawai'] == 5 && $request['vesel_grt'] > 40 && $request['jenis_peralatan'] != 2) {
-                $status_permohonan = 5; // status permohonan = 5 lulus
+                
+                $status_permohonan = 1; // status permohonan = 5 lulus
                 $idPegawai = 0; // sent to pemohon 
-                $no_pin = $this->generatePinNo();
+                $idPegawai = 8;
+                $request['status_semakan_pegawai'] == 1;
             }
-            if($request['status_semakan_pegawai'] == 1 && $request['vesel_grt'] > 40 && $request['jenis_peralatan'] != 2) {
-                $idPegawai = 8; // sent to PL/PPPLD/PT (HQ) 
-                $status_permohonan = 1;
-            }
+            // if($request['status_semakan_pegawai'] == 1 && $request['vesel_grt'] > 40 && $request['jenis_peralatan'] != 2) {
+            //     $idPegawai = 8; // sent to PL/PPPLD/PT (HQ) 
+            //     $status_permohonan = 1;
+            // }
             if($request['status_semakan_pegawai'] == 1 && $request['jenis_peralatan'] == 2) {
                 $idPegawai = 8; // sent to PL/PPPLD/PT (HQ)
                 $status_permohonan = 1;
@@ -1056,7 +1058,12 @@ class PptpuController extends Controller
         if(!isset($validated['status_semakan_pegawai'])) {
             $status_semakan_pegawai = $validated['status_semakan_pegawai_atf'];
         } else {
-            $status_semakan_pegawai = $validated['status_semakan_pegawai'];
+            if(isset($request['vesel_grt']) && (int)$request['vesel_grt'] > 40 && $request['jenis_peralatan'] == 1 && auth()->user()->hasRole('PPN') && $request['status_semakan_pegawai'] == 5) {
+                $status_semakan_pegawai = 1;
+            }
+            else {
+                $status_semakan_pegawai = $validated['status_semakan_pegawai'];
+            }
         }
 
         $application->pegawai_semakan = $idPegawai;
@@ -1684,7 +1691,7 @@ class PptpuController extends Controller
         else {
             $type_upload = 1;
         }
-
+        
         $pptpu = Pptpu::create($validated);
 
         if ($request->hasFile('dokumen_sokongan')) {
@@ -1736,6 +1743,7 @@ class PptpuController extends Controller
             'id_application' => 'required|exists:application_change_vessel_tool,id',
             'dokumen_sokongan_pegawai' => 'required|array|min:1',
             'dokumen_sokongan_pegawai.*' => 'file|mimes:pdf|max:10240',
+            'type_upload' => 'required|in:1,2',
         ];
 
         $validated = $request->validate($rules);

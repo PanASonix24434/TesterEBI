@@ -647,6 +647,7 @@
                                                                         @csrf
                                                                         <input type="hidden" name="id_application" value="{{ $applications->id }}">
                                                                         <input type="hidden" name="user_id_pegawai" value="{{ auth()->user()->id }}">
+                                                                        <input type="hidden" name="jenis_peralatan" value="{{ $applications->jenis_peralatan }}">
                                                                                 
                                                                                 @if($applications->jenis_peralatan == 2)
                                                                                     <p class="text-danger">* bagi Tukar Peralatan <strong>Komersil ke Komersil</strong>, jika diluluskan permohonan ini akan menjadi <strong>kelulusan bersyarat</strong> iaitu <strong>pemohon perlu membuat permohonan ubah suai vesel / ganti kulit</strong></p>
@@ -1482,6 +1483,7 @@ $("#saveDokumenBtn").on('click', function() {
     });
 
     formData.append('id_application', $('input[name="id_application"]').val());
+    formData.append('type_upload', $('input[name="type_upload"]').val());
 
     $.ajax({
         url: "{{ route('pptpu.saveDokumen') }}",
