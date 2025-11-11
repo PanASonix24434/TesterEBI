@@ -29,6 +29,8 @@ use Illuminate\Validation\ValidationException;
 
 use App\Models\Entity;
 
+use Barryvdh\DomPDF\Facade\Pdf;
+
 class VesselLicenseController extends Controller
 {
     public function index()
@@ -1000,5 +1002,27 @@ class VesselLicenseController extends Controller
             ->pluck('name', 'id');
 
         return response()->json($districts);
+    }
+
+    public function suratKelulusanKPV0102($id, Request $request) 
+    {
+        $application = VesselLicenseApplication::with(['vessels'])->findOrFail($id);
+
+        if (!empty($application->updated_at)) {
+        $date = Carbon::parse($application->updated_at)->translatedFormat('d F Y');
+      }
+        
+        $data = [
+          'application'  => $application,
+          'vessels' => $application->vessels,
+          'date' => $date,
+        ];
+
+        $pdf = PDF::loadView('app.vessel_license_applicant.SuratKelulusanKPV0102', $data);
+        $pdf->setPaper('A4', 'portrait');
+        $pdf->getDomPDF()->set_option('enable_php', true);
+
+        // View on page
+        return $pdf->stream('Surat Kelulusan KPV0102.pdf');
     }
 }

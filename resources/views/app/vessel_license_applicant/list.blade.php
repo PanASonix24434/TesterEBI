@@ -93,6 +93,12 @@
                                                                     href="{{ in_array($a->status, [0, 3]) ? route($a->getStageRouteName(), ['id' => $a->id]) : route($a->getApplicantRouteName(), ['id' => $a->id]) }}">
                                                                     <i class="fas fa-search"></i>
                                                                 </a>
+                                                                @if($a->status == 12)
+                                                                <a class="btn btn-sm btn-success btn-save"
+                                                                    href="{{ route('permohonanLesenVesel.suratKelulusanKPV0102', $a->id) }}" title="Surat Kelulusan" target="_blank">
+                                                                    <i class="fas fa-save"></i>
+                                                                </a>
+                                                                @endif
                                                             </td>
                                                         </tr>
                                                     @endforeach

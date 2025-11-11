@@ -4042,6 +4042,8 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
             return view('app.vessel_license_applicant.partials.terpakai', compact('jenisPerolehan'));
         })->name('vessel-form.terpakai');
 
+        Route::get('/suratKelulusanKPV0102/{id}', [VesselLicenseController::class, 'suratKelulusanKPV0102'])->name('suratKelulusanKPV0102');
+
         // AJAX endpoint for district population
         Route::get('/districts/{state}', [VesselLicenseController::class, 'getDistrictsByState'])->name('districts.by.state');
 
