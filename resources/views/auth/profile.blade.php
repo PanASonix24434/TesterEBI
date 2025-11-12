@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.app_new_ui')
 @include('layouts.page_title', ['page_title' => __('module.profile')])
 
 @push('styles')

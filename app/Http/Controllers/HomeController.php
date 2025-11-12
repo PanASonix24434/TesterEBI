@@ -55,7 +55,8 @@ class HomeController extends Controller
             return redirect()->route('pelesenan2.index');
         }
         else {
-            return view('home', ['page_title' => __('module.home')]);
+            // return view('home', ['page_title' => __('module.home')]);
+            return redirect()->route('pelesenan2.index');
         }
         
     }

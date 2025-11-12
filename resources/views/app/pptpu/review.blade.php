@@ -1125,7 +1125,7 @@
                         </div>
                     </div>
                 </div>   
-                <a href="{{ route('menu_PertukaranPeralatanUtama') }}">
+                <a href="{{ route('pelesenan2.perikanan_marin') }}">
                     <button type="button" class="btn btn-dark">
                         <i class="fa fa-arrow-left"></i> Kembali ke Halaman Utama
                     </button>

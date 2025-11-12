@@ -1,4 +1,4 @@
-@extends('layouts.app_new')
+@extends('layouts.app_new_ui')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('plugins/sweetalert2/sweetalert2.min.css') }}">
@@ -40,7 +40,7 @@
                                                                     @foreach ($vessels as $vessel)
                                                                         <option value="{{ $vessel['id'] }}"
                                                                             {{ $applications->no_pendaftaran_vesel == $vessel['id'] ? 'selected' : '' }}>
-                                                                            {{ $vessel['no_pendaftaran'] }} - {{ $vessel['peralatan_utama_name'] }}
+                                                                            {{ $vessel['no_pendaftaran'] }}
                                                                         </option>
                                                                     @endforeach
                                                                     <!-- Tambah pilihan vessel lain di sini -->
@@ -49,8 +49,26 @@
                                                                 <input type="hidden" id="no_pendaftaran" name="no_pendaftaran" size="50">
                                                                 <input type="hidden" id="vessel_id" name="vessel_id" size="50">
                                                             </div>
+                                                            
+                                                        </div>
+                                                        <div class="row" id="peralatan_utama_vesel" style="display: none;">
+                                                            <div class="col-4 mb-2">
+                                                                <label for="peralatan_utama" class="form-label">Peralatan Utama Vesel</label>
+                                                                <input id="peralatan_utama" name="peralatan_utama" class="form-control bg-grey" readonly>
+                                                            </div>
+                                                            <div class="col-4 mb-2">
+                                                                <label for="jenis_peralatan_tambahan" class="form-label">Peralatan Tambahan Vesel</label>
+                                                                <input id="jenis_peralatan_tambahan" name="jenis_peralatan_tambahan" class="form-control bg-grey" readonly>
+                                                            </div>
+                                                            <div class="col-4 mb-2">
+                                                                <label for="jenis_peralatan" class="form-label">Jenis Peralatan Penangkapan Ikan</label>
+                                                                <input id="jenis_peralatan" name="jenis_peralatan" class="form-control bg-grey" readonly>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="row">
                                                             <div class="col-6 mb-2">
-                                                                <label for="peralatan_ditukar" class="form-label">2. Peralatan</label> <span class="text-danger">*</span>
+                                                                <label for="peralatan_ditukar" class="form-label">2. Jenis Peralatan baru dimohon</label> <span class="text-danger">*</span>
                                                                 <select id="peralatan_ditukar" name="peralatan_ditukar" class="form-control">
                                                                     <option value="">-- Sila Pilih Peralatan --</option>
                                                                     @foreach ($vessel_tools as $tool)
@@ -62,13 +80,7 @@
                                                                 </select>
                                                             </div>
                                                         </div>
-                                                        <div class="row">
-                                                            <div class="col-6 mb-2">
-                                                                <label for="jenis_peralatan" class="form-label">Jenis Peralatan Penangkapan Ikan</label>
-                                                                <input id="jenis_peralatan" name="jenis_peralatan" class="form-control" readonly>
-                                                            </div>
-                                                            
-                                                        </div>
+                                                       
                                                         <div class="row">
                                                             <div class="col-12 mb-4">
                                                                 <label for="alasan_tukar" class="form-label">Alasan Penukaran Peralatan Utama</label>
@@ -134,10 +146,10 @@
                                                             <br>
 
                                                             <button type="button" class="btn btn-secondary" id="updateBtn">
-                                                                <i class="fas fa-save"></i> Kemaskini
+                                                                <i class="fa fa-save"></i> Kemaskini
                                                             </button>
                                                             <button type="button" class="btn btn-primary" id="hantarBtn">
-                                                                <i class="fas fa-plane"></i> Kemaskini & Hantar
+                                                                <i class="fa fa-paper-plane"></i> Kemaskini & Hantar
                                                             </button>
                                                         <br/>
                                                     </div>
@@ -146,6 +158,11 @@
                                         </form>
                             </div>
                         </div>
+                        <a href="{{ route('pelesenan2.perikanan_marin') }}">
+                            <button type="button" class="btn btn-dark">
+                                <i class="fa fa-arrow-left"></i> Kembali
+                            </button>
+                        </a>
                     </div>   
                 </div>
             </div>
@@ -181,8 +198,18 @@
                     let noPendaftaran = response.data.no_pendaftaran;
                     let peralatanUtamaName = response.data.peralatan_utama_name;
                     let vesselId = response.data.id;
+
+                    let peralatanTambahan = JSON.parse(response.data.peralatan_tambahan);
+
+                    if(peralatanTambahan && peralatanTambahan.equipment_type_label.length > 0){
+                        $('#jenis_peralatan_tambahan').val(peralatanTambahan.equipment_type_label);
+                    } else {
+                        $('#jenis_peralatan_tambahan').val('Tiada');
+                    }
                     
-                    $('#peralatan_asal').attr('value', peralatanUtamaName);
+                    $('#peralatan_utama_vesel').show();
+                    $('#peralatan_utama').attr('value', peralatanUtamaName);
+                    $('#peralatan_asal').attr('value', idPeralatan);
                     $('#no_pendaftaran').attr('value', noPendaftaran);
                     $('#vessel_id').attr('value', vesselId);
 
@@ -194,11 +221,14 @@
                         jenis_peralatan = 'Tradisi';
                         $('#jenis_peralatan').val('Tradisi');
 
-                    } else if(moden.includes(peralatanUtamaName)){
-                        jenis_peralatan = 'Moden';
-                        $('#jenis_peralatan').val('Moden');
-                    } else {
-                        jenis_peralatan = '';
+                    } 
+                    
+                    // else if(moden.includes(peralatanUtamaName)){
+                    //     jenis_peralatan = 'Moden';
+                    //     $('#jenis_peralatan').val('Moden');
+                    // }
+                     else {
+                        $('#jenis_peralatan').val('Komersil');
                     }
                     displayOptionTools();
                 },
