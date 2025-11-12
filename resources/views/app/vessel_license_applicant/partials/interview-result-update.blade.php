@@ -16,10 +16,9 @@
 <p class="leading-relaxed">Untuk butiran dan maklumat lanjut, sila rujuk:</p>
 
 @if ($application->status == 11)
-    <p><i class="fa fa-file-alt me-1"></i><a href="" target="_blank">Surat Keputusan Permohonan dan Surat Tawaran
-            Syarat</a></p>
+    <p><i class="fa fa-file-alt me-1"></i><a href="{{ route('permohonanLesenVesel.suratKelulusanKPV0102', $application->id) }}" target="_blank"> Surat Tawaran Permohonan</a></p>
 @else
-    <p><i class="fa fa-file-alt me-1"></i><a href="" target="_blank">Surat Keputusan Permohonan</a></p>
+    <p><i class="fa fa-file-alt me-1"></i><a href="{{ route('permohonanLesenVesel.suratKelulusanKPV0102', $application->id) }}" target="_blank"> Surat Keputusan Permohonan</a></p>
 @endif
 
 <h6 class="section-title"

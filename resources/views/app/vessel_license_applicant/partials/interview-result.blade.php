@@ -16,10 +16,9 @@
 <p class="leading-relaxed">Untuk butiran dan maklumat lanjut, sila rujuk:</p>
 
 @if ($application->status == 11)
-    <p><i class="fa fa-file-alt me-1"></i><a href="" target="_blank">Surat Keputusan Permohonan dan Surat Tawaran
-            Syarat</a></p>
+    <p><i class="fa fa-file-alt me-1"></i><a href="{{ route('permohonanLesenVesel.suratKelulusanKPV0102', $application->id) }}" target="_blank"> Surat Tawaran Permohonan</a></p>
 @else
-    <p><i class="fa fa-file-alt me-1"></i><a href="" target="_blank">Surat Keputusan Permohonan</a></p>
+    <p><i class="fa fa-file-alt me-1"></i><a href="{{ route('permohonanLesenVesel.suratKelulusanKPV0102', $application->id) }}" target="_blank"> Surat Keputusan Permohonan</a></p>
 @endif
 
 <h6 class="section-title"
@@ -61,7 +60,7 @@
             @foreach ($application->vessels as $index => $vessel)
                 @php
                     $selectedChange = $vessel->change_condition_type;
-                    $isDisabled = !in_array($application->status, [11, 15, 16]);
+                    $isDisabled = !in_array($application->status, [11, 15, 16, 17, 18]);
                 @endphp
                 <tr>
                     <td>{{ $index + 1 }}</td>
@@ -154,6 +153,30 @@
         </tbody>
     </table>
 </div>
+{{-- UNTUK PPT KALAU DIA TOLAK --}}
+@if($application->status == '15' && $application->ppt_change_approved == '0')
+<div class="mb-3">
+    <label for="review" class="form-label">Ulasan Ditolak</label>
+    <textarea id="support_review" name="support_review" class="form-control" rows="7" disabled>{{ old('support_review', $application->ppt_change_remarks ?? '') }}</textarea>
+    <div class="invalid-feedback d-block"></div>
+</div>
+@endif
+
+@if($application->status == '17')
+<div class="mb-3">
+    <label for="review" class="form-label">Ulasan Ditolak</label>
+    <textarea id="support_review" name="support_review" class="form-control" rows="7" disabled>{{ old('support_review', $reviewKCT->review ?? '') }}</textarea>
+    <div class="invalid-feedback d-block"></div>
+</div>
+@endif
+
+@if($application->status == '18')
+<div class="mb-3">
+    <label for="review" class="form-label">Ulasan Ditolak</label>
+    <textarea id="support_review" name="support_review" class="form-control" rows="7" disabled>{{ old('support_review', $reviewKCT2->review ?? '') }}</textarea>
+    <div class="invalid-feedback d-block"></div>
+</div>
+@endif
 
 <script>
     document.addEventListener('DOMContentLoaded', function () {

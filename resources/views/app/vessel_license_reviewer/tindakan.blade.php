@@ -117,10 +117,12 @@
                                                                 class="btn btn-info btn-sm me-4">
                                                                 Kembali
                                                             </a>
+                                                            {{--
                                                             <a href="{{ route('permohonanLesenVesel.internal.index') }}"
                                                                 class="btn btn-info btn-sm me-4">
                                                                 Simpan
                                                             </a>
+                                                            --}}
                                                             @if ($status->status == 1)
                                                                 <button type="button" class="btn btn-secondary btn-sm"
                                                                     id="btnSave">

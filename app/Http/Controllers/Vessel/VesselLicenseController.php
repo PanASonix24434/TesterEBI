@@ -26,6 +26,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
+use App\Models\VesselApplicationReview;
 
 use App\Models\Entity;
 
@@ -902,13 +903,23 @@ class VesselLicenseController extends Controller
         $result = VesselLicenseVessel::where('vessel_license_app_id', $id)->get();
         $appResult = $result->contains('is_passed', 1);
 
-        return view('app.vessel_license_applicant.view-interview-result', compact(['id', 'application', 'appResult']));
+        $reviewKCT = VesselLicenseApplicationTrail::where('vessel_license_app_id', $id)
+        ->where('action', 'reject_support_kct')
+        ->latest()
+        ->first();
+
+        $reviewKCT2 = VesselLicenseApplicationTrail::where('vessel_license_app_id', $id)
+        ->where('action', 'invalid_information')
+        ->latest()
+        ->first();
+
+        return view('app.vessel_license_applicant.view-interview-result', compact(['id', 'application', 'appResult', 'reviewKCT', 'reviewKCT2']));
     }
 
     public function updateInterviewResult(Request $request, string $id)
     {
         $application = VesselLicenseApplication::findOrFail($id);
-        if (! in_array($application->status, [11, 19, 15])) {
+        if (! in_array($application->status, [11, 19, 15, 17, 18])) {
             return redirect()->back()->with('error', 'Anda tidak boleh mengemaskini permohonan.');
         }
 
@@ -1008,13 +1019,17 @@ class VesselLicenseController extends Controller
     {
         $application = VesselLicenseApplication::with(['vessels'])->findOrFail($id);
 
+        $vessels = VesselLicenseVessel::where('vessel_license_app_id', $id)
+        ->where('is_passed', 1)
+        ->get();
+
         if (!empty($application->updated_at)) {
         $date = Carbon::parse($application->updated_at)->translatedFormat('d F Y');
       }
         
         $data = [
           'application'  => $application,
-          'vessels' => $application->vessels,
+          'vessels' => $vessels,
           'date' => $date,
         ];
 
