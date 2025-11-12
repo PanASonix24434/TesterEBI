@@ -33,12 +33,12 @@ class terimaResitController extends Controller
 
     public function index()
     {
-        // 1. Get the ID for the 'VeselZonAB-BDN' application type from CodeMaster
-        $mppiTtCodeId = CodeMaster::where('code', 'VeselZonAB-BDN')->value('id');
+        // 1. Get the ID for the 'PPV03A' application type from CodeMaster
+        $mppiTtCodeId = CodeMaster::where('code', 'PPV03A')->value('id');
 
-        // Handle case where 'VeselZonAB-BDN' code might not exist (important for robustness)
+        // Handle case where 'PPV03A' code might not exist (important for robustness)
         if (is_null($mppiTtCodeId)) {
-            Log::error("Code 'VeselZonAB-BDN' not found in CodeMaster table. Cannot filter applications.");
+            Log::error("Code 'PPV03A' not found in CodeMaster table. Cannot filter applications.");
             // Return an empty paginated collection to prevent errors on the view
             return ZonABVesselApplication::whereRaw('0 = 1')->paginate(10); // Return empty paginator
         }
@@ -48,6 +48,9 @@ class terimaResitController extends Controller
         $reviews = ZonABVesselApplication::with(['user', 'vessel', 'applicationStatus']) // Include 'vessel' and 'applicationStatus' if used in the view
             ->where('application_type_id', $mppiTtCodeId)
             ->where('sequence_no', '124')
+            ->whereHas('applicationStatus', function($query) {
+                $query->where('type', 'PPV03A');
+            })
             ->orderBy('created_at', 'desc')
             ->paginate(10); // THIS IS THE ONLY PLACE YOU CALL A TERMINAL METHOD (get() or paginate())
 
@@ -59,7 +62,7 @@ class terimaResitController extends Controller
         $application = ZonABVesselApplication::find($id);
 
         if (!$application) {
-            return redirect()->route('mppi-vessel-application-veselzonab.payment-filling.index')
+            return redirect()->route('ppv-ab.payment-filling.index')
                 ->with('error', 'Permohonan tidak dijumpai.');
         }
 
@@ -98,7 +101,7 @@ class terimaResitController extends Controller
         $application = ZonABVesselApplication::find($id);
 
         if (!$application) {
-            return redirect()->route('mppi-vessel-application-veselzonab.payment-filling.index')
+            return redirect()->route('ppv-ab.payment-filling.index')
                 ->with('error', 'Permohonan tidak dijumpai.');
         }
 
@@ -108,7 +111,7 @@ class terimaResitController extends Controller
             $result = $this->processReceipts($request, $application);
 
             // Get the next status code
-            $nextStatus = CodeMaster::where('code', '125')->where('type', 'VeselZonAB-BDN')->first();
+            $nextStatus = CodeMaster::where('code', '125')->where('type', 'PPV03A')->first();
             
             if (!$nextStatus) {
                 throw new \Exception('Status code 125 tidak dijumpai dalam CodeMaster.');
@@ -127,7 +130,7 @@ class terimaResitController extends Controller
             $receiptCount = count($result['saved_ids']);
             $grandTotal = number_format($result['grand_total'], 2);
 
-            return redirect()->route('mppi-vessel-application-veselzonab.payment-filling.index')
+            return redirect()->route('ppv-ab.payment-filling.index')
                 ->with('success', "{$receiptCount} resit bayaran berjaya disimpan. Jumlah keseluruhan: RM {$grandTotal}");
 
         } catch (\Illuminate\Validation\ValidationException $e) {

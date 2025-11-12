@@ -145,7 +145,7 @@
                         <div class="tab-pane fade" id="tindakan" role="tabpanel" aria-labelledby="tindakan-tab">
                             <h5 class="text-primary">Serah SSD Lama</h5>
                             <hr class="border-primary">
-                            <form method="POST" enctype="multipart/form-data" action="{{ route('mppi-vessel-application-veselzonab.ssd-number.submit', $application->id) }}">
+                            <form method="POST" enctype="multipart/form-data" action="{{ route('ppv-ab.ssd-number.submit', $application->id) }}">
                                 @csrf
                                 <div class="row">
                                     <!-- No SSD Lesen -->

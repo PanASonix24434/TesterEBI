@@ -22,12 +22,12 @@ class semakSokonganController extends Controller
     public function index()
     {
 
-        // 1. Get the ID for the 'VeselZonAB-TT' application type from CodeMaster
-        $mppiTtCodeId = CodeMaster::where('code', 'VeselZonAB-TT')->value('id');
+        // 1. Get the ID for the 'PPV03B' application type from CodeMaster
+        $mppiTtCodeId = CodeMaster::where('code', 'PPV03B')->value('id');
 
-        // Handle case where 'VeselZonAB-TT' code might not exist (important for robustness)
+        // Handle case where 'PPV03B' code might not exist (important for robustness)
         if (is_null($mppiTtCodeId)) {
-            Log::error("Code 'VeselZonAB-TT' not found in CodeMaster table. Cannot filter applications.");
+            Log::error("Code 'PPV03B' not found in CodeMaster table. Cannot filter applications.");
             // Return an empty paginated collection to prevent errors on the view
             return ZonABVesselApplication::whereRaw('0 = 1')->paginate(10); // Return empty paginator
         }
@@ -88,6 +88,6 @@ class semakSokonganController extends Controller
             }
             $application->save();
         }   
-        return redirect()->route('mppi-vessel-application-veselzonab-tt.review-and-support.index')->with('success', 'Semakan dan Sokongan Berjaya Disimpan.');
+        return redirect()->route('mppi-vessel-application-PPV03B.review-and-support.index')->with('success', 'Semakan dan Sokongan Berjaya Disimpan.');
     }
 }

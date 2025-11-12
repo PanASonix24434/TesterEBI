@@ -40,7 +40,7 @@
                                 {{ session('error') }}
                             </div>
                             @endif
-                            <form action="{{ route('mppi-vessel-application-veselzonab.form.store') }}" method="POST" enctype="multipart/form-data">
+                            <form action="{{ route('ppv-ab.form.store') }}" method="POST" enctype="multipart/form-data">
                                 @csrf
                                 <div class="mb-3">
                                     <label class="form-label fw-normal" for="vessel_id">Vesel</label>

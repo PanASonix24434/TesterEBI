@@ -89,7 +89,7 @@
                                     <span class="btn col-md bg-warning" style="pointer-events: none; cursor: default;">Semak Bayaran</span>
                                 </td>
                                 <td>
-                                    <a href="{{ route('mppi-vessel-application-veselzonab.payment-confirm.create', encrypt($review->id)) }}" class="col-md btn btn-primary">
+                                    <a href="{{ route('ppv-ab.payment-confirm.create', encrypt($review->id)) }}" class="col-md btn btn-primary">
                                         <i class="fas fa-search"></i>
                                     </a>
                                 </td>

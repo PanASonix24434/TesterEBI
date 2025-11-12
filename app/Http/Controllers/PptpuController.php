@@ -1196,8 +1196,9 @@ class PptpuController extends Controller
         if ($request->hasFile('sijil_atf')) {
             $file = $request->file('sijil_atf');
             $filename = time() . '_' . $file->getClientOriginalName();
-            $filePath = 'sijil_atf/' . $filename;
-            $file->move(public_path('sijil_atf'), $filename);
+            //$filePath = 'sijil_atf/' . $filename;
+			$filePath = $file->storeAs('sijil_atf', $fileName, 'public');
+            //$file->move(public_path('sijil_atf'), $filename);
             
             // Update the application_atf table with the file path
             DB::table('application_atf')
@@ -1432,8 +1433,8 @@ class PptpuController extends Controller
 
             // Store file
             $fileName = time() . '_' . $file->getClientOriginalName();
-            // $path = $file->storeAs('appeal_attachments', $fileName, 'public');
-            $filePath = $file->move(public_path('rayuan'), $fileName);
+            $filePath = $file->storeAs('rayuan', $fileName, 'public');
+            //$filePath = $file->move(public_path('rayuan'), $fileName);
             $receiptId = DB::table('application_tpu_rayuan')->insertGetId([
                 'id_application'=> $request->id_application,
                 'rayuan_doc'  => $fileName ?? null,
@@ -2861,8 +2862,8 @@ class PptpuController extends Controller
 
                 if ($file->isValid()) {
                     $fileName = time() . '_' . $file->getClientOriginalName();
-                    // $filePath = $file->storeAs('receipts', $fileName, 'public');
-                    $filePath = $file->move(public_path('receipts'), $fileName);
+                    $filePath = $file->storeAs('receipts', $fileName, 'public');
+                    //$filePath = $file->move(public_path('receipts'), $fileName);
             
                 }
             } else {
@@ -2949,8 +2950,8 @@ class PptpuController extends Controller
         if ($request->hasFile('bukti_bayaran')) {
             $file = $request->file('bukti_bayaran');
             $fileName = time() . '_' . $file->getClientOriginalName();
-            // $filePath = $file->storeAs('receipts', $fileName, 'public');
-            $filePath = $file->move(public_path('receipts'), $fileName);
+            $filePath = $file->storeAs('receipts', $fileName, 'public');
+            //$filePath = $file->move(public_path('receipts'), $fileName);
             // store data bayaran 
             $bayaran = new ApplicationChangeVesselToolPaymentAtf();
             $bayaran->id_application = $validated['id_application'];

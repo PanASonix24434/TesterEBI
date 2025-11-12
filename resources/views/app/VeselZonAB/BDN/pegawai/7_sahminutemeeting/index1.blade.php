@@ -99,7 +99,7 @@
                                     @endif
                                 </td>
                                 <td>
-                                    <a href="{{ route('mppi-vessel-application-veselzonab.kickoff-minute-decision.create', $review->id) }}" class="col-md btn btn-primary">
+                                    <a href="{{ route('ppv-ab.kickoff-minute-decision.create', $review->id) }}" class="col-md btn btn-primary">
                                         <i class="fas fa-search"></i>
                                     </a>
                                 </td>

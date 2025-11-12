@@ -1,0 +1,8 @@
+/* Ensure select2 dropdowns appear above Bootstrap modals */
+.modal .select2-container,
+.modal .select2-container .select2-dropdown,
+.modal .select2-container .select2-results,
+.modal .select2-container .select2-selection,
+.modal .select2-container--open .select2-dropdown {
+    z-index: 9999;
+}

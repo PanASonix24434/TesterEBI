@@ -283,7 +283,7 @@
                                                                                         <td>{{ number_format($payment['total_amount'] ?? 0, 2) }}</td>
                                                                                         <td>
                                                                                             @if($payment['attachment_path'])
-                                                                                                <a href="{{ asset('receipts/' . $payment['attachment_path']) }}" target="_blank" class="btn btn-sm btn-primary ms-1" title="Lihat Fail">
+                                                                                                <a href="{{ asset('storage/receipts/' . $payment['attachment_path']) }}" target="_blank" class="btn btn-sm btn-primary ms-1" title="Lihat Fail">
                                                                                                     <i class="fa fa-search"></i>
                                                                                                 </a>
                                                                                             @else

@@ -63,7 +63,7 @@
                             <button class="nav-link" id="perakuan-tab" data-bs-toggle="tab" data-bs-target="#perakuan" type="button" role="tab" tabindex="-1">Perakuan</button>
                         </li>
                     </ul>
-                    <form id="laporanForm" method="POST" action="{{ route('mppi-vessel-application-veselzonab.100-vessel-construction-report.submit', $application->id) }}" enctype="multipart/form-data">
+                    <form id="laporanForm" method="POST" action="{{ route('ppv-ab.100-vessel-construction-report.submit', $application->id) }}" enctype="multipart/form-data">
                         @csrf
                         <div class="tab-content mt-3" id="laporanTabContent">
                             <!-- Maklumat Pemeriksa Tab -->
@@ -711,7 +711,7 @@
             }
 
             const form = document.getElementById('laporanForm');
-            form.action = "{{ route('mppi-vessel-application-veselzonab.100-vessel-construction-report.save', $application->id) }}";
+            form.action = "{{ route('ppv-ab.100-vessel-construction-report.save', $application->id) }}";
             form.submit();
         }
 
@@ -723,7 +723,7 @@
             }
 
             const form = document.getElementById('laporanForm');
-            form.action = "{{ route('mppi-vessel-application-veselzonab.100-vessel-construction-report.submit', $application->id) }}";
+            form.action = "{{ route('ppv-ab.100-vessel-construction-report.submit', $application->id) }}";
             form.submit();
         }
 

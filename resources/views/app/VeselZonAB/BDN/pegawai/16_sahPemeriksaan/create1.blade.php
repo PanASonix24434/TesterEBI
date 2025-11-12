@@ -203,13 +203,13 @@
 
         function submitSave() {
             var form = document.getElementById('meetingForm');
-            form.action = "{{ route('mppi-vessel-application-veselzonab.vessel-inspection-meeting-decision.save', $application->id) }}";
+            form.action = "{{ route('ppv-ab.vessel-inspection-meeting-decision.save', $application->id) }}";
             form.submit();
         }
 
         function submitHantar() {
             var form = document.getElementById('meetingForm');
-            form.action = "{{ route('mppi-vessel-application-veselzonab.vessel-inspection-meeting-decision.submit', $application->id) }}";
+            form.action = "{{ route('ppv-ab.vessel-inspection-meeting-decision.submit', $application->id) }}";
             form.submit();
         }
 

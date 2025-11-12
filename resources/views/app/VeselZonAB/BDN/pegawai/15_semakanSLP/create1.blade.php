@@ -98,7 +98,7 @@
                     <h4 class="mb-0" style="color:white;">Tindakan</h4>
                 </div>
                 <div class="card-body">
-                    <form id="mainForm" method="POST" action="{{ route('mppi-vessel-application-veselzonab.slp-activity-review.submit', $application->id) }}" enctype="multipart/form-data">
+                    <form id="mainForm" method="POST" action="{{ route('ppv-ab.slp-activity-review.submit', $application->id) }}" enctype="multipart/form-data">
                         @csrf
 
                         <!-- Review Decision -->
@@ -145,7 +145,7 @@
                     </form>
 
                     <!-- Hidden form for save draft -->
-                    <form id="saveForm" method="POST" action="{{ route('mppi-vessel-application-veselzonab.slp-activity-review.save', $application->id) }}" style="display: none;">
+                    <form id="saveForm" method="POST" action="{{ route('ppv-ab.slp-activity-review.save', $application->id) }}" style="display: none;">
                         @csrf
                         <input type="hidden" name="review_status" id="save_review_status">
                         <input type="hidden" name="ulasan" id="save_ulasan">

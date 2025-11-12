@@ -38,7 +38,7 @@
                                 {{-- //---------------------------------------------------------------------------// --}}
 
                                 <div class="form-container">
-                                <form action="{{ route('mppi-vessel-application-veselzonab.kickoff-meeting.submit', $application->id) }}" method="POST" enctype="multipart/form-data">
+                                <form action="{{ route('ppv-ab.kickoff-meeting.submit', $application->id) }}" method="POST" enctype="multipart/form-data">
                                 @csrf
 
 

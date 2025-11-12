@@ -24,7 +24,7 @@
                     </div>
                 </div>
 
-                <form action="{{ route('mppi-vessel-application-veselzonab.vessel-inspection-meeting.submit', $application->id) }}" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('ppv-ab.vessel-inspection-meeting.submit', $application->id) }}" method="POST" enctype="multipart/form-data">
                     @csrf
 
                     <!-- Cadangan Section -->

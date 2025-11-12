@@ -861,7 +861,7 @@
                         
                         <!-- Tindakan Tab -->
                         <div class="tab-pane fade" id="tindakan" role="tabpanel" aria-labelledby="tindakan-tab">
-                            <form id="paymentForm" action="{{ route('mppi-vessel-application-veselzonab.payment-filling.save', $application->id) }}" method="POST" enctype="multipart/form-data">
+                            <form id="paymentForm" action="{{ route('ppv-ab.payment-filling.save', $application->id) }}" method="POST" enctype="multipart/form-data">
                                 @csrf
                                 <h5 class="mb-4">Terima Bayaran</h5>
                                 

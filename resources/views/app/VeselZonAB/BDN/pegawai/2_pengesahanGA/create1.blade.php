@@ -305,7 +305,7 @@
 
                         function submitDraft() {
                             var form = document.getElementById('reviewForm');
-                            form.action = "{{ route('mppi-vessel-application-veselzonab.ga-review.save', $application->id) }}";
+                            form.action = "{{ route('ppv-ab.ga-review.save', $application->id) }}";
                             form.submit();
                         }
 
@@ -336,7 +336,7 @@
                             }
 
                             var form = document.getElementById('reviewForm');
-                            form.action = "{{ route('mppi-vessel-application-veselzonab.ga-review.submit', $application->id) }}";
+                            form.action = "{{ route('ppv-ab.ga-review.submit', $application->id) }}";
                             form.submit();
                         }
 

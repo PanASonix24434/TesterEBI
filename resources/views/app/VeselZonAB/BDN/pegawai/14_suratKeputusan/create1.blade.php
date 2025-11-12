@@ -65,7 +65,7 @@
                             <button class="nav-link" id="tindakan-tab" data-bs-toggle="tab" data-bs-target="#tindakan" type="button" role="tab" tabindex="-1">Tindakan</button>
                         </li>
                     </ul>
-                    <form id="reviewForm" method="POST" action="{{ route('mppi-vessel-application-veselzonab.result-letter-generation.submit', $application->id) }}" enctype="multipart/form-data">
+                    <form id="reviewForm" method="POST" action="{{ route('ppv-ab.result-letter-generation.submit', $application->id) }}" enctype="multipart/form-data">
                         @csrf
                         <input type="hidden" name="action" value="hantar" id="actionInput">
                         <div class="tab-content mt-3" id="reviewTabContent">
@@ -855,7 +855,7 @@
         // Form submission logic
         function submitFinal() {
             const form = document.getElementById('reviewForm');
-            form.action = "{{ route('mppi-vessel-application-veselzonab.result-letter-generation.submit', $application->id) }}";
+            form.action = "{{ route('ppv-ab.result-letter-generation.submit', $application->id) }}";
             form.submit();
         }
 
@@ -1128,7 +1128,7 @@
             kickoffSearchBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Loading...';
             kickoffSearchBtn.disabled = true;
 
-            const url = `{{ route('mppi-vessel-application-veselzonab.kickoff-minute-files.get', $application->id) }}`;
+            const url = `{{ route('ppv-ab.kickoff-minute-files.get', $application->id) }}`;
             console.log('Fetching URL:', url); // Debug log
 
             // Fetch minute meeting file

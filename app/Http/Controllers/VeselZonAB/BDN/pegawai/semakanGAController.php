@@ -26,16 +26,19 @@ class semakanGAController extends Controller
 
     public function index()
     {
-        $mppiTtCodeId = CodeMaster::where('code', 'VeselZonAB-BDN')->value('id');
+        $mppiTtCodeId = CodeMaster::where('code', 'PPV03A')->value('id');
 
         if (is_null($mppiTtCodeId)) {
-            Log::error("Code 'VeselZonAB-BDN' not found in CodeMaster table. Cannot filter applications.");
+            Log::error("Code 'PPV03A' not found in CodeMaster table. Cannot filter applications.");
             return ZonABVesselApplication::whereRaw('0 = 1')->paginate(10);
         }
 
         $reviews = ZonABVesselApplication::with(['user', 'vessel', 'applicationStatus'])
             ->where('application_type_id', $mppiTtCodeId)
             ->where('sequence_no', '102')
+            ->whereHas('applicationStatus', function($query) {
+                $query->where('type', 'PPV03A');
+            })
             ->orderBy('created_at', 'desc')
             ->paginate(10);
 
@@ -98,7 +101,7 @@ class semakanGAController extends Controller
             ]);
         }
 
-        return redirect()->route('mppi-vessel-application-veselzonab.ga-review.index')->with('success', 'Draf berjaya disimpan!');
+        return redirect()->route('ppv-ab.ga-review.index')->with('success', 'Draf berjaya disimpan!');
     }
 
     public function submit(Request $request, $id)
@@ -138,7 +141,7 @@ class semakanGAController extends Controller
             if ($validated['review_status'] == 1 && $validated['approval_no']) {
                 // Status: Sah (Lulus)
                 $rr = $application->update([
-                    'application_status_id' => CodeMaster::where('code', '103')->where('type', 'VeselZonAB-BDN')->first()->id,
+                    'application_status_id' => CodeMaster::where('code', '103')->where('type', 'PPV03A')->first()->id,
                     'approval_ga_no' => $validated['approval_no'],
                     'sequence_no' => '103',
                     'status' => 'Pengesahan Diterima',
@@ -153,7 +156,7 @@ class semakanGAController extends Controller
             } elseif ($validated['review_status'] == -1) {
                 // Status: Tidak Sah (Tidak Lulus)
                 $tt = $application->update([
-                    'application_status_id' => CodeMaster::where('code', '100')->where('type', 'VeselZonAB-BDN')->first()->id,
+                    'application_status_id' => CodeMaster::where('code', '100')->where('type', 'PPV03A')->first()->id,
                     'sequence_no' => '100',
                     'status' => 'Pengesahan Ditolak',
                     'is_complete' => 0,
@@ -168,7 +171,7 @@ class semakanGAController extends Controller
             } elseif ($validated['review_status'] == 0) {
                 // Status: Tidak Lengkap
                 $yy = $application->update([
-                    'application_status_id' => CodeMaster::where('code', '100')->where('type', 'VeselZonAB-BDN')->first()->id,
+                    'application_status_id' => CodeMaster::where('code', '100')->where('type', 'PPV03A')->first()->id,
                     'sequence_no' => '100',
                     'status' => 'Tidak Lengkap',
                     'is_complete' => 0,
@@ -207,7 +210,7 @@ class semakanGAController extends Controller
 
 
             DB::commit();
-            return redirect()->route('mppi-vessel-application-veselzonab.ga-review.index')->with('success', 'Semakan berjaya dihantar!');
+            return redirect()->route('ppv-ab.ga-review.index')->with('success', 'Semakan berjaya dihantar!');
 
         } catch (\Exception $e) {
              

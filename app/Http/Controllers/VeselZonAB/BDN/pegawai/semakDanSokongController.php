@@ -29,8 +29,8 @@ class semakDanSokongController extends Controller
 {
     public function index()
     {
-        // Get the ID for the 'VeselZonAB-BDN' application type from CodeMaster
-        $mppiBdnCodeId = CodeMaster::where('code', 'VeselZonAB-BDN')->value('id');
+        // Get the ID for the 'PPV03A' application type from CodeMaster
+        $mppiBdnCodeId = CodeMaster::where('code', 'PPV03A')->value('id');
 
         if (is_null($mppiBdnCodeId)) {
             return ZonABVesselApplication::whereRaw('0 = 1')->paginate(10);
@@ -39,6 +39,9 @@ class semakDanSokongController extends Controller
         $reviews = ZonABVesselApplication::with(['user', 'vessel', 'applicationStatus'])
             ->where('application_type_id', $mppiBdnCodeId)
             ->where('sequence_no', '115')
+            ->whereHas('applicationStatus', function($query) {
+                $query->where('type', 'PPV03A');
+            })
             ->orderBy('created_at', 'desc')
             ->paginate(10);
 
@@ -99,7 +102,7 @@ class semakDanSokongController extends Controller
             ]);
         }
 
-        return redirect()->route('mppi-vessel-application-veselzonab.review-and-support.index')->with('success', 'Semakan Laporan berjaya disimpan.');
+        return redirect()->route('ppv-ab.review-and-support.index')->with('success', 'Semakan Laporan berjaya disimpan.');
     }
 
     public function submit(Request $request, $id)
@@ -129,7 +132,7 @@ class semakDanSokongController extends Controller
         if ($request->support_status === '1') {
             // If Sokong (Support = 1), application is approved regardless of review status
             $application->update([
-                'application_status_id' => CodeMaster::where('code', '116')->where('type', 'VeselZonAB-BDN')->first()->id,
+                'application_status_id' => CodeMaster::where('code', '116')->where('type', 'PPV03A')->first()->id,
                 'sequence_no' => '116',
                 'status' => 'Diluluskan',
                 'updated_at' => now(),
@@ -137,14 +140,14 @@ class semakDanSokongController extends Controller
         } else {
             // If Tidak Sokong (Support = 0), application is rejected
             $application->update([
-                'application_status_id' => CodeMaster::where('code', '113')->where('type', 'VeselZonAB-BDN')->first()->id,
+                'application_status_id' => CodeMaster::where('code', '113')->where('type', 'PPV03A')->first()->id,
                 'sequence_no' => '100',
                 'status' => 'Permohonan Ditolak',
                 'updated_at' => now(),
             ]);
         }
 
-        return redirect()->route('mppi-vessel-application-veselzonab.form.index')->with('success', 'Semakan Laporan berjaya dihantar.');
+        return redirect()->route('ppv-ab.form.index')->with('success', 'Semakan Laporan berjaya dihantar.');
     }
 
     public function getKickoffMinuteFiles($id)

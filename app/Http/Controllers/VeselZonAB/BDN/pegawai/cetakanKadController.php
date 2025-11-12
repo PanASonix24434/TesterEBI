@@ -32,12 +32,12 @@ class cetakanKadController extends Controller
 
     public function index()
     {
-        // 1. Get the ID for the 'VeselZonAB-TT' application type from CodeMaster
-        $mppiTtCodeId = CodeMaster::where('code', 'VeselZonAB-BDN')->value('id');
+        // 1. Get the ID for the 'PPV03B' application type from CodeMaster
+        $mppiTtCodeId = CodeMaster::where('code', 'PPV03A')->value('id');
 
-        // Handle case where 'VeselZonAB-TT' code might not exist (important for robustness)
+        // Handle case where 'PPV03B' code might not exist (important for robustness)
         if (is_null($mppiTtCodeId)) {
-            Log::error("Code 'VeselZonAB-TT' not found in CodeMaster table. Cannot filter applications.");
+            Log::error("Code 'PPV03B' not found in CodeMaster table. Cannot filter applications.");
             // Return an empty paginated collection to prevent errors on the view
             $applications = ZonABVesselApplication::where('sequence_no', 126)->paginate(10); // Return empty paginator
         }
@@ -47,6 +47,9 @@ class cetakanKadController extends Controller
         $reviews = ZonABVesselApplication::with(['user', 'vessel', 'applicationStatus']) // Include 'vessel' and 'applicationStatus' if used in the view
             ->where('application_type_id', $mppiTtCodeId)
             ->where('sequence_no', '126')
+            ->whereHas('applicationStatus', function($query) {
+                $query->where('type', 'PPV03A');
+            })
             ->orderBy('created_at', 'desc')
             ->paginate(10); // THIS IS THE ONLY PLACE YOU CALL A TERMINAL METHOD (get() or paginate())
 
@@ -127,7 +130,7 @@ class cetakanKadController extends Controller
 
             // Update application status to 'Kad Telah Dicetak'
             $nextStatus = CodeMaster::where('code', '126')
-                ->where('type', 'VeselZonAB-BDN')
+                ->where('type', 'PPV03A')
                 ->first();
             
             if ($nextStatus) {
@@ -150,7 +153,7 @@ class cetakanKadController extends Controller
 
             DB::commit();
 
-            return redirect()->route('mppi-vessel-application-veselzonab.generate-card.index')
+            return redirect()->route('ppv-ab.generate-card.index')
                 ->with('success', 'Cetakan kad telah berjaya direkodkan.');
 
         } catch (\Exception $e) {

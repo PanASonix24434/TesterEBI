@@ -27,12 +27,12 @@ class janasuratKickoffController extends Controller
 
     public function index()
     {
-        // 1. Get the ID for the 'VeselZonAB-TT' application type from CodeMaster
-        $mppiTtCodeId = CodeMaster::where('code', 'VeselZonAB-BDN')->value('id');
+        // 1. Get the ID for the 'PPV03B' application type from CodeMaster
+        $mppiTtCodeId = CodeMaster::where('code', 'PPV03A')->value('id');
 
-        // Handle case where 'VeselZonAB-TT' code might not exist (important for robustness)
+        // Handle case where 'PPV03B' code might not exist (important for robustness)
         if (is_null($mppiTtCodeId)) {
-            Log::error("Code 'VeselZonAB-TT' not found in CodeMaster table. Cannot filter applications.");
+            Log::error("Code 'PPV03B' not found in CodeMaster table. Cannot filter applications.");
             // Return an empty paginated collection to prevent errors on the view
             return ZonABVesselApplication::whereRaw('0 = 1')->paginate(10); // Return empty paginator
         }
@@ -42,6 +42,9 @@ class janasuratKickoffController extends Controller
         $reviews = ZonABVesselApplication::with(['user', 'vessel', 'applicationStatus']) // Include 'vessel' and 'applicationStatus' if used in the view
             ->where('application_type_id', $mppiTtCodeId)
             ->where('sequence_no', '104')
+            ->whereHas('applicationStatus', function($query) {
+                $query->where('type', 'PPV03A');
+            })
             ->orderBy('created_at', 'desc')
             ->paginate(10); // THIS IS THE ONLY PLACE YOU CALL A TERMINAL METHOD (get() or paginate())
 
@@ -154,7 +157,7 @@ class janasuratKickoffController extends Controller
             // For draft saves, we don't create minute meeting records yet
             // They will be created when the form is finally submitted
 
-            return redirect()->route('mppi-vessel-application-veselzonab.confirm-meeting.index')->with('success', 'Tarikh mesyuarat berjaya dikemaskini.');
+            return redirect()->route('ppv-ab.confirm-meeting.index')->with('success', 'Tarikh mesyuarat berjaya dikemaskini.');
 
         } catch (\Illuminate\Validation\ValidationException $e) {
             return redirect()->back()
@@ -317,9 +320,9 @@ class janasuratKickoffController extends Controller
         }
 
         // Get the CodeMaster record safely
-        $codeMaster = CodeMaster::where('code', '105')->where('type', 'VeselZonAB-BDN')->first();
+        $codeMaster = CodeMaster::where('code', '105')->where('type', 'PPV03A')->first();
         if (!$codeMaster) {
-            Log::error('CodeMaster record with code 105 and type VeselZonAB-BDN not found');
+            Log::error('CodeMaster record with code 105 and type PPV03A not found');
             throw new \Exception('Application status configuration not found');
         }
 
@@ -331,7 +334,7 @@ class janasuratKickoffController extends Controller
             'updated_at' => now(),
         ]);
 
-            return redirect()->route('mppi-vessel-application-veselzonab.confirm-meeting.index')->with('success', 'Tarikh mesyuarat berjaya dikemaskini dan emel telah dihantar.');
+            return redirect()->route('ppv-ab.confirm-meeting.index')->with('success', 'Tarikh mesyuarat berjaya dikemaskini dan emel telah dihantar.');
 
         } catch (\Illuminate\Validation\ValidationException $e) {
             return redirect()->back()

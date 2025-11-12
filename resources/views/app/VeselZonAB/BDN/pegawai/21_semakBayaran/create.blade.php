@@ -723,7 +723,7 @@
                         <!-- Tindakan Tab -->
                         <div class="tab-pane fade" id="tindakan" role="tabpanel">
 
-                            <form method="POST" action="{{ route('mppi-vessel-application-veselzonab.payment-confirm.submit', $application->id) }}" id="paymentConfirmationForm">
+                            <form method="POST" action="{{ route('ppv-ab.payment-confirm.submit', $application->id) }}" id="paymentConfirmationForm">
                                 @csrf
 
                                 <h5 class="fw-bold mb-0">Tindakan: Pengesahan Resit Pembayaran</h5>

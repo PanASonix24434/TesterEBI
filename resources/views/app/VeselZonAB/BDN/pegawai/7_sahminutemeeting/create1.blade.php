@@ -508,7 +508,7 @@
                                             <br>
                                             <h5 class="mb-3">Status Pengesahan <span class="text-danger">*</span></h5>
                                             
-                                            <form action="{{ route('mppi-vessel-application-veselzonab.kickoff-minute-decision.submit', $application->id) }}" method="POST" id="semakan_form">
+                                            <form action="{{ route('ppv-ab.kickoff-minute-decision.submit', $application->id) }}" method="POST" id="semakan_form">
                                                 @csrf
                                                 <input type="hidden" name="id" value="{{ $application->id }}">
                                                 <input type="hidden" name="action_type" id="action_type" value="">
@@ -721,7 +721,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 function saveAsDraft() {
     document.getElementById('action_type').value = 'draft';
-    document.getElementById('semakan_form').action = "{{ route('mppi-vessel-application-veselzonab.kickoff-minute-decision.save', $application->id) }}";
+    document.getElementById('semakan_form').action = "{{ route('ppv-ab.kickoff-minute-decision.save', $application->id) }}";
     document.getElementById('semakan_form').submit();
 }
 
@@ -744,7 +744,7 @@ function submitSemakan() {
     }
 
     document.getElementById('action_type').value = 'submit';
-    document.getElementById('semakan_form').action = "{{ route('mppi-vessel-application-veselzonab.kickoff-minute-decision.submit', $application->id) }}";
+    document.getElementById('semakan_form').action = "{{ route('ppv-ab.kickoff-minute-decision.submit', $application->id) }}";
     document.getElementById('semakan_form').submit();
 }
 </script>

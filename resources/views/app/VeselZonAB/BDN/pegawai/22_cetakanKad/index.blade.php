@@ -89,7 +89,7 @@
                                     <span class="btn col-md bg-warning" style="pointer-events: none; cursor: default;">Cetak Kad</span>
                                 </td>
                                 <td>
-                                    <a href="{{ route('mppi-vessel-application-veselzonab.generate-card.create', $review->id) }}" class="col-md btn btn-primary">
+                                    <a href="{{ route('ppv-ab.generate-card.create', $review->id) }}" class="col-md btn btn-primary">
                                         <i class="fas fa-search"></i>
                                     </a>
                                 </td>

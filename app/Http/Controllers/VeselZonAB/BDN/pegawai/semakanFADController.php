@@ -21,12 +21,12 @@ class semakanFADController extends Controller
 
     public function index()
     {
-        // 1. Get the ID for the 'VeselZonAB-TT' application type from CodeMaster
-        $mppiTtCodeId = CodeMaster::where('code', 'VeselZonAB-BDN')->value('id');
+        // 1. Get the ID for the 'PPV03B' application type from CodeMaster
+        $mppiTtCodeId = CodeMaster::where('code', 'PPV03A')->value('id');
 
-        // Handle case where 'VeselZonAB-TT' code might not exist (important for robustness)
+        // Handle case where 'PPV03B' code might not exist (important for robustness)
         if (is_null($mppiTtCodeId)) {
-            Log::error("Code 'VeselZonAB-TT' not found in CodeMaster table. Cannot filter applications.");
+            Log::error("Code 'PPV03B' not found in CodeMaster table. Cannot filter applications.");
             // Return an empty paginated collection to prevent errors on the view
             return ZonABVesselApplication::whereRaw('0 = 1')->paginate(10); // Return empty paginator
         }
@@ -36,6 +36,9 @@ class semakanFADController extends Controller
         $reviews = ZonABVesselApplication::with(['user', 'vessel', 'applicationStatus']) // Include 'vessel' and 'applicationStatus' if used in the view
             ->where('application_type_id', $mppiTtCodeId)
             ->where('sequence_no', '101')
+            ->whereHas('applicationStatus', function($query) {
+                $query->where('type', 'PPV03A');
+            })
             ->orderBy('is_complete', 'asc')
             ->orderBy('created_at', 'desc')
             ->paginate(10); // THIS IS THE ONLY PLACE YOU CALL A TERMINAL METHOD (get() or paginate())
@@ -102,7 +105,7 @@ class semakanFADController extends Controller
             }
 
             DB::commit();
-            return redirect()->route('mppi-vessel-application-veselzonab.form-review.index')->with('success', 'Draf berjaya disimpan!');
+            return redirect()->route('ppv-ab.form-review.index')->with('success', 'Draf berjaya disimpan!');
 
         } catch (\Exception $e) {
             DB::rollBack();
@@ -168,7 +171,7 @@ class semakanFADController extends Controller
 
             if ($validated['review_status'] == '1') {
                 $application->update([
-                    'application_status_id' => CodeMaster::where('code', '102')->where('type', 'VeselZonAB-BDN')->first()->id,
+                    'application_status_id' => CodeMaster::where('code', '102')->where('type', 'PPV03A')->first()->id,
                     'updated_at' => now(),
                     'is_complete' => 1,
                     'sequence_no' => '102',
@@ -184,7 +187,7 @@ class semakanFADController extends Controller
             }
 
             DB::commit();
-            return redirect()->route('mppi-vessel-application-veselzonab.form-review.index')->with('success', 'Semakan berjaya disimpan!');
+            return redirect()->route('ppv-ab.form-review.index')->with('success', 'Semakan berjaya disimpan!');
 
         } catch (\Exception $e) {
             DB::rollBack();

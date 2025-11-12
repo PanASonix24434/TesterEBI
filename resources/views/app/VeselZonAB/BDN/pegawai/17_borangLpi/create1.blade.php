@@ -465,9 +465,9 @@ document.addEventListener('DOMContentLoaded', function() {
         
         switch(action) {
             case 'save':
-                url = "{{ route('mppi-vessel-application-veselzonab.lpi-form.save', $application->id) }}";
+                url = "{{ route('ppv-ab.lpi-form.save', $application->id) }}";
                 successMessage = 'Borang LPI berjaya disimpan!';
-                redirectUrl = "{{ route('mppi-vessel-application-veselzonab.lpi-form.index') }}";
+                redirectUrl = "{{ route('ppv-ab.lpi-form.index') }}";
                 break;
                 
             case 'next':
@@ -476,9 +476,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 return;
                 
             case 'submit':
-                url = "{{ route('mppi-vessel-application-veselzonab.lpi-form.save', $application->id) }}";
+                url = "{{ route('ppv-ab.lpi-form.save', $application->id) }}";
                 successMessage = 'Borang LPI berjaya dihantar dan workflow berjaya diadvance!';
-                redirectUrl = "{{ route('mppi-vessel-application-veselzonab.lpi-form.index') }}";
+                redirectUrl = "{{ route('ppv-ab.lpi-form.index') }}";
                 break;
                 
             default:

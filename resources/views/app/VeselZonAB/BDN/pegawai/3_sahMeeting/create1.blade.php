@@ -297,7 +297,7 @@
                                 }
 
                                 var form = document.getElementById('meetingForm');
-                                form.action = "{{ route('mppi-vessel-application-veselzonab.confirm-meeting.save', $application->id) }}";
+                                form.action = "{{ route('ppv-ab.confirm-meeting.save', $application->id) }}";
 
                                 // Refresh CSRF token before submission
                                 refreshCSRFToken().then(() => {
@@ -327,7 +327,7 @@
                                 }
 
                                 var form = document.getElementById('meetingForm');
-                                form.action = "{{ route('mppi-vessel-application-veselzonab.confirm-meeting.submit', $application->id) }}";
+                                form.action = "{{ route('ppv-ab.confirm-meeting.submit', $application->id) }}";
 
                                 // Refresh CSRF token before submission
                                 refreshCSRFToken().then(() => {

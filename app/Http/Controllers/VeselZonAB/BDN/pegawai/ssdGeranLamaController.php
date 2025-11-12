@@ -24,12 +24,12 @@ class ssdGeranLamaController extends Controller
 
     public function index()
     {
-        // 1. Get the ID for the 'VeselZonAB-TT' application type from CodeMaster
-        $mppiTtCodeId = CodeMaster::where('code', 'VeselZonAB-BDN')->value('id');
+        // 1. Get the ID for the 'PPV03B' application type from CodeMaster
+        $mppiTtCodeId = CodeMaster::where('code', 'PPV03A')->value('id');
 
-        // Handle case where 'VeselZonAB-TT' code might not exist (important for robustness)
+        // Handle case where 'PPV03B' code might not exist (important for robustness)
         if (is_null($mppiTtCodeId)) {
-            Log::error("Code 'VeselZonAB-TT' not found in CodeMaster table. Cannot filter applications.");
+            Log::error("Code 'PPV03B' not found in CodeMaster table. Cannot filter applications.");
             // Return an empty paginated collection to prevent errors on the view
             return ZonABVesselApplication::whereRaw('0 = 1')->paginate(10); // Return empty paginator
         }
@@ -39,6 +39,9 @@ class ssdGeranLamaController extends Controller
         $reviews = ZonABVesselApplication::with(['user', 'vessel', 'applicationStatus']) // Include 'vessel' and 'applicationStatus' if used in the view
             ->where('application_type_id', $mppiTtCodeId)
             ->where('sequence_no', '123')
+            ->whereHas('applicationStatus', function($query) {
+                $query->where('type', 'PPV03A');
+            })
             ->orderBy('created_at', 'desc')
             ->paginate(10); // THIS IS THE ONLY PLACE YOU CALL A TERMINAL METHOD (get() or paginate())
 
@@ -72,7 +75,7 @@ class ssdGeranLamaController extends Controller
             $application->update([
                 'old_ssd_license' => $validated['no_ssd_lesen'],
                 'old_ssd_grant' => $validated['no_ssd_geran'],
-                'application_status_id' => CodeMaster::where('code', '124')->where('type', 'VeselZonAB-BDN')->first()->id,
+                'application_status_id' => CodeMaster::where('code', '124')->where('type', 'PPV03A')->first()->id,
                 'updated_at' => now(),
                 'sequence_no' => '124',
                 'status' => 'Maklumat SSD Lama Telah Diterima',
@@ -80,7 +83,7 @@ class ssdGeranLamaController extends Controller
 
             DB::commit();
 
-            return redirect()->route('mppi-vessel-application-veselzonab.payment-filling.create', $application->id)->with('success', 'Maklumat SSD lama berjaya dihantar.');
+            return redirect()->route('ppv-ab.payment-filling.create', $application->id)->with('success', 'Maklumat SSD lama berjaya dihantar.');
 
         } catch (\Exception $e) {
             DB::rollBack();

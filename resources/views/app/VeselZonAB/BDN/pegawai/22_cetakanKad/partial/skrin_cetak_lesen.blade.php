@@ -209,7 +209,7 @@
                     const appId = form.action.split('/').pop();
                     
                     // Open print card in new window
-                    const printUrl = `/mppi-vessel-application-veselzonab/generate-card/print-card/${appId}?ssd_no_baru=${encodeURIComponent(serial)}`;
+                    const printUrl = `/ppv-ab/generate-card/print-card/${appId}?ssd_no_baru=${encodeURIComponent(serial)}`;
                     const printWindow = window.open(printUrl, '_blank', 'width=800,height=600');
                     
                     if (!printWindow) {

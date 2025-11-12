@@ -64,7 +64,7 @@
             <div class="card">
                 <div class="card-header bg-primary d-flex justify-content-between align-items-center">
                     <h4 class="mb-0" style="color:white;">Senarai Permohonan</h4>
-                    <a href="{{ route('mppi-vessel-application-veselzonab.form.create') }}" class="btn btn-custom ms-auto">Mohon</a>
+                    <a href="{{ route('ppv-ab.form.create') }}" class="btn btn-custom ms-auto">Mohon</a>
                 </div>
 
                 <div class="card-body">
@@ -171,23 +171,23 @@
                                 {{-- Tindakan --}}
                                 <td class="text-left"> 
                                     @if($app->sequence_no == 103)
-                                    <a href="{{ route('mppi-vessel-application-veselzonab.kickoff-meeting.create', $app->id) }}" class="col-md btn btn-primary">
+                                    <a href="{{ route('ppv-ab.kickoff-meeting.create', $app->id) }}" class="col-md btn btn-primary">
                                         <i class="fas fa-search"></i>
                                     </a>
                                     @elseif($app->sequence_no == 108)
-                                    <a href="{{ route('mppi-vessel-application-veselzonab.50-vessel-construction-meeting.create', $app->id) }}" class="col-md btn btn-primary">
+                                    <a href="{{ route('ppv-ab.50-vessel-construction-meeting.create', $app->id) }}" class="col-md btn btn-primary">
                                         <i class="fas fa-search"></i>
                                     </a>
                                     @elseif($app->sequence_no == 111)
-                                    <a href="{{ route('mppi-vessel-application-veselzonab.100-vessel-construction-meeting.create', $app->id) }}" class="col-md btn btn-primary">
+                                    <a href="{{ route('ppv-ab.100-vessel-construction-meeting.create', $app->id) }}" class="col-md btn btn-primary">
                                         <i class="fas fa-search"></i>
                                     </a>
                                     @elseif($app->sequence_no == 117)
-                                    <a href="{{ route('mppi-vessel-application-veselzonab.slp-activity-declaration.create', $app->id) }}" class="col-md btn btn-primary">
+                                    <a href="{{ route('ppv-ab.slp-activity-declaration.create', $app->id) }}" class="col-md btn btn-primary">
                                         <i class="fas fa-search"></i>
                                     </a>
                                     @elseif($app->sequence_no == 119)
-                                    <a href="{{ route('mppi-vessel-application-veselzonab.vessel-inspection-meeting.create', $app->id) }}" class="col-md btn btn-primary">
+                                    <a href="{{ route('ppv-ab.vessel-inspection-meeting.create', $app->id) }}" class="col-md btn btn-primary">
                                         <i class="fas fa-search"></i>
                                     </a>
                                     @endif

@@ -22,11 +22,22 @@ class meetingController extends Controller
 
     public function index()
     {
+        // Get the ID for the 'PPV03A' application type from CodeMaster
+        $mppiTtCodeId = \App\Models\CodeMaster::where('code', 'PPV03A')->value('id');
 
+        if (is_null($mppiTtCodeId)) {
+            // Return an empty paginated collection if code not found
+            $reviews = Application::whereRaw('0 = 1')->paginate(10);
+            return view('app.VeselZonAB.BDN.pegawai.5_minutemeetingKickoff.index1', compact('reviews'));
+        }
         
         // Get applications with sequence_no = '105' for meeting kickoff
-        $reviews = Application::with(['vessel'])
+        $reviews = Application::with(['vessel', 'applicationStatus'])
+            ->where('application_type_id', $mppiTtCodeId)
             ->where('sequence_no', '105')
+            ->whereHas('applicationStatus', function($query) {
+                $query->where('type', 'PPV03A');
+            })
             ->orderBy('created_at', 'desc')
             ->paginate(10);
 

@@ -68,7 +68,7 @@
                 <div class="row">
                     <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
                         <!-- Card -->
-                        <div class="card mb-10">                                      
+                        <div class="card mb-10">
                             <!-- Tab content -->
                             <div class="tab-content p-4" id="pills-tabContent-javascript-behavior">
                                 <div class="tab-pane tab-example-design fade show active" id="pills-javascript-behavior-design"
@@ -97,7 +97,7 @@
                                                     </div>
                                                 </div>
                                                 <div class="row mb-3">
-                                                    
+
                                                     <div class="col-6 mb-2">
                                                         <label for="no_rujukan_permohonan" class="form-label">No. Rujukan</label>
                                                         <input type="text" id="no_rujukan_permohonan" name="no_rujukan_permohonan" class="form-control fs-5" value="{{ $applications->no_rujukan ?? '' }}" readonly>
@@ -128,16 +128,16 @@
                                                         <input type="text" id="spesis_ikan_dimohon" name="spesis_ikan_dimohon" class="form-control" value="{{ $atf->fish_species_fishing_request ?? '' }}" readonly>
                                                     </div>
                                                 </div>
-                                                
-                                        </div> 
-                                        
+
+                                        </div>
+
                                         <br>
 
                                         <div class="row">
                                             <div class="col-12 mb-2">
-                                                
+
                                                 <div class="tab-content p-4" id="myTabContent">
-                                                    
+
                                                     <div class="tab-pane fade show active" id="tindakan" role="tabpanel" aria-labelledby="tindakan-tab">
                                                         <div id="receiptSection" class="tab-pane-content">
 
@@ -184,6 +184,57 @@
                                                                     <i class="fa fa-check me-1"></i> Masukkan
                                                                     </button>
                                                                 </div>
+                                                            </div>
+                                                            @if(count($dataPembayaran) > 0)
+                                                                <div class="col-12 mt-4">
+                                                                    <h5 class="fw-bold mb-0">Maklumat Bayaran</h5>
+                                                                    <small class="text-muted">Senarai butiran pembayaran oleh pemohon</small>
+                                                                    <hr>
+
+                                                                    <div class="rounded border p-1">
+                                                                        <table class="table-borderless table">
+                                                                            <thead class="table-primary">
+                                                                                <tr>
+                                                                                    <th style="width: 5%;">Bil</th>
+                                                                                    <th style="width: 25%;">No. Resit</th>
+                                                                                    <th style="width: 25%;">Tarikh Resit</th>
+                                                                                    <th style="width: 55%;">Item</th>
+                                                                                    <th style="width: 55%;">RM</th>
+                                                                                    <th style="width: 20%;">Bukti Bayaran</th>
+                                                                                </tr>
+                                                                            </thead>
+                                                                            <tbody>
+                                                                                @foreach($dataPembayaran as $payment)
+                                                                                    <tr>
+                                                                                        <td>{{ $loop->iteration }}</td>
+                                                                                        <td>{{ $payment['receipt_no'] ?? '-' }}</td>
+                                                                                        <td>{{ $payment['receipt_date'] ? \Carbon\Carbon::parse($payment['receipt_date'])->format('d-m-Y') : '-' }}</td>
+                                                                                        <td>@php
+
+                                                                                                echo '<ul class="mb-0 ps-3">';
+                                                                                                foreach($payment['items'] as $it) {
+                                                                                                        echo '<li>' . $it['description'] . ' - RM ' . number_format($it['amount'], 2) . '</li>';
+                                                                                                }
+                                                                                                echo '</ul>';
+
+                                                                                            @endphp
+                                                                                        </td>
+                                                                                        <td>{{ number_format($payment['total_amount'] ?? 0, 2) }}</td>
+                                                                                        <td>
+                                                                                            @if($payment['attachment_path'])
+                                                                                                <a href="{{ asset('storage/'receipts/' . $payment['attachment_path']) }}" target="_blank" class="btn btn-sm btn-primary ms-1" title="Lihat Fail">
+                                                                                                    <i class="fa fa-search"></i>
+                                                                                                </a>
+                                                                                            @else
+                                                                                                -
+                                                                                            @endif
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                @endforeach
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </div>
+
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -191,7 +242,7 @@
 
                                                         <div class="card-footer bg-white mt-4">
                                                             <div class="d-flex justify-content-end gap-2">
-                                                                
+
                                                                 <button type="button" id="submitBtn" class="btn btn-success">
                                                                     <i class="fa fa-paper-plane me-1"></i> Hantar
                                                                 </button>
@@ -222,13 +273,13 @@
                                                                                     <td>{{ $payment['receipt_no'] ?? '-' }}</td>
                                                                                     <td>{{ $payment['receipt_date'] ? \Carbon\Carbon::parse($payment['receipt_date'])->format('d-m-Y') : '-' }}</td>
                                                                                     <td>@php
-                                                                                            
+
                                                                                             echo '<ul class="mb-0 ps-3">';
                                                                                             foreach($payment['items'] as $it) {
                                                                                                     echo '<li>' . $it['description'] . ' - RM ' . number_format($it['amount'], 2) . '</li>';
                                                                                             }
                                                                                             echo '</ul>';
-                                                                                        
+
                                                                                         @endphp
                                                                                     </td>
                                                                                     <td>{{ number_format($payment['total_amount'] ?? 0, 2) }}</td>
@@ -248,7 +299,7 @@
                                                                 </div>
 
                                                             </div>
-                                                            
+
                                                             <div class="col-12 mt-4">
 
                                                                 <h5 class="fw-bold mb-0">Butiran ATF</h5>
@@ -259,7 +310,7 @@
                                                                     @csrf
                                                                     <input type="hidden" name="id_application" value="{{ $applications->id }}">
                                                                     <div class="row">
-                                                                        
+
                                                                         <div class="col-6 mb-2">
                                                                             <div class="form-group">
                                                                                 <label for="no_pendaftaran_rfmo">No. Pendaftaran RFMO</label>
@@ -272,14 +323,14 @@
                                                                                 <input type="date" class="form-control" id="tarikh_serahan_sijil_atf" name="tarikh_serahan_sijil_atf">
                                                                             </div>
                                                                         </div>
-                                                                    </div>  
+                                                                    </div>
                                                                     <div class="row">
                                                                         <div class="col-12 text-lg-right mb-2">
                                                                             <button type="button" class="btn btn-primary btn-sm" id="addSerahanAtf">Simpan</button>
                                                                         </div>
-                                                                    </div> 
-                                                                </form> 
-                                                                @if($atf->rfmo_number || $atf->date_return_old_atf)                
+                                                                    </div>
+                                                                </form>
+                                                                @if($atf->rfmo_number || $atf->date_return_old_atf)
                                                                 <div class="col-12">
                                                                     <label class="form-label text-primary">Maklumat RFMO & Tarikh Serahan Sijil ATF Terdahulu</label>
                                                                     <hr class="mt-0 text-primary" style="border-top: 2px solid;">
@@ -307,15 +358,15 @@
                                                             </div>
                                                         @endif
                                                     </div>
-                                                    
+
                                                 </div>
-                                                
+
                                             </div>
                                         </div>
-                                        
+
                                     </div>
                                 </div>
-                            </div>   
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -329,12 +380,12 @@
     </div>
 @endsection
 
-@push('scripts')     
-<script src="{{ asset('plugins/bootstrap-datepicker/dist/js/bootstrap-datepicker.js') }}"></script>     
-<script src="{{ asset('plugins/sweetalert2/sweetalert2.min.js') }}"></script>     
-<script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>     
+@push('scripts')
+<script src="{{ asset('plugins/bootstrap-datepicker/dist/js/bootstrap-datepicker.js') }}"></script>
+<script src="{{ asset('plugins/sweetalert2/sweetalert2.min.js') }}"></script>
+<script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
 
-<script type="text/javascript">  
+<script type="text/javascript">
 
 (function() {
     const container = document.getElementById('rcp_receipts_wrap');
@@ -723,49 +774,49 @@ $("#addSerahanAtf").on('click', function() {
 
 });
 
-$("#saveBtn").on('click', function() {         
-    let status_permohonan = $('input[name="status_semakan_pegawai"]:checked').val();         
-    let ulasan_pegawai_penggesahan = $('#ulasan_pegawai_penggesahan').val().trim();        
+$("#saveBtn").on('click', function() {
+    let status_permohonan = $('input[name="status_semakan_pegawai"]:checked').val();
+    let ulasan_pegawai_penggesahan = $('#ulasan_pegawai_penggesahan').val().trim();
 
-    if (!status_permohonan) {             
-        showAlert('error', 'Sila pilih status permohonan.', 'Ralat');             
-        return;         
-    }          
+    if (!status_permohonan) {
+        showAlert('error', 'Sila pilih status permohonan.', 'Ralat');
+        return;
+    }
 
-    if (status_permohonan == '0' && ulasan_semakan === '') {             
-        showAlert('error', 'Sila berikan ulasan semakan untuk permohonan yang tidak lengkap.', 'Ralat');             
-        return;         
-    }          
+    if (status_permohonan == '0' && ulasan_semakan === '') {
+        showAlert('error', 'Sila berikan ulasan semakan untuk permohonan yang tidak lengkap.', 'Ralat');
+        return;
+    }
 
-    showAlert('warning', 'Adakah anda pasti untuk menghantar semakan ini?', 'Sahkan Tindakan', function() {             
-        var formData = $("#ulasan_fda").serialize();    
+    showAlert('warning', 'Adakah anda pasti untuk menghantar semakan ini?', 'Sahkan Tindakan', function() {
+        var formData = $("#ulasan_fda").serialize();
 
-        $.ajax({                 
-            url: "{{ route('pptpu.reviewSubmit') }}",                 
-            method: "POST",                 
-            data: formData,               
-            headers: {                     
-                "X-CSRF-TOKEN": $('input[name="_token"]').val(),                     
-                "Accept": "application/json"                 
-            },                
-            beforeSend: function() {                     
-                $('#saveBtn').prop('disabled', true).text('Menyimpan...');                 
-            },                 
-            success: function(response) {                     
-                if (response.status == 'success') {                         
-                    showAlert('success', response.message || 'Semakan permohonan berjaya disimpan.', 'Berjaya', function() {                             
-                        window.location.href = "{{ route('pptpu.fad_list') }}";                         
-                    });                     
-                } else {                         
-                    showAlert('error', response.message || 'Terdapat ralat semasa menyimpan semakan.', 'Ralat');                     
-                }                 
-            },                 
-            error: function(xhr, status, error) {                     
-                let errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : 'Terdapat ralat semasa menyimpan semakan.';                     
-                showAlert('error', errorMessage, 'Ralat');                 
-            },                 
-            complete: function() {                     
-                $('#saveBtn').prop('disabled', false).html('<i class="fas fa-save"></i> Simpan & Hantar');                 
+        $.ajax({
+            url: "{{ route('pptpu.reviewSubmit') }}",
+            method: "POST",
+            data: formData,
+            headers: {
+                "X-CSRF-TOKEN": $('input[name="_token"]').val(),
+                "Accept": "application/json"
+            },
+            beforeSend: function() {
+                $('#saveBtn').prop('disabled', true).text('Menyimpan...');
+            },
+            success: function(response) {
+                if (response.status == 'success') {
+                    showAlert('success', response.message || 'Semakan permohonan berjaya disimpan.', 'Berjaya', function() {
+                        window.location.href = "{{ route('pptpu.fad_list') }}";
+                    });
+                } else {
+                    showAlert('error', response.message || 'Terdapat ralat semasa menyimpan semakan.', 'Ralat');
+                }
+            },
+            error: function(xhr, status, error) {
+                let errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : 'Terdapat ralat semasa menyimpan semakan.';
+                showAlert('error', errorMessage, 'Ralat');
+            },
+            complete: function() {
+                $('#saveBtn').prop('disabled', false).html('<i class="fas fa-save"></i> Simpan & Hantar');
             }
         });
     });
@@ -796,7 +847,7 @@ function showAlert(type, message, title = "", callback = null) {
 
 //get all row from table
 $('#submitBtn').on('click', function (e) {
-   
+
     e.preventDefault();
 
     let formData = new FormData();
@@ -870,5 +921,5 @@ $('#submitBtn').on('click', function (e) {
     });
 });
 
-</script>              
+</script>
 @endpush

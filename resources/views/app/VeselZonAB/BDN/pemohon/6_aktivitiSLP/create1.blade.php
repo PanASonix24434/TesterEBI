@@ -21,7 +21,7 @@
                 <h4 class="mb-0" style="color:white;">Borang Aktiviti SLP</h4>
             </div>
             <div class="card-body">
-                <form method="POST" action="{{ route('mppi-vessel-application-veselzonab.slp-activity-declaration.submit', $application->id) }}" enctype="multipart/form-data">
+                <form method="POST" action="{{ route('ppv-ab.slp-activity-declaration.submit', $application->id) }}" enctype="multipart/form-data">
                     @csrf
                     
                     <!-- Sijil Laluan Pelayaran (SLP) -->

@@ -31,12 +31,12 @@ class semakanBayaranController extends Controller
 {
     public function index()
     {
-        // 1. Get the ID for the 'VeselZonAB-TT' application type from CodeMaster
-        $mppiTtCodeId = CodeMaster::where('code', 'VeselZonAB-BDN')->value('id');
+        // 1. Get the ID for the 'PPV03B' application type from CodeMaster
+        $mppiTtCodeId = CodeMaster::where('code', 'PPV03A')->value('id');
 
-        // Handle case where 'VeselZonAB-TT' code might not exist (important for robustness)
+        // Handle case where 'PPV03B' code might not exist (important for robustness)
         if (is_null($mppiTtCodeId)) {
-            Log::error("Code 'VeselZonAB-TT' not found in CodeMaster table. Cannot filter applications.");
+            Log::error("Code 'PPV03B' not found in CodeMaster table. Cannot filter applications.");
             // Return an empty paginated collection to prevent errors on the view
             return ZonABVesselApplication::whereRaw('0 = 1')->paginate(10); // Return empty paginator
         }
@@ -46,6 +46,9 @@ class semakanBayaranController extends Controller
         $reviews = ZonABVesselApplication::with(['user', 'vessel', 'applicationStatus']) // Include 'vessel' and 'applicationStatus' if used in the view
             ->where('application_type_id', $mppiTtCodeId)
             ->where('sequence_no', '125')
+            ->whereHas('applicationStatus', function($query) {
+                $query->where('type', 'PPV03A');
+            })
             ->orderBy('created_at', 'desc')
             ->paginate(10); // THIS IS THE ONLY PLACE YOU CALL A TERMINAL METHOD (get() or paginate())
 
@@ -97,7 +100,7 @@ class semakanBayaranController extends Controller
             return view('app.VeselZonAB.BDN.pegawai.21_semakBayaran.create', compact('application', 'log', 'payment', 'paymentInfo', 'laporan', 'lpi', 'logs'));
         } catch (\Exception $e) {
             Log::error('Error in semakanBayaranController@create: ' . $e->getMessage());
-            return redirect()->route('mppi-vessel-application-veselzonab.payment-confirm.index')
+            return redirect()->route('ppv-ab.payment-confirm.index')
                 ->with('error', 'Invalid or corrupted link. Please try again.');
         }
     }
@@ -131,7 +134,7 @@ class semakanBayaranController extends Controller
             ]
         );
 
-        return redirect()->route('mppi-vessel-application-veselzonab.payment-confirm.index')->with('success', 'Draf berjaya disimpan!');
+        return redirect()->route('ppv-ab.payment-confirm.index')->with('success', 'Draf berjaya disimpan!');
     }
 
     public function submit(Request $request, $id)
@@ -181,7 +184,7 @@ class semakanBayaranController extends Controller
             // If review is complete, check payment confirmation
             if ($validated['payment_confirmation'] == '1') {
                 // Payment confirmed - move to next sequence
-                $nextStatus = CodeMaster::where('code', '126')->where('type', 'VeselZonAB-BDN')->first();
+                $nextStatus = CodeMaster::where('code', '126')->where('type', 'PPV03A')->first();
                 $application->update([
                     'application_status_id' => $nextStatus ? $nextStatus->id : $application->application_status_id,
                     'updated_at' => now(),
@@ -205,6 +208,6 @@ class semakanBayaranController extends Controller
             ]);
         }
 
-        return redirect()->route('mppi-vessel-application-veselzonab.payment-confirm.index')->with('success', 'Semakan bayaran berjaya disimpan!');
+        return redirect()->route('ppv-ab.payment-confirm.index')->with('success', 'Semakan bayaran berjaya disimpan!');
     }
 }

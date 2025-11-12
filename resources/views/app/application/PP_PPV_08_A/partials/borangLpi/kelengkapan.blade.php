@@ -1,0 +1,1 @@
+@include('app.application.PP_PPV_08_A.partials.kelengkapan-menangkap-ikan')

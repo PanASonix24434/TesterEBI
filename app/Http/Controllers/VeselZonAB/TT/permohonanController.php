@@ -18,15 +18,15 @@ class permohonanController extends Controller
 public function index()
     {
 
-        // 1. Get the ID of the 'VeselZonAB-TT' code from CodeMaster
+        // 1. Get the ID of the 'PPV03B' code from CodeMaster
         // Use value('id') to get just the ID, and first() for a single record.
-        // Handle case where 'VeselZonAB-TT' code might not exist.
-        $mppiTtCodeId = CodeMaster::where('code', 'VeselZonAB-TT')->value('id');
+        // Handle case where 'PPV03B' code might not exist.
+        $mppiTtCodeId = CodeMaster::where('code', 'PPV03B')->value('id');
 
         // If the CodeMaster entry doesn't exist, return an empty paginated collection
         // or handle the error as appropriate for your application.
         if (is_null($mppiTtCodeId)) {
-            // Log::error("Code 'VeselZonAB-TT' not found in CodeMaster table."); // Example for logging
+            // Log::error("Code 'PPV03B' not found in CodeMaster table."); // Example for logging
             $applications = ZonABVesselApplication::whereRaw('0 = 1')->paginate(10); // Returns an empty paginated collection
             $statuses = collect(); // Returns an empty collection for statuses
             return view('app.VeselZonAB.TT.pemohon.1_permohonan.index', compact('applications', 'statuses'));
@@ -48,8 +48,8 @@ public function index()
         // 4. Apply pagination to the filtered and eager-loaded query
         $applications = $applicationsQuery->paginate(10);
 
-        // 5. Get distinct statuses (consider if you need statuses for only VeselZonAB-TT applications or all)
-        // If statuses are relevant only to 'VeselZonAB-TT' applications:
+        // 5. Get distinct statuses (consider if you need statuses for only PPV03B applications or all)
+        // If statuses are relevant only to 'PPV03B' applications:
         $statuses = ZonABVesselApplication::where('application_type_id', $mppiTtCodeId)
                                       ->select('status')
                                       ->distinct()
@@ -136,7 +136,7 @@ public function store(Request $request)
         // 3. Store the application
         $application = ZonABVesselApplication::create([
             'user_id'                    => $authUserId,
-            'application_type_id'        => CodeMaster::where('code', 'VeselZonAB-TT')->first()->id,
+            'application_type_id'        => CodeMaster::where('code', 'PPV03B')->first()->id,
             'application_status_id'      => null,
             'ref_no'                     => "PRK.ML.{$selectedVessel->no_pendaftaran}", // This line should now work correctly
             'vessel_id'                  => $validated['vessel_id'],
@@ -160,6 +160,6 @@ public function store(Request $request)
         // --- END DD() LINE ---
 
         // This line will only be hit if dd($application) is commented out
-        return redirect()->route('mppi-vessel-application-veselzonab-tt.form.index')->with('success', 'Permohonan berjaya dihantar!');
+        return redirect()->route('mppi-vessel-application-PPV03B.form.index')->with('success', 'Permohonan berjaya dihantar!');
     }
 }

@@ -103,7 +103,7 @@
                                         <!-- 2. Tindakan Tab -->
                                         <div class="tab-pane fade" id="tindakan" role="tabpanel" aria-labelledby="tindakan-tab">
                                             <div class="card-body">
-                                                <form action="{{ route('mppi-vessel-application-veselzonab.form-review.submit', $application->id) }}" method="POST" id="reviewForm">
+                                                <form action="{{ route('ppv-ab.form-review.submit', $application->id) }}" method="POST" id="reviewForm">
                                                     @csrf
 
                                                     <h4 class="mb-4">Semakan Pegawai</h4>

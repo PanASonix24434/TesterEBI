@@ -512,7 +512,7 @@
                                     <div class="tab-pane fade" id="tindakan" role="tabpanel" aria-labelledby="tindakan-tab">
                                         <h5 class="mb-3">Status Semakan <span class="text-danger">*</span></h5>
 
-                                        <form action="{{ route('mppi-vessel-application-veselzonab.kickoff-minute-review.save', $application->id) }}" method="POST" id="semakan_form">
+                                        <form action="{{ route('ppv-ab.kickoff-minute-review.save', $application->id) }}" method="POST" id="semakan_form">
                                             @csrf
                                             <input type="hidden" name="id" value="{{ $application->id }}">
                                             <input type="hidden" name="action_type" id="action_type" value="">
@@ -715,7 +715,7 @@
 
     function saveAsDraft() {
         document.getElementById('action_type').value = 'draft';
-        document.getElementById('semakan_form').action = "{{ route('mppi-vessel-application-veselzonab.kickoff-minute-review.save', $application->id) }}";
+        document.getElementById('semakan_form').action = "{{ route('ppv-ab.kickoff-minute-review.save', $application->id) }}";
         document.getElementById('semakan_form').submit();
     }
 
@@ -742,7 +742,7 @@
         }
 
         document.getElementById('action_type').value = 'submit';
-        document.getElementById('semakan_form').action = "{{ route('mppi-vessel-application-veselzonab.kickoff-minute-review.submit', $application->id) }}";
+        document.getElementById('semakan_form').action = "{{ route('ppv-ab.kickoff-minute-review.submit', $application->id) }}";
         document.getElementById('semakan_form').submit();
     }
 

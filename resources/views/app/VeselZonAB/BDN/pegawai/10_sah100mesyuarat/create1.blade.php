@@ -324,13 +324,13 @@
 
             function submitSave() {
                 var form = document.getElementById('meetingForm');
-                form.action = "{{ route('mppi-vessel-application-veselzonab.100-vessel-construction-confirmation.save', $application->id) }}";
+                form.action = "{{ route('ppv-ab.100-vessel-construction-confirmation.save', $application->id) }}";
                 form.submit();
             }
 
             function submitHantar() {
                 var form = document.getElementById('meetingForm');
-                form.action = "{{ route('mppi-vessel-application-veselzonab.100-vessel-construction-confirmation.submit', $application->id) }}";
+                form.action = "{{ route('ppv-ab.100-vessel-construction-confirmation.submit', $application->id) }}";
                 form.submit();
             }
 

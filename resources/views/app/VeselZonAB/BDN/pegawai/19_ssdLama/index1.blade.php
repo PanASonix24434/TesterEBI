@@ -101,7 +101,7 @@
                                     <span class="btn col-md bg-warning" style="pointer-events: none; cursor: default;">Serah SSD dan Geran Lama</span>
                                 </td>
                                 <td>
-                                    <a href="{{ route('mppi-vessel-application-veselzonab.ssd-number.create', $review->id) }}" class="btn btn-primary">
+                                    <a href="{{ route('ppv-ab.ssd-number.create', $review->id) }}" class="btn btn-primary">
                                         <i class="fas fa-search"></i>
                                     </a>
                                 </td>

@@ -89,7 +89,7 @@
                                     <button class="btn btn-warning w-100" disabled>Semak Minit Mesyuarat Kickoff</button>
                                 </td>
                                 <td>
-                                    <a href="{{ route('mppi-vessel-application-veselzonab.kickoff-minute-review.create', $review->id) }}" class="col-md btn btn-primary">
+                                    <a href="{{ route('ppv-ab.kickoff-minute-review.create', $review->id) }}" class="col-md btn btn-primary">
                                         <i class="fas fa-search"></i>
                                     </a>
                                 </td>

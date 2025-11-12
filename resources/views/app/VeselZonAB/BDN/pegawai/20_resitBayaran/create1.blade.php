@@ -1003,7 +1003,7 @@ use Illuminate\Support\Facades\Storage;
 
                         <!-- Tindakan Tab -->
                         <div class="tab-pane fade" id="tindakan" role="tabpanel" aria-labelledby="tindakan-tab">
-                            <form id="receiptForm" method="POST" enctype="multipart/form-data" action="{{ route('mppi-vessel-application-veselzonab.payment-filling.save', $application->id) }}">
+                            <form id="receiptForm" method="POST" enctype="multipart/form-data" action="{{ route('ppv-ab.payment-filling.save', $application->id) }}">
                                 @csrf
                                 <input type="hidden" name="current_tab" value="RESIT BAYARAN">
                                 
@@ -1037,7 +1037,7 @@ use Illuminate\Support\Facades\Storage;
                                         <i class="fa fa-arrow-left"></i> Kembali
                                     </button>
                                     <div class="d-flex gap-2">
-                                        <a href="{{ route('mppi-vessel-application-veselzonab.payment-filling.index') }}" class="btn btn-secondary">
+                                        <a href="{{ route('ppv-ab.payment-filling.index') }}" class="btn btn-secondary">
                                             <i class="fa fa-times me-1"></i> Batal
                                         </a>
                                         <button type="submit" class="btn btn-success" onclick="return confirm('Hantar maklumat resit bayaran?')">

@@ -63,7 +63,7 @@
                     <div class="card-body">
                         <div class="card-body">
                             <p class="section-title" style="font-weight: bold; color: black; padding-bottom: 5px; margin-bottom: 0%; font-size: 1rem;">Maklumat Pembayaran</p>
-                            <form id="form" method="POST" enctype="multipart/form-data" action="{{ route('mppi-vessel-application-veselzonab.payment-filling.submit', $application->id) }}">
+                            <form id="form" method="POST" enctype="multipart/form-data" action="{{ route('ppv-ab.payment-filling.submit', $application->id) }}">
                                 @csrf
                                 <div class="card-body">
                                     <div class="row">
@@ -110,7 +110,7 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-lg-12 d-flex justify-content-end gap-2 mt-3">
-                                            <a href="{{ route('mppi-vessel-application-veselzonab.payment-filling.index') }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                            <a href="{{ route('ppv-ab.payment-filling.index') }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
                                             <button id="btnSubmit" type="submit" name="action" value="submit" class="btn btn-secondary btn-sm" onclick="return confirm($('<span>Hantar Maklumat Bayaran?</span>').text())">
                                                  <i class="fas fa-paper-plane"></i> Hantar
                                              </button>

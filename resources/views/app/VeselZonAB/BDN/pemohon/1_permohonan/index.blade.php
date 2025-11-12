@@ -52,7 +52,7 @@
             <div class="card">
                 <div class="card-header bg-primary d-flex justify-content-between align-items-center">
                     <h4 class="mb-0" style="color:white;">Senarai Permohonan</h4>
-                    <a href="{{ route('mppi-vessel-application-veselzonab.form.create') }}" class="btn btn-custom ms-auto">Mohon</a>
+                    <a href="{{ route('ppv-ab.form.create') }}" class="btn btn-custom ms-auto">Mohon</a>
                 </div>
                 <div class="card-body">
                     <table class="table">

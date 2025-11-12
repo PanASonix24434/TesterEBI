@@ -155,7 +155,7 @@
                         </div>
 
                         <div class="card-body">
-                            <form method="POST" action="{{ route('mppi-vessel-application-veselzonab.lpi-review.save', $application->id) }}" enctype="multipart/form-data">
+                            <form method="POST" action="{{ route('ppv-ab.lpi-review.save', $application->id) }}" enctype="multipart/form-data">
                                 @csrf
 
                             <div class="form-row">
@@ -208,7 +208,7 @@
                         </div>
 
                         <div class="card-body">
-                            <form method="POST" action="{{ route('mppi-vessel-application-veselzonab.lpi-review.save-maklumat-vesel', $application->id) }}" enctype="multipart/form-data">
+                            <form method="POST" action="{{ route('ppv-ab.lpi-review.save-maklumat-vesel', $application->id) }}" enctype="multipart/form-data">
                                 @csrf
 
                             <!-- Paku Penanda Lebar -->
@@ -551,7 +551,7 @@
                         </div>
 
                         <div class="card-body">
-                            <form method="POST" action="{{ route('mppi-vessel-application-veselzonab.lpi-review.save-maklumat-enjin', $application->id) }}" enctype="multipart/form-data">
+                            <form method="POST" action="{{ route('ppv-ab.lpi-review.save-maklumat-enjin', $application->id) }}" enctype="multipart/form-data">
                                 @csrf
 
                             <table class="table table-bordered mt-3">
@@ -673,7 +673,7 @@
                         </div>
 
                         <div class="card-body">
-                            <form method="POST" action="{{ route('mppi-vessel-application-veselzonab.lpi-review.save-peralatan-pelayaran', $application->id) }}" enctype="multipart/form-data">
+                            <form method="POST" action="{{ route('ppv-ab.lpi-review.save-peralatan-pelayaran', $application->id) }}" enctype="multipart/form-data">
                                 @csrf
 
                             <div>
@@ -800,7 +800,7 @@
                         </div>
 
                         <div class="card-body">
-                            <form method="POST" action="{{ route('mppi-vessel-application-veselzonab.lpi-review.save-peralatan-keselamatan', $application->id) }}" enctype="multipart/form-data">
+                            <form method="POST" action="{{ route('ppv-ab.lpi-review.save-peralatan-keselamatan', $application->id) }}" enctype="multipart/form-data">
                                 @csrf
 
                             <h5>Peralatan Keselamatan</h5>
@@ -945,7 +945,7 @@
                         </div>
 
                         <div class="card-body">
-                            <form method="POST" action="{{ route('mppi-vessel-application-veselzonab.lpi-review.save-kelengkapan-menangkap-ikan', $application->id) }}" enctype="multipart/form-data">
+                            <form method="POST" action="{{ route('ppv-ab.lpi-review.save-kelengkapan-menangkap-ikan', $application->id) }}" enctype="multipart/form-data">
                                 @csrf
 
                             <h5>Kelengkapan Menangkap Ikan</h5>
@@ -1037,7 +1037,7 @@
                         </div>
 
                         <div class="card-body">
-                            <form method="POST" action="{{ route('mppi-vessel-application-veselzonab.lpi-review.save-butiran-pemeriksaan', $application->id) }}" enctype="multipart/form-data">
+                            <form method="POST" action="{{ route('ppv-ab.lpi-review.save-butiran-pemeriksaan', $application->id) }}" enctype="multipart/form-data">
                                 @csrf
 
                             <h5>Butiran Pemeriksaan</h5>
@@ -1130,7 +1130,7 @@
                         </div>
 
                         <div class="card-body">
-                            <form method="POST" action="{{ route('mppi-vessel-application-veselzonab.lpi-review.save-semakan-lpi', $application->id) }}" enctype="multipart/form-data">
+                            <form method="POST" action="{{ route('ppv-ab.lpi-review.save-semakan-lpi', $application->id) }}" enctype="multipart/form-data">
                                 @csrf
 
                             <h5>Semakan LPI</h5>
@@ -1262,49 +1262,49 @@ function saveTabData(url, formData, callback) {
 $('#maklumatvesel').on('submit', function(e) {
     e.preventDefault();
     var formData = new FormData(this);
-    saveTabData('{{ route("mppi-vessel-application-veselzonab.lpi-review.save-maklumat-vesel", $application->id) }}', formData);
+    saveTabData('{{ route("ppv-ab.lpi-review.save-maklumat-vesel", $application->id) }}', formData);
 });
 
 // Save Maklumat Enjin (Tab 3)
 $('#maklumatenjin').on('submit', function(e) {
     e.preventDefault();
     var formData = new FormData(this);
-    saveTabData('{{ route("mppi-vessel-application-veselzonab.lpi-review.save-maklumat-enjin", $application->id) }}', formData);
+    saveTabData('{{ route("ppv-ab.lpi-review.save-maklumat-enjin", $application->id) }}', formData);
 });
 
 // Save Peralatan Pelayaran (Tab 4)
 $('#alatpelayaran').on('submit', function(e) {
     e.preventDefault();
     var formData = new FormData(this);
-    saveTabData('{{ route("mppi-vessel-application-veselzonab.lpi-review.save-peralatan-pelayaran", $application->id) }}', formData);
+    saveTabData('{{ route("ppv-ab.lpi-review.save-peralatan-pelayaran", $application->id) }}', formData);
 });
 
 // Save Peralatan Keselamatan (Tab 5)
 $('#alatkeselamatan').on('submit', function(e) {
     e.preventDefault();
     var formData = new FormData(this);
-    saveTabData('{{ route("mppi-vessel-application-veselzonab.lpi-review.save-peralatan-keselamatan", $application->id) }}', formData);
+    saveTabData('{{ route("ppv-ab.lpi-review.save-peralatan-keselamatan", $application->id) }}', formData);
 });
 
 // Save Kelengkapan Menangkap Ikan (Tab 6)
 $('#kelengkapan').on('submit', function(e) {
     e.preventDefault();
     var formData = new FormData(this);
-    saveTabData('{{ route("mppi-vessel-application-veselzonab.lpi-review.save-kelengkapan-menangkap-ikan", $application->id) }}', formData);
+    saveTabData('{{ route("ppv-ab.lpi-review.save-kelengkapan-menangkap-ikan", $application->id) }}', formData);
 });
 
 // Save Butiran Pemeriksaan (Tab 7)
 $('#butiranpemeriksaan').on('submit', function(e) {
     e.preventDefault();
     var formData = new FormData(this);
-    saveTabData('{{ route("mppi-vessel-application-veselzonab.lpi-review.save-butiran-pemeriksaan", $application->id) }}', formData);
+    saveTabData('{{ route("ppv-ab.lpi-review.save-butiran-pemeriksaan", $application->id) }}', formData);
 });
 
 // Save Semakan LPI (Tab 8)
 $('#semakanlpi').on('submit', function(e) {
     e.preventDefault();
     var formData = new FormData(this);
-    saveTabData('{{ route("mppi-vessel-application-veselzonab.lpi-review.save-semakan-lpi", $application->id) }}', formData);
+    saveTabData('{{ route("ppv-ab.lpi-review.save-semakan-lpi", $application->id) }}', formData);
 });
 
 // Handle save button clicks for each tab
@@ -1319,25 +1319,25 @@ $('button[name="save_button"]').on('click', function(e) {
     
     switch(tabId) {
         case 'maklumatvesel':
-            saveUrl = '{{ route("mppi-vessel-application-veselzonab.lpi-review.save-maklumat-vesel", $application->id) }}';
+            saveUrl = '{{ route("ppv-ab.lpi-review.save-maklumat-vesel", $application->id) }}';
             break;
         case 'maklumatenjin':
-            saveUrl = '{{ route("mppi-vessel-application-veselzonab.lpi-review.save-maklumat-enjin", $application->id) }}';
+            saveUrl = '{{ route("ppv-ab.lpi-review.save-maklumat-enjin", $application->id) }}';
             break;
         case 'alatpelayaran':
-            saveUrl = '{{ route("mppi-vessel-application-veselzonab.lpi-review.save-peralatan-pelayaran", $application->id) }}';
+            saveUrl = '{{ route("ppv-ab.lpi-review.save-peralatan-pelayaran", $application->id) }}';
             break;
         case 'alatkeselamatan':
-            saveUrl = '{{ route("mppi-vessel-application-veselzonab.lpi-review.save-peralatan-keselamatan", $application->id) }}';
+            saveUrl = '{{ route("ppv-ab.lpi-review.save-peralatan-keselamatan", $application->id) }}';
             break;
         case 'kelengkapan':
-            saveUrl = '{{ route("mppi-vessel-application-veselzonab.lpi-review.save-kelengkapan-menangkap-ikan", $application->id) }}';
+            saveUrl = '{{ route("ppv-ab.lpi-review.save-kelengkapan-menangkap-ikan", $application->id) }}';
             break;
         case 'butiranpemeriksaan':
-            saveUrl = '{{ route("mppi-vessel-application-veselzonab.lpi-review.save-butiran-pemeriksaan", $application->id) }}';
+            saveUrl = '{{ route("ppv-ab.lpi-review.save-butiran-pemeriksaan", $application->id) }}';
             break;
         case 'semakanlpi':
-            saveUrl = '{{ route("mppi-vessel-application-veselzonab.lpi-review.save-semakan-lpi", $application->id) }}';
+            saveUrl = '{{ route("ppv-ab.lpi-review.save-semakan-lpi", $application->id) }}';
             break;
         default:
             // For maklumatpemilik tab, use the existing save functionality

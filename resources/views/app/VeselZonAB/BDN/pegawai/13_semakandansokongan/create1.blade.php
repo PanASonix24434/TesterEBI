@@ -65,7 +65,7 @@
                             <button class="nav-link" id="tindakan-tab" data-bs-toggle="tab" data-bs-target="#tindakan" type="button" role="tab" tabindex="-1">Tindakan</button>
                         </li>
                     </ul>
-                    <form id="reviewForm" method="POST" action="{{ route('mppi-vessel-application-veselzonab.review-and-support.submit', $application->id) }}" enctype="multipart/form-data">
+                    <form id="reviewForm" method="POST" action="{{ route('ppv-ab.review-and-support.submit', $application->id) }}" enctype="multipart/form-data">
                         @csrf
                         <div class="tab-content mt-3" id="reviewTabContent">
                             <!-- Dokumen Permohonan Tab -->
@@ -881,13 +881,13 @@
         // Form submission logic
         function submitDraft() {
             const form = document.getElementById('reviewForm');
-            form.action = "{{ route('mppi-vessel-application-veselzonab.review-and-support.save', $application->id) }}";
+            form.action = "{{ route('ppv-ab.review-and-support.save', $application->id) }}";
             form.submit();
         }
 
         function submitFinal() {
             const form = document.getElementById('reviewForm');
-            form.action = "{{ route('mppi-vessel-application-veselzonab.review-and-support.submit', $application->id) }}";
+            form.action = "{{ route('ppv-ab.review-and-support.submit', $application->id) }}";
             form.submit();
         }
 
@@ -1212,7 +1212,7 @@
         // Update existing submit functions
         function submitDraft() {
             const form = document.getElementById('reviewForm');
-            form.action = "{{ route('mppi-vessel-application-veselzonab.review-and-support.save', $application->id) }}";
+            form.action = "{{ route('ppv-ab.review-and-support.save', $application->id) }}";
             form.submit();
         }
 
@@ -1224,7 +1224,7 @@
             }
 
             const form = document.getElementById('reviewForm');
-            form.action = "{{ route('mppi-vessel-application-veselzonab.review-and-support.submit', $application->id) }}";
+            form.action = "{{ route('ppv-ab.review-and-support.submit', $application->id) }}";
             form.submit();
         }
 
@@ -1239,7 +1239,7 @@
             kickoffSearchBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
             kickoffSearchBtn.disabled = true;
 
-            const url = `{{ route('mppi-vessel-application-veselzonab.kickoff-minute-files.get', $application->id) }}`;
+            const url = `{{ route('ppv-ab.kickoff-minute-files.get', $application->id) }}`;
             console.log('Fetching URL:', url); // Debug log
 
             // Fetch minute meeting file

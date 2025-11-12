@@ -716,7 +716,7 @@
                             <h5 class="text-primary">Cetakan Kad</h5>
                             <hr class="border-primary">
                             
-                            <form id="card-generation-form" method="POST" action="{{ route('mppi-vessel-application-veselzonab.generate-card.submit', $application->id) }}">
+                            <form id="card-generation-form" method="POST" action="{{ route('ppv-ab.generate-card.submit', $application->id) }}">
                                 @csrf
                                 
                                 <!-- PIN Verification Section -->
@@ -822,7 +822,7 @@ document.addEventListener('DOMContentLoaded', function () {
             verifyPinBtn.disabled = true;
             verifyPinBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Mengesahkan...';
 
-            fetch('{{ route("mppi-vessel-application-veselzonab.generate-card.verify-pin", $application->id) }}', {
+            fetch('{{ route("ppv-ab.generate-card.verify-pin", $application->id) }}', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

@@ -29,8 +29,8 @@ class janasuratKeputusanController extends Controller
 {
     public function index()
     {
-        // Get the ID for the 'VeselZonAB-BDN' application type from CodeMaster
-        $mppiBdnCodeId = CodeMaster::where('code', 'VeselZonAB-BDN')->value('id');
+        // Get the ID for the 'PPV03A' application type from CodeMaster
+        $mppiBdnCodeId = CodeMaster::where('code', 'PPV03A')->value('id');
 
         if (is_null($mppiBdnCodeId)) {
             return ZonABVesselApplication::whereRaw('0 = 1')->paginate(10);
@@ -39,6 +39,9 @@ class janasuratKeputusanController extends Controller
         $reviews = ZonABVesselApplication::with(['user', 'vessel', 'applicationStatus'])
             ->where('application_type_id', $mppiBdnCodeId)
             ->where('sequence_no', '116')
+            ->whereHas('applicationStatus', function($query) {
+                $query->where('type', 'PPV03A');
+            })
             ->orderBy('created_at', 'desc')
             ->paginate(10);
 
@@ -118,7 +121,7 @@ class janasuratKeputusanController extends Controller
             }
 
             $application->update([
-                'application_status_id' => CodeMaster::where('code', '117')->where('type', 'VeselZonAB-BDN')->first()->id,
+                'application_status_id' => CodeMaster::where('code', '117')->where('type', 'PPV03A')->first()->id,
                 'sequence_no' => '117',
                 'status' => 'Surat Dihantar',
                 'pin_no' => $pin_number,
@@ -136,7 +139,7 @@ class janasuratKeputusanController extends Controller
                 'is_active' => 1,
             ]);
             $application->update([
-                'application_status_id' => CodeMaster::where('code', '100')->where('type', 'VeselZonAB-BDN')->first()->id,
+                'application_status_id' => CodeMaster::where('code', '100')->where('type', 'PPV03A')->first()->id,
                 'sequence_no' => '100',
                 'status' => 'Tidak Lulus',
                 'is_approved' => 0,
@@ -146,6 +149,6 @@ class janasuratKeputusanController extends Controller
         }
 
 
-        return redirect()->route('mppi-vessel-application-veselzonab.result-letter-generation.index');
+        return redirect()->route('ppv-ab.result-letter-generation.index');
     }
 }

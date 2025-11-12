@@ -54,7 +54,7 @@
                             @endif
 
                             {{-- Form Start --}}
-                            <form action="{{ route('mppi-vessel-application-veselzonab.form.submit') }}" method="POST" enctype="multipart/form-data">
+                            <form action="{{ route('ppv-ab.form.submit') }}" method="POST" enctype="multipart/form-data">
                                 @csrf
 
                                 <div class="mb-3">

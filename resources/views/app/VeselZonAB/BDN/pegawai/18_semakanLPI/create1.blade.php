@@ -1059,7 +1059,7 @@
                         <!-- 7.Semakan Tab-->
                         <div class="tab-pane fade" id="semakan" role="tabpanel" aria-labelledby="semakan-tab">
                             <div class="card-body">
-                                <form method="POST" action="{{ route('mppi-vessel-application-veselzonab.lpi-review.submit', $application->id) }}" enctype="multipart/form-data">
+                                <form method="POST" action="{{ route('ppv-ab.lpi-review.submit', $application->id) }}" enctype="multipart/form-data">
                                     @csrf
 
                                     <!-- Review Decision -->
@@ -1114,7 +1114,7 @@
                         </div>
 
                         <!-- Hidden form for save draft -->
-                        <form id="saveForm" method="POST" action="{{ route('mppi-vessel-application-veselzonab.lpi-review.save', $application->id) }}" style="display: none;">
+                        <form id="saveForm" method="POST" action="{{ route('ppv-ab.lpi-review.save', $application->id) }}" style="display: none;">
                             @csrf
                             <input type="hidden" name="review_status" id="save_review_status">
                             <input type="hidden" name="ulasan" id="save_ulasan">
