@@ -8,13 +8,42 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use App\Config\PeralatanTambahanRoles;
+use App\Models\ProfileUser;
+use Illuminate\Http\RedirectResponse;
 
 class ApplicationController extends Controller
 {
+    /**
+     * Accepted profile user types (case-insensitive) that represent applicants.
+     */
+    private const APPLICANT_USER_TYPES = [
+        'PEMOHON',
+        'PEMOHON LESEN VESEL (NELAYAN LAUT)',
+        'PEMOHON LESEN VESEL (NELAYAN DARAT)',
+        'PENGUSAHA SKL',
+        '1',
+        '2',
+        '3',
+    ];
+
+    /**
+     * Display dashboard of available actions for current user.
+     */
     public function index(Request $request)
     {
-        // Always return user to the first page (vessel picker).
-        return redirect()->route('peralatan-tambahan.create');
+        $user = $request->user();
+        $roleCodes = PeralatanTambahanRoles::getUserRoleCodes($user);
+        $isApplicant = $this->userHasApplicantAccess();
+        $actions = $this->buildDashboardActions($user, $roleCodes, $isApplicant);
+        $accessLabels = $this->buildAccessSummaryLabels($user, $roleCodes, $isApplicant);
+
+        return view('peralatan-tambahan.dashboard', [
+            'actions' => $actions,
+            'accessLabels' => $accessLabels,
+            'isApplicant' => $isApplicant,
+            'roleCodes' => $roleCodes,
+        ]);
     }
 
     /**
@@ -22,6 +51,10 @@ class ApplicationController extends Controller
      */
     public function create(Request $request)
     {
+        if ($response = $this->ensureApplicantAccess()) {
+            return $response;
+        }
+
         $userId = auth()->id();
 
         // -------------------- STEP B (form) --------------------
@@ -158,6 +191,10 @@ class ApplicationController extends Controller
      */
     public function createDraft(Request $request)
     {
+        if ($response = $this->ensureApplicantAccess()) {
+            return $response;
+        }
+
         $userId = auth()->id();
 
         // Get user's first vessel
@@ -211,6 +248,10 @@ class ApplicationController extends Controller
      */
     public function store(Request $request)
     {
+        if ($response = $this->ensureApplicantAccess()) {
+            return $response;
+        }
+
         $request->validate([
             'vessel_id'             => ['required', 'string'],
             'equipment_type'        => ['required', 'string'],
@@ -412,6 +453,10 @@ class ApplicationController extends Controller
      */
     public function showResult(string $id)
     {
+        if ($response = $this->ensureApplicantAccess()) {
+            return $response;
+        }
+
         $userId = auth()->id();
         
         // Get application with vessel info
@@ -465,6 +510,10 @@ class ApplicationController extends Controller
     // Placeholder methods for compatibility
     public function edit(string $id)   
     { 
+        if ($response = $this->ensureApplicantAccess()) {
+            return $response;
+        }
+
         // Redirect to create with vessel parameter for editing
         $app = DB::table('pp_pt_01_applications')->where('id', $id)->first();
         if ($app) {
@@ -475,12 +524,20 @@ class ApplicationController extends Controller
     
     public function update(Request $r, string $id) 
     { 
+        if ($response = $this->ensureApplicantAccess()) {
+            return $response;
+        }
+
         // Update is handled in store method
         return $this->store($r); 
     }
     
     public function submit(string $id) 
     { 
+        if ($response = $this->ensureApplicantAccess()) {
+            return $response;
+        }
+
         $app = DB::table('pp_pt_01_applications')->where('id', $id)->first();
         
         if (!$app) {
@@ -528,6 +585,10 @@ class ApplicationController extends Controller
      */
     public function viewDecision(Request $request)
     {
+        if ($response = $this->ensureApplicantAccess()) {
+            return $response;
+        }
+
         $applicationId = $request->get('application');
         $userId = auth()->id();
 
@@ -622,6 +683,10 @@ class ApplicationController extends Controller
      */
     public function result(Request $request)
     {
+        if ($response = $this->ensureApplicantAccess()) {
+            return $response;
+        }
+
         $applicationId = $request->get('application');
         $userId = auth()->id();
 
@@ -690,6 +755,10 @@ class ApplicationController extends Controller
      */
     public function rayuan(Request $request)
     {
+        if ($response = $this->ensureApplicantAccess()) {
+            return $response;
+        }
+
         \Log::info('Rayuan GET method accessed', ['request_params' => $request->all()]);
         
         $applicationId = $request->get('application');
@@ -741,6 +810,10 @@ class ApplicationController extends Controller
      */
     public function submitRayuan(Request $request)
     {
+        if ($response = $this->ensureApplicantAccess()) {
+            return $response;
+        }
+
         $request->validate([
             'application_id' => 'required|exists:pp_pt_01_applications,id',
             'justification' => 'required|string|max:2000',
@@ -854,6 +927,10 @@ class ApplicationController extends Controller
      */
     public function editRayuan(string $rayuanId)
     {
+        if ($response = $this->ensureApplicantAccess()) {
+            return $response;
+        }
+
         $userId = auth()->id();
         
         // Get the rayuan with application details
@@ -903,6 +980,10 @@ class ApplicationController extends Controller
      */
     public function updateRayuan(Request $request, string $rayuanId)
     {
+        if ($response = $this->ensureApplicantAccess()) {
+            return $response;
+        }
+
         \Log::info('UpdateRayuan method called', [
             'rayuan_id' => $rayuanId,
             'user_id' => auth()->id(),
@@ -985,6 +1066,10 @@ class ApplicationController extends Controller
      */
     public function downloadDecision(Request $request)
     {
+        if ($response = $this->ensureApplicantAccess()) {
+            return $response;
+        }
+
         $applicationId = $request->get('application');
         $userId = auth()->id();
 
@@ -1051,5 +1136,166 @@ class ApplicationController extends Controller
         $filename = 'Surat_Keputusan_' . $application->reference_no . '.pdf';
 
         return $pdf->download($filename);
+    }
+
+    /**
+     * Ensure current user is allowed to act as applicant.
+     */
+    private function ensureApplicantAccess(): ?RedirectResponse
+    {
+        if ($this->userHasApplicantAccess()) {
+            return null;
+        }
+
+        return $this->applicantAccessDeniedResponse();
+    }
+
+    private function applicantAccessDeniedResponse(): RedirectResponse
+    {
+        return redirect()
+            ->route('peralatan-tambahan.index')
+            ->with('error', 'Akses sebagai pemohon diperlukan untuk tindakan ini.');
+    }
+
+    private function userHasApplicantAccess(): bool
+    {
+        $user = auth()->user();
+
+        if (! $user) {
+            return false;
+        }
+
+        if ($user->is_admin) {
+            return true;
+        }
+
+        if (! empty(PeralatanTambahanRoles::getUserRoleCodes($user))) {
+            return false;
+        }
+
+        $types = ProfileUser::where('user_id', $user->id)
+            ->pluck('user_type')
+            ->map(fn ($type) => strtoupper((string) $type))
+            ->all();
+
+        foreach ($types as $type) {
+            if (in_array($type, self::APPLICANT_USER_TYPES, true)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private function buildDashboardActions($user, array $roleCodes, bool $isApplicant): array
+    {
+        $definitions = [
+            [
+                'key' => 'apply',
+                'label' => 'Permohonan Lesen Peralatan Tambahan',
+                'description' => 'Hantar permohonan baharu, kemas kini draf dan semak keputusan.',
+                'route' => route('peralatan-tambahan.create'),
+                'category' => 'Pemohon',
+                'applicant' => true,
+                'sequence' => 10,
+            ],
+            [
+                'key' => 'review',
+                'label' => 'Semakan Permohonan',
+                'description' => 'Semak permohonan mengikut peringkat dan rekod keputusan.',
+                'route' => route('peralatan-tambahan.semakan.index'),
+                'roles' => ['FAD', 'KDP', 'FAN', 'KCSPTN', 'PPN'],
+                'category' => 'Pegawai',
+                'sequence' => 20,
+            ],
+            [
+                'key' => 'payment',
+                'label' => 'Pengurusan Bayaran',
+                'description' => 'Rekod dan sahkan bayaran permohonan.',
+                'route' => route('peralatan-tambahan.bayaran.index'),
+                'roles' => ['FAD', 'KDP'],
+                'category' => 'Pegawai',
+                'sequence' => 30,
+            ],
+            [
+                'key' => 'print',
+                'label' => 'Cetak Lesen',
+                'description' => 'Cetak dan sahkan lesen selepas bayaran disahkan.',
+                'route' => route('peralatan-tambahan.cetak-lesen.index'),
+                'roles' => ['KDP'],
+                'category' => 'Pegawai',
+                'sequence' => 40,
+            ],
+        ];
+
+        $filtered = collect($definitions)->filter(function ($action) use ($user, $roleCodes, $isApplicant) {
+            if (! empty($action['applicant'])) {
+                return $isApplicant || ($user && $user->is_admin);
+            }
+
+            if (! empty($action['roles'])) {
+                if ($user && $user->is_admin) {
+                    return true;
+                }
+
+                return count(array_intersect($roleCodes, $action['roles'])) > 0;
+            }
+
+            return true;
+        })->map(function ($action) use ($user, $roleCodes, $isApplicant) {
+            $allLabels = [];
+
+            if (! empty($action['roles'])) {
+                $allLabels = array_merge(
+                    $allLabels,
+                    PeralatanTambahanRoles::mapCodesToNames($action['roles'])
+                );
+            }
+
+            if (! empty($action['applicant'])) {
+                $allLabels[] = 'Pemohon';
+            }
+
+            $visibleLabels = $allLabels;
+
+            if (! ($user && $user->is_admin)) {
+                $visibleLabels = [];
+
+                if (! empty($action['roles'])) {
+                    $visibleLabels = array_merge(
+                        $visibleLabels,
+                        PeralatanTambahanRoles::mapCodesToNames(array_intersect($action['roles'], $roleCodes))
+                    );
+                }
+
+                if (! empty($action['applicant']) && $isApplicant) {
+                    $visibleLabels[] = 'Pemohon';
+                }
+            }
+
+            $action['access_labels'] = array_values(array_unique($allLabels));
+            $action['visible_labels'] = array_values(array_unique($visibleLabels));
+
+            return $action;
+        })->sortBy('sequence')->values()->all();
+
+        return $filtered;
+    }
+
+    private function buildAccessSummaryLabels($user, array $roleCodes, bool $isApplicant): array
+    {
+        $labels = [];
+
+        if ($isApplicant) {
+            $labels[] = 'Pemohon';
+        }
+
+        $labels = array_merge($labels, PeralatanTambahanRoles::mapCodesToNames($roleCodes));
+
+        if ($user && $user->is_admin) {
+            $labels[] = 'Pentadbir Sistem';
+        }
+
+        return array_values(array_unique($labels));
     }
 }

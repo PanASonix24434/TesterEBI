@@ -119,7 +119,7 @@
 								<li><a href="#">Permohonan Pindah Pangkalan Tetap</a></li>
 								<li><a href="#">Permohonan Pindah Pangkalan Sementara</a></li>
 								<li><a href="#">Permohonan Pangkalan Tambahan C3</a></li>
-								<li><a href="#">Permohonan Lesen Peralatan Tambahan</a></li>
+								<li><a href="{{ route('peralatan-tambahan.index') }}">Permohonan Lesen Peralatan Tambahan</a></li>
 								<li><a href="#">Permohonan Ubahsuai Muatan Vesel</a></li>
 								<li><a href="#">Permohonan Tukar Peralatan Utama</a></li>
 								<li><a href="#">Permohonan Ganti Enjin Vesel</a></li>
