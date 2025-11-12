@@ -63,29 +63,7 @@
     <div id="app-content">
         <div class="app-content-area">
             <div class="container-fluid">
-                <div class="row">
-                    <div class="col-xl-4 col-lg-4 col-md-4 col-4 mb-5">
-                        <!-- card -->
-                        <div class="card interactive-card" style="height: 170px;">
-                            <!-- card body -->
-                            <a href="{{ route('pelesenan2.perikanan_marin') }}" class="card-link">
-                                <div class="card-body">
-                                    <!-- heading -->
-                                    <div class="text-center">
-                                        <img src="{{ asset('images/profil_vesel.PNG') }}" alt="Perikanan Marin" class="card-icon" height="60px" width="60px">
-                                    </div>
-                                    <h4 class="card-title">PERIKANAN MARIN</h4>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="d-flex align-items-center">
-                            <a href="{{ url()->previous() }}" class="btn btn-primary btn-sm d-flex align-items-center">
-                                <i class="fas fa-arrow-left me-2"></i> Kembali
-                            </a>
-                        </div>
-                    </div>
-                
-                    <div class="col-md-8 mb-5">
+                    <div class="col-md mb-5">
                         <div class="card shadow-sm border-0 rounded-3">
                             <div class="card-body p-4">
 
@@ -144,13 +122,6 @@
 
                             </div>
                         </div>
-                    </div>
-                </div>
-
-
-                <!-- Back Button -->
-                <div class="row">
-                    <div class="col-12">
                         <div class="d-flex align-items-center">
                             <a href="{{ url()->previous() }}" class="btn btn-primary btn-sm d-flex align-items-center">
                                 <i class="fas fa-arrow-left me-2"></i> Kembali
@@ -158,7 +129,6 @@
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
