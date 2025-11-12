@@ -78,6 +78,11 @@
                                 </div>
                             </a>
                         </div>
+                        <div class="d-flex align-items-center">
+                            <a href="{{ url()->previous() }}" class="btn btn-primary btn-sm d-flex align-items-center">
+                                <i class="fas fa-arrow-left me-2"></i> Kembali
+                            </a>
+                        </div>
                     </div>
                 
                     <div class="col-md-8 mb-5">
