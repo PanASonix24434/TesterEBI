@@ -57,7 +57,7 @@
                         <div class="text-right">
                             <nav aria-label="breadcrumb">
                                 <ol class="breadcrumb">
-                                    <li class="breadcrumb-item"><a href="{{ route('permohonanLesenVesel.index') }}" style="color: white;">Senarai
+                                    <li class="breadcrumb-item"><a href="{{ route('kpv0102.permohonanLesenVesel.index') }}" style="color: white;">Senarai
                                             Permohonan</a></li>
                                     <li class="breadcrumb-item active" aria-current="page" style="color: white;">Permohonan Baru</li>
                                 </ol>
@@ -102,13 +102,13 @@
                                                     $id = request()->get('id');
                                                 @endphp
                                                 <form method="POST"
-                                                    action="{{ route('permohonanLesenVesel.step-4.agreeTerms', ['id' => $id]) }}"
+                                                    action="{{ route('kpv0102.permohonanLesenVesel.step-4.agreeTerms', ['id' => $id]) }}"
                                                     id="applicationForm" novalidate enctype="multipart/form-data">
                                                     @csrf
                                                     @include('app.vessel_license_applicant.partials.perakuan')
                                                     <div class="row">
                                                         <div class="col-lg-12 text-lg-center mt-3 mt-lg-0">
-                                                            <a href="{{ route('permohonanLesenVesel.step3', ['id' => $id]) }}"
+                                                            <a href="{{ route('kpv0102.permohonanLesenVesel.step3', ['id' => $id]) }}"
                                                                 class="btn btn-info btn-sm">
                                                                 Kembali
                                                             </a>

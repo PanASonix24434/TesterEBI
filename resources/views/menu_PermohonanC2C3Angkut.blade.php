@@ -187,7 +187,7 @@
                                                 <td>1</td>
                                                 <td>Permohonan Perolehan Vesel Dan Peralatan Menangkap Ikan C2/C3/Vesel Angkut</td>
                                                 <td>
-							<a href="{{ route('permohonanLesenVesel.index') }}" {{-- target="_blank" --}} title="Kemaskini" class="btn btn-default btn-sm">
+							<a href="{{ route('kpv0102.permohonanLesenVesel.index') }}" {{-- target="_blank" --}} title="Kemaskini" class="btn btn-default btn-sm">
                                                                 <i class="fas fa-edit"></i>
                                                         </a>
                                                 </td>
@@ -197,7 +197,7 @@
                                                 <td>2</td>
                                                 <td>Semakan Perolehan Vesel Dan Peralatan Menangkap Ikan C2/C3/Vesel Angkut</td>
                                                 <td>
-							<a href="{{ route('permohonanLesenVesel.internal.index') }}" {{-- target="_blank" --}} title="Kemaskini" class="btn btn-default btn-sm">
+							<a href="{{ route('kpv0102.permohonanLesenVesel.internal.index') }}" {{-- target="_blank" --}} title="Kemaskini" class="btn btn-default btn-sm">
                                                                 <i class="fas fa-edit"></i>
                                                         </a>
                                                 </td>
@@ -206,7 +206,7 @@
                                                 <td>3</td>
                                                 <td>Bakul Temuduga Perolehan Vesel Dan Peralatan Menangkap Ikan C2/C3/Vesel Angkut</td>
                                                 <td>
-							<a href="{{ route('bakulTemuduga.internal.index') }}" {{-- target="_blank" --}} title="Kemaskini" class="btn btn-default btn-sm">
+							<a href="{{ route('kpv0102.bakulTemuduga.internal.index') }}" {{-- target="_blank" --}} title="Kemaskini" class="btn btn-default btn-sm">
                                                                 <i class="fas fa-edit"></i>
                                                         </a>
                                                 </td>
@@ -215,7 +215,7 @@
                                                 <td>4</td>
                                                 <td>Pengesahan Temuduga Perolehan Vesel Dan Peralatan Menangkap Ikan C2/C3/Vesel Angkut</td>
                                                 <td>
-							<a href="{{ route('permohonanLesenVesel.internal.interview.list') }}" {{-- target="_blank" --}} title="Kemaskini" class="btn btn-default btn-sm">
+							<a href="{{ route('kpv0102.permohonanLesenVesel.internal.interview.list') }}" {{-- target="_blank" --}} title="Kemaskini" class="btn btn-default btn-sm">
                                                                 <i class="fas fa-edit"></i>
                                                         </a>
                                                 </td>

@@ -160,7 +160,7 @@ class VesselLicenseReviewerController extends Controller
             return redirect()->back()->with('error', 'Maklumat permohonan tidak berjaya dihantar.');
         }
 
-        return redirect()->route('permohonanLesenVesel.internal.index')->with('success', 'Maklumat permohonan berjaya dihantar.');;
+        return redirect()->route('kpv0102.permohonanLesenVesel.internal.index')->with('success', 'Maklumat permohonan berjaya dihantar.');;
     }
 
     public function getInterviewResult(string $id)
@@ -224,7 +224,7 @@ class VesselLicenseReviewerController extends Controller
             $application->save();
 
             DB::commit();
-            return redirect()->route('permohonanLesenVesel.internal.index')->with('success', 'Maklumat berjaya dikemaskini');
+            return redirect()->route('kpv0102.permohonanLesenVesel.internal.index')->with('success', 'Maklumat berjaya dikemaskini');
         } catch (\Exception $e) {
             Log::error($e);
             DB::rollBack();
@@ -268,7 +268,7 @@ class VesselLicenseReviewerController extends Controller
             ]);
 
             DB::commit();
-            return redirect()->route('permohonanLesenVesel.internal.index')->with('success', 'Maklumat temuduga berjaya disahkan.');
+            return redirect()->route('kpv0102.permohonanLesenVesel.internal.index')->with('success', 'Maklumat temuduga berjaya disahkan.');
         } catch (\Exception $e) {
             Log::error($e);
             DB::rollBack();
@@ -326,7 +326,7 @@ class VesselLicenseReviewerController extends Controller
                 ]);
             }
             DB::commit();
-            return redirect()->route('permohonanLesenVesel.internal.index')->with('success', 'Maklumat Berjaya Dikemaskini!');
+            return redirect()->route('kpv0102.permohonanLesenVesel.internal.index')->with('success', 'Maklumat Berjaya Dikemaskini!');
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error($e);
@@ -380,7 +380,7 @@ class VesselLicenseReviewerController extends Controller
             $applicationTrail->review = $request->input('support_review');
             $applicationTrail->save();
 
-            return redirect()->route('permohonanLesenVesel.internal.index')->with('success', 'Maklumat Berjaya Dikemaskini!');
+            return redirect()->route('kpv0102.permohonanLesenVesel.internal.index')->with('success', 'Maklumat Berjaya Dikemaskini!');
         } catch (\Exception $e) {
             Log::error('PK Approval Update Error: ' . $e->getMessage());
             return redirect()->back()->with('error', 'Ralat semasa mengemaskini maklumat.');
@@ -417,7 +417,7 @@ class VesselLicenseReviewerController extends Controller
             $applicationTrail->review = $request->input('support_review');
             $applicationTrail->save();
 
-            return redirect()->route('permohonanLesenVesel.internal.index')->with('success', 'Maklumat Berjaya Dikemaskini!');
+            return redirect()->route('kpv0102.permohonanLesenVesel.internal.index')->with('success', 'Maklumat Berjaya Dikemaskini!');
         } catch (\Exception $e) {
             Log::error('PK Approval Update Error: ' . $e->getMessage());
             return redirect()->back()->with('error', 'Ralat semasa mengemaskini maklumat.');

@@ -61,7 +61,7 @@
                             <nav aria-label="breadcrumb">
                                 <ol class="breadcrumb">
                                     <li class="breadcrumb-item"><a
-                                            href="{{ route('permohonanLesenVesel.internal.index') }}" style="color:white;">Senarai
+                                            href="{{ route('kpv0102.permohonanLesenVesel.internal.index') }}" style="color:white;">Senarai
                                             Permohonan</a></li>
                                     <li class="breadcrumb-item active" aria-current="page" style="color:white;">Semakan Permohonan</li>
                                 </ol>
@@ -78,7 +78,7 @@
                                         <ul class="nav nav-tabs mb-3" id="myTab" role="tablist">
                                             <li class="nav-item">
                                                 <a class="nav-link disabled" id="application-info-tab" data-bs-toggle="tab"
-                                                    href="{{ route('permohonanLesenVesel.internal.review.pemohon', $id) }}"
+                                                    href="{{ route('kpv0102.permohonanLesenVesel.internal.review.pemohon', $id) }}"
                                                     aria-disabled="true" aria-selected="false"role="tab"
                                                     aria-controls="application-info">
                                                     Maklumat Pemohon
@@ -105,8 +105,8 @@
                                             <li class="nav-item">
                                                 <a class="nav-link disabled"
                                                     href="{{ $application->status == 7
-                                                        ? route('permohonanLesenVesel.internal.interview.action', $id)
-                                                        : route('permohonanLesenVesel.internal.review.action', $id) }}"
+                                                        ? route('kpv0102.permohonanLesenVesel.internal.interview.action', $id)
+                                                        : route('kpv0102.permohonanLesenVesel.internal.review.action', $id) }}"
                                                     role="tab" aria-selected="true">
                                                     Tindakan
                                                 </a>
@@ -118,7 +118,7 @@
                                                 @include('app.vessel_license_reviewer.partials.status')
                                                 <div class="row">
                                                     <div class="col-lg-12 text-lg-center mt-3 p-4 mt-lg-0">
-                                                        <a href="{{ route('permohonanLesenVesel.internal.review.pemohon', $id) }}"
+                                                        <a href="{{ route('kpv0102.permohonanLesenVesel.internal.review.pemohon', $id) }}"
                                                             class="btn btn-info btn-sm me-2">
                                                             Kembali
                                                         </a>

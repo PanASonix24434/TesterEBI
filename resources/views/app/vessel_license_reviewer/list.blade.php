@@ -51,7 +51,7 @@
                     </div>
                     <div class="col-md-4">
                         <div class="mb-5 text-right">
-                            <a href="{{ route('permohonanLesenVesel.create.vessel.license') }}"
+                            <a href="{{ route('kpv0102.permohonanLesenVesel.create.vessel.license') }}"
                                 class="btn btn-secondary btn-sm">
                                 <i class="fas fa-plus"></i> <span class="hidden-xs"> Tambah</span>
                             </a>

@@ -50,7 +50,7 @@
                     </div>
                     <div class="col-md-4">
                         <div class="mb-5 text-right">
-                            <a href="{{ route('permohonanLesenVesel.create.vessel.license') }}"
+                            <a href="{{ route('kpv0102.permohonanLesenVesel.create.vessel.license') }}"
                                 class="btn btn-secondary btn-sm">
                                 <i class="fas fa-plus"></i> <span class="hidden-xs"> Permohonan Baru</span>
                             </a>
@@ -95,7 +95,7 @@
                                                                 </a>
                                                                 @if($a->status == 12)
                                                                 <a class="btn btn-sm btn-success btn-save"
-                                                                    href="{{ route('permohonanLesenVesel.suratKelulusanKPV0102', $a->id) }}" title="Surat Kelulusan" target="_blank">
+                                                                    href="{{ route('kpv0102.permohonanLesenVesel.suratKelulusanKPV0102', $a->id) }}" title="Surat Kelulusan" target="_blank">
                                                                     <i class="fas fa-save"></i>
                                                                 </a>
                                                                 @endif

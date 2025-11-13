@@ -60,7 +60,7 @@
                         <div class="text-right">
                             <nav aria-label="breadcrumb">
                                 <ol class="breadcrumb">
-                                    <li class="breadcrumb-item"><a href="{{ route('permohonanLesenVesel.internal.index') }}" style="color:white;">Senarai
+                                    <li class="breadcrumb-item"><a href="{{ route('kpv0102.permohonanLesenVesel.internal.index') }}" style="color:white;">Senarai
                                             Permohonan</a></li>
                                     <li class="breadcrumb-item active" aria-current="page" style="color:white;">Permohonan Baru</li>
                                 </ol>
@@ -110,13 +110,13 @@
                                             <div class="tab-pane fade show active" id="application" role="tabpanel"
                                                 aria-labelledby="document-tab">
                                                 <form method="POST"
-                                                    action="{{ route('permohonanLesenVesel.internal.interview.result.update', $id) }}"
+                                                    action="{{ route('kpv0102.permohonanLesenVesel.internal.interview.result.update', $id) }}"
                                                     id="applicationForm" novalidate enctype="multipart/form-data">
                                                     @csrf
                                                     @include('app.vessel_license_reviewer.partials.interview_result')
                                                     <div class="row">
                                                         <div class="col-lg-12 text-lg-center mt-3 mt-lg-0">
-                                                            <a href="{{ route('permohonanLesenVesel.internal.review.status', ['id' => $id]) }}"
+                                                            <a href="{{ route('kpv0102.permohonanLesenVesel.internal.review.status', ['id' => $id]) }}"
                                                                 class="btn btn-info btn-sm me-4">
                                                                 Kembali
                                                             </a>
@@ -126,7 +126,7 @@
                                                                     Hantar
                                                                 </button>
                                                             @else
-                                                                <a href="{{ route('permohonanLesenVesel.internal.index') }}"
+                                                                <a href="{{ route('kpv0102.permohonanLesenVesel.internal.index') }}"
                                                                     class="btn btn-info btn-sm me-4">
                                                                     Simpan
                                                                 </a>

@@ -66,7 +66,7 @@
                     <div class="col-12">
                         <div class="card">
                             <div class="card-body">
-                                <form method="GET" action="{{ route('permohonanLesenVesel.internal.interview.list') }}">
+                                <form method="GET" action="{{ route('kpv0102.permohonanLesenVesel.internal.interview.list') }}">
                                     <div class="row align-items-end">
                                         <div class="col-md-4">
                                             <label for="date" class="form-label">Pilih Tarikh Temuduga:</label>
@@ -84,7 +84,7 @@
                                             <button type="submit" class="btn btn-primary">
                                                 <i class="fas fa-search"></i> Tapis
                                             </button>
-                                            <a href="{{ route('permohonanLesenVesel.internal.interview.list') }}"
+                                            <a href="{{ route('kpv0102.permohonanLesenVesel.internal.interview.list') }}"
                                                 class="btn btn-secondary">
                                                 <i class="fas fa-refresh"></i> Reset
                                             </a>
@@ -142,7 +142,7 @@
                                                                 <div class="d-flex gap-1">
                                                                     @if (is_null($i->is_confirm))
                                                                         <form id="form-confirm-yes-{{ $i->id }}"
-                                                                            action="{{ route('permohonanLesenVesel.internal.interview.confirm', ['id' => $i->id]) }}"
+                                                                            action="{{ route('kpv0102.permohonanLesenVesel.internal.interview.confirm', ['id' => $i->id]) }}"
                                                                             method="POST" class="confirm-form">
                                                                             @csrf
                                                                             <input type="hidden" name="id"
@@ -158,7 +158,7 @@
                                                                         </form>
 
                                                                         <form id="form-confirm-no-{{ $i->id }}"
-                                                                            action="{{ route('permohonanLesenVesel.internal.interview.confirm', ['id' => $i->id]) }}"
+                                                                            action="{{ route('kpv0102.permohonanLesenVesel.internal.interview.confirm', ['id' => $i->id]) }}"
                                                                             method="POST" class="confirm-form">
                                                                             @csrf
                                                                             <input type="hidden" name="id"
@@ -175,7 +175,7 @@
                                                                     @endif
 
                                                                     <a class="btn btn-sm btn-warning"
-                                                                        href="{{ route('permohonanLesenVesel.internal.review.pemohon', $i->application->id) }}">
+                                                                        href="{{ route('kpv0102.permohonanLesenVesel.internal.review.pemohon', $i->application->id) }}">
                                                                         <i class="fas fa-search"></i>
                                                                     </a>
                                                                 </div>
@@ -326,7 +326,7 @@
             const ulasanInputs = document.querySelectorAll('.ulasan-input');
             const form = document.createElement('form');
             form.method = 'POST';
-            form.action = '{{ route('permohonanLesenVesel.internal.interview.ulasan') }}';
+            form.action = '{{ route('kpv0102.permohonanLesenVesel.internal.interview.ulasan') }}';
             const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
             const csrfInput = document.createElement('input');
             csrfInput.type = 'hidden';

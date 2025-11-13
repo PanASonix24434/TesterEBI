@@ -300,50 +300,50 @@ class VesselLicenseApplication extends Model
     public function getStageRouteName(): string
     {
         return match ($this->stage) {
-            0 => 'permohonanLesenVesel.step-1.edit',
-            2 => 'permohonanLesenVesel.step2',
-            3 => 'permohonanLesenVesel.step3',
-            4 => 'permohonanLesenVesel.step4',
-            default => 'permohonanLesenVesel.step-1.edit',
+            0 => 'kpv0102.permohonanLesenVesel.step-1.edit',
+            2 => 'kpv0102.permohonanLesenVesel.step2',
+            3 => 'kpv0102.permohonanLesenVesel.step3',
+            4 => 'kpv0102.permohonanLesenVesel.step4',
+            default => 'kpv0102.permohonanLesenVesel.step-1.edit',
         };
     }
 
     public function getApplicantRouteName(): string
     {
         return match ($this->status) {
-            1, 10, 6 => 'permohonanLesenVesel.step-1.view',
-            4 => 'permohonanLesenVesel.interview',
-            5, 7, 8 => 'permohonanLesenVesel.interview.view',
-            11, 12, 13, 14, 15, 17, 18 => 'permohonanLesenVesel.interview.result.view',
-            19 => 'permohonanLesenVesel.change.condition.approve',
-            default => 'permohonanLesenVesel.step-1.view',
+            1, 10, 6 => 'kpv0102.permohonanLesenVesel.step-1.view',
+            4 => 'kpv0102.permohonanLesenVesel.interview',
+            5, 7, 8 => 'kpv0102.permohonanLesenVesel.interview.view',
+            11, 12, 13, 14, 15, 17, 18 => 'kpv0102.permohonanLesenVesel.interview.result.view',
+            19 => 'kpv0102.permohonanLesenVesel.change.condition.approve',
+            default => 'kpv0102.permohonanLesenVesel.step-1.view',
         };
     }
 
     public function getNextRouteStatusName(): string
     {
         return match ($this->status) {
-            6 => 'permohonanLesenVesel.internal.interview.reschedule',
-            7 => 'permohonanLesenVesel.internal.interview.action',
-            9 => 'permohonanLesenVesel.internal.check.interview.result',
-            10 => 'permohonanLesenVesel.internal.interview.result',
-            13 => 'permohonanLesenVesel.internal.ppt.change.condition',
-            14 => 'permohonanLesenVesel.internal.offer.reject',
-            default => 'permohonanLesenVesel.internal.review.action',
+            6 => 'kpv0102.permohonanLesenVesel.internal.interview.reschedule',
+            7 => 'kpv0102.permohonanLesenVesel.internal.interview.action',
+            9 => 'kpv0102.permohonanLesenVesel.internal.check.interview.result',
+            10 => 'kpv0102.permohonanLesenVesel.internal.interview.result',
+            13 => 'kpv0102.permohonanLesenVesel.internal.ppt.change.condition',
+            14 => 'kpv0102.permohonanLesenVesel.internal.offer.reject',
+            default => 'kpv0102.permohonanLesenVesel.internal.review.action',
         };
     }
 
     public function getNextRouteName(): string
     {
         return match ($this->status) {
-            6 => 'permohonanLesenVesel.internal.interview.reschedule',
-            7 => 'permohonanLesenVesel.internal.interview.action',
-            9 => 'permohonanLesenVesel.internal.check.interview.result',
-            10 => 'permohonanLesenVesel.internal.interview.result',
-            13 => 'permohonanLesenVesel.internal.ppt.change.condition',
-            14 => 'permohonanLesenVesel.internal.offer.reject',
-            16 => 'permohonanLesenVesel.internal.offer.pk',
-            default => 'permohonanLesenVesel.internal.review.pemohon',
+            6 => 'kpv0102.permohonanLesenVesel.internal.interview.reschedule',
+            7 => 'kpv0102.permohonanLesenVesel.internal.interview.action',
+            9 => 'kpv0102.permohonanLesenVesel.internal.check.interview.result',
+            10 => 'kpv0102.permohonanLesenVesel.internal.interview.result',
+            13 => 'kpv0102.permohonanLesenVesel.internal.ppt.change.condition',
+            14 => 'kpv0102.permohonanLesenVesel.internal.offer.reject',
+            16 => 'kpv0102.permohonanLesenVesel.internal.offer.pk',
+            default => 'kpv0102.permohonanLesenVesel.internal.review.pemohon',
         };
     }
 }

@@ -57,7 +57,7 @@
                         <div class="text-right">
                             <nav aria-label="breadcrumb">
                                 <ol class="breadcrumb">
-                                    <li class="breadcrumb-item"><a href="{{ route('permohonanLesenVesel.index') }}" style="color: white;">Senarai
+                                    <li class="breadcrumb-item"><a href="{{ route('kpv0102.permohonanLesenVesel.index') }}" style="color: white;">Senarai
                                             Permohonan</a></li>
                                     <li class="breadcrumb-item active" aria-current="page" style="color: white;">Permohonan Baru</li>
                                 </ol>
@@ -102,7 +102,7 @@
                                             <div class="tab-pane fade show active" id="application" role="tabpanel"
                                                 aria-labelledby="application-tab">
                                                 <form method="POST"
-                                                    action="{{ route('permohonanLesenVesel.step-1.update', ['id' => $id]) }}"
+                                                    action="{{ route('kpv0102.permohonanLesenVesel.step-1.update', ['id' => $id]) }}"
                                                     id="applicationForm" novalidate>
                                                     @csrf
 
@@ -110,7 +110,7 @@
 
                                                     <div class="row">
                                                         <div class="col-lg-12 text-lg-center mt-3 mt-lg-0">
-                                                            <a href="{{ route('permohonanLesenVesel.index') }}"
+                                                            <a href="{{ route('kpv0102.permohonanLesenVesel.index') }}"
                                                                 class="btn btn-info btn-sm"><i
                                                                     class="fas fa-arrow-left"></i> Kembali</a>
                                                             <button type="button" class="btn btn-secondary btn-sm"

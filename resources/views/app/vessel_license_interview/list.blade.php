@@ -91,7 +91,7 @@
                                                             <td>
 
                                                                 <a class="btn btn-sm btn-warning"
-                                                                    href="{{ route('permohonanLesenVesel.internal.review.pemohon', $i->application->id) }}">
+                                                                    href="{{ route('kpv0102.permohonanLesenVesel.internal.review.pemohon', $i->application->id) }}">
                                                                     <i class="fas fa-search"></i>
                                                                 </a>
                                                                 <button type="button"

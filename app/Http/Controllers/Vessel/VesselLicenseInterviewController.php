@@ -185,7 +185,7 @@ class VesselLicenseInterviewController extends Controller
             ]);
             DB::commit();
 
-            return redirect()->route('permohonanLesenVesel.internal.index')->with('success', 'Maklumat Berjaya Dikemaskini!');
+            return redirect()->route('kpv0102.permohonanLesenVesel.internal.index')->with('success', 'Maklumat Berjaya Dikemaskini!');
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error($e);
@@ -227,7 +227,7 @@ class VesselLicenseInterviewController extends Controller
 
         $this->generateInterviewLetter($interview->id);
 
-        return redirect()->route('permohonanLesenVesel.index')->with('success', 'Maklumat Berjaya Dikemaskini!');
+        return redirect()->route('kpv0102.permohonanLesenVesel.index')->with('success', 'Maklumat Berjaya Dikemaskini!');
     }
 
     private function generateInterviewLetter($id)

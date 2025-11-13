@@ -193,7 +193,7 @@ class VesselLicenseController extends Controller
 
             DB::commit();
 
-            return redirect()->route('permohonanLesenVesel.step2', ['id' => $application->id])
+            return redirect()->route('kpv0102.permohonanLesenVesel.step2', ['id' => $application->id])
                 ->with('success', 'Maklumat permohonan berjaya disimpan.');
         } catch (\Exception $e) {
             DB::rollBack();
@@ -363,7 +363,7 @@ class VesselLicenseController extends Controller
 
             DB::commit();
 
-            return redirect()->route('permohonanLesenVesel.step2', ['id' => $application->id])
+            return redirect()->route('kpv0102.permohonanLesenVesel.step2', ['id' => $application->id])
                 ->with('success', 'Maklumat permohonan berjaya dikemaskini.');
         } catch (\Exception $e) {
             DB::rollBack();
@@ -522,7 +522,7 @@ class VesselLicenseController extends Controller
 
             DB::commit();
 
-            return redirect()->route('permohonanLesenVesel.step3', ['id' => $id])
+            return redirect()->route('kpv0102.permohonanLesenVesel.step3', ['id' => $id])
                 ->with('success', 'Maklumat permohonan berjaya dikemaskini.');
         } catch (Exception $e) {
             DB::rollBack();
@@ -634,7 +634,7 @@ class VesselLicenseController extends Controller
         $applicationMain->stage = 4;
         $applicationMain->save();
 
-        return redirect()->route('permohonanLesenVesel.step4', ['id' => $id])
+        return redirect()->route('kpv0102.permohonanLesenVesel.step4', ['id' => $id])
             ->with('success', 'Maklumat permohonan berjaya dikemaskini.');
     }
 
@@ -672,7 +672,7 @@ class VesselLicenseController extends Controller
         $auditTrails->action = 'submit';
         $auditTrails->save();
 
-        return redirect()->route('permohonanLesenVesel.index')->with('success', 'Maklumat permohonan berjaya dihantar.');
+        return redirect()->route('kpv0102.permohonanLesenVesel.index')->with('success', 'Maklumat permohonan berjaya dihantar.');
     }
 
     public function getPartialForm(Request $request)
@@ -843,7 +843,7 @@ class VesselLicenseController extends Controller
             'status' => $request->is_accept ? 5 : 6,
         ]);
 
-        return redirect()->route('permohonanLesenVesel.index')->with('success', 'Maklumat permohonan berjaya dihantar.');
+        return redirect()->route('kpv0102.permohonanLesenVesel.index')->with('success', 'Maklumat permohonan berjaya dihantar.');
     }
 
     public static function getPeralatan()
@@ -972,7 +972,7 @@ class VesselLicenseController extends Controller
 
             DB::commit();
 
-            return redirect()->route('permohonanLesenVesel.index')->with('success', 'Maklumat permohonan berjaya dikemaskini.');
+            return redirect()->route('kpv0102.permohonanLesenVesel.index')->with('success', 'Maklumat permohonan berjaya dikemaskini.');
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error($e);
