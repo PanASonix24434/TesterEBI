@@ -76,6 +76,27 @@ class HelperController extends Controller
         }
     }
 
+    public function getJetties(Request $request)
+    {
+        $districtId = $request->input('district_id');
+        try{
+            if ($districtId) {
+                $jetties = \App\Models\NelayanDarat\Jetty::where('district_id', $districtId)->orderBy('name')->pluck('name','id');
+                return response()->json($jetties);
+            }
+            return response()->json([]);
+        }
+        catch(Exception $e){
+            $audit_details = json_encode([
+                'district_id' => $districtId,
+            ]);
+
+            $auditLog = new AuditLog();
+            $auditLog->log('helper', 'getJetties', $audit_details, $e->getMessage());
+            return response()->json([]);
+        }
+    }
+
     public function getImmigrationGates(Request $request)
     {
         $immigrationOfficeId = $request->input('immigration_office_id');

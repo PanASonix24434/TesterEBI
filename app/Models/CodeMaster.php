@@ -206,8 +206,12 @@ class CodeMaster extends Model
         return self::where('type', $type)
             ->where('code', $code)
             ->value('id'); // ✅ Returns a single ID (scalar)
-    }
+    } 
 
+    public function jetties()
+    {
+        return $this->hasMany(\App\Models\NelayanDarat\Jetty::class, 'district_id');
+    }
      public static function getApplicationTypeByCode(string|array $code)
     {
         $query = self::where('type', 'application_type');
