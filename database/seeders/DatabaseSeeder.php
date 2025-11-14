@@ -27,6 +27,7 @@ class DatabaseSeeder extends Seeder
         $this->call(LandingWaterTypeSeeder::class);
         $this->call(LandingActivityTypeSeeder::class);
         $this->call(SpeciesSeeder::class);
+        $this->call(RefCauseLetterWorkflowSeeder::class);
 
     }
 }

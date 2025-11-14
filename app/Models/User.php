@@ -2,16 +2,18 @@
 
 namespace App\Models;
 
-use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
-use App\Traits\UuidKey;
-use Illuminate\Database\Eloquent\SoftDeletes;
-use Kyslik\ColumnSortable\Sortable;
-    use Carbon\Carbon;
 use DB;
 use Cache;
+use App\Traits\UuidKey;
+use Kyslik\ColumnSortable\Sortable;
+use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
+    use Carbon\Carbon;
+use App\Models\SupportDocument\CauseLetterComments;
+use App\Models\SupportDocument\CauseLetterAttachment;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 use App\Models\LandingDeclaration\LandingDeclarationMonthly;
 
 class User extends Authenticatable implements MustVerifyEmail
@@ -399,6 +401,16 @@ public function getAgeFromUsernameAttribute(): ?int
         return null;
     }
 }
+
+public function causeLetterComments()
+    {
+        return $this->hasMany(CauseLetterComments::class);
+    }
+
+    public function causeLetterAttachments()
+    {
+        return $this->hasMany(CauseLetterAttachment::class);
+    }
 
 
 }

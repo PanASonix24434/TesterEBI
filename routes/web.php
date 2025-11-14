@@ -2,24 +2,50 @@
 <?php
 
 
-use Illuminate\Support\Facades\Route;
+use App\Models\Application;
 
-use App\Http\Controllers\DBController;
 use App\Http\Controllers\MydidSso;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\DBController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\UserController;
-use App\Http\Controllers\Auth\AuthenticatedSessionController;
-use App\Http\Controllers\CfgLicenseController;
-use App\Http\Controllers\UserPublicController;
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\VerificationProfileController;
-use App\Http\Controllers\ProfileVesel\ProfileVeselController;
-use App\Http\Controllers\ApplicationController;
-use App\Http\Controllers\ApplicationApprovalController;
-use App\Http\Controllers\ApplicationElaunSaraHidup_NDController;
+use App\Http\Controllers\PptpuController;
 use App\Http\Controllers\HelperController;
+use App\Http\Controllers\Kdp\KdpController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\CfgLicenseController;
+use App\Http\Controllers\NelayanDarat\senarai;
+use App\Http\Controllers\UserPublicController;
+use App\Http\Controllers\ApplicationController;
+use App\Http\Controllers\Kdp\LicenseController;
+use App\Http\Controllers\VeselZonAB\BDN\pemohon;
+use App\Models\ESH\ApplicationElaunSaraHidup_ND;
+use App\Http\Controllers\NelayanDarat\gantiKulit;
+use App\Http\Controllers\NelayanDarat\lebihTahun;
+use App\Http\Controllers\NelayanDarat\tukarEnjin;
+use App\Http\Controllers\Kdp\SampleAreaController;
+use App\Http\Controllers\NelayanDarat\lesenBaharu;
+use App\Http\Controllers\NelayanDarat\lesenTahunan;
+
+use App\Http\Controllers\NelayanDarat\kadPendaftaran;
+use App\Http\Controllers\NelayanDarat\tukarPeralatan;
+use App\Http\Controllers\Kdp\CulturedShellsController;
+use App\Http\Controllers\NelayanDarat\pindahPangkalan;
+use App\Http\Controllers\ApplicationApprovalController;
+use App\Http\Controllers\NelayanDarat\baharuKadNelayan;
+use App\Http\Controllers\VerificationProfileController;
+use App\Http\Controllers\VesselLicenseTerminationController;
+use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\ProfileVesel\ProfileVeselController;
+use App\Http\Controllers\VesselLicenseCancellationController;
+
+use App\Http\Controllers\VesselLicenseReactivationController;
+use App\Http\Controllers\SupportDocument\CauseLetterController;
+use App\Http\Controllers\ApplicationElaunSaraHidup_NDController;
+use App\Http\Controllers\SupportDocument\FastCertificateController;
 use App\Http\Controllers\LandingDeclaration\LandingHelperController;
 use App\Http\Controllers\LandingDeclaration\ApplicationCheckController;
+use App\Http\Controllers\LicenseApplication\LicenseApplicationController;
 use App\Http\Controllers\SubsistenceAllowance\SubAllowanceHelperController;
 use App\Http\Controllers\Kdp\KdpController;
 use App\Http\Controllers\Kdp\SampleAreaController;
@@ -29,15 +55,15 @@ use App\Http\Controllers\PptpuController;
 use App\Http\Controllers\PublicController;
 
 use App\Http\Controllers\Landing\TicketController as LandingTicketController;
-use App\Models\Application;
-use App\Models\ESH\ApplicationElaunSaraHidup_ND;
-use App\Http\Controllers\SubsistenceAllowancePayment\SubPayApprovalStateController;
-use App\Http\Controllers\SubsistenceAllowancePayment\SubPayGenerateAllocationController;
 use App\Http\Controllers\SubsistenceAllowancePayment\SubPayGenerateNameController;
+
+use App\Http\Controllers\SubsistenceAllowancePayment\SubPayApprovalStateController;
 use App\Http\Controllers\SubsistenceAllowancePayment\SubPayGenerateNameHqController;
-use App\Http\Controllers\SubsistenceAllowancePayment\SubPayGenerateNameStateController;
 use App\Http\Controllers\SubsistenceAllowancePayment\SubPayPaymentOutcomeController;
+
 use App\Http\Controllers\SubsistenceAllowancePayment\SubPaySupportDistrictController;
+use App\Http\Controllers\SubsistenceAllowancePayment\SubPayGenerateNameStateController;
+use App\Http\Controllers\SubsistenceAllowancePayment\SubPayGenerateAllocationController;
 use App\Http\Controllers\SubsistenceAllowancePayment\SubPayVerificationDistrictController;
 
 use App\Http\Controllers\NelayanDarat\kadPendaftaran;
@@ -4542,6 +4568,25 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 
         return $message;
     })->middleware('auth');
+
+    //Adly
+    Route::prefix('fishermanMerits')->controller(LicenseApplicationController::class)->name('fishermanMerits.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/{id}', 'show')->name('show');
+        Route::post('/{id}', 'store')->name('store');
+        Route::get('/merits/{id}', 'delete')->name('delete');
+    });
+
+    Route::prefix('supportDocument')->name('supportDocument.')->group(function () {
+        Route::prefix('causeLetter')->controller(CauseLetterController::class)->name('causeLetter.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('/{id}/{source}', 'show')->name('show');
+        });
+
+        Route::prefix('fastCertificate')->controller(FastCertificateController::class)->name('fastCertification')->group(function () {
+            Route::get('/', 'index')->name('index');
+        });
+    });
 
 // Route::group(['prefix' => 'Mydid', 'as' => 'Mydid.'], function () {
 

@@ -269,5 +269,10 @@ class ModuleSeeder extends Seeder
 
         // require __DIR__ . '/ModuleSeederByModule/PP_GE_01.php';
 
+    //Adly
+        Module::seed('Maklumat Sokongan', 'Support Information', 'support-information', '/support-information', 'fas fa-edit', 78, true);
+        Module::seedChild('Pengiraan Mata Kesalahan', 'Merits Calculation', 'fishermanMerits', '/fishermanMerits', 1, 'Maklumat Sokongan');
+        Module::seedChild('Sijil Pantas', 'Fast Certificate', 'fastCertificate', 'fastCertificate', 2, 'Maklumat Sokongan');
+        Module::seedChild('Surat Tunjuk Sebab', 'Show Cause Letter', 'causeLetter', 'causeLetter', 3, 'Maklumat Sokongan');
     }
 }

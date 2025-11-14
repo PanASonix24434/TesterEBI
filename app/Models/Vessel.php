@@ -2,14 +2,15 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
-
 use App\Traits\UuidKey;
-use Illuminate\Database\Eloquent\SoftDeletes;
-use Kyslik\ColumnSortable\Sortable;
 use App\Models\Kru\ForeignCrew;
+
 use App\Models\Kru\NelayanMarin;
+use Kyslik\ColumnSortable\Sortable;
+use Illuminate\Database\Eloquent\Model;
+use App\Models\SupportDocument\CauseLetter;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Vessel extends Model
 {
@@ -234,6 +235,10 @@ class Vessel extends Model
     return $this->belongsToMany(ProfilePentadbirHarta::class, 'profile_pentadbir_harta_vessel');
     }
 
+    public function causeLetter()
+    {
+        return $this->hasMany(CauseLetter::class);
+    }
 
       public function user()
     {
