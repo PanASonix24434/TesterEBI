@@ -193,7 +193,7 @@
                     confirmModal.hide();
                     const form = document.createElement('form');
                     form.method = 'POST';
-                    form.action = `{{ url('bakul-temuduga/update') }}/${id}`;
+                    form.action = "{{ route('kpv0102.bakulTemuduga.internal.update', 'PLACEHOLDER_ID') }}".replace('PLACEHOLDER_ID', id);
                     form.innerHTML = `
                 @csrf
                 <input type="hidden" name="location" value="${locationInput.val()}">

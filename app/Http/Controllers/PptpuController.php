@@ -1653,6 +1653,8 @@ class PptpuController extends Controller
             'pegawai_semakan'  => 'sometimes|integer|min:0|max:20',
         ];
 
+
+
         $validated = $request->validate($rules);
 
         //find if already sent application not yet confirmed
@@ -1685,6 +1687,7 @@ class PptpuController extends Controller
         }
 
         $validated['dokumen_sokongan'] = $fileName;
+        $validated['status_semakan_pegawai'] = 1;
 
         if(isset($request['type_upload']) && $request['type_upload'] == 1) {
             $type_upload = 2;
@@ -1699,7 +1702,8 @@ class PptpuController extends Controller
             foreach ($request->file('dokumen_sokongan') as $file) {
                 if ($file && $file->isValid()) {
                     $fileName = time() . '_' . str_replace(' ', '_', $file->getClientOriginalName());
-                    $file->move(public_path('dokumen_sokongan'), $fileName);
+                    // $file->move(public_path('dokumen_sokongan'), $fileName);
+                    $file->storeAs('dokumen_sokongan', $fileName, 'public');
 
                     DB::table('application_support_document')->insert([
                         'id_application' => $pptpu->id,
@@ -1762,7 +1766,8 @@ class PptpuController extends Controller
             foreach ($request->file('dokumen_sokongan_pegawai') as $file) {
                 if ($file && $file->isValid()) {
                     $fileName = time() . '_' . str_replace(' ', '_', $file->getClientOriginalName());
-                    $file->move(public_path('dokumen_sokongan_pegawai'), $fileName);
+                    // $file->move(public_path('dokumen_sokongan_pegawai'), $fileName);
+                    $file->storeAs('dokumen_sokongan_pegawai', $fileName, 'public');
                     DB::table('application_support_document')->insert([
                         'id_application' => $validated['id_application'],
                         'filename' => $fileName,
@@ -2301,7 +2306,7 @@ class PptpuController extends Controller
 
         $applications = DB::table('application_change_vessel_tool')
                 ->where('deleted_at', null)
-                ->whereIn('status_permohonan', [1,2,5,14])
+                ->whereIn('status_permohonan', [5,14])
                 ->get();
        
         // 2. Get related users, vessels, and code_masters

@@ -40,7 +40,7 @@
                         @if (!empty($document->assetCompanies))
                             @foreach ($document->assetCompanies as $file)
                                 <div class="mb-2">
-                                    <a href="{{ Storage::url($file->file_path) }}" target="_blank"
+                                    <a href="{{ asset('/storage/'.$file->file_path) }}" target="_blank"
                                         class="btn btn-sm btn-outline-primary">
                                         <i class="fas fa-eye"></i> Lihat / Muat Turun:
                                         {{ basename($file->file_path) }}

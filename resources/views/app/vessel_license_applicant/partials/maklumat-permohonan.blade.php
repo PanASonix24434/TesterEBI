@@ -333,9 +333,9 @@
             
             // Use Laravel route helper instead of hardcoded URLs
             if (jenisPerolehan.startsWith('Bina baru')) {
-                url = '{{ route("permohonanLesenVesel.vessel-form.binabaru") }}';
+                url = '{{ route("kpv0102.permohonanLesenVesel.vessel-form.binabaru") }}';
             } else if (jenisPerolehan.startsWith('Terpakai')) {
-                url = '{{ route("permohonanLesenVesel.vessel-form.terpakai") }}';
+                url = '{{ route("kpv0102.permohonanLesenVesel.vessel-form.terpakai") }}';
             }
             
             if (url) {

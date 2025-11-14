@@ -13,6 +13,9 @@ use App\Models\Entity;
 use App\Models\Kru\KruApplication;
 use App\Models\User;
 use App\Models\ProfileUsers;
+use App\Models\Role;
+use App\Models\UserRole;
+
 
 class HomeController extends Controller
 {
@@ -33,6 +36,7 @@ class HomeController extends Controller
      */
     public function index()
     {
+
         if (Auth::user()->hasAccess('dashboard')) {
             $this->checkVerificationModal(); // Only flashes 'show_success_modal' if eligible
 

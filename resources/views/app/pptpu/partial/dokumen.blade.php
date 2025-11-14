@@ -19,7 +19,7 @@
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $doc->filename }}</td>
                         <td>
-                            <button class="btn btn-primary btn-sm" onclick="window.open('{{ asset('dokumen_sokongan/'.$doc->filename) }}', '_blank')">
+                            <button class="btn btn-primary btn-sm" onclick="window.open('{{ asset('storage/dokumen_sokongan/'.$doc->filename) }}', '_blank')">
                                 <i class="fa fa-search"></i>
                             </button>
                         </td>
@@ -81,7 +81,7 @@
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $doc2->filename }}</td>
                         <td>
-                            <button class="btn btn-primary btn-sm" onclick="window.open('{{ asset('dokumen_sokongan_pegawai/'.$doc2->filename) }}', '_blank')">
+                            <button class="btn btn-primary btn-sm" onclick="window.open('{{ asset('storage/dokumen_sokongan_pegawai/'.$doc2->filename) }}', '_blank')">
                                 <i class="fa fa-search"></i>
                             </button>
                         </td>

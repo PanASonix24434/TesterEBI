@@ -3,7 +3,7 @@
 @push('styles')
     <style type="text/css">
         #app-content {
-            background-color: #3c2387!important;
+            background-color: #D3D3D3!important;
         }
         .corporate-navbar {
             margin-bottom: 0 !important;
@@ -174,7 +174,9 @@
                                     <div class="text-center">
                                         <img src="{{ asset('images/profil_pengguna.PNG') }}" alt="Profil Pengguna" class="card-icon" height="80px" width="80px">
                                     </div>
-                                    <h4 class="card-title">PROFIL</h4>
+                                    <div class="text-center">
+                                        <h4 class="text-center">PROFIL</h4>
+                                    </div>    
                                 </div>
                             </a>
                         </div>
@@ -189,7 +191,9 @@
                                     <div class="text-center">
                                         <img src="{{ asset('images/profil_vesel.PNG') }}" alt="Perikanan Marin" class="card-icon" height="80px" width="80px">
                                     </div>
-                                    <h4 class="card-title">PERIKANAN MARIN</h4>
+                                    <div class="text-center">
+                                        <h4 class="text-center">PERIKANAN MARIN</h4>
+                                    </div>    
                                 </div>
                             </a>
                         </div>
@@ -204,7 +208,9 @@
                                     <div class="text-center">
                                         <img src="{{ asset('images/skl.png') }}" alt="Sistem Kultur Laut" class="card-icon" height="80px" width="80px">
                                     </div>
-                                    <h4 class="card-title">SISTEM KULTUR LAUT</h4>
+                                    <div class="text-center">
+                                        <h4 class="text-center">SISTEM KULTUR LAUT</h4>
+                                    </div>                                
                                 </div>
                             </a>
                         </div>
@@ -219,7 +225,9 @@
                                     <div class="text-center">
                                         <img src="{{ asset('images/kerang.PNG') }}" alt="Kerang-Kerangan" class="card-icon" height="80px" width="80px">
                                     </div>
-                                    <h4 class="card-title">KERANG-KERANGAN</h4>
+                                    <div class="text-center">
+                                        <h4 class="text-center">KERANG-KERANGAN</h4>
+                                    </div>    
                                 </div>
                             </a>
                         </div>
@@ -235,7 +243,9 @@
                                     <div class="text-center">
                                         <img src="{{ asset('images/nelayandarat.png') }}" alt="Perikanan Darat" class="card-icon" height="80px" width="80px">
                                     </div>
-                                    <h4 class="card-title">PERIKANAN DARAT</h4>
+                                    <div class="text-center">
+                                        <h4 class="text-center">PERIKANAN DARAT</h4>
+                                    </div>                               
                                 </div>
                             </a>
                         </div>
@@ -251,7 +261,9 @@
                                     <div class="text-center">
                                         <img src="{{ asset('images/laporan.PNG') }}" alt="Laporan" class="card-icon" height="80px" width="80px">
                                     </div>
-                                    <h4 class="card-title">LAPORAN</h4>
+                                    <div class="text-center">
+                                        <h4 class="text-center">LAPORAN</h4>
+                                    </div>    
                                 </div>
                             </a>
                         </div>
@@ -267,7 +279,9 @@
                                     <div class="text-center">
                                         <img src="{{ asset('images/pentadbir.PNG') }}" alt="Pentadbir" class="card-icon" height="80px" width="80px">
                                     </div>
-                                    <h4 class="card-title">PENTADBIR</h4>
+                                    <div class="text-center">
+                                        <h4 class="text-center">PENTADBIR</h4>
+                                    </div>
                                 </div>
                             </a>
                         </div>

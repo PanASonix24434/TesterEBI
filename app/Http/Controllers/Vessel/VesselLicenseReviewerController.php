@@ -356,7 +356,7 @@ class VesselLicenseReviewerController extends Controller
             $request->validate([
                 'appr_letter_ref_no' => 'required|string|max:255',
                 'support_review' => 'required|string',
-                'appr_letter_kp' => 'required|file|mimes:pdf,jpg,jpeg,png|max:5120',
+                'appr_letter_kp' => 'required|file|max:5120',
             ]);
 
             $application = VesselLicenseApplication::findOrFail($id);
