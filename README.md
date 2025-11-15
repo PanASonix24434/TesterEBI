@@ -1,5 +1,64 @@
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
+## ⚙️ Project Setup Instructions
+
+### 🧩 Requirements
+- **PHP Version:** 8.1  
+- **Laravel Version:** 8  
+
+---
+
+### 🌿 Branch Workflow
+
+Follow these steps every time you start new work:
+
+1. **Always create a new branch** for your task.  
+2. **Before creating a new branch:**
+   - Update `main` locally:
+     ```bash
+     git checkout main
+     git pull origin main
+     ```
+   - Branch from the updated `main`:
+     ```bash
+     git checkout -b feature/your-task-name
+     ```
+3. **Push your code** to the new branch:
+   ```bash
+   git push origin feature/your-task-name
+   ```
+4. 🚫 **Never push directly** to `main`.
+
+#### ✅ Example Workflow
+```bash
+# Step 1: Update your local main
+git checkout main
+git pull origin main
+
+# Step 2: Create a new branch
+git checkout -b feature/add-login-page
+
+# Step 3: Work on your code
+# (commit as usual)
+
+# Step 4: Push your branch
+git push origin feature/add-login-page
+```
+
+### 🤝 Contributing Guidelines
+- Use descriptive branch names (e.g., `feature/add-login`, `fix/email-validation`).
+- Write meaningful commit messages (e.g., `fix: email validation`).
+- Open a Pull Request (PR) when your work is ready.
+- Wait for review and approval before merging.
+- Ensure tests and linters pass prior to pushing.
+
+### ⚠️ Troubleshooting
+If `php artisan serve` fails, try:
+```bash
+composer update
+php artisan serve
+```
+
 <p align="center">
 <a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
