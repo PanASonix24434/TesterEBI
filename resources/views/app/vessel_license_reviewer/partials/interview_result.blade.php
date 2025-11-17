@@ -8,7 +8,7 @@
             <div class="d-flex align-items-center mb-2" style="max-width: 40%;">
                 <input type="text" class="form-control me-2" value="{{ basename($interview->meeting_result) }}" readonly
                     style="background-color: #e9ecef;">
-                <a href="{{ Storage::url($interview->meeting_result) }}" target="_blank"
+                <a href="{{ asset('/storage/'.$interview->meeting_result) }}" target="_blank"
                     class="btn btn-outline-primary btn-sm" title="Lihat / Muat Turun">
                     <i class="fas fa-search"></i>
                 </a>

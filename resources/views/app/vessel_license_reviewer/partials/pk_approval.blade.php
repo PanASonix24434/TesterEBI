@@ -15,7 +15,7 @@
             <div class="d-flex align-items-center mb-2">
                 <input type="file" id="appr_letter_kp" name="appr_letter_kp" class="form-control mb-2"
                 accept=".pdf,.jpg,.jpeg,.png" style="max-width: 40%;">
-                <a href="{{ Storage::url($application?->appr_letter_kp) }}" target="_blank"
+                <a href="{{ asset('/storage/'.$application?->appr_letter_kp) }}" target="_blank"
                     class="btn btn-outline-primary btn-sm" title="Lihat / Muat Turun">
                     <i class="fas fa-search"></i>
                 </a>

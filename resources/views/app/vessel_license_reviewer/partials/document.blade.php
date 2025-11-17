@@ -21,7 +21,7 @@
                         @if (!empty($document->icPassports))
                             @foreach ($document->icPassports as $file)
                                 <div class="mb-2">
-                                    <a href="{{ Storage::url($file->file_path) }}" target="_blank"
+                                    <a href="{{ asset('/storage/'.$file->file_path) }}" target="_blank"
                                         class="btn btn-sm btn-outline-primary">
                                         <i class="fas fa-eye"></i> Lihat / Muat Turun:
                                         {{ basename($file->file_path) }}
@@ -40,7 +40,7 @@
                         @if (!empty($document->assetCompanies))
                             @foreach ($document->assetCompanies as $file)
                                 <div class="mb-2">
-                                    <a href="{{ Storage::url($file->file_path) }}" target="_blank"
+                                    <a href="{{ asset('/storage/'.$file->file_path) }}" target="_blank"
                                         class="btn btn-sm btn-outline-primary">
                                         <i class="fas fa-eye"></i> Lihat / Muat Turun:
                                         {{ basename($file->file_path) }}
@@ -63,7 +63,7 @@
                     <td>
                         @if (!empty($document?->project_paper_work))
                             <div class="mt-2">
-                                <a href="{{ Storage::url($document->project_paper_work) }}" target="_blank"
+                                <a href="{{ asset('/storage/'.$document->project_paper_work) }}" target="_blank"
                                     class="btn btn-sm btn-outline-primary">
                                     <i class="fas fa-eye"></i> Lihat / Muat Turun:
                                     {{ basename($document->project_paper_work) }}
@@ -85,7 +85,7 @@
                         <td>
                             @if (!empty($document?->e_form))
                                 <div class="mt-2">
-                                    <a href="{{ Storage::url($document->e_form) }}" target="_blank"
+                                    <a href="{{ asset('/storage/'.$document->e_form) }}" target="_blank"
                                         class="btn btn-sm btn-outline-primary">
                                         <i class="fas fa-eye"></i> Lihat / Muat Turun: {{ basename($document->e_form) }}
                                     </a>
@@ -93,7 +93,7 @@
                             @endif
                             @if (!empty($document?->business_profile))
                                 <div class="mt-2">
-                                    <a href="{{ Storage::url($document->business_profile) }}" target="_blank"
+                                    <a href="{{ asset('/storage/'.$document->business_profile) }}" target="_blank"
                                         class="btn btn-sm btn-outline-primary">
                                         <i class="fas fa-eye"></i> Lihat / Muat Turun:
                                         {{ basename($document->business_profile) }}
@@ -112,7 +112,7 @@
                             @foreach (['form_9' => 'Form 9', 'form_24' => 'Form 24', 'form_49' => 'Form 49', 'form_44' => 'Form 44'] as $field => $label)
                                 @if (!empty($document?->$field))
                                     <div class="mt-2">
-                                        <a href="{{ Storage::url($document->$field) }}" target="_blank"
+                                        <a href="{{ asset('/storage/'.$document->$field) }}" target="_blank"
                                             class="btn btn-sm btn-outline-primary">
                                             <i class="fas fa-eye"></i> Lihat / Muat Turun:
                                             {{ basename($document->$field) }}
@@ -131,7 +131,7 @@
                         <td>
                             @if (!empty($document?->associated_docs))
                                 <div class="mt-2">
-                                    <a href="{{ Storage::url($document->associated_docs) }}" target="_blank"
+                                    <a href="{{ asset('/storage/'.$document->associated_docs) }}" target="_blank"
                                         class="btn btn-sm btn-outline-primary">
                                         <i class="fas fa-eye"></i> Lihat / Muat Turun:
                                         {{ basename($document->associated_docs) }}
@@ -140,7 +140,7 @@
                             @endif
                             @if (!empty($document?->associated_profit))
                                 <div class="mt-2">
-                                    <a href="{{ Storage::url($document->associated_profit) }}" target="_blank"
+                                    <a href="{{ asset('/storage/'.$document->associated_profit) }}" target="_blank"
                                         class="btn btn-sm btn-outline-primary">
                                         <i class="fas fa-eye"></i> Lihat / Muat Turun:
                                         {{ basename($document->associated_profit) }}
@@ -158,7 +158,7 @@
                         <td>
                             @if (!empty($document?->registered_coop))
                                 <div class="mt-2">
-                                    <a href="{{ Storage::url($document->registered_coop) }}" target="_blank"
+                                    <a href="{{ asset('/storage/'.$document->registered_coop) }}" target="_blank"
                                         class="btn btn-sm btn-outline-primary">
                                         <i class="fas fa-eye"></i> Lihat / Muat Turun:
                                         {{ basename($document->registered_coop) }}
@@ -167,7 +167,7 @@
                             @endif
                             @if (!empty($document?->coop_profit))
                                 <div class="mt-2">
-                                    <a href="{{ Storage::url($document->coop_profit) }}" target="_blank"
+                                    <a href="{{ asset('/storage/'.$document->coop_profit) }}" target="_blank"
                                         class="btn btn-sm btn-outline-primary">
                                         <i class="fas fa-eye"></i> Lihat / Muat Turun:
                                         {{ basename($document->coop_profit) }}
@@ -186,7 +186,7 @@
                     <td>
                         @if (!empty($document?->maa))
                             <div class="mt-2">
-                                <a href="{{ Storage::url($document->maa) }}" target="_blank"
+                                <a href="{{ asset('/storage/'.$document->maa) }}" target="_blank"
                                     class="btn btn-sm btn-outline-primary">
                                     <i class="fas fa-eye"></i> Lihat / Muat Turun: {{ basename($document->maa) }}
                                 </a>
@@ -202,7 +202,7 @@
                     <td>
                         @if (!empty($document?->beneficial_doc))
                             <div class="mt-2">
-                                <a href="{{ Storage::url($document->beneficial_doc) }}" target="_blank"
+                                <a href="{{ asset('/storage/'.$document->beneficial_doc) }}" target="_blank"
                                     class="btn btn-sm btn-outline-primary">
                                     <i class="fas fa-eye"></i> Lihat / Muat Turun:
                                     {{ basename($document->beneficial_doc) }}
@@ -221,7 +221,7 @@
                         @if (!empty($document->latestBankStatements))
                             @foreach ($document->latestBankStatements as $file)
                                 <div class="mb-2">
-                                    <a href="{{ Storage::url($file->file_path) }}" target="_blank"
+                                    <a href="{{ asset('/storage/'.$file->file_path) }}" target="_blank"
                                         class="btn btn-sm btn-outline-primary">
                                         <i class="fas fa-eye"></i> Lihat / Muat Turun:
                                         {{ basename($file->file_path) }}
@@ -241,7 +241,7 @@
                         @if (!empty($document->auditedStatements))
                             @foreach ($document->auditedStatements as $file)
                                 <div class="mb-2">
-                                    <a href="{{ Storage::url($file->file_path) }}" target="_blank"
+                                    <a href="{{ asset('/storage/'.$file->file_path) }}" target="_blank"
                                         class="btn btn-sm btn-outline-primary">
                                         <i class="fas fa-eye"></i> Lihat / Muat Turun:
                                         {{ basename($file->file_path) }}
@@ -260,7 +260,7 @@
                         @if (!empty($document->supportingDocs))
                             @foreach ($document->supportingDocs as $file)
                                 <div class="mb-2">
-                                    <a href="{{ Storage::url($file->file_path) }}" target="_blank"
+                                    <a href="{{ asset('/storage/'.$file->file_path) }}" target="_blank"
                                         class="btn btn-sm btn-outline-primary">
                                         <i class="fas fa-eye"></i> Lihat / Muat Turun:
                                         {{ basename($file->file_path) }}
