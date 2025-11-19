@@ -33,6 +33,7 @@
                                 </div>
                                 <div class="col-md-6">
                                     <ul>
+					<li><a href="{{ route('semakan-myidentity.myidentity') }}">Semakan MyIdentity</a></li>
                                         <li><a href="{{ url('/administration/audit-logs') }}">Log Audit</a></li>
                                         <li><a href="{{ url('/administration/caches') }}">Cache</a></li>
                                     </ul>

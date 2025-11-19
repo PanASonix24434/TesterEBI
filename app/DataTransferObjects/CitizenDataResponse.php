@@ -176,7 +176,7 @@ class CitizenDataResponse
 	
 	public function getGender(): ?string
     {
-        return $this->getGender;
+        return $this->Gender;
     }
 
 

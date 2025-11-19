@@ -14,6 +14,81 @@
         body.modal-open {
             overflow: auto !important;
         }
+
+        /* Main container */
+.jpn-bg {
+    position: relative;
+    overflow: hidden;
+    padding: 5px;
+    background-color: #fff;
+}
+
+/* Background image (static, not repeating) */
+.jpn-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url('{{ asset('images/jata_dof.jpg') }}');
+    background-size: 35%;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.2;
+    z-index: 0; /* bottom layer */
+}
+
+/* Watermark text repeated across 5 rows */
+/*.jpn-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1; 
+    pointer-events: none;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly; 
+}*/
+
+/* Use multiple lines with repeating text */
+/*.jpn-bg::after {
+    content:
+        "{{ Auth::user()->username }}   {{ Auth::user()->username }}   {{ Auth::user()->username }}   {{ Auth::user()->username }}   {{ Auth::user()->username }} \A"
+        "{{ Auth::user()->username }}   {{ Auth::user()->username }}   {{ Auth::user()->username }}   {{ Auth::user()->username }}   {{ Auth::user()->username }} \A"
+        "{{ Auth::user()->username }}   {{ Auth::user()->username }}   {{ Auth::user()->username }}   {{ Auth::user()->username }}   {{ Auth::user()->username }} \A"
+        "{{ Auth::user()->username }}   {{ Auth::user()->username }}   {{ Auth::user()->username }}   {{ Auth::user()->username }}   {{ Auth::user()->username }} \A"
+        "{{ Auth::user()->username }}   {{ Auth::user()->username }}   {{ Auth::user()->username }}   {{ Auth::user()->username }}   {{ Auth::user()->username }}";
+    white-space: pre;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: rgba(0, 0, 0, 0.07);
+    line-height: 3rem;
+    text-align: left;
+}*/
+
+.jpn-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+
+    background-image: url("data:image/svg+xml,
+      <svg xmlns='http://www.w3.org/2000/svg' width='400' height='200'>
+        <text x='0' y='20' font-size='20' fill='rgba(0,0,0,0.07)'>{{ Auth::user()->username }}</text>
+      </svg>");
+    background-repeat: repeat;
+    background-size: 350px 150px;
+    opacity: 0.4;
+}
+
+/* Make labels visible on top */
+.jpn-bg > * {
+    position: relative;
+    z-index: 2;
+}
+
+
+
     </style>
 @endpush
 
@@ -55,8 +130,10 @@
                             <li class="nav-item" role="presentation">
                                 <a class="nav-link active" id="overview-tab" data-bs-toggle="tab" href="#overview" role="tab" aria-controls="overview" aria-selected="true">Maklumat Am</a>
                             </li>
-                            <li class="nav-item" role="presentation">
-                                <a class="nav-link disabled" id="verification-tab" data-bs-toggle="tab" href="#verification" role="tab" aria-controls="verification" aria-selected="false">Pengesahan</a>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('profile.showVerificationMyidentity', $profile) }}">
+                                    Pengesahan
+                                </a>
                             </li>
                         </ul>
                         <div class="tab-content" id="myTabContent">
@@ -84,13 +161,13 @@
                                 <label>Alamat Semasa <span style="color: red;">*</span></label>
                                 
                                 <!-- Input for No Lot/Unit/Rumah -->
-                                <input type="text" name="no_lot" class="form-control" placeholder="No Lot/Unit/Rumah" value="{{ $profile->address1 ?? '' }}" style="margin-top: 5px; background-color: #F1F2F4" reaadonly >
+                                <input type="text" name="no_lot" class="form-control" placeholder="" value="{{ $profile->address1 ?? '' }}" style="margin-top: 5px; background-color: #F1F2F4" reaadonly >
                               
                                 <!-- Input for Nama/No. Jalan -->
-                                <input type="text" name="nama_jalan" class="form-control" placeholder="Nama/No. Jalan" value="{{ $profile->address2 ?? '' }}" style="margin-top: 5px; background-color: #F1F2F4" reaadonly >
+                                <input type="text" name="nama_jalan" class="form-control" placeholder="" value="{{ $profile->address2 ?? '' }}" style="margin-top: 5px; background-color: #F1F2F4" reaadonly >
 
                                 <!-- Input for Taman/Kampung/Bandar -->
-                                <input type="text" name="nama_bandar" class="form-control" placeholder="Taman/Kampung/Bandar" value="{{ $profile->address3 ?? '' }}" style="margin-top: 5px; background-color: #F1F2F4" reaadonly >
+                                <input type="text" name="nama_bandar" class="form-control" placeholder="" value="{{ $profile->address3 ?? '' }}" style="margin-top: 5px; background-color: #F1F2F4" reaadonly >
                               </div>
                               
                               
@@ -393,7 +470,10 @@
                                               <button type="button" class="btn btn-light scalable back" onclick="history.back();">
                                                   <span>Kembali</span>
                                               </button>
-                                              <button class="btn btn-primary" id="go-to-verification" disabled>Seterusnya</button>
+                                              <!--<button class="btn btn-primary" id="go-to-verification" disabled>Seterusnya</button>-->
+                                              <a class="btn btn-primary" href="{{ route('profile.showVerificationMyidentity', $profile) }}" id="go-to-verification" disabled>
+                                                Seterusnya
+                                              </a>
                                           </div>
                                       </li>
                                   </ul>
@@ -401,7 +481,52 @@
                            </div>
                         </div>
 
-                        <div class="tab-pane fade" id="verification" role="tabpanel" aria-labelledby="verification-tab">
+            <div class="tab-pane fade" id="verification" role="tabpanel" aria-labelledby="verification-tab">
+
+			<h6 class="section-title" style="font-weight: bold; font-size: 0.9rem; color: #1070d5; border-bottom: 2px solid #1070d5; padding-bottom: 5px; margin-bottom: 2%;  margin-top: 2%;">Semakan MyIdentity</h6>
+
+			<div class="row">
+                <div class="col-12">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-6">
+                                <br/>
+                                <label for="txtName" class="form-label" for="selectOne">Nama : {{ $profile->name ?? '' }}</label><br/>
+                                <label for="txtICNo" class="form-label" for="selectOne">No Kad Pengenalan : {{ $profile->icno ?? '' }}</label><br/>   
+                                <label for="txtGender" class="form-label" for="selectOne">Jantina : {{ strtoupper(Helper::getCodeMasterNameMsById($profile->gender_id)) ?? '' }}</label><br/>
+                                <label for="txtAddress" class="form-label" for="selectOne">Alamat : {{ $profile->address1 ?? '' }} {{ $profile->address2 ?? '' }} {{ $profile->address3 ?? '' }} {{ $profile->poskod ?? '' }}, {{ strtoupper(Helper::getCodeMasterNameMsById($profile->district)) ?? '' }}, {{ strtoupper(Helper::getCodeMasterNameMsById($profile->state)) ?? '' }}</label><br/>                                 
+                            </div>           
+                        </div>
+
+                        <div class="col-md-6">
+                            <form method="POST" action="">
+                                @csrf
+                                <div class="col-lg-12 text-lg-center mt-3 mt-lg-0">
+                                    <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-search"></i> Semakan MyIdentity</button>
+                                </div>
+                            </form>
+                            <br/>
+                        </div>
+
+                        <div class="col-md-6"></div>
+
+                            <div id="divJPN" class="col-md-6 jpn-bg">
+                                <div class="mb-6">
+                                    <label for="txtName" class="form-label" for="selectOne"><b>Nama : </b></label><br/>
+                                    <label for="txtICNo" class="form-label" for="selectOne"><b>No Kad Pengenalan : </b></label><br/>   
+                                    <label for="txtGender" class="form-label" for="selectOne"><b>Jantina : </b></label><br/>
+                                    <label for="txtAddress" class="form-label" for="selectOne"><b>Alamat : </b></label><br/> 
+                                    <label for="txtWarganegara" class="form-label" for="selectOne"><b>Taraf Penduduk : </b></label><br/>    
+                                    <label for="txtStatus" class="form-label" for="selectOne"><b>Status Rekod : </b></label><br/> 
+                                    <label for="txtDeathDate" class="form-label" for="selectOne"><b>Tarikh Meninggal Dunia : </b></label><br/>                           
+                                </div>
+
+                            </div>
+
+                    </div>
+			    </div>
+			</div>
+
                         <h6 class="section-title" style="font-weight: bold; font-size: 0.9rem; color: #1070d5; border-bottom: 2px solid #1070d5; padding-bottom: 5px; margin-bottom: 2%;  margin-top: 2%;">Pengesahan Profil Pengguna</h6>
                             <form action="{{ route('profile.submitVerification', $profile->id) }}" method="POST">
                                 @csrf

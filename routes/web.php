@@ -387,6 +387,8 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         // Pengesahan Profil
         Route::get('/verifyProfiles', 'VerificationProfileController@verifyProfiles')->name('verifyProfiles');
         Route::get('/{profile}/showVerification', 'VerificationProfileController@showVerification')->name('showVerification');
+	//Asyraf
+	Route::get('/{profile}/showVerificationMyidentity', 'VerificationProfileController@showVerificationMyidentity')->name('showVerificationMyidentity');
         Route::post('/{profile}/submitVerification', 'VerificationProfileController@submitVerification')->name('submitVerification');
 
         // Nelayan Darat
@@ -4540,11 +4542,14 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
     Route::get('/print/atf', [PublicController::class, 'printAtf'])->name('public.atf.print');
     Route::post('/create/doc', [PublicController::class, 'createDoc'])->name('public.create.doc');
 
-	//MyIdentity
+    //MyIdentity
     Route::group(['middleware' => ['auth'], 'prefix' => 'semakan-myidentity', 'as' => 'semakan-myidentity.'], function () {
 
 	Route::get('/myidentity', [MyIdentityController::class, 'semakan'])->name('myidentity');
 	Route::post('/myidentity', [MyIdentityController::class, 'search'])->name('myidentity.search');
+
+	//Pengesahan Profil
+	Route::post('/myidentitycheck/{icno}', [MyIdentityController::class, 'myidentitycheck'])->name('myidentitycheck');
 
     });
 

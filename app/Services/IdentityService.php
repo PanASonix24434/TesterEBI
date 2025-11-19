@@ -47,7 +47,7 @@ public function retrieveIdentity(string $identityValue, string $icNumber): Citiz
 
     //$client = new \SoapClient($wsdlPath, $options);
 	
-	$client = new \SoapClient($wsdlPath);
+    $client = new \SoapClient($wsdlPath);
 
     // Create the request parameters
     $requestData = [
@@ -76,8 +76,10 @@ public function retrieveIdentity(string $identityValue, string $icNumber): Citiz
         // Call the SOAP method using __soapCall
         $response = $client->__soapCall('retrieveDataCD', [$soapVar]);
 
-        \Log::info("SOAP Request:\n" . $client->__getLastRequest());
-        \Log::info("SOAP Response:\n" . $client->__getLastResponse());
+	
+
+        \Log::info("SOAP Request:\n" . json_encode($requestData));
+        \Log::info("SOAP Response :\n" . json_encode($response));
 
         return (new CitizenDataResponse())->fromArray(
             json_decode(json_encode($response), true)
