@@ -28,6 +28,9 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use App\Models\VesselApplicationReview;
 
+use App\Models\Procurement;
+use Helper;
+
 use App\Models\Entity;
 
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -930,6 +933,50 @@ class VesselLicenseController extends Controller
                 'status' => $request->check_is_accepted ? 12 : 13,
                 'is_accepted' => $request->check_is_accepted,
             ]);
+
+            //I THINK HERE UPDATE Tawaran Diterima START
+            if($request->check_is_accepted == '1'){
+                $codeMastersID1 = Helper::getCodeMasterIdByTypeName('procurement_type', 'BARU DALAM NEGARA');  // BARU DALAM NEGARA
+                $codeMastersID2 = Helper::getCodeMasterIdByTypeName('procurement_type', 'BINA LUAR NEGARA');  // BINA LUAR NEGARA
+                $codeMastersID3 = Helper::getCodeMasterIdByTypeName('procurement_type', 'TERPAKAI LUAR NEGARA');  // TERPAKAI LUAR NEGARA
+                $codeMastersID4 = Helper::getCodeMasterIdByTypeName('procurement_type', 'TERPAKAI DALAM NEGARA');  // TERPAKAI DALAM NEGARA
+
+                $vessels = VesselLicenseVessel::where('vessel_license_app_id', $application->id)
+                ->where('is_passed', 1)
+                ->get();
+                foreach($vessels as $vessel){
+                    $procurementSave = new Procurement;
+                    $procurementSave->id = Helper::uuid();
+                    $procurementSave->application_id = $application->id;    // ID VesselLicenseApplication
+                    if($application->type_zone == 'C2'){
+                        $procurementSave->zone = 'C2';  // 'SAMPAN','A','B','C','C2','C3','SKL','MPPI','KHAS'
+                    }elseif($application->type_zone == 'C3/Angkut'){
+                        $procurementSave->zone = 'C3';  // 'SAMPAN','A','B','C','C2','C3','SKL','MPPI','KHAS'
+                    }else{
+                        $procurementSave->zone = '';  // 'SAMPAN','A','B','C','C2','C3','SKL','MPPI','KHAS'
+                    }
+                    if($vessel->acquisition_type == 'Bina baru dalam negara'){  // id VesselLicenseVessel (boleh ada bnyk ID di sini) sbb satu ID VesselLicenseApplication boleh ada banyak ID VesselLicenseVessel
+                        $procurementSave->procurement_type_id = $codeMastersID1;
+
+                    }elseif($vessel->acquisition_type == 'Bina baru luar negara'){
+                        $procurementSave->procurement_type_id = $codeMastersID2;
+
+                    }elseif($vessel->acquisition_type == 'Terpakai luar negara'){
+                        $procurementSave->procurement_type_id = $codeMastersID3;
+
+                    }elseif($vessel->acquisition_type == 'Terpakai tempatan'){
+                        $procurementSave->procurement_type_id = $codeMastersID4;
+
+                    }
+                    $procurementSave->procurement_reference_no = $application->ref_no;  // ref_no dari VesselLicenseApplication
+                    $procurementSave->entity_id = $application->app_entities_id;  // app_entities_id dari VesselLicenseApplication
+                    $procurementSave->is_active = '1';
+                    $procurementSave->created_by = Auth::id();
+                    $procurementSave->updated_by = Auth::id();
+                    $procurementSave->save();
+                }
+            }
+            //I THINK HERE UPDATE Tawaran Diterima END
 
             VesselLicenseApplicationTrail::create([
                 'vessel_license_app_id' => $id,
