@@ -22,7 +22,7 @@
                 <i class="bi theme-icon-active"></i>
                 <span class="visually-hidden bs-theme-text">Toggle theme</span>
             </button>
-            
+
             <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="bs-theme-text">
                 <!-- Date and Time -->
                 <li class="nav-item datetime-item" style="margin-bottom: -5px ; margin-top: 3px;">
