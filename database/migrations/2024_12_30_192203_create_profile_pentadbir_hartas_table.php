@@ -16,7 +16,7 @@ return new class extends Migration
             $table->primary('id');
 
             $table->uuid('user_id'); // Foreign key linking to users table
-            $table->foreign('user_id')->references('id')->on('profile_users')->onDelete('cascade');
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
             $table->string('pemilik_vesel')->nullable(); //link dengan table vesel
             $table->string('status_pengguna')->nullable();
             $table->string('hubungan')->nullable();

@@ -11,12 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('application_v2_profile_user', function (Blueprint $table) {
-            $table->foreignUuid('application_id')->constrained('applications_v2')->onDelete('cascade');
-            $table->foreignUuid('profile_user_id')->constrained()->onDelete('cascade');
+        if (!Schema::hasTable('application_v2_profile_user')) {
+            Schema::create('application_v2_profile_user', function (Blueprint $table) {
+                $table->foreignUuid('application_id')->constrained('applications_v2')->onDelete('cascade');
+                $table->foreignUuid('profile_user_id')->constrained()->onDelete('cascade');
 
-            $table->primary(['application_id', 'profile_user_id']);
-        });
+                $table->primary(['application_id', 'profile_user_id']);
+            });
+        }
     }
 
     /**

@@ -27,6 +27,8 @@ use App\Http\Controllers\Kdp\LicenseController;
 use App\Http\Controllers\Kdp\CulturedShellsController;
 use App\Http\Controllers\PptpuController;
 use App\Http\Controllers\PublicController;
+use App\Http\Controllers\TukarZon\PermohonanController as TukarZonPermohonanController;
+use App\Http\Controllers\TukarZon\SemakanController as TukarZonSemakanController;
 
 use App\Http\Controllers\Landing\TicketController as LandingTicketController;
 use App\Models\Application;
@@ -294,6 +296,36 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         Route::get('/pentadbir', function () {
             return view('home.pelesenan.pentadbir');
         })->name('pentadbir');
+    });
+
+    Route::prefix('tukar-zon')->name('tukar_zon.')->group(function () {
+        Route::get('/permohonan', [TukarZonPermohonanController::class, 'index'])->name('permohonan.index');
+        Route::post('/permohonan', [TukarZonPermohonanController::class, 'store'])->name('permohonan.store');
+        Route::get('/permohonan/{permohonan}', [TukarZonPermohonanController::class, 'show'])->name('permohonan.show');
+        Route::post('/permohonan/{permohonan}', [TukarZonPermohonanController::class, 'update'])->name('permohonan.update');
+        Route::get('/permohonan/{permohonan}/keputusan', [TukarZonPermohonanController::class, 'keputusan'])->name('permohonan.keputusan.show');
+
+        Route::get('/permohonan/{permohonan}/documents/{document}', [TukarZonPermohonanController::class, 'showDocument'])->name('permohonan.documents.show');
+        Route::get('/permohonan/{permohonan}/documents/{document}/download', [TukarZonPermohonanController::class, 'downloadDocument'])->name('permohonan.documents.download');
+        Route::delete('/permohonan/{permohonan}/documents/{document}', [TukarZonPermohonanController::class, 'destroyDocument'])->name('permohonan.documents.destroy');
+
+        Route::get('/permohonan/{permohonan}/rayuan', [TukarZonPermohonanController::class, 'rayuan'])->name('permohonan.rayuan.create');
+        Route::post('/permohonan/{permohonan}/rayuan', [TukarZonPermohonanController::class, 'submitRayuan'])->name('permohonan.rayuan.submit');
+        Route::get('/permohonan/{permohonan}/rayuan-documents/{document}', [TukarZonPermohonanController::class, 'showRayuanDocument'])->name('permohonan.rayuan.documents.show');
+        Route::get('/permohonan/{permohonan}/rayuan-documents/{document}/download', [TukarZonPermohonanController::class, 'downloadRayuanDocument'])->name('permohonan.rayuan.documents.download');
+
+        Route::get('/semakan', [TukarZonSemakanController::class, 'index'])->name('semakan.index');
+        Route::post('/semakan/set-active-tab', [TukarZonSemakanController::class, 'setActiveTab'])->name('semakan.set-active-tab');
+        Route::get('/semakan/{permohonan}', [TukarZonSemakanController::class, 'show'])->name('semakan.show');
+        Route::get('/semakan/{permohonan}/vesel', [TukarZonSemakanController::class, 'vessel'])->name('semakan.vesel');
+        Route::post('/semakan/{permohonan}/tindakan', [TukarZonSemakanController::class, 'tindakan'])->name('semakan.tindakan');
+        Route::post('/semakan/{permohonan}/save-inspection', [TukarZonSemakanController::class, 'saveInspection'])->name('semakan.save-inspection');
+        Route::post('/semakan/{permohonan}/seed-inspection', [TukarZonSemakanController::class, 'seedInspection'])->name('semakan.seed-inspection');
+        Route::post('/semakan/{permohonan}/submit-inspection', [TukarZonSemakanController::class, 'submitInspection'])->name('semakan.submit-inspection');
+        Route::post('/semakan/{permohonan}/delete-inspection-file', [TukarZonSemakanController::class, 'deleteInspectionFile'])->name('semakan.delete-inspection-file');
+        Route::get('/semakan/{permohonan}/laporan-lpi', [TukarZonSemakanController::class, 'showLpiReport'])->name('semakan.laporan-lpi');
+        Route::post('/semakan/{permohonan}/print-license/log', [TukarZonSemakanController::class, 'recordLicensePrint'])->name('semakan.print-license.log');
+        Route::get('/semakan/{permohonan}/print-license/pdf', [TukarZonSemakanController::class, 'generateLicensePdf'])->name('semakan.print-license.pdf');
     });
 
     Route::prefix('manual-pengguna')->name('manual_pengguna.')->group(function () {

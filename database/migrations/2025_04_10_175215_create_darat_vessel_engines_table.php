@@ -11,6 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (Schema::hasTable('darat_vessel_engines')) {
+            return;
+        }
+
         Schema::create('darat_vessel_engines', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->uuid('vessel_id')->unique();
@@ -31,11 +35,20 @@ return new class extends Migration
 
             $table->timestamps();
             $table->softDeletes();
+        });
 
-            $table->foreign('vessel_id')->references('id')->on('darat_vessels')->onDelete('cascade');
-            $table->foreign('created_by')->references('id')->on('users')->onDelete('set null');
-            $table->foreign('updated_by')->references('id')->on('users')->onDelete('set null');
-            $table->foreign('deleted_by')->references('id')->on('users')->onDelete('set null');
+        if (Schema::hasTable('darat_vessels')) {
+            Schema::table('darat_vessel_engines', function (Blueprint $table) {
+                $table->foreign('vessel_id')->references('id')->on('darat_vessels')->onDelete('cascade');
+            });
+        }
+
+        Schema::table('darat_vessel_engines', function (Blueprint $table) {
+            if (Schema::hasTable('users')) {
+                $table->foreign('created_by')->references('id')->on('users')->onDelete('set null');
+                $table->foreign('updated_by')->references('id')->on('users')->onDelete('set null');
+                $table->foreign('deleted_by')->references('id')->on('users')->onDelete('set null');
+            }
         });
     }
 

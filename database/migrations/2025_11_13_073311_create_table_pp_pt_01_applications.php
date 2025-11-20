@@ -11,6 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (Schema::hasTable('pp_pt_01_applications')) {
+            return;
+        }
+
         Schema::create('pp_pt_01_applications', function (Blueprint $table) {
             $table->char('id', 36)->primary();
 
