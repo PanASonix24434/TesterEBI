@@ -9,7 +9,6 @@ use App\Http\Controllers\Boat\BoatLetterController;
 use App\Http\Controllers\DBController;
 use App\Http\Controllers\HelperController;
 use App\Http\Controllers\HomeController;
-use App\Http\Controllers\Kdp\CulturedShellsController;
 use App\Http\Controllers\Kdp\KdpController;
 use App\Http\Controllers\Kdp\LicenseController;
 use App\Http\Controllers\Kdp\SampleAreaController;
@@ -59,6 +58,17 @@ use App\Http\Controllers\VesselLicenseReactivationController;
 use App\Http\Controllers\VesselLicenseTerminationController;
 use App\Models\Application;
 use Illuminate\Support\Facades\Route;
+
+// SLP 01-02
+use App\Http\Controllers\PP_SLP\PP_SLP_01;
+use App\Http\Controllers\PP_SLP\PP_SLP_02;
+
+// MS 01-03
+use App\Http\Controllers\SupportDocument\CauseLetterController;
+use App\Http\Controllers\SupportDocument\FastCertificateController;
+use App\Http\Controllers\LicenseApplication\LicenseApplicationController;
+
+
 
 /*
 |--------------------------------------------------------------------------
@@ -587,6 +597,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         Route::get('/getDistricts', [HelperController::class, 'getDistricts'])->name('getDistricts');
         Route::get('/getParliaments', [HelperController::class, 'getParliaments'])->name('getParliaments');
         Route::get('/getDuns', [HelperController::class, 'getDuns'])->name('getDuns');
+        Route::get('/getJetties', [HelperController::class, 'getJetties'])->name('getJetties');
         Route::get('/getImmigrationGates', [HelperController::class, 'getImmigrationGates'])->name('getImmigrationGates');
     });
 
@@ -4406,6 +4417,76 @@ Route::prefix('peralatan-tambahan/semakan')
         Route::get('rayuan/{id}/show', [ReviewController::class, 'showRayuan'])->name('show-rayuan');
         Route::post('{id}/submit-action', [ReviewController::class, 'submitAction'])->name('submit-action');
         Route::post('rayuan/{id}/submit-action', [ReviewController::class, 'submitRayuanAction'])->name('submit-rayuan-action');
+    });
+
+    // PP_SLP_01
+    Route::group(['prefix' => 'slp-domestik', 'as' => 'slp-domestik.'], function () {
+        Route::get('/get-vessel-details/{id}', [PP_SLP_01\PermohonanController::class, 'getVesselDetails'])->name('get-vessel-details');
+
+        Route::group(['prefix' => 'permohonan', 'as' => 'permohonan.'], function () {
+            Route::get('/', [PP_SLP_01\PermohonanController::class, 'index'])->name('index');
+            Route::get('/create', [PP_SLP_01\PermohonanController::class, 'create'])->name('create');
+            Route::post('/store', [PP_SLP_01\PermohonanController::class, 'store'])->name('store');
+            Route::get('/{id}/show', [PP_SLP_01\PermohonanController::class, 'show'])->name('show');
+            Route::get('/{id}/edit', [PP_SLP_01\PermohonanController::class, 'edit'])->name('edit');
+            Route::put('/{id}/update', [PP_SLP_01\PermohonanController::class, 'update'])->name('update');
+            Route::delete('/{id}', [PP_SLP_01\PermohonanController::class, 'destroy'])->name('destroy');
+            // Status timeline
+            Route::get('/{id}/status/{historyId}', [PP_SLP_01\PermohonanController::class, 'viewStatusDetails'])->name('status.details');
+            Route::get('/{id}/document/{historyId}', [PP_SLP_01\PermohonanController::class, 'viewDocument'])->name('document.view');
+        });
+
+        // Pegawai
+        Route::group(['prefix' => 'pegawai', 'as' => 'pegawai.'], function () {
+            Route::get('/', [PP_SLP_01\PegawaiController::class, 'index'])->name('index');
+            Route::get('/{id}/show', [PP_SLP_01\PegawaiController::class, 'show'])->name('show');
+            Route::post('/{id}/semakan', [PP_SLP_01\PegawaiController::class, 'semakan'])->name('semakan');
+        });
+    });
+
+    // PP_SLP_02
+    Route::group(['prefix' => 'slp-luar-negara', 'as' => 'slp-luar-negara.'], function () {
+        Route::get('/get-vessel-details/{id}', [PP_SLP_02\PermohonanController::class, 'getVesselDetails'])->name('get-vessel-details');
+
+        Route::group(['prefix' => 'permohonan', 'as' => 'permohonan.'], function () {
+            Route::get('/', [PP_SLP_02\PermohonanController::class, 'index'])->name('index');
+            Route::get('/create', [PP_SLP_02\PermohonanController::class, 'create'])->name('create');
+            Route::post('/store', [PP_SLP_02\PermohonanController::class, 'store'])->name('store');
+            Route::get('/{id}/show', [PP_SLP_02\PermohonanController::class, 'show'])->name('show');
+            Route::get('/{id}/edit', [PP_SLP_02\PermohonanController::class, 'edit'])->name('edit');
+            Route::put('/{id}/update', [PP_SLP_02\PermohonanController::class, 'update'])->name('update');
+            Route::delete('/{id}', [PP_SLP_02\PermohonanController::class, 'destroy'])->name('destroy');
+            // Status timeline
+            Route::get('/{id}/status/{historyId}', [PP_SLP_02\PermohonanController::class, 'viewStatusDetails'])->name('status.details');
+            Route::get('/{id}/document/{historyId}', [PP_SLP_02\PermohonanController::class, 'viewDocument'])->name('document.view');
+        });
+
+        // Pegawai views
+        Route::group(['prefix' => 'pegawai', 'as' => 'pegawai.'], function () {
+            Route::get('/', [PP_SLP_02\PegawaiController::class, 'index'])->name('index');
+            Route::get('/{id}/show', [PP_SLP_02\PegawaiController::class, 'show'])->name('show');
+            Route::post('/{id}/semakan', [PP_SLP_02\PegawaiController::class, 'semakan'])->name('semakan');
+        });
+    });
+
+
+    //Adly
+    Route::prefix('fishermanMerits')->controller(LicenseApplicationController::class)->name('fishermanMerits.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/{id}', 'show')->name('show');
+        Route::post('/{id}', 'store')->name('store');
+        Route::get('/merits/{id}', 'delete')->name('delete');
+    });
+
+    Route::prefix('supportDocument')->name('supportDocument.')->group(function () {
+        Route::prefix('causeLetter')->controller(CauseLetterController::class)->name('causeLetter.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('/{id}/{source}', 'show')->name('show');
+        });
+
+        Route::prefix('fastCertificate')->controller(FastCertificateController::class)->name('fastCertification')->group(function () {
+            Route::get('/', 'index')->name('index');
+        });
     });
 
 // PERMOHONAN LESEN SAMPAN ===================================================================================================================
