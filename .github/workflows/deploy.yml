@@ -1,4 +1,4 @@
-name: Pull Main Branch to Server
+name: Pull Main Branch to Server (V1)
 
 on:
   push:
