@@ -299,6 +299,7 @@ class ProfileController extends Controller
             $profile->age = $request->age;
 
             $genderValue = $request->gender;
+
             $genderUuid = match ($genderValue) {
                 'LELAKI' => 'c62838ff-b29e-401e-a007-f6abf5a5868c',
                 'PEREMPUAN' => 'f624fbcf-7bda-4e95-9e54-b5c205d63172',

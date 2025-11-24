@@ -198,8 +198,172 @@ class borangLpiController extends Controller
 
             $application = ZonABVesselApplication::findOrFail($id);
             
-            // Use the new helper method to save data to section-based tables
-            $sectionData = $this->saveToSectionTables($application->id, $validated, $request->allFiles());
+            // Get or create LPI record
+            $lpi = ZonABVesselLpi::firstOrCreate(
+                ['application_id' => $application->id],
+                [
+                    'created_by' => Auth::id(),
+                    'updated_by' => Auth::id(),
+                ]
+            );
+
+            // Update all fields from all tabs
+            // Maklumat Vesel
+            $lpi->registration_number_is_punch = $validated['ditebuk'] ?? null;
+            $lpi->registration_number_is_paint = $validated['dicat_terang_vesel'] ?? null;
+            $lpi->registration_number_comment = $validated['ulasan_vesel'] ?? null;
+            $lpi->pilot_house_paint_true = $validated['dicat_betul'] ?? null;
+            $lpi->pilot_house_paint_bright = $validated['dicat_terang'] ?? null;
+            $lpi->pilot_house_has_zone_code = $validated['kod_zon'] ?? null;
+            $lpi->pilot_house_alphabet = $validated['huruf_kod_zon'] ?? null;
+            $lpi->pilot_house_on_roof = $validated['di_atas_bumbung'] ?? null;
+            $lpi->pilot_house_comment = $validated['rumah_kemudi_ulasan'] ?? null;
+            $lpi->width_marker_nail = $validated['paku_penanda_lebar'] ?? null;
+            $lpi->width_marker_nail_comment = $validated['paku_penanda_lebar_ulasan'] ?? null;
+            $lpi->iron_hammer_marker = $validated['tanda_di_bahagian_laluan'] ?? null;
+            $lpi->iron_hammer_alphabet = $validated['huruf_kod_tanda'] ?? null;
+            $lpi->iron_hammer_comment = $validated['tanda_penukul_besi_ulasan'] ?? null;
+            $lpi->has_tin_plate = $validated['tin_plate_ada'] ?? null;
+            $lpi->tin_plate_no = $validated['no_tin_plate'] ?? null;
+            $lpi->tin_plate_comment = $validated['tin_plate_ulasan'] ?? null;
+            $lpi->has_qr_code = $validated['dipasang'] ?? null;
+            $lpi->qr_code_is_working = $validated['imbasan'] ?? null;
+            $lpi->qr_picture_comment = $validated['ulasan_qr'] ?? null;
+            $lpi->has_white_stripes = $validated['jalur_putih'] ?? null;
+            $lpi->white_stripes_is_bright = $validated['dicat_terang_kemudi'] ?? null;
+            $lpi->net_drum_quantity = $validated['bilangan_net_drum'] ?? null;
+            $lpi->pukat_tunda_comment = $validated['ulasan_kemudi'] ?? null;
+            $lpi->length_udv = $validated['panjang'] ?? null;
+            $lpi->width_udv = $validated['lebar'] ?? null;
+            $lpi->depth_udv = $validated['dalam'] ?? null;
+            $lpi->grt_total = $validated['muatan'] ?? null;
+            $lpi->ugv_a = $validated['ukuran_a'] ?? null;
+            $lpi->ugv_b = $validated['ukuran_b'] ?? null;
+            $lpi->ugv_c = $validated['ukuran_c'] ?? null;
+            $lpi->ugv_d = $validated['ukuran_d'] ?? null;
+            $lpi->ugv_e = $validated['ukuran_e'] ?? null;
+            $lpi->ugv_f = $validated['ukuran_f'] ?? null;
+            
+            // Maklumat Enjin
+            $lpi->engine_brand = $validated['jenama'] ?? null;
+            $lpi->engine_model = $validated['model'] ?? null;
+            $lpi->engine_has_turbo = $validated['turbo'] ?? null;
+            $lpi->turbo_hp = $validated['kuasa_kuda'] ?? null;
+            $lpi->engine_no = $validated['no_enjin'] ?? null;
+            $lpi->has_pev = $validated['penandaan_pev'] ?? null;
+            $lpi->pev_no = $validated['no_pev'] ?? null;
+            
+            // Peralatan Pelayaran
+            $lpi->shipping_lights_status = $validated['status_lampu'] ?? null;
+            $lpi->shipping_lights_quantity = $validated['kuantiti_lampu'] ?? null;
+            $lpi->shipping_lights_condition = $validated['keadaan_lampu'] ?? null;
+            $lpi->mtu_status = $validated['status_mtu'] ?? null;
+            $lpi->mtu_quantity = $validated['kuantiti_mtu'] ?? null;
+            $lpi->mtu_condition = $validated['keadaan_mtu'] ?? null;
+            $lpi->ais_status = $validated['status_ais'] ?? null;
+            $lpi->ais_quantity = $validated['kuantiti_ais'] ?? null;
+            $lpi->ais_condition = $validated['keadaan_ais'] ?? null;
+            $lpi->gps_status = $validated['status_gps'] ?? null;
+            $lpi->gps_quantity = $validated['kuantiti_gps'] ?? null;
+            $lpi->gps_condition = $validated['keadaan_gps'] ?? null;
+            $lpi->cctv_status = $validated['status_cctv'] ?? null;
+            $lpi->cctv_quantity = $validated['kuantiti_cctv'] ?? null;
+            $lpi->cctv_condition = $validated['keadaan_cctv'] ?? null;
+            
+            // Peralatan Keselamatan
+            $lpi->jacket_status = $validated['status_jaket'] ?? null;
+            $lpi->jacket_quantity = $validated['kuantiti_jaket'] ?? null;
+            $lpi->jacket_condition = $validated['keadaan_jaket'] ?? null;
+            $lpi->bouya_status = $validated['status_boya'] ?? null;
+            $lpi->bouya_quantity = $validated['kuantiti_boya'] ?? null;
+            $lpi->bouya_condition = $validated['keadaan_boya'] ?? null;
+            $lpi->fire_extinguisher_status = $validated['status_alat'] ?? null;
+            $lpi->fire_extinguisher_quantity = $validated['kuantiti_alat'] ?? null;
+            $lpi->fire_extinguisher_condition = $validated['keadaan_alat'] ?? null;
+            $lpi->life_raft_status = $validated['status_rakit'] ?? null;
+            $lpi->life_raft_quantity = $validated['kuantiti_rakit'] ?? null;
+            $lpi->life_raft_condition = $validated['keadaan_rakit'] ?? null;
+            $lpi->wireless_radio_status = $validated['status_radio'] ?? null;
+            $lpi->wireless_radio_quantity = $validated['kuantiti_radio'] ?? null;
+            $lpi->wireless_radio_condition = $validated['keadaan_radio'] ?? null;
+            
+            // Kelengkapan Menangkap Ikan
+            $lpi->has_echo_sounder = $validated['echo_sounder'] ?? null;
+            $lpi->has_sonar = $validated['sonar'] ?? null;
+            $lpi->has_net_hauler = $validated['net_hauler'] ?? null;
+            $lpi->has_power_block = $validated['power_block'] ?? null;
+            $lpi->fish_compartment_quantity = $validated['petak_ikan'] ?? null;
+            $lpi->has_rsw = $validated['rsw'] ?? null;
+            
+            // Butiran Pemeriksaan
+            $lpi->vessel_condition = $validated['keadaan_vesel'] ?? null;
+            $lpi->vessel_purity = $validated['ketulinan_vesel'] ?? null;
+            $lpi->vessel_skin_type = $validated['jenis_kulit'] ?? null;
+            $lpi->vessel_skin_status = $validated['jenis_vesel'] ?? null;
+            $lpi->inspection_date = $validated['tarikh_pemeriksaan'] ?? null;
+            $lpi->inspection_location = $validated['lokasi'] ?? null;
+            
+            // Handle file uploads
+            if (isset($validated['gambar_kod_qr'])) {
+                $lpi->qr_picture_path = $validated['gambar_kod_qr']->store('lpi/qr', 'public');
+            }
+            if (isset($validated['gambar_keseluruhan'])) {
+                $lpi->vessel_picture_overall_path = $validated['gambar_keseluruhan']->store('lpi/vessel', 'public');
+            }
+            if (isset($validated['gambar_sisi_kiri'])) {
+                $lpi->vessel_picture_left_path = $validated['gambar_sisi_kiri']->store('lpi/vessel', 'public');
+            }
+            if (isset($validated['gambar_sisi_kanan'])) {
+                $lpi->vessel_picture_right_path = $validated['gambar_sisi_kanan']->store('lpi/vessel', 'public');
+            }
+            if (isset($validated['gambar_hadapan'])) {
+                $lpi->vessel_picture_front_path = $validated['gambar_hadapan']->store('lpi/vessel', 'public');
+            }
+            if (isset($validated['gambar_belakang'])) {
+                $lpi->vessel_picture_back_path = $validated['gambar_belakang']->store('lpi/vessel', 'public');
+            }
+            if (isset($validated['gambar_enjin'])) {
+                $lpi->engine_picture_path = $validated['gambar_enjin']->store('lpi/engine', 'public');
+            }
+            if (isset($validated['gambar_no_enjin'])) {
+                $lpi->engine_no_picture_path = $validated['gambar_no_enjin']->store('lpi/engine', 'public');
+            }
+            if (isset($validated['gambar_penanda_pev'])) {
+                $lpi->pev_no_picture_comment = $validated['gambar_penanda_pev']->store('lpi/engine', 'public');
+            }
+            if (isset($validated['gambar_turbo'])) {
+                $lpi->turbo_picture_path = $validated['gambar_turbo']->store('lpi/engine', 'public');
+            }
+            if (isset($validated['gambar_generator'])) {
+                $lpi->generator_picture_path = $validated['gambar_generator']->store('lpi/engine', 'public');
+            }
+            if (isset($validated['gambar_mtu_ais'])) {
+                $lpi->mtu_ais_picture_path = $validated['gambar_mtu_ais']->store('lpi/equipment', 'public');
+            }
+            if (isset($validated['gambar_lampu'])) {
+                $lpi->shipping_lights_picture_path = $validated['gambar_lampu']->store('lpi/equipment', 'public');
+            }
+            if (isset($validated['gambar_cctv'])) {
+                $lpi->cctv_picture_path = $validated['gambar_cctv']->store('lpi/equipment', 'public');
+            }
+            if (isset($validated['gambar_jaket_keselamatan'])) {
+                $lpi->jacket_picture_path = $validated['gambar_jaket_keselamatan']->store('lpi/safety', 'public');
+            }
+            if (isset($validated['gambar_alat_pemadam_api'])) {
+                $lpi->fire_extinguisher_picture_path = $validated['gambar_alat_pemadam_api']->store('lpi/safety', 'public');
+            }
+            if (isset($validated['borang_kehadiran'])) {
+                $lpi->inspection_form_path = $validated['borang_kehadiran']->store('lpi/inspection', 'public');
+            }
+            if (isset($validated['gambar_vesel_semak'])) {
+                $lpi->vessel_picture_during_path = $validated['gambar_vesel_semak']->store('lpi/inspection', 'public');
+            }
+            if (isset($validated['gambar_pemeriksa_pemilik'])) {
+                $lpi->inspector_owner_picture_path = $validated['gambar_pemeriksa_pemilik']->store('lpi/inspection', 'public');
+            }
+            
+            $lpi->updated_by = Auth::id();
+            $lpi->save();
 
             // Handle fishing equipment
             if (isset($validated['tools_found']) && $validated['tools_found'] == 1) {

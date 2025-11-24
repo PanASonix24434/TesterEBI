@@ -79,8 +79,17 @@
                 <tr>
                     <td style="width: 23%;">Gambar Enjin <span class="text-danger">*</span></td>
                     <td>
-                        <input type="file" name="gambar_enjin" class="form-control" accept="image/*" required>
-                        @if(!empty($lpiData) && !empty($lpiData->engine_picture_path))
+                        <input type="hidden" name="existing_files[gambar_enjin]" value="{{ $lpiData->engine_picture_path ?? '' }}">
+                        @php
+                            $hasEngineImage = !empty(optional($lpiData)->engine_picture_path);
+                        @endphp
+                        <input type="file"
+                               name="gambar_enjin"
+                               class="form-control"
+                               accept="image/*"
+                               {{ $hasEngineImage ? '' : 'required' }}
+                               data-existing="{{ $hasEngineImage ? 'true' : 'false' }}">
+                        @if($hasEngineImage)
                             <a href="#" class="ms-2 image-modal-link" data-image-url="{{ asset('storage/' . $lpiData->engine_picture_path) }}">Lihat Gambar</a>
                         @endif
                     </td>
@@ -88,8 +97,17 @@
                 <tr>
                     <td style="width: 23%;">Gambar No. Enjin <span class="text-danger">*</span></td>
                     <td>
-                        <input type="file" name="gambar_no_enjin" class="form-control" accept="image/*" required>
-                        @if(!empty($lpiData) && !empty($lpiData->engine_no_picture_path))
+                        <input type="hidden" name="existing_files[gambar_no_enjin]" value="{{ $lpiData->engine_no_picture_path ?? '' }}">
+                        @php
+                            $hasEngineNoImage = !empty(optional($lpiData)->engine_no_picture_path);
+                        @endphp
+                        <input type="file"
+                               name="gambar_no_enjin"
+                               class="form-control"
+                               accept="image/*"
+                               {{ $hasEngineNoImage ? '' : 'required' }}
+                               data-existing="{{ $hasEngineNoImage ? 'true' : 'false' }}">
+                        @if($hasEngineNoImage)
                             <a href="#" class="ms-2 image-modal-link" data-image-url="{{ asset('storage/' . $lpiData->engine_no_picture_path) }}">Lihat Gambar</a>
                         @endif
                     </td>
@@ -97,8 +115,17 @@
                 <tr>
                     <td style="width: 23%;">Gambar Penanda Enjin Vesel (PEV)</td>
                     <td>
-                        <input type="file" name="gambar_penanda_pev" class="form-control" accept="image/*">
-                        @if(!empty($lpiData) && !empty($lpiData->pev_no_picture_comment))
+                        <input type="hidden" name="existing_files[gambar_penanda_pev]" value="{{ $lpiData->pev_no_picture_comment ?? '' }}">
+                        @php
+                            $hasPevImage = !empty(optional($lpiData)->pev_no_picture_comment);
+                        @endphp
+                        <input type="file"
+                               name="gambar_penanda_pev"
+                               class="form-control"
+                               accept="image/*"
+                               data-existing="{{ $hasPevImage ? 'true' : 'false' }}"
+                               {{ $hasPevImage ? '' : 'required' }}>
+                        @if($hasPevImage)
                             <a href="#" class="ms-2 image-modal-link" data-image-url="{{ asset('storage/' . $lpiData->pev_no_picture_comment) }}">Lihat Gambar</a>
                         @endif
                     </td>
@@ -106,8 +133,17 @@
                 <tr>
                     <td style="width: 23%;">Gambar Turbo</td>
                     <td>
-                        <input type="file" name="gambar_turbo" class="form-control" accept="image/*">
-                        @if(!empty($lpiData) && !empty($lpiData->turbo_picture_path))
+                        <input type="hidden" name="existing_files[gambar_turbo]" value="{{ $lpiData->turbo_picture_path ?? '' }}">
+                        @php
+                            $hasTurboImage = !empty(optional($lpiData)->turbo_picture_path);
+                        @endphp
+                        <input type="file"
+                               name="gambar_turbo"
+                               class="form-control"
+                               accept="image/*"
+                               data-existing="{{ $hasTurboImage ? 'true' : 'false' }}"
+                               {{ $hasTurboImage ? '' : 'required' }}>
+                        @if($hasTurboImage)
                             <a href="#" class="ms-2 image-modal-link" data-image-url="{{ asset('storage/' . $lpiData->turbo_picture_path) }}">Lihat Gambar</a>
                         @endif
                     </td>
@@ -115,8 +151,17 @@
                 <tr>
                     <td style="width: 23%;">Gambar Generator</td>
                     <td>
-                        <input type="file" name="gambar_generator" class="form-control" accept="image/*">
-                        @if(!empty($lpiData) && !empty($lpiData->generator_picture_path))
+                        <input type="hidden" name="existing_files[gambar_generator]" value="{{ $lpiData->generator_picture_path ?? '' }}">
+                        @php
+                            $hasGeneratorImage = !empty(optional($lpiData)->generator_picture_path);
+                        @endphp
+                        <input type="file"
+                               name="gambar_generator"
+                               class="form-control"
+                               accept="image/*"
+                               data-existing="{{ $hasGeneratorImage ? 'true' : 'false' }}"
+                               {{ $hasGeneratorImage ? '' : 'required' }}>
+                        @if($hasGeneratorImage)
                             <a href="#" class="ms-2 image-modal-link" data-image-url="{{ asset('storage/' . $lpiData->generator_picture_path) }}">Lihat Gambar</a>
                         @endif
                     </td>

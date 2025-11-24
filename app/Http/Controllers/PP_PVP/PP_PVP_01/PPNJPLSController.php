@@ -76,11 +76,11 @@ class PPNJPLSController extends Controller
 
     public function show(Request $request)
     {
-        $applicationId = $request->query('application_id');
+       $applicationId = $request->query('application_id');
 
         $application = Application::findOrFail($applicationId);
 
-        $user = Auth::user();
+        $user = $application->user;
         $roleName = $user->roles()->pluck('name')->first();
 
         $applicationTypeCode = $this->applicationType;
@@ -92,11 +92,12 @@ class PPNJPLSController extends Controller
 
         $vessel = Vessel::where('id', $application->vessel_id)->latest()->first();
 
-        $vessels = Vessel::where('user_id', $user->id)->get();
+        $vessels = Vessel::where('id', $application->vessel_id)->get();
 
         $documents = ApplicationDocument::where('application_id', $applicationId)->get();
 
         $timeline = $this->buildApplicationTimeline($applicationId);
+
 
         // Resolve code from CodeMaster (type = application_status_flow)
         $statusCode = CodeMaster::query()

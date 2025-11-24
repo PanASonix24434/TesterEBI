@@ -97,11 +97,11 @@ class FATController extends Controller
 
     public function show(Request $request)
     {
-        $applicationId = $request->query('application_id');
+       $applicationId = $request->query('application_id');
 
         $application = Application::findOrFail($applicationId);
 
-        $user = Auth::user();
+        $user = $application->user;
         $roleName = $user->roles()->pluck('name')->first();
 
         $applicationTypeCode = $this->applicationType;
@@ -113,11 +113,12 @@ class FATController extends Controller
 
         $vessel = Vessel::where('id', $application->vessel_id)->latest()->first();
 
-        $vessels = Vessel::where('user_id', $user->id)->get();
+        $vessels = Vessel::where('id', $application->vessel_id)->get();
 
         $documents = ApplicationDocument::where('application_id', $applicationId)->get();
 
         $timeline = $this->buildApplicationTimeline($applicationId);
+
 
         $statusCode = CodeMaster::query()
             ->whereKey($application->application_status_id)
@@ -268,7 +269,31 @@ class FATController extends Controller
                 $applicationStatusCode = '14';
                 $reviewStatusFinal = ApplicationLog::ACT_REKOD_RESIT;
 
-            } else {
+            }
+            elseif ($tab === 'RESIT BAYARAN ATF') {
+
+                $data = $request->validate([
+                    'rfmo_registration_no' => ['nullable'],
+                    'certificate_submission_date' => ['nullable'],
+
+                ]);
+
+                $this->processReceipts($request, $application);
+
+                PP_PVP_Application::updateOrCreate(
+                    ['application_id' => $application->id],
+                    [
+                        'rfmo_registration_no' => $request->input('rfmo_registration_no'),
+                        'certificate_submission_date' => $request->input('certificate_submission_date'),
+                        'updated_by' => auth()->id(),
+                    ]
+                );
+
+                $applicationStatusCode = '14';
+                $reviewStatusFinal = ApplicationLog::ACT_REKOD_RESIT;
+
+            }
+             else {
                 throw new \Exception('Tab tidak dikenali.');
             }
 

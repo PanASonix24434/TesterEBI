@@ -190,6 +190,10 @@
                                     <a href="{{ route('ppv-ab.vessel-inspection-meeting.create', $app->id) }}" class="col-md btn btn-primary">
                                         <i class="fas fa-search"></i>
                                     </a>
+                                    @elseif(in_array($app->sequence_no, [123, 124, 125, 126]))
+                                    <span class="badge bg-dark text-white px-3 py-2">
+                                        {{ $app->pin_no ?? 'PIN belum dijana' }}
+                                    </span>
                                     @endif
                                 </td>
                             </tr>

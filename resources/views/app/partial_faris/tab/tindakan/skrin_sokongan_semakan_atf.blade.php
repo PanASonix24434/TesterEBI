@@ -8,27 +8,6 @@
     </small>
 </div>
 
-<div class="mb-3 mb-3 rounded border p-1">
-    <table class="table-borderless mb-0 table">
-        <tbody>
-            <tr>
-                <td class="col-md-4 table-primary">
-                    Kawasan Penangkapan Ikan
-
-                </td>
-                <td>{{ $atfLocation ?? '-' }}</td>
-            </tr>
-            <tr>
-                <td class="col-md-4 table-primary">
-                    Spesies Ikan
-
-                </td>
-                <td>{{ $atfSpecies ?? '-' }}</td>
-            </tr>
-        </tbody>
-    </table>
-</div>
-
 <!-- Semakan -->
 <div class="mb-3 pl-0">
     <label class="fw-bold mb-0">Semakan <span class="text-danger">*</span></label><br>

@@ -1,3 +1,5 @@
+  <input type="hidden" name="inspection_tab" value="inspection_engine">
+
   <div class="mb-3">
       <h5 class="mb-0">Butiran Enjin</h5>
       <small class="text-muted">Sila lengkapkan maklumat enjin vesel di bawah.</small>

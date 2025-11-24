@@ -818,6 +818,35 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Minute Meeting Template Modal -->
+                <div class="modal fade" id="minuteMeetingModal" tabindex="-1" aria-labelledby="minuteMeetingModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-fullscreen">
+                        <div class="modal-content">
+                            <div class="modal-header bg-light">
+                                <h5 class="modal-title text-dark" id="minuteMeetingModalLabel">
+                                    <i class="fas fa-file-alt me-2"></i> Minit Mesyuarat Kick-off
+                                </h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                            </div>
+                            <div class="modal-body p-0" id="minuteMeetingModalBody" style="background: #f8f9fa; overflow-y: auto;">
+                                <div class="text-center d-flex align-items-center justify-content-center" style="height: 100%; min-height: 500px;">
+                                    <div>
+                                        <div class="spinner-border text-primary" role="status">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                        <p class="mt-2">Memuatkan minit mesyuarat...</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                                    <i class="fas fa-times me-1"></i> Tutup
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 @endsection
                 @push('styles')
                 <style>
@@ -1125,63 +1154,90 @@
 
                         // Show loading state
                         const originalContent = kickoffSearchBtn.innerHTML;
-                        kickoffSearchBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Loading...';
+                        kickoffSearchBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Memuatkan...';
                         kickoffSearchBtn.disabled = true;
 
-                        const url = `{{ route('ppv-mppi.kickoff-minute-files.get', $application->id) }}`;
+                        // Get modal elements
+                        const minuteMeetingModal = new bootstrap.Modal(document.getElementById('minuteMeetingModal'));
+                        const minuteMeetingModalBody = document.getElementById('minuteMeetingModalBody');
+
+                        // Show modal with loading state
+                        minuteMeetingModal.show();
+                        minuteMeetingModalBody.innerHTML = `
+                            <div class="text-center d-flex align-items-center justify-content-center" style="height: 100%; min-height: 500px;">
+                                <div>
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                    <p class="mt-2">Memuatkan minit mesyuarat...</p>
+                                </div>
+                            </div>
+                        `;
+
+                        const url = `{{ route('ppv-mppi.kickoff-minute-files.template', $application->id) }}`;
                         console.log('Fetching URL:', url); // Debug log
 
-                        // Fetch minute meeting file
+                        // Fetch minute meeting template HTML
                         fetch(url)
                             .then(response => {
                                 console.log('Response status:', response.status); // Debug log
+                                if (!response.ok) {
+                                    throw new Error('Network response was not ok');
+                                }
                                 return response.json();
                             })
                             .then(data => {
                                 console.log('Response data:', data); // Debug log
 
-                                if (data.success && data.file_url) {
-                                    // Get file extension
-                                    const fileExt = data.file_name.split('.').pop().toLowerCase();
-                                    console.log('File extension:', fileExt); // Debug log
-
-                                    // Get modal elements
-                                    const filePreviewModal = new bootstrap.Modal(document.getElementById('filePreviewModal'));
-                                    const filePreviewModalBody = document.getElementById('filePreviewModalBody');
-
-                                    // Set content based on file type
-                                    let content = '';
-                                    if (['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp'].includes(fileExt)) {
-                                        content = `<img src="${data.file_url}" alt="Pratonton Gambar" style="max-width:100%;max-height:80vh;display:block;margin:auto;" />`;
-                                    } else if (fileExt === 'pdf') {
-                                        content = `<iframe src="${data.file_url}" width="100%" height="600px" style="border:none;"></iframe>`;
-                                    } else if (fileExt === 'html' || fileExt === 'htm') {
-                                        content = `<iframe src="${data.file_url}" width="100%" height="600px" style="border:none;"></iframe>`;
-                                    } else {
-                                        content = `<a href="${data.file_url}" target="_blank">Muat turun fail</a>`;
-                                    }
-
-                                    console.log('Modal content:', content); // Debug log
-
-                                    // Set modal content and show
-                                    filePreviewModalBody.innerHTML = content;
-                                    filePreviewModal.show();
-                                    console.log('Modal should be showing now'); // Debug log
+                                if (data.success && data.html) {
+                                    // Set modal content with the HTML template
+                                    minuteMeetingModalBody.innerHTML = data.html;
+                                    console.log('Modal content loaded'); // Debug log
                                 } else {
-                                    // Show alert if no document found
-                                    console.log('No document found:', data.message); // Debug log
-                                    alert('Tiada dokumen minit mesyuarat kickoff tersedia untuk permohonan ini.');
+                                    // Show error message if no template found
+                                    console.log('No template found:', data.message); // Debug log
+                                    minuteMeetingModalBody.innerHTML = `
+                                        <div class="text-center d-flex align-items-center justify-content-center" style="height: 100%; min-height: 500px;">
+                                            <div>
+                                                <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
+                                                <p class="text-muted">${data.message || 'Tiada minit mesyuarat ditemui untuk permohonan ini.'}</p>
+                                            </div>
+                                        </div>
+                                    `;
                                 }
                             })
                             .catch(error => {
-                                console.error('Error fetching minute meeting file:', error);
-                                alert('Ralat memuatkan dokumen minit mesyuarat. Sila cuba lagi.');
+                                console.error('Error fetching minute meeting template:', error);
+                                minuteMeetingModalBody.innerHTML = `
+                                    <div class="text-center d-flex align-items-center justify-content-center" style="height: 100%; min-height: 500px;">
+                                        <div>
+                                            <i class="fas fa-exclamation-circle fa-3x text-danger mb-3"></i>
+                                            <p class="text-muted">Ralat memuatkan minit mesyuarat. Sila cuba lagi.</p>
+                                        </div>
+                                    </div>
+                                `;
                             })
                             .finally(() => {
                                 // Restore button state
                                 kickoffSearchBtn.innerHTML = originalContent;
                                 kickoffSearchBtn.disabled = false;
                             });
+                    });
+
+                    // Reset modal content when closed
+                    const minuteMeetingModal = document.getElementById('minuteMeetingModal');
+                    minuteMeetingModal.addEventListener('hidden.bs.modal', function() {
+                        const minuteMeetingModalBody = document.getElementById('minuteMeetingModalBody');
+                        minuteMeetingModalBody.innerHTML = `
+                            <div class="text-center d-flex align-items-center justify-content-center" style="height: 100%; min-height: 500px;">
+                                <div>
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                    <p class="mt-2">Memuatkan minit mesyuarat...</p>
+                                </div>
+                            </div>
+                        `;
                     });
 
                 </script>

@@ -108,8 +108,17 @@
                 <tr>
                     <td style="width: 23%;">Gambar Jaket Keselamatan</td>
                     <td>
-                        <input type="file" name="gambar_jaket_keselamatan" class="form-control" accept="image/*">
-                        @if(!empty($lpiData) && !empty($lpiData->jacket_picture_path))
+                        <input type="hidden" name="existing_files[gambar_jaket_keselamatan]" value="{{ $lpiData->jacket_picture_path ?? '' }}">
+                        @php
+                            $hasJacketImage = !empty(optional($lpiData)->jacket_picture_path);
+                        @endphp
+                        <input type="file"
+                               name="gambar_jaket_keselamatan"
+                               class="form-control"
+                               accept="image/*"
+                               data-existing="{{ $hasJacketImage ? 'true' : 'false' }}"
+                               {{ $hasJacketImage ? '' : 'required' }}>
+                        @if($hasJacketImage)
                             <a href="#" class="ms-2 image-modal-link" data-image-url="{{ asset('storage/' . $lpiData->jacket_picture_path) }}">Lihat Gambar</a>
                         @endif
                     </td>
@@ -117,8 +126,17 @@
                 <tr>
                     <td style="width: 23%;">Gambar Alat Pemadam Api</td>
                     <td>
-                        <input type="file" name="gambar_alat_pemadam_api" class="form-control" accept="image/*">
-                        @if(!empty($lpiData) && !empty($lpiData->fire_extinguisher_picture_path))
+                        <input type="hidden" name="existing_files[gambar_alat_pemadam_api]" value="{{ $lpiData->fire_extinguisher_picture_path ?? '' }}">
+                        @php
+                            $hasFireExtImage = !empty(optional($lpiData)->fire_extinguisher_picture_path);
+                        @endphp
+                        <input type="file"
+                               name="gambar_alat_pemadam_api"
+                               class="form-control"
+                               accept="image/*"
+                               data-existing="{{ $hasFireExtImage ? 'true' : 'false' }}"
+                               {{ $hasFireExtImage ? '' : 'required' }}>
+                        @if($hasFireExtImage)
                             <a href="#" class="ms-2 image-modal-link" data-image-url="{{ asset('storage/' . $lpiData->fire_extinguisher_picture_path) }}">Lihat Gambar</a>
                         @endif
                     </td>

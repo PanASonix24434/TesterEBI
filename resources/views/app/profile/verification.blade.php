@@ -37,20 +37,20 @@
 }
 
 /* Watermark text repeated across 5 rows */
-/*.jpn-bg::after {
+.jpn-bg::after {
     content: "";
     position: absolute;
     inset: 0;
-    z-index: 1; 
+    z-index: 1; /* above background, below text */
     pointer-events: none;
 
     display: flex;
     flex-direction: column;
-    justify-content: space-evenly; 
-}*/
+    justify-content: space-evenly; /* evenly spaced 5 rows */
+}
 
 /* Use multiple lines with repeating text */
-/*.jpn-bg::after {
+.jpn-bg::after {
     content:
         "{{ Auth::user()->username }}   {{ Auth::user()->username }}   {{ Auth::user()->username }}   {{ Auth::user()->username }}   {{ Auth::user()->username }} \A"
         "{{ Auth::user()->username }}   {{ Auth::user()->username }}   {{ Auth::user()->username }}   {{ Auth::user()->username }}   {{ Auth::user()->username }} \A"
@@ -63,22 +63,6 @@
     color: rgba(0, 0, 0, 0.07);
     line-height: 3rem;
     text-align: left;
-}*/
-
-.jpn-bg::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-
-    background-image: url("data:image/svg+xml,
-      <svg xmlns='http://www.w3.org/2000/svg' width='400' height='200'>
-        <text x='0' y='20' font-size='20' fill='rgba(0,0,0,0.07)'>{{ Auth::user()->username }}</text>
-      </svg>");
-    background-repeat: repeat;
-    background-size: 350px 150px;
-    opacity: 0.4;
 }
 
 /* Make labels visible on top */
@@ -86,7 +70,6 @@
     position: relative;
     z-index: 2;
 }
-
 
 
     </style>
@@ -497,32 +480,25 @@
                                 <label for="txtAddress" class="form-label" for="selectOne">Alamat : {{ $profile->address1 ?? '' }} {{ $profile->address2 ?? '' }} {{ $profile->address3 ?? '' }} {{ $profile->poskod ?? '' }}, {{ strtoupper(Helper::getCodeMasterNameMsById($profile->district)) ?? '' }}, {{ strtoupper(Helper::getCodeMasterNameMsById($profile->state)) ?? '' }}</label><br/>                                 
                             </div>           
                         </div>
+                        <div id="divJPN" class="col-md-6 jpn-bg">
 
-                        <div class="col-md-6">
-                            <form method="POST" action="">
-                                @csrf
+                            <form method="GET" action="">
                                 <div class="col-lg-12 text-lg-center mt-3 mt-lg-0">
                                     <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-search"></i> Semakan MyIdentity</button>
                                 </div>
                             </form>
                             <br/>
-                        </div>
 
-                        <div class="col-md-6"></div>
-
-                            <div id="divJPN" class="col-md-6 jpn-bg">
-                                <div class="mb-6">
-                                    <label for="txtName" class="form-label" for="selectOne"><b>Nama : </b></label><br/>
-                                    <label for="txtICNo" class="form-label" for="selectOne"><b>No Kad Pengenalan : </b></label><br/>   
-                                    <label for="txtGender" class="form-label" for="selectOne"><b>Jantina : </b></label><br/>
-                                    <label for="txtAddress" class="form-label" for="selectOne"><b>Alamat : </b></label><br/> 
-                                    <label for="txtWarganegara" class="form-label" for="selectOne"><b>Taraf Penduduk : </b></label><br/>    
-                                    <label for="txtStatus" class="form-label" for="selectOne"><b>Status Rekod : </b></label><br/> 
-                                    <label for="txtDeathDate" class="form-label" for="selectOne"><b>Tarikh Meninggal Dunia : </b></label><br/>                           
-                                </div>
-
+                            <div class="mb-6">
+                                <label for="txtName" class="form-label" for="selectOne"><b>Nama : {{ $profile->name ?? '' }}</b></label><br/>
+                                <label for="txtICNo" class="form-label" for="selectOne"><b>No Kad Pengenalan : {{ $profile->icno ?? '' }}</b></label><br/>   
+                                <label for="txtGender" class="form-label" for="selectOne"><b>Jantina : {{ strtoupper(Helper::getCodeMasterNameMsById($profile->gender_id)) ?? '' }}</b></label><br/>
+                                <label for="txtAddress" class="form-label" for="selectOne"><b>Alamat : {{ $profile->address1 ?? '' }} {{ $profile->address2 ?? '' }} {{ $profile->address3 ?? '' }} {{ $profile->poskod ?? '' }}, {{ strtoupper(Helper::getCodeMasterNameMsById($profile->district)) ?? '' }}, {{ strtoupper(Helper::getCodeMasterNameMsById($profile->state)) ?? '' }}</b></label><br/> 
+                                <label for="txtWarganegara" class="form-label" for="selectOne"><b>Taraf Penduduk : </b></label><br/>    
+                                <label for="txtStatus" class="form-label" for="selectOne"><b>Status Rekod : </b></label><br/> 
+                                <label for="txtDeathDate" class="form-label" for="selectOne"><b>Tarikh Meninggal Dunia : </b></label><br/>                           
                             </div>
-
+                        </div>
                     </div>
 			    </div>
 			</div>

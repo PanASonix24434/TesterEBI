@@ -83,7 +83,7 @@ class ssdGeranLamaController extends Controller
 
             DB::commit();
 
-            return redirect()->route('ppv-ab.payment-filling.create', $application->id)->with('success', 'Maklumat SSD lama berjaya dihantar.');
+            return redirect()->route('ppv-ab.ssd-number.index')->with('success', 'Maklumat SSD lama berjaya dihantar.');
 
         } catch (\Exception $e) {
             DB::rollBack();

@@ -13,12 +13,6 @@ use App\Models\Vessel;
 use App\Models\User;
 use App\Models\CodeMaster;
 use App\Models\ProfileUsers;
-use App\Models\VeselZonAB\ZonABVesselLpiVesel;
-use App\Models\VeselZonAB\ZonABVesselLpiEnjin;
-use App\Models\VeselZonAB\ZonABVesselLpiPelayaran;
-use App\Models\VeselZonAB\ZonABVesselLpiKeselamatan;
-use App\Models\VeselZonAB\ZonABVesselLpiPerikanan;
-use App\Models\VeselZonAB\ZonABVesselLpiPemeriksaan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\DB;
@@ -71,6 +65,13 @@ class borangLpiController extends Controller
     public function submit(Request $request, $id)
     {
         try {
+            $application = ZonABVesselApplication::findOrFail($id);
+            $existingLpi = ZonABVesselLpi::where('application_id', $application->id)->first();
+
+            $fileRule = static function ($currentValue, string $baseRule) {
+                return empty($currentValue) ? 'required|' . $baseRule : 'nullable|' . $baseRule;
+            };
+
             $validated = $request->validate([
                 // Maklumat Vesel
                 'ditebuk' => 'required|in:0,1',
@@ -92,7 +93,7 @@ class borangLpiController extends Controller
                 'tin_plate_ulasan' => 'nullable|string|max:1000',
                 'dipasang' => 'required|in:0,1',
                 'imbasan' => 'nullable|in:0,1',
-                'gambar_kod_qr' => 'nullable|file|mimes:jpeg,png,jpg,gif|max:2048',
+                'gambar_kod_qr' => $fileRule(optional($existingLpi)->qr_picture_path, 'file|mimes:jpeg,png,jpg,gif|max:2048'),
                 'ulasan_qr' => 'nullable|string|max:1000',
                 'jalur_putih' => 'nullable|in:0,1',
                 'dicat_terang_kemudi' => 'nullable|in:0,1',
@@ -108,11 +109,11 @@ class borangLpiController extends Controller
                 'ukuran_d' => 'required|string|max:100',
                 'ukuran_e' => 'required|string|max:100',
                 'ukuran_f' => 'required|string|max:100',
-                'gambar_keseluruhan' => 'required|file|mimes:jpeg,png,jpg,gif|max:2048',
-                'gambar_sisi_kiri' => 'required|file|mimes:jpeg,png,jpg,gif|max:2048',
-                'gambar_sisi_kanan' => 'nullable|file|mimes:jpeg,png,jpg,gif|max:2048',
-                'gambar_hadapan' => 'nullable|file|mimes:jpeg,png,jpg,gif|max:2048',
-                'gambar_belakang' => 'nullable|file|mimes:jpeg,png,jpg,gif|max:2048',
+                'gambar_keseluruhan' => $fileRule(optional($existingLpi)->vessel_picture_overall_path, 'file|mimes:jpeg,png,jpg,gif|max:2048'),
+                'gambar_sisi_kiri' => $fileRule(optional($existingLpi)->vessel_picture_left_path, 'file|mimes:jpeg,png,jpg,gif|max:2048'),
+                'gambar_sisi_kanan' => $fileRule(optional($existingLpi)->vessel_picture_right_path, 'file|mimes:jpeg,png,jpg,gif|max:2048'),
+                'gambar_hadapan' => $fileRule(optional($existingLpi)->vessel_picture_front_path, 'file|mimes:jpeg,png,jpg,gif|max:2048'),
+                'gambar_belakang' => $fileRule(optional($existingLpi)->vessel_picture_back_path, 'file|mimes:jpeg,png,jpg,gif|max:2048'),
                 
                 // Maklumat Enjin
                 'jenama' => 'required|string|max:100',
@@ -122,11 +123,11 @@ class borangLpiController extends Controller
                 'no_enjin' => 'required|string|max:100',
                 'penandaan_pev' => 'required|in:0,1',
                 'no_pev' => 'nullable|string|max:100',
-                'gambar_enjin' => 'required|file|mimes:jpeg,png,jpg,gif|max:2048',
-                'gambar_no_enjin' => 'required|file|mimes:jpeg,png,jpg,gif|max:2048',
-                'gambar_penanda_pev' => 'nullable|file|mimes:jpeg,png,jpg,gif|max:2048',
-                'gambar_turbo' => 'nullable|file|mimes:jpeg,png,jpg,gif|max:2048',
-                'gambar_generator' => 'nullable|file|mimes:jpeg,png,jpg,gif|max:2048',
+                'gambar_enjin' => $fileRule(optional($existingLpi)->engine_picture_path, 'file|mimes:jpeg,png,jpg,gif|max:2048'),
+                'gambar_no_enjin' => $fileRule(optional($existingLpi)->engine_no_picture_path, 'file|mimes:jpeg,png,jpg,gif|max:2048'),
+                'gambar_penanda_pev' => $fileRule(optional($existingLpi)->pev_no_picture_comment, 'file|mimes:jpeg,png,jpg,gif|max:2048'),
+                'gambar_turbo' => $fileRule(optional($existingLpi)->turbo_picture_path, 'file|mimes:jpeg,png,jpg,gif|max:2048'),
+                'gambar_generator' => $fileRule(optional($existingLpi)->generator_picture_path, 'file|mimes:jpeg,png,jpg,gif|max:2048'),
                 
                 // Peralatan Pelayaran
                 'status_lampu' => 'nullable|in:0,1',
@@ -144,9 +145,9 @@ class borangLpiController extends Controller
                 'status_cctv' => 'nullable|in:0,1',
                 'kuantiti_cctv' => 'nullable|numeric|min:0',
                 'keadaan_cctv' => 'nullable|in:0,1',
-                'gambar_mtu_ais' => 'nullable|file|mimes:jpeg,png,jpg,gif|max:2048',
-                'gambar_lampu' => 'nullable|file|mimes:jpeg,png,jpg,gif|max:2048',
-                'gambar_cctv' => 'nullable|file|mimes:jpeg,png,jpg,gif|max:2048',
+                'gambar_mtu_ais' => $fileRule(optional($existingLpi)->mtu_ais_picture_path, 'file|mimes:jpeg,png,jpg,gif|max:2048'),
+                'gambar_lampu' => $fileRule(optional($existingLpi)->shipping_lights_picture_path, 'file|mimes:jpeg,png,jpg,gif|max:2048'),
+                'gambar_cctv' => $fileRule(optional($existingLpi)->cctv_picture_path, 'file|mimes:jpeg,png,jpg,gif|max:2048'),
                 
                 // Peralatan Keselamatan
                 'status_jaket' => 'nullable|in:0,1',
@@ -164,8 +165,8 @@ class borangLpiController extends Controller
                 'status_radio' => 'nullable|in:0,1',
                 'kuantiti_radio' => 'nullable|numeric|min:0',
                 'keadaan_radio' => 'nullable|in:0,1',
-                'gambar_jaket_keselamatan' => 'nullable|file|mimes:jpeg,png,jpg,gif|max:2048',
-                'gambar_alat_pemadam_api' => 'nullable|file|mimes:jpeg,png,jpg,gif|max:2048',
+                'gambar_jaket_keselamatan' => $fileRule(optional($existingLpi)->jacket_picture_path, 'file|mimes:jpeg,png,jpg,gif|max:2048'),
+                'gambar_alat_pemadam_api' => $fileRule(optional($existingLpi)->fire_extinguisher_picture_path, 'file|mimes:jpeg,png,jpg,gif|max:2048'),
                 
                 // Kelengkapan Menangkap Ikan
                 'echo_sounder' => 'nullable|in:0,1',
@@ -182,9 +183,9 @@ class borangLpiController extends Controller
                 'jenis_vesel' => 'nullable|string|in:binabarutempatan,binabaruluar,terpakaitempatan,terpakailuar',
                 'tarikh_pemeriksaan' => 'nullable|date',
                 'lokasi' => 'nullable|string|max:255',
-                'borang_kehadiran' => 'nullable|file|mimes:jpeg,png,jpg,gif,pdf|max:2048',
-                'gambar_vesel_semak' => 'nullable|file|mimes:jpeg,png,jpg,gif|max:2048',
-                'gambar_pemeriksa_pemilik' => 'nullable|file|mimes:jpeg,png,jpg,gif|max:2048',
+                'borang_kehadiran' => $fileRule(optional($existingLpi)->inspection_form_path, 'file|mimes:jpeg,png,jpg,gif,pdf|max:2048'),
+                'gambar_vesel_semak' => $fileRule(optional($existingLpi)->vessel_picture_during_path, 'file|mimes:jpeg,png,jpg,gif|max:2048'),
+                'gambar_pemeriksa_pemilik' => $fileRule(optional($existingLpi)->inspector_owner_picture_path, 'file|mimes:jpeg,png,jpg,gif|max:2048'),
                 
                 // Fishing Equipment
                 'tools_found' => 'nullable|in:0,1',
@@ -193,12 +194,23 @@ class borangLpiController extends Controller
                 'equipment_items.*.equipment_type' => 'nullable|string|max:255',
                 'equipment_items.*.quantity' => 'nullable|integer|min:1',
                 'equipment_items.*.notes' => 'nullable|string|max:1000',
+                'existing_files' => 'nullable|array',
+                'existing_files.*' => 'nullable|string',
             ]);
 
-            $application = ZonABVesselApplication::findOrFail($id);
-            
-            // Use the new helper method to save data to section-based tables
-            $sectionData = $this->saveToSectionTables($application->id, $validated, $request->allFiles());
+            $existingFiles = $validated['existing_files'] ?? [];
+            unset($validated['existing_files']);
+
+            $lpi = ZonABVesselLpi::firstOrCreate(
+                ['application_id' => $application->id],
+                [
+                    'created_by' => Auth::id(),
+                    'updated_by' => Auth::id(),
+                ]
+            );
+            $this->applyFileUploads($request, $lpi, $existingFiles);
+            $lpi->updated_by = Auth::id();
+            $lpi->save();
 
             // Handle fishing equipment
             if (isset($validated['tools_found']) && $validated['tools_found'] == 1) {
@@ -371,7 +383,12 @@ class borangLpiController extends Controller
                 'equipment_items.*.equipment_type' => 'nullable|string|max:255',
                 'equipment_items.*.quantity' => 'nullable|integer|min:1',
                 'equipment_items.*.notes' => 'nullable|string|max:1000',
+                'existing_files' => 'nullable|array',
+                'existing_files.*' => 'nullable|string',
             ]);
+
+            $existingFiles = $validated['existing_files'] ?? [];
+            unset($validated['existing_files']);
 
             // Get or create LPI record
             $lpi = ZonABVesselLpi::firstOrCreate(
@@ -479,63 +496,7 @@ class borangLpiController extends Controller
             $lpi->inspection_location = $validated['lokasi'] ?? null;
             
             // Handle file uploads (same as submit method)
-            if (isset($validated['gambar_kod_qr'])) {
-                $lpi->qr_picture_path = $validated['gambar_kod_qr']->store('lpi/qr', 'public');
-            }
-            if (isset($validated['gambar_keseluruhan'])) {
-                $lpi->vessel_picture_overall_path = $validated['gambar_keseluruhan']->store('lpi/vessel', 'public');
-            }
-            if (isset($validated['gambar_sisi_kiri'])) {
-                $lpi->vessel_picture_left_path = $validated['gambar_sisi_kiri']->store('lpi/vessel', 'public');
-            }
-            if (isset($validated['gambar_sisi_kanan'])) {
-                $lpi->vessel_picture_right_path = $validated['gambar_sisi_kanan']->store('lpi/vessel', 'public');
-            }
-            if (isset($validated['gambar_hadapan'])) {
-                $lpi->vessel_picture_front_path = $validated['gambar_hadapan']->store('lpi/vessel', 'public');
-            }
-            if (isset($validated['gambar_belakang'])) {
-                $lpi->vessel_picture_back_path = $validated['gambar_belakang']->store('lpi/vessel', 'public');
-            }
-            if (isset($validated['gambar_enjin'])) {
-                $lpi->engine_picture_path = $validated['gambar_enjin']->store('lpi/engine', 'public');
-            }
-            if (isset($validated['gambar_no_enjin'])) {
-                $lpi->engine_no_picture_path = $validated['gambar_no_enjin']->store('lpi/engine', 'public');
-            }
-            if (isset($validated['gambar_penanda_pev'])) {
-                $lpi->pev_no_picture_comment = $validated['gambar_penanda_pev']->store('lpi/engine', 'public');
-            }
-            if (isset($validated['gambar_turbo'])) {
-                $lpi->turbo_picture_path = $validated['gambar_turbo']->store('lpi/engine', 'public');
-            }
-            if (isset($validated['gambar_generator'])) {
-                $lpi->generator_picture_path = $validated['gambar_generator']->store('lpi/engine', 'public');
-            }
-            if (isset($validated['gambar_mtu_ais'])) {
-                $lpi->mtu_ais_picture_path = $validated['gambar_mtu_ais']->store('lpi/equipment', 'public');
-            }
-            if (isset($validated['gambar_lampu'])) {
-                $lpi->shipping_lights_picture_path = $validated['gambar_lampu']->store('lpi/equipment', 'public');
-            }
-            if (isset($validated['gambar_cctv'])) {
-                $lpi->cctv_picture_path = $validated['gambar_cctv']->store('lpi/equipment', 'public');
-            }
-            if (isset($validated['gambar_jaket_keselamatan'])) {
-                $lpi->jacket_picture_path = $validated['gambar_jaket_keselamatan']->store('lpi/safety', 'public');
-            }
-            if (isset($validated['gambar_alat_pemadam_api'])) {
-                $lpi->fire_extinguisher_picture_path = $validated['gambar_alat_pemadam_api']->store('lpi/safety', 'public');
-            }
-            if (isset($validated['borang_kehadiran'])) {
-                $lpi->inspection_form_path = $validated['borang_kehadiran']->store('lpi/inspection', 'public');
-            }
-            if (isset($validated['gambar_vesel_semak'])) {
-                $lpi->vessel_picture_during_path = $validated['gambar_vesel_semak']->store('lpi/inspection', 'public');
-            }
-            if (isset($validated['gambar_pemeriksa_pemilik'])) {
-                $lpi->inspector_owner_picture_path = $validated['gambar_pemeriksa_pemilik']->store('lpi/inspection', 'public');
-            }
+            $this->applyFileUploads($request, $lpi, $existingFiles);
             
             $lpi->updated_by = Auth::id();
             $lpi->save();
@@ -574,106 +535,60 @@ class borangLpiController extends Controller
             return response()->json(['success' => false, 'message' => 'Ralat: ' . $e->getMessage()]);
         }
     }
-    
+
     /**
-     * Save data to section-based tables
+     * Apply uploaded or existing files to the LPI model.
      */
-    private function saveToSectionTables($applicationId, $validated, $files)
+    private function applyFileUploads(Request $request, ZonABVesselLpi $lpi, array $existingFiles = []): void
     {
-        try {
-            // Save to ZonABVesselLpiVesel table
-            $vesel = ZonABVesselLpiVesel::updateOrCreate(
-                ['application_id' => $applicationId],
-                [
-                    'vessel_name' => $validated['vessel_name'] ?? null,
-                    'vessel_registration' => $validated['vessel_registration'] ?? null,
-                    'vessel_type' => $validated['vessel_type'] ?? null,
-                    'vessel_length' => $validated['vessel_length'] ?? null,
-                    'vessel_width' => $validated['vessel_width'] ?? null,
-                    'vessel_depth' => $validated['vessel_depth'] ?? null,
-                    'vessel_tonnage' => $validated['vessel_tonnage'] ?? null,
-                    'created_by' => Auth::id(),
-                    'updated_by' => Auth::id(),
-                ]
-            );
-
-            // Save to ZonABVesselLpiEnjin table
-            $enjin = ZonABVesselLpiEnjin::updateOrCreate(
-                ['application_id' => $applicationId],
-                [
-                    'engine_type' => $validated['engine_type'] ?? null,
-                    'engine_power' => $validated['engine_power'] ?? null,
-                    'engine_serial' => $validated['engine_serial'] ?? null,
-                    'engine_condition' => $validated['engine_condition'] ?? null,
-                    'created_by' => Auth::id(),
-                    'updated_by' => Auth::id(),
-                ]
-            );
-
-            // Save to ZonABVesselLpiPelayaran table
-            $pelayaran = ZonABVesselLpiPelayaran::updateOrCreate(
-                ['application_id' => $applicationId],
-                [
-                    'navigation_equipment' => $validated['navigation_equipment'] ?? null,
-                    'communication_equipment' => $validated['communication_equipment'] ?? null,
-                    'gps_status' => $validated['gps_status'] ?? null,
-                    'radio_status' => $validated['radio_status'] ?? null,
-                    'created_by' => Auth::id(),
-                    'updated_by' => Auth::id(),
-                ]
-            );
-
-            // Save to ZonABVesselLpiKeselamatan table
-            $keselamatan = ZonABVesselLpiKeselamatan::updateOrCreate(
-                ['application_id' => $applicationId],
-                [
-                    'safety_equipment' => $validated['safety_equipment'] ?? null,
-                    'life_jackets' => $validated['life_jackets'] ?? null,
-                    'fire_extinguishers' => $validated['fire_extinguishers'] ?? null,
-                    'emergency_equipment' => $validated['emergency_equipment'] ?? null,
-                    'created_by' => Auth::id(),
-                    'updated_by' => Auth::id(),
-                ]
-            );
-
-            // Save to ZonABVesselLpiPerikanan table
-            $perikanan = ZonABVesselLpiPerikanan::updateOrCreate(
-                ['application_id' => $applicationId],
-                [
-                    'fishing_equipment' => $validated['fishing_equipment'] ?? null,
-                    'fishing_gear' => $validated['fishing_gear'] ?? null,
-                    'fishing_license' => $validated['fishing_license'] ?? null,
-                    'created_by' => Auth::id(),
-                    'updated_by' => Auth::id(),
-                ]
-            );
-
-            // Save to ZonABVesselLpiPemeriksaan table
-            $pemeriksaan = ZonABVesselLpiPemeriksaan::updateOrCreate(
-                ['application_id' => $applicationId],
-                [
-                    'inspection_date' => $validated['inspection_date'] ?? null,
-                    'inspector_name' => $validated['inspector_name'] ?? null,
-                    'inspection_notes' => $validated['inspection_notes'] ?? null,
-                    'inspection_status' => $validated['inspection_status'] ?? null,
-                    'created_by' => Auth::id(),
-                    'updated_by' => Auth::id(),
-                ]
-            );
-
-            return [
-                'vesel' => $vesel,
-                'enjin' => $enjin,
-                'pelayaran' => $pelayaran,
-                'keselamatan' => $keselamatan,
-                'perikanan' => $perikanan,
-                'pemeriksaan' => $pemeriksaan,
-            ];
-
-        } catch (\Exception $e) {
-            Log::error('Error saving to section tables: ' . $e->getMessage());
-            throw $e;
+        foreach ($this->fileUploadMappings() as $input => $config) {
+            $path = $this->resolveFileUpload($request, $existingFiles, $input, $config['directory']);
+            if ($path !== null) {
+                $lpi->{$config['property']} = $path;
+            }
         }
     }
+
+    /**
+     * Map form file inputs to model properties and storage directories.
+     */
+    private function fileUploadMappings(): array
+    {
+        return [
+            'gambar_kod_qr' => ['property' => 'qr_picture_path', 'directory' => 'lpi/qr'],
+            'gambar_keseluruhan' => ['property' => 'vessel_picture_overall_path', 'directory' => 'lpi/vessel'],
+            'gambar_sisi_kiri' => ['property' => 'vessel_picture_left_path', 'directory' => 'lpi/vessel'],
+            'gambar_sisi_kanan' => ['property' => 'vessel_picture_right_path', 'directory' => 'lpi/vessel'],
+            'gambar_hadapan' => ['property' => 'vessel_picture_front_path', 'directory' => 'lpi/vessel'],
+            'gambar_belakang' => ['property' => 'vessel_picture_back_path', 'directory' => 'lpi/vessel'],
+            'gambar_enjin' => ['property' => 'engine_picture_path', 'directory' => 'lpi/engine'],
+            'gambar_no_enjin' => ['property' => 'engine_no_picture_path', 'directory' => 'lpi/engine'],
+            'gambar_penanda_pev' => ['property' => 'pev_no_picture_comment', 'directory' => 'lpi/engine'],
+            'gambar_turbo' => ['property' => 'turbo_picture_path', 'directory' => 'lpi/engine'],
+            'gambar_generator' => ['property' => 'generator_picture_path', 'directory' => 'lpi/engine'],
+            'gambar_mtu_ais' => ['property' => 'mtu_ais_picture_path', 'directory' => 'lpi/equipment'],
+            'gambar_lampu' => ['property' => 'shipping_lights_picture_path', 'directory' => 'lpi/equipment'],
+            'gambar_cctv' => ['property' => 'cctv_picture_path', 'directory' => 'lpi/equipment'],
+            'gambar_jaket_keselamatan' => ['property' => 'jacket_picture_path', 'directory' => 'lpi/safety'],
+            'gambar_alat_pemadam_api' => ['property' => 'fire_extinguisher_picture_path', 'directory' => 'lpi/safety'],
+            'borang_kehadiran' => ['property' => 'inspection_form_path', 'directory' => 'lpi/inspection'],
+            'gambar_vesel_semak' => ['property' => 'vessel_picture_during_path', 'directory' => 'lpi/inspection'],
+            'gambar_pemeriksa_pemilik' => ['property' => 'inspector_owner_picture_path', 'directory' => 'lpi/inspection'],
+        ];
+    }
+
+    /**
+     * Resolve new or existing file path for a given input.
+     */
+    private function resolveFileUpload(Request $request, array $existingFiles, string $input, string $directory): ?string
+    {
+        if ($request->hasFile($input)) {
+            return $request->file($input)->store($directory, 'public');
+        }
+
+        $existingPath = $existingFiles[$input] ?? null;
+        return !empty($existingPath) ? $existingPath : null;
+    }
+    
     
 }

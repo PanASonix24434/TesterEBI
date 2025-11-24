@@ -75,33 +75,33 @@ class VerificationProfileController extends Controller
 
         return view('app.profile.verifyProfiles', compact('profiles'));*/
 
-        $filterName = !empty($request->txtName ) ? $request->txtName : '';
-            $filterICNo = !empty($request->txtICNo) ? $request->txtICNo: '';
+ 	$filterName = !empty($request->txtName ) ? $request->txtName : '';
+        $filterICNo = !empty($request->txtICNo) ? $request->txtICNo: '';
 
-        $profiles = ProfileUsers::whereNull('profile_users.verify_status')
-        ->join('user_role as ur', 'ur.user_id', '=', 'profile_users.user_id')
-        ->join('roles as r', 'ur.role_id', '=', 'r.id')
-        ->whereIn('r.name', [
-                'PEMOHON LESEN VESEL (NELAYAN DARAT)',
-                'PEMOHON LESEN VESEL (NELAYAN LAUT)',
-                'PENGUSAHA SKL',
-                'PENTADBIR HARTA'
-            ])
-        ->select('profile_users.*', 'r.name as role_name');  
+	$profiles = ProfileUsers::whereNull('profile_users.verify_status')
+	->join('user_role as ur', 'ur.user_id', '=', 'profile_users.user_id')
+	->join('roles as r', 'ur.role_id', '=', 'r.id')
+	->whereIn('r.name', [
+            'PEMOHON LESEN VESEL (NELAYAN DARAT)',
+            'PEMOHON LESEN VESEL (NELAYAN LAUT)',
+            'PENGUSAHA SKL',
+            'PENTADBIR HARTA'
+        ])
+	->select('profile_users.*', 'r.name as role_name');  
 
-        if (!empty($filterName)) {
-                $profiles->where('profile_users.name', 'like', '%'.$filterName.'%');
-            }   
+	if (!empty($filterName)) {
+            $profiles->where('profile_users.name', 'like', '%'.$filterName.'%');
+        }   
 
-        if (!empty($filterICNo)) {
-                $profiles->where('profile_users.icno', 'like', '%'.$filterICNo.'%');
-            }
+	if (!empty($filterICNo)) {
+            $profiles->where('profile_users.icno', 'like', '%'.$filterICNo.'%');
+        }
 
-        return view('app.profile.verifyProfiles', [		
-                'profiles' => $profiles->orderby('profile_users.name','asc')->paginate(10),
-            'filterName' => !empty($filterName) ? $filterName : '',
-                'filterICNo' => !empty($filterICNo) ? $filterICNo : '',
-        ]);
+	return view('app.profile.verifyProfiles', [		
+            'profiles' => $profiles->orderby('profile_users.name','asc')->paginate(10),
+	    'filterName' => !empty($filterName) ? $filterName : '',
+            'filterICNo' => !empty($filterICNo) ? $filterICNo : '',
+	]);
     }
 
     

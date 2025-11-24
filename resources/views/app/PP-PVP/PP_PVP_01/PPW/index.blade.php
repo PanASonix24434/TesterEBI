@@ -3,29 +3,6 @@
 @push('styles')
     <style type="text/css">
     </style>
-
-    <style>
-        /* Colored age dot beside the Bil number */
-        .age-dot {
-            display: inline-block;
-            width: 10px;
-            height: 10px;
-            margin-left: .4rem;
-            border-radius: 50%;
-            vertical-align: middle;
-        }
-
-        /* 10+ days */
-        /* Optional: tighten the legend spacing */
-        .legend-dot {
-            display: inline-block;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            margin-right: .4rem;
-            vertical-align: middle;
-        }
-    </style>
 @endpush
 
 @section('content')
@@ -60,9 +37,9 @@
                                     <div class="table-responsive">
                                         <div class="d-flex align-items-center small mb-2 gap-3">
                                             <span class="fw-semibold">Petunjuk:</span>
-                                            <span><i class="fa fa-circle" style="color: grey;"></i></span>0–4 hari</span>
-                                            <span><i class="fa fa-circle" style="color: yellow;"></i></span>≥ 5 hari</span>
-                                            <span><i class="fa fa-circle" style="color: red;"></i></span>≥ 10 hari</span>
+                                            <span><i class="fa fa-circle" style="color: grey;"></i> 0-7 hari</span>
+                                            <span><i class="fa fa-circle" style="color: yellow;"></i> 8-14 hari</span>
+                                            <span><i class="fa fa-circle" style="color: red;"></i> &gt;14 hari</span>
                                         </div>
                                         <table class="table-borderless table-hover table">
                                             <thead class="thead-light">
@@ -71,45 +48,68 @@
                                                     <th>No. Rujukan</th>
                                                     <th>No. Vesel</th>
                                                     <th>Zon</th>
-                                                    <th>Nama Permohonan</th>
+                                                    {{-- <th>Nama Permohonan</th> --}}
                                                     <th>Tarikh Permohonan</th>
                                                     <th>Status</th>
                                                     <th>Tindakan</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                <tr>
-                                                    <td>1 <i class="fa fa-circle" style="color: yellow;"></i></td>
-                                                    <td>ZXCV1234</td>
-                                                    <td>V001</td>
-                                                    <td>C</td>
-                                                    <td>GANTI ENJIN VESEL ZON A</td>
-                                                    <td>21/08/2025</td>
-                                                    <td><span class="btn btn-success col-md" style="pointer-events: none; cursor: default;">
-                                                            Semakan Dokumen
-                                                        </span></td>
+                                                @forelse ($applications as $i => $app)
+                                                    @php
+                                                        $days = optional($app->updated_at)->diffInDays() ?? 0;
+                                                        $dot = $days > 14 ? 'red' : ($days >= 8 ? 'yellow' : 'grey');
 
-                                                    <td><button class="btn btn-success"
-                                                            onclick="window.location.href='{{ route('PP-PVP-01.ppw.show') }}'"> <i
-                                                                class="fa fa-search"> </button></td>
-                                                </tr>
+                                                        $bil = method_exists($applications, 'firstItem')
+                                                            ? $applications->firstItem() + $i
+                                                            : $loop->iteration;
+                                                    @endphp
 
-                                                <tr>
-                                                    <td>2 <i class="fa fa-circle" style="color: red;"></i></td>
-                                                    <td>ABCD1234</td>
-                                                    <td>V002</td>
-                                                    <td>C</td>
-                                                    <td>GANTI ENJIN VESEL ZON A</td>
-                                                    <td>21/08/2025</td>
-                                                    <td><span class="btn btn-danger col-md" style="pointer-events: none; cursor: default;">
-                                                            Tidak Lengkap - Semakan Dokumen
-                                                        </span></td>
+                                                    <tr>
+                                                        <td>{{ $bil }} <i class="fa fa-circle" style="color: {{ $dot }};"></i></td>
+                                                        <td>{{ $app->reference_no ?? '-' }}</td>
+                                                        <td>{{ $app->vessel->registration_no ?? ($app->vessel->vessel_no ?? '-') }}</td>
+                                                        <td>{{ $app->vessel->zone ?? '-' }}</td>
+                                                        {{-- <td class="text-uppercase">
+                                                            {{ $app->type->name_ms ?? ($applicationType->name_ms ?? '-') }}
+                                                        </td> --}}
+                                                        <td>{{ optional($app->created_at)->format('d/m/Y') }}</td>
 
-                                                    <td><button class="btn btn-danger"
-                                                            onclick="window.location.href='{{ route('PP-PVP-01.ppw.show') }}'"> <i
-                                                                class="fa fa-edit"> </button></td>
-                                                </tr>
+                                                        <td>
+                                                            <span
+                                                                class="btn col-md @if (($app->status_application->code ?? null) && in_array($app->status_application->code, $positiveFeedback, true)) bg-success
+                                                                @elseif(($app->status_application->code ?? null) && in_array($app->status_application->code, $negativeFeedback, true)) btn-warning
+                                                                @else bg-secondary @endif"
+                                                                style="pointer-events:none;cursor:default;">
+                                                                {{ $app->status_application->name_ms ?? 'TIDAK DIKETAHUI'}}
+                                                            </span>
+                                                        </td>
 
+                                                        <td>
+
+                                                            @if ($app->status_group === 'negative')
+                                                                <button class="btn col-md {{ $app->status_btn_class }}"
+                                                                    onclick="window.location.href='{{ route('PP-PVP-01.fan.show', ['application_id' => $app->id]) }}'">
+                                                                    @if ($app->status_icon)
+                                                                        <i class="{{ $app->status_icon }}"></i>
+                                                                    @endif
+                                                                </button>
+                                                            @elseif ($app->status_group === 'positive')
+                                                                <button class="btn col-md {{ $app->status_btn_class }}"
+                                                                    onclick="window.location.href='{{ route('PP-PVP-01.ppw.show', ['application_id' => $app->id]) }}'">
+                                                                    @if ($app->status_icon)
+                                                                        <i class="{{ $app->status_icon }}"></i>
+                                                                    @endif
+                                                                </button>
+                                                            @endif
+                                                        </td>
+
+                                                    </tr>
+                                                @empty
+                                                    <tr>
+                                                        <td colspan="8" class="text-muted text-center">Tiada rekod.</td>
+                                                    </tr>
+                                                @endforelse
                                             </tbody>
 
                                         </table>

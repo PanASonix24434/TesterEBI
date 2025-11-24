@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\PP_PVP\PP_PVP_01;
 
 use App\Http\Controllers\Controller;
@@ -19,7 +20,7 @@ class PemohonController extends Controller
 
     protected $negativeFeedback = ['22', '12'];
 
-    protected $positiveFeedback = ['1', '2', '5', '4', '6', '10', '11', '13', '16', '23', '25', '26', '27','14'];
+    protected $positiveFeedback = ['1', '2', '5', '4', '6', '10', '11', '13', '16', '23', '25', '26', '27', '14'];
 
     protected $appealFeedback = ['9'];
 
@@ -60,6 +61,8 @@ class PemohonController extends Controller
 
         $applications->each->withStatusSets($sets);
 
+        $vessel = Vessel::where('user_id', auth()->id())->where('zone', 'SAMPAN')->latest()->first();
+
         return view('app.PP-PVP.PP_PVP_01.Pemohon.index', compact(
             'applications',
             'positiveFeedback',
@@ -67,7 +70,8 @@ class PemohonController extends Controller
             'negativeFeedback',
             'applicationType',
             'moduleName',
-            'roleName'
+            'roleName',
+            'vessel'
         ));
     }
 
@@ -148,120 +152,122 @@ class PemohonController extends Controller
             switch ($tab) {
                 case 'PERMOHONAN': {
 
-                    // Validate
-                    $request->validate([
-                        'perakuan' => 'required|string|max:100',
-                        'pemeriksaan' => 'nullable|file|mimes:pdf,jpg,jpeg,png,doc,docx|max:10240',
-                    ]);
+                        // Validate
+                        $request->validate([
+                            'perakuan' => 'required|string|max:100',
+                            'pemeriksaan' => 'nullable|file|mimes:pdf,jpg,jpeg,png,doc,docx|max:10240',
+                        ]);
 
-                    // Resolve references
-                    $vessel = Vessel::where('user_id', $user->id)->latest('created_at')->firstOrFail();
-                    $applicationTypeId = CodeMaster::where('code', $this->applicationType)->value('id');
-                    $applicationStatusId = CodeMaster::getApplicationStatusFlowByCode('1', 'single');
+                        // Resolve references
+                        $vessel = Vessel::where('user_id', $user->id)->where('zone', 'SAMMPAN')->latest('created_at')->firstOrFail();
 
-                    if (!$applicationTypeId || !$applicationStatusId->id) {
-                        throw new \RuntimeException('Ralat Berlaku');
+                        $applicationTypeId = CodeMaster::where('code', $this->applicationType)->value('id');
+                        $applicationStatusId = CodeMaster::getApplicationStatusFlowByCode('1', 'single');
+
+                        if (!$applicationTypeId || !$applicationStatusId->id) {
+                            throw new \RuntimeException('Ralat Berlaku');
+                        }
+
+                        $application = Application::create([
+                            'user_id' => $user->id,
+                            'vessel_id' => $vessel->id,
+                            'application_type_id' => $applicationTypeId,
+                            'application_status_id' => $applicationStatusId->id, // if this is a model; else just $applicationStatusId
+                            'entity_id' =>  $vessel->entity_id ?? null,
+                            'status' => 'pending',
+                            'updated_by' => $user->id,
+                        ]);
+
+                        $applicationId = $application->id;
+
+                        // Single optional document
+                        $storedPath = null;
+                        $originalName = null;
+
+                        if ($request->hasFile('pemeriksaan')) {
+                            $file = $request->file('pemeriksaan');
+                            $originalName = $file->getClientOriginalName();
+
+                            $base = Str::slug(pathinfo($originalName, PATHINFO_FILENAME)) ?: 'document';
+                            $ext = strtolower($file->getClientOriginalExtension() ?: 'bin');
+                            $filename = sprintf('%s_%s_%s.%s', $base, now()->format('Ymd_His'), Str::random(6), $ext);
+
+                            $storedPath = $file->storeAs('application/documents', $filename, 'public');
+                        }
+
+                        ApplicationDocument::updateOrCreate(
+                            ['application_id' => $applicationId],
+                            ['name' => $originalName, 'path' => $storedPath]
+                        );
+
+                        PP_PVP_Application::updateOrCreate(
+                            ['application_id' => $applicationId],
+                            [
+                                'health_declaration' => $request->input('perakuan'),
+                                'created_by' => $user->id,
+                            ]
+                        );
+
+                        break;
                     }
-
-                    $application = Application::create([
-                        'user_id' => $user->id,
-                        'vessel_id' => $vessel->id,
-                        'application_type_id' => $applicationTypeId,
-                        'application_status_id' => $applicationStatusId->id, // if this is a model; else just $applicationStatusId
-                        'status' => 'pending',
-                        'updated_by' => $user->id,
-                    ]);
-
-                    $applicationId = $application->id;
-
-                    // Single optional document
-                    $storedPath = null;
-                    $originalName = null;
-
-                    if ($request->hasFile('pemeriksaan')) {
-                        $file = $request->file('pemeriksaan');
-                        $originalName = $file->getClientOriginalName();
-
-                        $base = Str::slug(pathinfo($originalName, PATHINFO_FILENAME)) ?: 'document';
-                        $ext = strtolower($file->getClientOriginalExtension() ?: 'bin');
-                        $filename = sprintf('%s_%s_%s.%s', $base, now()->format('Ymd_His'), Str::random(6), $ext);
-
-                        $storedPath = $file->storeAs('application/documents', $filename, 'public');
-                    }
-
-                    ApplicationDocument::updateOrCreate(
-                        ['application_id' => $applicationId],
-                        ['name' => $originalName, 'path' => $storedPath]
-                    );
-
-                    PP_PVP_Application::updateOrCreate(
-                        ['application_id' => $applicationId],
-                        [
-                            'health_declaration' => $request->input('perakuan'),
-                            'created_by' => $user->id,
-                        ]
-                    );
-
-                    break;
-                }
 
                 case 'RAYUAN': {
 
-                    $data = $request->validate([
-                        'application_id' => ['required'],
-                        'remarks' => ['required', 'string', 'max:5000'],
-                        'file_descriptions' => ['array'],
-                        'file_descriptions.*' => ['nullable', 'string', 'max:255'],
-                        'attachments' => ['array'],
-                        'attachments.*' => ['file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
-                    ]);
-
-                    $application = Application::findOrFail($data['application_id']);
-
-                    $vessel = Vessel::where('id', $application->vessel_id)->latest()->first();
-
-                    $sarawakId = CodeMaster::where('type', 'state')->where('code', '13')->first('id');
-
-                    $applicationId = $application->id;
-                    $remarks = $data['remarks'];
-
-                    // Files (each -> its own row)
-                    $descs = $data['file_descriptions'] ?? [];
-                    $files = $request->file('attachments', []);
-
-                    foreach ($files as $idx => $file) {
-                        if (!$file)
-                            continue;
-
-                        $originalName = $file->getClientOriginalName();
-                        $base = Str::slug(pathinfo($originalName, PATHINFO_FILENAME)) ?: 'document';
-                        $ext = strtolower($file->getClientOriginalExtension() ?: 'bin');
-                        $filename = sprintf('%s_%s_%s.%s', $base, now()->format('Ymd_His'), Str::random(6), $ext);
-                        $path = $file->storeAs('application/documents', $filename, 'public');
-
-                        ApplicationDocument::create([
-                            'application_id' => $applicationId,
-                            'name' => $originalName,
-                            'path' => $path,
-                            // add 'description' => $descs[$idx] ?? null, if your table has this column
+                        $data = $request->validate([
+                            'application_id' => ['required'],
+                            'remarks' => ['required', 'string', 'max:5000'],
+                            'file_descriptions' => ['array'],
+                            'file_descriptions.*' => ['nullable', 'string', 'max:255'],
+                            'attachments' => ['array'],
+                            'attachments.*' => ['file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
                         ]);
+
+                        $application = Application::findOrFail($data['application_id']);
+
+                        $vessel = Vessel::where('id', $application->vessel_id)->latest()->first();
+
+                        $sarawakId = CodeMaster::where('type', 'state')->where('code', '13')->first('id');
+
+                        $applicationId = $application->id;
+                        $remarks = $data['remarks'];
+
+                        // Files (each -> its own row)
+                        $descs = $data['file_descriptions'] ?? [];
+                        $files = $request->file('attachments', []);
+
+                        foreach ($files as $idx => $file) {
+                            if (!$file)
+                                continue;
+
+                            $originalName = $file->getClientOriginalName();
+                            $base = Str::slug(pathinfo($originalName, PATHINFO_FILENAME)) ?: 'document';
+                            $ext = strtolower($file->getClientOriginalExtension() ?: 'bin');
+                            $filename = sprintf('%s_%s_%s.%s', $base, now()->format('Ymd_His'), Str::random(6), $ext);
+                            $path = $file->storeAs('application/documents', $filename, 'public');
+
+                            ApplicationDocument::create([
+                                'application_id' => $applicationId,
+                                'name' => $originalName,
+                                'path' => $path,
+                                // add 'description' => $descs[$idx] ?? null, if your table has this column
+                            ]);
+                        }
+
+                        $statusCode = $vessel->id != $sarawakId ? '25' : '23';
+
+                        $applicationStatusId = CodeMaster::getApplicationStatusFlowByCode($statusCode, 'single');
+
+                        $application->update([
+                            'application_status_id' => $applicationStatusId->id,
+                            'updated_by' => $user->id,
+                        ]);
+
+                        break;
                     }
 
-                    $statusCode = $vessel->id != $sarawakId ? '25' : '23';
-
-                    $applicationStatusId = CodeMaster::getApplicationStatusFlowByCode($statusCode, 'single');
-
-                    $application->update([
-                        'application_status_id' => $applicationStatusId->id,
-                        'updated_by' => $user->id,
-                    ]);
-
-                    break;
-                }
-
                 default: {
-                    abort(422, 'Tab tidak sah.');
-                }
+                        abort(422, 'Tab tidak sah.');
+                    }
             }
 
             // Final log (safe if PERMOHONAN/RAYUAN ran)
@@ -280,5 +286,4 @@ class PemohonController extends Controller
             return back()->withInput()->with('error', 'Permohonan gagal disimpan. Sila cuba lagi.' . $e->getMessage());
         }
     }
-
 }

@@ -61,17 +61,35 @@
                 <tr>
                     <td style="width: 25%;">Borang kehadiran<span class="text-danger">*</span></td>
                     <td>
-                        <input type="file" name="borang_kehadiran" class="form-control" accept="image/*">
-                        @if(!empty($lpiData) && !empty($lpiData->inspection_form_path))
-                            <a href="#" class="ms-2 image-modal-link" data-image-url="{{ asset('storage/' . $lpiData->inspection_form_path) }}">Lihat Gambar</a>
+                        <input type="hidden" name="existing_files[borang_kehadiran]" value="{{ $lpiData->inspection_form_path ?? '' }}">
+                        @php
+                            $hasAttendanceDoc = !empty(optional($lpiData)->inspection_form_path);
+                        @endphp
+                        <input type="file"
+                               name="borang_kehadiran"
+                               class="form-control"
+                               accept="image/*,application/pdf"
+                               {{ $hasAttendanceDoc ? '' : 'required' }}
+                               data-existing="{{ $hasAttendanceDoc ? 'true' : 'false' }}">
+                        @if($hasAttendanceDoc)
+                            <a href="{{ asset('storage/' . $lpiData->inspection_form_path) }}" class="ms-2" target="_blank" rel="noopener">Lihat Fail</a>
                         @endif
                     </td>
                 </tr>
                 <tr>
                     <td style="width: 25%;">Gambar Vesel Semasa Pemeriksaan</td>
                     <td>
-                        <input type="file" name="gambar_vesel_semak" class="form-control" accept="image/*">
-                        @if(!empty($lpiData) && !empty($lpiData->vessel_picture_during_path))
+                        <input type="hidden" name="existing_files[gambar_vesel_semak]" value="{{ $lpiData->vessel_picture_during_path ?? '' }}">
+                        @php
+                            $hasDuringImage = !empty(optional($lpiData)->vessel_picture_during_path);
+                        @endphp
+                        <input type="file"
+                               name="gambar_vesel_semak"
+                               class="form-control"
+                               accept="image/*"
+                               data-existing="{{ $hasDuringImage ? 'true' : 'false' }}"
+                               {{ $hasDuringImage ? '' : 'required' }}>
+                        @if($hasDuringImage)
                             <a href="#" class="ms-2 image-modal-link" data-image-url="{{ asset('storage/' . $lpiData->vessel_picture_during_path) }}">Lihat Gambar</a>
                         @endif
                     </td>
@@ -79,8 +97,17 @@
                 <tr>
                     <td style="width: 25%;">Gambar Pemeriksa dan Pemilik</td>
                     <td>
-                        <input type="file" name="gambar_pemeriksa_pemilik" class="form-control" accept="image/*">
-                        @if(!empty($lpiData) && !empty($lpiData->inspector_owner_picture_path))
+                        <input type="hidden" name="existing_files[gambar_pemeriksa_pemilik]" value="{{ $lpiData->inspector_owner_picture_path ?? '' }}">
+                        @php
+                            $hasInspectorImage = !empty(optional($lpiData)->inspector_owner_picture_path);
+                        @endphp
+                        <input type="file"
+                               name="gambar_pemeriksa_pemilik"
+                               class="form-control"
+                               accept="image/*"
+                               data-existing="{{ $hasInspectorImage ? 'true' : 'false' }}"
+                               {{ $hasInspectorImage ? '' : 'required' }}>
+                        @if($hasInspectorImage)
                             <a href="#" class="ms-2 image-modal-link" data-image-url="{{ asset('storage/' . $lpiData->inspector_owner_picture_path) }}">Lihat Gambar</a>
                         @endif
                     </td>

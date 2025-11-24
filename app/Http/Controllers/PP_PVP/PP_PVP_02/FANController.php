@@ -113,11 +113,11 @@ class FANController extends Controller
 
     public function show(Request $request)
     {
-        $applicationId = $request->query('application_id');
+       $applicationId = $request->query('application_id');
 
         $application = Application::findOrFail($applicationId);
 
-        $user = Auth::user();
+        $user = $application->user;
         $roleName = $user->roles()->pluck('name')->first();
 
         $applicationTypeCode = $this->applicationType;
@@ -129,11 +129,12 @@ class FANController extends Controller
 
         $vessel = Vessel::where('id', $application->vessel_id)->latest()->first();
 
-        $vessels = Vessel::where('user_id', $user->id)->get();
+        $vessels = Vessel::where('id', $application->vessel_id)->get();
 
         $documents = ApplicationDocument::where('application_id', $applicationId)->get();
 
         $timeline = $this->buildApplicationTimeline($applicationId);
+
 
         $statusCode = CodeMaster::query()
             ->whereKey($application->application_status_id)

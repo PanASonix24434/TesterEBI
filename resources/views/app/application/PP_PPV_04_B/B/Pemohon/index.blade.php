@@ -21,8 +21,7 @@
                             <h3 class="mb-0">Senarai Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C</h3>
                             <small>Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C(Terpakai Tempatan) - Pemohon</small>
                         </div>
-
-                        <button class="btn btn-primary col-md-1" onclick="window.location.href='{{ route('PP-PPV-04-B.Permohonan.create') }}'">MOHON
+                        <button class="btn btn-primary col-md-1" onclick="window.location.href='{{ route('PP-PPV-04-B.Permohonan.create', ['mode' => 'new']) }}'">MOHON
                         </button>
                     </div>
 

@@ -2,10 +2,10 @@
 
 <!-- ========== TINDAKAN: PENGESAHAN ========== -->
 
-<h5 class="fw-bold mb-0">Tindakan: Semakan & Pengesahan Pemeriksaan</h5>
+<h5 class="fw-bold mb-0">Tindakan: Semakan & Pengesahan</h5>
 <small class="text-muted">
     Bahagian ini membolehkan anda merekod status semakan, membuat pengesahan, 
-    serta memberikan ulasan berkaitan dokumen/maklumat pemeriksaan.
+    serta memberikan ulasan berkaitan dokumen/maklumat permohonan.
 </small>
 <hr>
 

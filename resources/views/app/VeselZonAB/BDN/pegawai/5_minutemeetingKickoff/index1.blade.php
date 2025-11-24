@@ -52,7 +52,7 @@
                 <div class="col-md">
                     <div class="mb-5">
                         <h3 class="mb-0">Minit Mesyuarat Kick-off Pembinaan Vesel</h3>
-                        <small>Permohonan Pendaftaran Vesel Zon A/B (Bina Baru Dalam Negara) - FA(N)</small>
+                        <small>Permohonan Pendaftaran Vesel Zon A/B (Terpakai Tempatan) - FA(N)</small>
                     </div>
                 </div>
             </div>
@@ -83,7 +83,7 @@
                                 <td>{{ $review->ref_no ?? 'N/A' }}</td>
                                 <td>{{ $review->vessel->no_pendaftaran ?? 'N/A' }}</td>
                                 <td>{{ $review->vessel->zon ?? 'N/A' }}</td>
-                                <td>Permohonan Pendaftaran Vesel Zon A/B (Bina Baru dalam Negara)</td>
+                                <td>Permohonan Pendaftaran Vesel Zon A/B (Terpakai Tempatan)</td>
                                 <td>{{ $review->created_at->format('d-m-Y') }}</td>
                                 <td>
                                     @if($review->sequence_no == '105')

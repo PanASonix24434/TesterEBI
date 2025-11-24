@@ -245,7 +245,7 @@ class CodeMasterSeeder extends Seeder
     // CodeMaster::seed('ppv04a-BDN', '143', 'Laporan Tidak Lengkap', 'Laporan Tidak Lengkap', 143);
     // CodeMaster::seed('ppv04a-BDN', '140', 'Kad Telah Dicetak', 'Kad Telah Dicetak', 140);
 
-// //muhaimin
+    // //muhaimin
 //   // // PPV 08A application type and default status codes (for BDN)
 //      // // Application Type
 //       // // PPV 08A application type and status codes (BDN)
@@ -388,7 +388,97 @@ class CodeMasterSeeder extends Seeder
     // CodeMaster::seed('ppv04b-TT', '299', 'Selesai', 'Proses PPV 04B (TT) selesai', 299);
 
 
-
+    // // muhaimin ppv04b
+    // // 1  /PP-PPV-04-B/Permohonan
+    // CodeMaster::seed('ppv08b-TT', '201', 'Permohonan Diterima', 'Pemohon Permohonan diterima', 201);
+    // // 2  /PP-PPV-04-B/SemakanDokumen
+    // CodeMaster::seed('ppv08b-TT', '202', 'FAD Semakan Dokumen', 'Semakan Dokumen oleh FAD', 202);
+    // // 3  /PP-PPV-04-B/SokonganUlasan
+    // CodeMaster::seed('ppv08b-TT', '203', 'KDP Semakan Dokumen', 'Semakan / Sokongan oleh KDP', 203);
+    // // 4  /PP-PPV-04-B/PindaTarikh
+    // CodeMaster::seed('ppv08b-TT', '204', 'Pinda / Sah Tarikh Pemeriksaan', 'FAD input & sah tarikh pemeriksaan', 204);
+    // // 5  /PP-PPV-04-B/SuratPemeriksaan
+    // CodeMaster::seed('ppv08b-TT', '205', 'KDP Panggil Pegawai', 'KDP keluarkan surat panggilan pemeriksaan', 205);
+    // // 6  /PP-PPV-04-B/LaporanPemeriksaan
+    // CodeMaster::seed('ppv08b-TT', '206', 'PKEJ Laporan Pemeriksaan', 'PKEJ sediakan laporan pemeriksaan', 206);
+    // // 7  /PP-PPV-04-B/SokonganUlasan-1
+    // CodeMaster::seed('ppv08b-TT', '207', 'KCSPT Semakan', 'Semakan oleh KCSPT', 207);
+    // // 8  /PP-PPV-04-B/SokonganUlasan-2
+    // CodeMaster::seed('ppv08b-TT', '208', 'PPN/JPLS Semakan', 'Semakan oleh PPN/JPLS', 208);
+    // // 9  /PP-PPV-04-B/CadangHOB
+    // CodeMaster::seed('ppv08b-TT', '209', 'KCSPT Input Pemeriksaan HOB', 'KCSPT cadang/susun HOB', 209);
+    // // 10 /PP-PPV-04-B/PindaHOB
+    // CodeMaster::seed('ppv08b-TT', '210', 'KCBIO Sah Tarikh HOB', 'KCBIO sahkan tarikh HOB', 210);
+    // // 11 /PP-PPV-04-B/LaporanHOB
+    // CodeMaster::seed('ppv08b-TT', '211', 'KCBIO HOB 1', 'HOB siri 1 oleh KCBIO', 211);
+    // // 12 /PP-PPV-04-B/SemakanUlasan
+    // CodeMaster::seed('ppv08b-TT', '212', 'KCSPT Semakan 2', 'Semakan susulan oleh KCSPT', 212);
+    // // 13 /PP-PPV-04-B/PindaHOB-2
+    // CodeMaster::seed('ppv08b-TT', '213', 'PKEJ Sah Tarikh HOB', 'PKEJ sahkan/susun tarikh HOB', 213);
+    // // 14 /PP-PPV-04-B/LaporanGA-2
+    // CodeMaster::seed('ppv08b-TT', '214', 'PKEJ Laporan Vessel', 'PKEJ sediakan laporan vesel (GA)', 214);
+    // // 15 /PP-PPV-04-B/PengesahanGA
+    // CodeMaster::seed('ppv08b-TT', '215', 'PKEJ Pengesahan GA', 'Pengesahan general arrangement (GA) oleh PKEJ', 215);
+    // // 16 /PP-PPV-04-B/SemakanUlasan-3
+    // CodeMaster::seed('ppv08b-TT', '216', 'PKEJ Semakan', 'Semakan keseluruhan oleh PKEJ', 216);
+    // // 17 /PP-PPV-04-B/LaporanHOB-2
+    // CodeMaster::seed('ppv08b-TT', '217', 'KCBIO HOB 2', 'HOB siri 2 oleh KCBIO', 217);
+    // // 18 /PP-PPV-04-B/SokonganUlasan-3
+    // CodeMaster::seed('ppv08b-TT', '218', 'PPN/JPLS Semakan (2)', 'Semakan susulan oleh PPN/JPLS', 218);
+    // // 19 /PP-PPV-04-B/SokonganUlasan-4
+    // CodeMaster::seed('ppv08b-TT', '219', 'PPL Semakan', 'Semakan oleh PPL', 219);
+    // // 20 /PP-PPV-04-B/SokonganUlasan-5
+    // CodeMaster::seed('ppv08b-TT', '220', 'KCPL Sokongan', 'Sokongan oleh KCPL', 220);
+    // // 21 /PP-PPV-04-B/Keputusan
+    // CodeMaster::seed('ppv08b-TT', '221', 'PKSPT Keputusan', 'Keputusan oleh PKSPT', 221);
+    // // 22 /PP-PPV-04-B/PindaLpi-2
+    // CodeMaster::seed('ppv08b-TT', '222', 'KDP Sah Laporan', 'KDP sahkan laporan (LPI-2)', 222);
+    // // 23 /PP-PPV-04-B/LaporanPemeriksaan-2
+    // CodeMaster::seed('ppv08b-TT', '223', 'FAD Laporan LPI', 'FAD hasilkan laporan LPI', 223);
+    // // 24 /PP-PPV-04-B/SemakanUlasan-2
+    // CodeMaster::seed('ppv08b-TT', '224', 'KDP Semakan (2)', 'Semakan susulan oleh KDP', 224);
+    // // 25 /PP-PPV-04-B/LesenGeranLama
+    // CodeMaster::seed('ppv08b-TT', '225', 'FAN Nombor Lesen & Geran Lama', 'Rekod nombor lesen & geran lama', 225);
+    // // 26 /PP-PPV-04-B/ResitBayaran
+    // CodeMaster::seed('ppv08b-TT', '226', 'FAD Resit Bayaran', 'Rekod resit bayaran oleh FAD', 226);
+    // // 27 /PP-PPV-04-B/PengesahanBayaran
+    // CodeMaster::seed('ppv08b-TT', '227', 'KDP Pengesahan Bayaran', 'KDP sahkan bayaran', 227);
+    // // 28 /PP-PPV-04-B/CetakLesenGeran
+    // CodeMaster::seed('ppv08b-TT', '228', 'KDP Cetak Lesen & Geran', 'KDP cetak lesen dan geran', 228);
+    // // /PP-PPV-04-B/Permohonan/create-applyDate
+    // CodeMaster::seed('ppv08b-TT', '229', 'Pemohon Mohon Tarikh Pemeriksaan', 'Pemohon mengisi tarikh pemeriksaan dicadangkan', 229);
+    // // /PP-PPV-04-B/Permohonan/create-agreeVesselNumber
+    // CodeMaster::seed('ppv08b-TT', '230', 'Pemohon Setuju Nombor Vesel', 'Pemohon bersetuju dengan nombor vesel', 230);
+    // // /PP-PPV-04-B/Permohonan/create-registerInspection
+    // CodeMaster::seed('ppv08b-TT', '231', 'Pemohon Daftar Pemeriksaan', 'Pemohon mendaftar pemeriksaan vesel', 231);
+    // // /PP-PPV-04-B/Permohonan/create-uploadNewGA
+    // CodeMaster::seed('ppv08b-TT', '232', 'Pemohon Muat Naik GA Baharu', 'Pemohon memuat naik pelan GA baharu', 232);
+    // //PP-PPV-04-B/Permohonan/create-changeDateHob2
+    // CodeMaster::seed('ppv08b-TT', '233', 'Pemohon Tukar Tarikh Hob 2', 'Pemohon menukar tarikh dan masa pemeriksaan hob 2', 233);
+    // //PP-PPV-04-B/Semakan/completeCheck2
+    // CodeMaster::seed('ppv08b-TT', '234', 'KCSPT Lengkap Semakan 2', 'KCSPT melengkapkan semakan susulan 2', 234);
+    // // /PP-PPV-04-B/Permohonan/create-registerInspectionLpi
+    // CodeMaster::seed('ppv08b-TT', '235', 'Pemohon Daftar Pemeriksaan LPI', 'Pemohon mendaftar pemeriksaan vesel LPI', 235);
+    // //PP-PPV-04-B/JanaSuratHOB
+    // CodeMaster::seed('ppv08b-TT', '236', 'KCSPT Jana Surat HOB 1', 'KCSPT jana surat HOB 1', 236);
+    // //PP-PPV-04-B/JanaSuratHOB-2
+    // CodeMaster::seed('ppv08b-TT', '237', 'KCSPT Jana Surat HOB 2', 'KCSPT jana surat HOB 2', 237);
+    // //PP-PPV-04-B/SahTarikhLPI-2
+    // CodeMaster::seed('ppv08b-TT', '238', 'FA Sah Tarikh LPI (2)', 'FA sahkan tarikh pemeriksaan LPI (2)', 238);
+    // CodeMaster::seed('ppv08b-TT', '239', 'Pemohon Lengkapkan Semula (1)', 'Pemohon perlu lengkapkan semula maklumat', 239);
+    // CodeMaster::seed('ppv08b-TT', '240', 'Pemohon Lengkapkan Semula (2)', 'Pemohon perlu lengkapkan semula maklumat (susulan)', 240);
+    // CodeMaster::seed('ppv08b-TT', '250', 'PPN/JPLS Semakan (Tidak Lengkap)', 'Semakan tidak lengkap oleh PPN/JPLS', 250);
+    // CodeMaster::seed('ppv08b-TT', '241', 'Semakan Tidak Lengkap (Peringkat 1)', 'Semakan tidak lengkap oleh PPN/JPLS (S1)', 241);
+    // CodeMaster::seed('ppv08b-TT', '251', 'PKEJ Pengesahan GA (Tidak Perlu GA Baru)', 'Pengesahan GA: tidak perlu GA baru', 251);
+    // CodeMaster::seed('ppv08b-TT', '242', 'PKEJ Semakan (Negatif)', 'Semakan keseluruhan tidak lengkap/negatif oleh PKEJ', 242);
+    // CodeMaster::seed('ppv08b-TT', '243', 'PPN/JPLS Semakan (2) - Negatif', 'Semakan susulan oleh PPN/JPLS (negatif)', 243);
+    // CodeMaster::seed('ppv08b-TT', '244', 'PPL Semakan (Negatif)', 'Semakan oleh PPL (negatif)', 244);
+    // CodeMaster::seed('ppv08b-TT', '245', 'KCPL Sokongan (Negatif)', 'Sokongan oleh KCPL (negatif)', 245);
+    // CodeMaster::seed('ppv08b-TT', '246', 'PKSPT Keputusan (Negatif)', 'Keputusan oleh PKSPT (negatif)', 246);
+    // CodeMaster::seed('ppv08b-TT', '247', 'KDP Semakan (2) - Negatif', 'Semakan susulan oleh KDP (negatif)', 247);
+    // CodeMaster::seed('ppv08b-TT', '248', 'KDP Pengesahan Bayaran (Negatif)', 'KDP sahkan bayaran (negatif)', 248);
+    // // --- Optional terminal status
+    // CodeMaster::seed('ppv08b-TT', '299', 'Selesai', 'Proses PPV 04B (TT) selesai', 299);
 
 
 
@@ -430,5 +520,76 @@ class CodeMasterSeeder extends Seeder
     // CodeMaster::seed('bank', 'ALSRMYKL', 'Alliance Islamic', 'Alliance Islamic Bank Berhad', 17);
 
     //    Faris   ===============================================================
+
+    // ===================  PK PINDAH PANGKALAN - IRFAN  =================
+    // CodeMaster::seed('application_type', 'PP-PK-01', 'PERMOHONAN PINDAH PANGKALAN TETAP', 'PERMOHONAN PINDAH PANGKALAN TETAP', 21);
+    // CodeMaster::seed('application_type', 'PP-PK-02', 'PERMOHONAN PANGKALAN SEMENTARA', 'PERMOHONAN PANGKALAN SEMENTARA', 22);
+    // CodeMaster::seed('application_type', 'PP-PK-03', 'PERMOHONAN PANGKALAN TAMBAHAN C3', 'PERMOHONAN PANGKALAN TAMBAHAN C3', 23);
+
+    // CodeMaster::seed('base_transfer_status', null, 'DISIMPAN', 'DISIMPAN', 1);
+    // CodeMaster::seed('base_transfer_status', null, 'DIHANTAR', 'DIHANTAR', 2);
+    // CodeMaster::seed('base_transfer_status', null, 'TIDAK LENGKAP', 'TIDAK LENGKAP', 3);
+
+    // CodeMaster::seed('base_transfer_status', null, 'SEMAKAN DAERAH', 'DIPROSES DAERAH', 4);
+    // CodeMaster::seed('base_transfer_status', null, 'TIDAK LENGKAP - SEMAKAN DAERAH', 'DIPROSES DAERAH', 5);
+    // CodeMaster::seed('base_transfer_status', null, 'PENETAPAN TARIKH', 'DIPROSES DAERAH', 6);
+    // CodeMaster::seed('base_transfer_status', null, 'SEMAKAN VESEL', 'DIPROSES DAERAH', 7);
+    // CodeMaster::seed('base_transfer_status', null, 'SOKONGAN DAERAH', 'DIPROSES DAERAH', 8);
+    // CodeMaster::seed('base_transfer_status', null, 'TIDAK LENGKAP - SOKONGAN DAERAH', 'DIPROSES DAERAH', 9);
+    // CodeMaster::seed('base_transfer_status', null, 'KEPUTUSAN DAERAH', 'DIPROSES DAERAH', 10);
+
+    // CodeMaster::seed('base_transfer_status', null, 'SOKONGAN WILAYAH', 'DIPROSES WILAYAH', 11);
+    // CodeMaster::seed('base_transfer_status', null, 'TIDAK LENGKAP - SOKONGAN WILAYAH', 'DIPROSES WILAYAH', 12);
+    // CodeMaster::seed('base_transfer_status', null, 'KEPUTUSAN WILAYAH (KEBENARAN)', 'DIPROSES WILAYAH', 13);
+    // CodeMaster::seed('base_transfer_status', null, 'KEPUTUSAN WILAYAH (KELULUSAN)', 'DIPROSES WILAYAH', 14);
+
+    // CodeMaster::seed('base_transfer_status', null, 'SEMAKAN NEGERI', 'DIPROSES NEGERI', 15);
+    // CodeMaster::seed('base_transfer_status', null, 'TIDAK LENGKAP - SEMAKAN NEGERI', 'DIPROSES NEGERI', 16);
+    // CodeMaster::seed('base_transfer_status', null, 'SOKONGAN NEGERI', 'DIPROSES NEGERI', 17);
+    // CodeMaster::seed('base_transfer_status', null, 'TIDAK LENGKAP - SOKONGAN NEGERI', 'DIPROSES NEGERI', 18);
+    // CodeMaster::seed('base_transfer_status', null, 'KEPUTUSAN NEGERI (KEBENARAN)', 'DIPROSES NEGERI', 19);
+    // CodeMaster::seed('base_transfer_status', null, 'KEPUTUSAN NEGERI (KELULUSAN)', 'DIPROSES NEGERI', 20);
+
+    // CodeMaster::seed('base_transfer_status', null, 'SEMAKAN HQ', 'DIPROSES IBU PEJABAT', 21);
+    // CodeMaster::seed('base_transfer_status', null, 'TIDAK LENGKAP - SEMAKAN HQ', 'DIPROSES IBU PEJABAT', 22);
+    // CodeMaster::seed('base_transfer_status', null, 'SEMAKAN HQ (KELULUSAN)', 'DIPROSES IBU PEJABAT', 23);
+    // CodeMaster::seed('base_transfer_status', null, 'TIDAK LENGKAP - SEMAKAN HQ (KELULUSAN)', 'DIPROSES IBU PEJABAT', 24);
+    // CodeMaster::seed('base_transfer_status', null, 'SOKONGAN HQ', 'DIPROSES IBU PEJABAT', 25);
+    // CodeMaster::seed('base_transfer_status', null, 'TIDAK LENGKAP - SOKONGAN HQ', 'DIPROSES IBU PEJABAT', 26);
+    // CodeMaster::seed('base_transfer_status', null, 'SOKONGAN HQ (KELULUSAN)', 'DIPROSES IBU PEJABAT', 27);
+    // CodeMaster::seed('base_transfer_status', null, 'TIDAK LENGKAP - SOKONGAN HQ (KELULUSAN)', 'DIPROSES IBU PEJABAT', 28);
+    // CodeMaster::seed('base_transfer_status', null, 'KEPUTUSAN HQ', 'DIPROSES IBU PEJABAT', 29);
+    // CodeMaster::seed('base_transfer_status', null, 'KEPUTUSAN HQ (KEBENARAN)', 'DIPROSES IBU PEJABAT', 30);
+    // CodeMaster::seed('base_transfer_status', null, 'KEPUTUSAN HQ (KELULUSAN)', 'DIPROSES IBU PEJABAT', 31);
+
+    // CodeMaster::seed('base_transfer_status', null, 'SEMAKAN DAERAH (BARU)', 'DIPROSES DAERAH', 32);
+    // CodeMaster::seed('base_transfer_status', null, 'TIDAK LENGKAP - SEMAKAN DAERAH (BARU)', 'DIPROSES DAERAH', 33);
+    // CodeMaster::seed('base_transfer_status', null, 'PENETAPAN TARIKH (BARU)', 'DIPROSES DAERAH', 34);
+    // CodeMaster::seed('base_transfer_status', null, 'SEMAKAN VESEL (BARU)', 'DIPROSES DAERAH', 35);
+    // CodeMaster::seed('base_transfer_status', null, 'SOKONGAN DAERAH (BARU)', 'DIPROSES DAERAH', 36);
+    // CodeMaster::seed('base_transfer_status', null, 'TIDAK LENGKAP - SOKONGAN DAERAH (BARU)', 'DIPROSES DAERAH', 37);
+
+    // CodeMaster::seed('base_transfer_status', null, 'SOKONGAN WILAYAH (BARU)', 'DIPROSES WILAYAH', 38);
+    // CodeMaster::seed('base_transfer_status', null, 'TIDAK LENGKAP - SOKONGAN WILAYAH (BARU)', 'DIPROSES WILAYAH', 39);
+
+    // CodeMaster::seed('base_transfer_status', null, 'SEMAKAN NEGERI (BARU)', 'DIPROSES NEGERI', 40);
+    // CodeMaster::seed('base_transfer_status', null, 'TIDAK LENGKAP - SEMAKAN NEGERI (BARU)', 'DIPROSES NEGERI', 41);
+    // CodeMaster::seed('base_transfer_status', null, 'SOKONGAN NEGERI (BARU)', 'DIPROSES NEGERI', 42);
+    // CodeMaster::seed('base_transfer_status', null, 'TIDAK LENGKAP - SOKONGAN NEGERI (BARU)', 'DIPROSES NEGERI', 43);
+    // CodeMaster::seed('base_transfer_status', null, 'KEPUTUSAN NEGERI (BARU)', 'DIPROSES NEGERI', 44);
+
+    // CodeMaster::seed('base_transfer_status', null, 'PENYERAHAN SSD', 'DIPROSES DAERAH', 45);
+    // CodeMaster::seed('base_transfer_status', null, 'TERIMAAN BAYARAN', 'DIPROSES DAERAH', 46);
+    // CodeMaster::seed('base_transfer_status', null, 'TIDAK LENGKAP - TERIMAAN BAYARAN', 'DIPROSES DAERAH', 47);
+    // CodeMaster::seed('base_transfer_status', null, 'PENGESAHAN BAYARAN', 'DIPROSES DAERAH', 48);
+    // CodeMaster::seed('base_transfer_status', null, 'CETAKAN LESEN', 'DIPROSES DAERAH', 49);
+
+    // CodeMaster::seed('base_transfer_status', null, 'LULUS', 'LULUS', 50);
+    // CodeMaster::seed('base_transfer_status', null, 'TIDAK LULUS', 'TIDAK LULUS', 51);
+
+    // CodeMaster::seed('base_transfer_status', null, 'CETAKAN SURAT HQ', 'DIPROSES IBU PEJABAT', 52);
+    // CodeMaster::seed('base_transfer_status', null, 'SOKONGAN PK', 'DIPROSES IBU PEJABAT', 53);
+    // CodeMaster::seed('base_transfer_status', null, 'KEPUTUSAN KP', 'DIPROSES IBU PEJABAT', 54);
+    // ===================  PK PINDAH PANGKALAN - IRFAN  =================
   }
 }

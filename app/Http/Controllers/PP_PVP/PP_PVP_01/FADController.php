@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\PP_PVP\PP_PVP_01;
 
 use App\Http\Controllers\Controller;
@@ -51,7 +52,7 @@ class FADController extends Controller
 
     protected string $applicationType = 'PP-PVP-01';
     protected array $negativeFeedback = ['12',];
-    protected array $positiveFeedback = ['1', '2', '5', '10','16'];
+    protected array $positiveFeedback = ['1', '2', '5', '10', '16'];
     protected array $appealFeedback = [];
 
     public function index()
@@ -86,7 +87,6 @@ class FADController extends Controller
             ->get();
 
         $sets = [
-            // 'appeal'   => $this->appealFeedback,
             'positive' => $positiveFeedback,
             'negative' => $negativeFeedback,
         ];
@@ -110,7 +110,7 @@ class FADController extends Controller
 
         $application = Application::findOrFail($applicationId);
 
-        $user = Auth::user();
+        $user = $application->user;
         $roleName = $user->roles()->pluck('name')->first();
 
         $applicationTypeCode = $this->applicationType;
@@ -122,7 +122,7 @@ class FADController extends Controller
 
         $vessel = Vessel::where('id', $application->vessel_id)->latest()->first();
 
-        $vessels = Vessel::where('user_id', $user->id)->get();
+        $vessels = Vessel::where('id', $application->vessel_id)->get();
 
         $documents = ApplicationDocument::where('application_id', $applicationId)->get();
 
@@ -207,7 +207,7 @@ class FADController extends Controller
         // };
 
         $fishingEquipmentsGroup = FishingEquipmentLpi::where('type', 'group')->pluck('name', 'id');
-
+ 
         return view('app.PP-PVP.PP_PVP_01.FAD.inspection', compact(
             'user',
             'roleName',
@@ -257,7 +257,7 @@ class FADController extends Controller
                     'remarks.required' => 'Ulasan diperlukan.',
                 ]);
 
-                $applicationStatusCode = $request->boolean('review_flag') ? '4' : '1';
+                $applicationStatusCode = $request->input('review_flag') ? '4' : '1';
 
                 $reviewStatusFinal = $request->reviewFlag === '1' ? ApplicationLog::ACT_LENGKAP : ApplicationLog::ACT_TIDAK_LENGKAP;
 
@@ -270,7 +270,6 @@ class FADController extends Controller
                         'created_by' => auth()->id(),
                     ]);
                 }
-
             } elseif ($tab === 'RESIT BAYARAN') {
 
                 $result = $this->processReceipts($request, $application);
@@ -323,11 +322,12 @@ class FADController extends Controller
             ],
             [
                 'vessel_picture_overall_path.required' => 'Sila muat naik gambar keseluruhan vesel.',
+                'grt_total.required' => 'Sila masukkan semula nilai UDV.',
             ]
         );
 
-        [$inspection, $lpi] = $this->ensureParents((int) $application->id, 'LPI');
-
+        [$inspection, $lpi] = $this->ensureParents($application->id, 'LPI');
+ 
         $folder = 'inspection/lpi';
         $overallMeta = $this->saveUpload($request, 'vessel_picture_overall_path', $folder);
         $leftMeta = $this->saveUpload($request, 'vessel_picture_left_path', $folder);
@@ -526,7 +526,7 @@ class FADController extends Controller
         }
 
         DB::transaction(function () use ($data, $lpi, $rows) {
-            // Header (1â€“1)
+            // Header (1–1)
             LpiEquipment::updateOrCreate(
                 ['lpi_inspection_id' => $lpi->id],
                 [
@@ -769,7 +769,7 @@ class FADController extends Controller
         $applicationId = $request->query('application_id');
         $application = Application::query()->findOrFail($applicationId);
 
-        [$inspection, $lpi] = $this->ensureParents((int) $application->id, 'LPI');
+        [$inspection, $lpi] = $this->ensureParents($application->id, 'LPI');
 
         $checks = [
             'vessel' => fn() => LpiVessel::where('lpi_inspection_id', $lpi->id)->exists(),
@@ -806,14 +806,6 @@ class FADController extends Controller
                     'updated_by' => auth()->id(),
                 ]);
 
-                $application->appointments()->create([
-                    'appointment_type' => 'LPI_Marine',
-                    'appointment_date' => $request->input('inspection_date'),
-                    'appointment_time' => $request->input('inspection_time'),
-                    'location' => $request->input('inspection_place'),
-                    'created_by' => auth()->id(),
-                ]);
-
                 $this->createApplicationLog(
                     application: $applicationId,
                     applicationStatusId: $applicationStatusId,
@@ -828,8 +820,9 @@ class FADController extends Controller
         }
     }
 
-    private function ensureParents(int $applicationId, string $type): array
+    private function ensureParents($applicationId, string $type): array
     {
+  
         $inspection = Inspection::firstOrCreate(
             ['application_id' => $applicationId, 'type' => $type],
             ['created_by' => auth()->id()]
@@ -955,5 +948,4 @@ class FADController extends Controller
 
         ];
     }
-
 }

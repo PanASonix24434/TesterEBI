@@ -8,15 +8,15 @@ use App\Models\Systems\Module as Module;
 
 class ModuleSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     *
-     * @return void
-     */
-    public function run()
-    {
+        /**
+         * Run the database seeds.
+         *
+         * @return void
+         */
+        public function run()
+        {
 
-        // // PP-PPV-03-A - VeselZonAB
+                // // PP-PPV-03-A - VeselZonAB
 //         Module::seed('Permohonan Vesel Zon A/B (Bina Baru Dalam Negara)', 'Zon A/B Vessel Application (Build In Country)', 'ppv-ab', '/ppv-ab', 'fas fa-edit', 91, true);
 //         Module::seedChild('Borang Permohonan', 'Vessel Application Form', 'form', '/ppv-ab/form', 1, 'Permohonan Vesel Zon A/B (Bina Baru Dalam Negara)');
 //         Module::seedChild('Semakan Dokumen & Ulasan', 'Document Review & Comment', 'form-review', '/ppv-ab/form-review', 2, 'Permohonan Vesel Zon A/B (Bina Baru Dalam Negara)');
@@ -46,7 +46,7 @@ class ModuleSeeder extends Seeder
 //         Module::seedChild('Pengesahan Bayaran', 'Payment Confirmation', 'payment-confirm', '/ppv-ab/payment-confirm', 26, 'Permohonan Vesel Zon A/B (Bina Baru Dalam Negara)');
 //         Module::seedChild('Cetakan Kad', 'Card Generation', 'generate-card', '/ppv-ab/generate-card', 27, 'Permohonan Vesel Zon A/B (Bina Baru Dalam Negara)');
 
-        //         // PP-PPV-05-A - VeselMppi
+                //         // PP-PPV-05-A - VeselMppi
 //         Module::seed('Permohonan Vesel MPPI (Bina Baru Dalam Negara)', 'MPPI Vessel Application (Build In Country)', 'ppv-mppi', '/ppv-mppi', 'fas fa-edit', 92, true);
 //         Module::seedChild('Borang Permohonan', 'Vessel Application Form', 'form', '/ppv-mppi/form', 1, 'Permohonan Vesel MPPI (Bina Baru Dalam Negara)');
 //         Module::seedChild('Semakan Dokumen & Ulasan', 'Document Review & Comment', 'form-review', '/ppv-mppi/form-review', 2, 'Permohonan Vesel MPPI (Bina Baru Dalam Negara)');
@@ -77,59 +77,59 @@ class ModuleSeeder extends Seeder
 //         Module::seedChild('Cetakan Kad', 'Card Generation', 'generate-card', '/ppv-mppi/generate-card', 27, 'Permohonan Vesel MPPI (Bina Baru Dalam Negara)');
 
 
-        // pp-ppv-04-A 
+                // pp-ppv-04-A 
 // //  Parent
 // Module::seed('Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara','Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara','permohonan-vesel',                 '/permohonan-vesel','fas fa-ship',100,true);
-        // // Child 1
+                // // Child 1
 // Module::seedChild(
 //     'Permohonan','Application Form','permohonan','/permohonan-vesel/permohonan',     1,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
-        // // Child 2 (fixed URL to match slug)
+                // // Child 2 (fixed URL to match slug)
 // Module::seedChild(
 //     'Semakan Dokumen Permohonan','Document Review & Comments','semakan-dokumen','/permohonan-vesel/semakan-dokumen',2,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
-        // // Child 3
+                // // Child 3
 // Module::seedChild('Pengesahan GA','GA Verification','pengesahan-ga','/permohonan-vesel/pengesahan-ga',3,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
-        // // child 5
+                // // child 5
 // Module::seedChild('Sah Pinda Tarikh Kickoff ','Confirm / Amend Date','tarikh-kickoff-pinda','/permohonan-vesel/tarikh-kickoff-pinda',5,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
-        // // child 7
+                // // child 7
 // Module::seedChild('Keputusan Minit Mesyuarat Kickoff','Meeting Minutes Decision','keputusan-minit-mesyuarat','/permohonan-vesel/keputusan-minit-mesyuarat',7,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
-        // // child 8
+                // // child 8
 // Module::seedChild('Semakan Minit Mesyuarat','Review & Feedback','semakan-ulasan','/permohonan-vesel/semakan-ulasan',8,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
-        // // child 9
+                // // child 9
 // Module::seedChild('Pengesahan Minit Mesyuarat','Verify Meeting Minutes','pengesahan-minit-mesyuarat','/permohonan-vesel/pengesahan-minit-mesyuarat',9,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
-        // // child 11
+                // // child 11
 // Module::seedChild('Sah Pinda Tarikh Pemeriksaan 50%','Confirm / Amend Date & Generate Letter','surat-jemputan-50','/permohonan-vesel/surat-jemputan-50',11,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
-        // // child 13
+                // // child 13
 // Module::seedChild('Laporan Kemajuan Pembinaan 50%','Construction Progress Report','kemajuan-50','/permohonan-vesel/kemajuan-50',13,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
-        // // child 15
+                // // child 15
 // Module::seedChild('Sah Pinda Tarikh Pemeriksaan 100%','Confirm / Amend Date & Generate Letter 100%','surat-jemputan-100','/permohonan-vesel/surat-jemputan-100',15,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
-        // // child 16
+                // // child 16
 // Module::seedChild('Laporan Kemajuan Pembinaan 100%','Construction Progress Report 100%','kemajuan-100','/permohonan-vesel/kemajuan-100',16,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
-        // // child 17
+                // // child 17
 // Module::seedChild('Laporan HOB','HOB Report','laporan-hob','/permohonan-vesel/laporan-hob',17,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
-        // // child 18
+                // // child 18
 // Module::seedChild('Semakan','Review & Feedback FA','semakan-ulasan-fa','/permohonan-vesel/semakan-ulasan-fa',18,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
-        // // child 19
+                // // child 19
 // Module::seedChild('Semakan dan Sokongan','Review & Feedback KCSPT','semakan-ulasan-kcspt','/permohonan-vesel/semakan-ulasan-kcspt',19,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
-        // // child 23
+                // // child 23
 // Module::seedChild('Keputusan','Review & Feedback PKSPT','semakan-ulasan-pkspt','/permohonan-vesel/semakan-ulasan-pkspt',23,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
-        // // child 25
+                // // child 25
 // Module::seedChild('Semakan Borang Aktiviti','Activity Review','semakan-aktiviti','/permohonan-vesel/semakan-aktiviti',25,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
-        // // child 27
+                // // child 27
 // Module::seedChild('Sah Pinda Tarikh Laporan LPI','Inspection Attendance Date','tarikh-hadir-pemeriksaan','/permohonan-vesel/tarikh-hadir-pemeriksaan',27,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
-        // // child 28
+                // // child 28
 // Module::seedChild('Laporan LPI','LPI Report','laporan-lpi','/permohonan-vesel/laporan-lpi',28,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
-        // // child 29
+                // // child 29
 // Module::seedChild('Semakan Laporan LPI','Final Review & Feedback KPP','semakan-ulasan-kpp','/permohonan-vesel/semakan-ulasan-kpp',29,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
-        // // child 31
+                // // child 31
 // Module::seedChild('Serah Lesen & Geran Lama','SSD License & Grant Number','no-ssd-geran','/permohonan-vesel/no-ssd-geran',31,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
-        // // child 32
+                // // child 32
 // Module::seedChild('Resit Pembayaran','Payment Receipt & Tinplate Installation','resit-pemasangan-tinplate','/permohonan-vesel/resit-pemasangan-tinplate',32,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
-        // // child 33
+                // // child 33
 // Module::seedChild('Semakan Resit Pembayaran','Review and Verification','semakan-pengesahan','/permohonan-vesel/semakan-pengesahan',33,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
-        // // child 34
+                // // child 34
 // Module::seedChild('Cetakan Lesen & Geran','Physical License & Grant','lesen-geran-fizikal','/permohonan-vesel/lesen-geran-fizikal',34,'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara');
 
-        // muhaimin ppv04b
+                // muhaimin ppv04b
 // // Parent
 // Module::seed(
 //     'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan',
@@ -140,71 +140,71 @@ class ModuleSeeder extends Seeder
 //     101,
 //     true
 // );
-        // // 1
+                // // 1
 // Module::seedChild('Permohonan', 'Application', 'Permohonan', '/PP-PPV-04-B/Permohonan', 1, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
-        // // 2
+                // // 2
 // Module::seedChild('Semakan Dokumen & Ulasan', 'FAD Document Review', 'SemakanDokumen', '/PP-PPV-04-B/SemakanDokumen', 2, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
-        // // 3
+                // // 3
 // Module::seedChild('Semakan Dokumen & Ulasan', 'KDP Review', 'SokonganUlasan', '/PP-PPV-04-B/SokonganUlasan', 3, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
-        // //pemohon bgi tarikh
-        // // 4
+                // //pemohon bgi tarikh
+                // // 4
 // Module::seedChild('Pengesahan Tarikh Pemeriksaan', 'FAD Inspection Input', 'PindaTarikh', '/PP-PPV-04-B/PindaTarikh', 4, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
-        // // 5
+                // // 5
 // Module::seedChild('Menjana Surat Tarikh Pemeriksaan', 'KDP Call Officer', 'SuratPemeriksaan', '/PP-PPV-04-B/SuratPemeriksaan', 5, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
-        // // 6
+                // // 6
 // Module::seedChild('Laporan Pemeriksaan 1', 'PKEJ Inspection Report', 'LaporanPemeriksaan', '/PP-PPV-04-B/LaporanPemeriksaan', 6, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
-        // // 7
+                // // 7
 // Module::seedChild('Semakan Laporan Pemeriksaan 1', 'KCSPT Review', 'SokonganUlasan-1', '/PP-PPV-04-B/SokonganUlasan-1', 7, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
-        // // 8
+                // // 8
 // Module::seedChild('Semakan Laporan Pemeriksaan 1', 'PPN/JPLS Review', 'SokonganUlasan-2', '/PP-PPV-04-B/SokonganUlasan-2', 8, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
-        // // 9
+                // // 9
 // Module::seedChild('Maklumat Tarikh Pemeriksaan Laporan HOB', 'KCSPT HOB Scheduling', 'CadangHOB', '/PP-PPV-04-B/CadangHOB', 9, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
-        // // 10
+                // // 10
 // Module::seedChild('Pengesahan Tarikh Pemeriksaan Laporan HOB', 'KCBIO Confirm Date', 'PindaHOB', '/PP-PPV-04-B/PindaHOB', 10, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
-        // // 11
+                // // 11
 // Module::seedChild('Menjana Surat Tarikh Pemeriksaan Laporan HOB', 'KCSPT Generate HOB 1 Letter', 'JanaSuratHOB', '/PP-PPV-04-B/JanaSuratHOB', 11, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
-        // // 12
+                // // 12
 // Module::seedChild('Laporan HOB 1', 'KCBIO HOB 1', 'LaporanHOB', '/PP-PPV-04-B/LaporanHOB', 12, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
-        // // 13
+                // // 13
 // Module::seedChild('Semakan & Ulasan', 'KCSPT Review 2', 'SemakanUlasan', '/PP-PPV-04-B/SemakanUlasan', 13, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
-        // //pemohon isi tarikh hob 2 
-        // // 14
+                // //pemohon isi tarikh hob 2 
+                // // 14
 // Module::seedChild('Pengesahan Tarikh Pemeriksaan Vesel', 'PKEJ Confirm HOB Date', 'PindaHOB-2', '/PP-PPV-04-B/PindaHOB-2', 14, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
-        // // 15
+                // // 15
 // Module::seedChild('Menjana Surat Tarikh Pemeriksaan Laporan HOB 2', 'KCSPT Generate HOB 2 Letter', 'JanaSuratHOB-2', '/PP-PPV-04-B/JanaSuratHOB-2', 15, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
-        // // 16
+                // // 16
 // Module::seedChild('Laporan Pemeriksaan Vesel', 'PKEJ Vessel Report', 'LaporanGA-2', '/PP-PPV-04-B/LaporanGA-2', 16, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
-        // // 17
+                // // 17
 // Module::seedChild('Pengesahan GA', 'PKEJ GA Verification', 'PengesahanGA', '/PP-PPV-04-B/PengesahanGA', 17, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
-        // // 18
+                // // 18
 // Module::seedChild('Semakan Laporan Pemeriksaan Vesel', 'PKEJ Review', 'SemakanUlasan-3', '/PP-PPV-04-B/SemakanUlasan-3', 18, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
-        // // 19
+                // // 19
 // Module::seedChild('Laporan HOB 2', 'KCBIO HOB 2', 'LaporanHOB-2', '/PP-PPV-04-B/LaporanHOB-2', 19, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
-        // // 20
+                // // 20
 // Module::seedChild('Semakan Peringkat Negeri', 'PPN/JPLS Review', 'SokonganUlasan-3', '/PP-PPV-04-B/SokonganUlasan-3', 20, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
-        // // 21
+                // // 21
 // Module::seedChild('Semakan Peringkat Ibu Pejabat', 'PPL Review', 'SokonganUlasan-4', '/PP-PPV-04-B/SokonganUlasan-4', 21, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
-        // // 22
+                // // 22
 // Module::seedChild('Semakan Peringkat Ibu Pejabat', 'KCPL Support', 'SokonganUlasan-5', '/PP-PPV-04-B/SokonganUlasan-5', 22, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
-        // // 23
+                // // 23
 // Module::seedChild('Keputusan', 'PKSPT Decision', 'Keputusan', '/PP-PPV-04-B/Keputusan', 23, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
-        // // 24
+                // // 24
 // Module::seedChild('Sah Pinda Tarikh Laporan LPI', 'KDP Confirm Report', 'PindaLpi-2', '/PP-PPV-04-B/PindaLpi-2', 24, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
-        // // 25
+                // // 25
 // Module::seedChild('Laporan LPI', 'FAD LPI Report', 'LaporanPemeriksaan-2', '/PP-PPV-04-B/LaporanPemeriksaan-2', 25, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
-        // // 26
+                // // 26
 // Module::seedChild('Semakan Laporan LPI', 'KDP Review', 'SemakanUlasan-2', '/PP-PPV-04-B/SemakanUlasan-2', 26, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
-        // // 27
+                // // 27
 // Module::seedChild('Serah Lesen & Geran Lama', 'FAN Old License & Grant', 'LesenGeranLama', '/PP-PPV-04-B/LesenGeranLama', 27, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
-        // // 28
+                // // 28
 // Module::seedChild('Resit Pembayaran', 'FAD Payment Receipt', 'ResitBayaran', '/PP-PPV-04-B/ResitBayaran', 28, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
-        // // 29
+                // // 29
 // Module::seedChild('Semakan Resit Pembayaran', 'KDP Payment Verification', 'PengesahanBayaran', '/PP-PPV-04-B/PengesahanBayaran', 29, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
-        // // 30
+                // // 30
 // Module::seedChild('Cetakan Lesen & Geran', 'KDP Print License & Grant', 'CetakLesenGeran', '/PP-PPV-04-B/CetakLesenGeran', 30, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
 
 
-// // pp-ppv-08-A 
+                // // pp-ppv-08-A 
 // //  Parent
 // Module::seed('Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - Bina Baru Dalam Negara','Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - Bina Baru Dalam Negara','special-vessel-application-new',                 '/special-vessel-application-new','fas fa-ship',102,true);
 // // Child 1
@@ -256,18 +256,91 @@ class ModuleSeeder extends Seeder
 // // child 34
 // Module::seedChild('Cetakan Lesen & Geran','Physical License & Grant','lesen-geran-fizikal','/special-vessel-application-new/lesen-geran-fizikal',34,'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - Bina Baru Dalam Negara');
 
-        // DB_Tools
-        //  Module::seed('Pangkalan Data Elesen 2.0','Utiliti pangkalan data: senarai jadual & eksport','db-elesen2','/DB','fa fa-database',9999,true);
-        //  Module::seedChild('DB Tools', 'Senarai jadual + muat turun (CSV/JSON/SQL & seluruh DB)','db-tools','/DB',1,'Pangkalan Data Elesen 2.0');
+                // muhaimin ppv08b
+// Parent
+                // Module::seed(
+                //         'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan',
+                //         'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan',
+                //         'special-vessel-application-used',
+                //         '/special-vessel-application-used',
+                //         'fas fa-fish',
+                //         101,
+                //         true
+                // );
+                // // 1
+                // Module::seedChild('Permohonan', 'Application', 'Permohonan', '/special-vessel-application-used/Permohonan', 1, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
+                // // 2
+                // Module::seedChild('Semakan Dokumen & Ulasan', 'FAD Document Review', 'SemakanDokumen', '/special-vessel-application-used/SemakanDokumen', 2, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
+                // // 3
+                // Module::seedChild('Semakan Dokumen & Ulasan', 'KDP Review', 'SokonganUlasan', '/special-vessel-application-used/SokonganUlasan', 3, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
+                // //pemohon bgi tarikh
+                // // 4
+                // Module::seedChild('Pengesahan Tarikh Pemeriksaan', 'FAD Inspection Input', 'PindaTarikh', '/special-vessel-application-used/PindaTarikh', 4, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
+                // // 5
+                // Module::seedChild('Menjana Surat Tarikh Pemeriksaan', 'KDP Call Officer', 'SuratPemeriksaan', '/special-vessel-application-used/SuratPemeriksaan', 5, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
+                // // 6
+                // Module::seedChild('Laporan Pemeriksaan 1', 'PKEJ Inspection Report', 'LaporanPemeriksaan', '/special-vessel-application-used/LaporanPemeriksaan', 6, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
+                // // 7
+                // Module::seedChild('Semakan Laporan Pemeriksaan 1', 'KCSPT Review', 'SokonganUlasan-1', '/special-vessel-application-used/SokonganUlasan-1', 7, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
+                // // 8
+                // Module::seedChild('Semakan Laporan Pemeriksaan 1', 'PPN/JPLS Review', 'SokonganUlasan-2', '/special-vessel-application-used/SokonganUlasan-2', 8, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
+                // // 9
+                // Module::seedChild('Maklumat Tarikh Pemeriksaan Laporan HOB', 'KCSPT HOB Scheduling', 'CadangHOB', '/special-vessel-application-used/CadangHOB', 9, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
+                // // 10
+                // Module::seedChild('Pengesahan Tarikh Pemeriksaan Laporan HOB', 'KCBIO Confirm Date', 'PindaHOB', '/special-vessel-application-used/PindaHOB', 10, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
+                // // 11
+                // Module::seedChild('Menjana Surat Tarikh Pemeriksaan Laporan HOB', 'KCSPT Generate HOB 1 Letter', 'JanaSuratHOB', '/special-vessel-application-used/JanaSuratHOB', 11, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
+                // // 12
+                // Module::seedChild('Laporan HOB 1', 'KCBIO HOB 1', 'LaporanHOB', '/special-vessel-application-used/LaporanHOB', 12, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
+                // // 13
+                // Module::seedChild('Semakan & Ulasan', 'KCSPT Review 2', 'SemakanUlasan', '/special-vessel-application-used/SemakanUlasan', 13, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
+                // //pemohon isi tarikh hob 2 
+                // // 14
+                // Module::seedChild('Pengesahan Tarikh Pemeriksaan Vesel', 'PKEJ Confirm HOB Date', 'PindaHOB-2', '/special-vessel-application-used/PindaHOB-2', 14, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
+                // // 15
+                // Module::seedChild('Menjana Surat Tarikh Pemeriksaan Laporan HOB 2', 'KCSPT Generate HOB 2 Letter', 'JanaSuratHOB-2', '/special-vessel-application-used/JanaSuratHOB-2', 15, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
+                // // 16
+                // Module::seedChild('Laporan Pemeriksaan Vesel', 'PKEJ Vessel Report', 'LaporanGA-2', '/special-vessel-application-used/LaporanGA-2', 16, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
+                // // 17
+                // Module::seedChild('Pengesahan GA', 'PKEJ GA Verification', 'PengesahanGA', '/special-vessel-application-used/PengesahanGA', 17, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
+                // // 18
+                // Module::seedChild('Semakan Laporan Pemeriksaan Vesel', 'PKEJ Review', 'SemakanUlasan-3', '/special-vessel-application-used/SemakanUlasan-3', 18, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
+                // // 19
+                // Module::seedChild('Laporan HOB 2', 'KCBIO HOB 2', 'LaporanHOB-2', '/special-vessel-application-used/LaporanHOB-2', 19, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
+                // // 20
+                // Module::seedChild('Semakan Peringkat Negeri', 'PPN/JPLS Review', 'SokonganUlasan-3', '/special-vessel-application-used/SokonganUlasan-3', 20, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
+                // // 21
+                // Module::seedChild('Semakan Peringkat Ibu Pejabat', 'PPL Review', 'SokonganUlasan-4', '/special-vessel-application-used/SokonganUlasan-4', 21, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
+                // // 22
+                // Module::seedChild('Semakan Peringkat Ibu Pejabat', 'KCPL Support', 'SokonganUlasan-5', '/special-vessel-application-used/SokonganUlasan-5', 22, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
+                // // 23
+                // Module::seedChild('Keputusan', 'PKSPT Decision', 'Keputusan', '/special-vessel-application-used/Keputusan', 23, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
+                // // 24
+                // Module::seedChild('Sah Pinda Tarikh Laporan LPI', 'KDP Confirm Report', 'PindaLpi-2', '/special-vessel-application-used/PindaLpi-2', 24, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
+                // // 25
+                // Module::seedChild('Laporan LPI', 'FAD LPI Report', 'LaporanPemeriksaan-2', '/special-vessel-application-used/LaporanPemeriksaan-2', 25, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
+                // // 26
+                // Module::seedChild('Semakan Laporan LPI', 'KDP Review', 'SemakanUlasan-2', '/special-vessel-application-used/SemakanUlasan-2', 26, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
+                // // 27
+                // Module::seedChild('Serah Lesen & Geran Lama', 'FAN Old License & Grant', 'LesenGeranLama', '/special-vessel-application-used/LesenGeranLama', 27, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
+                // // 28
+                // Module::seedChild('Resit Pembayaran', 'FAD Payment Receipt', 'ResitBayaran', '/special-vessel-application-used/ResitBayaran', 28, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
+                // // 29
+                // Module::seedChild('Semakan Resit Pembayaran', 'KDP Payment Verification', 'PengesahanBayaran', '/special-vessel-application-used/PengesahanBayaran', 29, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
+                // // 30
+                // Module::seedChild('Cetakan Lesen & Geran', 'KDP Print License & Grant', 'CetakLesenGeran', '/special-vessel-application-used/CetakLesenGeran', 30, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
 
-        // $this->call(PkModuleSeeder::class);
+                // DB_Tools
+                //  Module::seed('Pangkalan Data Elesen 2.0','Utiliti pangkalan data: senarai jadual & eksport','db-elesen2','/DB','fa fa-database',9999,true);
+                //  Module::seedChild('DB Tools', 'Senarai jadual + muat turun (CSV/JSON/SQL & seluruh DB)','db-tools','/DB',1,'Pangkalan Data Elesen 2.0');
 
-        // FARIS
+                // $this->call(PkModuleSeeder::class);
 
-//        require __DIR__ . '/ModuleSeederByModule/PP-PVP.php';
-        // require __DIR__ . '/ModuleSeederByModule/PP-PPV.php';
+                // FARIS
+                // require __DIR__ . '/ModuleSeederByModule/PP-PVP.php';
+                // require __DIR__ . '/ModuleSeederByModule/PP-PPV.php';
 
-        // require __DIR__ . '/ModuleSeederByModule/PP_GE_01.php';
+                // require __DIR__ . '/ModuleSeederByModule/PP_GE_01.php';
 
     //Adly
         Module::seed('Maklumat Sokongan', 'Support Information', 'support-information', '/support-information', 'fas fa-edit', 78, true);

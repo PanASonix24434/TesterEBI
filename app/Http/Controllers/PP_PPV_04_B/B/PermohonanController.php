@@ -192,20 +192,12 @@ class PermohonanController extends Controller
 
         $applicationId = (string) $request->query('application', '');
 
-        $negativeApplicationQuery = Ppv04b::with('applicationStatus')
-            ->where('user_id', $user->id)
-            ->where('application_type_cm_id', $applicationTypeId);
-
+        $negativeApplication = null;
         if ($applicationId !== '') {
-            $negativeApplication = (clone $negativeApplicationQuery)
+            $negativeApplication = Ppv04b::with('applicationStatus')
+                ->where('user_id', $user->id)
+                ->where('application_type_cm_id', $applicationTypeId)
                 ->whereKey($applicationId)
-                ->first();
-        } else {
-            $negativeApplication = (clone $negativeApplicationQuery)
-                ->whereHas('applicationStatus', function ($query) use ($negativeStatusCodes) {
-                    $query->whereIn('code', $negativeStatusCodes);
-                })
-                ->latest('updated_at')
                 ->first();
         }
 
@@ -227,6 +219,17 @@ class PermohonanController extends Controller
 
         $shouldShowSemakanRemarks = filled($semakanRemarks);
         $shouldShowSupportRemarks = filled($supportRemarks);
+
+        // 🔹 NEW: vessels for dropdown
+        if ($negativeApplication && $negativeApplication->vessel) {
+            // only show the vessel from the negative application
+            $vessels = collect([$negativeApplication->vessel]);
+        } else {
+            // or show all active vessels for this user / all users
+            $vessels = Vessel::where('is_active', true)
+                ->where('user_id', $user->id) // remove this if you want all vessels
+                ->get();
+        }
 
         return view('app.application.PP_PPV_04_B.B.Pemohon.create', compact(
             'user',

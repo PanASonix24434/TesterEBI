@@ -78,6 +78,7 @@ use Illuminate\Support\Facades\Storage;
         position: relative;
     }
     
+    
     .file-view-link {
         margin-left: 10px;
         font-size: 0.9em;
@@ -255,6 +256,13 @@ function validateLPIForm() {
         'ukuran_f': 'Ukuran F (m)',
         'gambar_keseluruhan': 'Gambar Keseluruhan',
         'gambar_sisi_kiri': 'Gambar Sisi Kiri',
+        'gambar_sisi_kanan': 'Gambar Sisi Kanan',
+        'gambar_hadapan': 'Gambar Hadapan',
+        'gambar_belakang': 'Gambar Belakang',
+        'gambar_kod_qr': 'Gambar Kod QR',
+        'borang_kehadiran': 'Borang Kehadiran',
+        'gambar_vesel_semak': 'Gambar Vesel Semasa Pemeriksaan',
+        'gambar_pemeriksa_pemilik': 'Gambar Pemeriksa & Pemilik',
         
         // Maklumat Enjin - Required fields
         'jenama': 'Jenama',
@@ -264,6 +272,9 @@ function validateLPIForm() {
         'penandaan_pev': 'Penandaan Enjin Vesel (PEV)',
         'gambar_enjin': 'Gambar Enjin',
         'gambar_no_enjin': 'Gambar No. Enjin',
+        'gambar_penanda_pev': 'Gambar Penanda PEV',
+        'gambar_turbo': 'Gambar Turbo',
+        'gambar_generator': 'Gambar Generator',
         
         // Peralatan Pelayaran - Required fields
         'status_lampu': 'Lampu Pelayaran - Status',
@@ -271,20 +282,28 @@ function validateLPIForm() {
         'status_ais': 'AIS - Status',
         'status_gps': 'GPS - Status',
         'status_cctv': 'CCTV/EMS - Status',
+        'gambar_mtu_ais': 'Gambar MTU/AIS',
+        'gambar_lampu': 'Gambar Lampu Pelayaran',
+        'gambar_cctv': 'Gambar CCTV/EMS',
         
         // Peralatan Keselamatan - Required fields
         'status_jaket': 'Jaket keselamatan - Status',
         'status_boya': 'Boya keselamatan - Status',
         'status_alat': 'Alat pemadam api - Status',
         'status_rakit': 'Rakit Keselamatan - Status',
-        'status_radio': 'Radio Wireless - Status'
+        'status_radio': 'Radio Wireless - Status',
+        'gambar_jaket_keselamatan': 'Gambar Jaket Keselamatan',
+        'gambar_alat_pemadam_api': 'Gambar Alat Pemadam Api'
     };
 
     Object.keys(fieldMappings).forEach(fieldName => {
         // Handle file inputs
-        if (fieldName.startsWith('gambar_')) {
+        if (fieldName.startsWith('gambar_') || fieldName === 'borang_kehadiran') {
             const fileInput = document.querySelector(`input[name="${fieldName}"]`);
-            if (!fileInput || !fileInput.files || fileInput.files.length === 0) {
+            const hiddenExistingInput = document.querySelector(`input[name="existing_files[${fieldName}]"]`);
+            const storedPath = hiddenExistingInput && hiddenExistingInput.value ? hiddenExistingInput.value.trim() : '';
+            const hasExistingFile = (fileInput && fileInput.dataset && fileInput.dataset.existing === 'true') || storedPath !== '';
+            if (!fileInput || (!hasExistingFile && (!fileInput.files || fileInput.files.length === 0))) {
                 errors.push(fieldMappings[fieldName]);
             }
         } 
@@ -476,7 +495,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 return;
                 
             case 'submit':
-                url = "{{ route('ppv-ab.lpi-form.save', $application->id) }}";
+                url = "{{ route('ppv-ab.lpi-form.submit', $application->id) }}";
                 successMessage = 'Borang LPI berjaya dihantar dan workflow berjaya diadvance!';
                 redirectUrl = "{{ route('ppv-ab.lpi-form.index') }}";
                 break;
@@ -997,7 +1016,7 @@ document.addEventListener('DOMContentLoaded', function() {
             `;
         });
     });
-    
+
 </script>
 @endsection
 

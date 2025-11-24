@@ -51,7 +51,7 @@
             <div class="row">
                 <div class="col-md">
                     <div class="mb-5">
-                        <h3 class="mb-0">Maklumat Resit Bayaran</h3>
+                        <h3 class="mb-0">Senarai Maklumat Resit Bayaran</h3>
                         <small>Permohonan Pendaftaran Vesel MPPI (Bina Baru Dalam Negara) - FA(D)</small>
                     </div>
                 </div>
@@ -85,7 +85,9 @@
                                 <td>{{ $review->vessel->zon ?? 'N/A' }}</td>
                                 <td>Permohonan Pendaftaran Vesel MPPI (Bina Baru dalam Negara)</td>
                                 <td>{{ $review->created_at->format('d-m-Y') }}</td>
-                                <td><span class="badge badge-secondary">-</span></td>
+                                <td>
+                                    <span class="btn col-md bg-warning" style="pointer-events: none; cursor: default;"> Isi Resit Bayaran</span>
+                                </td>
                                 <td>
                                     <a href="{{ route('ppv-mppi.payment-filling.create', $review->id) }}" class="col-md btn btn-primary">
                                         <i class="fas fa-search"></i>

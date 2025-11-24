@@ -94,11 +94,11 @@ class KDPController extends Controller
     public function show(Request $request)
     {
 
-        $applicationId = $request->query('application_id');
+       $applicationId = $request->query('application_id');
 
-        $application = Application::with('license')->findOrFail($applicationId);
+        $application = Application::findOrFail($applicationId);
 
-        $user = Auth::user();
+        $user = $application->user;
         $roleName = $user->roles()->pluck('name')->first();
 
         $applicationTypeCode = $this->applicationType;
@@ -110,7 +110,7 @@ class KDPController extends Controller
 
         $vessel = Vessel::where('id', $application->vessel_id)->latest()->first();
 
-        $vessels = Vessel::where('user_id', $user->id)->get();
+        $vessels = Vessel::where('id', $application->vessel_id)->get();
 
         $documents = ApplicationDocument::where('application_id', $applicationId)->get();
 
@@ -193,7 +193,7 @@ class KDPController extends Controller
 
         $license = ApplicationLicense::where('application_id', $application->id)->latest()->first();
 
-        $licenseNo = optional($application->license)->license_no ?? 'â€”';
+        $licenseNo = optional($application->license)->license_no ?? '—';
 
         return view('app.PP-PVP.PP_PVP_01.KDP.show', compact(
             'user',

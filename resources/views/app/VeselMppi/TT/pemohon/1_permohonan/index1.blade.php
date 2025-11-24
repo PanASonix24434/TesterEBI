@@ -116,9 +116,9 @@
                                         @case(110)
                                         <span class="btn col-md bg-success" style="pointer-events: none; cursor: default;">Diproses Peringkat Negeri</span>@break
                                         @case(111)
-                                        <span class="btn col-md bg-warning" style="pointer-events: none; cursor: default;">Sila Isi Tarikh Mesyuarat 100%</span>@break
+                                        <span class="btn col-md bg-warning" style="pointer-events: none; cursor: default;">Sila Isi Tarikh Pemeriksaan Fizikal Vesel</span>@break
                                         @case(112)
-                                        <span class="btn col-md bg-warning" style="pointer-events: none; cursor: default;">Tarikh Mesyuarat 100% sedang Disahkan</span>@break
+                                        <span class="btn col-md bg-warning" style="pointer-events: none; cursor: default;">Tarikh Pemeriksaan Fizikal Vesel Sedang Disahkan</span>@break
                                         @case(113)
                                         <span class="btn col-md bg-success" style="pointer-events: none; cursor: default;">Diproses Peringkat Negeri</span>@break
                                         @case(114)
@@ -190,7 +190,7 @@
                                     <a href="{{ route('ppv-mppi-tt.vessel-inspection-meeting.create', $app->id) }}" class="col-md btn btn-primary">
                                         <i class="fas fa-search"></i>
                                     </a>
-                                    @elseif(in_array($app->sequence_no, [124, 125, 126]))
+                                    @elseif(in_array($app->sequence_no, [123, 124, 125, 126]))
                                     <span class="badge bg-dark text-white px-3 py-2">
                                         {{ $app->pin_no ?? 'PIN belum dijana' }}
                                     </span>

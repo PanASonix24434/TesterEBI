@@ -252,8 +252,17 @@
                 <tr>
                     <td style="width: 23%;">Gambar Kod QR</td>
                     <td>
-                        <input type="file" name="gambar_kod_qr" class="form-control" accept="image/*">
-                        @if(!empty($lpiData) && !empty($lpiData->qr_picture_path))
+                        <input type="hidden" name="existing_files[gambar_kod_qr]" value="{{ $lpiData->qr_picture_path ?? '' }}">
+                        @php
+                            $hasQrImage = !empty(optional($lpiData)->qr_picture_path);
+                        @endphp
+                        <input type="file"
+                               name="gambar_kod_qr"
+                               class="form-control"
+                               accept="image/*"
+                               data-existing="{{ $hasQrImage ? 'true' : 'false' }}"
+                               {{ $hasQrImage ? '' : 'required' }}>
+                        @if($hasQrImage)
                             <a href="#" class="ms-2 image-modal-link" data-image-url="{{ asset('storage/' . $lpiData->qr_picture_path) }}">Lihat Gambar</a>
                         @endif
                     </td>
@@ -401,8 +410,17 @@
                 <tr>
                     <td style="width: 23%;">Gambar Keseluruhan<span class="text-danger">*</span></td>
                     <td>
-                        <input type="file" name="gambar_keseluruhan" class="form-control" accept="image/*" required>
-                        @if(!empty($lpiData) && !empty($lpiData->vessel_picture_overall_path))
+                        <input type="hidden" name="existing_files[gambar_keseluruhan]" value="{{ $lpiData->vessel_picture_overall_path ?? '' }}">
+                        @php
+                            $hasOverallImage = !empty(optional($lpiData)->vessel_picture_overall_path);
+                        @endphp
+                        <input type="file"
+                               name="gambar_keseluruhan"
+                               class="form-control"
+                               accept="image/*"
+                               {{ $hasOverallImage ? '' : 'required' }}
+                               data-existing="{{ $hasOverallImage ? 'true' : 'false' }}">
+                        @if($hasOverallImage)
                             <a href="#" class="ms-2 image-modal-link" data-image-url="{{ asset('storage/' . $lpiData->vessel_picture_overall_path) }}">Lihat Gambar</a>
                         @endif
                     </td>
@@ -410,8 +428,17 @@
                 <tr>
                     <td style="width: 23%;">Gambar Sisi Kiri<span class="text-danger">*</span></td>
                     <td>
-                        <input type="file" name="gambar_sisi_kiri" class="form-control" accept="image/*" required>
-                        @if(!empty($lpiData) && !empty($lpiData->vessel_picture_left_path))
+                        <input type="hidden" name="existing_files[gambar_sisi_kiri]" value="{{ $lpiData->vessel_picture_left_path ?? '' }}">
+                        @php
+                            $hasLeftImage = !empty(optional($lpiData)->vessel_picture_left_path);
+                        @endphp
+                        <input type="file"
+                               name="gambar_sisi_kiri"
+                               class="form-control"
+                               accept="image/*"
+                               {{ $hasLeftImage ? '' : 'required' }}
+                               data-existing="{{ $hasLeftImage ? 'true' : 'false' }}">
+                        @if($hasLeftImage)
                             <a href="#" class="ms-2 image-modal-link" data-image-url="{{ asset('storage/' . $lpiData->vessel_picture_left_path) }}">Lihat Gambar</a>
                         @endif
                     </td>
@@ -419,8 +446,17 @@
                 <tr>
                     <td style="width: 23%;">Gambar Sisi Kanan</td>
                     <td>
-                        <input type="file" name="gambar_sisi_kanan" class="form-control" accept="image/*">
-                        @if(!empty($lpiData) && !empty($lpiData->vessel_picture_right_path))
+                        <input type="hidden" name="existing_files[gambar_sisi_kanan]" value="{{ $lpiData->vessel_picture_right_path ?? '' }}">
+                        @php
+                            $hasRightImage = !empty(optional($lpiData)->vessel_picture_right_path);
+                        @endphp
+                        <input type="file"
+                               name="gambar_sisi_kanan"
+                               class="form-control"
+                               accept="image/*"
+                               data-existing="{{ $hasRightImage ? 'true' : 'false' }}"
+                               {{ $hasRightImage ? '' : 'required' }}>
+                        @if($hasRightImage)
                             <a href="#" class="ms-2 image-modal-link" data-image-url="{{ asset('storage/' . $lpiData->vessel_picture_right_path) }}">Lihat Gambar</a>
                         @endif
                     </td>
@@ -428,8 +464,17 @@
                 <tr>
                     <td style="width: 23%;">Gambar Hadapan</td>
                     <td>
-                        <input type="file" name="gambar_hadapan" class="form-control" accept="image/*">
-                        @if(!empty($lpiData) && !empty($lpiData->vessel_picture_front_path))
+                        <input type="hidden" name="existing_files[gambar_hadapan]" value="{{ $lpiData->vessel_picture_front_path ?? '' }}">
+                        @php
+                            $hasFrontImage = !empty(optional($lpiData)->vessel_picture_front_path);
+                        @endphp
+                        <input type="file"
+                               name="gambar_hadapan"
+                               class="form-control"
+                               accept="image/*"
+                               data-existing="{{ $hasFrontImage ? 'true' : 'false' }}"
+                               {{ $hasFrontImage ? '' : 'required' }}>
+                        @if($hasFrontImage)
                             <a href="#" class="ms-2 image-modal-link" data-image-url="{{ asset('storage/' . $lpiData->vessel_picture_front_path) }}">Lihat Gambar</a>
                         @endif
                     </td>
@@ -437,8 +482,17 @@
                 <tr>
                     <td style="width: 23%;">Gambar Belakang</td>
                     <td>
-                        <input type="file" name="gambar_belakang" class="form-control" accept="image/*">
-                        @if(!empty($lpiData) && !empty($lpiData->vessel_picture_back_path))
+                        <input type="hidden" name="existing_files[gambar_belakang]" value="{{ $lpiData->vessel_picture_back_path ?? '' }}">
+                        @php
+                            $hasBackImage = !empty(optional($lpiData)->vessel_picture_back_path);
+                        @endphp
+                        <input type="file"
+                               name="gambar_belakang"
+                               class="form-control"
+                               accept="image/*"
+                               data-existing="{{ $hasBackImage ? 'true' : 'false' }}"
+                               {{ $hasBackImage ? '' : 'required' }}>
+                        @if($hasBackImage)
                             <a href="#" class="ms-2 image-modal-link" data-image-url="{{ asset('storage/' . $lpiData->vessel_picture_back_path) }}">Lihat Gambar</a>
                         @endif
                     </td>
@@ -467,9 +521,9 @@
         const dalam = parseFloat(document.getElementById('dalam').value) || 0;
         
         if (panjang > 0 && lebar > 0 && dalam > 0) {
-            // GRT calculation formula: (L × B × D × 0.35) / 100
+            // GRT calculation formula: (L × B × D × 0.8) / 2.83
             // Where L = Length, B = Breadth, D = Depth
-            const grt = (panjang * lebar * dalam * 0.35) / 100;
+            const grt = (panjang * lebar * dalam * 0.8) / 2.83;
             document.getElementById('muatan').value = grt.toFixed(2);
             console.log(`GRT calculated: ${grt.toFixed(2)} (L:${panjang}, B:${lebar}, D:${dalam})`);
         } else {
@@ -488,4 +542,25 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 });
+
+if (typeof window.showImageModal !== 'function') {
+    window.showImageModal = function(imageUrl) {
+        const modalElement = document.getElementById('imagePreviewModal');
+        const modalImg = document.getElementById('imagePreviewModalImg');
+
+        if (!modalElement || !modalImg) {
+            console.warn('Image preview modal elements are missing.');
+            return;
+        }
+
+        modalImg.src = imageUrl || '';
+
+        if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+            const modalInstance = bootstrap.Modal.getOrCreateInstance(modalElement);
+            modalInstance.show();
+        } else {
+            console.error('Bootstrap Modal is not available.');
+        }
+    };
+}
 </script>

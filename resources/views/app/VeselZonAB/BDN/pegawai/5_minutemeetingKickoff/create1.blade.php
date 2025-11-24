@@ -18,7 +18,7 @@
                     <!-- Page header -->
                     <div>
                         <h3 class="mb-0">Minit Mesyuarat Kick-off Pembinaan Vesel</h3>
-                        <small>Permohonan Pendaftaran Vesel Zon A/B (Bina Baru Dalam Negara) - FA(N)</small>
+                        <small>Permohonan Pendaftaran Vesel Zon A/B (Terpakai Tempatan) - FA(N)</small>
                     </div>
                 </div>
             </div>
@@ -37,7 +37,7 @@
 
                             <div class="card-body">
 
-                                @include('app.VeselZonAB.BDN.pegawai.basicInfo', [])
+                                @include('app.VeselZonAB.TT.pegawai.basicInfo', [])
 
                             </div>
 

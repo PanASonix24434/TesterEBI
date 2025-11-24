@@ -946,6 +946,14 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
+    // Image Modal functionality
+    function showImageModal(imageUrl) {
+        var modalImg = document.getElementById('imagePreviewModalImg');
+        modalImg.src = imageUrl;
+        var modal = new bootstrap.Modal(document.getElementById('imagePreviewModal'));
+        modal.show();
+    }
+
     // Approval Modal functionality
     document.addEventListener('DOMContentLoaded', function() {
         const approvalModal = document.getElementById('approvalModal');

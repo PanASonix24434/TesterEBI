@@ -100,7 +100,7 @@
                             </tr>
                             @empty
                             <tr>
-                                <td colspan="7" class="text-center">Tiada data semakan.</td>
+                                <td colspan="8" class="text-center">Tiada data semakan.</td>
                             </tr>
                             @endforelse
                         </tbody>

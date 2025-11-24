@@ -294,6 +294,7 @@
           </tr>
       </tbody>
   </table>
+
   <!-- Ukuran Geometri Vesel (UGV) -->
   <div class="mt-8">
       <h10>9. Ukuran Geometri Vesel (UGV)</h10>

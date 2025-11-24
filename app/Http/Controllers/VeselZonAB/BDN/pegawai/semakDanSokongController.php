@@ -8,6 +8,7 @@ use App\Models\VeselZonAB\ZonABVesselLog;
 use App\Models\VeselZonAB\ZonABVesselKickoff;
 use App\Models\VeselZonAB\ZonABVesselMeeting;
 use App\Models\VeselZonAB\ZonABVesselMeetingContent;
+use App\Models\VeselZonAB\ZonABVesselMeetingAttendee;
 use App\Models\VeselZonAB\ZonABVesselMinuteMessage;
 use App\Models\VeselZonAB\ZonABVesselPemantauan;
 use App\Models\VeselZonAB\ZonABVesselLaporan;
@@ -181,6 +182,68 @@ class semakDanSokongController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Error fetching minute meeting file'
+            ], 500);
+        }
+    }
+
+    public function getKickoffMinuteMeetingTemplate($id)
+    {
+        try {
+            $application = ZonABVesselApplication::findOrFail($id);
+            
+            // Get meeting for this application
+            $meeting = ZonABVesselMeeting::where('application_id', $id)->first();
+            
+            if (!$meeting) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Tiada minit mesyuarat ditemui untuk permohonan ini.'
+                ], 404);
+            }
+            
+            // Get attendees for this specific meeting
+            $fixedAttendees = ZonABVesselMeetingAttendee::where('meeting_id', $meeting->id)
+                ->where('type', 'fixed')
+                ->orderBy('display_order', 'asc')
+                ->get();
+                
+            $extraAttendees = ZonABVesselMeetingAttendee::where('meeting_id', $meeting->id)
+                ->where('type', 'extra')
+                ->orderBy('display_order', 'asc')
+                ->get();
+            
+            // Combine all attendees for the template
+            $allAttendees = $fixedAttendees->concat($extraAttendees)->sortBy('display_order');
+            
+            // Keep separate variables for backward compatibility
+            $attendees = $fixedAttendees;
+            
+            // Get meeting content
+            $contents = ZonABVesselMeetingContent::where('meeting_id', $meeting->id)
+                ->orderBy('section')
+                ->orderBy('display_order')
+                ->get();
+
+            // Render the minute meeting template view
+            $html = view('app.VeselZonAB.BDN.pegawai.5_minutemeetingKickoff.MinuteMeeting', compact(
+                'meeting', 
+                'application', 
+                'attendees', 
+                'extraAttendees', 
+                'allAttendees',
+                'contents'
+            ))->render();
+            
+            return response()->json([
+                'success' => true,
+                'html' => $html
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Error fetching kickoff minute meeting template: ' . $e->getMessage());
+            
+            return response()->json([
+                'success' => false,
+                'message' => 'Ralat memuatkan minit mesyuarat: ' . $e->getMessage()
             ], 500);
         }
     }

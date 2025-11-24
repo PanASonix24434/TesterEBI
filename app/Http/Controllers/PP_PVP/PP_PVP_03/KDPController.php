@@ -379,6 +379,7 @@ class KDPController extends Controller
 
             } elseif ($tab === 'LESEN LAMA') {
 
+
                 $data = $request->validate([
                     'old_license_no' => ['required', 'string', 'max:100'],
 

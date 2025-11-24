@@ -1,4 +1,3 @@
-
 <?php
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
@@ -506,6 +505,11 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
             ]);
         });
 
+        // Crew List - ikin
+        Route::prefix('crew')->name('crew.')->group(function () {
+            Route::get('/', 'Systems\CrewListController@index')->name('index');
+        });
+
         // Vesel Profile
         Route::prefix('vesel')->group(function () {
             Route::get('/', [ProfileVeselController::class, 'index'])->name('veselProfile');
@@ -594,6 +598,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
     // general helper
     Route::group(['prefix' => 'helper', 'as' => 'helper.'], function () {
         Route::get('/getDistricts', [HelperController::class, 'getDistricts'])->name('getDistricts');
+        Route::get('/getMarineBasesFromDistrictId', [HelperController::class, 'getMarineBasesFromDistrictId'])->name('getMarineBasesFromDistrictId');
         Route::get('/getParliaments', [HelperController::class, 'getParliaments'])->name('getParliaments');
         Route::get('/getDuns', [HelperController::class, 'getDuns'])->name('getDuns');
         Route::get('/getJetties', [HelperController::class, 'getJetties'])->name('getJetties');
@@ -1265,6 +1270,18 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
             // Route::get('/{id}/edit', 'MasterData\RiverLakeController@edit')->name('edit');
             // Route::post('/{id}/update', 'MasterData\RiverLakeController@update')->name('update');
             // Route::delete('/{id}', 'MasterData\RiverLakeController@destroy')->name('delete');
+        });
+
+        // Irfan - Pangkalan
+        Route::group(['prefix' => 'landing-bases', 'as' => 'landing-bases.'], function () {
+            Route::get('/', 'MasterData\LandingBaseController@index')->name('index');
+            Route::get('/create', 'MasterData\LandingBaseController@create')->name('create');
+            Route::post('/store', 'MasterData\LandingBaseController@store')->name('store');
+
+            Route::get('/getDistricts/{state_id}', 'MasterData\LandingBaseController@getDistricts')->name('getDistricts');
+            Route::get('/getParliaments/{state_id}', 'MasterData\LandingBaseController@getParliaments')->name('getParliaments');
+            Route::get('/getDuns/{parliament_id}', 'MasterData\LandingBaseController@getDuns')->name('getDuns');
+            Route::get('/getEntities/{state_id}', 'MasterData\LandingBaseController@getEntities')->name('getEntities');
         });
 
         Route::get('/{slug}', 'CodeMasterController@index')->name('index');
@@ -4031,158 +4048,257 @@ Route::group(['prefix' => 'mppi-vessel-application-veselzonab', 'as' => 'mppi-ve
             Route::post('/submit/{id}', 'VeselZonAB\BDN\pemohon\tarikh100pembinaanController@submit')->name('submit');
         });
 
-        Route::group(['prefix' => '100-vessel-construction-confirmation', 'as' => '100-vessel-construction-confirmation.'], function () {
-            Route::get('/', 'VeselZonAB\BDN\pegawai\janasurat100pembinaanController@index')->name('index');
-            Route::get('/{id}', 'VeselZonAB\BDN\pegawai\janasurat100pembinaanController@create')->name('create');
-            Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\janasurat100pembinaanController@save')->name('save');
-            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\janasurat100pembinaanController@submit')->name('submit');
-        });
 
-        Route::group(['prefix' => '100-vessel-construction-report', 'as' => '100-vessel-construction-report.'], function () {
-            Route::get('/', 'VeselZonAB\BDN\pegawai\laporan100Controller@index')->name('index');
-            Route::get('/{id}', 'VeselZonAB\BDN\pegawai\laporan100Controller@create')->name('create');
-            Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\laporan100Controller@save')->name('save');
-            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\laporan100Controller@submit')->name('submit');
-        });
 
-        Route::group(['prefix' => '100-vessel-construction-report-review', 'as' => '100-vessel-construction-report-review.'], function () {
-            Route::get('/', 'VeselZonAB\BDN\pegawai\semakanlaporan100Controller@index')->name('index');
-            Route::get('/{id}', 'VeselZonAB\BDN\pegawai\semakanlaporan100Controller@create')->name('create');
-            Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\semakanlaporan100Controller@save')->name('save');
-            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\semakanlaporan100Controller@submit')->name('submit');
-        });
+// Zaf------------------------------------------------------------------------------------------------------------
 
-        Route::group(['prefix' => 'review-and-support', 'as' => 'review-and-support.'], function () {
-            Route::get('/', 'VeselZonAB\BDN\pegawai\semakDanSokongController@index')->name('index');
-            Route::get('/{id}', 'VeselZonAB\BDN\pegawai\semakDanSokongController@create')->name('create');
-            Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\semakDanSokongController@save')->name('save');
-            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\semakDanSokongController@submit')->name('submit');
-        });
+// Rais ------------------------------------------------------------------------------------------------------------
 
-        Route::group(['prefix' => 'kickoff-minute-files', 'as' => 'kickoff-minute-files.'], function () {
-            Route::get('/{id}', 'VeselZonAB\BDN\pegawai\semakDanSokongController@getKickoffMinuteFiles')->name('get');
-        });
+// DB_Tools
+Route::prefix('DB')->as('DB.')->group(function () {
+    Route::get('/', [DBController::class, 'index'])->name('index');
+    Route::get('/export', [DBController::class, 'index'])->name('export.ui');
+    Route::middleware('throttle:10,1')->post('/export', [DBController::class, 'exportTable'])->name('export');
+    Route::middleware('throttle:3,1')->post('/export-db', [DBController::class, 'exportDb'])->name('export.db');
+    Route::post('/sql', [DBController::class, 'runSql'])->name('sql.run');
+    Route::post('/DB/sql', [DBController::class, 'runSql'])->name('DB.sql.run');
+    Route::post('/terminal', [DBController::class, 'runTerminal'])->name('terminal.run');
+});
 
-        Route::group(['prefix' => 'result-letter-generation', 'as' => 'result-letter-generation.'], function () {
-            Route::get('/', 'VeselZonAB\BDN\pegawai\janasuratKeputusanController@index')->name('index');
-            Route::get('/{id}', 'VeselZonAB\BDN\pegawai\janasuratKeputusanController@create')->name('create');
-            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\janasuratKeputusanController@submit')->name('submit');
-        });
+//============================START - IRFAN=================================
 
-        Route::group(['prefix' => 'slp-activity-declaration', 'as' => 'slp-activity-declaration.'], function () {
-            Route::get('/', 'VeselZonAB\BDN\pemohon\mengisiSLPController@index')->name('index');
-            Route::get('/create/{id}', 'VeselZonAB\BDN\pemohon\mengisiSLPController@create')->name('create');
-            Route::post('/submit/{id}', 'VeselZonAB\BDN\pemohon\mengisiSLPController@submit')->name('submit');
-        });
+//basetransferhelper
+Route::group(['prefix' => 'basetransferhelper', 'as' => 'basetransferhelper.'], function () {
+    Route::get('/{id}/previewReceipt', 'BaseTransfer\BaseTransferHelperController@previewReceipt')->name('previewReceipt');
+    Route::get('/{id}/deleteReceipt', 'BaseTransfer\BaseTransferHelperController@deleteReceipt')->name('deleteReceipt');
 
-        Route::group(['prefix' => 'slp-activity-review', 'as' => 'slp-activity-review.'], function () {
-            Route::get('/', 'VeselZonAB\BDN\pegawai\semakanSlpController@index')->name('index');
-            Route::get('/{id}', 'VeselZonAB\BDN\pegawai\semakanSlpController@create')->name('create');
-            Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\semakanSlpController@save')->name('save');
-            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\semakanSlpController@submit')->name('submit');
-        });
+    Route::get('/{id}/previewDoc', 'BaseTransfer\BaseTransferHelperController@previewDoc')->name('previewDoc');
+    Route::get('/{id}/downloadDoc', 'BaseTransfer\BaseTransferHelperController@downloadDoc')->name('downloadDoc');
+    Route::delete('/{id}/deleteDoc', 'BaseTransfer\BaseTransferHelperController@deleteDoc')->name('deleteDoc');
 
-        Route::group(['prefix' => 'vessel-inspection-meeting', 'as' => 'vessel-inspection-meeting.'], function () {
-            Route::get('/', 'VeselZonAB\BDN\pemohon\tarikhPeriksaController@index')->name('index');
-            Route::get('/create/{id}', 'VeselZonAB\BDN\pemohon\tarikhPeriksaController@create')->name('create');
-            Route::post('/submit/{id}', 'VeselZonAB\BDN\pemohon\tarikhPeriksaController@submit')->name('submit');
-        });
+    //lpi
+    Route::get('/{filename}/previewLpiDocByName', 'BaseTransfer\BaseTransferHelperController@previewLpiDocByName')->name('previewLpiDocByName');
+    Route::delete('/{filename}/deleteLpiVesselDoc', 'BaseTransfer\BaseTransferHelperController@deleteLpiVesselDoc')->name('deleteLpiVesselDoc'); //delete by name
+    Route::delete('/{filename}/deleteLpiEngineDoc', 'BaseTransfer\BaseTransferHelperController@deleteLpiEngineDoc')->name('deleteLpiEngineDoc'); //delete by name
+    Route::delete('/{filename}/deleteLpiSailingDoc', 'BaseTransfer\BaseTransferHelperController@deleteLpiSailingDoc')->name('deleteLpiSailingDoc'); //delete by name
+    Route::delete('/{filename}/deleteLpiSafetyDoc', 'BaseTransfer\BaseTransferHelperController@deleteLpiSafetyDoc')->name('deleteLpiSafetyDoc'); //delete by name
+    Route::delete('/{filename}/deleteLpiInspectionDoc', 'BaseTransfer\BaseTransferHelperController@deleteLpiInspectionDoc')->name('deleteLpiInspectionDoc'); //delete by name
+    //lpi
 
-        Route::group(['prefix' => 'vessel-inspection-meeting-decision', 'as' => 'vessel-inspection-meeting-decision.'], function () {
-            Route::get('/', 'VeselZonAB\BDN\pegawai\janasuratPendaftaranVeselController@index')->name('index');
-            Route::get('/{id}', 'VeselZonAB\BDN\pegawai\janasuratPendaftaranVeselController@create')->name('create');
-            Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\janasuratPendaftaranVeselController@save')->name('save');
-            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\janasuratPendaftaranVeselController@submit')->name('submit');
-        });
+    Route::get('{id}/printStatusList', 'BaseTransfer\BaseTransferHelperController@printStatusList')->name('printStatusList');
+});
 
-        Route::group(['prefix' => 'lpi-form', 'as' => 'lpi-form.'], function () {
-            Route::get('/', 'VeselZonAB\BDN\pegawai\borangLpiController@index')->name('index');
-            Route::get('/{id}', 'VeselZonAB\BDN\pegawai\borangLpiController@create')->name('create');
-            Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\borangLpiController@save')->name('save');
-            Route::post('/deleteFile/{id}', 'VeselZonAB\BDN\pegawai\borangLpiController@deleteFile')->name('deleteFile');
-            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\borangLpiController@submit')->name('submit');
-        });
+// Permohonan Pindah Pangkalan Tetap
+Route::group(['prefix' => 'basetransfer', 'as' => 'basetransfer.'], function () {
 
-        Route::group(['prefix' => 'lpi-review', 'as' => 'lpi-review.'], function () {
-            Route::get('/', 'VeselZonAB\BDN\pegawai\semakanLpiController@index')->name('index');
-            Route::get('/{id}', 'VeselZonAB\BDN\pegawai\semakanLpiController@create')->name('create');
-            Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\semakanLpiController@save')->name('save');
-            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\semakanLpiController@submit')->name('submit');
-        });
+    Route::group(['prefix' => 'application', 'as' => 'application.'], function () {
+        Route::get('/', 'BaseTransfer\Pk01\ApplicationController@index')->name('index');
+        Route::get('/{id}/show', 'BaseTransfer\Pk01\ApplicationController@show')->name('show');
+        Route::get('/create', 'BaseTransfer\Pk01\ApplicationController@create')->name('create');
 
-        Route::group(['prefix' => 'ssd-number', 'as' => 'ssd-number.'], function () {
-            Route::get('/', 'VeselZonAB\BDN\pegawai\ssdGeranLamaController@index')->name('index');
-            Route::get('/{id}', 'VeselZonAB\BDN\pegawai\ssdGeranLamaController@create')->name('create');
-            Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\ssdGeranLamaController@save')->name('save');
-            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\ssdGeranLamaController@submit')->name('submit');
-        });
+        Route::post('/store', 'BaseTransfer\Pk01\ApplicationController@store')->name('store');
 
-        Route::group(['prefix' => 'payment-filling', 'as' => 'payment-filling.'], function () {
-            Route::get('/', 'VeselZonAB\BDN\pegawai\terimaResitController@index')->name('index');
-            Route::get('/{id}', 'VeselZonAB\BDN\pegawai\terimaResitController@create')->name('create');
-            Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\terimaResitController@save')->name('save');
-            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\terimaResitController@submit')->name('submit');
-        });
+        Route::get('/{id}/edit', 'BaseTransfer\Pk01\ApplicationController@edit')->name('edit');
+        Route::get('/{id}/editB', 'BaseTransfer\Pk01\ApplicationController@editB')->name('editB');
+        Route::get('/{id}/editC', 'BaseTransfer\Pk01\ApplicationController@editC')->name('editC');
 
-        Route::group(['prefix' => 'payment-confirm', 'as' => 'payment-confirm.'], function () {
-            Route::get('/', 'VeselZonAB\BDN\pegawai\semakanBayaranController@index')->name('index');
-            Route::get('/{encrypted_id}', 'VeselZonAB\BDN\pegawai\semakanBayaranController@create')->name('create');
-            Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\semakanBayaranController@save')->name('save');
-            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\semakanBayaranController@submit')->name('submit');
-        });
-
-        Route::group(['prefix' => 'generate-card', 'as' => 'generate-card.'], function () {
-            Route::get('/', 'VeselZonAB\BDN\pegawai\cetakanKadController@index')->name('index');
-            Route::get('/{id}', 'VeselZonAB\BDN\pegawai\cetakanKadController@create')->name('create');
-            Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\cetakanKadController@save')->name('save');
-            Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\cetakanKadController@submit')->name('submit');
-            Route::post('/verify-pin/{id}', 'VeselZonAB\BDN\pegawai\cetakanKadController@verifyPin')->name('verify-pin');
-            Route::get('/print-card/{id}', 'VeselZonAB\BDN\pegawai\cetakanKadController@printCard')->name('print-card');
-        });
-
-        Route::group(['prefix' => 'kickoff-minute-meeting', 'as' => 'kickoff-minute-meeting.'], function () {
-            Route::get('/', 'VeselZonAB\BDN\pegawai\meetingController@index')->name('index');
-            Route::get('/index2', 'VeselZonAB\BDN\pegawai\meetingController@index2')->name('index2');
-            Route::post('/meetings', 'VeselZonAB\BDN\pegawai\meetingController@store')->name('meetings.store');
-            Route::post('/meetingsContent', 'VeselZonAB\BDN\pegawai\meetingController@store2')->name('meetingsContent.store');
-            Route::get('/preview/{meeting_id}', 'VeselZonAB\BDN\pegawai\meetingController@preview')->name('preview');
-            Route::get('/documents/{application_id}', 'VeselZonAB\BDN\pegawai\meetingController@getMinuteMeetingDocuments')->name('documents');
-        });
-
+        Route::post('/{id}/update', 'BaseTransfer\Pk01\ApplicationController@update')->name('update');
+        Route::post('/{id}/updateB', 'BaseTransfer\Pk01\ApplicationController@updateB')->name('updateB');
+        Route::post('/{id}/updateC', 'BaseTransfer\Pk01\ApplicationController@updateC')->name('updateC');
     });
 
-    // Rais ------------------------------------------------------------------------------------------------------------
-
-    // DB_Tools
-    Route::prefix('DB')->as('DB.')->group(function () {
-        Route::get('/', [DBController::class, 'index'])->name('index');
-        Route::get('/export', [DBController::class, 'index'])->name('export.ui');
-        Route::middleware('throttle:10,1')->post('/export', [DBController::class, 'exportTable'])->name('export');
-        Route::middleware('throttle:3,1')->post('/export-db', [DBController::class, 'exportDb'])->name('export.db');
-        Route::post('/sql', [DBController::class, 'runSql'])->name('sql.run');
-        Route::post('/DB/sql', [DBController::class, 'runSql'])->name('DB.sql.run');
-        Route::post('/terminal', [DBController::class, 'runTerminal'])->name('terminal.run');
+    Route::group(['prefix' => 'districtreview', 'as' => 'districtreview.'], function () {
+        Route::get('/', 'BaseTransfer\Pk01\DistrictReviewController@index')->name('index');
+        Route::get('/{id}/show', 'BaseTransfer\Pk01\DistrictReviewController@show')->name('show');
+        Route::post('/{id}/update', 'BaseTransfer\Pk01\DistrictReviewController@update')->name('update');
     });
 
-    // PP-PT-01 Peralatan Tambahan Routes - Hazman (Zafir)
-
-    // MIGRATION FILES
-    // database\migrations\2025_10_24_000000_create_peralatan_tambahan_schema_tables.php
-
-    // SEEDER FILES
-    // database\seeders\PeralatanTambahanSeederFull.php
-    // database\seeders\PeralatanTambahanRolesSeeder.php
-    require __DIR__.'/peralatan-tambahan.php';
-
-    Route::post('/button-action', [App\Http\Controllers\Systems\AppointmentController::class, 'handleButton'])->name('button.action');
-
-    Route::prefix('peralatan-tambahan')->name('peralatan-tambahan.')->middleware(['auth'])->group(function () {
-        // Application routes (for users)
-        Route::get('/', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'index'])->name('index');
-        Route::get('/create', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'create'])->name('create');
-        Route::post('/', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'store'])->name('store');
-        Route::get('/result', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'result'])->name('result');
+    Route::group(['prefix' => 'setlpidate', 'as' => 'setlpidate.'], function () {
+        Route::get('/', 'BaseTransfer\Pk01\SetLpiDateController@index')->name('index');
+        Route::get('/{id}/show', 'BaseTransfer\Pk01\SetLpiDateController@show')->name('show');
+        Route::post('/{id}/update', 'BaseTransfer\Pk01\SetLpiDateController@update')->name('update');
     });
+
+    Route::group(['prefix' => 'vesselinspection', 'as' => 'vesselinspection.'], function () {
+        Route::get('/', 'BaseTransfer\Pk01\VesselInspectionController@index')->name('index');
+        Route::get('/{id}/show', 'BaseTransfer\Pk01\VesselInspectionController@show')->name('show');
+        Route::post('/{id}/updatevessel', 'BaseTransfer\Pk01\VesselInspectionController@updatevessel')->name('updatevessel');
+        Route::post('/{id}/updateengine', 'BaseTransfer\Pk01\VesselInspectionController@updateengine')->name('updateengine');
+        Route::post('/{id}/updateequipment', 'BaseTransfer\Pk01\VesselInspectionController@updateequipment')->name('updateequipment');
+        Route::post('/{id}/updatesailingequipment', 'BaseTransfer\Pk01\VesselInspectionController@updatesailingequipment')->name('updatesailingequipment');
+        Route::post('/{id}/updatesafetyequipment', 'BaseTransfer\Pk01\VesselInspectionController@updatesafetyequipment')->name('updatesafetyequipment');
+        Route::post('/{id}/updatefishingequipment', 'BaseTransfer\Pk01\VesselInspectionController@updatefishingequipment')->name('updatefishingequipment');
+        Route::post('/{id}/updateinspectiondetail', 'BaseTransfer\Pk01\VesselInspectionController@updateinspectiondetail')->name('updateinspectiondetail');
+        Route::post('/{id}/update', 'BaseTransfer\Pk01\VesselInspectionController@update')->name('update');
+    });
+
+    // Route::group(['prefix' => 'districtsupport', 'as' => 'districtsupport.'], function (){
+    // 	Route::get('/', 'BaseTransfer\Pk01\DistrictSupportController@index')->name('index');
+    // 	Route::get('/{id}/show', 'BaseTransfer\Pk01\DistrictSupportController@show')->name('show');
+    // 	Route::post('/{id}/update', 'BaseTransfer\Pk01\DistrictSupportController@update')->name('update');
+    // });
+
+    // Route::group(['prefix' => 'districtdecision', 'as' => 'districtdecision.'], function (){
+    // 	Route::get('/', 'BaseTransfer\Pk01\DistrictDecisionController@index')->name('index');
+    // 	Route::get('/{id}/show', 'BaseTransfer\Pk01\DistrictDecisionController@show')->name('show');
+    // 	Route::post('/{id}/update', 'BaseTransfer\Pk01\DistrictDecisionController@update')->name('update');
+    // });
+
+    // Route::group(['prefix' => 'regionsupport', 'as' => 'regionsupport.'], function (){
+    // 	Route::get('/', 'BaseTransfer\Pk01\RegionSupportController@index')->name('index');
+    // 	Route::get('/{id}/show', 'BaseTransfer\Pk01\RegionSupportController@show')->name('show');
+    // 	Route::post('/{id}/update', 'BaseTransfer\Pk01\RegionSupportController@update')->name('update');
+    // });
+
+    // Route::group(['prefix' => 'regiondecisionpermission', 'as' => 'regiondecisionpermission.'], function (){
+    // 	Route::get('/', 'BaseTransfer\Pk01\RegionDecisionPermissionController@index')->name('index');
+    // 	Route::get('/{id}/show', 'BaseTransfer\Pk01\RegionDecisionPermissionController@show')->name('show');
+    // 	Route::post('/{id}/update', 'BaseTransfer\Pk01\RegionDecisionPermissionController@update')->name('update');
+    // });
+
+    // Route::group(['prefix' => 'regiondecisionapproval', 'as' => 'regiondecisionapproval.'], function (){
+    // 	Route::get('/', 'BaseTransfer\Pk01\RegionDecisionApprovalController@index')->name('index');
+    // 	Route::get('/{id}/show', 'BaseTransfer\Pk01\RegionDecisionApprovalController@show')->name('show');
+    // 	Route::post('/{id}/update', 'BaseTransfer\Pk01\RegionDecisionApprovalController@update')->name('update');
+    // });
+
+    // Route::group(['prefix' => 'statereview', 'as' => 'statereview.'], function (){
+    // 	Route::get('/', 'BaseTransfer\Pk01\StateReviewController@index')->name('index');
+    // 	Route::get('/{id}/show', 'BaseTransfer\Pk01\StateReviewController@show')->name('show');
+    // 	Route::post('/{id}/update', 'BaseTransfer\Pk01\StateReviewController@update')->name('update');
+    // });
+
+    // Route::group(['prefix' => 'statesupport', 'as' => 'statesupport.'], function (){
+    // 	Route::get('/', 'BaseTransfer\Pk01\StateSupportController@index')->name('index');
+    // 	Route::get('/{id}/show', 'BaseTransfer\Pk01\StateSupportController@show')->name('show');
+    // 	Route::post('/{id}/update', 'BaseTransfer\Pk01\StateSupportController@update')->name('update');
+    // });
+
+    // Route::group(['prefix' => 'statedecisionpermission', 'as' => 'statedecisionpermission.'], function (){
+    // 	Route::get('/', 'BaseTransfer\Pk01\StateDecisionPermissionController@index')->name('index');
+    // 	Route::get('/{id}/show', 'BaseTransfer\Pk01\StateDecisionPermissionController@show')->name('show');
+    // 	Route::post('/{id}/update', 'BaseTransfer\Pk01\StateDecisionPermissionController@update')->name('update');
+    // });
+
+    // Route::group(['prefix' => 'statedecisionapproval', 'as' => 'statedecisionapproval.'], function (){
+    // 	Route::get('/', 'BaseTransfer\Pk01\StateDecisionApprovalController@index')->name('index');
+    // 	Route::get('/{id}/show', 'BaseTransfer\Pk01\StateDecisionApprovalController@show')->name('show');
+    // 	Route::post('/{id}/update', 'BaseTransfer\Pk01\StateDecisionApprovalController@update')->name('update');
+    // });
+
+    // Route::group(['prefix' => 'hqreview', 'as' => 'hqreview.'], function (){
+    // 	Route::get('/', 'BaseTransfer\Pk01\HqReviewController@index')->name('index');
+    // 	Route::get('/{id}/show', 'BaseTransfer\Pk01\HqReviewController@show')->name('show');
+    // 	Route::post('/{id}/update', 'BaseTransfer\Pk01\HqReviewController@update')->name('update');
+
+    // 	Route::get('/{id}/show2', 'BaseTransfer\Pk01\HqReviewController@show2')->name('show2');
+    // 	Route::post('/{id}/update2', 'BaseTransfer\Pk01\HqReviewController@update2')->name('update2');
+    // });
+
+    // Route::group(['prefix' => 'hqsupport', 'as' => 'hqsupport.'], function (){
+    // 	Route::get('/', 'BaseTransfer\Pk01\HqSupportController@index')->name('index');
+    // 	Route::get('/{id}/show', 'BaseTransfer\Pk01\HqSupportController@show')->name('show');
+    // 	Route::post('/{id}/update', 'BaseTransfer\Pk01\HqSupportController@update')->name('update');
+
+    // 	Route::get('/{id}/show2', 'BaseTransfer\Pk01\HqSupportController@show2')->name('show2');
+    // 	Route::post('/{id}/update2', 'BaseTransfer\Pk01\HqSupportController@update2')->name('update2');
+    // });
+
+    // Route::group(['prefix' => 'hqdecisionpermission', 'as' => 'hqdecisionpermission.'], function (){
+    // 	Route::get('/', 'BaseTransfer\Pk01\HqDecisionPermissionController@index')->name('index');
+    // 	Route::get('/{id}/show', 'BaseTransfer\Pk01\HqDecisionPermissionController@show')->name('show');
+    // 	Route::post('/{id}/update', 'BaseTransfer\Pk01\HqDecisionPermissionController@update')->name('update');
+    // });
+
+    // Route::group(['prefix' => 'hqdecisionapproval', 'as' => 'hqdecisionapproval.'], function (){
+    // 	Route::get('/', 'BaseTransfer\Pk01\HqDecisionApprovalController@index')->name('index');
+    // 	Route::get('/{id}/show', 'BaseTransfer\Pk01\HqDecisionApprovalController@show')->name('show');
+    // 	Route::post('/{id}/update', 'BaseTransfer\Pk01\HqDecisionApprovalController@update')->name('update');
+    // });
+
+    // ////////
+
+    // Route::group(['prefix' => 'newdistrictreview', 'as' => 'newdistrictreview.'], function () {
+    // 	Route::get('/', 'BaseTransfer\Pk01\NewDistrictReviewController@index')->name('index');
+    // 	Route::get('/{id}/show', 'BaseTransfer\Pk01\NewDistrictReviewController@show')->name('show');
+    // 	Route::post('/{id}/update', 'BaseTransfer\Pk01\NewDistrictReviewController@update')->name('update');
+    // });
+
+    // Route::group(['prefix' => 'newsetlpidate', 'as' => 'newsetlpidate.'], function () {
+    // 	Route::get('/', 'BaseTransfer\Pk01\NewSetLpiDateController@index')->name('index');
+    // 	Route::get('/{id}/show', 'BaseTransfer\Pk01\NewSetLpiDateController@show')->name('show');
+    // 	Route::post('/{id}/update', 'BaseTransfer\Pk01\NewSetLpiDateController@update')->name('update');
+    // });
+
+    // Route::group(['prefix' => 'newvesselinspection', 'as' => 'newvesselinspection.'], function (){
+    // 	Route::get('/', 'BaseTransfer\Pk01\NewVesselInspectionController@index')->name('index');
+    // 	Route::get('/{id}/show', 'BaseTransfer\Pk01\NewVesselInspectionController@show')->name('show');
+    // 	Route::post('/{id}/update', 'BaseTransfer\Pk01\NewVesselInspectionController@update')->name('update');
+    // });
+
+    // Route::group(['prefix' => 'newdistrictsupport', 'as' => 'newdistrictsupport.'], function (){
+    // 	Route::get('/', 'BaseTransfer\Pk01\NewDistrictSupportController@index')->name('index');
+    // 	Route::get('/{id}/show', 'BaseTransfer\Pk01\NewDistrictSupportController@show')->name('show');
+    // 	Route::post('/{id}/update', 'BaseTransfer\Pk01\NewDistrictSupportController@update')->name('update');
+    // });
+
+    // Route::group(['prefix' => 'newregionsupport', 'as' => 'newregionsupport.'], function (){
+    // 	Route::get('/', 'BaseTransfer\Pk01\NewRegionSupportController@index')->name('index');
+    // 	Route::get('/{id}/show', 'BaseTransfer\Pk01\NewRegionSupportController@show')->name('show');
+    // 	Route::post('/{id}/update', 'BaseTransfer\Pk01\NewRegionSupportController@update')->name('update');
+    // });
+
+    // Route::group(['prefix' => 'newstatereview', 'as' => 'newstatereview.'], function (){
+    // 	Route::get('/', 'BaseTransfer\Pk01\NewStateReviewController@index')->name('index');
+    // 	Route::get('/{id}/show', 'BaseTransfer\Pk01\NewStateReviewController@show')->name('show');
+    // 	Route::post('/{id}/update', 'BaseTransfer\Pk01\NewStateReviewController@update')->name('update');
+    // });
+
+    // Route::group(['prefix' => 'newstatesupport', 'as' => 'newstatesupport.'], function (){
+    // 	Route::get('/', 'BaseTransfer\Pk01\NewStateSupportController@index')->name('index');
+    // 	Route::get('/{id}/show', 'BaseTransfer\Pk01\NewStateSupportController@show')->name('show');
+    // 	Route::post('/{id}/update', 'BaseTransfer\Pk01\NewStateSupportController@update')->name('update');
+    // });
+
+    // ////////
+
+    // Route::group(['prefix' => 'oldssdsubmission', 'as' => 'oldssdsubmission.'], function (){
+    // 	Route::get('/', 'BaseTransfer\Pk01\OldSsdSubmissionController@index')->name('index');
+    // 	Route::get('/{id}/show', 'BaseTransfer\Pk01\OldSsdSubmissionController@show')->name('show');
+    // 	Route::post('/{id}/update', 'BaseTransfer\Pk01\OldSsdSubmissionController@update')->name('update');
+    // });
+
+    // Route::group(['prefix' => 'paymentreceipt', 'as' => 'paymentreceipt.'], function (){
+    // 	Route::get('/', 'BaseTransfer\Pk01\PaymentReceiptController@index')->name('index');
+    // 	Route::get('/{id}/show', 'BaseTransfer\Pk01\PaymentReceiptController@show')->name('show');
+    // 	Route::post('/{id}/update', 'BaseTransfer\Pk01\PaymentReceiptController@update')->name('update');
+    // });
+
+    // Route::group(['prefix' => 'validatepayment', 'as' => 'validatepayment.'], function (){
+    // 	Route::get('/', 'BaseTransfer\Pk01\ValidatePaymentController@index')->name('index');
+    // 	Route::get('/{id}/show', 'BaseTransfer\Pk01\ValidatePaymentController@show')->name('show');
+    // 	Route::post('/{id}/update', 'BaseTransfer\Pk01\ValidatePaymentController@update')->name('update');
+    // });
+
+    // Route::group(['prefix' => 'printlicense', 'as' => 'printlicense.'], function (){
+    // 	Route::get('/', 'BaseTransfer\Pk01\PrintLicenseController@index')->name('index');
+    // 	Route::get('/{id}/show', 'BaseTransfer\Pk01\PrintLicenseController@show')->name('show');
+    // 	Route::post('/{id}/update', 'BaseTransfer\Pk01\PrintLicenseController@update')->name('update');
+    // });
+});
+//============================END - IRFAN=================================
+
+// PP-PT-01 Peralatan Tambahan Routes - Hazman (Zafir)
+
+// MIGRATION FILES
+// database\migrations\2025_10_24_000000_create_peralatan_tambahan_schema_tables.php
+
+// SEEDER FILES
+// database\seeders\PeralatanTambahanSeederFull.php
+// database\seeders\PeralatanTambahanRolesSeeder.php
+require __DIR__ . '/peralatan-tambahan.php';
+
+Route::post('/button-action', [App\Http\Controllers\Systems\AppointmentController::class, 'handleButton'])->name('button.action');
 
     // PPV05A
     Route::group(['prefix' => 'ppv-mppi', 'as' => 'ppv-mppi.'], function () {

@@ -123,7 +123,7 @@
                                             <div class="tab-pane fade" id="tindakan" role="tabpanel" aria-labelledby="tindakan-tab">
 
                                                 <form method="POST" id="submitSemakan"
-                                                    action="{{ route('PP-PVP-02.FAD.STORE', ['application_id' => $application->id]) }}"
+                                                    action="{{ route('PP-PVP-01.fad.store', ['application_id' => $application->id]) }}"
                                                     enctype="multipart/form-data" {{-- onsubmit="sessionStorage.clear();" --}}>
                                                     @csrf
 

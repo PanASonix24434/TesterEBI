@@ -19,17 +19,32 @@
 
         <tbody>
             @forelse ($inspections as $ins)
+                @php
+                    $app = $ins->application ?? null;
+                    $vessel = $app?->vessel ?? null;
+                    $lpi = $ins->lpiInspection ?? null;
+                    $regNo = $vessel?->registration_no ?? '-';
+                    $date = $lpi?->inspection_date;
+                    $validUntil = $lpi?->inspection_valid_until;
+                    $inspector = $lpi?->user?->name ?? '-';
+                    $dateStr = $date ? $date->format('d-m-y') : '-';
+                    $validUntilStr = $validUntil ? $validUntil->format('d-m-y') : '-';
+                    $isExpired = $validUntil ? $validUntil->isPast() : null; // null => unknown
+                @endphp
+
                 <tr>
                     <td>{{ $loop->iteration }}</td>
-                    <td>{{ $ins->application->vessel->registration_no }}</td>
-                    <td>{{ $ins->lpiInspection->inspection_date->format('d-m-y') }}</td>
-                    <td>{{ $ins->lpiInspection->inspection_valid_until->format('d-m-y') }}</td>
-                    <td>{{ $ins->lpiInspection->user->name }}</td>
+                    <td>{{ $regNo }}</td>
+                    <td>{{ $dateStr }}</td>
+                    <td>{{ $validUntilStr }}</td>
+                    <td>{{ $inspector }}</td>
                     <td>
-                        @if ($ins->inspection_valid_until && $ins->inspection_valid_until->isPast())
+                        @if ($isExpired === true)
                             <span class="badge bg-danger">Tidak Sah</span>
-                        @else
+                        @elseif ($isExpired === false)
                             <span class="badge bg-success">Sah</span>
+                        @else
+                            <span class="badge bg-secondary">Tidak Pasti</span>
                         @endif
                     </td>
                     <td>
@@ -44,5 +59,6 @@
                 </tr>
             @endforelse
         </tbody>
+
     </table>
 </div>

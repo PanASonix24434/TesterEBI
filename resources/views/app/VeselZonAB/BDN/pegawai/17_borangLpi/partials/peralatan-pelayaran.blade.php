@@ -108,8 +108,17 @@
                 <tr>
                     <td style="width: 23%;">Gambar MTU/AIS</td>
                     <td>
-                        <input type="file" name="gambar_mtu_ais" class="form-control" accept="image/*">
-                        @if(!empty($lpiData) && !empty($lpiData->mtu_ais_picture_path))
+                        <input type="hidden" name="existing_files[gambar_mtu_ais]" value="{{ $lpiData->mtu_ais_picture_path ?? '' }}">
+                        @php
+                            $hasMtuAisImage = !empty(optional($lpiData)->mtu_ais_picture_path);
+                        @endphp
+                        <input type="file"
+                               name="gambar_mtu_ais"
+                               class="form-control"
+                               accept="image/*"
+                               data-existing="{{ $hasMtuAisImage ? 'true' : 'false' }}"
+                               {{ $hasMtuAisImage ? '' : 'required' }}>
+                        @if($hasMtuAisImage)
                             <a href="#" class="ms-2 image-modal-link" data-image-url="{{ asset('storage/' . $lpiData->mtu_ais_picture_path) }}">Lihat Gambar</a>
                         @endif
                     </td>
@@ -117,8 +126,17 @@
                 <tr>
                     <td style="width: 23%;">Gambar Lampu Pelayaran</td>
                     <td>
-                        <input type="file" name="gambar_lampu" class="form-control" accept="image/*">
-                        @if(!empty($lpiData) && !empty($lpiData->shipping_lights_picture_path))
+                        <input type="hidden" name="existing_files[gambar_lampu]" value="{{ $lpiData->shipping_lights_picture_path ?? '' }}">
+                        @php
+                            $hasLampImage = !empty(optional($lpiData)->shipping_lights_picture_path);
+                        @endphp
+                        <input type="file"
+                               name="gambar_lampu"
+                               class="form-control"
+                               accept="image/*"
+                               data-existing="{{ $hasLampImage ? 'true' : 'false' }}"
+                               {{ $hasLampImage ? '' : 'required' }}>
+                        @if($hasLampImage)
                             <a href="#" class="ms-2 image-modal-link" data-image-url="{{ asset('storage/' . $lpiData->shipping_lights_picture_path) }}">Lihat Gambar</a>
                         @endif
                     </td>
@@ -126,8 +144,17 @@
                 <tr>
                     <td style="width: 23%;">Gambar CCTV/EMS</td>
                     <td>
-                        <input type="file" name="gambar_cctv" class="form-control" accept="image/*">
-                        @if(!empty($lpiData) && !empty($lpiData->cctv_picture_path))
+                        <input type="hidden" name="existing_files[gambar_cctv]" value="{{ $lpiData->cctv_picture_path ?? '' }}">
+                        @php
+                            $hasCctvImage = !empty(optional($lpiData)->cctv_picture_path);
+                        @endphp
+                        <input type="file"
+                               name="gambar_cctv"
+                               class="form-control"
+                               accept="image/*"
+                               data-existing="{{ $hasCctvImage ? 'true' : 'false' }}"
+                               {{ $hasCctvImage ? '' : 'required' }}>
+                        @if($hasCctvImage)
                             <a href="#" class="ms-2 image-modal-link" data-image-url="{{ asset('storage/' . $lpiData->cctv_picture_path) }}">Lihat Gambar</a>
                         @endif
                     </td>
