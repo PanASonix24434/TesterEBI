@@ -33,7 +33,6 @@ use App\Http\Controllers\NelayanDarat\senarai;
 use App\Http\Controllers\NelayanDarat\tukarEnjin;
 use App\Http\Controllers\NelayanDarat\tukarPeralatan;
 use App\Http\Controllers\ProfileVesel\ProfileVeselController;
-use App\Http\Controllers\PublicController;
 use App\Http\Controllers\SubsistenceAllowance\SubAllowanceHelperController;
 use App\Http\Controllers\SubsistenceAllowancePayment\SubPayApprovalStateController;
 use App\Http\Controllers\SubsistenceAllowancePayment\SubPayGenerateAllocationController;
@@ -4720,3 +4719,5 @@ require __DIR__.'/PP_GE_01.php';
 Route::get('/approval-letter', function () {
     return view('app.boat.letter.approval-letter');
 })->name('approval.letter.show');
+
+require __DIR__."/PP_GK_01.php";
