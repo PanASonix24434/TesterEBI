@@ -24,7 +24,7 @@
 #             git fetch origin main
 #             git reset --hard origin/main
 
-name: Pull Main Branch
+name: Deploy to All Servers
 
 on:
   push:
@@ -32,22 +32,53 @@ on:
       - main
 
 jobs:
-  pull:
+  # ──────────────────────────────
+  # Server 1 (your old server – already working)
+  # ──────────────────────────────
+  deploy-old-server:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v3
+      - name: Deploy to Old Server
+        uses: appleboy/ssh-action@v1.0.3
         with:
-          fetch-depth: 0   # important for fetch/reset
+          host: ${{ secrets.SERVER_HOST }} # your old server
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.DEPLOY_KEY }}
+          port: 443
+          script: |
+            cd /var/www/html/elesen2
+            git pull origin main
+            # Add your restart commands here if needed
+  # ──────────────────────────────
+  # Server 2 (your CURRENT server you’re working on now)
+  # ──────────────────────────────
+  deploy-new-server:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to New Server EBI Server
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.EBI_SERVER_HOST }} # ← add this secret
+          username: deploy # the user we created
+          key: ${{ secrets.EBI_DEPLOY_KEY }} # ← add this secret (private key)
+          port: 22 # normal SSH port
+          script: |
+            cd /var/www/html/elesen2
+            git pull origin main
 
-      - name: Fetch origin main
-        run: |
-          git fetch origin main
+            # ↓↓ Add whatever you need to restart your app ↓↓
+            # Examples (uncomment what you use):
 
-      - name: Reset to origin/main
-        run: |
-          git reset --hard origin/main
+            # If you use PM2 (Node.js)
+            # pm2 reload elesen2 --env production
 
-#       - name: Print message
-#         run: echo "Workflow triggered on main branch"
+            # If you use systemd service
+            # sudo systemctl restart elesen2.service
+
+            # If Docker Compose
+            # docker compose -f docker-compose.prod.yml up -d --build
+
+            # If plain PHP/Nginx
+            # sudo systemctl reload nginx
+
+            echo "New server deployed successfully!"
