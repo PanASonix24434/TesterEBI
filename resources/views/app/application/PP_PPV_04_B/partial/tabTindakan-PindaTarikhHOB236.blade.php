@@ -1,5 +1,5 @@
 @php
-  /** @var \App\Models\Ppv04bApplyDateHobOne|null $pindaHob */
+  /** @var \App\Models\PP_PPV_04_B\Ppv04bApplyDateHobOne|null $pindaHob */
   $inspectionConfirm = old('inspection_confirm_flag', optional($pindaHob)->inspection_confirm_flag);
   $dateNew           = old('inspection_date_new', optional(optional($pindaHob)->inspection_date_new)->format('Y-m-d'));
   $timeNew           = old('inspection_time_new', optional($pindaHob)->inspection_time_new);
@@ -11,16 +11,21 @@
   $inspectionTimeNew = optional($pindaHob)->inspection_time_new;
   $inspectionLocNew  = optional($pindaHob)->inspection_location_new;
 
-  $displayDate = null;
-  if ($inspectionDateNew) {
+  $janaSuratConfig = $janaSuratConfig ?? [];
+  $meetingDisplayDate = $janaSuratConfig['displayDate'] ?? null;
+  $meetingDisplayTime = $janaSuratConfig['displayTime'] ?? null;
+  $meetingDisplayLocation = $janaSuratConfig['displayLocation'] ?? null;
+
+  $displayDate = $meetingDisplayDate;
+  if (! $displayDate && $inspectionDateNew) {
       $dateObj = $inspectionDateNew instanceof \Carbon\CarbonInterface
           ? $inspectionDateNew
           : \Carbon\Carbon::parse($inspectionDateNew);
       $displayDate = $dateObj->translatedFormat('d M Y');
   }
 
-  $displayTime = null;
-  if ($inspectionTimeNew) {
+  $displayTime = $meetingDisplayTime;
+  if (! $displayTime && $inspectionTimeNew) {
       try {
           $timeObj = $inspectionTimeNew instanceof \Carbon\CarbonInterface
               ? $inspectionTimeNew
@@ -31,7 +36,7 @@
       }
   }
 
-  $displayLocation = $inspectionLocNew;
+  $displayLocation = $meetingDisplayLocation ?? $inspectionLocNew;
 @endphp
 
 <!-- Pinda Tarikh Pemeriksaan Vesel -->

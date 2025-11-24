@@ -136,52 +136,52 @@ class ResitBayaranController extends Controller
 
 
         // Ensure statuses 225 (FAN) & 248 (KDP negatif) exist and capture *all* matching IDs (seed may create duplicates)
-$statusDefinitions = [
-    '225' => [
-        'name' => 'FAN Nombor Lesen & Geran Lama',
-        'description' => 'Rekod nombor lesen & geran lama',
-        'order' => 225,
-    ],
-    '248' => [
-        'name' => 'KDP Pengesahan Bayaran (Negatif)',
-        'description' => 'KDP sahkan bayaran (negatif)',
-        'order' => 248,
-    ],
-];
+        $statusDefinitions = [
+            '225' => [
+                'name' => 'FAN Nombor Lesen & Geran Lama',
+                'description' => 'Rekod nombor lesen & geran lama',
+                'order' => 225,
+            ],
+            '248' => [
+                'name' => 'KDP Pengesahan Bayaran (Negatif)',
+                'description' => 'KDP sahkan bayaran (negatif)',
+                'order' => 248,
+            ],
+        ];
 
-foreach ($statusDefinitions as $code => $definition) {
-    CodeMaster::seed('ppv04b-TT', $code, $definition['name'], $definition['description'], $definition['order']);
-}
+        foreach ($statusDefinitions as $code => $definition) {
+            CodeMaster::seed('ppv04b-TT', $code, $definition['name'], $definition['description'], $definition['order']);
+        }
 
-$statusIds = CodeMaster::where('type', 'ppv04b-TT')
-    ->whereIn('code', array_keys($statusDefinitions))
-    ->pluck('id')
-    ->filter()
-    ->values();
+        $statusIds = CodeMaster::where('type', 'ppv04b-TT')
+            ->whereIn('code', array_keys($statusDefinitions))
+            ->pluck('id')
+            ->filter()
+            ->values();
 
-// Query PPV04B using CM id columns (type/status) + entity scoping
-$applications = collect();
+        // Query PPV04B using CM id columns (type/status) + entity scoping
+        $applications = collect();
 
-if ($applicationTypeId && $statusIds->isNotEmpty()) {
-    $query = Ppv04b::with(['applicationType', 'applicationStatus', 'user', 'vessel'])
-        ->where('application_type_cm_id', $applicationTypeId)
-        ->whereIn('application_status_cm_id', $statusIds);
+        if ($applicationTypeId && $statusIds->isNotEmpty()) {
+            $query = Ppv04b::with(['applicationType', 'applicationStatus', 'user', 'vessel'])
+                ->where('application_type_cm_id', $applicationTypeId)
+                ->whereIn('application_status_cm_id', $statusIds);
 
-    // Scope by user's entity when available (avoid cross-entity leakage)
-    if (\Illuminate\Support\Facades\Schema::hasColumn('users', 'entity_id') && !empty($user->entity_id)) {
-        $query->whereHas('user', function ($q) use ($user) {
-            $q->where('entity_id', $user->entity_id);
-        });
-    }
+            // Scope by user's entity when available (avoid cross-entity leakage)
+            // if (\Illuminate\Support\Facades\Schema::hasColumn('users', 'entity_id') && !empty($user->entity_id)) {
+            //     $query->whereHas('user', function ($q) use ($user) {
+            //         $q->where('entity_id', $user->entity_id);
+            //     });
+            // }
 
-    $applications = $query->orderByDesc('created_at')->get();
-}
+            $applications = $query->orderByDesc('created_at')->get();
+        }
 
-$segment1       = request()->segment(1);
-$segment2       = request()->segment(2);
-$currentUrlPath = '/' . $segment1 . '/' . $segment2;
+        $segment1 = request()->segment(1);
+        $segment2 = request()->segment(2);
+        $currentUrlPath = '/' . $segment1 . '/' . $segment2;
 
-$moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
+        $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
 
 
         $positiveFeedback = $this->positiveFeedback;

@@ -70,109 +70,109 @@ class PindaHOBController extends Controller
 
     //     ));
     // }
-public function index()
-{
-    $user     = Auth::user();
-    $roleName = $user->roles()->pluck('name')->first();
+    public function index()
+    {
+        $user = Auth::user();
+        $roleName = $user->roles()->pluck('name')->first();
 
-    // Resolve application type (PP-PPV-04-B)
-    $applicationType   = CodeMaster::getApplicationTypeByCode($this->applicationType);
-    $applicationTypeId = optional($applicationType)->id
-        ?? CodeMaster::where('type', 'application_type')
-            ->where('code', $this->applicationType)
-            ->value('id');
+        // Resolve application type (PP-PPV-04-B)
+        $applicationType = CodeMaster::getApplicationTypeByCode($this->applicationType);
+        $applicationTypeId = optional($applicationType)->id
+            ?? CodeMaster::where('type', 'application_type')
+                ->where('code', $this->applicationType)
+                ->value('id');
 
-    // // Ensure status 209 exists, then resolve its id
-    // CodeMaster::seed('ppv04b-TT', '209', 'KCSPT Input Pemeriksaan HOB', 'KCSPT cadang/susun HOB', 209);
-    // $status209Id = CodeMaster::where('type', 'ppv04b-TT')
-    //     ->where('code', '209')
-    //     ->value('id');
+        // // Ensure status 209 exists, then resolve its id
+        // CodeMaster::seed('ppv04b-TT', '209', 'KCSPT Input Pemeriksaan HOB', 'KCSPT cadang/susun HOB', 209);
+        // $status209Id = CodeMaster::where('type', 'ppv04b-TT')
+        //     ->where('code', '209')
+        //     ->value('id');
 
-    // // Pull PPV04B applications using CM id columns (type/status)
-    // $applications = collect();
-    // if ($applicationTypeId && $status209Id) {
-    //     $applications = Ppv04b::with(['applicationType', 'applicationStatus', 'user', 'vessel'])
-    //         ->where('application_type_cm_id',  $applicationTypeId)
-    //         ->where('application_status_cm_id', $status209Id)
-    //         // mirror your original scoping by user's entity_id
-    //         ->whereHas('user', function ($q) use ($user) {
-    //             $q->where('entity_id', $user->entity_id);
-    //         })
-    //         ->orderBy('created_at', 'desc')
-    //         ->get();
-    // }
+        // // Pull PPV04B applications using CM id columns (type/status)
+        // $applications = collect();
+        // if ($applicationTypeId && $status209Id) {
+        //     $applications = Ppv04b::with(['applicationType', 'applicationStatus', 'user', 'vessel'])
+        //         ->where('application_type_cm_id',  $applicationTypeId)
+        //         ->where('application_status_cm_id', $status209Id)
+        //         // mirror your original scoping by user's entity_id
+        //         ->whereHas('user', function ($q) use ($user) {
+        //             $q->where('entity_id', $user->entity_id);
+        //         })
+        //         ->orderBy('created_at', 'desc')
+        //         ->get();
+        // }
 
-    // $segment1       = request()->segment(1);
-    // $segment2       = request()->segment(2);
-    // $currentUrlPath = '/' . $segment1 . '/' . $segment2;
+        // $segment1       = request()->segment(1);
+        // $segment2       = request()->segment(2);
+        // $currentUrlPath = '/' . $segment1 . '/' . $segment2;
 
-    // $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
+        // $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
 
-    // $positiveFeedback = $this->positiveFeedback;
-    // $negativeFeedback = $this->negativeFeedback;
-
-
+        // $positiveFeedback = $this->positiveFeedback;
+        // $negativeFeedback = $this->negativeFeedback;
 
 
 
 
-    // Ensure status 209 exists and capture *all* matching IDs (seed may create duplicates)
-CodeMaster::seed('ppv04b-TT', '209', 'KCSPT Input Pemeriksaan HOB', 'KCSPT cadang/susun HOB', 209);
-$status209Ids = CodeMaster::where('type', 'ppv04b-TT')
-    ->where('code', '209')
-    ->pluck('id');
 
-// Pull PPV04B applications using CM id columns (type/status)
-$applications = collect();
-if ($applicationTypeId && $status209Ids->isNotEmpty()) {
-    $query = Ppv04b::with(['applicationType', 'applicationStatus', 'user', 'vessel'])
-        ->where('application_type_cm_id', $applicationTypeId)
-        ->whereIn('application_status_cm_id', $status209Ids);
 
-    // Scope by user's entity when available (prevents cross-entity leakage)
-    if (Schema::hasColumn('users', 'entity_id') && !empty($user->entity_id)) {
-        $query->whereHas('user', function ($q) use ($user) {
-            $q->where('entity_id', $user->entity_id);
-        });
+        // Ensure status 209 exists and capture *all* matching IDs (seed may create duplicates)
+        CodeMaster::seed('ppv04b-TT', '209', 'KCSPT Input Pemeriksaan HOB', 'KCSPT cadang/susun HOB', 209);
+        $status209Ids = CodeMaster::where('type', 'ppv04b-TT')
+            ->where('code', '209')
+            ->pluck('id');
+
+        // Pull PPV04B applications using CM id columns (type/status)
+        $applications = collect();
+        if ($applicationTypeId && $status209Ids->isNotEmpty()) {
+            $query = Ppv04b::with(['applicationType', 'applicationStatus', 'user', 'vessel'])
+                ->where('application_type_cm_id', $applicationTypeId)
+                ->whereIn('application_status_cm_id', $status209Ids);
+
+            // Scope by user's entity when available (prevents cross-entity leakage)
+            // if (Schema::hasColumn('users', 'entity_id') && !empty($user->entity_id)) {
+            //     $query->whereHas('user', function ($q) use ($user) {
+            //         $q->where('entity_id', $user->entity_id);
+            //     });
+            // }
+
+            $applications = $query->orderBy('created_at', 'desc')->get();
+        }
+
+        $segment1 = request()->segment(1);
+        $segment2 = request()->segment(2);
+        $currentUrlPath = '/' . $segment1 . '/' . $segment2;
+
+        $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
+
+        $positiveFeedback = $this->positiveFeedback;
+        $negativeFeedback = $this->negativeFeedback;
+
+
+        return view('app.application.PP_PPV_04_B.B.Pegawai.PindaTarikhHOB.index', compact(
+            'applications',
+            'positiveFeedback',
+            'negativeFeedback',
+            'applicationType',
+            'moduleName',
+            'roleName'
+        ));
     }
-
-    $applications = $query->orderBy('created_at', 'desc')->get();
-}
-
-$segment1       = request()->segment(1);
-$segment2       = request()->segment(2);
-$currentUrlPath = '/' . $segment1 . '/' . $segment2;
-
-$moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
-
-$positiveFeedback = $this->positiveFeedback;
-$negativeFeedback = $this->negativeFeedback;
-
-
-    return view('app.application.PP_PPV_04_B.B.Pegawai.PindaTarikhHOB.index', compact(
-        'applications',
-        'positiveFeedback',
-        'negativeFeedback',
-        'applicationType',
-        'moduleName',
-        'roleName'
-    ));
-}
 
 
     public function create()
     {
-        $user     = Auth::user();
+        $user = Auth::user();
         $roleName = $user->roles()->pluck('name')->first();
 
         $applicationTypeCode = $this->applicationType;
-        $applicationType     = CodeMaster::getApplicationTypeByCode($applicationTypeCode);
-        $applicationTypeId   = CodeMaster::where('code', $applicationTypeCode)->value('id');
+        $applicationType = CodeMaster::getApplicationTypeByCode($applicationTypeCode);
+        $applicationTypeId = CodeMaster::where('code', $applicationTypeCode)->value('id');
 
         $currentUrlPath = '/' . request()->segment(1) . '/' . request()->segment(2);
-        $moduleName     = DB::table('modules')->where('url', $currentUrlPath)->first();
+        $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
 
-                $ppv04bId = request()->query('ppv04b_id') ?: request()->query('application');
+        $ppv04bId = request()->query('ppv04b_id') ?: request()->query('application');
 
         $pindaHob = null;
 
@@ -203,20 +203,14 @@ $negativeFeedback = $this->negativeFeedback;
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'ppv04b_id'               => ['required', 'uuid', 'exists:ppv04bs,id'],
+            'ppv04b_id' => ['required', 'uuid', 'exists:ppv04bs,id'],
             'inspection_confirm_flag' => ['required', 'in:sah,pinda'],
-            'inspection_date_new'     => ['nullable', 'date', 'after_or_equal:today', 'required_if:inspection_confirm_flag,pinda'],
-            'inspection_time_new'     => ['nullable', 'date_format:H:i', 'required_if:inspection_confirm_flag,pinda'],
+            'inspection_date_new' => ['nullable', 'date', 'after_or_equal:today', 'required_if:inspection_confirm_flag,pinda'],
+            'inspection_time_new' => ['nullable', 'date_format:H:i', 'required_if:inspection_confirm_flag,pinda'],
             'inspection_location_new' => ['nullable', 'string', 'max:255', 'required_if:inspection_confirm_flag,pinda'],
             // 'kc_bio_id'               => ['required', 'uuid', 'exists:users,id'],
-            'final_remarks'           => ['nullable', 'string', 'max:1000'],
+            'final_remarks' => ['nullable', 'string', 'max:1000'],
         ]);
-
-        if ($validated['inspection_confirm_flag'] !== 'pinda') {
-            $validated['inspection_date_new']     = null;
-            $validated['inspection_time_new']     = null;
-            $validated['inspection_location_new'] = null;
-        }
 
         $userId = (string) Auth::id();
 
@@ -236,20 +230,34 @@ $negativeFeedback = $this->negativeFeedback;
                     ->lockForUpdate()
                     ->first();
 
-                if (! $record) {
-                    $record             = new Ppv04bApplyDateHobOne();
-                    $record->ppv04b_id  = $validated['ppv04b_id'];
+                $existingInspectionDate = optional($record)->inspection_date;
+                $existingInspectionTime = optional($record)->inspection_time;
+                $existingInspectionLocation = optional($record)->inspection_location;
+
+                if (!$record) {
+                    $record = new Ppv04bApplyDateHobOne();
+                    $record->ppv04b_id = $validated['ppv04b_id'];
                     $record->created_by = $userId;
+                }
+
+                $inspectionDateNew = $validated['inspection_date_new'];
+                $inspectionTimeNew = $validated['inspection_time_new'];
+                $inspectionLocationNew = $validated['inspection_location_new'];
+
+                if ($validated['inspection_confirm_flag'] !== 'pinda') {
+                    $inspectionDateNew = $existingInspectionDate ?? $inspectionDateNew;
+                    $inspectionTimeNew = $existingInspectionTime ?? $inspectionTimeNew;
+                    $inspectionLocationNew = $existingInspectionLocation ?? $inspectionLocationNew;
                 }
 
                 $record->fill([
                     'inspection_confirm_flag' => $validated['inspection_confirm_flag'],
-                    'inspection_date_new'     => $validated['inspection_date_new'],
-                    'inspection_time_new'     => $validated['inspection_time_new'],
-                    'inspection_location_new' => $validated['inspection_location_new'],
+                    'inspection_date_new' => $inspectionDateNew,
+                    'inspection_time_new' => $inspectionTimeNew,
+                    'inspection_location_new' => $inspectionLocationNew,
                     // 'kc_bio_id'               => $validated['kc_bio_id'],
-                    'final_remarks'           => $validated['final_remarks'] ?? null,
-                    'updated_by'              => $userId,
+                    'final_remarks' => $validated['final_remarks'] ?? null,
+                    'updated_by' => $userId,
                 ]);
 
                 if ($validated['inspection_confirm_flag'] === 'pinda') {
@@ -259,26 +267,26 @@ $negativeFeedback = $this->negativeFeedback;
                 $record->save();
 
                 $app = Ppv04b::lockForUpdate()->findOrFail($validated['ppv04b_id']);
-                $app->application_type_cm_id   = $applicationType->id;
+                $app->application_type_cm_id = $applicationType->id;
                 $app->application_status_cm_id = $status210->id;
-                $app->status                   = Ppv04b::STATUS_PENDING;
-                $app->updated_by               = $userId;
+                $app->status = Ppv04b::STATUS_PENDING;
+                $app->updated_by = $userId;
                 $app->save();
 
-                $application    = $app;
+                $application = $app;
                 $pindaHobRecord = $record;
             });
         } catch (\Throwable $e) {
             Log::error('PPV04B Pinda Tarikh HOB submission failed', [
-                'user_id'         => $userId,
-                'ppv04b_id'       => $validated['ppv04b_id'] ?? null,
-                'request_method'  => $request->method(),
-                'request_url'     => $request->fullUrl(),
-                'request_ip'      => $request->ip(),
-                'session_id'      => optional($request->session())->getId(),
+                'user_id' => $userId,
+                'ppv04b_id' => $validated['ppv04b_id'] ?? null,
+                'request_method' => $request->method(),
+                'request_url' => $request->fullUrl(),
+                'request_ip' => $request->ip(),
+                'session_id' => optional($request->session())->getId(),
                 'request_payload' => $request->except(['_token']),
-                'user_agent'      => $request->userAgent(),
-                'exception'       => $e,
+                'user_agent' => $request->userAgent(),
+                'exception' => $e,
             ]);
 
             return back()
@@ -287,7 +295,7 @@ $negativeFeedback = $this->negativeFeedback;
         }
 
         if ($application && $pindaHobRecord) {
-            $application    = $application->fresh(['user', 'vessel']);
+            $application = $application->fresh(['user', 'vessel']);
             $pindaHobRecord = $pindaHobRecord->fresh();
 
             if ($application && $pindaHobRecord) {
@@ -297,7 +305,7 @@ $negativeFeedback = $this->negativeFeedback;
 
         return redirect()
             ->route('PP-PPV-04-B.PindaHOB.index', [
-                'ppv04b_id'   => $validated['ppv04b_id'],
+                'ppv04b_id' => $validated['ppv04b_id'],
                 'application' => $validated['ppv04b_id'],
             ])
             ->with('success', 'Maklumat pindaan tarikh HOB berjaya disimpan.');
@@ -308,9 +316,9 @@ $negativeFeedback = $this->negativeFeedback;
         $authUser = Auth::user();
         $recipientEmail = optional($authUser)->email;
 
-        if (! $recipientEmail) {
+        if (!$recipientEmail) {
             Log::warning('PPV04B HOB inspection email skipped: missing recipient email', [
-                'ppv04b_id'    => $application->getKey(),
+                'ppv04b_id' => $application->getKey(),
                 'auth_user_id' => optional($authUser)->getKey(),
             ]);
 
@@ -321,11 +329,11 @@ $negativeFeedback = $this->negativeFeedback;
         $meetingTime = $pindaHob->inspection_time_new;
         $meetingPlace = $pindaHob->inspection_location_new;
 
-        if (! $meetingDate || ! $meetingTime || ! $meetingPlace) {
+        if (!$meetingDate || !$meetingTime || !$meetingPlace) {
             Log::warning('PPV04B HOB inspection email skipped: incomplete meeting details', [
-                'ppv04b_id'     => $application->getKey(),
-                'meeting_date'  => $meetingDate,
-                'meeting_time'  => $meetingTime,
+                'ppv04b_id' => $application->getKey(),
+                'meeting_date' => $meetingDate,
+                'meeting_time' => $meetingTime,
                 'meeting_place' => $meetingPlace,
             ]);
 
@@ -334,23 +342,23 @@ $negativeFeedback = $this->negativeFeedback;
 
         $data = [
             'meeting_title' => 'JEMPUTAN KE PEMERIKSAAN HOB',
-            'meeting_date'  => $meetingDate,
-            'meeting_time'  => $meetingTime,
+            'meeting_date' => $meetingDate,
+            'meeting_time' => $meetingTime,
             'meeting_place' => $meetingPlace,
-            'vessel'        => optional($application->vessel)->no_pendaftaran ?? '-',
-            'staff'         => optional($authUser)->name ?? 'Jabatan Perikanan Malaysia',
-            'ref_no'        => $application->reference_no ?? '-',
-            'date'          => now()->format('d/m/Y'),
+            'vessel' => optional($application->vessel)->no_pendaftaran ?? '-',
+            'staff' => optional($authUser)->name ?? 'Jabatan Perikanan Malaysia',
+            'ref_no' => $application->reference_no ?? '-',
+            'date' => now()->format('d/m/Y'),
         ];
 
         try {
             Mail::to($recipientEmail)->send(new JanaSuratKickoffMeetingppv04b($data));
         } catch (\Throwable $e) {
             Log::error('PPV04B HOB inspection email failed to send', [
-                'ppv04b_id'    => $application->getKey(),
+                'ppv04b_id' => $application->getKey(),
                 'auth_user_id' => optional($authUser)->getKey(),
-                'email'        => $recipientEmail,
-                'exception'    => $e,
+                'email' => $recipientEmail,
+                'exception' => $e,
             ]);
         }
     }

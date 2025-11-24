@@ -34,10 +34,10 @@ class JanaSuratHobController extends Controller
 
     public function index()
     {
-        $user     = Auth::user();
+        $user = Auth::user();
         $roleName = $user?->roles()->pluck('name')->first();
 
-        $applicationType   = CodeMaster::getApplicationTypeByCode($this->applicationType);
+        $applicationType = CodeMaster::getApplicationTypeByCode($this->applicationType);
         $applicationTypeId = optional($applicationType)->id
             ?? CodeMaster::where('type', 'application_type')
                 ->where('code', $this->applicationType)
@@ -80,37 +80,37 @@ class JanaSuratHobController extends Controller
 
 
         // Ensure status 210 exists and capture *all* matching IDs (seed may create duplicates)
-CodeMaster::seed('ppv04b-TT', '210', 'KCBIO Sah Tarikh HOB', 'KCBIO sahkan tarikh HOB', 210);
-$status210Ids = CodeMaster::where('type', 'ppv04b-TT')
-    ->where('code', '210')
-    ->pluck('id');
+        CodeMaster::seed('ppv04b-TT', '210', 'KCBIO Sah Tarikh HOB', 'KCBIO sahkan tarikh HOB', 210);
+        $status210Ids = CodeMaster::where('type', 'ppv04b-TT')
+            ->where('code', '210')
+            ->pluck('id');
 
-$applications = collect();
-if ($applicationTypeId && $status210Ids->isNotEmpty()) {
-    $query = Ppv04b::with(['applicationType', 'applicationStatus', 'user', 'vessel'])
-        ->where('application_type_cm_id', $applicationTypeId)
-        ->whereIn('application_status_cm_id', $status210Ids);
+        $applications = collect();
+        if ($applicationTypeId && $status210Ids->isNotEmpty()) {
+            $query = Ppv04b::with(['applicationType', 'applicationStatus', 'user', 'vessel'])
+                ->where('application_type_cm_id', $applicationTypeId)
+                ->whereIn('application_status_cm_id', $status210Ids);
 
-    // Scope by user's entity when available (avoid cross-entity leakage)
-    if (Schema::hasColumn('users', 'entity_id') && !empty($user->entity_id)) {
-        $query->whereHas('user', function ($q) use ($user) {
-            $q->where('entity_id', $user->entity_id);
-        });
-    }
+            // Scope by user's entity when available (avoid cross-entity leakage)
+            // if (Schema::hasColumn('users', 'entity_id') && !empty($user->entity_id)) {
+            //     $query->whereHas('user', function ($q) use ($user) {
+            //         $q->where('entity_id', $user->entity_id);
+            //     });
+            // }
 
-    $applications = $query->orderBy('created_at', 'desc')->get();
-}
+            $applications = $query->orderBy('created_at', 'desc')->get();
+        }
 
-$segment1       = request()->segment(1);
-$segment2       = request()->segment(2);
-$currentUrlPath = '/' . $segment1 . '/' . $segment2;
+        $segment1 = request()->segment(1);
+        $segment2 = request()->segment(2);
+        $currentUrlPath = '/' . $segment1 . '/' . $segment2;
 
-$moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
+        $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
 
-$positiveFeedback = $this->positiveFeedback;
-$negativeFeedback = $this->negativeFeedback;
+        $positiveFeedback = $this->positiveFeedback;
+        $negativeFeedback = $this->negativeFeedback;
 
-$statusInfo = $this->resolveStatusInfo('210', 'KCBIO Sah Tarikh HOB', 'KCBIO sahkan tarikh HOB');
+        $statusInfo = $this->resolveStatusInfo('210', 'KCBIO Sah Tarikh HOB', 'KCBIO sahkan tarikh HOB');
 
 
         return view('app.application.PP_PPV_04_B.B.Pegawai.JanaSuratHOB.index', compact(
@@ -126,17 +126,17 @@ $statusInfo = $this->resolveStatusInfo('210', 'KCBIO Sah Tarikh HOB', 'KCBIO sah
 
     public function create(Request $request)
     {
-        $user     = Auth::user();
+        $user = Auth::user();
         $roleName = $user?->roles()->pluck('name')->first();
 
         $applicationTypeCode = $this->applicationType;
-        $applicationType     = CodeMaster::getApplicationTypeByCode($applicationTypeCode);
-        $applicationTypeId   = CodeMaster::where('code', $applicationTypeCode)->value('id');
+        $applicationType = CodeMaster::getApplicationTypeByCode($applicationTypeCode);
+        $applicationTypeId = CodeMaster::where('code', $applicationTypeCode)->value('id');
 
-        $segment1       = request()->segment(1);
-        $segment2       = request()->segment(2);
+        $segment1 = request()->segment(1);
+        $segment2 = request()->segment(2);
         $currentUrlPath = '/' . $segment1 . '/' . $segment2;
-        $moduleName     = DB::table('modules')->where('url', $currentUrlPath)->first();
+        $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
 
         $ppv04bId = (string) ($request->query('ppv04b_id') ?: $request->query('application', ''));
 
@@ -144,7 +144,7 @@ $statusInfo = $this->resolveStatusInfo('210', 'KCBIO Sah Tarikh HOB', 'KCBIO sah
             ? Ppv04b::with(['applicationType', 'applicationStatus', 'user', 'vessel'])->find($ppv04bId)
             : null;
 
-        if ($ppv04bId && ! $application) {
+        if ($ppv04bId && !$application) {
             abort(404);
         }
 
@@ -163,18 +163,18 @@ $statusInfo = $this->resolveStatusInfo('210', 'KCBIO Sah Tarikh HOB', 'KCBIO sah
             ->whereKey($applicationUserId)
             ->first();
 
-        if (! $users) {
+        if (!$users) {
             $users = auth()->user();
         }
 
-        if (! $users) {
-            $users       = new \stdClass();
-            $users->id   = 0;
+        if (!$users) {
+            $users = new \stdClass();
+            $users->id = 0;
             $users->name = 'Guest';
         }
 
         // Ensure Auth::user() is never null for the layout
-        if (! Auth::check()) {
+        if (!Auth::check()) {
             // Try to use the application owner as the "current" user for this page
             $owner = $applicationUserId
                 ? User::select('id', 'name')->find($applicationUserId)
@@ -185,8 +185,8 @@ $statusInfo = $this->resolveStatusInfo('210', 'KCBIO Sah Tarikh HOB', 'KCBIO sah
                 Auth::login($owner, false);
             } else {
                 // Last-resort: set a temporary in-memory user so Auth::user()->name exists
-                $guest       = new User();
-                $guest->id   = 0;
+                $guest = new User();
+                $guest->id = 0;
                 $guest->name = 'Guest';
                 Auth::setUser($guest);
             }
@@ -235,9 +235,9 @@ $statusInfo = $this->resolveStatusInfo('210', 'KCBIO Sah Tarikh HOB', 'KCBIO sah
             ? Entity::select('id', 'parent_id', 'entity_level')->find($entityVessel->entity_id)
             : null;
 
-        if (! $entityLevel || (int) $entityLevel->entity_level !== 4) {
+        if (!$entityLevel || (int) $entityLevel->entity_level !== 4) {
             $current = $entityLevel;
-            $hops    = 0;
+            $hops = 0;
             while ($current && (int) $current->entity_level !== 4 && $hops < 8) {
                 $current = $current->parent_id
                     ? Entity::select('id', 'parent_id', 'entity_level')->find($current->parent_id)
@@ -264,6 +264,26 @@ $statusInfo = $this->resolveStatusInfo('210', 'KCBIO Sah Tarikh HOB', 'KCBIO sah
                 ->get()
             : collect();
 
+        $meetingDisplayDate = null;
+        if (!empty($meetingDetails['date'])) {
+            try {
+                $meetingDisplayDate = \Carbon\Carbon::parse($meetingDetails['date'])->translatedFormat('d M Y');
+            } catch (\Throwable $exception) {
+                $meetingDisplayDate = $meetingDetails['date'];
+            }
+        }
+
+        $meetingDisplayTime = null;
+        if (!empty($meetingDetails['time'])) {
+            try {
+                $meetingDisplayTime = \Carbon\Carbon::parse($meetingDetails['time'])->format('h:i A');
+            } catch (\Throwable $exception) {
+                $meetingDisplayTime = $meetingDetails['time'];
+            }
+        }
+
+        $meetingDisplayLocation = $meetingDetails['location'] ?? null;
+
         $statusOptions = $this->resolveStatusOptions([
             '236' => ['KCSPT Jana Surat HOB 1', 'KCSPT jana surat HOB 1'],
         ]);
@@ -271,12 +291,15 @@ $statusInfo = $this->resolveStatusInfo('210', 'KCBIO Sah Tarikh HOB', 'KCBIO sah
         $statusInfo = $this->resolveStatusInfo('236', 'KCSPT Jana Surat HOB 1', 'KCSPT jana surat HOB 1');
 
         $janaSuratConfig = [
-            'stageLabel'            => 'HOB 1',
-            'meetingDetails'        => $meetingDetails,
-            'statusOptions'         => $statusOptions,
+            'stageLabel' => 'HOB 1',
+            'meetingDetails' => $meetingDetails,
+            'displayDate' => $meetingDisplayDate,
+            'displayTime' => $meetingDisplayTime,
+            'displayLocation' => $meetingDisplayLocation,
+            'statusOptions' => $statusOptions,
             'defaultNextStatusCode' => '236',
-            'statusInfo'            => $statusInfo,
-            'submitLabel'           => 'Hantar Surat Jemputan',
+            'statusInfo' => $statusInfo,
+            'submitLabel' => 'Hantar Surat Jemputan',
         ];
 
         return view('app.application.PP_PPV_04_B.B.Pegawai.JanaSuratHOB.create', compact(
@@ -309,26 +332,26 @@ $statusInfo = $this->resolveStatusInfo('210', 'KCBIO Sah Tarikh HOB', 'KCBIO sah
             'next_status_code' => $request->input('next_status_code', '236'),
         ]);
 
-        
+
         $validated = $request->validate([
-            'ppv04b_id'        => ['required', 'uuid', 'exists:ppv04bs,id'],
-            'recipient_email'  => ['nullable', 'email'],
+            'ppv04b_id' => ['required', 'uuid', 'exists:ppv04bs,id'],
+            'recipient_email' => ['nullable', 'email'],
             'next_status_code' => ['required', Rule::in(['236'])],
-            'kc_bio_id'        => ['nullable', 'uuid', 'exists:users,id'],
-            'final_remarks'    => ['nullable', 'string', 'max:1000'],
+            'kc_bio_id' => ['nullable', 'uuid', 'exists:users,id'],
+            'final_remarks' => ['nullable', 'string', 'max:1000'],
         ]);
 
-        $user   = Auth::user();
+        $user = Auth::user();
         $userId = (string) $user?->getAuthIdentifier();
 
         CodeMaster::seed('ppv04b-TT', '236', 'KCSPT Jana Surat HOB 1', 'KCSPT jana surat HOB 1', 236);
 
         $application = Ppv04b::with(['user', 'vessel'])->findOrFail($validated['ppv04b_id']);
 
-        $applyDate     = Ppv04bApplyDateHobOne::where('ppv04b_id', $application->getKey())->first();
+        $applyDate = Ppv04bApplyDateHobOne::where('ppv04b_id', $application->getKey())->first();
         $meetingDetail = $this->extractHobOneMeetingDetails($applyDate);
 
-        if (! $meetingDetail['date'] || ! $meetingDetail['time'] || ! $meetingDetail['location']) {
+        if (!$meetingDetail['date'] || !$meetingDetail['time'] || !$meetingDetail['location']) {
             return back()
                 ->withInput()
                 ->with('error', 'Maklumat tarikh, masa atau lokasi HOB 1 tidak lengkap. Sila lengkapkan dahulu sebelum menjana surat.');
@@ -346,18 +369,18 @@ $statusInfo = $this->resolveStatusInfo('210', 'KCBIO Sah Tarikh HOB', 'KCBIO sah
         }
 
         $primaryRecipient = $recipients->shift();
-        $bccRecipients    = $recipients->all();
+        $bccRecipients = $recipients->all();
 
         $data = [
             'meeting_title' => 'JEMPUTAN PEMERIKSAAN HOB 1',
-            'meeting_date'  => $meetingDetail['date'],
-            'meeting_time'  => $meetingDetail['time'],
+            'meeting_date' => $meetingDetail['date'],
+            'meeting_time' => $meetingDetail['time'],
             'meeting_place' => $meetingDetail['location'],
-            'vessel'        => optional($application->vessel)->registration_no
+            'vessel' => optional($application->vessel)->registration_no
                 ?? optional($application->vessel)->no
                 ?? optional($application->vessel)->registrationNo
                 ?? '-',
-            'staff'  => optional($user)->name ?? 'Jabatan Perikanan Malaysia',
+            'staff' => optional($user)->name ?? 'Jabatan Perikanan Malaysia',
             'ref_no' => $application->reference_no
                 ?? $application->no_rujukan
                 ?? optional($application->fetchPin)->pin
@@ -372,8 +395,8 @@ $statusInfo = $this->resolveStatusInfo('210', 'KCBIO Sah Tarikh HOB', 'KCBIO sah
         } catch (\Throwable $exception) {
             Log::error('PPV04B HOB1 letter email failed', [
                 'ppv04b_id' => $application->getKey(),
-                'user_id'   => $userId,
-                'error'     => $exception->getMessage(),
+                'user_id' => $userId,
+                'error' => $exception->getMessage(),
             ]);
 
             return back()
@@ -394,7 +417,7 @@ $statusInfo = $this->resolveStatusInfo('210', 'KCBIO Sah Tarikh HOB', 'KCBIO sah
                 ->where('ppv04b_id', $application->getKey())
                 ->first();
 
-            if (! $mailRecord) {
+            if (!$mailRecord) {
                 $mailRecord = new Ppv04bMailInspectionOne([
                     'ppv04b_id' => $application->getKey(),
                 ]);
@@ -403,26 +426,26 @@ $statusInfo = $this->resolveStatusInfo('210', 'KCBIO Sah Tarikh HOB', 'KCBIO sah
 
             $mailRecord->fill([
                 'inspection_confirm_flag' => 'sah',
-                'inspection_date_new'     => $meetingDetail['date'],
-                'inspection_time_new'     => $meetingDetail['time'],
+                'inspection_date_new' => $meetingDetail['date'],
+                'inspection_time_new' => $meetingDetail['time'],
                 'inspection_location_new' => $meetingDetail['location'],
-                'updated_by'              => $userId,
+                'updated_by' => $userId,
             ]);
             $mailRecord->save();
 
             if ($applyDate) {
                 $applyDate->inspection_confirm_flag = 'sah';
-                $applyDate->kc_bio_id               = $validated['kc_bio_id'] ?? $applyDate->kc_bio_id;
-                $applyDate->final_remarks           = $validated['final_remarks'] ?? $applyDate->final_remarks;
-                $applyDate->updated_by              = $userId;
+                $applyDate->kc_bio_id = $validated['kc_bio_id'] ?? $applyDate->kc_bio_id;
+                $applyDate->final_remarks = $validated['final_remarks'] ?? $applyDate->final_remarks;
+                $applyDate->updated_by = $userId;
                 $applyDate->save();
             }
 
             $app = Ppv04b::lockForUpdate()->findOrFail($application->getKey());
-            $app->application_type_cm_id   = $applicationType->id;
+            $app->application_type_cm_id = $applicationType->id;
             $app->application_status_cm_id = $nextStatus->id;
-            $app->status                   = Ppv04b::STATUS_PENDING;
-            $app->updated_by               = $userId;
+            $app->status = Ppv04b::STATUS_PENDING;
+            $app->updated_by = $userId;
             $app->save();
         });
 
@@ -446,8 +469,8 @@ $statusInfo = $this->resolveStatusInfo('210', 'KCBIO Sah Tarikh HOB', 'KCBIO sah
         $location = $applyDate?->inspection_location_new;
 
         return [
-            'date'     => $rawDate ?: null,
-            'time'     => $rawTime ?: null,
+            'date' => $rawDate ?: null,
+            'time' => $rawTime ?: null,
             'location' => $location ?: null,
         ];
     }
@@ -464,7 +487,7 @@ $statusInfo = $this->resolveStatusInfo('210', 'KCBIO Sah Tarikh HOB', 'KCBIO sah
             ->get()
             ->map(function (CodeMaster $cm) {
                 return [
-                    'code'  => $cm->code,
+                    'code' => $cm->code,
                     'label' => $cm->name_ms ?? $cm->name ?? $cm->code,
                 ];
             });
@@ -479,7 +502,7 @@ $statusInfo = $this->resolveStatusInfo('210', 'KCBIO Sah Tarikh HOB', 'KCBIO sah
             ->first();
 
         return [
-            'code'  => $record?->code ?? $code,
+            'code' => $record?->code ?? $code,
             'label' => $record?->name_ms ?? $record?->name ?? $nameMs,
         ];
     }

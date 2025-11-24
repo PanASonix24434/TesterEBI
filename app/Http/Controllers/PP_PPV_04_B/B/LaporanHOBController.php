@@ -70,118 +70,118 @@ class LaporanHOBController extends Controller
     //     ));
     // }
     public function index()
-{
-    $user     = Auth::user();
-    $roleName = $user->roles()->pluck('name')->first();
+    {
+        $user = Auth::user();
+        $roleName = $user->roles()->pluck('name')->first();
 
-    // Resolve application type (PP-PPV-04-B)
-    $applicationType   = CodeMaster::getApplicationTypeByCode($this->applicationType);
-    $applicationTypeId = optional($applicationType)->id
-        ?? CodeMaster::where('type', 'application_type')
-            ->where('code', $this->applicationType)
-            ->value('id');
+        // Resolve application type (PP-PPV-04-B)
+        $applicationType = CodeMaster::getApplicationTypeByCode($this->applicationType);
+        $applicationTypeId = optional($applicationType)->id
+            ?? CodeMaster::where('type', 'application_type')
+                ->where('code', $this->applicationType)
+                ->value('id');
 
-    // // Ensure status 236 exists, then resolve its id
-    // CodeMaster::seed('ppv04b-TT', '236', 'KCSPT Jana Surat HOB 1', 'KCSPT jana surat HOB 1', 236);
-    // $status236Id = CodeMaster::where('type', 'ppv04b-TT')
-    //     ->where('code', '236')
-    //     ->value('id');
+        // // Ensure status 236 exists, then resolve its id
+        // CodeMaster::seed('ppv04b-TT', '236', 'KCSPT Jana Surat HOB 1', 'KCSPT jana surat HOB 1', 236);
+        // $status236Id = CodeMaster::where('type', 'ppv04b-TT')
+        //     ->where('code', '236')
+        //     ->value('id');
 
-    // // Pull PPV04B applications using CM id columns (type/status)
-    // $applications = collect();
-    // if ($applicationTypeId && $status236Id) {
-    //     $applications = Ppv04b::with(['applicationType', 'applicationStatus', 'user', 'vessel'])
-    //         ->where('application_type_cm_id',  $applicationTypeId)
-    //         ->where('application_status_cm_id', $status236Id)
-    //         // mirror original entity scoping
-    //         ->whereHas('user', function ($q) use ($user) {
-    //             $q->where('entity_id', $user->entity_id);
-    //         })
-    //         ->orderBy('created_at', 'desc')
-    //         ->get();
-    // }
+        // // Pull PPV04B applications using CM id columns (type/status)
+        // $applications = collect();
+        // if ($applicationTypeId && $status236Id) {
+        //     $applications = Ppv04b::with(['applicationType', 'applicationStatus', 'user', 'vessel'])
+        //         ->where('application_type_cm_id',  $applicationTypeId)
+        //         ->where('application_status_cm_id', $status236Id)
+        //         // mirror original entity scoping
+        //         ->whereHas('user', function ($q) use ($user) {
+        //             $q->where('entity_id', $user->entity_id);
+        //         })
+        //         ->orderBy('created_at', 'desc')
+        //         ->get();
+        // }
 
-    // $segment1       = request()->segment(1);
-    // $segment2       = request()->segment(2);
-    // $currentUrlPath = '/' . $segment1 . '/' . $segment2;
+        // $segment1       = request()->segment(1);
+        // $segment2       = request()->segment(2);
+        // $currentUrlPath = '/' . $segment1 . '/' . $segment2;
 
-    // $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
+        // $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
 
-    // $positiveFeedback = $this->positiveFeedback;
-    // $negativeFeedback = $this->negativeFeedback;
-
-
+        // $positiveFeedback = $this->positiveFeedback;
+        // $negativeFeedback = $this->negativeFeedback;
 
 
 
 
 
-    // Ensure status 236 exists and capture *all* matching IDs (seed may create duplicates)
-CodeMaster::seed('ppv04b-TT', '236', 'KCSPT Jana Surat HOB 1', 'KCSPT jana surat HOB 1', 236);
-$status236Ids = CodeMaster::where('type', 'ppv04b-TT')
-    ->where('code', '236')
-    ->pluck('id');
 
-// Pull PPV04B applications using CM id columns (type/status)
-$applications = collect();
-if ($applicationTypeId && $status236Ids->isNotEmpty()) {
-    $query = Ppv04b::with(['applicationType', 'applicationStatus', 'user', 'vessel'])
-        ->where('application_type_cm_id', $applicationTypeId)
-        ->whereIn('application_status_cm_id', $status236Ids);
 
-    // Scope by user's entity when available (avoid cross-entity leakage)
-    if (Schema::hasColumn('users', 'entity_id') && !empty($user->entity_id)) {
-        $query->whereHas('user', function ($q) use ($user) {
-            $q->where('entity_id', $user->entity_id);
-        });
+        // Ensure status 236 exists and capture *all* matching IDs (seed may create duplicates)
+        CodeMaster::seed('ppv04b-TT', '236', 'KCSPT Jana Surat HOB 1', 'KCSPT jana surat HOB 1', 236);
+        $status236Ids = CodeMaster::where('type', 'ppv04b-TT')
+            ->where('code', '236')
+            ->pluck('id');
+
+        // Pull PPV04B applications using CM id columns (type/status)
+        $applications = collect();
+        if ($applicationTypeId && $status236Ids->isNotEmpty()) {
+            $query = Ppv04b::with(['applicationType', 'applicationStatus', 'user', 'vessel'])
+                ->where('application_type_cm_id', $applicationTypeId)
+                ->whereIn('application_status_cm_id', $status236Ids);
+
+            // Scope by user's entity when available (avoid cross-entity leakage)
+            // if (Schema::hasColumn('users', 'entity_id') && !empty($user->entity_id)) {
+            //     $query->whereHas('user', function ($q) use ($user) {
+            //         $q->where('entity_id', $user->entity_id);
+            //     });
+            // }
+
+            // If you must restrict *applicants* to their own records, keep this role-gated scope:
+            // if (in_array($roleName, ['Pemohon', 'Applicant'], true)) {
+            //     $query->where('user_id', $user->id);
+            // }
+
+            $applications = $query->orderBy('created_at', 'desc')->get();
+        }
+
+        $segment1 = request()->segment(1);
+        $segment2 = request()->segment(2);
+        $currentUrlPath = '/' . $segment1 . '/' . $segment2;
+
+        $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
+
+        $positiveFeedback = $this->positiveFeedback;
+        $negativeFeedback = $this->negativeFeedback;
+
+
+        return view('app.application.PP_PPV_04_B.B.Pegawai.LaporanHOB.index', compact(
+            'applications',
+            'positiveFeedback',
+            'negativeFeedback',
+            'applicationType',
+            'moduleName',
+            'roleName'
+        ));
     }
-
-    // If you must restrict *applicants* to their own records, keep this role-gated scope:
-    // if (in_array($roleName, ['Pemohon', 'Applicant'], true)) {
-    //     $query->where('user_id', $user->id);
-    // }
-
-    $applications = $query->orderBy('created_at', 'desc')->get();
-}
-
-$segment1       = request()->segment(1);
-$segment2       = request()->segment(2);
-$currentUrlPath = '/' . $segment1 . '/' . $segment2;
-
-$moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
-
-$positiveFeedback = $this->positiveFeedback;
-$negativeFeedback = $this->negativeFeedback;
-
-
-    return view('app.application.PP_PPV_04_B.B.Pegawai.LaporanHOB.index', compact(
-        'applications',
-        'positiveFeedback',
-        'negativeFeedback',
-        'applicationType',
-        'moduleName',
-        'roleName'
-    ));
-}
 
 
     public function create()
     {
-        $user     = Auth::user();
+        $user = Auth::user();
         $roleName = $user->roles()->pluck('name')->first();
 
         $applicationTypeCode = $this->applicationType;
-        $applicationType     = CodeMaster::getApplicationTypeByCode($applicationTypeCode);
-        $applicationTypeId   = CodeMaster::where('code', $applicationTypeCode)->value('id');
+        $applicationType = CodeMaster::getApplicationTypeByCode($applicationTypeCode);
+        $applicationTypeId = CodeMaster::where('code', $applicationTypeCode)->value('id');
 
         $currentUrlPath = '/' . request()->segment(1) . '/' . request()->segment(2);
-        $moduleName     = DB::table('modules')->where('url', $currentUrlPath)->first();
+        $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
 
-        $ppv04bId    = request()->query('ppv04b_id')
+        $ppv04bId = request()->query('ppv04b_id')
             ?? request()->query('ppv04b')
             ?? request()->query('application');
         $application = $ppv04bId ? Ppv04b::find($ppv04bId) : null;
-        $hobReport   = $ppv04bId
+        $hobReport = $ppv04bId
             ? Ppv04bHobReportOne::where('ppv04b_id', $ppv04bId)->first()
             : null;
 
@@ -204,24 +204,24 @@ $negativeFeedback = $this->negativeFeedback;
     {
         $validated = $request->validate([
             'ppv04b_id' => ['required', 'uuid', 'exists:ppv04bs,id'],
-            'patuh_11'  => ['required', 'string'],
-            'catat_11'  => ['nullable', 'string'],
-            'patuh_12'  => ['required', 'string'],
-            'catat_12'  => ['nullable', 'string'],
-            'patuh_13'  => ['required', 'string'],
-            'catat_13'  => ['nullable', 'string'],
-            'patuh_14'  => ['required', 'string'],
-            'catat_14'  => ['nullable', 'string'],
-            'patuh_15'  => ['required', 'string'],
-            'catat_15'  => ['nullable', 'string'],
-            'patuh_16'  => ['required', 'string'],
-            'catat_16'  => ['nullable', 'string'],
-            'patuh_17'  => ['required', 'string'],
-            'catat_17'  => ['nullable', 'string'],
-            'patuh_18'  => ['required', 'string'],
-            'catat_18'  => ['nullable', 'string'],
-            'patuh_19'  => ['required', 'string'],
-            'catat_19'  => ['nullable', 'string'],
+            'patuh_11' => ['required', 'string'],
+            'catat_11' => ['nullable', 'string'],
+            'patuh_12' => ['required', 'string'],
+            'catat_12' => ['nullable', 'string'],
+            'patuh_13' => ['required', 'string'],
+            'catat_13' => ['nullable', 'string'],
+            'patuh_14' => ['required', 'string'],
+            'catat_14' => ['nullable', 'string'],
+            'patuh_15' => ['required', 'string'],
+            'catat_15' => ['nullable', 'string'],
+            'patuh_16' => ['required', 'string'],
+            'catat_16' => ['nullable', 'string'],
+            'patuh_17' => ['required', 'string'],
+            'catat_17' => ['nullable', 'string'],
+            'patuh_18' => ['required', 'string'],
+            'catat_18' => ['nullable', 'string'],
+            'patuh_19' => ['required', 'string'],
+            'catat_19' => ['nullable', 'string'],
             'patuh_110' => ['required', 'string'],
             'catat_110' => ['nullable', 'string'],
             'patuh_111' => ['required', 'string'],
@@ -240,7 +240,7 @@ $negativeFeedback = $this->negativeFeedback;
                     ->where('ppv04b_id', $validated['ppv04b_id'])
                     ->first();
 
-                if (! $report) {
+                if (!$report) {
                     $report = new Ppv04bHobReportOne([
                         'ppv04b_id' => $validated['ppv04b_id'],
                     ]);
@@ -254,8 +254,8 @@ $negativeFeedback = $this->negativeFeedback;
         } catch (Throwable $exception) {
             Log::error('PPV04B HOB struktur binaan store failed', [
                 'ppv04b_id' => $validated['ppv04b_id'],
-                'user_id'   => $userId,
-                'message'   => $exception->getMessage(),
+                'user_id' => $userId,
+                'message' => $exception->getMessage(),
             ]);
 
             return back()
@@ -275,22 +275,22 @@ $negativeFeedback = $this->negativeFeedback;
     {
         $validated = $request->validate([
             'ppv04b_id' => ['required', 'uuid', 'exists:ppv04bs,id'],
-            'patuh_21'  => ['required', 'string'],
-            'catat_21'  => ['nullable', 'string'],
-            'patuh_22'  => ['required', 'string'],
-            'catat_22'  => ['nullable', 'string'],
-            'patuh_23'  => ['required', 'string'],
-            'catat_23'  => ['nullable', 'string'],
-            'patuh_24'  => ['required', 'string'],
-            'catat_24'  => ['nullable', 'string'],
-            'patuh_25'  => ['required', 'string'],
-            'catat_25'  => ['nullable', 'string'],
-            'patuh_26'  => ['required', 'string'],
-            'catat_26'  => ['nullable', 'string'],
-            'patuh_27'  => ['required', 'string'],
-            'catat_27'  => ['nullable', 'string'],
-            'patuh_28'  => ['required', 'string'],
-            'catat_28'  => ['required', 'string'],
+            'patuh_21' => ['required', 'string'],
+            'catat_21' => ['nullable', 'string'],
+            'patuh_22' => ['required', 'string'],
+            'catat_22' => ['nullable', 'string'],
+            'patuh_23' => ['required', 'string'],
+            'catat_23' => ['nullable', 'string'],
+            'patuh_24' => ['required', 'string'],
+            'catat_24' => ['nullable', 'string'],
+            'patuh_25' => ['required', 'string'],
+            'catat_25' => ['nullable', 'string'],
+            'patuh_26' => ['required', 'string'],
+            'catat_26' => ['nullable', 'string'],
+            'patuh_27' => ['required', 'string'],
+            'catat_27' => ['nullable', 'string'],
+            'patuh_28' => ['required', 'string'],
+            'catat_28' => ['required', 'string'],
         ]);
 
         $userId = (string) Auth::id();
@@ -301,7 +301,7 @@ $negativeFeedback = $this->negativeFeedback;
                     ->where('ppv04b_id', $validated['ppv04b_id'])
                     ->first();
 
-                if (! $report) {
+                if (!$report) {
                     $report = new Ppv04bHobReportOne([
                         'ppv04b_id' => $validated['ppv04b_id'],
                     ]);
@@ -315,8 +315,8 @@ $negativeFeedback = $this->negativeFeedback;
         } catch (Throwable $exception) {
             Log::error('PPV04B HOB peralatan store failed', [
                 'ppv04b_id' => $validated['ppv04b_id'],
-                'user_id'   => $userId,
-                'message'   => $exception->getMessage(),
+                'user_id' => $userId,
+                'message' => $exception->getMessage(),
             ]);
 
             return back()
@@ -335,7 +335,7 @@ $negativeFeedback = $this->negativeFeedback;
     public function storePerakuan(Request $request)
     {
         $validated = $request->validate([
-            'ppv04b_id'     => ['required', 'uuid', 'exists:ppv04bs,id'],
+            'ppv04b_id' => ['required', 'uuid', 'exists:ppv04bs,id'],
             'declaration_1' => ['required', 'string'],
             'declaration_2' => ['required', 'accepted'],
         ]);
@@ -348,7 +348,7 @@ $negativeFeedback = $this->negativeFeedback;
                     ->where('ppv04b_id', $validated['ppv04b_id'])
                     ->first();
 
-                if (! $report) {
+                if (!$report) {
                     $report = new Ppv04bHobReportOne([
                         'ppv04b_id' => $validated['ppv04b_id'],
                     ]);
@@ -373,17 +373,17 @@ $negativeFeedback = $this->negativeFeedback;
                     ->firstOrFail();
 
                 $application = Ppv04b::lockForUpdate()->findOrFail($validated['ppv04b_id']);
-                $application->application_type_cm_id   = $applicationType->id;
+                $application->application_type_cm_id = $applicationType->id;
                 $application->application_status_cm_id = $status211->id;
-                $application->status                   = Ppv04b::STATUS_PENDING;
-                $application->updated_by               = $userId;
+                $application->status = Ppv04b::STATUS_PENDING;
+                $application->updated_by = $userId;
                 $application->save();
             });
         } catch (Throwable $exception) {
             Log::error('PPV04B HOB perakuan store failed', [
                 'ppv04b_id' => $validated['ppv04b_id'],
-                'user_id'   => $userId,
-                'message'   => $exception->getMessage(),
+                'user_id' => $userId,
+                'message' => $exception->getMessage(),
             ]);
 
             return back()

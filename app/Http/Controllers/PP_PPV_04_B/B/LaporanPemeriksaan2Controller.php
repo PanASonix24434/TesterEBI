@@ -420,103 +420,103 @@ class LaporanPemeriksaan2Controller extends Controller
         'pemeriksaan' => [],
     ];
 
-public function index()
-{
-    $user     = Auth::user();
-    $roleName = $user->roles()->pluck('name')->first();
+    public function index()
+    {
+        $user = Auth::user();
+        $roleName = $user->roles()->pluck('name')->first();
 
-    // Resolve application type (PP-PPV-04-B)
-    $applicationType   = CodeMaster::getApplicationTypeByCode($this->applicationType);
-    $applicationTypeId = optional($applicationType)->id
-        ?? CodeMaster::where('type', 'application_type')
-            ->where('code', $this->applicationType)
-            ->value('id');
+        // Resolve application type (PP-PPV-04-B)
+        $applicationType = CodeMaster::getApplicationTypeByCode($this->applicationType);
+        $applicationTypeId = optional($applicationType)->id
+            ?? CodeMaster::where('type', 'application_type')
+                ->where('code', $this->applicationType)
+                ->value('id');
 
-    // // Ensure status 222 exists, then resolve its id
-    // CodeMaster::seed('ppv04b-TT', '222', 'KDP Sah Laporan', 'KDP sahkan laporan (LPI-2)', 222);
-    // $status222Id = CodeMaster::where('type', 'ppv04b-TT')
-    //     ->where('code', '222')
-    //     ->value('id');
+        // // Ensure status 222 exists, then resolve its id
+        // CodeMaster::seed('ppv04b-TT', '222', 'KDP Sah Laporan', 'KDP sahkan laporan (LPI-2)', 222);
+        // $status222Id = CodeMaster::where('type', 'ppv04b-TT')
+        //     ->where('code', '222')
+        //     ->value('id');
 
-    // // Query PPV04B using CM id columns (type/status) + entity scoping
-    // $applications = collect();
-    // if ($applicationTypeId && $status222Id) {
-    //     $applications = Ppv04b::with(['applicationType', 'applicationStatus', 'user', 'vessel'])
-    //         ->where('application_type_cm_id',  $applicationTypeId)
-    //         ->where('application_status_cm_id', $status222Id)
-    //         ->whereHas('user', function ($q) use ($user) {
-    //             $q->where('entity_id', $user->entity_id);
-    //         })
-    //         ->orderBy('created_at', 'desc')
-    //         ->get();
-    // }
+        // // Query PPV04B using CM id columns (type/status) + entity scoping
+        // $applications = collect();
+        // if ($applicationTypeId && $status222Id) {
+        //     $applications = Ppv04b::with(['applicationType', 'applicationStatus', 'user', 'vessel'])
+        //         ->where('application_type_cm_id',  $applicationTypeId)
+        //         ->where('application_status_cm_id', $status222Id)
+        //         ->whereHas('user', function ($q) use ($user) {
+        //             $q->where('entity_id', $user->entity_id);
+        //         })
+        //         ->orderBy('created_at', 'desc')
+        //         ->get();
+        // }
 
-    // $segment1       = request()->segment(1);
-    // $segment2       = request()->segment(2);
-    // $currentUrlPath = '/' . $segment1 . '/' . $segment2;
+        // $segment1       = request()->segment(1);
+        // $segment2       = request()->segment(2);
+        // $currentUrlPath = '/' . $segment1 . '/' . $segment2;
 
-    // $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
+        // $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
 
 
 
-    // Ensure status 222 exists and capture *all* matching IDs (seed may create duplicates)
-CodeMaster::seed('ppv04b-TT', '222', 'KDP Sah Laporan', 'KDP sahkan laporan (LPI-2)', 222);
-$status222Ids = CodeMaster::where('type', 'ppv04b-TT')
-    ->where('code', '222')
-    ->pluck('id');
+        // Ensure status 222 exists and capture *all* matching IDs (seed may create duplicates)
+        CodeMaster::seed('ppv04b-TT', '222', 'KDP Sah Laporan', 'KDP sahkan laporan (LPI-2)', 222);
+        $status222Ids = CodeMaster::where('type', 'ppv04b-TT')
+            ->where('code', '222')
+            ->pluck('id');
 
-// Query PPV04B using CM id columns (type/status) + entity scoping
-$applications = collect();
-if ($applicationTypeId && $status222Ids->isNotEmpty()) {
-    $query = Ppv04b::with(['applicationType', 'applicationStatus', 'user', 'vessel'])
-        ->where('application_type_cm_id', $applicationTypeId)
-        ->whereIn('application_status_cm_id', $status222Ids);
+        // Query PPV04B using CM id columns (type/status) + entity scoping
+        $applications = collect();
+        if ($applicationTypeId && $status222Ids->isNotEmpty()) {
+            $query = Ppv04b::with(['applicationType', 'applicationStatus', 'user', 'vessel'])
+                ->where('application_type_cm_id', $applicationTypeId)
+                ->whereIn('application_status_cm_id', $status222Ids);
 
-    // Scope by user's entity when available (avoid cross-entity leakage)
-    if (\Illuminate\Support\Facades\Schema::hasColumn('users', 'entity_id') && !empty($user->entity_id)) {
-        $query->whereHas('user', function ($q) use ($user) {
-            $q->where('entity_id', $user->entity_id);
-        });
+            // Scope by user's entity when available (avoid cross-entity leakage)
+            // if (\Illuminate\Support\Facades\Schema::hasColumn('users', 'entity_id') && !empty($user->entity_id)) {
+            //     $query->whereHas('user', function ($q) use ($user) {
+            //         $q->where('entity_id', $user->entity_id);
+            //     });
+            // }
+
+            $applications = $query->orderBy('created_at', 'desc')->get();
+        }
+
+        $segment1 = request()->segment(1);
+        $segment2 = request()->segment(2);
+        $currentUrlPath = '/' . $segment1 . '/' . $segment2;
+
+        $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
+
+
+        $positiveFeedback = $this->positiveFeedback;
+        $negativeFeedback = $this->negativeFeedback;
+
+        return view('app.application.PP_PPV_04_B.B.Pegawai.PemeriksaanLPI.index', compact(
+            'applications',
+            'positiveFeedback',
+            'negativeFeedback',
+            'applicationType',
+            'moduleName',
+            'roleName'
+        ));
     }
-
-    $applications = $query->orderBy('created_at', 'desc')->get();
-}
-
-$segment1       = request()->segment(1);
-$segment2       = request()->segment(2);
-$currentUrlPath = '/' . $segment1 . '/' . $segment2;
-
-$moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
-
-
-    $positiveFeedback = $this->positiveFeedback;
-    $negativeFeedback = $this->negativeFeedback;
-
-    return view('app.application.PP_PPV_04_B.B.Pegawai.PemeriksaanLPI.index', compact(
-        'applications',
-        'positiveFeedback',
-        'negativeFeedback',
-        'applicationType',
-        'moduleName',
-        'roleName'
-    ));
-}
 
 
     public function create(Request $request)
     {
-        $user     = Auth::user();
+        $user = Auth::user();
         $roleName = $user->roles()->pluck('name')->first();
 
         $applicationTypeCode = $this->applicationType;
-        $applicationType     = CodeMaster::getApplicationTypeByCode($applicationTypeCode);
-        $applicationTypeId   = CodeMaster::where('code', $applicationTypeCode)->value('id');
+        $applicationType = CodeMaster::getApplicationTypeByCode($applicationTypeCode);
+        $applicationTypeId = CodeMaster::where('code', $applicationTypeCode)->value('id');
 
         $currentUrlPath = '/' . request()->segment(1) . '/' . request()->segment(2);
-        $moduleName     = DB::table('modules')->where('url', $currentUrlPath)->first();
+        $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
 
         $applicationId = $request->input('application');
-        $application   = $applicationId ? Ppv04b::find($applicationId) : null;
+        $application = $applicationId ? Ppv04b::find($applicationId) : null;
         $inspectionLpi = $application ? Ppv04bInspectionLpi::where('ppv04b_id', $application->id)->first() : null;
 
         $fishingEquipmentsGroup = FishingEquipmentLpi::groups()
@@ -583,14 +583,14 @@ $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
         return $this->handleTabStore($request, 'kelengkapan');
     }
 
-    public function store7(Request $request): RedirectResponse    
+    public function store7(Request $request): RedirectResponse
     {
         return $this->handleTabStore($request, 'pemeriksaan');
     }
 
     protected function handleTabStore(Request $request, string $tab): RedirectResponse
     {
-        if (! array_key_exists($tab, self::TAB_DATA_FIELDS)) {
+        if (!array_key_exists($tab, self::TAB_DATA_FIELDS)) {
             abort(404);
         }
 
@@ -598,7 +598,7 @@ $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
         $ppv04bId = $request->input('ppv04b_id');
         $existingInspection = $ppv04bId ? Ppv04bInspectionLpi::where('ppv04b_id', $ppv04bId)->first() : null;
 
-        $fileKeys    = array_keys($request->allFiles());
+        $fileKeys = array_keys($request->allFiles());
         $safePayload = Arr::except($request->all(), $fileKeys);
 
         $action = $request->input('submit_action', 'save');
@@ -651,7 +651,7 @@ $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
                 }
             }
 
-            if (! $inspection->exists) {
+            if (!$inspection->exists) {
                 $inspection->created_by = optional($user)->id;
             }
 
@@ -738,14 +738,14 @@ $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
     {
         $requiredFiles = $this->requiredFilesForTab($tab);
 
-        if (! $requiredFiles) {
+        if (!$requiredFiles) {
             return;
         }
 
         $validator->after(function ($validator) use ($requiredFiles, $request, $existing) {
             foreach ($requiredFiles as $field => $message) {
                 $hasExisting = $existing && $existing->{$field};
-                if (! $request->hasFile($field) && ! $hasExisting) {
+                if (!$request->hasFile($field) && !$hasExisting) {
                     $validator->errors()->add($field, $message);
                 }
             }
@@ -767,7 +767,7 @@ $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
                     $validator->errors()->add('generator_units', 'Sila masukkan bilangan generator.');
                 }
 
-                if (! is_array($generators) || count($generators) === 0) {
+                if (!is_array($generators) || count($generators) === 0) {
                     $validator->errors()->add('generators', 'Sila isikan maklumat generator.');
                     return;
                 }
@@ -813,7 +813,7 @@ $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
                     }
                 }
 
-                if (! $hasValidRow) {
+                if (!$hasValidRow) {
                     $validator->errors()->add('nama_peralatan.0', 'Sila masukkan sekurang-kurangnya satu peralatan.');
                 }
             });
@@ -825,9 +825,9 @@ $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
         if ($tab === 'enjin') {
             $generators = [];
 
-            if (! empty($validated['generators']) && is_array($validated['generators'])) {
+            if (!empty($validated['generators']) && is_array($validated['generators'])) {
                 foreach ($validated['generators'] as $generator) {
-                    if (! is_array($generator)) {
+                    if (!is_array($generator)) {
                         continue;
                     }
 
@@ -858,7 +858,7 @@ $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
             $data['generators'] = $generators ?: null;
 
             $hasGenerator = $data['has_generator'] ?? null;
-            if (! in_array($hasGenerator, [true, 1, '1'], true)) {
+            if (!in_array($hasGenerator, [true, 1, '1'], true)) {
                 $data['generator_units'] = null;
                 $data['generators'] = null;
             }
@@ -884,7 +884,7 @@ $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
                 $quantity = $quantities[$index] ?? null;
                 $note = $notes[$index] ?? null;
 
-                if (! $equipmentId && ($quantity === null || $quantity === '')) {
+                if (!$equipmentId && ($quantity === null || $quantity === '')) {
                     continue;
                 }
 
@@ -914,13 +914,13 @@ $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
             ->where('code', '223')
             ->value('id');
 
-        if (! $statusId) {
+        if (!$statusId) {
             return;
         }
 
         $application = Ppv04b::find($ppv04bId);
 
-        if (! $application) {
+        if (!$application) {
             return;
         }
 

@@ -37,73 +37,90 @@
 
                                     @include('app.application.PP_PPV_04_B.partial.basicInfo')
 
+                                    @if (!optional($application)->id)
+                                        <div class="alert alert-warning mt-3">
+                                            <strong>Sila pilih permohonan terlebih dahulu.</strong>
+                                            Buka semula senarai permohonan untuk memuatkan data cetakan lesen dan geran.
+                                        </div>
+                                    @endif
+
                                     <!---->
                                     <div class="mb-3 ">
                                         <ul class="nav nav-tabs" id="myTab" role="tablist">
                                             <li class="nav-item">
-                                                <a class="nav-link active" id="pemohon-tab" data-bs-toggle="tab" href="#pemohon" role="tab"
-                                                    aria-controls="pemohon" aria-selected="true">Pemohon</a>
+                                                <a class="nav-link active" id="pemohon-tab" data-bs-toggle="tab"
+                                                    href="#pemohon" role="tab" aria-controls="pemohon"
+                                                    aria-selected="true">Pemohon</a>
                                             </li>
 
                                             <li class="nav-item">
-                                                <a class="nav-link" id="vesel-tab" data-bs-toggle="tab" href="#vesel" role="tab"
-                                                    aria-controls="vesel" aria-selected="true">Vesel</a>
+                                                <a class="nav-link" id="vesel-tab" data-bs-toggle="tab" href="#vesel"
+                                                    role="tab" aria-controls="vesel" aria-selected="true">Vesel</a>
                                             </li>
 
                                             <li class="nav-item">
-                                                <a class="nav-link" id="permohonan-tab" data-bs-toggle="tab" href="#permohonan" role="tab"
-                                                    aria-controls="permohonan" aria-selected="true">Permohonan</a>
+                                                <a class="nav-link" id="permohonan-tab" data-bs-toggle="tab"
+                                                    href="#permohonan" role="tab" aria-controls="permohonan"
+                                                    aria-selected="true">Permohonan</a>
                                             </li>
 
                                             <li class="nav-item">
-                                                <a class="nav-link" id="dokumen-tab" data-bs-toggle="tab" href="#dokumen" role="tab"
-                                                    aria-controls="dokumen" aria-selected="false">Dokumen</a>
+                                                <a class="nav-link" id="dokumen-tab" data-bs-toggle="tab" href="#dokumen"
+                                                    role="tab" aria-controls="dokumen" aria-selected="false">Dokumen</a>
                                             </li>
 
                                             <li class="nav-item">
-                                                <a class="nav-link" id="kesalahan-tab" data-bs-toggle="tab" href="#kesalahan" role="tab"
-                                                    aria-controls="kesalahan" aria-selected="false">Rekod Kesalahan</a>
+                                                <a class="nav-link" id="kesalahan-tab" data-bs-toggle="tab"
+                                                    href="#kesalahan" role="tab" aria-controls="kesalahan"
+                                                    aria-selected="false">Rekod Kesalahan</a>
                                             </li>
 
                                             <li class="nav-item">
-                                                <a class="nav-link" id="lpi-tab" data-bs-toggle="tab" href="#lpi" role="tab" aria-controls="lpi"
-                                                    aria-selected="false">Laporan LPI</a>
+                                                <a class="nav-link" id="lpi-tab" data-bs-toggle="tab" href="#lpi" role="tab"
+                                                    aria-controls="lpi" aria-selected="false">Laporan LPI</a>
                                             </li>
 
                                             <li class="nav-item">
-                                                <a class="nav-link" id="laporanPemeriksaan-tab" data-bs-toggle="tab" href="#laporanPemeriksaan" role="tab" aria-controls="laporanPemeriksaan"
+                                                <a class="nav-link" id="laporanPemeriksaan-tab" data-bs-toggle="tab"
+                                                    href="#laporanPemeriksaan" role="tab" aria-controls="laporanPemeriksaan"
                                                     aria-selected="false">Laporan Pemeriksaan Vesel</a>
                                             </li>
 
                                             <li class="nav-item">
-                                                <a class="nav-link" id="status-tab" data-bs-toggle="tab" href="#status" role="tab"
-                                                    aria-controls="status" aria-selected="false">Status Permohonan</a>
+                                                <a class="nav-link" id="status-tab" data-bs-toggle="tab" href="#status"
+                                                    role="tab" aria-controls="status" aria-selected="false">Status
+                                                    Permohonan</a>
                                             </li>
 
                                             <li class="nav-item">
-                                                <a class="nav-link" id="tindakan-tab" data-bs-toggle="tab" href="#tindakan" role="tab"
-                                                    aria-controls="tindakan" aria-selected="false">Tindakan</a>
+                                                <a class="nav-link" id="tindakan-tab" data-bs-toggle="tab" href="#tindakan"
+                                                    role="tab" aria-controls="tindakan" aria-selected="false">Tindakan</a>
                                             </li>
                                         </ul>
 
                                         <div class="tab-content p-4" id="myTabContent">
-                                             <div class="tab-pane fade show active" id="pemohon" role="tabpanel" aria-labelledby="pemohon-tab">
+                                            <div class="tab-pane fade show active" id="pemohon" role="tabpanel"
+                                                aria-labelledby="pemohon-tab">
                                                 @include('app.application.PP_PPV_04_B.partial.tabPemohon')
                                             </div>
 
-                                            <div class="tab-pane fade" id="vesel" role="tabpanel" aria-labelledby="vesel-tab">
+                                            <div class="tab-pane fade" id="vesel" role="tabpanel"
+                                                aria-labelledby="vesel-tab">
                                                 @include('app.application.PP_PPV_04_B.partial.tabVesel')
                                             </div>
 
-                                            <div class="tab-pane fade show" id="permohonan" role="tabpanel" aria-labelledby="permohonan-tab">
+                                            <div class="tab-pane fade show" id="permohonan" role="tabpanel"
+                                                aria-labelledby="permohonan-tab">
                                                 @include('app.application.PP_PPV_04_B.partial.tabPermohonan')
                                             </div>
 
-                                            <div class="tab-pane fade" id="dokumen" role="tabpanel" aria-labelledby="dokumen-tab">
+                                            <div class="tab-pane fade" id="dokumen" role="tabpanel"
+                                                aria-labelledby="dokumen-tab">
                                                 @include('app.application.PP_PPV_04_B.partial.tabDokumen')
                                             </div>
 
-                                            <div class="tab-pane fade" id="kesalahan" role="tabpanel" aria-labelledby="kesalahan-tab">
+                                            <div class="tab-pane fade" id="kesalahan" role="tabpanel"
+                                                aria-labelledby="kesalahan-tab">
                                                 @include('app.application.PP_PPV_04_B.partial.tabRekodKesalahan')
                                             </div>
 
@@ -111,39 +128,53 @@
                                                 @include('app.application.PP_PPV_04_B.partial.tabRekodLpi')
                                             </div>
 
-                                            <div class="tab-pane fade" id="laporanPemeriksaan" role="tabpanel" aria-labelledby="laporanPemeriksaan-tab">
+                                            <div class="tab-pane fade" id="laporanPemeriksaan" role="tabpanel"
+                                                aria-labelledby="laporanPemeriksaan-tab">
                                                 @include('app.application.PP_PPV_04_B.partial.tabLaporanPemeriksaan')
                                             </div>
 
-                                            <div class="tab-pane fade" id="status" role="tabpanel" aria-labelledby="status-tab">
+                                            <div class="tab-pane fade" id="status" role="tabpanel"
+                                                aria-labelledby="status-tab">
                                                 @include('app.application.PP_PPV_04_B.partial.tabStatusPermohonan')
                                             </div>
 
-                                            {{-- <div class="tab-pane fade" id="tindakan" role="tabpanel" aria-labelledby="tindakan-tab">
-                                                @include('app.application.PP_PPV_04_B.partial.tabTindakan-Semakan_Dokumen', [])
+                                            {{-- <div class="tab-pane fade" id="tindakan" role="tabpanel"
+                                                aria-labelledby="tindakan-tab">
+                                                @include('app.application.PP_PPV_04_B.partial.tabTindakan-Semakan_Dokumen',
+                                                [])
                                             </div> --}}
 
-                                            {{-- <div class="tab-pane fade" id="tindakan" role="tabpanel" aria-labelledby="tindakan-tab">
-                                                @include('app.application.PP_PPV_04_B.partial.tabTindakan-Semakan_Dokumen', [])
+                                            {{-- <div class="tab-pane fade" id="tindakan" role="tabpanel"
+                                                aria-labelledby="tindakan-tab">
+                                                @include('app.application.PP_PPV_04_B.partial.tabTindakan-Semakan_Dokumen',
+                                                [])
                                             </div> --}}
 
-                                            {{-- <div class="tab-pane fade" id="tindakan" role="tabpanel" aria-labelledby="tindakan-tab">
-                                                @include('app.application.PP_PPV_04_B.partial.tabTindakan-PindaTarikhPemeriksaan', [])
+                                            {{-- <div class="tab-pane fade" id="tindakan" role="tabpanel"
+                                                aria-labelledby="tindakan-tab">
+                                                @include('app.application.PP_PPV_04_B.partial.tabTindakan-PindaTarikhPemeriksaan',
+                                                [])
                                             </div> --}}
 
-                                            {{-- <div class="tab-pane fade" id="tindakan" role="tabpanel" aria-labelledby="tindakan-tab">
-                                                @include('app.application.PP_PPV_04_B.partial.tabTindakan-Semakan_Ulasan', [])
+                                            {{-- <div class="tab-pane fade" id="tindakan" role="tabpanel"
+                                                aria-labelledby="tindakan-tab">
+                                                @include('app.application.PP_PPV_04_B.partial.tabTindakan-Semakan_Ulasan',
+                                                [])
                                             </div> --}}
 
-                                            {{-- <div class="tab-pane fade" id="tindakan" role="tabpanel" aria-labelledby="tindakan-tab">
-                                                @include('app.application.PP_PPV_04_B.partial.tabTindakan-Sokongan_Ulasan', [])
+                                            {{-- <div class="tab-pane fade" id="tindakan" role="tabpanel"
+                                                aria-labelledby="tindakan-tab">
+                                                @include('app.application.PP_PPV_04_B.partial.tabTindakan-Sokongan_Ulasan',
+                                                [])
                                             </div> --}}
 
-                                            {{-- <div class="tab-pane fade" id="tindakan" role="tabpanel" aria-labelledby="tindakan-tab">
+                                            {{-- <div class="tab-pane fade" id="tindakan" role="tabpanel"
+                                                aria-labelledby="tindakan-tab">
                                                 @include('app.application.PP_PPV_04_B.partial.tabTindakan-Keputusan', [])
                                             </div> --}}
 
-                                            <div class="tab-pane fade" id="tindakan" role="tabpanel" aria-labelledby="tindakan-tab">
+                                            <div class="tab-pane fade" id="tindakan" role="tabpanel"
+                                                aria-labelledby="tindakan-tab">
                                                 @include('app.application.PP_PPV_04_B.partial.tabTindakan-Cetak228')
                                             </div>
 
@@ -171,21 +202,21 @@
                         </div>
                     </div>
                 </div>
-            @endsection
+@endsection
 
             @push('scripts')
                 <script type="text/javascript">
-                    $(document).ready(function() {
+                    $(document).ready(function () {
 
-                        $("input[type=text], textarea").each(function() {
+                        $("input[type=text], textarea").each(function () {
                             const currentVal = $(this).val();
                             if (currentVal && typeof currentVal === "string") {
                                 $(this).val(currentVal.toUpperCase());
                             }
                         });
 
-                        $(document).on('input', "input[type=text], textarea", function() {
-                            $(this).val(function(_, val) {
+                        $(document).on('input', "input[type=text], textarea", function () {
+                            $(this).val(function (_, val) {
                                 return val.toUpperCase();
                             });
                         });
@@ -193,7 +224,7 @@
                 </script>
 
                 <script>
-                    document.addEventListener('DOMContentLoaded', function() {
+                    document.addEventListener('DOMContentLoaded', function () {
                         // ====== Controller messages ======
                         const msgSuccess = @json(Session::get('success'));
                         const msgError = @json(Session::get('error'));

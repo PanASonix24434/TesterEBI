@@ -1,19 +1,19 @@
 @php
-  /** @var \App\Models\Ppv04bApplyDateTwo|null $pindaHobTwo */
-  $applyDateTwo          = $pindaHobTwo ?? null;
-  $inspectionConfirmTwo  = old('inspection_confirm_flag_two', optional($applyDateTwo)->inspection_confirm_flag_two);
-  $dateNewTwo            = old('inspection_date_new_two', optional(optional($applyDateTwo)->inspection_date_new_two)->format('Y-m-d'));
-  $timeNewTwo            = old('inspection_time_new_two', optional($applyDateTwo)->inspection_time_new_two);
-  $locationNewTwo        = old('inspection_location_new_two', optional($applyDateTwo)->inspection_location_new_two);
-  $remarksTwo            = old('inspection_change_remarks_two', optional($applyDateTwo)->inspection_change_remarks_two);
+  /** @var \App\Models\PP_PPV_04_B\Ppv04bApplyDateTwo|null $pindaHobTwo */
+  $applyDateTwo = $pindaHobTwo ?? null;
+  $inspectionConfirmTwo = old('inspection_confirm_flag_two', optional($applyDateTwo)->inspection_confirm_flag_two);
+  $dateNewTwo = old('inspection_date_new_two', optional(optional($applyDateTwo)->inspection_date_new_two)->format('Y-m-d'));
+  $timeNewTwo = old('inspection_time_new_two', optional($applyDateTwo)->inspection_time_new_two);
+  $locationNewTwo = old('inspection_location_new_two', optional($applyDateTwo)->inspection_location_new_two);
+  $remarksTwo = old('inspection_change_remarks_two', optional($applyDateTwo)->inspection_change_remarks_two);
 
-  $proposedDateOne       = optional(optional($applyDateTwo)->inspection_date_new_one)->format('d M Y');
-  $proposedTimeOne       = optional($applyDateTwo)->inspection_time_new_one ? \Carbon\Carbon::parse($applyDateTwo->inspection_time_new_one)->format('h:i A') : null;
-  $proposedLocationOne   = optional($applyDateTwo)->inspection_location_one;
+  $proposedDateOne = optional(optional($applyDateTwo)->inspection_date_new_one)->format('d M Y');
+  $proposedTimeOne = optional($applyDateTwo)->inspection_time_new_one ? \Carbon\Carbon::parse($applyDateTwo->inspection_time_new_one)->format('h:i A') : null;
+  $proposedLocationOne = optional($applyDateTwo)->inspection_location_one;
 
-  $proposedDateTimeOne   = $proposedDateOne || $proposedTimeOne
-      ? trim(($proposedDateOne ?? '') . ($proposedTimeOne ? ($proposedDateOne ? ', ' : '') . $proposedTimeOne : ''))
-      : '-';
+  $proposedDateTimeOne = $proposedDateOne || $proposedTimeOne
+    ? trim(($proposedDateOne ?? '') . ($proposedTimeOne ? ($proposedDateOne ? ', ' : '') . $proposedTimeOne : ''))
+    : '-';
 @endphp
 
 <!-- Pinda Tarikh Pemeriksaan Vesel -->
@@ -49,11 +49,13 @@
 
 <div class="d-flex mb-4 gap-4">
   <div class="form-check">
-    <input class="form-check-input" type="radio" name="inspection_confirm_flag_two" id="inspection_confirm_flag_two_sah" value="sah" {{ $inspectionConfirmTwo === 'sah' ? 'checked' : '' }} required>
+    <input class="form-check-input" type="radio" name="inspection_confirm_flag_two" id="inspection_confirm_flag_two_sah"
+      value="sah" {{ $inspectionConfirmTwo === 'sah' ? 'checked' : '' }} required>
     <label class="form-check-label" for="inspection_confirm_flag_two_sah">Sah</label>
   </div>
   <div class="form-check">
-    <input class="form-check-input" type="radio" name="inspection_confirm_flag_two" id="inspection_confirm_flag_two_pinda" value="pinda" {{ $inspectionConfirmTwo === 'pinda' ? 'checked' : '' }}>
+    <input class="form-check-input" type="radio" name="inspection_confirm_flag_two"
+      id="inspection_confirm_flag_two_pinda" value="pinda" {{ $inspectionConfirmTwo === 'pinda' ? 'checked' : '' }}>
     <label class="form-check-label" for="inspection_confirm_flag_two_pinda">Pinda</label>
   </div>
 </div>
@@ -64,50 +66,40 @@
 <!-- Pinda Tarikh Pemeriksaan Vesel Baharu (muncul jika 'Pinda') -->
 <div id="pindaTarikhSection" style="display: none;">
   <div class="mb-2 pl-0">
-    <label class="fw-bold mb-0">Pinda Tarikh Pemeriksaan Vesel & Peralatan <span class="text-danger">*</span></label><br>
+    <label class="fw-bold mb-0">Pinda Tarikh Pemeriksaan Vesel & Peralatan <span
+        class="text-danger">*</span></label><br>
     <small class="text-muted">Pilih tarikh & masa baharu untuk pemeriksaan. Tarikh lampau tidak dibenarkan.</small>
   </div>
 
   <div class="row mb-3">
     <div class="col-md-6">
-      <input type="date"
-             class="form-control"
-             id="inspection_date_new_two"
-             name="inspection_date_new_two"
-             value="{{ $dateNewTwo }}"
-             min="{{ \Carbon\Carbon::now()->toDateString() }}">
+      <input type="date" class="form-control" id="inspection_date_new_two" name="inspection_date_new_two"
+        value="{{ $dateNewTwo }}" min="{{ \Carbon\Carbon::now()->toDateString() }}">
       @error('inspection_date_new_two')
         <div class="text-danger small mt-1">{{ $message }}</div>
-      @enderror             
+      @enderror
     </div>
     <div class="col-md-6">
-      <input type="time"
-             class="form-control"
-             id="inspection_time_new_two"
-             name="inspection_time_new_two"
-             value="{{ $timeNewTwo }}">
+      <input type="time" class="form-control" id="inspection_time_new_two" name="inspection_time_new_two"
+        value="{{ $timeNewTwo }}">
       @error('inspection_time_new_two')
         <div class="text-danger small mt-1">{{ $message }}</div>
-      @enderror       
+      @enderror
     </div>
   </div>
-<!-- Lokasi Pemeriksaan (baru) -->
+  <!-- Lokasi Pemeriksaan (baru) -->
   <div class="row mb-3">
     <div class="col-md-12">
-      <input type="text"
-             class="form-control"
-             id="inspection_location_new_two"
-             name="inspection_location_new_two"
-             value="{{ $locationNewTwo }}"
-             placeholder="Masukkan lokasi pemeriksaan baharu (cth: Jeti Nelayan Kuala Perlis)">
+      <input type="text" class="form-control" id="inspection_location_new_two" name="inspection_location_new_two"
+        value="{{ $locationNewTwo }}" placeholder="Masukkan lokasi pemeriksaan baharu (cth: Jeti Nelayan Kuala Perlis)">
       @error('inspection_location_new_two')
         <div class="text-danger small mt-1">{{ $message }}</div>
-      @enderror       
+      @enderror
     </div>
   </div>
 </div>
 
-{{-- list senarai pegawai pemeriksaan  --}}
+{{-- list senarai pegawai pemeriksaan --}}
 <!-- Senarai Pegawai Pemeriksaan (safe to render without $users) -->
 @php
   /**
@@ -142,72 +134,72 @@
       </tr>
 
       <tr>
-  <th colspan="2" class="table-primary">Ahli Mesyuarat:</th>
-</tr>
+        <th colspan="2" class="table-primary">Ahli Mesyuarat:</th>
+      </tr>
 
-<tr>
-  <td><label for="fa_d_select" class="mb-0">FA(D)</label></td>
-  <td>
-    <select name="fa_d_id" id="fa_d_select" class="form-control">
-      @if($usersList->isEmpty())
-        <option value="" selected>Tiada pilihan tersedia</option>
-      @else
-        <option value="">Pilihan Nama</option>
-        @foreach($usersList as $user)
-          <option value="{{ $user->id }}">{{ $user->name }}</option>
-        @endforeach
-      @endif
-    </select>
-  </td>
-</tr>
+      <tr>
+        <td><label for="fa_d_select" class="mb-0">FA(D)</label></td>
+        <td>
+          <select name="fa_d_id" id="fa_d_select" class="form-control">
+            @if($usersList->isEmpty())
+              <option value="" selected>Tiada pilihan tersedia</option>
+            @else
+              <option value="">Pilihan Nama</option>
+              @foreach($usersList as $user)
+                <option value="{{ $user->id }}">{{ $user->name }}</option>
+              @endforeach
+            @endif
+          </select>
+        </td>
+      </tr>
 
-<tr>
-  <td><label for="kdp_select" class="mb-0">KDP</label></td>
-  <td>
-    <select name="kdp_id" id="kdp_select" class="form-control">
-      @if($usersList->isEmpty())
-        <option value="" selected>Tiada pilihan tersedia</option>
-      @else
-        <option value="">Pilihan Nama</option>
-        @foreach($usersList as $user)
-          <option value="{{ $user->id }}">{{ $user->name }}</option>
-        @endforeach
-      @endif
-    </select>
-  </td>
-</tr>
+      <tr>
+        <td><label for="kdp_select" class="mb-0">KDP</label></td>
+        <td>
+          <select name="kdp_id" id="kdp_select" class="form-control">
+            @if($usersList->isEmpty())
+              <option value="" selected>Tiada pilihan tersedia</option>
+            @else
+              <option value="">Pilihan Nama</option>
+              @foreach($usersList as $user)
+                <option value="{{ $user->id }}">{{ $user->name }}</option>
+              @endforeach
+            @endif
+          </select>
+        </td>
+      </tr>
 
-<tr>
-  <td><label for="pkej_select" class="mb-0">P(KEJ)</label></td>
-  <td>
-    <select name="pkej_id" id="pkej_select" class="form-control">
-      @if($usersList->isEmpty())
-        <option value="" selected>Tiada pilihan tersedia</option>
-      @else
-        <option value="">Pilihan Nama</option>
-        @foreach($usersList as $user)
-          <option value="{{ $user->id }}">{{ $user->name }}</option>
-        @endforeach
-      @endif
-    </select>
-  </td>
-</tr>
+      <tr>
+        <td><label for="pkej_select" class="mb-0">P(KEJ)</label></td>
+        <td>
+          <select name="pkej_id" id="pkej_select" class="form-control">
+            @if($usersList->isEmpty())
+              <option value="" selected>Tiada pilihan tersedia</option>
+            @else
+              <option value="">Pilihan Nama</option>
+              @foreach($usersList as $user)
+                <option value="{{ $user->id }}">{{ $user->name }}</option>
+              @endforeach
+            @endif
+          </select>
+        </td>
+      </tr>
 
-<tr>
-  <td><label for="ppn_jpls_select" class="mb-0">PPN/JPLS</label></td>
-  <td>
-    <select name="ppn_jpls_id" id="ppn_jpls_select" class="form-control">
-      @if($usersList->isEmpty())
-        <option value="" selected>Tiada pilihan tersedia</option>
-      @else
-        <option value="">Pilihan Nama</option>
-        @foreach($usersList as $user)
-          <option value="{{ $user->id }}">{{ $user->name }}</option>
-        @endforeach
-      @endif
-    </select>
-  </td>
-</tr>
+      <tr>
+        <td><label for="ppn_jpls_select" class="mb-0">PPN/JPLS</label></td>
+        <td>
+          <select name="ppn_jpls_id" id="ppn_jpls_select" class="form-control">
+            @if($usersList->isEmpty())
+              <option value="" selected>Tiada pilihan tersedia</option>
+            @else
+              <option value="">Pilihan Nama</option>
+              @foreach($usersList as $user)
+                <option value="{{ $user->id }}">{{ $user->name }}</option>
+              @endforeach
+            @endif
+          </select>
+        </td>
+      </tr>
 
     </tbody>
   </table>
@@ -220,46 +212,46 @@
   <label class="fw-bold mb-0">Ulasan <span class="text-danger">*</span></label><br>
   <small class="text-muted">Sila nyatakan ulasan berkaitan pengesahan/pindaan tarikh ini.</small>
 </div>
-<textarea name="inspection_change_remarks_two" id="inspection_change_remarks_two" rows="4" class="form-control mb-4" placeholder="Masukkan ulasan..." required>{{ $remarksTwo }}</textarea>
+<textarea name="inspection_change_remarks_two" id="inspection_change_remarks_two" rows="4" class="form-control mb-4"
+  placeholder="Masukkan ulasan..." required>{{ $remarksTwo }}</textarea>
 @error('inspection_change_remarks_two')
   <div class="text-danger small mb-3">{{ $message }}</div>
 @enderror
 
 <script>
-(function () {
-  const rSah   = document.getElementById('inspection_confirm_flag_two_sah');
-  const rPinda = document.getElementById('inspection_confirm_flag_two_pinda');
-  const wrap   = document.getElementById('pindaTarikhSection');
-  const dateInput  = document.getElementById('inspection_date_new_two');
-  const timeInput  = document.getElementById('inspection_time_new_two');
-  const remarks    = document.getElementById('inspection_change_remarks_two');
+  (function () {
+    const rSah = document.getElementById('inspection_confirm_flag_two_sah');
+    const rPinda = document.getElementById('inspection_confirm_flag_two_pinda');
+    const wrap = document.getElementById('pindaTarikhSection');
+    const dateInput = document.getElementById('inspection_date_new_two');
+    const timeInput = document.getElementById('inspection_time_new_two');
+    const remarks = document.getElementById('inspection_change_remarks_two');
 
-  function pad(n) { return String(n).padStart(2, '0'); }
-  function todayForInput() {
-    const d = new Date();
-    return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-  }
-  function setMinDate() {
-    if (dateInput) dateInput.min = todayForInput();
-  }
-
-  function sync() {
-    const isPinda = rPinda.checked;
-    wrap.style.display = isPinda ? 'block' : 'none';
-
-    if (dateInput) dateInput.required = isPinda;
-    if (timeInput) timeInput.required = isPinda;
-    if (!isPinda) {
-      if (dateInput) dateInput.value = '';
-      if (timeInput) timeInput.value = '';
+    function pad(n) { return String(n).padStart(2, '0'); }
+    function todayForInput() {
+      const d = new Date();
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
     }
-  }
+    function setMinDate() {
+      if (dateInput) dateInput.min = todayForInput();
+    }
 
-  if (rSah)   rSah.addEventListener('change', sync);
-  if (rPinda) rPinda.addEventListener('change', sync);
+    function sync() {
+      const isPinda = rPinda.checked;
+      wrap.style.display = isPinda ? 'block' : 'none';
 
-  setMinDate();
-  sync();
-})();
+      if (dateInput) dateInput.required = isPinda;
+      if (timeInput) timeInput.required = isPinda;
+      if (!isPinda) {
+        if (dateInput) dateInput.value = '';
+        if (timeInput) timeInput.value = '';
+      }
+    }
+
+    if (rSah) rSah.addEventListener('change', sync);
+    if (rPinda) rPinda.addEventListener('change', sync);
+
+    setMinDate();
+    sync();
+  })();
 </script>
-

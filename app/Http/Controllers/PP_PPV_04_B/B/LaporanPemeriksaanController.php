@@ -89,10 +89,10 @@ class LaporanPemeriksaanController extends Controller
 
     public function index()
     {
-        $user     = Auth::user();
+        $user = Auth::user();
         $roleName = $user->roles()->pluck('name')->first();
 
-        $applicationType   = CodeMaster::getApplicationTypeByCode($this->applicationType);
+        $applicationType = CodeMaster::getApplicationTypeByCode($this->applicationType);
         $applicationTypeId = optional($applicationType)->id
             ?? CodeMaster::where('type', 'application_type')
                 ->where('code', $this->applicationType)
@@ -106,15 +106,15 @@ class LaporanPemeriksaanController extends Controller
         $applications = collect();
         if ($applicationTypeId && $status205Id) {
             $applications = Ppv04b::with(['applicationType', 'applicationStatus', 'user', 'vessel'])
-                ->where('application_type_cm_id',  $applicationTypeId)
+                ->where('application_type_cm_id', $applicationTypeId)
                 ->where('application_status_cm_id', $status205Id)
-                ->where('user_id', $user->id)
+                // ->where('user_id', $user->id)
                 ->orderBy('created_at', 'desc')
                 ->get();
         }
 
-        $segment1       = request()->segment(1);
-        $segment2       = request()->segment(2);
+        $segment1 = request()->segment(1);
+        $segment2 = request()->segment(2);
         $currentUrlPath = '/' . $segment1 . '/' . $segment2;
 
         $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
@@ -134,18 +134,18 @@ class LaporanPemeriksaanController extends Controller
 
     public function create(Request $request)
     {
-        $user     = Auth::user();
+        $user = Auth::user();
         $roleName = $user->roles()->pluck('name')->first();
 
         $applicationTypeCode = $this->applicationType;
-        $applicationType     = CodeMaster::getApplicationTypeByCode($applicationTypeCode);
-        $applicationTypeId   = CodeMaster::where('code', $applicationTypeCode)->value('id');
+        $applicationType = CodeMaster::getApplicationTypeByCode($applicationTypeCode);
+        $applicationTypeId = CodeMaster::where('code', $applicationTypeCode)->value('id');
 
         $currentUrlPath = '/' . request()->segment(1) . '/' . request()->segment(2);
-        $moduleName     = DB::table('modules')->where('url', $currentUrlPath)->first();
+        $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
 
         $applicationId = $request->input('application');
-        $application   = $applicationId ? Ppv04b::find($applicationId) : null;
+        $application = $applicationId ? Ppv04b::find($applicationId) : null;
 
         $report = $application ? Ppv04bInspectionReportOne::where('ppv04b_id', $application->id)->first() : null;
 
@@ -172,17 +172,17 @@ class LaporanPemeriksaanController extends Controller
 
     protected function handleTabStore(Request $request, string $tab)
     {
-        if (! array_key_exists($tab, self::TAB_DATA_FIELDS)) {
+        if (!array_key_exists($tab, self::TAB_DATA_FIELDS)) {
             abort(404);
         }
 
-        $user        = Auth::user();
-        $actionType  = $request->input('submit_action', 'save');
-        $actionType  = in_array($actionType, ['save', 'submit'], true) ? $actionType : 'save';
-        $actionType  = $tab === 'enjin' ? $actionType : 'save';
+        $user = Auth::user();
+        $actionType = $request->input('submit_action', 'save');
+        $actionType = in_array($actionType, ['save', 'submit'], true) ? $actionType : 'save';
+        $actionType = $tab === 'enjin' ? $actionType : 'save';
         $shouldSubmit = $tab === 'enjin' && $actionType === 'submit';
 
-        $ppv04bId       = $request->input('ppv04b_id');
+        $ppv04bId = $request->input('ppv04b_id');
         $existingReport = $ppv04bId ? Ppv04bInspectionReportOne::where('ppv04b_id', $ppv04bId)->first() : null;
 
         $fileKeys = array_keys($request->allFiles());
@@ -220,7 +220,7 @@ class LaporanPemeriksaanController extends Controller
                 }
             }
 
-            if (! $report->exists) {
+            if (!$report->exists) {
                 $report->created_by = $user->id;
             }
 
@@ -338,7 +338,7 @@ class LaporanPemeriksaanController extends Controller
         $validator->after(function ($validator) use ($requiredFiles, $request, $existingReport) {
             foreach ($requiredFiles as $field => $message) {
                 $hasExisting = $existingReport && $existingReport->{$field};
-                if (! $request->hasFile($field) && ! $hasExisting) {
+                if (!$request->hasFile($field) && !$hasExisting) {
                     $validator->errors()->add($field, $message);
                 }
             }
@@ -383,13 +383,13 @@ class LaporanPemeriksaanController extends Controller
         $missing = [];
 
         foreach (self::REQUIRED_FILE_MAP['vesel'] as $field => $message) {
-            if (! $report->{$field}) {
+            if (!$report->{$field}) {
                 $missing[$field] = $message;
             }
         }
 
         foreach (self::REQUIRED_FILE_MAP['enjin'] as $field => $message) {
-            if (! $report->{$field}) {
+            if (!$report->{$field}) {
                 $missing[$field] = $message;
             }
         }
@@ -407,12 +407,12 @@ class LaporanPemeriksaanController extends Controller
             ->where('code', '206')
             ->value('id');
 
-        if (! $status206Id) {
+        if (!$status206Id) {
             return;
         }
 
         $application = Ppv04b::find($ppv04bId);
-        if (! $application) {
+        if (!$application) {
             return;
         }
 

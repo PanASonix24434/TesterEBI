@@ -31,106 +31,106 @@ class KeputusanController extends Controller
     protected $appealFeedback = [];
 
     public function index()
-{
-    $user     = Auth::user();
-    $roleName = $user->roles()->pluck('name')->first();
+    {
+        $user = Auth::user();
+        $roleName = $user->roles()->pluck('name')->first();
 
-    // Resolve application type (PP-PPV-04-B)
-    $applicationType   = CodeMaster::getApplicationTypeByCode($this->applicationType);
-    $applicationTypeId = optional($applicationType)->id
-        ?? CodeMaster::where('type', 'application_type')
-            ->where('code', $this->applicationType)
-            ->value('id');
+        // Resolve application type (PP-PPV-04-B)
+        $applicationType = CodeMaster::getApplicationTypeByCode($this->applicationType);
+        $applicationTypeId = optional($applicationType)->id
+            ?? CodeMaster::where('type', 'application_type')
+                ->where('code', $this->applicationType)
+                ->value('id');
 
-    // // Ensure status 220 exists, then resolve its id
-    // CodeMaster::seed('ppv04b-TT', '220', 'KCPL Sokongan', 'Sokongan oleh KCPL', 220);
-    // $status220Id = CodeMaster::where('type', 'ppv04b-TT')
-    //     ->where('code', '220')
-    //     ->value('id');
+        // // Ensure status 220 exists, then resolve its id
+        // CodeMaster::seed('ppv04b-TT', '220', 'KCPL Sokongan', 'Sokongan oleh KCPL', 220);
+        // $status220Id = CodeMaster::where('type', 'ppv04b-TT')
+        //     ->where('code', '220')
+        //     ->value('id');
 
-    // // Query PPV04B using CM id columns (type/status) + entity scoping
-    // $applications = collect();
-    // if ($applicationTypeId && $status220Id) {
-    //     $applications = Ppv04b::with(['applicationType', 'applicationStatus', 'user', 'vessel'])
-    //         ->where('application_type_cm_id',  $applicationTypeId)
-    //         ->where('application_status_cm_id', $status220Id)
-    //         ->whereHas('user', function ($q) use ($user) {
-    //             $q->where('entity_id', $user->entity_id);
-    //         })
-    //         ->orderBy('created_at', 'desc')
-    //         ->get();
-    // }
+        // // Query PPV04B using CM id columns (type/status) + entity scoping
+        // $applications = collect();
+        // if ($applicationTypeId && $status220Id) {
+        //     $applications = Ppv04b::with(['applicationType', 'applicationStatus', 'user', 'vessel'])
+        //         ->where('application_type_cm_id',  $applicationTypeId)
+        //         ->where('application_status_cm_id', $status220Id)
+        //         ->whereHas('user', function ($q) use ($user) {
+        //             $q->where('entity_id', $user->entity_id);
+        //         })
+        //         ->orderBy('created_at', 'desc')
+        //         ->get();
+        // }
 
-    // $segment1       = request()->segment(1);
-    // $segment2       = request()->segment(2);
-    // $currentUrlPath = '/' . $segment1 . '/' . $segment2;
+        // $segment1       = request()->segment(1);
+        // $segment2       = request()->segment(2);
+        // $currentUrlPath = '/' . $segment1 . '/' . $segment2;
 
-    // $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
+        // $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
 
 
 
-    // Ensure status 220 exists and capture *all* matching IDs (seed may create duplicates)
-CodeMaster::seed('ppv04b-TT', '220', 'KCPL Sokongan', 'Sokongan oleh KCPL', 220);
-$status220Ids = CodeMaster::where('type', 'ppv04b-TT')
-    ->where('code', '220')
-    ->pluck('id');
+        // Ensure status 220 exists and capture *all* matching IDs (seed may create duplicates)
+        CodeMaster::seed('ppv04b-TT', '220', 'KCPL Sokongan', 'Sokongan oleh KCPL', 220);
+        $status220Ids = CodeMaster::where('type', 'ppv04b-TT')
+            ->where('code', '220')
+            ->pluck('id');
 
-// Query PPV04B using CM id columns (type/status) + entity scoping
-$applications = collect();
-if ($applicationTypeId && $status220Ids->isNotEmpty()) {
-    $query = Ppv04b::with(['applicationType', 'applicationStatus', 'user', 'vessel'])
-        ->where('application_type_cm_id', $applicationTypeId)
-        ->whereIn('application_status_cm_id', $status220Ids);
+        // Query PPV04B using CM id columns (type/status) + entity scoping
+        $applications = collect();
+        if ($applicationTypeId && $status220Ids->isNotEmpty()) {
+            $query = Ppv04b::with(['applicationType', 'applicationStatus', 'user', 'vessel'])
+                ->where('application_type_cm_id', $applicationTypeId)
+                ->whereIn('application_status_cm_id', $status220Ids);
 
-    // Scope by user's entity when available (avoid cross-entity leakage)
-    if (\Illuminate\Support\Facades\Schema::hasColumn('users', 'entity_id') && !empty($user->entity_id)) {
-        $query->whereHas('user', function ($q) use ($user) {
-            $q->where('entity_id', $user->entity_id);
-        });
+            // Scope by user's entity when available (avoid cross-entity leakage)
+            // if (\Illuminate\Support\Facades\Schema::hasColumn('users', 'entity_id') && !empty($user->entity_id)) {
+            //     $query->whereHas('user', function ($q) use ($user) {
+            //         $q->where('entity_id', $user->entity_id);
+            //     });
+            // }
+
+            $applications = $query->orderBy('created_at', 'desc')->get();
+        }
+
+        $segment1 = request()->segment(1);
+        $segment2 = request()->segment(2);
+        $currentUrlPath = '/' . $segment1 . '/' . $segment2;
+
+        $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
+
+
+        $positiveFeedback = $this->positiveFeedback;
+        $negativeFeedback = $this->negativeFeedback;
+
+        return view('app.application.PP_PPV_04_B.B.Pegawai.Keputusan.index', compact(
+            'applications',
+            'positiveFeedback',
+            'negativeFeedback',
+            'applicationType',
+            'moduleName',
+            'roleName'
+        ));
     }
-
-    $applications = $query->orderBy('created_at', 'desc')->get();
-}
-
-$segment1       = request()->segment(1);
-$segment2       = request()->segment(2);
-$currentUrlPath = '/' . $segment1 . '/' . $segment2;
-
-$moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
-
-
-    $positiveFeedback = $this->positiveFeedback;
-    $negativeFeedback = $this->negativeFeedback;
-
-    return view('app.application.PP_PPV_04_B.B.Pegawai.Keputusan.index', compact(
-        'applications',
-        'positiveFeedback',
-        'negativeFeedback',
-        'applicationType',
-        'moduleName',
-        'roleName'
-    ));
-}
 
 
     public function create(Request $request)
     {
-        $user     = Auth::user();
+        $user = Auth::user();
         $roleName = $user->roles()->pluck('name')->first();
 
         $applicationTypeCode = $this->applicationType;
-        $applicationType     = CodeMaster::getApplicationTypeByCode($applicationTypeCode);
-        $applicationTypeId   = CodeMaster::where('code', $applicationTypeCode)->value('id');
+        $applicationType = CodeMaster::getApplicationTypeByCode($applicationTypeCode);
+        $applicationTypeId = CodeMaster::where('code', $applicationTypeCode)->value('id');
 
         $currentUrlPath = '/' . request()->segment(1) . '/' . request()->segment(2);
-        $moduleName     = DB::table('modules')->where('url', $currentUrlPath)->first();
+        $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
 
         $applicationId = (string) $request->query('application', '');
-        $application   = $applicationId
+        $application = $applicationId
             ? Ppv04b::with(['applicationType', 'applicationStatus', 'user', 'vessel'])->find($applicationId)
             : null;
 
-        if ($applicationId && ! $application) {
+        if ($applicationId && !$application) {
             abort(404);
         }
 
@@ -150,150 +150,150 @@ $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
         ));
     }
 
-public function store(Request $request)
-{
-    $data = $request->validate([
-        'ppv04b_id'                   => ['required', 'uuid', 'exists:ppv04bs,id'],
-        'decision_review_flag_stage4' => ['required', 'in:0,1'],
-        'decision_flag_stage4'        => [
-            Rule::requiredIf(fn () => (int) $request->input('decision_review_flag_stage4', 0) === 1),
-            'nullable',
-            'in:0,1',
-        ],
-        'decision_remarks_stage4'     => ['required', 'string', 'max:2000'],
-    ]);
-
-    $user     = Auth::user();
-    $userId   = (string) $user->getAuthIdentifier();
-    $ppv04bId = (string) $data['ppv04b_id'];
-
-    // Ensure statuses exist
-    CodeMaster::seed('ppv04b-TT', '221', 'PKSPT Keputusan (Positif)', 'Keputusan oleh PKSPT', 221);
-    CodeMaster::seed('ppv04b-TT', '246', 'PKSPT Keputusan (Negatif)', 'Keputusan oleh PKSPT (negatif)', 246);
-
-    $status221 = CodeMaster::where('type', 'ppv04b-TT')->where('code', '221')->firstOrFail();
-    $status246 = CodeMaster::where('type', 'ppv04b-TT')->where('code', '246')->firstOrFail();
-
-    $applicationType = CodeMaster::where('type', 'application_type')
-        ->where('code', $this->applicationType)
-        ->firstOrFail();
-
-    $generatedPin = null;
-
-    try {
-        DB::transaction(function () use ($ppv04bId, $data, $userId, $status221, $status246, $applicationType, &$generatedPin) {
-            // Lock application row
-            $application = Ppv04b::lockForUpdate()->findOrFail($ppv04bId);
-
-            // Upsert the stage-4 review record
-            $decisionReview = Ppv04bCheckDocumentTwo::where('ppv04b_id', $application->getKey())
-                ->lockForUpdate()
-                ->first();
-
-            $creatorId = (string) ($decisionReview->created_by
-                ?? $application->created_by
-                ?? $userId);
-
-            $reviewFlag   = (bool) ((int) $data['decision_review_flag_stage4']);
-            $decisionFlag = $reviewFlag && array_key_exists('decision_flag_stage4', $data)
-                ? ($data['decision_flag_stage4'] === null ? null : (bool) ((int) $data['decision_flag_stage4']))
-                : null;
-
-            Ppv04bCheckDocumentTwo::updateOrCreate(
-                ['ppv04b_id' => (string) $application->getKey()],
-                [
-                    'decision_review_flag_stage4' => $reviewFlag,
-                    'decision_flag_stage4'        => $decisionFlag,
-                    'decision_remarks_stage4'     => trim($data['decision_remarks_stage4']),
-                    'decision_reviewer_id_stage4' => $userId,
-                    'decision_reviewed_at_stage4' => now(),
-                    'created_by'                  => $creatorId,
-                    'updated_by'                  => $userId,
-                ]
-            );
-
-            // === PIN handling (same approach as Stage 1) ===
-            // Keep PIN in Ppv04bNoPin for this application
-            $pinRecord = Ppv04bNoPin::where('ppv04b_id', $ppv04bId)
-                ->lockForUpdate()
-                ->first();
-
-            if (! $pinRecord) {
-                $pinRecord             = new Ppv04bNoPin();
-                $pinRecord->ppv04b_id  = $ppv04bId;
-                $pinRecord->created_by = $creatorId;
-            }
-
-            // Only generate PIN when semakan lengkap and keputusan lulus
-            $shouldGeneratePin = $reviewFlag && $decisionFlag === true;
-
-            if ($shouldGeneratePin) {
-                // Generate a new 6-digit PIN; avoid repeating the last one
-                $previousPin = $pinRecord->pin_code;
-                do {
-                    $generatedPin = $this->generatePin();
-                } while ($previousPin && hash_equals($previousPin, $generatedPin));
-
-                $pinRecord->pin_code         = $generatedPin;
-                $pinRecord->pin_generated_at = now();
-            } else {
-                // Negative path clears the PIN
-                $generatedPin                 = null;
-                $pinRecord->pin_code          = null;
-                $pinRecord->pin_generated_at  = null;
-            }
-
-            $pinRecord->updated_by = $userId;
-            $pinRecord->save();
-
-            // === FLOW: reviewFlag true => 221 (positif), false => 246 (negatif)
-            $statusToApply = $reviewFlag ? $status221 : $status246;
-
-            $application->application_type_cm_id   = $applicationType->id;
-            $application->application_status_cm_id = $statusToApply->id;
-            $application->status                   = Ppv04b::STATUS_PENDING;
-            $application->updated_by               = $userId;
-            $application->save();
-        });
-    } catch (\Throwable $exception) {
-        Log::error('Failed to store PKSPT keputusan (Stage 4)', [
-            'error'       => $exception->getMessage(),
-            'ppv04b_id'   => $ppv04bId,
-            'requestData' => $request->except(['_token']),
+    public function store(Request $request)
+    {
+        $data = $request->validate([
+            'ppv04b_id' => ['required', 'uuid', 'exists:ppv04bs,id'],
+            'decision_review_flag_stage4' => ['required', 'in:0,1'],
+            'decision_flag_stage4' => [
+                Rule::requiredIf(fn() => (int) $request->input('decision_review_flag_stage4', 0) === 1),
+                'nullable',
+                'in:0,1',
+            ],
+            'decision_remarks_stage4' => ['required', 'string', 'max:2000'],
         ]);
 
-        return back()
-            ->withInput()
-            ->with('error', 'Ralat berlaku semasa menyimpan keputusan. Sila cuba lagi.');
-    }
+        $user = Auth::user();
+        $userId = (string) $user->getAuthIdentifier();
+        $ppv04bId = (string) $data['ppv04b_id'];
 
-    // Optional: notify after commit
-    $application    = Ppv04b::with(['user', 'vessel'])->find($ppv04bId);
-    $decisionReview = $application
-        ? Ppv04bCheckDocumentTwo::where('ppv04b_id', $application->getKey())->first()
-        : null;
+        // Ensure statuses exist
+        CodeMaster::seed('ppv04b-TT', '221', 'PKSPT Keputusan (Positif)', 'Keputusan oleh PKSPT', 221);
+        CodeMaster::seed('ppv04b-TT', '246', 'PKSPT Keputusan (Negatif)', 'Keputusan oleh PKSPT (negatif)', 246);
 
-    if ($application && $decisionReview && $decisionReview->decision_review_flag_stage4 !== null) {
-        $this->sendApproveNotification($application, $decisionReview);
-    }
+        $status221 = CodeMaster::where('type', 'ppv04b-TT')->where('code', '221')->firstOrFail();
+        $status246 = CodeMaster::where('type', 'ppv04b-TT')->where('code', '246')->firstOrFail();
 
-    return redirect()
-        ->route('PP-PPV-04-B.Keputusan.index')
-        ->with('success', 'Keputusan berjaya disimpan.');
+        $applicationType = CodeMaster::where('type', 'application_type')
+            ->where('code', $this->applicationType)
+            ->firstOrFail();
+
+        $generatedPin = null;
+
+        try {
+            DB::transaction(function () use ($ppv04bId, $data, $userId, $status221, $status246, $applicationType, &$generatedPin) {
+                // Lock application row
+                $application = Ppv04b::lockForUpdate()->findOrFail($ppv04bId);
+
+                // Upsert the stage-4 review record
+                $decisionReview = Ppv04bCheckDocumentTwo::where('ppv04b_id', $application->getKey())
+                    ->lockForUpdate()
+                    ->first();
+
+                $creatorId = (string) ($decisionReview->created_by
+                    ?? $application->created_by
+                    ?? $userId);
+
+                $reviewFlag = (bool) ((int) $data['decision_review_flag_stage4']);
+                $decisionFlag = $reviewFlag && array_key_exists('decision_flag_stage4', $data)
+                    ? ($data['decision_flag_stage4'] === null ? null : (bool) ((int) $data['decision_flag_stage4']))
+                    : null;
+
+                Ppv04bCheckDocumentTwo::updateOrCreate(
+                    ['ppv04b_id' => (string) $application->getKey()],
+                    [
+                        'decision_review_flag_stage4' => $reviewFlag,
+                        'decision_flag_stage4' => $decisionFlag,
+                        'decision_remarks_stage4' => trim($data['decision_remarks_stage4']),
+                        'decision_reviewer_id_stage4' => $userId,
+                        'decision_reviewed_at_stage4' => now(),
+                        'created_by' => $creatorId,
+                        'updated_by' => $userId,
+                    ]
+                );
+
+                // === PIN handling (same approach as Stage 1) ===
+                // Keep PIN in Ppv04bNoPin for this application
+                $pinRecord = Ppv04bNoPin::where('ppv04b_id', $ppv04bId)
+                    ->lockForUpdate()
+                    ->first();
+
+                if (!$pinRecord) {
+                    $pinRecord = new Ppv04bNoPin();
+                    $pinRecord->ppv04b_id = $ppv04bId;
+                    $pinRecord->created_by = $creatorId;
+                }
+
+                // Only generate PIN when semakan lengkap and keputusan lulus
+                $shouldGeneratePin = $reviewFlag && $decisionFlag === true;
+
+                if ($shouldGeneratePin) {
+                    // Generate a new 6-digit PIN; avoid repeating the last one
+                    $previousPin = $pinRecord->pin_code;
+                    do {
+                        $generatedPin = $this->generatePin();
+                    } while ($previousPin && hash_equals($previousPin, $generatedPin));
+
+                    $pinRecord->pin_code = $generatedPin;
+                    $pinRecord->pin_generated_at = now();
+                } else {
+                    // Negative path clears the PIN
+                    $generatedPin = null;
+                    $pinRecord->pin_code = null;
+                    $pinRecord->pin_generated_at = null;
+                }
+
+                $pinRecord->updated_by = $userId;
+                $pinRecord->save();
+
+                // === FLOW: reviewFlag true => 221 (positif), false => 246 (negatif)
+                $statusToApply = $reviewFlag ? $status221 : $status246;
+
+                $application->application_type_cm_id = $applicationType->id;
+                $application->application_status_cm_id = $statusToApply->id;
+                $application->status = Ppv04b::STATUS_PENDING;
+                $application->updated_by = $userId;
+                $application->save();
+            });
+        } catch (\Throwable $exception) {
+            Log::error('Failed to store PKSPT keputusan (Stage 4)', [
+                'error' => $exception->getMessage(),
+                'ppv04b_id' => $ppv04bId,
+                'requestData' => $request->except(['_token']),
+            ]);
+
+            return back()
+                ->withInput()
+                ->with('error', 'Ralat berlaku semasa menyimpan keputusan. Sila cuba lagi.');
+        }
+
+        // Optional: notify after commit
+        $application = Ppv04b::with(['user', 'vessel'])->find($ppv04bId);
+        $decisionReview = $application
+            ? Ppv04bCheckDocumentTwo::where('ppv04b_id', $application->getKey())->first()
+            : null;
+
+        if ($application && $decisionReview && $decisionReview->decision_review_flag_stage4 !== null) {
+            $this->sendApproveNotification($application, $decisionReview);
+        }
+
+        return redirect()
+            ->route('PP-PPV-04-B.Keputusan.index')
+            ->with('success', 'Keputusan berjaya disimpan.');
         // ->with('generated_pin', $generatedPin); // so the UI can display it
-}
+    }
 
-/**
- * Generate a 6-digit numeric PIN as a zero-padded string.
- * Uses cryptographically secure random_int().
- */
-protected function generatePin(): string
-{
-    return str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
-}
+    /**
+     * Generate a 6-digit numeric PIN as a zero-padded string.
+     * Uses cryptographically secure random_int().
+     */
+    protected function generatePin(): string
+    {
+        return str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+    }
 
 
-//     public function store(Request $request)
+    //     public function store(Request $request)
 // {
 //     $data = $request->validate([
 //         'ppv04b_id'                   => ['required', 'uuid', 'exists:ppv04bs,id'],
@@ -306,36 +306,36 @@ protected function generatePin(): string
 //         'decision_remarks_stage4'     => ['required', 'string', 'max:2000'],
 //     ]);
 
-//     $user   = Auth::user();
+    //     $user   = Auth::user();
 //     $userId = (string) $user->getAuthIdentifier();
 //     $ppv04bId = (string) $data['ppv04b_id'];
 
-//     // Ensure both statuses exist
+    //     // Ensure both statuses exist
 //     CodeMaster::seed('ppv04b-TT', '221', 'PKSPT Keputusan (Positif)', 'Keputusan oleh PKSPT', 221);
 //     CodeMaster::seed('ppv04b-TT', '246', 'PKSPT Keputusan (Negatif)', 'Keputusan oleh PKSPT (negatif)', 246);
 
-//     $status221 = CodeMaster::where('type', 'ppv04b-TT')->where('code', '221')->firstOrFail();
+    //     $status221 = CodeMaster::where('type', 'ppv04b-TT')->where('code', '221')->firstOrFail();
 //     $status246 = CodeMaster::where('type', 'ppv04b-TT')->where('code', '246')->firstOrFail();
 
-//     $applicationType = CodeMaster::where('type', 'application_type')
+    //     $applicationType = CodeMaster::where('type', 'application_type')
 //         ->where('code', $this->applicationType)
 //         ->firstOrFail();
 
-//     try {
+    //     try {
 //         DB::transaction(function () use ($ppv04bId, $data, $userId, $status221, $status246, $applicationType) {
 //             $application = Ppv04b::lockForUpdate()->findOrFail($ppv04bId);
 
-//             $decisionReview = Ppv04bCheckDocumentTwo::where('ppv04b_id', $application->getKey())->first();
+    //             $decisionReview = Ppv04bCheckDocumentTwo::where('ppv04b_id', $application->getKey())->first();
 //             $creatorId      = (string) ($decisionReview->created_by
 //                 ?? $application->created_by
 //                 ?? $userId);
 
-//             $reviewFlag   = (bool) ((int) $data['decision_review_flag_stage4']);
+    //             $reviewFlag   = (bool) ((int) $data['decision_review_flag_stage4']);
 //             $decisionFlag = $reviewFlag && array_key_exists('decision_flag_stage4', $data)
 //                 ? ($data['decision_flag_stage4'] === null ? null : (bool) ((int) $data['decision_flag_stage4']))
 //                 : null;
 
-//             Ppv04bCheckDocumentTwo::updateOrCreate(
+    //             Ppv04bCheckDocumentTwo::updateOrCreate(
 //                 ['ppv04b_id' => (string) $application->getKey()],
 //                 [
 //                     'decision_review_flag_stage4' => $reviewFlag,
@@ -348,10 +348,10 @@ protected function generatePin(): string
 //                 ]
 //             );
 
-//             // === FLOW: 1 => 221 (positif), 0 => 246 (negatif)
+    //             // === FLOW: 1 => 221 (positif), 0 => 246 (negatif)
 //             $statusToApply = $reviewFlag ? $status221 : $status246;
 
-//             $application->application_type_cm_id   = $applicationType->id;
+    //             $application->application_type_cm_id   = $applicationType->id;
 //             $application->application_status_cm_id = $statusToApply->id;
 //             $application->status                   = Ppv04b::STATUS_PENDING;
 //             $application->updated_by               = $userId;
@@ -364,23 +364,23 @@ protected function generatePin(): string
 //             'requestData' => $request->except(['_token']),
 //         ]);
 
-//         return back()
+    //         return back()
 //             ->withInput()
 //             ->with('error', 'Ralat berlaku semasa menyimpan keputusan. Sila cuba lagi.');
 //     }
 
-//     $application = Ppv04b::with(['user', 'vessel'])->find($ppv04bId);
+    //     $application = Ppv04b::with(['user', 'vessel'])->find($ppv04bId);
 //     $decisionReview = $application
 //         ? Ppv04bCheckDocumentTwo::where('ppv04b_id', $application->getKey())->first()
 //         : null;
 
-//     if ($application && $decisionReview && $decisionReview->decision_review_flag_stage4 !== null) {
+    //     if ($application && $decisionReview && $decisionReview->decision_review_flag_stage4 !== null) {
 //         // NOTE: This still runs for both positive/negative since condition checks "!== null".
 //         // If you want to notify only on positive decisions, change the condition to "=== true".
 //         $this->sendApproveNotification($application, $decisionReview);
 //     }
 
-//     return redirect()
+    //     return redirect()
 //         ->route('PP-PPV-04-B.Keputusan.index')
 //         ->with('success', 'Keputusan berjaya disimpan.');
 // }
@@ -485,10 +485,10 @@ protected function generatePin(): string
 
         $recipientEmail = optional($application->user)->email;
 
-        if (! $recipientEmail) {
+        if (!$recipientEmail) {
             Log::warning('PPV04B decision email skipped: missing recipient email', [
                 'ppv04b_id' => $application->getKey(),
-                'user_id'   => optional($application->user)->getKey(),
+                'user_id' => optional($application->user)->getKey(),
             ]);
 
             return;
@@ -519,14 +519,14 @@ protected function generatePin(): string
 
         $laporan = $this->resolveLatestInspectionReport((string) $application->getKey());
 
-        if (! $application->getAttribute('ref_no')) {
+        if (!$application->getAttribute('ref_no')) {
             $application->setAttribute('ref_no', $application->reference_no);
         }
 
         $vessel = $application->vessel;
 
         if ($vessel) {
-            if (! $vessel->getAttribute('no_pendaftaran')) {
+            if (!$vessel->getAttribute('no_pendaftaran')) {
                 $noPendaftaran = $vessel->getAttribute('no_pendaftaran')
                     ?? $vessel->getAttribute('vessel_no')
                     ?? $vessel->getAttribute('registration_no');
@@ -534,7 +534,7 @@ protected function generatePin(): string
                 $vessel->setAttribute('no_pendaftaran', $noPendaftaran);
             }
 
-            if (! $vessel->getAttribute('zon')) {
+            if (!$vessel->getAttribute('zon')) {
                 $vessel->setAttribute('zon', $vessel->getAttribute('zon') ?? $vessel->getAttribute('zone'));
             }
         }
@@ -610,31 +610,35 @@ protected function generatePin(): string
     {
         $reportTwo = Ppv04bInspectionReportTwo::where('ppv04b_id', $ppv04bId)->first();
 
-        if ($this->reportHasFilledData($reportTwo, [
-            'udv_length_two',
-            'udv_width_two',
-            'udv_depth_two',
-            'udv_tonnage_two',
-            'engine_brand_two',
-            'engine_model_two',
-            'horsepower_two',
-            'engine_no_two',
-        ])) {
+        if (
+            $this->reportHasFilledData($reportTwo, [
+                'udv_length_two',
+                'udv_width_two',
+                'udv_depth_two',
+                'udv_tonnage_two',
+                'engine_brand_two',
+                'engine_model_two',
+                'horsepower_two',
+                'engine_no_two',
+            ])
+        ) {
             return $this->mapReportTwoToMailData($reportTwo);
         }
 
         $reportOne = Ppv04bInspectionReportOne::where('ppv04b_id', $ppv04bId)->first();
 
-        if ($this->reportHasFilledData($reportOne, [
-            'udv_length',
-            'udv_width',
-            'udv_depth',
-            'udv_tonnage',
-            'engine_brand',
-            'engine_model',
-            'horsepower',
-            'engine_no',
-        ])) {
+        if (
+            $this->reportHasFilledData($reportOne, [
+                'udv_length',
+                'udv_width',
+                'udv_depth',
+                'udv_tonnage',
+                'engine_brand',
+                'engine_model',
+                'horsepower',
+                'engine_no',
+            ])
+        ) {
             return $this->mapReportOneToMailData($reportOne);
         }
 
@@ -643,7 +647,7 @@ protected function generatePin(): string
 
     protected function reportHasFilledData($report, array $fields): bool
     {
-        if (! $report) {
+        if (!$report) {
             return false;
         }
 
@@ -663,14 +667,14 @@ protected function generatePin(): string
         $data = $this->emptyInspectionReportData();
 
         $data['udv_tonnage'] = $report->udv_tonnage_two;
-        $data['length_udv']  = $report->udv_length_two;
-        $data['width_udv']   = $report->udv_width_two;
-        $data['depth_udv']   = $report->udv_depth_two;
-        $data['grt_total']   = $report->udv_tonnage_two;
+        $data['length_udv'] = $report->udv_length_two;
+        $data['width_udv'] = $report->udv_width_two;
+        $data['depth_udv'] = $report->udv_depth_two;
+        $data['grt_total'] = $report->udv_tonnage_two;
         $data['engine_brand'] = $report->engine_brand_two;
         $data['engine_model'] = $report->engine_model_two;
-        $data['turbo_hp']     = $report->horsepower_two;
-        $data['engine_no']    = $report->engine_no_two;
+        $data['turbo_hp'] = $report->horsepower_two;
+        $data['engine_no'] = $report->engine_no_two;
 
         return (object) $data;
     }
@@ -680,14 +684,14 @@ protected function generatePin(): string
         $data = $this->emptyInspectionReportData();
 
         $data['udv_tonnage'] = $report->udv_tonnage;
-        $data['length_udv']  = $report->udv_length;
-        $data['width_udv']   = $report->udv_width;
-        $data['depth_udv']   = $report->udv_depth;
-        $data['grt_total']   = $report->udv_tonnage;
+        $data['length_udv'] = $report->udv_length;
+        $data['width_udv'] = $report->udv_width;
+        $data['depth_udv'] = $report->udv_depth;
+        $data['grt_total'] = $report->udv_tonnage;
         $data['engine_brand'] = $report->engine_brand;
         $data['engine_model'] = $report->engine_model;
-        $data['turbo_hp']     = $report->horsepower;
-        $data['engine_no']    = $report->engine_no;
+        $data['turbo_hp'] = $report->horsepower;
+        $data['engine_no'] = $report->engine_no;
 
         return (object) $data;
     }

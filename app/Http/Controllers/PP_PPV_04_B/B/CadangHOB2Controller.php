@@ -22,12 +22,12 @@ class CadangHOB2Controller extends Controller
 
     public function index()
     {
-        $user     = Auth::user();
+        $user = Auth::user();
         $roleName = $user->roles()->pluck('name')->first();
 
         $positiveFeedback = $this->positiveFeedback;
         $negativeFeedback = $this->negativeFeedback;
-        $statusCodes      = array_merge($positiveFeedback, $negativeFeedback);
+        $statusCodes = array_merge($positiveFeedback, $negativeFeedback);
 
         $statusIds = CodeMaster::where('type', 'application_status')
             ->whereIn('code', $statusCodes)
@@ -38,14 +38,14 @@ class CadangHOB2Controller extends Controller
             ->whereHas('applicationType', function ($query) {
                 $query->where('code', $this->applicationType);
             })
-            ->whereHas('user', function ($query) {
-                $query->where('entity_id', auth()->user()->entity_id);
-            })
+            // ->whereHas('user', function ($query) {
+            //     $query->where('entity_id', auth()->user()->entity_id);
+            // })
             ->orderBy('created_at', 'desc')
             ->get();
 
-        $segment1       = request()->segment(1);
-        $segment2       = request()->segment(2);
+        $segment1 = request()->segment(1);
+        $segment2 = request()->segment(2);
         $currentUrlPath = '/' . $segment1 . '/' . $segment2;
 
         $applicationType = CodeMaster::getApplicationTypeByCode($this->applicationType);
@@ -65,15 +65,15 @@ class CadangHOB2Controller extends Controller
 
     public function create()
     {
-        $user     = Auth::user();
+        $user = Auth::user();
         $roleName = $user->roles()->pluck('name')->first();
 
         $applicationTypeCode = $this->applicationType;
-        $applicationType     = CodeMaster::getApplicationTypeByCode($applicationTypeCode);
-        $applicationTypeId   = CodeMaster::where('code', $applicationTypeCode)->value('id');
+        $applicationType = CodeMaster::getApplicationTypeByCode($applicationTypeCode);
+        $applicationTypeId = CodeMaster::where('code', $applicationTypeCode)->value('id');
 
         $currentUrlPath = '/' . request()->segment(1) . '/' . request()->segment(2);
-        $moduleName     = DB::table('modules')->where('url', $currentUrlPath)->first();
+        $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
 
         return view('app.application.PP_PPV_04_B.B.Pegawai.CadangHOB2.create', compact(
             'user',

@@ -5,6 +5,7 @@ namespace App\Models\PP_PPV_04_B;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
+use App\Models\User;
 
 class Ppv04bNoPin extends Model
 {

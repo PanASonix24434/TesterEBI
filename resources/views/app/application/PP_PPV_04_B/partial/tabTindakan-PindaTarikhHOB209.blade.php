@@ -1,15 +1,19 @@
 @php
-  /** @var \App\Models\Ppv04bApplyDateHobOne|null $pindaHob */
-  $inspectionConfirm  = old('inspection_confirm_flag', optional($pindaHob)->inspection_confirm_flag);
-  $inspectionDate     = optional(optional($pindaHob)->inspection_date)->format('d M Y');
-  $inspectionTimeRaw  = optional($pindaHob)->inspection_time;
-  $inspectionTime     = $inspectionTimeRaw ? \Carbon\Carbon::parse($inspectionTimeRaw)->format('h:i A') : null;
-  $inspectionLocation = optional($pindaHob)->inspection_location;
-  $dateNew           = old('inspection_date_new', optional(optional($pindaHob)->inspection_date_new)->format('Y-m-d'));
-  $timeNew           = old('inspection_time_new', optional($pindaHob)->inspection_time_new);
-  $locationNew       = old('inspection_location_new', optional($pindaHob)->inspection_location_new);
-  // $kcBioSelected     = old('kc_bio_id', optional($pindaHob)->kc_bio_id);
-  $finalRemarks      = old('final_remarks', optional($pindaHob)->final_remarks);
+  /** @var \App\Models\PP_PPV_04_B\Ppv04bApplyDateHobOne|null $pindaHob */
+  $inspectionConfirm         = old('inspection_confirm_flag', optional($pindaHob)->inspection_confirm_flag);
+  $inspectionDateRaw         = optional($pindaHob)->inspection_date;
+  $inspectionDate            = $inspectionDateRaw ? \Carbon\Carbon::parse($inspectionDateRaw)->format('d M Y') : null;
+  $inspectionTimeRaw         = optional($pindaHob)->inspection_time;
+  $inspectionTime            = $inspectionTimeRaw ? \Carbon\Carbon::parse($inspectionTimeRaw)->format('h:i A') : null;
+  $inspectionLocation        = optional($pindaHob)->inspection_location;
+  $inspectionDateNewRaw      = optional($pindaHob)->inspection_date_new;
+  $inspectionTimeNewRaw      = optional($pindaHob)->inspection_time_new;
+  $inspectionLocationNewRaw  = optional($pindaHob)->inspection_location_new;
+  $dateNew                   = old('inspection_date_new', $inspectionDateNewRaw ? \Carbon\Carbon::parse($inspectionDateNewRaw)->format('Y-m-d') : null);
+  $timeNew                   = old('inspection_time_new', $inspectionTimeNewRaw ? \Carbon\Carbon::parse($inspectionTimeNewRaw)->format('H:i') : null);
+  $locationNew               = old('inspection_location_new', $inspectionLocationNewRaw ?? null);
+  // $kcBioSelected            = old('kc_bio_id', optional($pindaHob)->kc_bio_id);
+  $finalRemarks             = old('final_remarks', optional($pindaHob)->final_remarks);
 @endphp
 
 <!-- Pinda Tarikh Pemeriksaan Vesel -->
@@ -168,12 +172,15 @@
 
 <script>
 (function () {
-  const rSah   = document.getElementById('tarikh_sah');
-  const rPinda = document.getElementById('tarikh_pinda');
-  const wrap   = document.getElementById('pindaTarikhSection');
-  const dateInput  = document.getElementById('inspection_date_new');
-  const timeInput  = document.getElementById('inspection_time_new');
-  const remarks    = document.getElementById('inspection_change_remarks');
+  const rSah                  = document.getElementById('tarikh_sah');
+  const rPinda                = document.getElementById('tarikh_pinda');
+  const wrap                  = document.getElementById('pindaTarikhSection');
+  const dateInput             = document.getElementById('inspection_date_new');
+  const timeInput             = document.getElementById('inspection_time_new');
+  const locationInput         = document.getElementById('inspection_location_new');
+  const defaultInspectionDate = @json($inspectionDateRaw ?? null);
+  const defaultInspectionTime = @json($inspectionTimeRaw ?? null);
+  const defaultInspectionLocation = @json($inspectionLocation ?? null);
 
   function pad(n) { return String(n).padStart(2, '0'); }
   function todayForInput() {
@@ -183,16 +190,31 @@
   function setMinDate() {
     if (dateInput) dateInput.min = todayForInput();
   }
-
+  function formatTimeForInput(value) {
+    if (!value) return '';
+    const [hours = '', minutes = ''] = String(value).split(':');
+    if (!hours) return '';
+    return `${pad(hours)}:${pad(minutes || '00')}`;
+  }
+  function applyConfirmedValues() {
+    if (dateInput) {
+      dateInput.value = defaultInspectionDate ?? '';
+    }
+    if (timeInput) {
+      timeInput.value = formatTimeForInput(defaultInspectionTime);
+    }
+    if (locationInput) {
+      locationInput.value = defaultInspectionLocation ?? '';
+    }
+  }
   function sync() {
-    const isPinda = rPinda.checked;
-    wrap.style.display = isPinda ? 'block' : 'none';
+    const isPinda = Boolean(rPinda && rPinda.checked);
+    if (wrap) wrap.style.display = isPinda ? 'block' : 'none';
 
     if (dateInput) dateInput.required = isPinda;
     if (timeInput) timeInput.required = isPinda;
     if (!isPinda) {
-      if (dateInput) dateInput.value = '';
-      if (timeInput) timeInput.value = '';
+      applyConfirmedValues();
     }
   }
 

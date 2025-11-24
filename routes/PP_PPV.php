@@ -213,6 +213,30 @@ Route::group(['prefix' => 'permohonan-vesel', 'as' => 'permohonan-vesel.'], func
                         Route::post('/submit/{id}', [SemakanKcspt04AController::class, 'submit'])->name('submit');
 		});
 
+            // 3. Semakan & Ulasan – PPN/JLPS
+    Route::group(['prefix' => 'semakan-ulasan-ppn', 'as' => 'semakan-ulasan-ppn.'], function () {
+        Route::get('/', [SemakanPpnJpls04AController::class, 'index'])->name('index');
+        Route::get('/review/{id}', [SemakanPpnJpls04AController::class, 'review'])->name('review');
+        Route::post('/save/{id}', [SemakanPpnJpls04AController::class, 'save'])->name('save');
+        Route::post('/submit/{id}', [SemakanPpnJpls04AController::class, 'submit'])->name('submit');
+    });
+
+    // 4. Semakan & Ulasan – PPL
+    Route::group(['prefix' => 'semakan-ulasan-ppl', 'as' => 'semakan-ulasan-ppl.'], function () {
+        Route::get('/', [SemakanPpl04AController::class, 'index'])->name('index');
+        Route::get('/review/{id}', [SemakanPpl04AController::class, 'review'])->name('review');
+        Route::post('/save/{id}', [SemakanPpl04AController::class, 'save'])->name('save');
+        Route::post('/submit/{id}', [SemakanPpl04AController::class, 'submit'])->name('submit');
+    });
+
+    // 5. Semakan & Ulasan – KCPL
+    Route::group(['prefix' => 'semakan-ulasan-kcpl', 'as' => 'semakan-ulasan-kcpl.'], function () {
+        Route::get('/', [SemakanKcpl04AController::class, 'index'])->name('index');
+        Route::get('/review/{id}', [SemakanKcpl04AController::class, 'review'])->name('review');
+        Route::post('/save/{id}', [SemakanKcpl04AController::class, 'save'])->name('save');
+        Route::post('/submit/{id}', [SemakanKcpl04AController::class, 'submit'])->name('submit');
+    });
+
         Route::group(['prefix' => 'semakan-ulasan-pkspt', 'as' => 'semakan-ulasan-pkspt.'], function () {
 			Route::get('/', [SemakanPkspt04AController::class, 'index'])->name('index');
                         Route::get('/review/{id}', [SemakanPkspt04AController::class, 'review'])->name('review');

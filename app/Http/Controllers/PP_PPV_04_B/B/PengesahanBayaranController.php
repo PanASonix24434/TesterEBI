@@ -111,33 +111,33 @@ class PengesahanBayaranController extends Controller
 
 
         // Ensure status 226 exists and capture *all* matching IDs (seed may create duplicates)
-CodeMaster::seed('ppv04b-TT', '226', 'FAD Resit Bayaran', 'Rekod resit bayaran oleh FAD', 226);
-$status226Ids = CodeMaster::where('type', 'ppv04b-TT')
-    ->where('code', '226')
-    ->pluck('id');
+        CodeMaster::seed('ppv04b-TT', '226', 'FAD Resit Bayaran', 'Rekod resit bayaran oleh FAD', 226);
+        $status226Ids = CodeMaster::where('type', 'ppv04b-TT')
+            ->where('code', '226')
+            ->pluck('id');
 
-// Query PPV04B using CM id columns (type/status) + entity scoping
-$applications = collect();
-if ($applicationTypeId && $status226Ids->isNotEmpty()) {
-    $query = Ppv04b::with(['applicationType', 'applicationStatus', 'user', 'vessel'])
-        ->where('application_type_cm_id', $applicationTypeId)
-        ->whereIn('application_status_cm_id', $status226Ids);
+        // Query PPV04B using CM id columns (type/status) + entity scoping
+        $applications = collect();
+        if ($applicationTypeId && $status226Ids->isNotEmpty()) {
+            $query = Ppv04b::with(['applicationType', 'applicationStatus', 'user', 'vessel'])
+                ->where('application_type_cm_id', $applicationTypeId)
+                ->whereIn('application_status_cm_id', $status226Ids);
 
-    // Scope by user's entity when available (avoid cross-entity leakage)
-    if (\Illuminate\Support\Facades\Schema::hasColumn('users', 'entity_id') && !empty($user->entity_id)) {
-        $query->whereHas('user', function ($q) use ($user) {
-            $q->where('entity_id', $user->entity_id);
-        });
-    }
+            // Scope by user's entity when available (avoid cross-entity leakage)
+            // if (\Illuminate\Support\Facades\Schema::hasColumn('users', 'entity_id') && !empty($user->entity_id)) {
+            //     $query->whereHas('user', function ($q) use ($user) {
+            //         $q->where('entity_id', $user->entity_id);
+            //     });
+            // }
 
-    $applications = $query->orderBy('created_at', 'desc')->get();
-}
+            $applications = $query->orderBy('created_at', 'desc')->get();
+        }
 
-$segment1       = request()->segment(1);
-$segment2       = request()->segment(2);
-$currentUrlPath = '/' . $segment1 . '/' . $segment2;
+        $segment1 = request()->segment(1);
+        $segment2 = request()->segment(2);
+        $currentUrlPath = '/' . $segment1 . '/' . $segment2;
 
-$moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
+        $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
 
 
         return view('app.application.PP_PPV_04_B.B.Pegawai.PengesahanBayaran.index', compact(
@@ -289,12 +289,12 @@ $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
                 'ppv04b_id' => $ppv04bId,
                 'user_id' => $userId,
                 'request' => [
-                        'method' => $request->method(),
-                        'path' => $request->path(),
-                        'url' => $request->fullUrl(),
-                        'ip' => $request->ip(),
-                        'user_agent' => $request->userAgent(),
-                    ],
+                    'method' => $request->method(),
+                    'path' => $request->path(),
+                    'url' => $request->fullUrl(),
+                    'ip' => $request->ip(),
+                    'user_agent' => $request->userAgent(),
+                ],
                 'payload' => $request->except(['_token']),
             ]);
 

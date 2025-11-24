@@ -16,6 +16,7 @@ use Illuminate\Support\Str;
 use Illuminate\Contracts\Filesystem\Filesystem;
 use App\Models\Vessel;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Validation\Rule;
 
 use App\Models\PP_PPV_04_B\Ppv04b;
 use App\Models\PP_PPV_04_B\ppv04b_supporting_doc;
@@ -43,15 +44,15 @@ class PermohonanController extends Controller
 
     public function index()
     {
-        // $user     = auth()->user();
-        // $roleName = $user->roles()->pluck('name')->first();
         $user = auth()->user();
+        $roleName = $user->roles()->pluck('name')->first();
+        // $user = auth()->user();
 
-        // Safe role name lookup without using a relationship
-        $roleName = DB::table('roles as r')
-            ->join('user_role as ur', 'ur.role_id', '=', 'r.id')
-            ->where('ur.user_id', $user->id)
-            ->value('name');
+        // // Safe role name lookup without using a relationship
+        // $roleName = DB::table('roles as r')
+        //     ->join('user_role as ur', 'ur.role_id', '=', 'r.id')
+        //     ->where('ur.user_id', $user->id)
+        //     ->value('name');
 
         $applicationType = CodeMaster::getApplicationTypeByCode($this->applicationType);
 
@@ -73,7 +74,7 @@ class PermohonanController extends Controller
         if ($applicationTypeId) {
             $applications = Ppv04b::with(['applicationType', 'applicationStatus', 'user', 'vessel', 'noPin'])
                 ->where('application_type_cm_id', $applicationTypeId)
-                ->where('user_id', $user->id)
+                // ->where('user_id', $user->id)
                 ->when($statusIds->isNotEmpty(), function ($q) use ($statusIds) {
                     $q->whereIn('application_status_cm_id', $statusIds); // ✅ now includes 201..238, 299, etc.
                 })
@@ -237,7 +238,8 @@ class PermohonanController extends Controller
             'supportRemarks',
             'shouldShowSemakanRemarks',
             'shouldShowSupportRemarks',
-            'negativeStatusCode'
+            'negativeStatusCode',
+            'negativeApplication'
         ));
     }
 
@@ -774,6 +776,7 @@ class PermohonanController extends Controller
     {
         // ---- 1) Validate --------------------------------------------------------
         $validated = $request->validate([
+            'ppv04b_id' => ['nullable', 'uuid', 'exists:ppv04bs,id'],
             // required four files (10 MB each)
             'geran_vesel' => 'required|file|mimes:pdf,jpg,jpeg,png|max:10240',
             'lesen_vesel' => 'required|file|mimes:pdf,jpg,jpeg,png|max:10240',
@@ -832,33 +835,52 @@ class PermohonanController extends Controller
 
         $app = DB::transaction(function () use ($request, $validated, $userId, $applicationType, $status201) {
 
-            // // 3a) Create new Ppv04b (UUID + reference_no auto from model boot)
-            // --- Auto-generate vessel record ---
-            // --- Auto-generate vessel record (no mass assignment) ---
-            $vessel = new Vessel();
-            $vessel->id = (string) Str::uuid();     // since id is CHAR(36)
-            $vessel->user_id = $userId;                  // optional, but you have the column
-            $vessel->vessel_no = 'VES-' . strtoupper(Str::random(6)); // e.g. VES-AB12CD
-            $vessel->zone = 'Zon C';                  // your table has `zone`
-            $vessel->zon = 'Zon C';                  // you ALSO have `zon`, set both to be safe
-            $vessel->is_active = 1;
-            $vessel->created_by = $userId;
-            $vessel->updated_by = $userId;
-            $vessel->save();
+            $existingId = $validated['ppv04b_id'] ?? null;
 
-            // --- Create the application and link the vessel ---
-            $app = Ppv04b::create([
-                'user_id' => $userId,
-                'vessel_id' => $vessel->id,            // ✅ link it
-                'application_type_cm_id' => $applicationType->id,
-                'application_status_cm_id' => $status201->id,
-                'status' => Ppv04b::STATUS_PENDING,
-                'is_active' => true,
-                'is_appeal' => false,
-                'created_by' => $userId,
-                'updated_by' => $userId,
-            ]);
+            if ($existingId) {
+                // ============= NEGATIVE FLOW: EDIT EXISTING ==================
+                $app = Ppv04b::whereKey($existingId)
+                    ->where('user_id', $userId)
+                    ->where('application_type_cm_id', $applicationType->id)
+                    ->lockForUpdate()
+                    ->firstOrFail();
 
+                // (optional safety) only allow if status code is 239/240
+                // $currentCode = optional($app->applicationStatus)->code;
+                // if (!in_array($currentCode, ['239','240'], true)) {
+                //     abort(403, 'Status permohonan tidak sah untuk kemaskini.');
+                // }
+
+            } else {
+                // ============= NEW APPLICATION: CREATE =======================
+
+                // // 3a) Create new Ppv04b (UUID + reference_no auto from model boot)
+                // --- Auto-generate vessel record ---
+                // --- Auto-generate vessel record (no mass assignment) ---
+                $vessel = new Vessel();
+                $vessel->id = (string) Str::uuid();     // since id is CHAR(36)
+                $vessel->user_id = $userId;                  // optional, but you have the column
+                $vessel->vessel_no = 'VES-' . strtoupper(Str::random(6)); // e.g. VES-AB12CD
+                $vessel->zone = 'Zon C';                  // your table has `zone`
+                $vessel->zon = 'Zon C';                  // you ALSO have `zon`, set both to be safe
+                $vessel->is_active = 1;
+                $vessel->created_by = $userId;
+                $vessel->updated_by = $userId;
+                $vessel->save();
+
+                // --- Create the application and link the vessel ---
+                $app = Ppv04b::create([
+                    'user_id' => $userId,
+                    'vessel_id' => $vessel->id,            // ✅ link it
+                    'application_type_cm_id' => $applicationType->id,
+                    'application_status_cm_id' => $status201->id,
+                    'status' => Ppv04b::STATUS_PENDING,
+                    'is_active' => true,
+                    'is_appeal' => false,
+                    'created_by' => $userId,
+                    'updated_by' => $userId,
+                ]);
+            }
 
             // Base storage locations
             $supportingBaseDir = "ppv04b/{$app->id}/supporting";
@@ -874,17 +896,38 @@ class PermohonanController extends Controller
                 return $name; // we only store the filename in DB (by design of your models)
             };
 
+            //CODE LAMA
             // 3b) Save the four required files and create supporting_doc row
-            $supporting = ppv04b_supporting_doc::create([
-                'ppv04b_id' => $app->id,
-                'user_id' => $userId,
-                'geran_vesel' => $storeNamed($request->file('geran_vesel'), 'geran_vesel', $supportingBaseDir),
-                'lesen_vesel' => $storeNamed($request->file('lesen_vesel'), 'lesen_vesel', $supportingBaseDir),
-                'dokumen_pembatalan_lesen' => $storeNamed($request->file('dokumen_pembatalan_lesen'), 'dokumen_pembatalan_lesen', $supportingBaseDir),
-                'surat_jual_beli_lesen_enjin' => $storeNamed($request->file('surat_jual_beli_lesen_enjin'), 'surat_jual_beli_lesen_enjin', $supportingBaseDir),
-                'declaration' => true,
-                'submitted_at' => now(),
-            ]);
+            // $supporting = ppv04b_supporting_doc::create([
+            //     'ppv04b_id' => $app->id,
+            //     'user_id' => $userId,
+            //     'geran_vesel' => $storeNamed($request->file('geran_vesel'), 'geran_vesel', $supportingBaseDir),
+            //     'lesen_vesel' => $storeNamed($request->file('lesen_vesel'), 'lesen_vesel', $supportingBaseDir),
+            //     'dokumen_pembatalan_lesen' => $storeNamed($request->file('dokumen_pembatalan_lesen'), 'dokumen_pembatalan_lesen', $supportingBaseDir),
+            //     'surat_jual_beli_lesen_enjin' => $storeNamed($request->file('surat_jual_beli_lesen_enjin'), 'surat_jual_beli_lesen_enjin', $supportingBaseDir),
+            //     'declaration' => true,
+            //     'submitted_at' => now(),
+            // ]);
+
+            //CODE BARU 3b)
+            // 3b) Save the four required files and create supporting_doc row
+            // update/create supporting_doc
+            $supporting = ppv04b_supporting_doc::updateOrCreate(
+                ['ppv04b_id' => $app->id],
+                [
+                    'user_id' => $userId,
+                    'geran_vesel' => $storeNamed($request->file('geran_vesel'), 'geran_vesel', $supportingBaseDir),
+                    'lesen_vesel' => $storeNamed($request->file('lesen_vesel'), 'lesen_vesel', $supportingBaseDir),
+                    'dokumen_pembatalan_lesen' => $storeNamed($request->file('dokumen_pembatalan_lesen'), 'dokumen_pembatalan_lesen', $supportingBaseDir),
+                    'surat_jual_beli_lesen_enjin' => $storeNamed($request->file('surat_jual_beli_lesen_enjin'), 'surat_jual_beli_lesen_enjin', $supportingBaseDir),
+                    'declaration' => true,
+                    'submitted_at' => now(),
+                ]
+            );
+
+            // optional: clear old attachments when editing
+            // ppv04b_supporting_doc_attachment::where('supporting_doc_id', $supporting->id)->delete();
+
 
             // 3c) Optional additional attachments (parallel arrays)
             $files = $request->file('attachments', []);
