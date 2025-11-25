@@ -128,6 +128,46 @@
 
                 <div class="row mb-5">
                     <div class="col-xl-3 col-lg-6 col-md-12 col-12 mb-5">
+                        <a href="{{ route('appeals.kvp07') }}" style="text-decoration: none;">
+                            <div class="card h-100 card-lift card-color1 dashboard-card" style="margin-bottom:-20px; cursor: pointer;">
+                                <div class="card-body">
+                                    <div class="position-relative d-flex flex-column justify-content-center align-items-center" style="margin-top:-10px;">
+                                        <div class="icon-shape icon-md bg-secondary text-primary rounded-2 d-flex justify-content-center align-items-center mb-3">
+                                            <i data-feather="edit" style="color:white; width:24px; height:24px;"></i>
+                                        </div>
+                                        <h1 class="mb-3 fw-bold card-number">
+                                            <span style="color:white;">0</span>
+                                        </h1>
+                                    </div>
+                                    <div class="d-flex justify-content-center align-items-center mb-1"
+                                        style="margin-top:10px; margin-bottom:-10px;">
+                                        <h4 class="mb-0 card-title" style="color:white;">KPV-07: Pindaan Syarat</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-xl-3 col-lg-6 col-md-12 col-12 mb-5">
+                        <a href="{{ route('appeals.kvp08') }}" style="text-decoration: none;">
+                            <div class="card h-100 card-lift card-color1 dashboard-card" style="margin-bottom:-20px; cursor: pointer;">
+                                <div class="card-body">
+                                    <div class="position-relative d-flex flex-column justify-content-center align-items-center" style="margin-top:-10px;">
+                                        <div class="icon-shape icon-md bg-secondary text-primary rounded-2 d-flex justify-content-center align-items-center mb-3">
+                                            <i data-feather="clock" style="color:white; width:24px; height:24px;"></i>
+                                        </div>
+                                        <h1 class="mb-3 fw-bold card-number">
+                                            <span style="color:white;">0</span>
+                                        </h1>
+                                    </div>
+                                    <div class="d-flex justify-content-center align-items-center mb-1"
+                                        style="margin-top:10px; margin-bottom:-10px;">
+                                        <h4 class="mb-0 card-title" style="color:white;">KPV-08: Lanjutan Tempoh</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-xl-3 col-lg-6 col-md-12 col-12 mb-5">
                         <a href="{{ route('perikanan_marin.semakan_permohonan') }}" style="text-decoration: none;">
                             <div class="card h-100 card-lift card-color1 dashboard-card" style="margin-bottom:-20px; cursor: pointer;">
                                 <div class="card-body">

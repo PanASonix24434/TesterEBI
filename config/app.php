@@ -136,6 +136,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Application URL Prefix
+    |--------------------------------------------------------------------------
+    |
+    | Some deployments serve the application from a sub-directory (for example
+    | when hosted under XAMPP's htdocs folder). This value lets the routing
+    | layer apply a uniform prefix without hard-coding it in every route.
+    |
+    */
+
+    'url_prefix' => trim(env('APP_URL_PREFIX', 'elesen2'), '/'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Maintenance Mode Driver
     |--------------------------------------------------------------------------
     |

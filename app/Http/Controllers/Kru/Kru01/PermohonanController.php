@@ -22,38 +22,29 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
+use Intervention\Image\ImageManager;
+use Intervention\Image\Drivers\Gd\Driver;
 
 class PermohonanController extends Controller
 {
-    public static $KRU01 = 'KRU01'; // code for application, based on table kru_application_type
-    public static $PENGURUS = 'PENGURUS VESEL'; // TODO: rename to pengurus role name
     /**
      * Display a listing of the resource.
      */
     public function index(Request $request)
     {
+        $request->user()->isAuthorize('permohonan');
+
         $helper = new Helper();
-        $user = User::find(Auth::id());
-        $appTypeId = KruApplicationType::where('code',self::$KRU01)->first()->id;
-
-        $apps = KruApplication::leftJoin('vessels', 'kru_applications.vessel_id', '=', 'vessels.id')
-        ->where('kru_application_type_id', $appTypeId);
-        if($user->hasRole(self::$PENGURUS)){
-            // TODO: Get vessel id managed by pengurus vesel
-            $managedVesselIds = [];
-            $apps->whereIn('kru_applications.vessel_id',$managedVesselIds);
-        }
-        else{
-            $apps->where('kru_applications.user_id',$user->id);
-        }
-        $apps->select('kru_applications.id','reference_number','no_pendaftaran','kru_applications.entity_id','kru_application_status_id','kru_applications.created_at');
-
-        //extra data
         $statusDisimpanId = $helper->getCodeMasterIdByTypeName('kru_application_status','DISIMPAN');
+
+        $appTypeId = KruApplicationType::where('code','KRU01')->first()->id;
+        $apps = KruApplication::leftJoin('vessels', 'kru_applications.vessel_id', '=', 'vessels.id')
+        ->where('kru_application_type_id', $appTypeId)
+        ->where('kru_applications.user_id',$request->user()->id)
+        ->select('kru_applications.id','reference_number','no_pendaftaran','kru_applications.entity_id','kru_application_status_id','kru_applications.created_at')->sortable();
 
         return view('app.kru.kru01.index', [
             'applications' => $request->has('sort') ? $apps->paginate(10) : $apps->orderBy('kru_applications.created_at','DESC')->paginate(10),
-            //extra data
             'statusDisimpanId' => $statusDisimpanId,
         ]);
     }
@@ -63,18 +54,25 @@ class PermohonanController extends Controller
      */
     public function create()
     {
-        $user = User::find(Auth::id());
+        $user = Auth::user();
+        
+        // Check if user is a vessel manager (ProfileUser) or regular user
+        $isVesselManager = false;
         $vessels = collect();
-        if($user->hasRole('Pengurus')){
-            // TODO: Get vessel id managed by pengurus vesel
-            $vesselIdsByPengurus = [];
-            $vessels = Vessel::whereIn('id',$vesselIdsByPengurus)->orderBy('no_pendaftaran')->get();
+        
+        if ($user->profile()) {
+            // User has a profile, check if they're a vessel manager
+            $profileUser = $user->profile;
+            $isVesselManager = true;
+            $vessels = $profileUser->managedVessels()->orderBy('no_pendaftaran')->get();
+        } else {
+            // Regular user
+            $vessels = Vessel::where('user_id', $user->id)->orderBy('no_pendaftaran')->get();
         }
-        else{
-            $vessels = Vessel::where('user_id',$user->id)->orderBy('no_pendaftaran')->get();
-        }
+        
         return view('app.kru.kru01.create', [
             'vessels' => $vessels,
+            'isVesselManager' => $isVesselManager,
         ]);
     }
 
@@ -84,9 +82,6 @@ class PermohonanController extends Controller
     public function store(Request $request)
     {
         $helper = new Helper();
-        $user = User::find(Auth::id());
-
-        //------validation------
         $request->validate(
         [
             'selVessel' => 'required',
@@ -99,54 +94,53 @@ class PermohonanController extends Controller
             'icNum.max' => 'No. Kad Pengenalan mestilah 12 digit.',
         ]);
 
-        //age validation
+        //age validation (run before transaction to avoid leaking DB::beginTransaction)
         $ic_first_6_digit = substr($request->icNum, 0, 6);
         $date = Carbon::createFromFormat('ymd', $ic_first_6_digit);
         $age = $date->age;
-        if($age<18){
+        if ($age < 18) {
             return redirect()->back()->withInput()->with('alert', 'Kru yang berumur 18 tahun dan keatas sahaja boleh memohon untuk menjadi nelayan !!');
         }
 
-        //check if nelayan already applied
-        $appliedNelayan = NelayanMarin::where('ic_number',$request->icNum)->first();
-        if($appliedNelayan != null){
-            if($appliedNelayan->vessel_id == $request->selVessel){
-                return redirect()->back()->withInput()->with('alert', 'Kru telah berada di atas vesel berkenaan !!');
-            }
-            else{
-                //return redirect()->route('kadpendaftarannelayan.permohonan.editD', $app->id)->with('alert', 'Permohonan berjaya disimpan !!');
-            }
+        //check if nelayan already applied (pre-transaction to safely abort if needed)
+        $appliedNelayan = NelayanMarin::where('ic_number', $request->icNum)->first();
+        if ($appliedNelayan && $appliedNelayan->vessel_id == $request->selVessel) {
+            return redirect()->back()->withInput()->with('alert', 'Kru telah berada di atas vesel berkenaan !!');
         }
-        //------------------------
 
         DB::beginTransaction();
 
         try {
             //Initiated required data
-            $appType = KruApplicationType::where('code',self::$KRU01)->first();
+            $appType = KruApplicationType::where('code','KRU01')->first();
             $status_id = $helper->getCodeMasterIdByTypeName('kru_application_status','DISIMPAN');
-            
-            $selectedVessel = Vessel::find($request->selVessel);
+
             $app = new KruApplication();
             $app->kru_application_type_id = $appType->id;
-            $app->user_id = $selectedVessel->user_id;
+            $app->user_id = $request->user()->id;
             $app->kru_application_status_id = $status_id;
-            $app->vessel_id = $selectedVessel->id;
+            $app->vessel_id = $request->selVessel;
+            
+            // Add user type information for marine applications
+            $user = $request->user();
+            if ($user->profile()) {
+                $app->applicant_type = 'vessel_manager';
+                $app->profile_user_id = $user->profile->id;
+            } else {
+                $app->applicant_type = 'regular_user';
+                $app->profile_user_id = null;
+            }
 
-            //check if nelayan already applied
-            $appliedNelayan = NelayanMarin::where('ic_number',$request->icNum)->first();
+            //set application type based on existing nelayan data
             if($appliedNelayan == null){
                 $app->application_type = 'KRU BARU';
             }
             else{
-                if($appliedNelayan->vessel_id == $request->selVessel){
-                    return redirect()->back()->withInput()->with('alert', 'Kru telah berada di atas vesel berkenaan !!');
-                }
                 $app->application_type = 'GANTI KRU';
             }
             // $vessel_entity = Vessel::find($request->selVessel)->entity_id;
-            $app->created_by = $user->id;
-            $app->updated_by = $user->id;
+            $app->created_by = Auth::id();
+            $app->updated_by = Auth::id();
             $app->save();
 
             $app2 = new KruApplicationKru();
@@ -156,10 +150,7 @@ class PermohonanController extends Controller
             }
             else{
                 $app->application_type = 'GANTI KRU';
-                if($appliedNelayan->vessel_id == $request->selVessel){ // if exist on the selected vessel
-                    return redirect()->back()->withInput()->with('alert', 'Kru telah berada di atas vesel berkenaan !!');
-                }
-                elseif($appliedNelayan->vessel_id != null){ // if exist on other vessel
+                if($appliedNelayan->vessel_id != null){ // if exist on other vessel
 
                 }
                 else{ // if exist but not on any vessel
@@ -181,8 +172,8 @@ class PermohonanController extends Controller
                     $app2->email = $appliedNelayan->email;
                 }
             }
-            $app2->created_by = $user->id;
-            $app2->updated_by = $user->id;
+            $app2->created_by = Auth::id();
+            $app2->updated_by = Auth::id();
             $app2->save();
 
             $audit_details = json_encode([
@@ -192,7 +183,6 @@ class PermohonanController extends Controller
             $auditLog = new AuditLog();
             $auditLog->log('kru01', 'create', $audit_details);
             DB::commit();
-            return redirect()->route('kadpendaftarannelayan.permohonan.edit', $app->id)->with('alert', 'Permohonan berjaya disimpan !!');
         }
         catch (Exception $e) {
             DB::rollback();
@@ -206,6 +196,7 @@ class PermohonanController extends Controller
 
             return redirect()->back()->withInput()->with('alert', 'Permohonan gagal disimpan !!');
         }
+        return redirect()->route('kadpendaftarannelayan.permohonan.edit', $app->id)->with('alert', 'Permohonan berjaya disimpan !!');
     }
 
     /**
@@ -226,9 +217,6 @@ class PermohonanController extends Controller
         $rejectedLog = KruApplicationLog::where('kru_application_id',$id)->where('is_editing',false)->where('kru_application_status_id',$statusRejectedId)->latest('updated_at')->first();
         $incompleteLog = KruApplicationLog::where('kru_application_id',$id)->where('is_editing',false)->where('kru_application_status_id',$statusIncompleteId)->latest('updated_at')->first();
 
-        $warganegaraId = $helper->getCodeMasterIdByTypeName('kewarganegaraan_status','WARGANEGARA');
-        $pemastautinTetapId = $helper->getCodeMasterIdByTypeName('kewarganegaraan_status','PEMASTAUTIN TETAP');
-
         return view('app.kru.kru01.show', [
             'id' => $id,
             'app' => $app,
@@ -239,11 +227,157 @@ class PermohonanController extends Controller
             'statusIncompleteId' => $statusIncompleteId,
             'rejectedLog' => $rejectedLog,
             'incompleteLog' => $incompleteLog,
-            
-            'warganegaraId' => $warganegaraId,
-            'pemastautinTetapId' => $pemastautinTetapId,
         ]);
     }
+
+    // /**
+    //  * Store a newly created resource in storage.
+    //  */
+    // public function store2(Request $request)
+    // {
+    //     $helper = new Helper();
+    //     $request->validate(
+    //     [
+    //         // 'selAppType' => 'required',
+    //         'selVessel' => 'required',
+    //         // 'selPosition' => 'required',
+    //         // 'selRace' => 'required',
+    //         // 'name' => 'required|string|max:255',
+    //         'icNum' => 'required|string|min:12|max:12',
+    //     ],
+    //     [
+    //         // 'selAppType.required' => 'Jenis Permohonan diperlukan.',
+    //         'selVessel.required' => 'Vesel diperlukan.',
+    //         // 'selPosition.required' => 'Jawatan diperlukan.',
+    //         // 'name.required' => 'Nama diperlukan.',
+    //         // 'race.required' => 'Bangsa diperlukan.',
+    //         'icNum.required' => 'No. Kad Pengenalan diperlukan.',
+    //         'icNum.min' => 'No. Kad Pengenalan mestilah 12 digit.',
+    //         'icNum.max' => 'No. Kad Pengenalan mestilah 12 digit.',
+    //     ]);
+        
+    //     // if($request->selPosition == $helper->getCodeMasterIdByTypeName('kru_position','PEMILIK VESEL')){
+    //     //     $vessel = Vessel::find($request->selVessel);
+    //     //     $vesselowner = User::find($vessel->user_id);
+    //     //     if($vesselowner->username != $request->icNum){
+    //     //         return redirect()->back()->withInput()->with('alert', 'No. Kad Pengenalan yang dimasukkan bukan No. Kad Pengenalan Pemilik Vesel !!');
+    //     //     }
+    //     // }
+        
+    //     //check if nelayan already applied
+    //     $appliedNelayan = NelayanMarin::where('ic_number',$request->icNum)->first();
+    //     if($appliedNelayan == null){
+
+    //     }
+    //     else{
+            
+    //     }
+
+    //     if($request->selAppType == 'KRU BARU')
+    //     {
+    //         $request->validate(
+    //         [
+    //             'icNum' => 'unique:nelayan_marins,ic_number',
+    //         ],
+    //         [
+    //             'icNum.unique' => 'No. Kad Pengenalan yang dimasukkan sudah pernah berdaftar sebagai nelayan. Sila pilih GANTI KRU untuk mendaftar nelayan sedia ada.',
+    //         ]);
+    //     }
+    //     else{
+    //         $request->validate(
+    //         [
+    //             'icNum' => 'exists:nelayan_marins,ic_number',
+    //         ],
+    //         [
+    //             'icNum.exists' => 'No. Kad Pengenalan yang dimasukkan tidak pernah berdaftar sebagai nelayan. Sila pilih KRU BARU untuk mendaftar nelayan baru.',
+    //         ]);
+
+    //         $nelayan = NelayanMarin::where('ic_number',$request->icNum)->first();
+    //         if($nelayan->vessel_id == $request->selVessel){
+    //             return redirect()->back()->withInput()->with('alert', 'Kru telah berada di atas vesel berkenaan !!');
+    //         }
+    //     }
+
+    //     $ic_first_6_digit = substr($request->icNum, 0, 6);
+    //     $date = Carbon::createFromFormat('ymd', $ic_first_6_digit);
+    //     $age = $date->age;
+    //     if($age<18){
+    //         return redirect()->back()->withInput()->with('alert', 'Kru yang berumur 18 tahun dan keatas sahaja boleh memohon untuk menjadi nelayan !!');
+    //     }
+
+    //     DB::beginTransaction();
+
+    //     try {
+
+    //         //Initiated required data
+    //         $appType = KruApplicationType::where('code','KRU01')->first();
+    //         $status_id = $helper->getCodeMasterIdByTypeName('kru_application_status','DISIMPAN');
+
+    //         //get vessel's entity (pejabat perikanan daerah)
+    //         $vessel_entity = Vessel::find($request->selVessel)->entity_id;
+
+    //         //create new application
+    //         $app = new KruApplication();
+    //         $app->kru_application_type_id = $appType->id;
+    //         $app->user_id = $request->user()->id;
+    //         $app->kru_application_status_id = $status_id;
+    //         $app->vessel_id = $request->selVessel;
+    //         // $app->application_type = $request->selAppType;
+    //         $app->created_by = Auth::id();
+    //         $app->updated_by = Auth::id();
+    //         $app->save();
+
+    //         $app2 = new KruApplicationKru();
+    //         $app2->kru_application_id = $app->id;
+    //         // $app2->kru_position_id = $request->selPosition;
+    //         // $app2->race_id = $request->selRace;
+    //         $app2->ic_number = $request->icNum;
+    //         // $app2->name = strtoupper($request->name);
+    //         // if($request->selAppType == 'GANTI KRU'){
+    //         //     $nelayan = NelayanMarin::where('ic_number',$request->icNum)->first();
+    //         //     $app2->address1 = strtoupper($nelayan->address1);
+    //         //     $app2->address2 = strtoupper($nelayan->address2);
+    //         //     $app2->address3 = strtoupper($nelayan->address3);
+    //         //     $app2->postcode = $nelayan->postcode;
+    //         //     $app2->city = strtoupper($nelayan->city);
+    //         //     $app2->district_id = $nelayan->district_id;
+    //         //     $app2->state_id = $nelayan->state_id;
+    //         //     $app2->home_contact_number = $nelayan->home_contact_number;
+    //         //     $app2->mobile_contact_number = $nelayan->mobile_contact_number;
+    //         //     $app2->email = $nelayan->email;
+    //         // }
+    //         $app2->created_by = Auth::id();
+    //         $app2->updated_by = Auth::id();
+    //         $app2->save();
+
+    //         $audit_details = json_encode([
+    //             // 'application_type' => $request->selAppType,
+    //             'vessel_id' => $request->selVessel,
+    //             // 'kru_position_id' => $request->selPosition,
+    //             'ic_number' => $request->icNum,
+    //             // 'name' => $request->name,
+    //         ]);
+    //         $auditLog = new AuditLog();
+    //         $auditLog->log('kru01', 'create', $audit_details);
+    //         DB::commit();
+    //     }
+    //     catch (Exception $e) {
+    //         DB::rollback();
+    //         $audit_details = json_encode([
+    //             // 'application_type' => $request->selAppType,
+    //             'vessel_id' => $request->selVessel,
+    //             // 'kru_position_id' => $request->selPosition,
+    //             'ic_number' => $request->icNum,
+    //             // 'name' => $request->name,
+    //         ]);
+
+    //         $auditLog = new AuditLog();
+    //         $auditLog->log('kru01', 'create', $audit_details, $e->getMessage());
+
+    //         return redirect()->back()->withInput()->with('alert', 'Permohonan gagal disimpan !!');
+    //     }
+    //     return redirect()->route('kadpendaftarannelayan.permohonan.editB', $app->id)->with('alert', 'Permohonan berjaya disimpan !!');
+    // }
 
     /**
      * Show the form for editing the specified resource.
@@ -334,7 +468,7 @@ class PermohonanController extends Controller
         $docPKN = KruDocument::where('kru_application_kru_id',$kru->id)->where('description',KruDocument::DOC_PKN)->latest()->first();
         $docKWSP = KruDocument::where('kru_application_kru_id',$kru->id)->where('description',KruDocument::DOC_KWSP)->latest()->first();
         $docExtra = KruDocument::where('kru_application_kru_id',$kru->id)->whereNotIn('description',KruDocument::DOC_ALL)->latest()->get();
-
+// dd($docExtra);
         return view('app.kru.kru01.editD', [
             'id' => $id,
             'kru' => $kru,
@@ -352,12 +486,8 @@ class PermohonanController extends Controller
         $user = User::find(Auth::id());
         $app = KruApplication::find($id);
 
-        $statusIncompleteId = $helper->getCodeMasterIdByTypeName('kru_application_status','TIDAK LENGKAP');
-
         return view('app.kru.kru01.editE', [
             'id' => $id,
-            'app' => $app,
-            'statusIncompleteId' => $statusIncompleteId,
         ]);
     }
 
@@ -367,12 +497,12 @@ class PermohonanController extends Controller
     public function update(Request $request, string $id)
     {
         $helper = new Helper();
-        $user = User::find(Auth::id());
-
         DB::beginTransaction();
+
         try {
+
             $app = KruApplication::find($id);
-            $app->updated_by = $user->id;
+            $app->updated_by = Auth::id();
             $app->save();
 
             $app2 = KruApplicationKru::where('kru_application_id',$id)->first();
@@ -381,7 +511,7 @@ class PermohonanController extends Controller
             $app2->race_id = $request->selRace;
             $app2->bumiputera_status_id = $request->selBumi;
             $app2->kewarganegaraan_status_id = $request->selWarganegara;
-            $app2->updated_by = $user->id;
+            $app2->updated_by = Auth::id();
             $app2->save();
 
             $audit_details = json_encode([
@@ -417,19 +547,17 @@ class PermohonanController extends Controller
     public function updateB(Request $request, string $id)
     {
         $helper = new Helper();
-        $user = User::find(Auth::id());
-        $charsToTrim = " \n\r\t\v\0,";
-
         DB::beginTransaction();
+
         try {
             $app = KruApplication::find($id);
-            $app->updated_by = $user->id;
+            $app->updated_by = Auth::id();
             $app->save();
 
             $app2 = KruApplicationKru::where('kru_application_id',$id)->first();
-            $app2->address1 = strtoupper(ltrim(rtrim($request->address1, $charsToTrim)));
-            $app2->address2 = strtoupper(ltrim(rtrim($request->address2, $charsToTrim)));
-            $app2->address3 = strtoupper(ltrim(rtrim($request->address3, $charsToTrim)));
+            $app2->address1 = strtoupper($request->address1);
+            $app2->address2 = strtoupper($request->address2);
+            $app2->address3 = strtoupper($request->address3);
             $app2->postcode = $request->postcode;
             if($request->city != null)
                 $app2->city = strtoupper($request->city);
@@ -439,7 +567,7 @@ class PermohonanController extends Controller
             $app2->state_id = $request->selState;
             $app2->parliament_id = $request->selParliament;
             $app2->parliament_seat_id = $request->selDun;
-            $app2->updated_by = $user->id;
+            $app2->updated_by = Auth::id();
             $app2->save();
 
             $audit_details = json_encode([
@@ -456,7 +584,6 @@ class PermohonanController extends Controller
             $auditLog = new AuditLog();
             $auditLog->log('kru01', 'editB', $audit_details);
             DB::commit();
-            return redirect()->route('kadpendaftarannelayan.permohonan.editC', $app->id)->with('alert', 'Permohonan berjaya disimpan !!');
         }
         catch (Exception $e) {
             DB::rollback();
@@ -477,6 +604,7 @@ class PermohonanController extends Controller
 
             return redirect()->back()->with('alert', 'Permohonan gagal disimpan !!');
         }
+        return redirect()->route('kadpendaftarannelayan.permohonan.editC', $app->id)->with('alert', 'Permohonan berjaya disimpan !!');
     }
 
     public function updateC(Request $request, string $id)
@@ -503,7 +631,6 @@ class PermohonanController extends Controller
             $auditLog = new AuditLog();
             $auditLog->log('kru01', 'editC', $audit_details);
             DB::commit();
-            return redirect()->route('kadpendaftarannelayan.permohonan.editD', $app->id)->with('alert', 'Permohonan berjaya disimpan !!');
         }
         catch (Exception $e) {
             DB::rollback();
@@ -518,18 +645,18 @@ class PermohonanController extends Controller
 
             return redirect()->back()->with('alert', 'Permohonan gagal disimpan !!');
         }
+        return redirect()->route('kadpendaftarannelayan.permohonan.editD', $app->id)->with('alert', 'Permohonan berjaya disimpan !!');
     }
 
     public function updateDAddDoc(Request $request, string $id)
     {
-        // dd('hmm');
-        // $request->validate(
-        // [
-        //     'kruPic' => 'mimes:jpg,jpeg,png',
-        // ],
-        // [
-        //     'kruPic.mimes' => 'Jenis file dibenarkan adalah jpg,jpeg,bmp.',
-        // ]);
+        $request->validate(
+        [
+            'kruPic' => 'mimes:jpg,jpeg,png',
+        ],
+        [
+            'kruPic.mimes' => 'Jenis file dibenarkan adalah jpg,jpeg,bmp.',
+        ]);
 
         DB::beginTransaction();
 
@@ -564,7 +691,7 @@ class PermohonanController extends Controller
                 $file = $request->file('kruPic');
                 $file_replace = str_replace(' ', '', $file->getClientOriginalName());
                 $filename = $file_replace;
-                $path = $request->file('kruPic')->store('public/kru/krudoc/pic');
+                $path = $request->file('kruPic')->store('public/kru/krudoc');
                 
                 // Crop image
                 // create image manager with desired driver
@@ -662,12 +789,6 @@ class PermohonanController extends Controller
             $auditLog = new AuditLog();
             $auditLog->log('kru01', 'editD', $audit_details);
             DB::commit();
-            // dd($request->action);
-            if($request->action=='save'){
-                return redirect()->back()->with('alert', 'Dokumen berjaya disimpan !!');
-            }elseif($request->action=='submit'){
-                return redirect()->route('kadpendaftarannelayan.permohonan.editE', $app->id)->with('alert', 'Dokumen berjaya disimpan !!');
-            }
         }
         catch (Exception $e) {
             DB::rollback();
@@ -679,15 +800,13 @@ class PermohonanController extends Controller
 
             return redirect()->back()->with('alert', 'Dokumen gagal disimpan !!');
         }
+        return redirect()->route('kadpendaftarannelayan.permohonan.editE', $app->id)->with('alert', 'Dokumen berjaya disimpan !!');
     }
 
     public function updateE(Request $request, string $id)
     {
-        $helper = new Helper();
-        $user = User::find(Auth::id());
-
         $appKru = KruApplicationKru::where('kru_application_id',$id)->first();
-        $appKru->updated_by = $user->id;
+        $appKru->updated_by = Auth::id();
         $appKru->save();
 
         $docs = KruDocument::where('kru_application_kru_id',$appKru->id)->get();
@@ -704,6 +823,7 @@ class PermohonanController extends Controller
         DB::beginTransaction();
 
         try {
+            $helper = new Helper();
             $status_id = $helper->getCodeMasterIdByTypeName('kru_application_status','DIHANTAR');
 
             $app = KruApplication::find($id);
@@ -714,7 +834,6 @@ class PermohonanController extends Controller
             if($app->submitted_at == null){
                 $app->submitted_at = Carbon::now()->toDateTimeString();
             }
-            $app->submitted_by = $user->id;
             if($app->reference_number == null){
                 $refNum = new ReferenceNumber();
                 $app->reference_number = $refNum->generateReferenceNumber($request->user()->id);
@@ -725,9 +844,9 @@ class PermohonanController extends Controller
             $appLog = new KruApplicationLog();
             $appLog->kru_application_id =  $id;
             $appLog->kru_application_status_id = $status_id;
-            $appLog->remark	= $request->remark != null ? $request->remark : '';
-            $appLog->created_by = $user->id;
-            $appLog->updated_by = $user->id;
+            $appLog->remark	= 'Pemohon';
+            $appLog->created_by = Auth::id();
+            $appLog->updated_by = Auth::id();
             $appLog->save();
 
             $audit_details = json_encode([
@@ -735,7 +854,6 @@ class PermohonanController extends Controller
             $auditLog = new AuditLog();
             $auditLog->log('kru01', 'editE', $audit_details);
             DB::commit();
-            return redirect()->route('kadpendaftarannelayan.permohonan.index')->with('alert', 'Permohonan berjaya dihantar !!');
         }
         catch (Exception $e) {
             DB::rollback();
@@ -747,6 +865,7 @@ class PermohonanController extends Controller
 
             return redirect()->back()->with('alert', 'Permohonan gagal dihantar !!');
         }
+        return redirect()->route('kadpendaftarannelayan.permohonan.index')->with('alert', 'Permohonan berjaya dihantar !!');
     }
 
     /**

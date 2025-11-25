@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Str;
 use Auth;
 use Helper;
 
@@ -36,8 +37,14 @@ class HomeController extends Controller
      */
     public function index()
     {
+        $user = Auth::user();
+        $user->loadMissing('roles');
+        $isPemohon = $this->isPemohonUser($user);
 
-        if (Auth::user()->hasAccess('dashboard')) {
+        if ($isPemohon) {
+            return redirect()->route('pelesenan2.index');
+        }
+        if ($user->hasAccess('dashboard')) {
             $this->checkVerificationModal(); // Only flashes 'show_success_modal' if eligible
 
             if (session()->has('success')) {
@@ -45,9 +52,11 @@ class HomeController extends Controller
             }
             return redirect()->route('dashboard2');
         }
-        elseif(Auth::user()->hasRole('PEMOHON LESEN VESEL (NELAYAN LAUT)') || Auth::user()->hasRole('PEMOHON LESEN VESEL (NELAYAN DARAT)')){
-        
-            $auth_user = User::find(Auth::id());
+        elseif(
+            $user->hasRole('PEMOHON LESEN VESEL (NELAYAN LAUT)') ||
+            $user->hasRole('PEMOHON LESEN VESEL (NELAYAN DARAT)')
+        ){
+            $auth_user = $user;
 
             //Admin
             if($auth_user->username == '111111111111'){
@@ -63,6 +72,13 @@ class HomeController extends Controller
             return redirect()->route('pelesenan2.index');
         }
         
+    }
+
+    protected function isPemohonUser(User $user): bool
+    {
+        return $user->roles->contains(function ($role) {
+            return Str::contains(strtoupper($role->name), 'PEMOHON');
+        });
     }
 
    public function checkVerificationModal()

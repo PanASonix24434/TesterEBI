@@ -11,8 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('pengesahan', function (Blueprint $table) {
-            //
+        Schema::table('perakuans', function (Blueprint $table) {
+            if (!Schema::hasColumn('perakuans', 'type')) {
+                $table->string('type')->nullable()->after('id')->comment('kvp07 or kvp08');
+            }
         });
     }
 
@@ -21,8 +23,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('pengesahan', function (Blueprint $table) {
-            //
+        Schema::table('perakuans', function (Blueprint $table) {
+            $table->dropColumn('type');
         });
     }
 };

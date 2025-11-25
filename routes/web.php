@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\AppealController;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Boat\BoatApplicationController;
 use App\Http\Controllers\Boat\BoatApplicationInternalController;
@@ -12,6 +15,7 @@ use App\Http\Controllers\Kdp\CulturedShellsController;
 use App\Http\Controllers\Kdp\KdpController;
 use App\Http\Controllers\Kdp\LicenseController;
 use App\Http\Controllers\Kdp\SampleAreaController;
+use App\Http\Controllers\PptpuController;
 use App\Http\Controllers\Landing\TicketController as LandingTicketController;
 use App\Http\Controllers\LandingDeclaration\LandingHelperController;
 use App\Http\Controllers\LicenseApplication\LicenseApplicationController;
@@ -60,6 +64,15 @@ use App\Http\Controllers\VesselLicenseReactivationController;
 // MS 01-03
 use App\Http\Controllers\VesselLicenseTerminationController;
 use App\Models\Application;
+
+//KPV01 dan KPV02 START NAZRAN
+//KPV01 dan KPV02 END NAZRAN
+use App\Http\Controllers\StatusStockController;
+use App\Http\Controllers\semakan_stok\SemakanStokController;
+use App\Http\Controllers\keputusan_status\KeputusanStatusController;
+use App\Http\Controllers\SsdStockController;
+
+//MyIdentity
 use Illuminate\Support\Facades\Route;
 // PP-KPV-0D-A
 use App\Http\Controllers\Skl\PermohonanPerolehanVeselSklController;
@@ -95,6 +108,7 @@ use App\Http\Controllers\Skl\Terpakai\JplsReviewController;
 use App\Http\Controllers\Skl\Terpakai\PplReviewController;
 use App\Http\Controllers\Skl\Terpakai\KclReviewController;
 use App\Http\Controllers\Skl\Terpakai\PkSptReviewController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -147,6 +161,20 @@ Route::get('/welcome', [AuthenticatedSessionController::class, 'welcome'])
     ->middleware('guest')
     ->name('welcome');
 
+// Temporary redirect to handle legacy /public prefixed URLs (local dev misconfiguration)
+Route::get('/'.trim(config('app.url_prefix'), '/').'/public/{path}', function ($path) {
+    $prefix = trim(config('app.url_prefix'), '/');
+    return redirect()->to('/'.$prefix.'/'.ltrim($path, '/'), 301);
+})->where('path', '.*');
+
+// Redirect requests that miss the configured URL prefix (e.g. /appeals/...)
+Route::get('/appeals/{path?}', function ($path = '') {
+    $prefix = trim(config('app.url_prefix'), '/');
+    abort_if($prefix === '', 404);
+    $path = $path ? '/'.ltrim($path, '/') : '';
+    return redirect()->to('/'.$prefix.'/appeals'.$path, 301);
+})->where('path', '.*');
+
 Route::group(['as' => 'landing.'], function () {
     Route::prefix('ticket')->name('ticket.')->group(function () {
         Route::get('/create', [LandingTicketController::class, 'create'])->name('create');
@@ -176,6 +204,48 @@ Route::get('/sendMailTest/', 'MailController@sendMailTest')->name('sendMailTest'
 require __DIR__.'/auth.php';
 
 Route::post('/getIcno', 'UserController@getIcno')->name('getIcno');
+
+// Test route for AJAX without auth
+Route::get('/test-get-permits/{kelulusanId}', [App\Http\Controllers\AppealController::class, 'getPermits'])->name('test.getPermits');
+
+// Test route to verify appeals routes work
+Route::get('/test-appeals-route', function() {
+    return 'Appeals routes are working! If you see this, the routing is fine.';
+});
+
+// Test route to check if appeals/amendment works
+Route::get('/test-amendment-route', function() {
+    return 'Amendment route test - OK! Now try accessing with auth: /appeals/amendment';
+});
+
+// Route to get permits for kelulusan (authenticated)
+Route::get('/get-permits/{kelulusanId}', [App\Http\Controllers\AppealController::class, 'getPermits'])->name('get.permits')->middleware('auth');
+// Debug route to test database
+Route::get('/debug-permits/{kelulusanId}', function($kelulusanId) {
+    try {
+        $kelulusan = \App\Models\KelulusanPerolehan::find($kelulusanId);
+        if (!$kelulusan) {
+            return response()->json(['error' => 'Kelulusan not found'], 404);
+        }
+        
+        $permits = $kelulusan->permits()->where('is_active', true)->get();
+        
+        // Add application count text to each permit
+        $permitsWithCount = $permits->map(function($permit) {
+            $permitArray = $permit->toArray();
+            $permitArray['application_count_text'] = $permit->getApplicationCountText();
+            return $permitArray;
+        });
+        
+        return response()->json([
+            'kelulusan' => $kelulusan->toArray(),
+            'permits_count' => $permits->count(),
+            'permits' => $permitsWithCount->toArray()
+        ]);
+    } catch (\Exception $e) {
+        return response()->json(['error' => $e->getMessage()], 500);
+    }
+})->name('debug.permits');
 
 Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_prefix')], function () {
 
@@ -1509,6 +1579,62 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         });
     });
 
+    // Test authenticated appeals route
+    Route::get('/test-auth-appeals', function() {
+        return 'Authenticated appeals test works! User: ' . auth()->user()->name ?? 'No user';
+    });
+
+    // Appeals/Rayuan Routes (KPV-07 & KPV-08)
+    Route::prefix('appeals')->name('appeals.')->group(function () {
+        // Test route inside appeals prefix
+        Route::get('/test', function() {
+            return 'Appeals prefix test works! This is /appeals/test';
+        });
+        
+        // Applicant actions
+        Route::get('/', [AppealController::class, 'index'])->name('index');
+        Route::get('/create', [AppealController::class, 'create'])->name('create');
+        Route::post('/store', [AppealController::class, 'store'])->name('store');
+        Route::get('/summary', [AppealController::class, 'summary'])->name('summary');
+        
+        // Specific routes must come BEFORE /{id} route
+        Route::get('/amendment', [AppealController::class, 'listApplicationsForAmendment'])->name('amendment');
+        Route::get('/kvp07', [AppealController::class, 'kvp07'])->name('kvp07');
+        Route::get('/kvp08', [AppealController::class, 'kvp08'])->name('kvp08');
+        Route::get('/senarai-permohonan', [AppealController::class, 'index'])->name('senarai_permohonan');
+        
+        // Generic ID routes - MUST come after specific routes
+        Route::get('/{id}/status', [AppealController::class, 'status'])->name('status');
+        Route::get('/{id}', [AppealController::class, 'show'])->name('show');
+        
+        // Print & Document Routes
+        Route::get('/{id}/print-letter', [AppealController::class, 'printLetter'])->name('print_letter');
+        Route::get('/{id}/download-letter-pdf', [AppealController::class, 'downloadLetterPDF'])->name('download_letter_pdf');
+        Route::post('/{id}/update-reference', [AppealController::class, 'updateReference'])->name('update_reference');
+        Route::get('/view-document/{appealId}/{field}', [AppealController::class, 'viewDocument'])->name('viewDocument');
+        Route::get('/view-dokumen-sokongan/{id}', [AppealController::class, 'viewDokumenSokongan'])->name('viewDokumenSokongan');
+        Route::get('/{id}/surat-kelulusan-kpp', [AppealController::class, 'viewSuratKelulusanKpp'])->name('viewSuratKelulusanKpp');
+        Route::get('/{id}/kpp-letter', [AppealController::class, 'KPPLetter'])->name('KPP_letter');
+        Route::get('/{id}/kpp-letter-pdf', [AppealController::class, 'KPPLetterPDF'])->name('KPP_letter_pdf');
+        Route::get('/{id}/status-content', [AppealController::class, 'statusContent'])->name('status_content');
+        
+        // Review Routes
+        Route::get('/ppl-review/{id}', [AppealController::class, 'pplReview'])->name('ppl_review');
+        Route::post('/ppl-submit/{id}', [AppealController::class, 'pplSubmit'])->name('ppl_submit');
+        Route::get('/kcl-review/{id}', [AppealController::class, 'kclReview'])->name('kcl_review');
+        Route::post('/kcl-submit/{id}', [AppealController::class, 'kclSubmit'])->name('kcl_submit');
+        Route::get('/pk-review/{id}', [AppealController::class, 'pkReview'])->name('pk_review');
+        Route::post('/pk-submit/{id}', [AppealController::class, 'pkSubmit'])->name('pk_submit');
+        Route::post('/approve-permit/{id}', [AppealController::class, 'approvePermit'])->name('approve_permit');
+        Route::post('/reject-permit/{id}', [AppealController::class, 'rejectPermit'])->name('reject_permit');
+        Route::post('/save-perakuan', [AppealController::class, 'savePerakuan'])->name('savePerakuan');
+        
+        // Role Review & Validation Routes
+        Route::get('/role-review/{id}', [AppealController::class, 'redirectToRoleReview'])->name('role_review');
+        Route::get('/validate-tindakan/{id}', [App\Http\Controllers\RoleValidationController::class, 'validateTindakanAction'])->name('validate_tindakan');
+        Route::get('/user-role', [App\Http\Controllers\RoleValidationController::class, 'getUserRole'])->name('user_role');
+    });
+    
     // Arifah 12032025 - Pembaharuan ESH
     Route::group(['prefix' => 'subsistence-allowance-renewal', 'as' => 'subsistence-allowance-renewal.'], function () {
         Route::group(['prefix' => 'application-renewal', 'as' => 'application-renewal.'], function () {
@@ -1765,7 +1891,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         });
     });
 
-    // FARIS ====================================================================================================
+    // FARIS ==
 
     Route::group(['prefix' => 'lesenBaharu', 'as' => 'lesenBaharu.'], function () {
 
@@ -1918,7 +2044,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         });
     });
 
-    // ===================================================================================================================================================================================================
+    // ======
 
     Route::group(['prefix' => 'lesenTahunan', 'as' => 'lesenTahunan.'], function () {
 
@@ -2066,7 +2192,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         });
     });
 
-    // ===================================================================================================================================================================================================
+    // ======
 
     Route::group(['prefix' => 'pindahPangkalan', 'as' => 'pindahPangkalan.'], function () {
 
@@ -2285,7 +2411,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         Route::get('/view-fault-record', [pindahPangkalan\sokonganUlasanBaruController::class, 'viewFaultRecord'])->name('viewFaultRecord');
     });
 
-    // ===================================================================================================================================================================================================
+    // ======
     Route::group(['prefix' => 'tukarPeralatan', 'as' => 'tukarPeralatan.'], function () {
 
         Route::group(['prefix' => 'permohonan-04', 'as' => 'permohonan-04.'], function () {
@@ -2435,7 +2561,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         });
     });
 
-    // ===================================================================================================================================================================================================
+    // ======
 
     Route::group(['prefix' => 'lebihTahun', 'as' => 'lebihTahun.'], function () {
 
@@ -2581,7 +2707,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         });
     });
 
-    // ===================================================================================================================================================================================================
+    // ======
 
     Route::group(['prefix' => 'tukarEnjin', 'as' => 'tukarEnjin.'], function () {
 
@@ -2728,7 +2854,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         });
     });
 
-    // ===================================================================================================================================================================================================
+    // ======
 
     Route::group(['prefix' => 'gantiKulit', 'as' => 'gantiKulit.'], function () {
 
@@ -2941,7 +3067,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         });
     });
 
-    // ================================================================================================================
+    // 
 
     Route::group(['prefix' => 'kadPendaftaran', 'as' => 'kadPendaftaran.'], function () {
 
@@ -3092,7 +3218,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         });
     });
 
-    // ===========================================================================================================================================
+    // ======
 
     Route::group(['prefix' => 'baharuKadNelayan', 'as' => 'baharuKadNelayan.'], function () {
 
@@ -3236,7 +3362,66 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         });
     });
 
-    // ===================================================================================================================================================================================================
+    // ======
+    
+    //STATUS STOCK #FADZLY
+    Route::get('/status_stok', [StatusStockController::class, 'index'])->name('status-stock.kemaskini');
+    Route::get('/status_stok/entry', [StatusStockController::class, 'entrypoint'])->name('status-stock.entry');
+    Route::post('/status_stok/upload', [StatusStockController::class, 'upload'])->name('status-stock.upload');
+    Route::post('/status_stok/store', [StatusStockController::class, 'store'])->name('status-stock.store');
+    Route::post('/status_stok/draft', [StatusStockController::class, 'saveDraft'])->name('status-stock.draft');
+    Route::post('/status_stok/add-item', [StatusStockController::class, 'addItem'])->name('status-stock.add-item');
+    Route::get('/status_stok/ajax-status', [StatusStockController::class, 'ajaxStatus']);
+    Route::post('/status_stok/final-decision', [StatusStockController::class, 'finalDecision'])->name('status-stock.final-decision');
+    Route::get('/keputusan_status', [KeputusanStatusController::class, 'index'])->name('keputusan-status.index');
+    Route::get('/keputusan_status/download_dokumen_senarai_stok', [KeputusanStatusController::class, 'downloadDokumenSenaraiStok'])->name('keputusan-status.download-dokumen-senarai-stok');
+    Route::get('/keputusan_status/download_dokumen_kelulusan_kpp', [KeputusanStatusController::class, 'downloadDokumenKelulusanKpp'])->name('keputusan-status.download-dokumen-kelulusan-kpp');
+    Route::get('/semakan_stok', [SemakanStokController::class, 'index'])->name('semakan-stok.index');
+    Route::get('/semakan_stok/senarai_status', [SemakanStokController::class, 'senaraiStatus'])->name('semakan-stok.senarai-status');
+    Route::get('/semakan_stok/download_dokumen_kpp', [SemakanStokController::class, 'downloadDokumenKelulusanKpp'])->name('semakan-stok.download-dokumen-kpp');
+    Route::post('/semakan_stok/upload_dokumen', [SemakanStokController::class, 'uploadDokumen'])->name('semakan-stok.upload-dokumen');
+    Route::get('/semakan_stok/dokumen_permohonan', function () {
+        return view('app.semakan_stok.dokumen_permohonan');
+    })->name('semakan-stok.dokumen-permohonan');
+    Route::get('/semakan_stok/tindakan', function () {
+        return view('app.semakan_stok.tindakan');
+    })->name('semakan-stok.tindakan');
+    
+    // Draft functionality routes
+    Route::post('/semakan_stok/store-draft', [SemakanStokController::class, 'storeDraft'])->name('semakan-stok.store-draft');
+    Route::get('/semakan_stok/get-draft', [SemakanStokController::class, 'getDraft'])->name('semakan-stok.get-draft');
+    Route::post('/semakan_stok/submit-draft', [SemakanStokController::class, 'submitDraft'])->name('semakan-stok.submit-draft');
+    Route::post('/semakan_stok/update-approval-status', [SemakanStokController::class, 'updateApprovalStatus'])->name('semakan-stok.update-approval-status');
+    Route::post('/semakan_stok/update-all-records', [SemakanStokController::class, 'updateAllRecordsForYear'])->name('semakan-stok.update-all-records');
+    Route::get('/semakan_stok/get-current-status', [SemakanStokController::class, 'getCurrentApprovalStatus'])->name('semakan-stok.get-current-status');
+    Route::post('/semakan_stok/final-submission', [SemakanStokController::class, 'finalSubmission'])->name('semakan-stok.final-submission');
+    Route::post('/semakan_stok/update-semakan-status', [SemakanStokController::class, 'updateSemakanStatus'])->name('semakan-stok.update-semakan-status');
+    
+    //SSD STOCK MANAGEMENT ROUTES
+    Route::prefix('ssd-stock')->name('ssd-stock.')->group(function () {
+        Route::get('/', [SsdStockController::class, 'index'])->name('dashboard');
+        Route::post('/store', [SsdStockController::class, 'store'])->name('store');
+        Route::post('/submit', [SsdStockController::class, 'submit'])->name('submit');
+        Route::get('/semakan-sokongan', [SsdStockController::class, 'semakanSokongan'])->name('semakan-sokongan');
+        Route::get('/semakan-keputusan', [SsdStockController::class, 'semakanKeputusan'])->name('semakan-keputusan');
+        Route::get('/semakan-key-out', [SsdStockController::class, 'semakanKeyOut'])->name('semakan-key-out');
+        Route::get('/semakan-key-out-kcspt', [SsdStockController::class, 'semakanKeyOutKcspt'])->name('semakan-key-out-kcspt');
+        Route::get('/semakan-key-out-ppn', [SsdStockController::class, 'semakanKeyOutPpn'])->name('semakan-key-out-ppn');
+        Route::get('/semakan-key-in', [SsdStockController::class, 'semakanKeyIn'])->name('semakan-key-in');
+        Route::get('/semakan-key-in-kdp', [SsdStockController::class, 'semakanKeyInKdp'])->name('semakan-key-in-kdp');
+        Route::get('/pelupusan-ssd-kdp', [SsdStockController::class, 'pelupusanSsdKdp'])->name('pelupusan-ssd-kdp');
+        Route::get('/inventory', [SsdStockController::class, 'inventory'])->name('inventory');
+        Route::get('/request', [SsdStockController::class, 'request'])->name('request');
+        Route::get('/key-in', [SsdStockController::class, 'keyIn'])->name('key-in');
+        Route::get('/key-out', [SsdStockController::class, 'keyOut'])->name('key-out');
+        Route::get('/transfer', [SsdStockController::class, 'transfer'])->name('transfer');
+        Route::get('/monthly-transfer', [SsdStockController::class, 'monthlyTransfer'])->name('monthly-transfer');
+        Route::get('/disposal', [SsdStockController::class, 'disposal'])->name('disposal');
+        Route::get('/assignment', [SsdStockController::class, 'assignment'])->name('assignment');
+        Route::get('/reports', [SsdStockController::class, 'reports'])->name('reports');
+    });
+    
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
     Route::group(['prefix' => 'rekodPermohonan', 'as' => 'rekodPermohonan.'], function () {
 
@@ -3245,12 +3430,12 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         });
     });
 
-    // FARIS ===================================================================================================================================================================================================
+    // FARIS ======
 
     Route::get('/surat/{id}', 'SuratController@show')->name('surat.show');
     Route::get('/qrcode', 'QrCodeController@index')->name('qrcode.index');
 
-    // ============================================================================================================
+    // ===
 
     // Kerang
     Route::group(['prefix' => 'application-kerang', 'as' => 'application-kerang.'], function () {
@@ -3483,7 +3668,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         route::get('license/{id}', 'formview')->name('formview');
     });
 
-    // ============================================================================================================
+    // ===
 
     // Get Entity By Level
     Route::get('/entities/{level}', function ($level) {
@@ -4826,49 +5011,88 @@ Route::get('/test-switch-negeri/{negeri}', function ($negeri) {
 // Define the route
 // Route::post('/button-action', [AppointmentController::class, 'handleButton'])->name('button.action');
 
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
 |--------------------------------------------------------------------------
 */
 
-// Public
-Route::get('/document/pkn', [PublicController::class, 'downloadPKN'])->name('public.download.pkn');
-Route::get('/documents/{document}/download', [PublicController::class, 'downloadDocument'])->name('public.documents.download');
-Route::get('/documents/{document}/view', [PublicController::class, 'viewDocument'])->name('public.documents.view');
-Route::get('/receipts/{receipt}/view', [PublicController::class, 'veiwReceipt'])->name('public.receipts.view');
-Route::get('/verify/application/pin', [PublicController::class, 'verifyApplicationPin'])->name('public.verify.pin');
-Route::get('/print/license', [PublicController::class, 'printLicense'])->name('public.license.print');
-Route::get('/print/atf', [PublicController::class, 'printAtf'])->name('public.atf.print');
-Route::post('/create/doc', [PublicController::class, 'createDoc'])->name('public.create.doc');
+    // Public
+    Route::get('/document/pkn', [PublicController::class, 'downloadPKN'])->name('public.download.pkn');
+    Route::get('/documents/{document}/download', [PublicController::class, 'downloadDocument'])->name('public.documents.download');
+    Route::get('/documents/{document}/view', [PublicController::class, 'viewDocument'])->name('public.documents.view');
+    Route::get('/receipts/{receipt}/view', [PublicController::class, 'veiwReceipt'])->name('public.receipts.view');
+    Route::get('/verify/application/pin', [PublicController::class, 'verifyApplicationPin'])->name('public.verify.pin');
+    Route::get('/print/license', [PublicController::class, 'printLicense'])->name('public.license.print');
+    Route::get('/print/atf', [PublicController::class, 'printAtf'])->name('public.atf.print');
+    Route::post('/create/doc', [PublicController::class, 'createDoc'])->name('public.create.doc');
 
-// MyIdentity
-Route::group(['middleware' => ['auth'], 'prefix' => 'semakan-myidentity', 'as' => 'semakan-myidentity.'], function () {
+	//MyIdentity
+    Route::group(['middleware' => ['auth'], 'prefix' => 'semakan-myidentity', 'as' => 'semakan-myidentity.'], function () {
 
-    Route::get('/myidentity', [MyIdentityController::class, 'semakan'])->name('myidentity');
-    Route::post('/myidentity', [MyIdentityController::class, 'search'])->name('myidentity.search');
+	Route::get('/myidentity', [MyIdentityController::class, 'semakan'])->name('myidentity');
+	Route::post('/myidentity', [MyIdentityController::class, 'search'])->name('myidentity.search');
 
-    // Pengesahan Profil
-    Route::post('/myidentitycheck/{icno}', [MyIdentityController::class, 'myidentitycheck'])->name('myidentitycheck');
-
-});
+    });
 
 // require __DIR__ . '/ppv04a.php';
 
 // require __DIR__ . '/ppv04b.php';
 
-// ppv08a min
-require __DIR__.'/ppv08a.php';
+//ppv08a min
+    require __DIR__ . '/ppv08a.php';
 
-require __DIR__.'/PP_PVP.php';
+    require __DIR__.'/PP_PVP.php';
 
-require __DIR__.'/PP_PPV.php';
+    require __DIR__.'/PP_PPV.php';
 
-require __DIR__.'/PP_GE_01.php';
+    require __DIR__.'/PP_GE_01.php';
 
-Route::get('/approval-letter', function () {
-    return view('app.boat.letter.approval-letter');
-})->name('approval.letter.show');
+
+
+
+// Route::post('/button-action', [AppointmentController::class, 'handleButton'])->name('button.action');
+// Note: This route is already defined at line ~4481
+
+    // Public
+    Route::get('/document/pkn', [PublicController::class, 'downloadPKN'])->name('public.download.pkn');
+    Route::get('/documents/{document}/download', [PublicController::class, 'downloadDocument'])->name('public.documents.download');
+    Route::get('/documents/{document}/view', [PublicController::class, 'viewDocument'])->name('public.documents.view');
+    Route::get('/receipts/{receipt}/view', [PublicController::class, 'veiwReceipt'])->name('public.receipts.view');
+    Route::get('/verify/application/pin', [PublicController::class, 'verifyApplicationPin'])->name('public.verify.pin');
+    Route::get('/print/license', [PublicController::class, 'printLicense'])->name('public.license.print');
+    Route::get('/print/atf', [PublicController::class, 'printAtf'])->name('public.atf.print');
+    Route::post('/create/doc', [PublicController::class, 'createDoc'])->name('public.create.doc');
+
+	//MyIdentity
+    Route::group(['middleware' => ['auth'], 'prefix' => 'semakan-myidentity', 'as' => 'semakan-myidentity.'], function () {
+
+	Route::get('/myidentity', [MyIdentityController::class, 'semakan'])->name('myidentity');
+	Route::post('/myidentity', [MyIdentityController::class, 'search'])->name('myidentity.search');
+
+    // Pengesahan Profil
+    Route::post('/myidentitycheck/{icno}', [MyIdentityController::class, 'myidentitycheck'])->name('myidentitycheck');
+
+    });
+
+// require __DIR__ . '/ppv04a.php';
+
+// require __DIR__ . '/ppv04b.php';
+
+//ppv08a min
+    require __DIR__ . '/ppv08a.php';
+
+    require __DIR__.'/PP_PVP.php';
+
+    require __DIR__.'/PP_PPV.php';
+
+    require __DIR__.'/PP_GE_01.php';
+
+    Route::get('/approval-letter', function () {
+        return view('app.boat.letter.approval-letter');
+    })->name('approval.letter.show');
+
 
 require __DIR__.'/PP_GK_01.php';
 
@@ -5074,4 +5298,5 @@ Route::group(['prefix' => 'kdp/borang-lpi', 'as' => 'kdp.borang-lpi.'], function
     Route::get('/print-invitation/{application_id}', [KdpBorangLpiController::class, 'printInvitation'])->name('print-invitation');
     Route::post('/confirm-inspection/{application_id}', [KdpBorangLpiController::class, 'confirmInspection'])->name('confirm-inspection');
 });
+
 

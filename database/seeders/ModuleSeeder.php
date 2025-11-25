@@ -8,13 +8,14 @@ use App\Models\Systems\Module as Module;
 
 class ModuleSeeder extends Seeder
 {
-        /**
-         * Run the database seeds.
-         *
-         * @return void
-         */
-        public function run()
-        {
+    /**
+     * Run the database seeds.
+     *
+     * @return void
+     */
+    public function run()
+    
+{
 
                 // // PP-PPV-03-A - VeselZonAB
 //         Module::seed('Permohonan Vesel Zon A/B (Bina Baru Dalam Negara)', 'Zon A/B Vessel Application (Build In Country)', 'ppv-ab', '/ppv-ab', 'fas fa-edit', 91, true);
@@ -350,5 +351,98 @@ class ModuleSeeder extends Seeder
 
 
         include __DIR__.'/ModuleSeederByModule/PP_GK_01.php';
+
+        
+        // Disable foreign key checks temporarily
+        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        
+        // Clear existing stock modules first (delete children first, then parent)
+        \App\Models\Systems\Module::where('name', 'Status Stok')->delete();
+        \App\Models\Systems\Module::where('name', 'Pengurusan Stok SSD')->delete();
+        \App\Models\Systems\Module::where('name', 'Pengurusan Stok')->delete();
+        
+        // Clear role-based modules
+        \App\Models\Systems\Module::where('name', 'KDP - SSD Management')->delete();
+        \App\Models\Systems\Module::where('name', 'KCSPT(N) - SSD Management')->delete();
+        \App\Models\Systems\Module::where('name', 'PPN - SSD Management')->delete();
+        \App\Models\Systems\Module::where('name', 'FA (HQ) - SSD Management')->delete();
+        \App\Models\Systems\Module::where('name', 'PPL - SSD Management')->delete();
+        
+        // Clear existing Permohonan (Appeals) modules
+        \App\Models\Systems\Module::where('name', 'LIKE', 'KPV-%')->delete();
+        \App\Models\Systems\Module::where('name', 'Jenis Permohonan')->delete();
+        \App\Models\Systems\Module::where('name', 'Senarai Permohonan')->delete();
+        \App\Models\Systems\Module::where('name', 'Permohonan')->delete();
+        
+        // 56 - Modul Pengurusan Stok
+        Module::seed('Pengurusan Stok', 'Stock Management', 'stock-management', '/stock-management', 'fas fa-boxes', 56, true);
+            Module::seedChild('Status Stok', 'Stock Status', 'status-stock', '/status_stok', 1, 'Pengurusan Stok');
+            Module::seedChild('Pengurusan Stok SSD', 'SSD Stock Management', 'ssd-stock-management', '/ssd-stock', 2, 'Pengurusan Stok');
+            
+        // Role-based SSD Stock Management Modules
+        // KDP Role Modules
+        Module::seed('KDP - SSD Management', 'KDP SSD Management', 'kdp-ssd-management', '/ssd-stock', 'fas fa-building', 57, true);
+            Module::seedChild('Permohonan Stok SSD', 'Apply SSD Stock', 'permohonan-stok-ssd', '/ssd-stock', 1, 'KDP - SSD Management');
+            Module::seedChild('Semakan Key In - KDP', 'Key In Review - KDP', 'semakan-key-in-kdp', '/ssd-stock/semakan-key-in-kdp', 2, 'KDP - SSD Management');
+            Module::seedChild('Pelupusan SSD - KDP', 'SSD Disposal - KDP', 'pelupusan-ssd-kdp', '/ssd-stock/pelupusan-ssd-kdp', 3, 'KDP - SSD Management');
+            
+        // KCSPT(N) Role Modules
+        Module::seed('KCSPT(N) - SSD Management', 'KCSPT(N) SSD Management', 'kcspt-ssd-management', '/ssd-stock', 'fas fa-warehouse', 58, true);
+            Module::seedChild('Semakan Sokongan', 'Support Review', 'semakan-sokongan', '/ssd-stock/semakan-sokongan', 1, 'KCSPT(N) - SSD Management');
+            Module::seedChild('Semakan Key In - KCSPT', 'Key In Review - KCSPT', 'semakan-key-in-kcspt', '/ssd-stock/semakan-key-in', 2, 'KCSPT(N) - SSD Management');
+            Module::seedChild('Semakan Key Out - KCSPT(N)', 'Key Out Review - KCSPT(N)', 'semakan-key-out-kcspt', '/ssd-stock/semakan-key-out-kcspt', 3, 'KCSPT(N) - SSD Management');
+            
+        // PPN Role Modules
+        Module::seed('PPN - SSD Management', 'PPN SSD Management', 'ppn-ssd-management', '/ssd-stock', 'fas fa-check-circle', 59, true);
+            Module::seedChild('Semakan Key Out - PPN', 'Key Out Review - PPN', 'semakan-key-out-ppn', '/ssd-stock/semakan-key-out-ppn', 1, 'PPN - SSD Management');
+            
+        // FA (HQ) Role Modules
+        Module::seed('FA (HQ) - SSD Management', 'FA (HQ) SSD Management', 'fa-hq-ssd-management', '/ssd-stock', 'fas fa-university', 60, true);
+            Module::seedChild('Semakan Key Out - FA', 'Key Out Review - FA', 'semakan-key-out-fa', '/ssd-stock/semakan-key-out', 1, 'FA (HQ) - SSD Management');
+            
+        // PPL Role Modules
+        Module::seed('PPL - SSD Management', 'PPL SSD Management', 'ppl-ssd-management', '/ssd-stock', 'fas fa-gavel', 61, true);
+            Module::seedChild('Semakan Keputusan', 'Decision Review', 'semakan-keputusan', '/ssd-stock/semakan-keputusan', 1, 'PPL - SSD Management');
+        
+        // 62 - Modul Permohonan (Appeals)
+        Module::seed('Permohonan', 'Appeals', 'appeals', '/appeals', 'fas fa-file-alt', 62, true);
+            Module::seedChild('Jenis Permohonan', 'Application Type', 'jenis-permohonan', '/appeals', 1, 'Permohonan');
+            Module::seedChild('Senarai Permohonan', 'Application List', 'senarai-permohonan', '/appeals/senarai-permohonan', 2, 'Permohonan');
+            
+        // KPV-07 - Pinda Syarat
+        Module::seed('KPV-07 - Pinda Syarat', 'KPV-07 - Amendment', 'kvp07', '/appeals/kvp07', 'fas fa-edit', 63, true);
+            Module::seedChild('Borang Permohonan', 'Application Form', 'kvp07-form', '/appeals/kvp07', 1, 'KPV-07 - Pinda Syarat');
+            Module::seedChild('Semakan PPL', 'PPL Review', 'kvp07-ppl-review', '/appeals/kvp07?review=ppl', 2, 'KPV-07 - Pinda Syarat');
+            Module::seedChild('Semakan KCL', 'KCL Review', 'kvp07-kcl-review', '/appeals/kvp07?review=kcl', 3, 'KPV-07 - Pinda Syarat');
+            Module::seedChild('Semakan PK', 'PK Review', 'kvp07-pk-review', '/appeals/kvp07?review=pk', 4, 'KPV-07 - Pinda Syarat');
+            
+        // KPV-08 - Lanjutan Tempoh
+        Module::seed('KPV-08 - Lanjutan Tempoh', 'KPV-08 - Extension', 'kvp08', '/appeals/kvp08', 'fas fa-clock', 64, true);
+            Module::seedChild('Borang Permohonan', 'Application Form', 'kvp08-form', '/appeals/kvp08', 1, 'KPV-08 - Lanjutan Tempoh');
+            Module::seedChild('Semakan PPL', 'PPL Review', 'kvp08-ppl-review', '/appeals/kvp08?review=ppl', 2, 'KPV-08 - Lanjutan Tempoh');
+            Module::seedChild('Semakan KCL', 'KCL Review', 'kvp08-kcl-review', '/appeals/kvp08?review=kcl', 3, 'KPV-08 - Lanjutan Tempoh');
+            Module::seedChild('Semakan PK', 'PK Review', 'kvp08-pk-review', '/appeals/kvp08?review=pk', 4, 'KPV-08 - Lanjutan Tempoh');
+            
+        // 62 - Jenis Permohonan (Entry Point for Applicants)
+        Module::seed('Jenis Permohonan', 'Application Types', 'jenis-permohonan', '/appeals/senarai-permohonan', 'fas fa-th-list', 62, true);
+        
+        // 63 - KPV-07 Module (Rayuan Pindaan Syarat)
+        Module::seed('KPV-07 - Pindaan Syarat', 'KPV-07 Appeals', 'kvp07-module', '/appeals/kvp07', 'fas fa-edit', 63, true);
+            Module::seedChild('Buat Permohonan', 'Create Application', 'kvp07-create', '/appeals/create?type=kvp07', 1, 'KPV-07 - Pindaan Syarat');
+            Module::seedChild('Senarai Permohonan', 'Application List', 'kvp07-list', '/appeals/kvp07', 2, 'KPV-07 - Pindaan Syarat');
+            Module::seedChild('Semakan PPL', 'PPL Review', 'kvp07-ppl-review', '/appeals/kvp07?review=ppl', 3, 'KPV-07 - Pindaan Syarat');
+            Module::seedChild('Semakan KCL', 'KCL Review', 'kvp07-kcl-review', '/appeals/kvp07?review=kcl', 4, 'KPV-07 - Pindaan Syarat');
+            Module::seedChild('Semakan PK', 'PK Review', 'kvp07-pk-review', '/appeals/kvp07?review=pk', 5, 'KPV-07 - Pindaan Syarat');
+            
+        // 64 - KPV-08 Module (Lanjutan Tempoh Sah Kelulusan)
+        Module::seed('KPV-08 - Lanjutan Tempoh', 'KPV-08 Extension', 'kvp08-module', '/appeals/kvp08', 'fas fa-clock', 64, true);
+            Module::seedChild('Buat Permohonan', 'Create Application', 'kvp08-create', '/appeals/create?type=kvp08', 1, 'KPV-08 - Lanjutan Tempoh');
+            Module::seedChild('Senarai Permohonan', 'Application List', 'kvp08-list', '/appeals/kvp08', 2, 'KPV-08 - Lanjutan Tempoh');
+            Module::seedChild('Semakan PPL', 'PPL Review', 'kvp08-ppl-review', '/appeals/kvp08?review=ppl', 3, 'KPV-08 - Lanjutan Tempoh');
+            Module::seedChild('Semakan KCL', 'KCL Review', 'kvp08-kcl-review', '/appeals/kvp08?review=kcl', 4, 'KPV-08 - Lanjutan Tempoh');
+            Module::seedChild('Semakan PK', 'PK Review', 'kvp08-pk-review', '/appeals/kvp08?review=pk', 5, 'KPV-08 - Lanjutan Tempoh');
+            
+        // Re-enable foreign key checks
+        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
     }
 }

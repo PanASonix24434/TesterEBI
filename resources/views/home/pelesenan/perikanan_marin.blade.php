@@ -1,5 +1,50 @@
 @extends('layouts.app_new_ui')
 
+@php
+    use Illuminate\Support\Str;
+
+    $user = auth()->user();
+    $roleNames = collect();
+    $peranan = '';
+    $isPemohon = false;
+
+    if ($user) {
+        $user->loadMissing('roles');
+        $roleNames = $user->roles->pluck('name');
+        $peranan = Str::lower($user->peranan ?? '');
+
+        $isPemohon = $roleNames->contains(function ($role) {
+            return Str::contains(Str::upper($role), 'PEMOHON');
+        });
+    }
+
+    $appealKvp07Link = route('appeals.create', ['type' => 'kvp07']);
+    $appealKvp08Link = route('appeals.create', ['type' => 'kvp08']);
+    $appealUnifiedLink = route('appeals.amendment');
+
+    if (! $isPemohon && $user) {
+        if (Str::contains($peranan, 'pegawai perikanan')) {
+            $appealKvp07Link = route('appeals.kvp07', ['review' => 'ppl']);
+            $appealKvp08Link = route('appeals.kvp08', ['review' => 'ppl']);
+            $appealUnifiedLink = route('appeals.amendment');
+        } elseif (Str::contains($peranan, 'ketua cawangan')) {
+            $appealKvp07Link = route('appeals.kvp07', ['review' => 'kcl']);
+            $appealKvp08Link = route('appeals.kvp08', ['review' => 'kcl']);
+            $appealUnifiedLink = route('appeals.amendment');
+        } elseif (Str::contains($peranan, 'pengarah kanan')) {
+            $appealKvp07Link = route('appeals.kvp07', ['review' => 'pk']);
+            $appealKvp08Link = route('appeals.kvp08', ['review' => 'pk']);
+            $appealUnifiedLink = route('appeals.amendment');
+        } else {
+            $appealKvp07Link = route('appeals.kvp07');
+            $appealKvp08Link = route('appeals.kvp08');
+            $appealUnifiedLink = route('appeals.amendment');
+        }
+    } else {
+        $appealUnifiedLink = route('appeals.amendment');
+    }
+@endphp
+
 @push('styles')
     <style type="text/css">
         #app-content {
@@ -41,46 +86,44 @@
     <div id="app-content">
         <div class="app-content-area">
             <div class="container-fluid">
-
+                    <div class="col-md mb-5">
+                        <div class="card shadow-sm border-0 rounded-3">
+                            <div class="card-body p-4">
+                                @if ($isPemohon)
                 <div class="row">
                     <div class="col-md-6 mb-5">
                         <div class="card">
                             <div class="card-body">
                                 <label class="col-form-label" style="font-size:14px"><b>KELULUSAN PEROLEHAN VESEL</b></label>
                                 <ul>
-                                    <li><a href="#">Permohonan Perolehan Vesel C2</a></li>
-                                    <li><a href="#">Permohonan Perolehan Vesel C3</a></li>
+                                    <li><a href="#">Permohonan Perolehan Vesel Dan Peralatan Menangkap Ikan C2</a></li>
+                                    <li><a href="#">Permohonan Perolehan Vesel Dan Peralatan Menangkap Ikan C3/Vesel Angkut</a></li>
                                     <li><a href="#">Permohonan Perolehan Vesel MPPI</a></li>
-                                    <li><a href="#">Permohonan Perolehan Vesel Angkut</a></li>
+                                    <li><a href="#">Permohonan Perolehan Vesel SKL</a></li>
                                     <li><a href="#">Permohonan Lesen Sampan</a></li>
-                                    <li><a href="#">Lain-Lain Permohonan Perolehan Vesel</a></li>
-                                    <li><a href="#">Permohonan Lanjutan Tempoh Sah Kelulusan Perolehan</a></li>
+                                    <li><a href="#">Permohonan Perolehan Vesel Dan Peralatan Menangkap Ikan Khas</a></li>
+                                    <li><a href="{{ $appealUnifiedLink }}">Permohonan Rayuan Pinda Syarat / Lanjutan Tempoh Sah Kelulusan Perolehan</a></li>
                                 </ul>
                             </div>
                         </div>
                     </div>
-
                     <div class="col-md-6 mb-5">
                         <div class="card">
                             <div class="card-body">
                                 <label class="col-form-label" style="font-size:14px"><b>PENDAFTARAN PELESENAN VESEL</b></label>
                                 <ul>
-                                    <li><a href="#">Permohonan Pendaftaran Vesel Zon A</a></li>
-                                    <li><a href="#">Permohonan Pendaftaran Vesel Zon B</a></li>
-                                    <li><a href="#">Permohonan Pendaftaran Vesel Zon C</a></li>
-                                    <li><a href="#">Permohonan Pendaftaran Vesel Zon C2</a></li>
-                                    <li><a href="#">Permohonan Pendaftaran Vesel Zon C3</a></li>
-                                    <li><a href="#">Permohonan Pendaftaran Vesel MPPI</a></li>
-                                    <li><a href="#">Permohonan Pendaftaran Vesel Angkut</a></li>
+                                    <li><a href="#">Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan Zon A/B</a></li>
+                                    <li><a href="#">Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan Zon C</a></li>
+                                    <li><a href="#">Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan Zon C2</a></li>
+                                    <li><a href="#">Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan Zon C3/Vesel Angkut</a></li>
+                                    <li><a href="#">Permohonan Pendaftaran Vesel MPP</a></li>
+                                    <li><a href="#">Permohonan Pendaftaran Vesel SKL</a></li>
                                     <li><a href="#">Permohonan Pendaftaran Sampan</a></li>
-                                    <li><a href="#">Permohonan Pendaftaran Vesel Khas</a></li>
+                                    <li><a href="#">Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan Khas</a></li>
                                 </ul>
                             </div>
                         </div>
                     </div>
-
-                    <div class="col-12"></div>
-
                     <div class="col-md-6 mb-5">
                         <div class="card">
                             <div class="card-body">
@@ -103,7 +146,6 @@
                                     <li><a href="#">Permohonan Pindah Pangkalan Sementara</a></li>
                                     <li><a href="#">Permohonan Pangkalan Tambahan C3</a></li>
                                     <li><a href="#">Permohonan Lesen Peralatan Tambahan</a></li>
-                                    <li><a href="{{ route('tukar_zon.permohonan.index') }}">Permohonan Tukar Zon</a></li>
                                     <li><a href="#">Permohonan Ubahsuai Muatan Vesel</a></li>
                                     <li><a href="#">Permohonan Tukar Peralatan Utama</a></li>
                                     <li><a href="#">Permohonan Ganti Enjin Vesel</a></li>
@@ -111,27 +153,23 @@
                             </div>
                         </div>
                     </div>
-
                     <div class="col-md-6 mb-5">
                         <div class="card">
                             <div class="card-body">
                                 <label class="col-form-label" style="font-size:14px"><b>KRU</b></label>
                                 <ul>
-                                    <li><a href="#">Permohonan Pendaftaran Nelayan</a></li>
-                                    <li><a href="#">Permohonan Pembaharuan Kad Pendaftaran Nelayan</a></li>
-                                    <li><a href="#">Permohonan Gantian Kad Pendaftaran Nelayan</a></li>
-                                    <li><a href="#">Permohonan Pembatalan Pendaftaran Nelayan</a></li>
-                                    <li><a href="#">Permohonan Kebenaran Penggunaan Kru Bukan Warganegara</a></li>
-                                    <li><a href="#">Permohonan Kelulusan Penggunaan Kru Bukan Warganegara</a></li>
-                                    <li><a href="#">Permohonan Pembaharuan Penggunaan Kru Bukan Warganegara</a></li>
-                                    <li><a href="#">Permohonan Pembatalan Penggunaan Kru Bukan Warganegara</a></li>
+                                    <li><a href="{{ route('menu_PermohonanPendaftaranNelayan') }}">Permohonan Pendaftaran Nelayan</a></li>
+                                    <li><a href="{{ route('menu_PembaharuanKadPendaftaranNelayan') }}">Permohonan Pembaharuan Kad Pendaftaran Nelayan</a></li>
+                                    <li><a href="{{ route('menu_GantianKadPendaftaranNelayan') }}">Permohonan Gantian Kad Pendaftaran Nelayan</a></li>
+                                    <li><a href="{{ route('menu_PembatalanPendaftaranNelayan') }}">Permohonan Pembatalan Pendaftaran Nelayan</a></li>
+                                    <li><a href="{{ route('menu_KebenaranKruAsing') }}">Permohonan Kebenaran Penggunaan Kru Bukan Warganegara</a></li>
+                                    <li><a href="{{ route('menu_KelulusanKruAsing') }}">Permohonan Kelulusan Penggunaan Kru Bukan Warganegara</a></li>
+                                    <li><a href="{{ route('menu_PembaharuanKruAsing') }}">Permohonan Pembaharuan Penggunaan Kru Bukan Warganegara</a></li>
+                                    <li><a href="{{ route('menu_PembatalanKruAsing') }}">Permohonan Pembatalan Penggunaan Kru Bukan Warganegara</a></li>
                                 </ul>
                             </div>
                         </div>
                     </div>
-
-                    <div class="col-12"></div>
-
                     <div class="col-md-6 mb-5">
                         <div class="card">
                             <div class="card-body">
@@ -143,8 +181,7 @@
                             </div>
                         </div>
                     </div>
-
-                    <div class="col-md-6 mb-5">
+                    <div class="col-md-6 mb-4">
                         <div class="card">
                             <div class="card-body">
                                 <label class="col-form-label" style="font-size:14px"><b>MAKLUMAT SOKONGAN</b></label>
@@ -159,6 +196,63 @@
                         </div>
                     </div>
                 </div>
+                                @else
+                                @auth
+                                <div class="accordion" id="accordionMenu">
+                                    @foreach (Module::getMenus() as $menu)
+                                        @php
+                                            $childMenus = $menu->getMenus($menu->id);
+                                            $hasChildren = !$childMenus->isEmpty();
+                                        @endphp
+
+                                        <div class="accordion-item mb-2 border rounded-2">
+                                            <h2 class="accordion-header" id="heading-{{ $menu->id }}">
+                                                @if ($hasChildren)
+                                                    <button class="accordion-button collapsed d-flex align-items-center"
+                                                            type="button"
+                                                            data-bs-toggle="collapse"
+                                                            data-bs-target="#collapse-{{ $menu->id }}"
+                                                            aria-expanded="false"
+                                                            aria-controls="collapse-{{ $menu->id }}">
+                                                        <i class="{{ $menu->icon ?? 'bi bi-folder' }} me-2"></i>
+                                                        {{ Module::localize($menu->name) }}
+                                                    </button>
+                                                @else
+                                                    <a href="{{ url(config('app.url_prefix').$menu->url) }}"
+                                                    class="accordion-button collapsed text-decoration-none d-flex align-items-center bg-light">
+                                                        <i class="{{ $menu->icon ?? 'bi bi-file' }} me-2"></i>
+                                                        {{ Module::localize($menu->name) }}
+                                                    </a>
+                                                @endif
+                                            </h2>
+
+                                            @if ($hasChildren)
+                                                <div id="collapse-{{ $menu->id }}" class="accordion-collapse collapse"
+                                                    aria-labelledby="heading-{{ $menu->id }}"
+                                                    data-bs-parent="#accordionMenu">
+                                                    <div class="accordion-body">
+                                                        <ul class="list-unstyled mb-0">
+                                                            @foreach ($childMenus as $childMenu)
+                                                                <li>
+                                                                    <a href="{{ url(config('app.url_prefix').$childMenu->url) }}"
+                                                                    class="d-block py-1 text-decoration-none {{ request()->is(ltrim(config('app.url_prefix').$childMenu->url, '/')) ? 'fw-bold text-primary' : 'text-dark' }}">
+                                                                        <i class="bi bi-chevron-right small me-1"></i>
+                                                                        {{ Module::localize($childMenu->name) }}
+                                                                    </a>
+                                                                </li>
+                                                            @endforeach
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            @endif
+                                        </div>
+                                    @endforeach
+                                </div>
+                                @endauth
+                                @endif
+                            </div>
+                        </div>
+                    </div>
 
                 <div class="row mt-4">
                     <div class="col-12 d-flex flex-wrap gap-2 align-items-center">
