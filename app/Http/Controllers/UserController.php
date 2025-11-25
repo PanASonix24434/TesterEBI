@@ -51,11 +51,16 @@ class UserController extends Controller
 
         //dd($filterSelStatus);
 
-        if (!empty($filterSelRole)) {
-            $users->whereHas('roles', function ($query) use ($filterSelRole) {
-                $query->where('id', $filterSelRole); 
-            });
-        }
+        /*if (!empty($filter)) {
+            Audit::log('users', 'search', json_encode(['filter' => $filter]));
+
+            $users->whereHas('roles', function ($query) use ($filter) {
+                    $query->where('name', 'like', '%'.$filter.'%'); 
+                })
+                ->orWhere('name', 'like', '%'.$filter.'%')
+                ->orWhere('username', 'like', '%'.$filter.'%')
+                ->orWhere('email', 'like', '%'.$filter.'%');
+        }*/
 
         if (!empty($filterName)) {
             $users->where('name', 'like', '%'.$filterName.'%');

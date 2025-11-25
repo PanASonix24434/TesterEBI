@@ -14,10 +14,7 @@
         "laravel/framework": "^10.10",
         "laravel/sanctum": "^3.3",
         "laravel/tinker": "^2.8",
-<<<<<<< HEAD
         "maatwebsite/excel": "^3.1",
-        "maennchen/zipstream-php": "^3.1",
-        "openspout/openspout": "4.12.1",
         "robsontenorio/laravel-keycloak-guard": "^1.6",
         "spatie/db-dumper": "^3.8",
         "yajra/laravel-datatables": "^10.1",

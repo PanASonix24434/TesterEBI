@@ -67,9 +67,6 @@ class User extends Authenticatable implements MustVerifyEmail
         'start_date',
         'end_date',
         'watikah_status',
-        'entity_id',
-        'tz_role',
-        'tz_pegawai_role',
     ];
 
     /**
@@ -129,30 +126,6 @@ class User extends Authenticatable implements MustVerifyEmail
         else {
             return $query->orderBy('last_online_at')->select('users.*');
         }
-    }
-
-    /**
-     * Determine if user is assigned as Tukar Zon pegawai.
-     */
-    public function isTukarZonPegawai(): bool
-    {
-        return $this->tz_role === 'pegawai';
-    }
-
-    /**
-     * Determine if user is assigned as Tukar Zon pemohon.
-     */
-    public function isTukarZonPemohon(): bool
-    {
-        return $this->tz_role === 'pemohon';
-    }
-
-    /**
-     * Get Tukar Zon pegawai role code if available.
-     */
-    public function getTukarZonPegawaiRole(): ?string
-    {
-        return $this->tz_pegawai_role;
     }
 
     /**
