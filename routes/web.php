@@ -3829,15 +3829,22 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 // Zaf------------------------------------------------------------------------------------------------------------
 
 // PP-LVP-01-A
-Route::group(['prefix' => 'vessel-license-termination', 'as' => 'vessel-license-termination.'], function () {
-    Route::get('/', [VesselLicenseTerminationController::class, 'index'])->name('index');
-    Route::get('/index', [VesselLicenseTerminationController::class, 'index'])->name('index-alias');
-    Route::get('/create', [VesselLicenseTerminationController::class, 'create'])->name('create');
-    Route::post('/', [VesselLicenseTerminationController::class, 'store'])->name('store');
-    Route::get('/{id}', [VesselLicenseTerminationController::class, 'show'])->name('show');
-    Route::get('/{id}/review', [VesselLicenseTerminationController::class, 'reviewForm'])->name('review.form');
-    Route::post('/{id}/review', [VesselLicenseTerminationController::class, 'reviewSubmit'])->name('review.submit');
-});
+Route::group(['prefix' => 'vessel-license-termination','as' => 'vessel-license-termination.',], function () {
+        Route::get('/',             [VesselLicenseTerminationController::class, 'index'])->name('index');
+        Route::get('/index',        [VesselLicenseTerminationController::class, 'index'])->name('index-alias');
+        Route::get('/data',        [VesselLicenseTerminationController::class, 'data'])->name('data');
+        Route::get('/create',       [VesselLicenseTerminationController::class, 'create'])->name('create');
+        Route::post('/',            [VesselLicenseTerminationController::class, 'store'])->name('store');
+        Route::get('/{id}',         [VesselLicenseTerminationController::class, 'show'])->name('show');
+        Route::get('/{id}/review',  [VesselLicenseTerminationController::class, 'reviewForm'])->name('review.form');
+        Route::post('/{id}/review', [VesselLicenseTerminationController::class, 'reviewSubmit'])->name('review.submit');
+        Route::post('/serah_lesen', [VesselLicenseTerminationController::class, 'serahLesen'])->name('serah.lesen');
+        Route::get('/{id}/surat_tuntuan_Deposit', [VesselLicenseTerminationController::class, 'suratDeposit'])->name('surat.depo');
+
+        // Draf: buka & sambung, kemudian update / submit
+        Route::get('/{id}/edit',    [VesselLicenseTerminationController::class, 'edit'])->name('edit');
+        Route::put('/{id}',         [VesselLicenseTerminationController::class, 'update'])->name('update');
+    });
 
 // PP-LVP-01-B
 Route::group(['prefix' => 'vessel-license-cancellation', 'as' => 'vessel-license-cancellation.'], function () {
