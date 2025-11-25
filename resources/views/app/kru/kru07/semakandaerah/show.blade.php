@@ -128,8 +128,8 @@
                                             </div>
                                         </div>
                                         <div class="col-lg-12 text-lg-center mt-3">
-                                            <a href="{{ route('pembaharuanpenggunaankrubukanwarganegara.semakandaerah.index') }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
-                                            <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="kru-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
+                                            <a href="{{ route('pembaharuanpenggunaankrubukanwarganegara.semakandaerah.index') }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="kru-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
                                         </div>
                                     </div>
                                 </div>
@@ -195,8 +195,8 @@
                                     <br\>
                                     <div class="row">
                                         <div class="col-lg-12 text-lg-center mt-3">
-                                            <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="application-tab"><i class="fas fa-arrow-left"></i> Kembali</button>
-                                            <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="document-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="application-tab"><i class="fas fa-arrow-left"></i> Kembali</button>
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="document-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
                                         </div>
                                     </div>
                                 </div>
@@ -242,8 +242,8 @@
                                     <br\>
                                     <div class="row">
                                         <div class="col-lg-12 text-lg-center mt-3">
-                                            <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="kru-tab"><i class="fas fa-arrow-left"></i> Kembali</button>
-                                            <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="log-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="kru-tab"><i class="fas fa-arrow-left"></i> Kembali</button>
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="log-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
                                         </div>
                                     </div>
                                 </div>
@@ -339,9 +339,8 @@
                                     <br\>
                                     <div class="row">
                                         <div class="col-lg-12 text-lg-center mt-3">
-                                            <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="document-tab"><i class="fas fa-arrow-left"></i> Kembali</button>
-                                            <a href="{{ route('kruhelper.printStatusList', $id) }}" class="btn btn-info btn-sm" title="Muat Turun" target="_blank"><i class="fas fa-print"></i> Cetak</a>
-                                            <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="action-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="document-tab"><i class="fas fa-arrow-left"></i> Kembali</button>
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="action-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
                                         </div>
                                     </div>
                                 </div>
@@ -380,7 +379,7 @@
                                                                         <td>{{$kru->name}}</td>
                                                                         <td style="text-align: center;">
                                                                             <div class="custom-control custom-checkbox">
-                                                                                <input type="checkbox" name="selSupportedKrus[]" class="custom-control-input" id="{{'kruSupported'.$count}}" value="{{$kru->id}}" {{$kru->supported ? 'checked' : '' }} >
+                                                                                <input type="checkbox" name="selSupportedKrus[]" class="custom-control-input" id="{{'kruSupported'.$count}}" value="{{$foreignKru->id}}" {{$foreignKru->supported ? 'checked' : '' }} >
                                                                                 <label class="custom-control-label" for="{{'kruSupported'.$count}}"></label>
                                                                             </div>
                                                                         </td>
@@ -413,12 +412,12 @@
                                         </div>
                                         <div class="row">
                                             <div class="col-lg-12 text-lg-center mt-3">
-                                                <a class="btn btn-dark btn-sm next-tab-btn" data-next-tab="log-tab"><i class="fas fa-arrow-left"></i> Kembali</a>
-                                                <button type="submit" name="action" value="save" class="btn btn-primary btn-sm" onclick="return confirm($('<span>Simpan Maklumat?</span>').text())">
-                                                    <i class="fas fa-save"></i> Simpan
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="log-tab"><i class="fas fa-arrow-left"></i> Kembali</button>
+                                                <button type="submit" name="action" value="save" class="btn btn-sm" style="background-color: #007BFF; color: #fff; border: none; border-radius: 8px; padding: 8px 16px; font-weight: bold; box-shadow: 0 2px 8px rgba(0,123,255,0.3);" onclick="return confirm($('<span>Simpan Maklumat?</span>').text())">
+                                                    <i class="fas fa-save" style="color: #fff;"></i> Simpan
                                                 </button>
-                                                <button id="btnSubmit" type="submit" name="action" value="submit" @if ($savedLog==null) disabled @endif class="btn btn-success btn-sm" onclick="return confirm($('<span>Hantar Permohonan?</span>').text())">
-                                                    <i class="fas fa-paper-plane"></i> Hantar
+                                                <button id="btnSubmit" type="submit" name="action" value="submit" disabled class="btn btn-sm" style="background-color: #28a745; color: #fff; border: none; border-radius: 8px; padding: 8px 16px; font-weight: bold; box-shadow: 0 2px 8px rgba(40,167,69,0.3);" onclick="return confirm($('<span>Hantar Permohonan?</span>').text())">
+                                                    <i class="fas fa-paper-plane" style="color: #fff;"></i> Hantar
                                                 </button>
                                             </div>
                                         </div>
@@ -435,14 +434,7 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('template/plugins/jquery-validation/jquery.validate.min.js') }}"></script>
     <script type="text/javascript">
-        $.extend($.validator.messages, {
-            required: "Medan ini diperlukan", // New default required message
-            // minlength: $.validator.format("No. Kad Pengenalan mestilah {0} digit.")
-            // email: "Sila masukkan alamat emel yang betul",
-        });
-
         const nextTabButtons = document.querySelectorAll('.next-tab-btn');
         const tabList = document.getElementById('myTab');
 
@@ -459,33 +451,8 @@
         });
 
         $(document).ready(function () {
-
-            //========== turn to tab before save =============
-            var prevtab = '{{Session::get('prevtab')}}';
-            var tabExist = '{{Session::has('prevtab')}}';
-            if(tabExist){
-                const prevTabTrigger = tabList.querySelector(`#${prevtab}`);
-
-                if (prevTabTrigger) {
-                    const prevTabBootstrap = bootstrap.Tab.getOrCreateInstance(prevTabTrigger);
-                    prevTabBootstrap.show();
-                }
-            }
-            //===============================================
-        
-            $('#form').validate({
-                errorElement: 'span',
-                errorPlacement: function (error, element) {
-                    error.addClass('text-danger');
-                    element.closest('.form-group').append(error);
-                },
-                highlight: function (element, errorClass, validClass) {
-                    $(element).addClass('is-invalid');
-                },
-                unhighlight: function (element, errorClass, validClass) {
-                    $(element).removeClass('is-invalid');
-                }
-            });
+            
+            $('#btnSubmit').prop("disabled",true);
             
             $('input[type=radio][name=isComplete]').change(function() {
                 $('#btnSubmit').prop("disabled",false);

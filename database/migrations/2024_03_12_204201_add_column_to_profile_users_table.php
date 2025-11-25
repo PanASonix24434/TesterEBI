@@ -9,9 +9,15 @@ return new class extends Migration
     public function up()
     {
         Schema::table('profile_users', function (Blueprint $table) {
-            $table->timestamp('verified_at')->nullable();
-            $table->boolean('verify_status')->nullable();
-            $table->string('ulasan')->nullable();
+            if (!Schema::hasColumn('profile_users', 'verified_at')) {
+                $table->timestamp('verified_at')->nullable();
+            }
+            if (!Schema::hasColumn('profile_users', 'verify_status')) {
+                $table->boolean('verify_status')->nullable();
+            }
+            if (!Schema::hasColumn('profile_users', 'ulasan')) {
+                $table->string('ulasan')->nullable();
+            }
         });
     }
 

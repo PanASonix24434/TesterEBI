@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @push('styles')
+    <link rel="stylesheet" href="{{ asset('plugins/jstree/dist/themes/default/style.min.css') }}">
 @endpush
 
 @section('content')
@@ -79,9 +80,9 @@
                                                     @endif
                                                     <div class="row">
                                                         <div class="col-lg-12 text-lg-center mt-3">
-                                                            <a href="{{ route('pembaharuanpenggunaankrubukanwarganegara.permohonan.editD',$id) }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
-                                                            <button id="btnSubmit" type="submit" disabled class="btn btn-success btn-sm" onclick="return confirm($('<span>Hantar Permohonan?</span>').text())">
-                                                                <i class="fas fa-paper-plane"></i> Hantar
+                                                            <a href="{{ route('pembaharuanpenggunaankrubukanwarganegara.permohonan.editD',$id) }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                                            <button id="btnSubmit" type="submit" disabled class="btn btn-sm" style="background-color: #28a745; color: #fff; border: none; border-radius: 8px; padding: 8px 16px; font-weight: bold; box-shadow: 0 2px 8px rgba(40,167,69,0.3);" onclick="return confirm($('<span>Hantar Permohonan?</span>').text())">
+                                                                <i class="fas fa-paper-plane" style="color: #fff;"></i> Hantar
                                                             </button>
                                                         </div>
                                                     </div>
@@ -121,5 +122,13 @@
         if(exist){
             alert(msg);
         }
+
+        //Peranan tidak dipilih
+        var msg2 = '{{Session::get('alert2')}}';
+        var exist2 = '{{Session::has('alert2')}}';
+        if(exist2){
+            alert(msg2);
+        }
+
     </script>
 @endpush

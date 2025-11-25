@@ -1,12 +1,7 @@
 @extends('layouts.app')
 
 @push('styles')
-    <style type="text/css">
-        /* Error styling for Select2 */
-        .select2-container--default .select2-selection--single.error {
-            border-color: #ef4444; /* red-500 */
-        }
-    </style>
+    <link rel="stylesheet" href="{{ asset('plugins/jstree/dist/themes/default/style.min.css') }}">
 @endpush
 
 @section('content')
@@ -124,12 +119,11 @@
                                                     @enderror
                                                 </div>
                                             </div>
-                                            <br/>
                                             <div class="row">
-                                                <div class="col-12 text-center">
-                                                    <a href="{{ route('pembaharuanpenggunaankrubukanwarganegara.permohonan.index') }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
-                                                    <button type="submit" class="btn btn-primary btn-sm" onclick="return confirm($('<span>Simpan Maklumat Permohonan?</span>').text())">
-                                                        <i class="fas fa-save"></i> Simpan
+                                                <div class="col-lg-12 text-lg-center mt-3 mt-lg-0">
+                                                    <a href="{{ route('pembaharuanpenggunaankrubukanwarganegara.permohonan.index') }}" class="btn btn-sm" style="background-color: #282c34; color: #fff; border: 1px solid #444; border-radius: 8px; padding: 8px 16px; font-weight: bold; box-shadow: 0 2px 4px rgba(0,0,0,0.2);"><i class="fas fa-arrow-left" style="color: #fff;"></i> Kembali</a>
+                                                    <button type="submit" class="btn btn-sm" style="background-color: #007BFF; color: #fff; border: none; border-radius: 8px; padding: 8px 16px; font-weight: bold; box-shadow: 0 2px 8px rgba(0,123,255,0.3);" onclick="return confirm($('<span>Simpan Maklumat Permohonan?</span>').text())">
+                                                        <i class="fas fa-save" style="color: #fff;"></i> Simpan
                                                     </button>
                                                 </div>
                                             </div>
@@ -150,39 +144,11 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('template/plugins/jquery-validation/jquery.validate.min.js') }}"></script>
     <script type="text/javascript">
-        $.extend($.validator.messages, {
-            required: "Medan ini diperlukan", // New default required message
-            minlength: $.validator.format("No. Kad Pengenalan mestilah {0} digit.")
-            // email: "Please enter a valid email address.",
-        });
 
         $(document).ready(function () {
-            $("#form").validate({
-                errorPlacement: function (error, element) {
-                    error.addClass('text-danger');
-                    element.closest('.mb-3').append(error);
-                },
-                highlight: function (element, errorClass, validClass) {
-                    $(element).addClass('is-invalid');
-                    if ($(element).attr("name") == "selVessel") {
-                        $(element).next('.select2-container').find('.select2-selection--single').addClass('error');
-                    }
-                },
-                unhighlight: function (element, errorClass, validClass) {
-                    $(element).removeClass('is-invalid');
-                    if ($(element).attr("name") == "selVessel") {
-                        $(element).next('.select2-container').find('.select2-selection--single').removeClass('error');
-                    }
-                },
-            });
-
-            // Trigger validation on Select2 change:
-            // The validation plugin doesn't automatically re-validate Select2 on change.
-            // We need to manually trigger validation when the Select2 value changes.
-            $('#selVessel').on('change', function() {
-                $(this).valid();
+            $('#selKru').on('change', function() {
+                $('#vessel').val($('#selKru').find(':selected').data('vessel'));
             });
         });
 
@@ -191,6 +157,13 @@
         if(exist){
             alert(msg);
         }
-        
+
+        //Peranan tidak dipilih
+        var msg2 = '{{Session::get('alert2')}}';
+        var exist2 = '{{Session::has('alert2')}}';
+        if(exist2){
+            alert(msg2);
+        }
+
     </script>
 @endpush

@@ -1,3 +1,15 @@
+@php
+    $authUser = Auth::user();
+    $isPemohon = false;
+
+    if ($authUser) {
+        $authUser->loadMissing('roles');
+        $isPemohon = $authUser->roles->pluck('name')->contains(function ($roleName) {
+            return \Illuminate\Support\Str::contains(strtoupper($roleName), 'PEMOHON');
+        });
+    }
+@endphp
+
 <div class="navbar-horizontal nav-dashboard corporate-navbar">
 	<div class="container-fluid">
 		<nav class="navbar navbar-expand-lg navbar-default navbar-dropdown p-0">
@@ -15,11 +27,11 @@
 				<ul class="navbar-nav corporate-nav">
                     @if (Auth::user()->hasAccess('dashboard'))
 					<li class="nav-item">
-						<a class="nav-link corporate-nav-link" href="{{ route('dashboard2') }}">Utama</a>
+						<a class="nav-link corporate-nav-link" href="{{ $isPemohon ? route('pelesenan') : route('dashboard2') }}">Utama</a>
 					</li>
                     @endif
                     <li class="nav-item">
-                        <a class="nav-link corporate-nav-link" href="{{ route('pelesenan2.index') }}">Modul</a>
+                        <a class="nav-link corporate-nav-link" href="{{ $isPemohon ? route('pelesenan') : route('pelesenan2.index') }}">Modul</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link corporate-nav-link" href="{{ route('manual_pengguna.index') }}">Manual Pengguna</a>
@@ -33,6 +45,7 @@
 	</div>
 </div>
 
+@if (! $isPemohon)
 <div class="navbar-horizontal nav-dashboard secondary-navbar" id="secondary-navbar" style="display: none;">
     <div class="container-fluid">
         <nav class="navbar navbar-expand-lg navbar-default navbar-dropdown p-0">
@@ -56,3 +69,4 @@
         </nav>
     </div>
 </div>
+@endif

@@ -111,6 +111,7 @@
 </head>
 
 <body>
+    <x-watermark />
 
     <div class="watermark-image">
         <img src="{{ public_path('images/doflogoonly.png') }}" alt="Watermark">
