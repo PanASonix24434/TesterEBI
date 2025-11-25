@@ -61,6 +61,40 @@ use App\Http\Controllers\VesselLicenseReactivationController;
 use App\Http\Controllers\VesselLicenseTerminationController;
 use App\Models\Application;
 use Illuminate\Support\Facades\Route;
+// PP-KPV-0D-A
+use App\Http\Controllers\Skl\PermohonanPerolehanVeselSklController;
+use App\Http\Controllers\PermohonanPerolehanVeselSklTerpakaiController;
+use App\Http\Controllers\Skl\PpKpv04AController;
+use App\Http\Controllers\Skl\KdpSokonganController;
+use App\Http\Controllers\Skl\PpwSemakanController;
+use App\Http\Controllers\Skl\KcsptSemakanController;
+use App\Http\Controllers\Skl\PpnJplsSemakanController;
+use App\Http\Controllers\Skl\PplSemakanController;
+use App\Http\Controllers\Skl\KclSemakanController;
+use App\Http\Controllers\Skl\PkSptController;
+
+// PP-KPV-0D-B
+use App\Http\Controllers\Skl\PpKpv04BController;
+use App\Http\Controllers\Skl\KdpSokonganTerpakaiController;
+use App\Http\Controllers\Skl\PpwSemakanTerpakaiController;
+use App\Http\Controllers\Skl\KcsptSemakanTerpakaiController;
+use App\Http\Controllers\Skl\PpnJplsSemakanTerpakaiController;
+use App\Http\Controllers\Skl\PplSemakanTerpakaiController;
+use App\Http\Controllers\Skl\KclSemakanTerpakaiController;
+use App\Http\Controllers\Skl\PkSptTerpakaiController;
+
+use App\Http\Controllers\Skl\Terpakai\PermohonanTerpakaiController;
+use App\Http\Controllers\Skl\Terpakai\BorangLpiController;
+use App\Http\Controllers\Skl\Terpakai\KdpBorangLpiController;
+use App\Http\Controllers\Skl\Terpakai\FaReviewController;
+use App\Http\Controllers\Skl\Terpakai\KdpReviewController;
+use App\Http\Controllers\Skl\Terpakai\PpwReviewController;
+use App\Http\Controllers\Skl\Terpakai\KcsptReviewController;
+use App\Http\Controllers\Skl\Terpakai\PpnReviewController;
+use App\Http\Controllers\Skl\Terpakai\JplsReviewController;
+use App\Http\Controllers\Skl\Terpakai\PplReviewController;
+use App\Http\Controllers\Skl\Terpakai\KclReviewController;
+use App\Http\Controllers\Skl\Terpakai\PkSptReviewController;
 
 /*
 |--------------------------------------------------------------------------
@@ -4830,3 +4864,207 @@ Route::get('/approval-letter', function () {
 })->name('approval.letter.show');
 
 require __DIR__.'/PP_GK_01.php';
+
+// ======================================================================
+// PERMOHONAN PEROLEHAN VESSEL SKL (BINA BARU & TERPAKAI)
+// ======================================================================
+
+// Basic SKL Routes
+Route::get('/permohonanperolehanveselskl/permohonan', [PermohonanPerolehanVeselSklController::class, 'permohonan']);
+Route::get('/permohonanperolehanveselskl/permohonan/senarai', [PermohonanPerolehanVeselSklController::class, 'senarai']);
+Route::get('/permohonanperolehanveselskl/permohonan/create', [PermohonanPerolehanVeselSklController::class, 'create']);
+Route::get('/skl/show/{id}', [PermohonanPerolehanVeselSklController::class, 'showApplication'])->name('skl.show');
+
+// TERPAKAI - Matching Bina Baru pattern for senarai
+Route::get('/permohonanperolehanveselskl/terpakai/senarai', [PermohonanTerpakaiController::class, 'index'])->name('permohonanperolehanveselskl.terpakai.senarai');
+Route::get('/permohonanperolehanveselskl/terpakai/show/{id}', [PermohonanTerpakaiController::class, 'show'])->name('terpakai.senarai.show');
+Route::get('/permohonanperolehanveselskl/terpakai/cetak-status-permohonan/{id}', [PermohonanTerpakaiController::class, 'cetakStatusPermohonan'])->name('terpakai.cetak-status-permohonan');
+
+// SKL Application Routes
+Route::group(['prefix' => 'skl', 'as' => 'skl.'], function () {
+    Route::post('/store', [PermohonanPerolehanVeselSklController::class, 'store'])->name('store');
+    Route::post('/submit/{id}', [PermohonanPerolehanVeselSklController::class, 'submit'])->name('submit');
+    Route::get('/permohonan', [PermohonanPerolehanVeselSklController::class, 'permohonan'])->name('permohonan');
+    Route::get('/status/{id}', [PermohonanPerolehanVeselSklController::class, 'viewStatus'])->name('status');
+    Route::get('/appeal-form/{id}', [PermohonanPerolehanVeselSklController::class, 'appealForm'])->name('appeal-form');
+    Route::post('/submit-appeal/{id}', [PermohonanPerolehanVeselSklController::class, 'submitAppeal'])->name('submit-appeal');
+});
+
+// SKL API Routes for quota checking
+Route::group(['prefix' => 'api'], function () {
+    Route::get('/check-license-quota/{no_lesen}', [PermohonanPerolehanVeselSklController::class, 'checkLicenseQuota']);
+    Route::get('/license-quota-details/{no_lesen}', [PermohonanPerolehanVeselSklController::class, 'getLicenseQuotaDetails']);
+    Route::post('/skl/create', [PermohonanPerolehanVeselSklController::class, 'createSkl']);
+    Route::post('/vessel/add-to-skl', [PermohonanPerolehanVeselSklController::class, 'addVesselToSkl']);
+
+    // Vessel management API routes
+    Route::get('/skl/{sklId}/vessels', [PermohonanPerolehanVeselSklController::class, 'getSklVessels']);
+    Route::post('/skl/vessel/add', [PermohonanPerolehanVeselSklController::class, 'addVessel']);
+    Route::delete('/skl/vessel/{vesselId}/remove', [PermohonanPerolehanVeselSklController::class, 'removeVessel']);
+});
+
+// PP-KPV-04-A (FA Review) Routes - BINA BARU
+Route::group(['prefix' => 'pp-kpv-04-a', 'as' => 'pp-kpv-04-a.'], function () {
+    Route::get('/senarai-tindakan', [PpKpv04AController::class, 'senaraiTindakan'])->name('senarai-tindakan');
+    Route::get('/semakan/{id}', [PpKpv04AController::class, 'semakanPermohonan'])->name('semakan');
+    Route::post('/update-status/{id}', [PpKpv04AController::class, 'updateStatus'])->name('update-status');
+    Route::get('/cetak-permohonan/{id}', [PpKpv04AController::class, 'cetakPermohonan'])->name('cetak-permohonan');
+    Route::get('/cetak-status-permohonan/{id}', [PpKpv04AController::class, 'cetakStatusPermohonan'])->name('cetak-status-permohonan');
+});
+
+// PP-KPV-04-B (FA Review) Routes - TERPAKAI
+Route::group(['prefix' => 'pp-kpv-04-b', 'as' => 'pp-kpv-04-b.'], function () {
+    Route::get('/senarai-tindakan', [PpKpv04BController::class, 'senaraiTindakan'])->name('senarai-tindakan');
+    Route::get('/semakan/{id}', [PpKpv04BController::class, 'semakanPermohonan'])->name('semakan');
+    Route::post('/update-status/{id}', [PpKpv04BController::class, 'updateStatus'])->name('update-status');
+    Route::get('/cetak-permohonan/{id}', [PpKpv04BController::class, 'cetakPermohonan'])->name('cetak-permohonan');
+    Route::get('/cetak-status-permohonan/{id}', [PpKpv04BController::class, 'cetakStatusPermohonan'])->name('cetak-status-permohonan');
+});
+
+// KDP Sokongan Routes - BINA BARU
+Route::group(['prefix' => 'kdp-sokongan', 'as' => 'kdp-sokongan.'], function () {
+    Route::get('/senarai-tindakan', [KdpSokonganController::class, 'senaraiTindakan'])->name('senarai-tindakan');
+    Route::get('/semakan/{id}', [KdpSokonganController::class, 'semakanPermohonan'])->name('semakan');
+    Route::post('/update-status/{id}', [KdpSokonganController::class, 'updateStatus'])->name('update-status');
+    Route::get('/cetak-status-permohonan/{id}', [KdpSokonganController::class, 'cetakStatusPermohonan'])->name('cetak-status-permohonan');
+});
+
+// KDP Sokongan Routes - TERPAKAI
+Route::group(['prefix' => 'kdp-sokongan-terpakai', 'as' => 'kdp-sokongan-terpakai.'], function () {
+    Route::get('/senarai-tindakan', [KdpSokonganTerpakaiController::class, 'senaraiTindakan'])->name('senarai-tindakan');
+    Route::get('/semakan/{id}', [KdpSokonganTerpakaiController::class, 'semakanPermohonan'])->name('semakan');
+    Route::post('/update-status/{id}', [KdpSokonganTerpakaiController::class, 'updateStatus'])->name('update-status');
+    Route::get('/cetak-status-permohonan/{id}', [KdpSokonganTerpakaiController::class, 'cetakStatusPermohonan'])->name('cetak-status-permohonan');
+});
+
+// PPW Semakan Routes - BINA BARU
+Route::group(['prefix' => 'ppw-semakan', 'as' => 'ppw-semakan.'], function () {
+    Route::get('/senarai-tindakan', [PpwSemakanController::class, 'senaraiTindakan'])->name('senarai-tindakan');
+    Route::get('/semakan/{id}', [PpwSemakanController::class, 'semakanPermohonan'])->name('semakan');
+    Route::post('/update-status/{id}', [PpwSemakanController::class, 'updateStatus'])->name('update-status');
+    Route::get('/cetak-status-permohonan/{id}', [PpwSemakanController::class, 'cetakStatusPermohonan'])->name('cetak-status-permohonan');
+});
+
+// PPW Semakan Routes - TERPAKAI
+Route::group(['prefix' => 'ppw-semakan-terpakai', 'as' => 'ppw-semakan-terpakai.'], function () {
+    Route::get('/senarai-tindakan', [PpwSemakanTerpakaiController::class, 'senaraiTindakan'])->name('senarai-tindakan');
+    Route::get('/semakan/{id}', [PpwSemakanTerpakaiController::class, 'semakanPermohonan'])->name('semakan');
+    Route::post('/update-status/{id}', [PpwSemakanTerpakaiController::class, 'updateStatus'])->name('update-status');
+    Route::get('/cetak-status-permohonan/{id}', [PpwSemakanTerpakaiController::class, 'cetakStatusPermohonan'])->name('cetak-status-permohonan');
+});
+
+// KCSPT Semakan Routes - BINA BARU
+Route::group(['prefix' => 'kcspt-semakan', 'as' => 'kcspt-semakan.'], function () {
+    Route::get('/senarai-tindakan', [KcsptSemakanController::class, 'senaraiTindakan'])->name('senarai-tindakan');
+    Route::get('/semakan/{id}', [KcsptSemakanController::class, 'semakanPermohonan'])->name('semakan');
+    Route::post('/update-status/{id}', [KcsptSemakanController::class, 'updateStatus'])->name('update-status');
+    Route::get('/cetak-status-permohonan/{id}', [KcsptSemakanController::class, 'cetakStatusPermohonan'])->name('cetak-status-permohonan');
+});
+
+// KCSPT Semakan Routes - TERPAKAI
+Route::group(['prefix' => 'kcspt-semakan-terpakai', 'as' => 'kcspt-semakan-terpakai.'], function () {
+    Route::get('/senarai-tindakan', [KcsptSemakanTerpakaiController::class, 'senaraiTindakan'])->name('senarai-tindakan');
+    Route::get('/semakan/{id}', [KcsptSemakanTerpakaiController::class, 'semakanPermohonan'])->name('semakan');
+    Route::post('/update-status/{id}', [KcsptSemakanTerpakaiController::class, 'updateStatus'])->name('update-status');
+    Route::get('/cetak-status-permohonan/{id}', [KcsptSemakanTerpakaiController::class, 'cetakStatusPermohonan'])->name('cetak-status-permohonan');
+});
+
+// PPN/JPLS Semakan Routes - BINA BARU
+Route::group(['prefix' => 'ppn-jpls-semakan', 'as' => 'ppn-jpls-semakan.'], function () {
+    Route::get('/senarai-tindakan', [PpnJplsSemakanController::class, 'senaraiTindakan'])->name('senarai-tindakan');
+    Route::get('/semakan/{id}', [PpnJplsSemakanController::class, 'semakanPermohonan'])->name('semakan');
+    Route::post('/update-status/{id}', [PpnJplsSemakanController::class, 'updateStatus'])->name('update-status');
+    Route::get('/cetak-status-permohonan/{id}', [PpnJplsSemakanController::class, 'cetakStatusPermohonan'])->name('cetak-status-permohonan');
+});
+
+// PPN/JPLS Semakan Routes - TERPAKAI
+Route::group(['prefix' => 'ppn-jpls-semakan-terpakai', 'as' => 'ppn-jpls-semakan-terpakai.'], function () {
+    Route::get('/senarai-tindakan', [PpnJplsSemakanTerpakaiController::class, 'senaraiTindakan'])->name('senarai-tindakan');
+    Route::get('/semakan/{id}', [PpnJplsSemakanTerpakaiController::class, 'semakanPermohonan'])->name('semakan');
+    Route::post('/update-status/{id}', [PpnJplsSemakanTerpakaiController::class, 'updateStatus'])->name('update-status');
+    Route::get('/cetak-status-permohonan/{id}', [PpnJplsSemakanTerpakaiController::class, 'cetakStatusPermohonan'])->name('cetak-status-permohonan');
+});
+
+// PPL Semakan Routes - BINA BARU
+Route::group(['prefix' => 'ppl-semakan', 'as' => 'ppl-semakan.'], function () {
+    Route::get('/senarai-tindakan', [PplSemakanController::class, 'senaraiTindakan'])->name('senarai-tindakan');
+    Route::get('/semakan/{id}', [PplSemakanController::class, 'semakanPermohonan'])->name('semakan');
+    Route::post('/update-status/{id}', [PplSemakanController::class, 'updateStatus'])->name('update-status');
+    Route::get('/cetak-status-permohonan/{id}', [PplSemakanController::class, 'cetakStatusPermohonan'])->name('cetak-status-permohonan');
+});
+
+// PPL Semakan Routes - TERPAKAI
+Route::group(['prefix' => 'ppl-semakan-terpakai', 'as' => 'ppl-semakan-terpakai.'], function () {
+    Route::get('/senarai-tindakan', [PplSemakanTerpakaiController::class, 'senaraiTindakan'])->name('senarai-tindakan');
+    Route::get('/semakan/{id}', [PplSemakanTerpakaiController::class, 'semakanPermohonan'])->name('semakan');
+    Route::post('/update-status/{id}', [PplSemakanTerpakaiController::class, 'updateStatus'])->name('update-status');
+    Route::get('/cetak-status-permohonan/{id}', [PplSemakanTerpakaiController::class, 'cetakStatusPermohonan'])->name('cetak-status-permohonan');
+});
+
+// KCL Semakan Routes - BINA BARU
+Route::group(['prefix' => 'kcl-semakan', 'as' => 'kcl-semakan.'], function () {
+    Route::get('/senarai-tindakan', [KclSemakanController::class, 'senaraiTindakan'])->name('senarai-tindakan');
+    Route::get('/semakan/{id}', [KclSemakanController::class, 'semakanPermohonan'])->name('semakan');
+    Route::post('/update-status/{id}', [KclSemakanController::class, 'updateStatus'])->name('update-status');
+    Route::get('/cetak-status-permohonan/{id}', [KclSemakanController::class, 'cetakStatusPermohonan'])->name('cetak-status-permohonan');
+});
+
+// KCL Semakan Routes - TERPAKAI
+Route::group(['prefix' => 'kcl-semakan-terpakai', 'as' => 'kcl-semakan-terpakai.'], function () {
+    Route::get('/senarai-tindakan', [KclSemakanTerpakaiController::class, 'senaraiTindakan'])->name('senarai-tindakan');
+    Route::get('/semakan/{id}', [KclSemakanTerpakaiController::class, 'semakanPermohonan'])->name('semakan');
+    Route::post('/update-status/{id}', [KclSemakanTerpakaiController::class, 'updateStatus'])->name('update-status');
+    Route::get('/cetak-status-permohonan/{id}', [KclSemakanTerpakaiController::class, 'cetakStatusPermohonan'])->name('cetak-status-permohonan');
+});
+
+// PK-SPT Routes - BINA BARU
+Route::group(['prefix' => 'pk-spt', 'as' => 'pk-spt.'], function () {
+    Route::get('/senarai-tindakan', [PkSptController::class, 'senaraiTindakan'])->name('senarai-tindakan');
+    Route::get('/semakan/{id}', [PkSptController::class, 'semakanPermohonan'])->name('semakan');
+    Route::post('/update-status/{id}', [PkSptController::class, 'updateStatus'])->name('update-status');
+    Route::post('/jana-surat/{id}', [PkSptController::class, 'janaSurat'])->name('jana-surat');
+    Route::get('/cetak-surat/{id}', [PkSptController::class, 'cetakSurat'])->name('cetak-surat');
+    Route::get('/cetak-laporan-kpp/{id}', [PkSptController::class, 'cetakLaporanKpp'])->name('cetak-laporan-kpp');
+});
+
+// PK-SPT Routes - TERPAKAI
+Route::group(['prefix' => 'pk-spt-terpakai', 'as' => 'pk-spt-terpakai.'], function () {
+    Route::get('/senarai-tindakan', [PkSptTerpakaiController::class, 'senaraiTindakan'])->name('senarai-tindakan');
+    Route::get('/semakan/{id}', [PkSptTerpakaiController::class, 'semakanPermohonan'])->name('semakan');
+    Route::post('/update-status/{id}', [PkSptTerpakaiController::class, 'updateStatus'])->name('update-status');
+    Route::post('/jana-surat/{id}', [PkSptTerpakaiController::class, 'janaSurat'])->name('jana-surat');
+    Route::get('/cetak-surat/{id}', [PkSptTerpakaiController::class, 'cetakSurat'])->name('cetak-surat');
+    Route::get('/cetak-laporan-kpp/{id}', [PkSptTerpakaiController::class, 'cetakLaporanKpp'])->name('cetak-laporan-kpp');
+});
+
+// ======================================================================
+// TERPAKAI ADDITIONAL ROUTES
+// ======================================================================
+
+// Terpakai Permohonan Routes
+Route::group(['prefix' => 'skl/terpakai', 'as' => 'skl.terpakai.'], function () {
+    Route::get('/permohonan', [PermohonanTerpakaiController::class, 'permohonan'])->name('permohonan');
+    Route::post('/store', [PermohonanTerpakaiController::class, 'store'])->name('store');
+    Route::post('/submit/{id}', [PermohonanTerpakaiController::class, 'submit'])->name('submit');
+    Route::get('/status/{id}', [PermohonanTerpakaiController::class, 'viewStatus'])->name('status');
+    Route::get('/appeal-form/{id}', [PermohonanTerpakaiController::class, 'appealForm'])->name('appeal-form');
+    Route::post('/submit-appeal/{id}', [PermohonanTerpakaiController::class, 'submitAppeal'])->name('submit-appeal');
+});
+
+// Terpakai Borang LPI Routes
+Route::group(['prefix' => 'skl/terpakai/borang-lpi', 'as' => 'skl.terpakai.borang-lpi.'], function () {
+    Route::get('/{application_id}', [BorangLpiController::class, 'index'])->name('index');
+    Route::get('/{application_id}/create', [BorangLpiController::class, 'create'])->name('create');
+    Route::post('/{application_id}/store', [BorangLpiController::class, 'store'])->name('store');
+    Route::get('/{application_id}/show/{lpi_id}', [BorangLpiController::class, 'show'])->name('show');
+    Route::get('/{application_id}/print/{lpi_id}', [BorangLpiController::class, 'print'])->name('print');
+});
+
+// KDP Borang LPI Routes (for inspection scheduling and letter generation)
+Route::group(['prefix' => 'kdp/borang-lpi', 'as' => 'kdp.borang-lpi.'], function () {
+    Route::post('/schedule-inspection', [KdpBorangLpiController::class, 'scheduleInspection'])->name('schedule-inspection');
+    Route::post('/generate-invitation/{application_id}', [KdpBorangLpiController::class, 'generateInvitation'])->name('generate-invitation');
+    Route::get('/print-invitation/{application_id}', [KdpBorangLpiController::class, 'printInvitation'])->name('print-invitation');
+    Route::post('/confirm-inspection/{application_id}', [KdpBorangLpiController::class, 'confirmInspection'])->name('confirm-inspection');
+});
+
