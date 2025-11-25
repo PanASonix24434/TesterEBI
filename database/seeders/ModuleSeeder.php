@@ -77,7 +77,7 @@ class ModuleSeeder extends Seeder
 //         Module::seedChild('Cetakan Kad', 'Card Generation', 'generate-card', '/ppv-mppi/generate-card', 27, 'Permohonan Vesel MPPI (Bina Baru Dalam Negara)');
 
 
-                // pp-ppv-04-A 
+                // pp-ppv-04-A
 // //  Parent
 // Module::seed('Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara','Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Bina Baru Dalam Negara','permohonan-vesel',                 '/permohonan-vesel','fas fa-ship',100,true);
                 // // Child 1
@@ -167,7 +167,7 @@ class ModuleSeeder extends Seeder
 // Module::seedChild('Laporan HOB 1', 'KCBIO HOB 1', 'LaporanHOB', '/PP-PPV-04-B/LaporanHOB', 12, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
                 // // 13
 // Module::seedChild('Semakan & Ulasan', 'KCSPT Review 2', 'SemakanUlasan', '/PP-PPV-04-B/SemakanUlasan', 13, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
-                // //pemohon isi tarikh hob 2 
+                // //pemohon isi tarikh hob 2
                 // // 14
 // Module::seedChild('Pengesahan Tarikh Pemeriksaan Vesel', 'PKEJ Confirm HOB Date', 'PindaHOB-2', '/PP-PPV-04-B/PindaHOB-2', 14, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
                 // // 15
@@ -204,7 +204,7 @@ class ModuleSeeder extends Seeder
 // Module::seedChild('Cetakan Lesen & Geran', 'KDP Print License & Grant', 'CetakLesenGeran', '/PP-PPV-04-B/CetakLesenGeran', 30, 'Permohonan Pendaftaran Vesel Dan Peralatan Penangkapan Ikan Zon C - Terpakai Tempatan');
 
 
-                // // pp-ppv-08-A 
+                // // pp-ppv-08-A
 // //  Parent
 // Module::seed('Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - Bina Baru Dalam Negara','Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - Bina Baru Dalam Negara','special-vessel-application-new',                 '/special-vessel-application-new','fas fa-ship',102,true);
 // // Child 1
@@ -294,7 +294,7 @@ class ModuleSeeder extends Seeder
                 // Module::seedChild('Laporan HOB 1', 'KCBIO HOB 1', 'LaporanHOB', '/special-vessel-application-used/LaporanHOB', 12, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
                 // // 13
                 // Module::seedChild('Semakan & Ulasan', 'KCSPT Review 2', 'SemakanUlasan', '/special-vessel-application-used/SemakanUlasan', 13, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
-                // //pemohon isi tarikh hob 2 
+                // //pemohon isi tarikh hob 2
                 // // 14
                 // Module::seedChild('Pengesahan Tarikh Pemeriksaan Vesel', 'PKEJ Confirm HOB Date', 'PindaHOB-2', '/special-vessel-application-used/PindaHOB-2', 14, 'Permohonan Pendaftaran Vesel Dan Peralatan Menangkap Ikan (Khas) - - Terpakai Tempatan');
                 // // 15
@@ -343,10 +343,10 @@ class ModuleSeeder extends Seeder
                 // require __DIR__ . '/ModuleSeederByModule/PP_GE_01.php';
 
     //Adly
-        Module::seed('Maklumat Sokongan', 'Support Information', 'support-information', '/support-information', 'fas fa-edit', 78, true);
-        Module::seedChild('Pengiraan Mata Kesalahan', 'Merits Calculation', 'fishermanMerits', '/fishermanMerits', 1, 'Maklumat Sokongan');
-        Module::seedChild('Sijil Pantas', 'Fast Certificate', 'fastCertificate', 'fastCertificate', 2, 'Maklumat Sokongan');
-        Module::seedChild('Surat Tunjuk Sebab', 'Show Cause Letter', 'causeLetter', 'causeLetter', 3, 'Maklumat Sokongan');
+        // Module::seed('Maklumat Sokongan', 'Support Information', 'support-information', '/support-information', 'fas fa-edit', 78, true);
+        // Module::seedChild('Pengiraan Mata Kesalahan', 'Merits Calculation', 'fishermanMerits', '/fishermanMerits', 1, 'Maklumat Sokongan');
+        // Module::seedChild('Sijil Pantas', 'Fast Certificate', 'fastCertificate', 'fastCertificate', 2, 'Maklumat Sokongan');
+        // Module::seedChild('Surat Tunjuk Sebab', 'Show Cause Letter', 'causeLetter', 'causeLetter', 3, 'Maklumat Sokongan');
 
 
         include __DIR__.'/ModuleSeederByModule/PP_GK_01.php';
