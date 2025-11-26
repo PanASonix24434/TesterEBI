@@ -11,9 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('vessel_license_applications', function (Blueprint $table) {
-            $table->string('ref_no')->nullable()->after('user_id');
-        });
+        if (!Schema::hasColumn('vessel_license_applications', 'ref_no')) {
+            Schema::table('vessel_license_applications', function (Blueprint $table) {
+                $table->string('ref_no')->nullable()->after('user_id');
+            });
+        }
     }
 
     /**

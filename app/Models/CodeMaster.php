@@ -128,6 +128,17 @@ class CodeMaster extends Model
         return $query->pluck('id')->toArray();
     }
 
+    public static function getCodeMasterByTypeParent($type,$parent)
+    {
+        
+        $record = CodeMaster::where('type', $type)
+                            ->where('parent_id',$parent)
+                            ->get()->keyBy('code');
+
+        return $record ?? '';;
+        
+    }
+
     public static function seed($type, $code, $name, $name_ms, $order = null, $parent = null, $parent_name = null)
     {
         $parent_id = null;

@@ -42,6 +42,12 @@ class Vessel extends Model
         'updated_by',
         'deleted_by',
     ];
+
+    protected $casts = [
+        'start_date' => 'datetime',
+        'end_date' => 'datetime',
+        'is_active' => 'boolean',
+    ];
     //calculation based on buku dasar page 180
     public function maximumKru()
     {

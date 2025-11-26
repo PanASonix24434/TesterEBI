@@ -56,12 +56,6 @@ use Illuminate\Support\Facades\Route;
 					Route::post('saveverify/{id}','saveverify')->name('saveverify');
 				});
 
-				Route::controller("KdpSupportController")->group( function(){
-					Route::get('support','support')->name('support');
-					Route::get('support/{id?}','supportform')->name('supportform');
-					Route::post('savesupport/{id}','savesupport')->name('savesupport');
-				});
-
 				Route::prefix('decision')->controller("KdpDecisionController")->group( function(){
 					Route::get('','decision')->name('decision');
 					Route::get('view/{id?}','decisionform')->name('decisionform');
@@ -194,11 +188,6 @@ use Illuminate\Support\Facades\Route;
 
 			// PPN
 			Route::name('ppn.')->prefix('ppn')->group(function(){
-				Route::prefix('support')->controller("PpnSupportController")->group( function(){
-					Route::get('','support')->name('support');
-					Route::get('view/{id?}','supportform')->name('supportform');
-					Route::post('save/{id}','savesupport')->name('savesupport');
-				});
 
 				Route::prefix('decision')->controller("PpnDecisionController")->group( function(){
 					Route::get('','decision')->name('decision');

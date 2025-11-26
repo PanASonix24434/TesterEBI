@@ -3483,6 +3483,11 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         route::get('license/{id}', 'formview')->name('formview');
     });
 
+    include_once __DIR__.'/PP_GK_01.php';
+
+    include_once __DIR__.'/PP_KPV_03.php';
+
+
     // ============================================================================================================
 
     // Get Entity By Level
@@ -4870,7 +4875,6 @@ Route::get('/approval-letter', function () {
     return view('app.boat.letter.approval-letter');
 })->name('approval.letter.show');
 
-require __DIR__.'/PP_GK_01.php';
 
 // ======================================================================
 // PERMOHONAN PEROLEHAN VESSEL SKL (BINA BARU & TERPAKAI)
