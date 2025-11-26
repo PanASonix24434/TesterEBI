@@ -12,6 +12,7 @@ use Faker\Factory as Faker;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Log;
+use App\Models\PP_PPV_04_A\ppv04aVesselLog;
 use App\Models\CodeMaster;
 
 
@@ -39,6 +40,12 @@ class SuratJemputanKickoff04AController extends Controller
     public function letter_kickoff($uuid)
     {
         $application = permohonan_04a::where('uuid', $uuid)->firstOrFail();
+
+            $logs = ppv04aVesselLog::with(['applicationStatus', 'creator'])
+        ->where('application_id', $application->id)
+        ->orderBy('created_at', 'desc')
+        ->get();
+
         $kickoff = mesyuarat_kickoff_04a::where('uuid', $uuid)->firstOrFail();
         $users = User::all();
 
@@ -47,7 +54,7 @@ class SuratJemputanKickoff04AController extends Controller
                 ->with('error', 'Sila lengkapkan Perakuan FA(N) terlebih dahulu.');
         }
 
-        return view('app.application.PP_PPV_04_A.suratjemputan_kickoff', compact('application', 'kickoff', 'users'));
+        return view('app.application.PP_PPV_04_A.suratjemputan_kickoff', compact('application', 'kickoff', 'users','logs'));
     }
 
     public function store(Request $request)

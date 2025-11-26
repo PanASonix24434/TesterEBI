@@ -48,9 +48,15 @@ class AktivitiSLP04AController extends Controller
     {
         $application = ppv04aVesselApplication::with('slp')->findOrFail($uuid);
 
+            $logs = ppv04aVesselLog::with(['applicationStatus', 'creator'])
+        ->where('application_id', $application->id)
+        ->orderBy('created_at', 'desc')
+        ->get();
+
+
         $slp = $application->slp;
 
-        return view('app.application.PP_PPV_04_A.aktivitiSLP', compact('application', 'slp'));
+        return view('app.application.PP_PPV_04_A.aktivitiSLP', compact('application','logs', 'slp'));
     }
 
     // public function store(Request $request)

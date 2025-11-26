@@ -221,15 +221,15 @@ class PermohonanController extends Controller
         $shouldShowSupportRemarks = filled($supportRemarks);
 
         // 🔹 NEW: vessels for dropdown
-        if ($negativeApplication && $negativeApplication->vessel) {
-            // only show the vessel from the negative application
-            $vessels = collect([$negativeApplication->vessel]);
-        } else {
-            // or show all active vessels for this user / all users
-            $vessels = Vessel::where('is_active', true)
-                ->where('user_id', $user->id) // remove this if you want all vessels
-                ->get();
-        }
+    if ($negativeApplication && $negativeApplication->vessel) {
+        // only show the vessel from the negative application
+        $vessels = collect([$negativeApplication->vessel]);
+    } else {
+        // or show all active vessels for this user / all users
+        $vessels = Vessel::where('is_active', true)
+            ->where('user_id', $user->id) // remove this if you want all vessels
+            ->get();
+    }
 
         return view('app.application.PP_PPV_04_B.B.Pemohon.create', compact(
             'user',

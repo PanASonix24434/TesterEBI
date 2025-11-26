@@ -63,25 +63,31 @@ class PengesahanDokumen04AController extends Controller
 
         // Prefer the latest active log from Semakan step (sequence 101),
         // then fall back to any latest log for this application.
-        $log = ppv04aVesselLog::where('application_id', $id)
-            ->where('is_active', 1)
-            ->where(function ($q) {
-                $q->where('sequence_no', '101')->orWhereNull('sequence_no');
-            })
-            ->orderBy('created_at', 'desc')
-            ->first();
+        // $log = ppv04aVesselLog::where('application_id', $id)
+        //     ->where('is_active', 1)
+        //     ->where(function ($q) {
+        //         $q->where('sequence_no', '101')->orWhereNull('sequence_no');
+        //     })
+        //     ->orderBy('created_at', 'desc')
+        //     ->first();
 
-        if (!$log) {
-            $log = ppv04aVesselLog::where('application_id', $id)
-                ->orderBy('created_at', 'desc')
-                ->first();
-        }
+        // if (!$log) {
+        //     $log = ppv04aVesselLog::where('application_id', $id)
+        //         ->orderBy('created_at', 'desc')
+        //         ->first();
+        // }
+
+            $logs = ppv04aVesselLog::with(['applicationStatus', 'creator'])
+        ->where('application_id', $application->id)
+        ->orderBy('created_at', 'desc')
+        ->get();
+
 
         // Get existing extra files for this application
         $extraFiles = ppv04aVesselExtraFile::where('application_id', $id)->get();
 
 
-        return view('app.application.PP_PPV_04_A.pengesahandokumen', compact('application', 'log', 'extraFiles'));
+        return view('app.application.PP_PPV_04_A.pengesahandokumen', compact('application', 'logs', 'extraFiles'));
     }
 
     // Alias for route expecting 'verify' action

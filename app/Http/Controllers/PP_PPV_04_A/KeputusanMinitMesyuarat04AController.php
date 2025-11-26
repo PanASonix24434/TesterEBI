@@ -32,18 +32,18 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 
-class KeputusanMinitMesyuarat04AController extends Controller 
+class KeputusanMinitMesyuarat04AController extends Controller
 {
 
 
     public function index()
     {
-        // 1. Get the ID for the 'ppv04a-TT' application type from CodeMaster
+        // 1. Get the ID for the 'ppv04a-BDN' application type from CodeMaster
         $ppv04aTtCodeId = CodeMaster::where('code', 'ppv04a-BDN')->value('id');
 
-        // Handle case where 'ppv04a-TT' code might not exist (important for robustness)
+        // Handle case where 'ppv04a-BDN' code might not exist (important for robustness)
         if (is_null($ppv04aTtCodeId)) {
-            Log::error("Code 'ppv04a-TT' not found in CodeMaster table. Cannot filter applications.");
+            Log::error("Code 'ppv04a-BDN' not found in CodeMaster table. Cannot filter applications.");
             // Return an empty paginated collection to prevent errors on the view
             // return ppv04aVesselApplication::whereRaw('0 = 1')->paginate(10); // Return empty paginator
             $applications = ppv04aVesselApplication::whereRaw('0 = 1')->paginate(10);
@@ -54,7 +54,7 @@ class KeputusanMinitMesyuarat04AController extends Controller
         // before calling paginate()
         $applications = ppv04aVesselApplication::with(['user', 'vessel', 'applicationStatus']) // Include 'vessel' and 'applicationStatus' if used in the view
             ->where('application_type_id', $ppv04aTtCodeId)
-            ->whereIn('sequence_no', ['105', '134' ,'135'])
+            ->whereIn('sequence_no', ['105', '134', '135'])
             ->orderBy('created_at', 'desc')
             ->paginate(10); // THIS IS THE ONLY PLACE YOU CALL A TERMINAL METHOD (get() or paginate())
 
@@ -64,6 +64,12 @@ class KeputusanMinitMesyuarat04AController extends Controller
     public function result_kickoff($id)
     {
         $application = ppv04aVesselApplication::findOrFail($id);
+
+            $logs = ppv04aVesselLog::with(['applicationStatus', 'creator'])
+        ->where('application_id', $application->id)
+        ->orderBy('created_at', 'desc')
+        ->get();
+
 
         // Get the most recent minute meeting for this application
         $minuteMeeting = ppv04aVesselMinuteMeeting::where('application_id', $id)
@@ -101,7 +107,7 @@ class KeputusanMinitMesyuarat04AController extends Controller
 
         return view(
             'app.application.PP_PPV_04_A.keputusanmesyuarat_kickoff',
-            compact('application', 'attendanceRecords', 'semakanLog')
+            compact('application', 'attendanceRecords', 'logs','semakanLog')
         );
     }
 
@@ -220,7 +226,7 @@ class KeputusanMinitMesyuarat04AController extends Controller
             if (!empty($validate['attendees'])) {
                 foreach ($validate['attendees'] as $row) {
                     $userId = $row['user_id'] ?? null;
-                    $position = trim((string)($row['position'] ?? ''));
+                    $position = trim((string) ($row['position'] ?? ''));
                     $status = $row['status'] ?? null;
                     if ($userId) {
                         $data = [
@@ -239,13 +245,13 @@ class KeputusanMinitMesyuarat04AController extends Controller
                     }
                 }
             }
-        
+
 
             // Save new attendance records if provided
             if (!empty($validate['new_attendees'])) {
                 foreach ($validate['new_attendees'] as $newAttendee) {
-                    $name = trim((string)($newAttendee['name'] ?? ''));
-                    $position = trim((string)($newAttendee['position'] ?? ''));
+                    $name = trim((string) ($newAttendee['name'] ?? ''));
+                    $position = trim((string) ($newAttendee['position'] ?? ''));
 
                     if ($name === '' && $position === '') {
                         continue;
@@ -269,8 +275,8 @@ class KeputusanMinitMesyuarat04AController extends Controller
             // Save perutusan (messages) - handle nullable case
             if (!empty($validate['perutusan'])) {
                 foreach ($validate['perutusan'] as $row) {
-                    $issue = trim((string)($row['issue'] ?? ''));
-                    $action = trim((string)($row['action'] ?? ''));
+                    $issue = trim((string) ($row['issue'] ?? ''));
+                    $action = trim((string) ($row['action'] ?? ''));
                     if ($issue !== '' || $action !== '') {
                         ppv04aVesselMinuteMessage::create([
                             'minute_meeting_id' => $meeting->id,
@@ -286,8 +292,8 @@ class KeputusanMinitMesyuarat04AController extends Controller
             // Save discussion - handle nullable case
             if (!empty($validate['discussion'])) {
                 foreach ($validate['discussion'] as $row) {
-                    $issue = trim((string)($row['issue'] ?? ''));
-                    $action = trim((string)($row['action'] ?? ''));
+                    $issue = trim((string) ($row['issue'] ?? ''));
+                    $action = trim((string) ($row['action'] ?? ''));
                     if ($issue !== '' || $action !== '') {
                         ppv04aVesselMinuteDiscussion::create([
                             'minute_meeting_id' => $meeting->id,
@@ -303,8 +309,8 @@ class KeputusanMinitMesyuarat04AController extends Controller
             // Save other matters - handle nullable case
             if (!empty($validate['other_matters'])) {
                 foreach ($validate['other_matters'] as $row) {
-                    $issue = trim((string)($row['issue'] ?? ''));
-                    $action = trim((string)($row['action'] ?? ''));
+                    $issue = trim((string) ($row['issue'] ?? ''));
+                    $action = trim((string) ($row['action'] ?? ''));
                     if ($issue !== '' || $action !== '') {
                         ppv04aVesselMinuteOtherMatters::create([
                             'minute_meeting_id' => $meeting->id,
@@ -320,7 +326,7 @@ class KeputusanMinitMesyuarat04AController extends Controller
             // Save postponement (can be nullable)
             if (!empty($validate['meeting_postponement'])) {
                 foreach ($validate['meeting_postponement'] as $row) {
-                    $issue = trim((string)($row['issue'] ?? ''));
+                    $issue = trim((string) ($row['issue'] ?? ''));
                     if ($issue !== '') {
                         ppv04aVesselMinutePostponement::create([
                             'minute_meeting_id' => $meeting->id,
@@ -336,7 +342,7 @@ class KeputusanMinitMesyuarat04AController extends Controller
             $status106 = CodeMaster::where('code', '106')->where('type', 'ppv04a-BDN')->value('id');
             $update = [
                 'sequence_no' => '106',
-                'status'     => 'Minit Mesyuarat',
+                'status' => 'Minit Mesyuarat',
                 'updated_at' => now(),
             ];
             if ($status106) {
@@ -346,27 +352,27 @@ class KeputusanMinitMesyuarat04AController extends Controller
             DB::commit();
 
             // Success
-    //     return redirect()
-    //         ->route('permohonan-vesel.keputusan-minit-mesyuarat.index')
-    //         ->with('success', 'Minit mesyuarat berjaya dihantar');
+            //     return redirect()
+            //         ->route('permohonan-vesel.keputusan-minit-mesyuarat.index')
+            //         ->with('success', 'Minit mesyuarat berjaya dihantar');
 
-    // } catch (ValidationException $e) {
-    //     // Let the user see validation errors inline
-    //     return back()->withErrors($e->errors())->withInput();
-    // } catch (\Throwable $e) {
-    //     Log::error('Error in minitMesyuaratController submit: ' . $e->getMessage(), [
-    //         'application_id' => $id,
-    //         'user_id'        => Auth::id(),
-    //         'request_data'   => $request->all(),
-    //         'trace'          => $e->getTraceAsString(),
-    //     ]);
+            // } catch (ValidationException $e) {
+            //     // Let the user see validation errors inline
+            //     return back()->withErrors($e->errors())->withInput();
+            // } catch (\Throwable $e) {
+            //     Log::error('Error in minitMesyuaratController submit: ' . $e->getMessage(), [
+            //         'application_id' => $id,
+            //         'user_id'        => Auth::id(),
+            //         'request_data'   => $request->all(),
+            //         'trace'          => $e->getTraceAsString(),
+            //     ]);
 
-    //     // Send the exception message (safe to expose in debug; generic otherwise)
-    //     $msg = 'Ralat berlaku semasa menghantar minit mesyuarat. Sila cuba lagi atau hubungi pentadbir sistem.';
-    //     if (config('app.debug')) {
-    //         $msg .= ' [' . $e->getMessage() . ']';
-    //     }
-                return redirect()
+            //     // Send the exception message (safe to expose in debug; generic otherwise)
+            //     $msg = 'Ralat berlaku semasa menghantar minit mesyuarat. Sila cuba lagi atau hubungi pentadbir sistem.';
+            //     if (config('app.debug')) {
+            //         $msg .= ' [' . $e->getMessage() . ']';
+            //     }
+            return redirect()
                 ->route('permohonan-vesel.keputusan-minit-mesyuarat.index')
                 ->with('success', 'Minit mesyuarat berjaya dihantar');
 
@@ -384,8 +390,8 @@ class KeputusanMinitMesyuarat04AController extends Controller
                 $msg .= ' [' . $e->getMessage() . ']';
             }
 
-        // return back()->withInput()->with('error', $msg);
-                    return back()->withInput()->with('error', $msg);
+            // return back()->withInput()->with('error', $msg);
+            return back()->withInput()->with('error', $msg);
         }
     }
 
@@ -479,21 +485,21 @@ class KeputusanMinitMesyuarat04AController extends Controller
                 $attendanceRecords = ppv04aVesselMeetingAttendance::with('user')
                     ->where('minute_meeting_id', $existingMinuteMeeting->id)
                     ->get();
-                
+
                 // Process existing attendees with status from form
                 foreach ($attendanceRecords as $index => $attendance) {
                     $status = 'hadir'; // default status
-                    
+
                     // Get status from form if available
                     if (isset($validate['attendees'][$index]['status'])) {
                         $status = $validate['attendees'][$index]['status'];
                     }
-                    
+
                     $attendeeData = [
                         'name' => $attendance->user->name ?? $attendance->name ?? 'N/A',
                         'position' => $attendance->position ?? 'N/A'
                     ];
-                    
+
                     if ($status === 'hadir') {
                         $attendees[] = $attendeeData;
                     } else {
@@ -510,7 +516,7 @@ class KeputusanMinitMesyuarat04AController extends Controller
                             'name' => $newAttendee['name'],
                             'position' => $newAttendee['position']
                         ];
-                        
+
                         if ($newAttendee['status'] === 'hadir') {
                             $attendees[] = $attendeeData;
                         } else {
@@ -620,22 +626,22 @@ class KeputusanMinitMesyuarat04AController extends Controller
         // Build meetingData from query params so the view has all expected keys
         $meetingData = (object) [
             'procurement_code' => $request->query('procurement_code', ''),
-            'title'            => $request->query('meeting_title', ''),
-            'ref_number'       => $request->query('reference_number', ''),
-            'date'             => $request->query('meeting_date') ? Carbon::parse($request->query('meeting_date')) : null,
-            'time'             => $request->query('meeting_time', ''),
-            'venue'            => $request->query('meeting_location', ''),
-            'chairman'         => $request->query('chairperson_name', ''),
-            'secretary'        => $request->query('secretary_name', ''),
-            'attendees'        => [],
-            'absentees'        => [],
-            'messages'         => [],
+            'title' => $request->query('meeting_title', ''),
+            'ref_number' => $request->query('reference_number', ''),
+            'date' => $request->query('meeting_date') ? Carbon::parse($request->query('meeting_date')) : null,
+            'time' => $request->query('meeting_time', ''),
+            'venue' => $request->query('meeting_location', ''),
+            'chairman' => $request->query('chairperson_name', ''),
+            'secretary' => $request->query('secretary_name', ''),
+            'attendees' => [],
+            'absentees' => [],
+            'messages' => [],
             'discussion_items' => [],
-            'other_matters'    => [],
+            'other_matters' => [],
             'chairman_remarks' => [],
-            'prepared_by'      => ['name' => Auth::user()->name ?? '', 'position' => 'Pencatit Minit'],
-            'approved_by'      => ['name' => $request->query('chairperson_name', ''), 'position' => 'Pengerusi'],
-            'adjourned_at'     => '',
+            'prepared_by' => ['name' => Auth::user()->name ?? '', 'position' => 'Pencatit Minit'],
+            'approved_by' => ['name' => $request->query('chairperson_name', ''), 'position' => 'Pengerusi'],
+            'adjourned_at' => '',
         ];
 
         return view('app.application.PP_PPV_04_A.m2s4_keputusan.MinuteMeeting', compact('meetingData'));
@@ -657,7 +663,7 @@ class KeputusanMinitMesyuarat04AController extends Controller
 //         }
 //         return view('app.application.PP_PPV_04_A.m2s4_keputusan.index', compact('applications'));
 //     }
-    
+
 //     public function result_kickoff($uuid) {
 //         // Tolerant loading during migration
 //         $application = null; $kickoff = null;
@@ -789,8 +795,8 @@ class KeputusanMinitMesyuarat04AController extends Controller
 
 
 
-       
-    
+
+
 // }
 
 // // --- Helpers ---------------------------------------------------------

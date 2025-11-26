@@ -36,12 +36,12 @@ class SemakanUlasan04AController extends Controller
     
     public function index()
     {
-        // 1. Get the ID for the 'ppv04a-TT' application type from CodeMaster
+        // 1. Get the ID for the 'ppv04a-BDN' application type from CodeMaster
         $ppv04aTtCodeId = CodeMaster::where('code', 'ppv04a-BDN')->value('id');
 
-        // Handle case where 'ppv04a-TT' code might not exist (important for robustness)
+        // Handle case where 'ppv04a-BDN' code might not exist (important for robustness)
         if (is_null($ppv04aTtCodeId)) {
-            Log::error("Code 'ppv04a-TT' not found in CodeMaster table. Cannot filter applications.");
+            Log::error("Code 'ppv04a-BDN' not found in CodeMaster table. Cannot filter applications.");
             // Return an empty paginated collection to prevent errors on the view
             return ppv04aVesselApplication::whereRaw('0 = 1')->paginate(10); // Return empty paginator
         }
@@ -83,14 +83,19 @@ class SemakanUlasan04AController extends Controller
     {
         $application = ppv04aVesselApplication::with(['user', 'vessel', 'applicationStatus'])->findOrFail($id);
 
-        $log = ppv04aVesselLog::where('application_id', $id)->where('application_status_id', $application->application_status_id)->orderBy('created_at', 'desc')->first();
+        // $log = ppv04aVesselLog::where('application_id', $id)->where('application_status_id', $application->application_status_id)->orderBy('created_at', 'desc')->first();
+            $logs = ppv04aVesselLog::with(['applicationStatus', 'creator'])
+        ->where('application_id', $application->id)
+        ->orderBy('created_at', 'desc')
+        ->get();
+
 
         $vessels = Vessel::where('id', $application->vessel_id)->first();
 
         // Get existing extra files for this application
         $extraFiles = ppv04aVesselExtraFile::where('application_id', $id)->get();
 
-        return view('app.application.PP_PPV_04_A.semakanulasan', compact('application', 'vessels', 'log', 'extraFiles'));
+        return view('app.application.PP_PPV_04_A.semakanulasan', compact('application', 'vessels', 'logs', 'extraFiles'));
     }
 
     // Alias to support route name 'semakan.check'

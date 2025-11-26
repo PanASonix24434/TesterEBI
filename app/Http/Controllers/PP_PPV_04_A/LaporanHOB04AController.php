@@ -56,7 +56,13 @@ $applications = ppv04aVesselApplication::whereRaw('0 = 1')->paginate(10);
     {
         // Pastikan permohonan wujud berdasarkan UUID yang diberi
         // $application = ppv04aVesselApplication::where('uuid', $uuid)->firstOrFail();
-        $application = ppv04aVesselApplication::findOrFail($uuid);        
+        $application = ppv04aVesselApplication::findOrFail($uuid);    
+        
+            $logs = ppv04aVesselLog::with(['applicationStatus', 'creator'])
+        ->where('application_id', $application->id)
+        ->orderBy('created_at', 'desc')
+        ->get();
+
         
 
         // Wujudkan rekod mesyuarat_100_04a jika tiada dengan nilai lalai selamat
@@ -90,7 +96,7 @@ $applications = ppv04aVesselApplication::whereRaw('0 = 1')->paginate(10);
             session()->flash('warning', 'Peringatan: Persetujuan pegawai belum dilengkapkan.');
         }
 
-        return view('app.application.PP_PPV_04_A.laporanHOB', compact('application', 'hobReport'));
+        return view('app.application.PP_PPV_04_A.laporanHOB', compact('application','logs', 'hobReport'));
     }
 
     public function submit1(Request $request)

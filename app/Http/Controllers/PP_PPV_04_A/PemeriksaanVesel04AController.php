@@ -33,12 +33,12 @@ class PemeriksaanVesel04AController extends Controller
 {
     public function index()
     {
-        // 1. Get the ID for the 'ppv04a-TT' application type from CodeMaster
+        // 1. Get the ID for the 'ppv04a-BDN' application type from CodeMaster
         $ppv04aTtCodeId = CodeMaster::where('code', 'ppv04a-BDN')->value('id');
 
-        // Handle case where 'ppv04a-TT' code might not exist (important for robustness)
+        // Handle case where 'ppv04a-BDN' code might not exist (important for robustness)
         if (is_null($ppv04aTtCodeId)) {
-            Log::error("Code 'ppv04a-TT' not found in CodeMaster table. Cannot filter applications.");
+            Log::error("Code 'ppv04a-BDN' not found in CodeMaster table. Cannot filter applications.");
             // Return an empty paginated collection to prevent errors on the view
             // return ppv04aVesselApplication::whereRaw('0 = 1')->paginate(10); // Return empty paginator
             $applications = ppv04aVesselApplication::whereRaw('0 = 1')->paginate(10);
@@ -60,6 +60,12 @@ class PemeriksaanVesel04AController extends Controller
     {
         $application = ppv04aVesselApplication::findOrFail($id);
 
+            $logs = ppv04aVesselLog::with(['applicationStatus', 'creator'])
+        ->where('application_id', $application->id)
+        ->orderBy('created_at', 'desc')
+        ->get();
+
+
         $kickoff = ppv04aVesselKickoff::firstOrNew([
             'application_id' => $id,
             'type_meeting' => 'Pemeriksaan Pendaftaran',
@@ -69,118 +75,120 @@ class PemeriksaanVesel04AController extends Controller
             $kickoff->application_type_id = $application->application_type_id;
         }
 
-    //     $today = date('Y-m-d');
+        //     $today = date('Y-m-d');
 
-    //     $users = User::orderBy('name')->get();
+        //     $users = User::orderBy('name')->get();
 
-    //     return view('app.application.PP_PPV_04_A.pemeriksaanvesel', compact('application', 'today', 'kickoff', 'users'));
-    // }
-    $today = date('Y-m-d');
+        //     return view('app.application.PP_PPV_04_A.pemeriksaanvesel', compact('application', 'today', 'kickoff', 'users'));
+        // }
+        $today = date('Y-m-d');
 
-    // Always pass a concrete object for `$users` so header.blade.php doesn't crash
-$users = User::select('id','name')->whereKey($application->user_id)->first();
+        // Always pass a concrete object for `$users` so header.blade.php doesn't crash
+        $users = User::select('id', 'name')->whereKey($application->user_id)->first();
 
-if (!$users) {
-    // fallback to authenticated user if available
-    $users = auth()->user();
-}
+        if (!$users) {
+            // fallback to authenticated user if available
+            $users = auth()->user();
+        }
 
-if (!$users) {
-    // final fallback: a stub user so $users->name exists
-    $users = new \stdClass();
-    $users->id = 0;
-    $users->name = 'Guest'; // or '—'
-}
+        if (!$users) {
+            // final fallback: a stub user so $users->name exists
+            $users = new \stdClass();
+            $users->id = 0;
+            $users->name = 'Guest'; // or '—'
+        }
 
-// Ensure Auth::user() is never null for the layout
-if (!Auth::check()) {
-    // Try to use the application owner as the "current" user for this page
-    $owner = User::select('id','name')->find($application->user_id);
+        // Ensure Auth::user() is never null for the layout
+        if (!Auth::check()) {
+            // Try to use the application owner as the "current" user for this page
+            $owner = User::select('id', 'name')->find($application->user_id);
 
-    if ($owner) {
-        // Log in for this request (no "remember me")
-        Auth::login($owner, false);
-    } else {
-        // Last-resort: set a temporary in-memory user so Auth::user()->name exists
-        $guest = new User();
-        $guest->id = 0;
-        $guest->name = 'Guest';
-        Auth::setUser($guest);
-    }
-}
+            if ($owner) {
+                // Log in for this request (no "remember me")
+                Auth::login($owner, false);
+            } else {
+                // Last-resort: set a temporary in-memory user so Auth::user()->name exists
+                $guest = new User();
+                $guest->id = 0;
+                $guest->name = 'Guest';
+                Auth::setUser($guest);
+            }
+        }
 
 
 
-    // ===== Entities level 2 -> $allUsers =====
-    $entities = Entity::select('id')
-        ->where('entity_level', 2)
-        ->get();
-
-    $userCollections = [];
-    foreach ($entities as $entity) {
-        $users2 = User::select('id', 'name')
-            ->where('entity_id', $entity->id)
+        // ===== Entities level 2 -> $allUsers =====
+        $entities = Entity::select('id')
+            ->where('entity_level', 2)
             ->get();
 
-        if ($users2->isNotEmpty()) {
-            $userCollections[] = $users2;
+        $userCollections = [];
+        foreach ($entities as $entity) {
+            $users2 = User::select('id', 'name')
+                ->where('entity_id', $entity->id)
+                ->get();
+
+            if ($users2->isNotEmpty()) {
+                $userCollections[] = $users2;
+            }
         }
-    }
-    $allUsers = collect($userCollections)->collapse()->values();
+        $allUsers = collect($userCollections)->collapse()->values();
 
-    // ===== KDP (entities level 4) -> $kdp =====
-    $entities = Entity::select('id')
-        ->where('entity_level', 4)
-        ->get();
-
-    $kdpUserCollections = [];
-    foreach ($entities as $entity) {
-        $users4 = User::select('id', 'name')
-            ->where('entity_id', $entity->id)
+        // ===== KDP (entities level 4) -> $kdp =====
+        $entities = Entity::select('id')
+            ->where('entity_level', 4)
             ->get();
 
-        if ($users4->isNotEmpty()) {
-            $kdpUserCollections[] = $users4;
+        $kdpUserCollections = [];
+        foreach ($entities as $entity) {
+            $users4 = User::select('id', 'name')
+                ->where('entity_id', $entity->id)
+                ->get();
+
+            if ($users4->isNotEmpty()) {
+                $kdpUserCollections[] = $users4;
+            }
         }
-    }
-    $kdp = collect($kdpUserCollections)->collapse()->values();
+        $kdp = collect($kdpUserCollections)->collapse()->values();
 
-    // ===== Resolve vessel & its level-4 entity =====
-    $entity_vessel = Vessel::findOrFail($application->vessel_id); // safer than ->first()
+        // ===== Resolve vessel & its level-4 entity =====
+        $entity_vessel = Vessel::findOrFail($application->vessel_id); // safer than ->first()
 
-    $entity_level = Entity::select('id', 'parent_id', 'entity_level')
-        ->find($entity_vessel->entity_id);
+        $entity_level = Entity::select('id', 'parent_id', 'entity_level')
+            ->find($entity_vessel->entity_id);
 
-    if (!$entity_level || (int)$entity_level->entity_level !== 4) {
-        $current = $entity_level;
-        $hops = 0;
-        while ($current && (int)$current->entity_level !== 4 && $hops < 8) {
-            $current = $current->parent_id
-                ? Entity::select('id', 'parent_id', 'entity_level')->find($current->parent_id)
-                : null;
-            $hops++;
+        if (!$entity_level || (int) $entity_level->entity_level !== 4) {
+            $current = $entity_level;
+            $hops = 0;
+            while ($current && (int) $current->entity_level !== 4 && $hops < 8) {
+                $current = $current->parent_id
+                    ? Entity::select('id', 'parent_id', 'entity_level')->find($current->parent_id)
+                    : null;
+                $hops++;
+            }
+            $entity_level = $current;
         }
-        $entity_level = $current;
+
+        $level4UsersForVessel = $entity_level
+            ? User::select('id', 'name')->where('entity_id', $entity_level->id)->get()
+            : collect();
+
+        // ===== KDP/FA, PK(KEJ), KC/P(KEJ) =====
+        $kdpfa = $level4UsersForVessel->isNotEmpty() ? $level4UsersForVessel : $kdp;
+        $pkkej = $kdpfa;
+        $kcpkej = $kdpfa;
+
+        // ===== PEMOHON =====
+        $vesel = Vessel::findOrFail($application->vessel_id);
+        $pemohon = User::select('id', 'name')
+            ->where('id', $vesel->user_id)
+            ->get();
+
+        return view(
+            'app.application.PP_PPV_04_A.pemeriksaanvesel',
+            compact('application', 'kickoff', 'today', 'users', 'allUsers', 'kdp', 'kdpfa', 'pkkej', 'kcpkej', 'pemohon','logs')
+        );
     }
-
-    $level4UsersForVessel = $entity_level
-        ? User::select('id', 'name')->where('entity_id', $entity_level->id)->get()
-        : collect();
-
-    // ===== KDP/FA, PK(KEJ), KC/P(KEJ) =====
-    $kdpfa = $level4UsersForVessel->isNotEmpty() ? $level4UsersForVessel : $kdp;
-    $pkkej  = $kdpfa;
-    $kcpkej = $kdpfa;
-
-    // ===== PEMOHON =====
-    $vesel = Vessel::findOrFail($application->vessel_id);
-    $pemohon = User::select('id', 'name')
-        ->where('id', $vesel->user_id)
-        ->get();
-
-    return view('app.application.PP_PPV_04_A.pemeriksaanvesel', compact('application', 'kickoff', 'today',  'users', 'allUsers', 'kdp', 'kdpfa', 'pkkej', 'kcpkej', 'pemohon')
-    );
-}
 
     public function save(Request $request, $id)
     {
@@ -280,19 +288,19 @@ if (!Auth::check()) {
         $inspectorOne = User::find($validated['nama_pemeriksa_satu']);
         $inspectorTwo = User::find($validated['nama_pemeriksa_dua']);
 
-        $meeting_title  = 'JEMPUTAN KE PEMERIKSAAN PENDAFTARAN';
-        $meeting_date   = $validated['persetujuan'] === 'tidak'
+        $meeting_title = 'JEMPUTAN KE PEMERIKSAAN PENDAFTARAN';
+        $meeting_date = $validated['persetujuan'] === 'tidak'
             ? $validated['newdate']
             : ($kickoff->suggested_date ? Carbon::parse($kickoff->suggested_date)->format('Y-m-d') : null);
-        $meeting_time   = $validated['persetujuan'] === 'tidak'
+        $meeting_time = $validated['persetujuan'] === 'tidak'
             ? $validated['new_meeting_time']
             : ($kickoff->meeting_time ? Carbon::parse($kickoff->meeting_time)->format('H:i') : null);
         $shipyard_suggestion = $validated['persetujuan'] === 'tidak'
             ? $validated['new_shipyard_suggestion']
             : ($kickoff->shipyard_suggestion ?? $kickoff->meeting_place);
-        $staff          = auth()->user()->name;
+        $staff = auth()->user()->name;
 
-            if (!$primary_recipient_email) {
+        if (!$primary_recipient_email) {
             return redirect()->back()->with('error', 'Tiada alamat emel pemohon.');
         }
 
@@ -358,13 +366,13 @@ if (!Auth::check()) {
 
 
 
-    /**
-     * List applications for setting inspection date.
-     * Migration-safe: provides sample data if DB not ready.
-     */
+/**
+ * List applications for setting inspection date.
+ * Migration-safe: provides sample data if DB not ready.
+ */
 //     public function index()
 //     {
-      
+
 //         try {
 //             $applications = permohonan_04a::latest()->get();
 //         } catch (\Throwable $e) {

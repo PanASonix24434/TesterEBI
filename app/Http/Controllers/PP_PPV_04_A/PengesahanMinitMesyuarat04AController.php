@@ -25,17 +25,18 @@ use Carbon\Carbon;
 
 
 
-class PengesahanMinitMesyuarat04AController extends Controller {
-    
-    
+class PengesahanMinitMesyuarat04AController extends Controller
+{
+
+
     public function index()
     {
-        // 1. Get the ID for the 'ppv04a-TT' application type from CodeMaster
+        // 1. Get the ID for the 'ppv04a-BDN' application type from CodeMaster
         $ppv04aTtCodeId = CodeMaster::where('code', 'ppv04a-BDN')->value('id');
 
-        // Handle case where 'ppv04a-TT' code might not exist (important for robustness)
+        // Handle case where 'ppv04a-BDN' code might not exist (important for robustness)
         if (is_null($ppv04aTtCodeId)) {
-            Log::error("Code 'ppv04a-TT' not found in CodeMaster table. Cannot filter applications.");
+            Log::error("Code 'ppv04a-BDN' not found in CodeMaster table. Cannot filter applications.");
             // Return an empty paginated collection to prevent errors on the view
             // return ppv04aVesselApplication::whereRaw('0 = 1')->paginate(10); // Return empty paginator
             $applications = ppv04aVesselApplication::whereRaw('0 = 1')->paginate(10);
@@ -62,6 +63,12 @@ class PengesahanMinitMesyuarat04AController extends Controller {
     {
         $application = ppv04aVesselApplication::findOrFail($id);
 
+            $logs = ppv04aVesselLog::with(['applicationStatus', 'creator'])
+        ->where('application_id', $application->id)
+        ->orderBy('created_at', 'desc')
+        ->get();
+
+
         $minuteMeeting = ppv04aVesselMinuteMeeting::where('application_id', $id)->first();
 
         $perutusan = ppv04aVesselMinutePostponement::where('minute_meeting_id', $minuteMeeting->id)->get();
@@ -74,7 +81,7 @@ class PengesahanMinitMesyuarat04AController extends Controller {
 
         $log = ppv04aVesselLog::where('application_id', $id)->where('application_status_id', $application->application_status_id)->where('is_active', 0)->orderBy('created_at', 'desc')->first();
 
-        return view('app.application.PP_PPV_04_A.pengesahanmesyuarat_kickoff', compact('application', 'minuteMeeting', 'perutusan', 'discussion', 'otherMatters', 'postponement', 'log'));
+        return view('app.application.PP_PPV_04_A.pengesahanmesyuarat_kickoff', compact('application', 'minuteMeeting', 'perutusan', 'discussion', 'otherMatters', 'postponement', 'logs'));
     }
 
     public function save(Request $request, $id)
@@ -117,85 +124,85 @@ class PengesahanMinitMesyuarat04AController extends Controller {
     }
 
     public function submit(Request $request, $id)
-        {
-            $validated = $request->validate([
-                'review_status' => 'required|in:1,0,-1',
-                'ulasan' => 'nullable|string|max:255',
-            ]);
+    {
+        $validated = $request->validate([
+            'review_status' => 'required|in:1,0,-1',
+            'ulasan' => 'nullable|string|max:255',
+        ]);
 
-            try {
-                DB::transaction(function () use ($id, $validated) {
-                    $application = ppv04aVesselApplication::findOrFail($id);
+        try {
+            DB::transaction(function () use ($id, $validated) {
+                $application = ppv04aVesselApplication::findOrFail($id);
 
-                    $isPositiveFeedback = ((int) $validated['review_status']) === 1;
-                    $sequenceNo = $isPositiveFeedback ? '108' : '135';
-                    $statusText = $isPositiveFeedback ? 'Minit Disahkan' : 'Minit Tidak Disahkan';
+                $isPositiveFeedback = ((int) $validated['review_status']) === 1;
+                $sequenceNo = $isPositiveFeedback ? '108' : '135';
+                $statusText = $isPositiveFeedback ? 'Minit Disahkan' : 'Minit Tidak Disahkan';
 
-                    $positiveStatusId = CodeMaster::where('code', '108')
-                        ->where('type', 'ppv04a-BDN')
-                        ->value('id');
+                $positiveStatusId = CodeMaster::where('code', '108')
+                    ->where('type', 'ppv04a-BDN')
+                    ->value('id');
 
-                    $negativeStatus = CodeMaster::where('type', 'ppv04a-BDN')
-                        ->where('code', '135')
-                        ->first();
+                $negativeStatus = CodeMaster::where('type', 'ppv04a-BDN')
+                    ->where('code', '135')
+                    ->first();
 
-                    if (!$negativeStatus && !$isPositiveFeedback) {
-                        CodeMaster::seed('ppv04a-BDN', '135', 'Minit Tidak Disahkan', 'Minit Tidak Disahkan', 135);
-                        $negativeStatus = CodeMaster::where('type', 'ppv04a-BDN')->where('code', '135')->first();
-                    }
+                if (!$negativeStatus && !$isPositiveFeedback) {
+                    CodeMaster::seed('ppv04a-BDN', '135', 'Minit Tidak Disahkan', 'Minit Tidak Disahkan', 135);
+                    $negativeStatus = CodeMaster::where('type', 'ppv04a-BDN')->where('code', '135')->first();
+                }
 
-                    $targetStatusId = $isPositiveFeedback
-                        ? $positiveStatusId
-                        : optional($negativeStatus)->id;
+                $targetStatusId = $isPositiveFeedback
+                    ? $positiveStatusId
+                    : optional($negativeStatus)->id;
 
-                    $logPayload = [
-                        'application_status_id' => $targetStatusId ?? $application->application_status_id,
-                        'confirmation_flag' => $validated['review_status'],
-                        'remarks' => $validated['ulasan'],
-                        'sequence_no' => $sequenceNo,
-                        'created_at' => now(),
-                    ];
+                $logPayload = [
+                    'application_status_id' => $targetStatusId ?? $application->application_status_id,
+                    'confirmation_flag' => $validated['review_status'],
+                    'remarks' => $validated['ulasan'],
+                    'sequence_no' => $sequenceNo,
+                    'created_at' => now(),
+                ];
 
-                    $existingDraft = ppv04aVesselLog::where([
+                $existingDraft = ppv04aVesselLog::where([
+                    'application_id' => $application->id,
+                    'created_by' => Auth::user()->id,
+                    'is_active' => 0,
+                ])->latest('created_at')->first();
+
+                if ($existingDraft) {
+                    $existingDraft->update($logPayload);
+                } else {
+                    ppv04aVesselLog::create(array_merge($logPayload, [
                         'application_id' => $application->id,
                         'created_by' => Auth::user()->id,
                         'is_active' => 0,
-                    ])->latest('created_at')->first();
+                    ]));
+                }
 
-                    if ($existingDraft) {
-                        $existingDraft->update($logPayload);
-                    } else {
-                        ppv04aVesselLog::create(array_merge($logPayload, [
-                            'application_id' => $application->id,
-                            'created_by' => Auth::user()->id,
-                            'is_active' => 0,
-                        ]));
-                    }
+                $application->update(array_filter([
+                    'application_status_id' => $targetStatusId,
+                    'sequence_no' => $sequenceNo,
+                    'status' => $statusText,
+                    'updated_at' => now(),
+                ], function ($value) {
+                    return !is_null($value);
+                }));
+            });
 
-                    $application->update(array_filter([
-                        'application_status_id' => $targetStatusId,
-                        'sequence_no' => $sequenceNo,
-                        'status' => $statusText,
-                        'updated_at' => now(),
-                    ], function ($value) {
-                        return !is_null($value);
-                    }));
-                });
+            return redirect()
+                ->route('permohonan-vesel.pengesahan-minit-mesyuarat.index')
+                ->with('success', 'Semakan berjaya disimpan!');
+        } catch (\Throwable $e) {
+            Log::error('Pengesahan minit mesyuarat submission failed', [
+                'error' => $e->getMessage(),
+                'application_id' => $id,
+                'request' => $request->all(),
+            ]);
 
-                return redirect()
-                    ->route('permohonan-vesel.pengesahan-minit-mesyuarat.index')
-                    ->with('success', 'Semakan berjaya disimpan!');
-            } catch (\Throwable $e) {
-                Log::error('Pengesahan minit mesyuarat submission failed', [
-                    'error' => $e->getMessage(),
-                    'application_id' => $id,
-                    'request' => $request->all(),
-                ]);
-
-                return back()->withInput()->with('error', 'Semakan tidak dapat disimpan. Sila cuba lagi.');
-            }
+            return back()->withInput()->with('error', 'Semakan tidak dapat disimpan. Sila cuba lagi.');
         }
-    }    
+    }
+}
 
 
 
@@ -284,10 +291,9 @@ class PengesahanMinitMesyuarat04AController extends Controller {
 //         }
 //     }
 // }    
-    
-    
-    
 
 
 
-    
+
+
+

@@ -27,12 +27,12 @@ class LaporanPembinaanVesel5004AController extends Controller
 {
     public function index()
     {
-        // 1. Get the ID for the 'ppv04a-TT' application type from CodeMaster
+        // 1. Get the ID for the 'ppv04a-BDN' application type from CodeMaster
         $ppv04aTtCodeId = CodeMaster::where('code', 'ppv04a-BDN')->value('id');
 
-        // Handle case where 'ppv04a-TT' code might not exist (important for robustness)
+        // Handle case where 'ppv04a-BDN' code might not exist (important for robustness)
         if (is_null($ppv04aTtCodeId)) {
-            Log::error("Code 'ppv04a-TT' not found in CodeMaster table. Cannot filter applications.");
+            Log::error("Code 'ppv04a-BDN' not found in CodeMaster table. Cannot filter applications.");
             // Return an empty paginated collection to prevent errors on the view
             // return ppv04aVesselApplication::whereRaw('0 = 1')->paginate(10); // Return empty paginator
             $applications = ppv04aVesselApplication::whereRaw('0 = 1')->paginate(10);
@@ -55,9 +55,15 @@ class LaporanPembinaanVesel5004AController extends Controller
     {
         $application = ppv04aVesselApplication::findOrFail($id);
 
+            $logs = ppv04aVesselLog::with(['applicationStatus', 'creator'])
+        ->where('application_id', $application->id)
+        ->orderBy('created_at', 'desc')
+        ->get();
+
+
         $pemantauan = ppv04aVesselPemantauan::where('application_id', $id)->first();
 
-        return view('app.application.PP_PPV_04_A.laporanpembinaanvesel_50', compact('application', 'pemantauan'));
+        return view('app.application.PP_PPV_04_A.laporanpembinaanvesel_50', compact('application', 'logs','pemantauan'));
     }
 
     public function save($id, Request $request)
@@ -93,7 +99,7 @@ class LaporanPembinaanVesel5004AController extends Controller
 
         $pemantauan = $this->persistPemantauan($application, $request, true, $pemantauan);
 
-            $this->markApplicationAsConfirmed($application);
+        $this->markApplicationAsConfirmed($application);
 
         return redirect()
             ->route('permohonan-vesel.kemajuan-50.index')
@@ -182,20 +188,20 @@ class LaporanPembinaanVesel5004AController extends Controller
         $pemantauan->engine_pev = $request->input('engine_pev') === '1';
         $pemantauan->engine_pev_no = $pemantauan->engine_pev ? $request->input('engine_pev_no') : null;
         $pemantauan->is_brand_new = $request->input('is_brand_new') === '1';
-        $pemantauan->fueltank_unit = $request->filled('fueltank_unit') ? (int)$request->input('fueltank_unit') : null;
-        $pemantauan->fueltank_capacity = $request->filled('fueltank_capacity') ? (float)$request->input('fueltank_capacity') : null;
-        $pemantauan->generator_hp = $request->filled('generator_hp') ? (float)$request->input('generator_hp') : null;
-        $pemantauan->generator_power = $request->filled('generator_power') ? (float)$request->input('generator_power') : null;
-        $pemantauan->udv_length = $request->filled('udv_length') ? (float)$request->input('udv_length') : null;
-        $pemantauan->udv_width = $request->filled('udv_width') ? (float)$request->input('udv_width') : null;
-        $pemantauan->udv_depth = $request->filled('udv_depth') ? (float)$request->input('udv_depth') : null;
-        $pemantauan->udv_tonnage = $request->filled('udv_tonnage') ? (float)$request->input('udv_tonnage') : null;
-        $pemantauan->ugv_a = $request->filled('ugv_a') ? (float)$request->input('ugv_a') : null;
-        $pemantauan->ugv_b = $request->filled('ugv_b') ? (float)$request->input('ugv_b') : null;
-        $pemantauan->ugv_c = $request->filled('ugv_c') ? (float)$request->input('ugv_c') : null;
-        $pemantauan->ugv_d = $request->filled('ugv_d') ? (float)$request->input('ugv_d') : null;
-        $pemantauan->ugv_e = $request->filled('ugv_e') ? (float)$request->input('ugv_e') : null;
-        $pemantauan->ugv_f = $request->filled('ugv_f') ? (float)$request->input('ugv_f') : null;
+        $pemantauan->fueltank_unit = $request->filled('fueltank_unit') ? (int) $request->input('fueltank_unit') : null;
+        $pemantauan->fueltank_capacity = $request->filled('fueltank_capacity') ? (float) $request->input('fueltank_capacity') : null;
+        $pemantauan->generator_hp = $request->filled('generator_hp') ? (float) $request->input('generator_hp') : null;
+        $pemantauan->generator_power = $request->filled('generator_power') ? (float) $request->input('generator_power') : null;
+        $pemantauan->udv_length = $request->filled('udv_length') ? (float) $request->input('udv_length') : null;
+        $pemantauan->udv_width = $request->filled('udv_width') ? (float) $request->input('udv_width') : null;
+        $pemantauan->udv_depth = $request->filled('udv_depth') ? (float) $request->input('udv_depth') : null;
+        $pemantauan->udv_tonnage = $request->filled('udv_tonnage') ? (float) $request->input('udv_tonnage') : null;
+        $pemantauan->ugv_a = $request->filled('ugv_a') ? (float) $request->input('ugv_a') : null;
+        $pemantauan->ugv_b = $request->filled('ugv_b') ? (float) $request->input('ugv_b') : null;
+        $pemantauan->ugv_c = $request->filled('ugv_c') ? (float) $request->input('ugv_c') : null;
+        $pemantauan->ugv_d = $request->filled('ugv_d') ? (float) $request->input('ugv_d') : null;
+        $pemantauan->ugv_e = $request->filled('ugv_e') ? (float) $request->input('ugv_e') : null;
+        $pemantauan->ugv_f = $request->filled('ugv_f') ? (float) $request->input('ugv_f') : null;
         $pemantauan->remarks = $request->input('remarks');
         $pemantauan->is_confirm = $isFinal;
         $pemantauan->updated_by = Auth::id();
@@ -249,7 +255,7 @@ class LaporanPembinaanVesel5004AController extends Controller
             $fields['engine_turbo_pic_path'] = 'Gambar Turbo';
         }
 
-            foreach ($fields as $field => $label) {
+        foreach ($fields as $field => $label) {
             $hasNew = $request->hasFile($field);
             $hasExisting = $pemantauan && !empty($pemantauan->{$field});
             if (!$hasNew && !$hasExisting) {
@@ -307,10 +313,10 @@ class LaporanPembinaanVesel5004AController extends Controller
     public function getAttendance($meetingId)
     {
         $meeting = ppv04aVesselMinuteMeeting::with(['attendance.user'])->findOrFail($meetingId);
-        
+
         return response()->json([
             'meeting' => $meeting,
-            'attendance' => $meeting->attendance->map(function($attendance) {
+            'attendance' => $meeting->attendance->map(function ($attendance) {
                 return [
                     'user_name' => $attendance->user->name,
                     'position' => $attendance->position,
@@ -319,5 +325,5 @@ class LaporanPembinaanVesel5004AController extends Controller
             })
         ]);
     }
-}    
+}
 

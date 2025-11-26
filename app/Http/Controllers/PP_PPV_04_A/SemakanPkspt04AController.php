@@ -75,7 +75,14 @@ class SemakanPkspt04AController extends Controller
         $postponement = ppv04aVesselMinutePostponement::where('minute_meeting_id', $mesyuarat->id)->get();
         $pemantauan = ppv04aVesselPemantauan::where('application_id', $id)->first();
         $laporan = ppv04aVesselLaporan::where('application_id', $id)->first();
-        $logs = ppv04aVesselLog::where('application_id', $id)->get();
+
+            $logs = ppv04aVesselLog::with(['applicationStatus', 'creator'])
+        ->where('application_id', $application->id)
+        ->orderBy('created_at', 'desc')
+        ->get();
+
+        
+        // $logs = ppv04aVesselLog::where('application_id', $id)->get();
         $newlog = ppv04aVesselLog::where('application_id', $id)->where('application_status_id', $application->application_status_id)->where('is_active', 0)->first();
         
 

@@ -33,7 +33,7 @@ class SemakanLesen04AController extends Controller
 {
     public function index()
     {
-        // 1. Get the ID for the 'ppv04a-TT' application type from CodeMaster
+        // 1. Get the ID for the 'ppv04a-BDN' application type from CodeMaster
         $ppv04aTtCodeId = CodeMaster::where('code', 'ppv04a-BDN')->value('id');
 
         // Handle case where 'ppv04a-BDN' code might not exist (important for robustness)
@@ -59,22 +59,28 @@ class SemakanLesen04AController extends Controller
     public function review($id)
     {
         $application = ppv04aVesselApplication::findOrFail($id);
-        
+
         // Get existing LPI data if it exists
         $lpiData = ppv04aVesselLpi::where('application_id', $application->id)->first();
 
-        $log = ppv04aVesselLog::where([
-            'application_id' => $application->id,
-            'sequence_no' => '122',
-            'is_active' => 0,
-        ])->first();
+        // $log = ppv04aVesselLog::where([
+        //     'application_id' => $application->id,
+        //     'sequence_no' => '122',
+        //     'is_active' => 0,
+        // ])->first();
 
-        return view('app.application.PP_PPV_04_A.m5s6_semakan.review', compact('application', 'lpiData', 'log'));
+            $logs = ppv04aVesselLog::with(['applicationStatus', 'creator'])
+        ->where('application_id', $application->id)
+        ->orderBy('created_at', 'desc')
+        ->get();
+
+
+        return view('app.application.PP_PPV_04_A.m5s6_semakan.review', compact('application', 'lpiData', 'logs'));
     }
 
     public function save(Request $request, $id)
     {
-        
+
         $application = ppv04aVesselApplication::findOrFail($request->id);
 
         $validated = $request->validate([
@@ -120,7 +126,7 @@ class SemakanLesen04AController extends Controller
             'sequence_no' => '122',
             'is_active' => 0,
         ])->first();
-        
+
         if ($validated['review_status'] === '1') {
             $nextStatus = $this->getCodeMasterStatus('123', 'Semakan Lengkap', 123);
 

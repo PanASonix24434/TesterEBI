@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use App\Models\PP_PPV_04_A\permohonan_04a;
+use App\Models\PP_PPV_04_A\ppv04aVesselLog;
 use App\Models\PP_PPV_04_A\mesyuarat_kickoff_04a;
 use App\Models\PP_PPV_04_A\mesyuarat_50_04a;
 use App\Models\PP_PPV_04_A\mesyuarat_100_04a;
@@ -87,6 +88,12 @@ class NoPinBayaran04AController extends Controller {
             $application = permohonan_04a::where('uuid', $uuid)->first();
         }
 
+            $logs = ppv04aVesselLog::with(['applicationStatus', 'creator'])
+        ->where('application_id', $application->id)
+        ->orderBy('created_at', 'desc')
+        ->get();
+
+
         // If not found or no UUID provided, build a lightweight stub so the view renders.
         if (empty($application)) {
             $application = (object)[
@@ -100,7 +107,7 @@ class NoPinBayaran04AController extends Controller {
             ];
         }
 
-        return view('app.application.PP_PPV_04_A.m6s1_nopin.form', compact('application'));
+        return view('app.application.PP_PPV_04_A.m6s1_nopin.form', compact('application','logs'));
     }
 
     public function store(Request $request)

@@ -28,12 +28,12 @@ class TarikhMesyuarat5004AController extends Controller
     
     public function index()
     {
-        // 1. Get the ID for the 'ppv04a-TT' application type from CodeMaster
+        // 1. Get the ID for the 'ppv04a-BDN' application type from CodeMaster
         $ppv04aTtCodeId = CodeMaster::where('code', 'ppv04a-BDN')->value('id');
 
-        // Handle case where 'ppv04a-TT' code might not exist (important for robustness)
+        // Handle case where 'ppv04a-BDN' code might not exist (important for robustness)
         if (is_null($ppv04aTtCodeId)) {
-            Log::error("Code 'ppv04a-TT' not found in CodeMaster table. Cannot filter applications.");
+            Log::error("Code 'ppv04a-BDN' not found in CodeMaster table. Cannot filter applications.");
             // Return an empty paginated collection to prevent errors on the view
             // return ppv04aVesselApplication::whereRaw('0 = 1')->paginate(10); // Return empty paginator
             // $reviews = ppv04aVesselApplication::whereRaw('0 = 1')->paginate(10);
@@ -58,9 +58,15 @@ class TarikhMesyuarat5004AController extends Controller
     {
         $application = ppv04aVesselApplication::findOrFail($id);
 
+            $logs = ppv04aVesselLog::with(['applicationStatus', 'creator'])
+        ->where('application_id', $application->id)
+        ->orderBy('created_at', 'desc')
+        ->get();
+
+
         $today = date('Y-m-d');
 
-        return view('app.application.PP_PPV_04_A.tarikhmesyuarat_50', compact('application', 'today'));
+        return view('app.application.PP_PPV_04_A.tarikhmesyuarat_50', compact('application', 'today','logs'));
     }
 
     public function submit(Request $request, $id)
