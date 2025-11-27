@@ -273,13 +273,11 @@
                                                                                     <td>{{ $payment['receipt_no'] ?? '-' }}</td>
                                                                                     <td>{{ $payment['receipt_date'] ? \Carbon\Carbon::parse($payment['receipt_date'])->format('d-m-Y') : '-' }}</td>
                                                                                     <td>@php
-
                                                                                             echo '<ul class="mb-0 ps-3">';
                                                                                             foreach($payment['items'] as $it) {
                                                                                                     echo '<li>' . $it['description'] . ' - RM ' . number_format($it['amount'], 2) . '</li>';
                                                                                             }
                                                                                             echo '</ul>';
-
                                                                                         @endphp
                                                                                     </td>
                                                                                     <td>{{ number_format($payment['total_amount'] ?? 0, 2) }}</td>
@@ -299,7 +297,6 @@
                                                                 </div>
 
                                                             </div>
-
                                                             <div class="col-12 mt-4">
 
                                                                 <h5 class="fw-bold mb-0">Butiran ATF</h5>
@@ -310,7 +307,6 @@
                                                                     @csrf
                                                                     <input type="hidden" name="id_application" value="{{ $applications->id }}">
                                                                     <div class="row">
-
                                                                         <div class="col-6 mb-2">
                                                                             <div class="form-group">
                                                                                 <label for="no_pendaftaran_rfmo">No. Pendaftaran RFMO</label>

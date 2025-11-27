@@ -255,10 +255,10 @@
         // Explicitly keep apply date form accessible for these states
         $routeName = 'PP-PPV-04-B.Permohonan.applyDate';
     } elseif (in_array($statusCode, ['239', '240'], true)) {
-    $routeName   = 'PP-PPV-04-B.Permohonan.create';
-    $routeParams = ['application' => $row->id]; // send the specific permohonan
-}
-
+        // Re-enter create page to refill
+        $routeName   = 'PP-PPV-04-B.Permohonan.create';
+        $routeParams = [203,239,240]; // create route has NO {application} param
+    }
 
     // --- status color mapping ---
     $statusClass  = 'bg-secondary';
