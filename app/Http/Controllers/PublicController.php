@@ -20,7 +20,7 @@ class PublicController extends Controller
      * Download the PKN PDF file (static asset).
      */
     public function downloadPKN()
-    {
+    { 
         $file = storage_path('app/public/documents/PKN.pdf');
 
         if (!file_exists($file)) {
@@ -228,7 +228,7 @@ class PublicController extends Controller
         // Refresh relation so Blade gets the latest
         $application->setRelation('license', $license);
 
-        return view('app.PP_PVP_01.license', compact(
+         return view('app.doc.license', compact(
             'application',
             'user',
             'profileUser',

@@ -154,7 +154,7 @@ class FANController extends Controller
         $application = Application::findOrFail($applicationId);
 
         // 3) Branching
-        $reviewComplete       = ((int) $data['review_flag']) === 1;
+        $reviewComplete       = ($data['review_flag']) === '1';
 $applicationStatusCode = $reviewComplete ? '27' : '26'; // adjust to your codes
         $reviewStatusFinal     = $reviewComplete
             ? ApplicationLog::ACT_LENGKAP
@@ -176,8 +176,8 @@ $applicationStatusCode = $reviewComplete ? '27' : '26'; // adjust to your codes
 
         // 6) Log (your trait)
         $this->createApplicationLog(
-            application:         (int) $application->id,
-            applicationStatusId: (int) $applicationStatus->id,
+            application:         $application->id,
+            applicationStatusId: $applicationStatus->id,
             remarks:             $data['remarks'],
             reviewStatus:        $reviewStatusFinal,
         );

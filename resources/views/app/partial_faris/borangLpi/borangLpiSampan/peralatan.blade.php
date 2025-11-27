@@ -4,64 +4,94 @@
     <hr class="mb-0 mt-2">
 </section>
 
+{{-- =========================
+     UTAMA / TAMBAHAN
+========================= --}}
 <div class="responsive m-0 rounded border p-0">
     <table class="table-borderless m-0 table"></table>
     <table class="table-borderless m-0 table p-0 align-middle">
         <tbody>
             <!-- Peralatan Utama -->
             <tr>
-                <th style="width: 30%;" >Peralatan Utama <span class="text-danger">*</span></th>
+                <th style="width: 30%;">Peralatan Utama <span class="text-danger">*</span></th>
                 <td>
                     <select id="main_equipment_id" name="main_equipment_id" class="form-select" required>
                         <option value="" selected disabled>Sila pilih peralatan utama</option>
-                        <option value="engine">Enjin</option>
-                        <option value="navsys">Sistem Navigasi</option>
-                        <option value="radar">Radar</option>
+
+                        @foreach($fishingEquipments as $eq)
+                            <option value="{{ $eq->id }}"
+                                {{ old('main_equipment_id') == $eq->id ? 'selected' : '' }}>
+                                {{ $eq->name }}
+                            </option>
+                        @endforeach
                     </select>
                 </td>
             </tr>
 
             <!-- Peralatan Tambahan (hidden by default) -->
             <tr id="additionalWrapper" style="display:none;">
-                <th  >Peralatan Tambahan <span class="text-danger">*</span></th>
+                <th>
+                    Peralatan Tambahan
+                    <span class="text-danger star" data-star="additional_equipment_id" style="display:none">*</span>
+                </th>
                 <td>
                     <select id="additional_equipment_id" name="additional_equipment_id" class="form-select">
                         <option value="" selected disabled>Sila pilih peralatan tambahan</option>
-                        <option value="radio">Radio</option>
-                        <option value="gps">GPS</option>
-                        <option value="fishfinder">Fish Finder</option>
+
+                        @foreach($fishingEquipments as $eq)
+                            <option value="{{ $eq->id }}"
+                                {{ old('additional_equipment_id') == $eq->id ? 'selected' : '' }}>
+                                {{ $eq->name }}
+                            </option>
+                        @endforeach
                     </select>
                 </td>
             </tr>
-
         </tbody>
     </table>
-
 </div>
+
 <button type="button" id="toggleAdditionalBtn" class="btn btn-outline-primary mt-5">
     <i class="fa fa-plus"></i> Peralatan Tambahan
 </button>
 
 <hr>
 
-<!-- Field: Ada Item Ditemui Semasa Pemeriksaan? -->
-
+{{-- =========================
+     ADA ITEM?
+========================= --}}
 <div class="mb-3 mt-3">
-    <label class="form-label d-block">Adakah terdapat peralatan lain ditemui semasa pemeriksaan? <span class="text-danger">*</span></label>
+    <label class="form-label d-block">
+        Adakah terdapat peralatan lain ditemui semasa pemeriksaan?
+        <span class="text-danger">*</span>
+    </label>
 
     <div class="form-check form-check-inline">
-        <input class="form-check-input" type="radio" name="ada_item" id="ada_item_ya" value="ya" {{ old('ada_item') === 'ya' ? 'checked' : '' }}
-            required>
+        <input class="form-check-input"
+               type="radio"
+               name="ada_item"
+               id="ada_item_ya"
+               value="ya"
+               {{ old('ada_item') === 'ya' ? 'checked' : '' }}
+               required>
         <label class="form-check-label" for="ada_item_ya">Ya</label>
     </div>
 
     <div class="form-check form-check-inline">
-        <input class="form-check-input" type="radio" name="ada_item" id="ada_item_tidak" value="tidak"
-            {{ old('ada_item', 'tidak') === 'tidak' ? 'checked' : '' }} required>
+        <input class="form-check-input"
+               type="radio"
+               name="ada_item"
+               id="ada_item_tidak"
+               value="tidak"
+               {{ old('ada_item', 'tidak') === 'tidak' ? 'checked' : '' }}
+               required>
         <label class="form-check-label" for="ada_item_tidak">Tidak</label>
     </div>
 </div>
 
+{{-- =========================
+     DYNAMIC PERALATAN TABLE
+========================= --}}
 <div id="peralatan-section" class="mb-3">
     <hr>
 
@@ -83,11 +113,13 @@
                         @foreach (old('nama_peralatan') as $i => $nama)
                             <tr>
                                 <td class="bil"></td>
+
                                 <td>
                                     <select name="kumpulan_peralatan[]" class="form-select group-select">
                                         <option value="">-- Sila Pilih Kumpulan --</option>
                                         @foreach ($fishingEquipmentsGroup as $id => $name)
-                                            <option value="{{ $id }}" {{ old('kumpulan_peralatan.' . $i) == $id ? 'selected' : '' }}>
+                                            <option value="{{ $id }}"
+                                                {{ old('kumpulan_peralatan.' . $i) == $id ? 'selected' : '' }}>
                                                 {{ $name }}
                                             </option>
                                         @endforeach
@@ -95,20 +127,33 @@
                                 </td>
 
                                 <td>
-                                    <select name="nama_peralatan[]" class="form-select equipment-select"
-                                        data-selected="{{ old('nama_peralatan.' . $i) }}">
+                                    <select name="nama_peralatan[]"
+                                            class="form-select equipment-select"
+                                            data-selected="{{ old('nama_peralatan.' . $i) }}">
                                         <option value="">-- Sila Pilih Peralatan --</option>
                                     </select>
                                 </td>
+
                                 <td style="max-width:130px;">
-                                    <input type="number" min="0" step="1" name="kuantiti[]" class="form-control form-control text-end"
-                                        value="{{ old('kuantiti.' . $i, 1) }}">
+                                    <input type="number"
+                                           min="0"
+                                           step="1"
+                                           name="kuantiti[]"
+                                           class="form-control text-end"
+                                           value="{{ old('kuantiti.' . $i, 1) }}">
                                 </td>
+
                                 <td>
-                                    <input type="text" name="catatan[]" class="form-control form-control" value="{{ old('catatan.' . $i) }}">
+                                    <input type="text"
+                                           name="catatan[]"
+                                           class="form-control"
+                                           value="{{ old('catatan.' . $i) }}">
                                 </td>
+
                                 <td class="text-center">
-                                    <button type="button" class="btn btn-danger btn-sm delete-row" aria-label="Padam baris">
+                                    <button type="button"
+                                            class="btn btn-danger btn-sm delete-row"
+                                            aria-label="Padam baris">
                                         <i class="fa fa-trash"></i>
                                     </button>
                                 </td>
@@ -121,18 +166,19 @@
     </div>
 
     <div class="d-flex justify-content-end gap-2">
-
         <button type="button" class="btn btn-outline-primary" id="add-row">
             + Tambah Baris
         </button>
     </div>
-
 </div>
 
-<!-- Template (hidden) -->
+{{-- =========================
+     TEMPLATE ROW
+========================= --}}
 <template id="peralatan-row-template">
     <tr>
         <td class="bil"></td>
+
         <td>
             <select name="kumpulan_peralatan[]" class="form-select group-select">
                 <option value="">-- Sila Pilih Kumpulan --</option>
@@ -141,172 +187,224 @@
                 @endforeach
             </select>
         </td>
+
         <td>
             <select name="nama_peralatan[]" class="form-select equipment-select">
                 <option value="">-- Sila Pilih Peralatan --</option>
             </select>
         </td>
+
         <td style="max-width:130px;">
-            <input type="number" min="0" step="1" name="kuantiti[]" class="form-control text-end" value="1">
+            <input type="number"
+                   min="0"
+                   step="1"
+                   name="kuantiti[]"
+                   class="form-control text-end"
+                   value="1">
         </td>
+
         <td>
-            <input type="text" name="catatan[]" class="form-control" placeholder="Catatan (jika ada)">
+            <input type="text"
+                   name="catatan[]"
+                   class="form-control"
+                   placeholder="Catatan (jika ada)">
         </td>
+
         <td class="text-center">
-            <button type="button" class="btn btn-danger delete-row" aria-label="Padam baris">
+            <button type="button" class="btn btn-danger btn-sm delete-row" aria-label="Padam baris">
                 <i class="fa fa-trash"></i>
             </button>
         </td>
     </tr>
 </template>
 
+{{-- ✅ preload groups+children --}}
 <script>
-    (function() {
-        const tableBody = document.querySelector('#peralatan-table tbody');
-        const tpl = document.querySelector('#peralatan-row-template');
-        const section = document.querySelector('#peralatan-section');
-        const addRowBtn = document.querySelector('#add-row');
-
-        // ——— Dynamic rows ———
-        function addRow() {
-            const clone = tpl.content.cloneNode(true);
-            tableBody.appendChild(clone);
-            reindex();
-        }
-
-        function reindex() {
-            tableBody.querySelectorAll('tr').forEach((tr, idx) => {
-                const bilCell = tr.querySelector('.bil');
-                if (bilCell) bilCell.textContent = idx + 1;
-            });
-        }
-
-        // Init: ensure at least one row if section is visible
-        function ensureAtLeastOneRow() {
-            if (sectionIsVisible() && tableBody.children.length === 0) addRow();
-            reindex();
-        }
-
-        addRowBtn?.addEventListener('click', addRow);
-
-        tableBody.addEventListener('click', (e) => {
-            const btn = e.target.closest('.delete-row');
-            if (!btn) return;
-            const tr = btn.closest('tr');
-            tr.remove();
-            reindex();
-            if (tableBody.children.length === 0) ensureAtLeastOneRow();
-        });
-
-        // ——— Show/Hide logic for "Ada Item?" ———
-        const rYes = document.querySelector('#ada_item_ya');
-        const rNo = document.querySelector('#ada_item_tidak');
-
-        function sectionIsVisible() {
-            return !section.classList.contains('d-none');
-        }
-
-        function setDisabledInside(el, disabled) {
-            el.querySelectorAll('input, select, textarea, button').forEach(ctrl => {
-                // Don't disable the radio buttons themselves outside this section
-                ctrl.disabled = disabled;
-            });
-        }
-
-        function toggleSection() {
-            const show = rYes?.checked === true;
-            section.classList.toggle('d-none', !show);
-            setDisabledInside(section, !show);
-            if (show) ensureAtLeastOneRow();
-        }
-
-        // Initial state based on old('ada_item') (default "tidak")
-        toggleSection();
-
-        // Listen to changes
-        rYes?.addEventListener('change', toggleSection);
-        rNo?.addEventListener('change', toggleSection);
-
-        // Keep Bil. in sync if rows change programmatically
-        const obs = new MutationObserver(reindex);
-        obs.observe(tableBody, {
-            childList: true
-        });
-
-        // If the section starts visible and has no rows (e.g., first load with "Ya")
-        ensureAtLeastOneRow();
-    })();
+    window.lpiEquipmentGroups = @json($groups);
 </script>
 
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-<script>
-    $(function() {
-        const $tbody = $('#peralatan-table tbody');
-        const routeUrl = "{{ route('PP-GE-01-B.PemeriksaanLPI.lpi-getEquipment') }}";
-
-        // When any group's select changes (works for dynamic rows too)
-        $tbody.on('change', '.group-select', function() {
-            const groupId = $(this).val();
-            const $row = $(this).closest('tr');
-            const $equip = $row.find('.equipment-select');
-
-            // reset equipment dropdown
-            $equip.empty().append('<option value="">-- Sila Pilih Peralatan --</option>');
-
-            if (!groupId) return;
-
-            $.ajax({
-                url: routeUrl,
-                type: 'GET',
-                data: {
-                    group_id: groupId
-                }, // <<< send the selected group id
-                success: function(data) {
-                    $.each(data, function(id, name) {
-                        $equip.append('<option value="' + id + '">' + name + '</option>');
-                    });
-
-                    // Re-select old value if present (useful on validation redirects)
-                    const selected = $equip.data('selected');
-                    if (selected) {
-                        $equip.val(String(selected));
-                    }
-                },
-                error: function() {
-                    alert('Gagal memuat senarai peralatan.');
-                }
-            });
-        });
-
-        // Hydrate existing rows on load (if old values exist)
-        $tbody.find('tr').each(function() {
-            const $row = $(this);
-            const $group = $row.find('.group-select');
-            const $equip = $row.find('.equipment-select');
-            if ($group.val()) {
-                $group.trigger('change'); // will fetch and then auto-select via data-selected
-            }
-        });
-    });
-</script>
+{{-- jQuery only once --}}
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script>
-    $(function() {
-        const $wrapper = $('#additionalWrapper');
-        const $field = $('#additional_equipment_id');
-        const $star = $('.star[data-star="additional_equipment_id"]');
 
-        $('#toggleAdditionalBtn').on('click', function() {
-            if ($wrapper.is(':visible')) {
-                $wrapper.hide();
-                $field.removeAttr('required').val('');
-                $star.hide();
-            } else {
-                $wrapper.show();
-                $field.attr('required', true);
-                $star.show();
-            }
+<script>
+$(function () {
+
+    const $section = $('#peralatan-section');
+
+    // 🔒 Prevent double init
+    if ($section.data('initialized') === 1) return;
+    $section.data('initialized', 1);
+
+    const $tbody  = $('#peralatan-table tbody');
+    const tpl     = document.querySelector('#peralatan-row-template');
+    const groups  = window.lpiEquipmentGroups || [];
+
+    // =========================
+    // UTAMA vs TAMBAHAN (no duplicate)
+    // =========================
+    const $main = $('#main_equipment_id');
+    const $add  = $('#additional_equipment_id');
+
+    function syncAdditionalOptions() {
+        const mainVal = $main.val();
+
+        $add.find('option').prop('disabled', false);
+
+        if (!mainVal) return;
+
+        $add.find(`option[value="${mainVal}"]`).prop('disabled', true);
+
+        if ($add.val() === mainVal) {
+            $add.val('');
+        }
+    }
+
+    function syncMainOptions() {
+        const addVal = $add.val();
+
+        $main.find('option').prop('disabled', false);
+
+        if (!addVal) return;
+
+        $main.find(`option[value="${addVal}"]`).prop('disabled', true);
+
+        if ($main.val() === addVal) {
+            $main.val('');
+        }
+    }
+
+    // init (old values)
+    syncAdditionalOptions();
+    syncMainOptions();
+
+    $main.on('change', syncAdditionalOptions);
+    $add.on('change', syncMainOptions);
+
+    // =========================
+    // Dynamic rows
+    // =========================
+    function reindex() {
+        $tbody.find('tr').each(function (idx) {
+            $(this).find('.bil').text(idx + 1);
         });
+    }
+
+    function sectionIsVisible() {
+        return !$section.hasClass('d-none');
+    }
+
+    function ensureAtLeastOneRow() {
+        if (sectionIsVisible() && $tbody.children().length === 0) {
+            addRow();
+        } else {
+            reindex();
+        }
+    }
+
+    function populateEquipment($row, groupId) {
+        const $equip = $row.find('.equipment-select');
+        $equip.empty().append('<option value="">-- Sila Pilih Peralatan --</option>');
+
+        if (!groupId) return;
+
+        const group = groups.find(g => String(g.id) === String(groupId));
+        if (!group || !group.children) return;
+
+        group.children.forEach(child => {
+            $equip.append(
+                $('<option>', { value: child.id, text: child.name })
+            );
+        });
+
+        const selected = $equip.data('selected');
+        if (selected) $equip.val(String(selected));
+    }
+
+    function addRow() {
+        const clone = tpl.content.cloneNode(true);
+        const row   = clone.querySelector('tr');
+
+        row.id = 'peralatan-row-' + Date.now() + '-' + Math.random().toString(16).slice(2);
+
+        $tbody.append(row);
+        reindex();
+    }
+
+    // one click handler only
+    $(document)
+        .off('click.peralatan', '#add-row')
+        .on('click.peralatan', '#add-row', function (e) {
+            e.preventDefault();
+            addRow();
+        });
+
+    $tbody.on('click', '.delete-row', function () {
+        $(this).closest('tr').remove();
+        reindex();
+        if ($tbody.children().length === 0) ensureAtLeastOneRow();
     });
+
+    $tbody.on('change', '.group-select', function () {
+        const groupId = $(this).val();
+        const $row = $(this).closest('tr');
+        populateEquipment($row, groupId);
+    });
+
+    // =========================
+    // Ada Item? show / hide
+    // =========================
+    const $rYes = $('#ada_item_ya');
+    const $rNo  = $('#ada_item_tidak');
+
+    function setDisabledInside($el, disabled) {
+        $el.find('input, select, textarea, button').prop('disabled', disabled);
+    }
+
+    function toggleSection() {
+        const show = $rYes.is(':checked');
+        $section.toggleClass('d-none', !show);
+        setDisabledInside($section, !show);
+        if (show) ensureAtLeastOneRow();
+    }
+
+    toggleSection();
+    $rYes.on('change', toggleSection);
+    $rNo.on('change', toggleSection);
+
+    // hydrate old rows
+    $tbody.find('tr').each(function () {
+        const $row = $(this);
+        const groupId = $row.find('.group-select').val();
+        if (groupId) populateEquipment($row, groupId);
+    });
+
+    const obs = new MutationObserver(reindex);
+    obs.observe($tbody[0], { childList: true });
+
+    ensureAtLeastOneRow();
+
+    // =========================
+    // Toggle Peralatan Tambahan
+    // =========================
+    const $wrapper = $('#additionalWrapper');
+    const $field   = $('#additional_equipment_id');
+    const $star    = $('.star[data-star="additional_equipment_id"]');
+
+    $('#toggleAdditionalBtn').on('click', function () {
+        if ($wrapper.is(':visible')) {
+            $wrapper.hide();
+            $field.removeAttr('required').val('');
+            $star.hide();
+
+            // re-enable utama options when tambahan hidden
+            $main.find('option').prop('disabled', false);
+            syncMainOptions();
+        } else {
+            $wrapper.show();
+            $field.attr('required', true);
+            $star.show();
+            syncAdditionalOptions();
+        }
+    });
+});
 </script>

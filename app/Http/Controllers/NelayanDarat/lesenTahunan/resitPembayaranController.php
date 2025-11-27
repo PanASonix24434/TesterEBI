@@ -241,7 +241,7 @@ class resitPembayaranController extends Controller
             'equipmentTemp',
             'vesselTemp',
             'landings',
-            'kaedahSungai'
+            'kaedahSungai',
             'receipt',
             'receiptItems'
 

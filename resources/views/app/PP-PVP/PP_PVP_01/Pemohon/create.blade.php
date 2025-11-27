@@ -33,8 +33,7 @@
                                     <form method="POST" action="{{ route('PP-PVP-01.pemohon.store.application') }}" enctype="multipart/form-data">
                                         @csrf
 
-
-                            <input type="hidden" name="current_tab" value="PERMOHONAN">
+                                        <input type="hidden" name="current_tab" value="PERMOHONAN">
 
                                         <div class="w-100 d-flex justify-content-between align-items-start">
                                             <div>

@@ -51,7 +51,7 @@
     <h10>2. Ukuran Dimensi Vesel (UDV)</h10>
 </div>
 <div class="responsive m-0 rounded border p-0">
-    <table class="table-borderless table ">
+    <table class="table-borderless table mb-0 ">
         <tr class="table-primary">
             <td style="width: 23%;"> Saiz </td>
             <td> Semasa Diperiksa </td>
@@ -60,20 +60,20 @@
         </thead>
         <tbody>
             <tr>
-                <td> Panjang (m)<span class="text-danger">*</span></td>
+                <td class="table-primary"> Panjang (m)<span class="text-danger">*</span></td>
                 <td><input type="number" step="0.01" class="form-control" name="length_udv" placeholder="Panjang (m)"></td>
 
             </tr>
             <tr>
-                <td> Lebar (m)<span class="text-danger">*</span> </td>
+                <td class="table-primary"> Lebar (m)<span class="text-danger">*</span> </td>
                 <td><input type="number" step="0.01" class="form-control" name="width_udv" placeholder="Lebar (m)"></td>
             </tr>
             <tr>
-                <td> Dalam (m)<span class="text-danger">*</span> </td>
+                <td class="table-primary"> Dalam (m)<span class="text-danger">*</span> </td>
                 <td><input type="number" step="0.01" class="form-control" name="depth_udv" placeholder="Dalam (m)"></td>
             </tr>
             <tr>
-                <td> Muatan (GRT)<span class="text-danger">*</span> </td>
+                <td class="table-primary"> Muatan (GRT)<span class="text-danger">*</span> </td>
                 <td><input type="number" step="0.01" class="form-control" name="grt_total" id="grt_total" placeholder="Muatan (GRT)" readonly>
                 </td>
             </tr>

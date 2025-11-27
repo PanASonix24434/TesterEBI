@@ -138,6 +138,7 @@ class PemohonController extends Controller
 
     public function store(Request $request)
     {
+
         $tab = strtoupper((string) $request->input('current_tab'));
         $user = auth()->user();
 
@@ -159,20 +160,20 @@ class PemohonController extends Controller
                         ]);
 
                         // Resolve references
-                        $vessel = Vessel::where('user_id', $user->id)->where('zone', 'SAMMPAN')->latest('created_at')->firstOrFail();
-
+                        $vessel = Vessel::where('user_id', $user->id)->where('zone', 'SAMPAN')->latest('created_at')->first();
+ 
                         $applicationTypeId = CodeMaster::where('code', $this->applicationType)->value('id');
                         $applicationStatusId = CodeMaster::getApplicationStatusFlowByCode('1', 'single');
 
                         if (!$applicationTypeId || !$applicationStatusId->id) {
                             throw new \RuntimeException('Ralat Berlaku');
                         }
-
+ 
                         $application = Application::create([
                             'user_id' => $user->id,
                             'vessel_id' => $vessel->id,
                             'application_type_id' => $applicationTypeId,
-                            'application_status_id' => $applicationStatusId->id, // if this is a model; else just $applicationStatusId
+                            'application_status_id' => $applicationStatusId->id, 
                             'entity_id' =>  $vessel->entity_id ?? null,
                             'status' => 'pending',
                             'updated_by' => $user->id,
@@ -271,12 +272,13 @@ class PemohonController extends Controller
             }
 
             // Final log (safe if PERMOHONAN/RAYUAN ran)
-            $this->createApplicationLog(
+            $test =$this->createApplicationLog(
                 application: $applicationId,
                 applicationStatusId: $applicationStatusId->id,
                 remarks: $remarks,
                 reviewStatus: null,
             );
+ 
 
             DB::commit();
 

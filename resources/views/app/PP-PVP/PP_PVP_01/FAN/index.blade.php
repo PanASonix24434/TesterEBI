@@ -81,7 +81,7 @@
                                                                 @elseif(($app->status_application->code ?? null) && in_array($app->status_application->code, $negativeFeedback, true)) btn-warning
                                                                 @else bg-secondary @endif"
                                                                 style="pointer-events:none;cursor:default;">
-                                                                {{ $app->status_application->name_ms ?? 'TIDAK DIKETAHUI'}}
+                                                                {{ $app->status_application->name_ms ?? 'TIDAK DIKETAHUI' }}
                                                             </span>
                                                         </td>
 

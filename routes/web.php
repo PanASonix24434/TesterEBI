@@ -4917,7 +4917,7 @@ Route::group(['middleware' => ['auth'], 'prefix' => 'semakan-myidentity', 'as' =
 // ppv08a min
 require __DIR__.'/ppv08a.php';
 
-// require __DIR__.'/PP_GE_01.php';
+require __DIR__.'/PP_GE_01.php';
 
 Route::get('/approval-letter', function () {
     return view('app.boat.letter.approval-letter');

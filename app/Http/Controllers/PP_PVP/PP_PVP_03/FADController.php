@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\PP_PVP\PP_PVP_03;
 
 use App\Http\Controllers\Controller;
@@ -57,7 +58,7 @@ class FADController extends Controller
     public function index()
     {
         $user = Auth::user();
-        $roleName = $user->roles()->pluck('name')->first();
+        $roleName = $user->roles->pluck('name')->first();
 
         $positiveFeedback = $this->positiveFeedback;
         $negativeFeedback = $this->negativeFeedback;
@@ -112,7 +113,7 @@ class FADController extends Controller
 
     public function show(Request $request)
     {
-       $applicationId = $request->query('application_id');
+        $applicationId = $request->query('application_id');
 
         $application = Application::findOrFail($applicationId);
 
@@ -176,7 +177,7 @@ class FADController extends Controller
         $application = Application::findOrFail($applicationId);
 
         $user = Auth::user();
-        $roleName = $user->roles()->pluck('name')->first();
+        $roleName = $user->roles->pluck('name')->first();
 
         $applicationTypeCode = $this->applicationType;
         $applicationType = CodeMaster::getApplicationTypeByCode($applicationTypeCode);
@@ -259,7 +260,6 @@ class FADController extends Controller
                         'created_by' => auth()->id(),
                     ]);
                 }
-
             } elseif ($tab === 'SEMAKAN DOKUMEN SAHAJA') {
 
                 $request->validate([
@@ -273,7 +273,6 @@ class FADController extends Controller
                 $applicationStatusCode = !$vessel->in_country ? '45' : '0';
 
                 $reviewStatusFinal = $request->reviewFlag === '1' ? ApplicationLog::ACT_LENGKAP : ApplicationLog::ACT_TIDAK_LENGKAP;
-
             } elseif ($tab === 'SEMAKAN ULASAN') {
 
                 $request->validate([
@@ -291,7 +290,6 @@ class FADController extends Controller
                 }
 
                 $reviewStatusFinal = $request->reviewFlag === '1' ? ApplicationLog::ACT_LENGKAP : ApplicationLog::ACT_TIDAK_LENGKAP;
-
             } elseif ($tab === 'RESIT BAYARAN') {
 
                 $this->processReceipts($request, $application);
@@ -958,7 +956,6 @@ class FADController extends Controller
             if (!empty($rows)) {
 
                 LpiEquipmentItem::insert($rows);
-
             }
         });
 
@@ -1143,103 +1140,103 @@ class FADController extends Controller
 
         $modeRaw = $request->input('current_tab');           // e.g. FULL_LPI or HALF
         $isFull = strtoupper($modeRaw) === 'FULL_LPI';
-
-        // 1) Validation
-        $baseRules = [
-            // Shipping lights
-            'shipping_lights_status' => ['required', 'in:0,1'],
-            'shipping_lights_quantity' => ['nullable', 'integer', 'min:0'],
-            'shipping_lights_condition' => ['nullable', 'in:0,1'],
-            'shipping_lights_picture_path' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
-
-            // EMS/CCTV
-            'ems_status' => ['nullable', 'in:0,1'],
-            'ems_quantity' => ['nullable', 'integer', 'min:0'],
-            'ems_condition' => ['nullable', 'in:0,1'],
-            'ems_picture_path' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
-
-            // MTU
-            'mtu_status' => ['nullable', 'in:0,1'],
-            'mtu_serial_no' => ['nullable', 'string', 'max:100'],
-            'mtu_active' => ['nullable', 'in:0,1'],
-            'mtu_picture_path' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
-
-            // AIS
-            'ais_status' => ['nullable', 'in:0,1'],
-            'ais_serial_no' => ['nullable', 'string', 'max:100'],
-            'ais_active' => ['nullable', 'in:0,1'],
-            'ais_picture_path' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
-
-            // GPS
-            'gps_status' => ['nullable', 'in:0,1'],
-            'gps_serial_no' => ['nullable', 'string', 'max:100'],
-            'gps_condition' => ['nullable', 'in:0,1'],
-        ];
-
-        // In FULL_LPI: enforce pictures & serials when device is present
-        $fullOnlyRules = [
-            'mtu_picture_path' => ['required_if:mtu_status,1', 'nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
-            'mtu_serial_no' => ['required_if:mtu_status,1', 'nullable', 'string', 'max:100'],
-
-            'ais_picture_path' => ['required_if:ais_status,1', 'nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
-            'ais_serial_no' => ['required_if:ais_status,1', 'nullable', 'string', 'max:100'],
-        ];
-
-        $rules = $isFull ? ($baseRules + $fullOnlyRules) : $baseRules;
-        $data = $request->validate($rules);
-
-        // 2) Ensure parents
-        [$inspection, $lpi] = $this->ensureParents($application->id, 'LPI');
-
-        // 3) Upload files
-        $folder = 'inspection/lpi';
-        $fileKeys = [
-            'shipping_lights_picture_path',
-            'ems_picture_path',
-            'mtu_picture_path',
-            'ais_picture_path',
-        ];
-
-        $uploaded = [];
-        foreach ($fileKeys as $key) {
-            $meta = $this->saveUpload($request, $key, $folder); // returns ['path' => ...] or null
-            if (!empty($meta['path'])) {
-                $uploaded[$key] = $meta['path'];
-            }
-        }
-
-        // 4) Build payload (cast to correct types; use isset() as requested)
-        $payload = [
-            // Shipping lights
-            'shipping_lights_status' => isset($data['shipping_lights_status']) ? ($data['shipping_lights_status'] === 1) : null,
-            'shipping_lights_quantity' => $data['shipping_lights_quantity'] ?? null,
-            'shipping_lights_condition' => isset($data['shipping_lights_condition']) ? ($data['shipping_lights_condition'] === 1) : null,
-
-            // EMS/CCTV
-            'ems_status' => isset($data['ems_status']) ? ($data['ems_status'] === 1) : null,
-            'ems_quantity' => $data['ems_quantity'] ?? null,
-            'ems_condition' => isset($data['ems_condition']) ? ($data['ems_condition'] === 1) : null,
-
-            // MTU
-            'mtu_status' => isset($data['mtu_status']) ? ($data['mtu_status'] === 1) : null,
-            'mtu_serial_no' => $data['mtu_serial_no'] ?? null,
-            'mtu_active' => isset($data['mtu_active']) ? ($data['mtu_active'] === 1) : null,
-
-            // AIS
-            'ais_status' => isset($data['ais_status']) ? ($data['ais_status'] === 1) : null,
-            'ais_serial_no' => $data['ais_serial_no'] ?? null,
-            'ais_active' => isset($data['ais_active']) ? ($data['ais_active'] === 1) : null,
-
-            // GPS
-            'gps_status' => isset($data['gps_status']) ? ($data['gps_status'] === 1) : null,
-            'gps_serial_no' => $data['gps_serial_no'] ?? null,
-            'gps_condition' => isset($data['gps_condition']) ? ($data['gps_condition'] === 1) : null,
-
-            'updated_by' => auth()->id(),
-        ];
-
-        // 5) Persist
         try {
+            // 1) Validation
+            $baseRules = [
+                // Shipping lights
+                'shipping_lights_status' => ['required', 'in:0,1'],
+                'shipping_lights_quantity' => ['nullable', 'integer', 'min:0'],
+                'shipping_lights_condition' => ['nullable', 'in:0,1'],
+                'shipping_lights_picture_path' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
+
+                // EMS/CCTV
+                'ems_status' => ['nullable', 'in:0,1'],
+                'ems_quantity' => ['nullable', 'integer', 'min:0'],
+                'ems_condition' => ['nullable', 'in:0,1'],
+                'ems_picture_path' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
+
+                // MTU
+                'mtu_status' => ['nullable', 'in:0,1'],
+                'mtu_serial_no' => ['nullable', 'string', 'max:100'],
+                'mtu_active' => ['nullable', 'in:0,1'],
+                'mtu_picture_path' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
+
+                // AIS
+                'ais_status' => ['nullable', 'in:0,1'],
+                'ais_serial_no' => ['nullable', 'string', 'max:100'],
+                'ais_active' => ['nullable', 'in:0,1'],
+                'ais_picture_path' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
+
+                // GPS
+                'gps_status' => ['nullable', 'in:0,1'],
+                'gps_serial_no' => ['nullable', 'string', 'max:100'],
+                'gps_condition' => ['nullable', 'in:0,1'],
+            ];
+
+            // In FULL_LPI: enforce pictures & serials when device is present
+            $fullOnlyRules = [
+                'mtu_picture_path' => ['required_if:mtu_status,1', 'nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
+                'mtu_serial_no' => ['required_if:mtu_status,1', 'nullable', 'string', 'max:100'],
+
+                'ais_picture_path' => ['required_if:ais_status,1', 'nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
+                'ais_serial_no' => ['required_if:ais_status,1', 'nullable', 'string', 'max:100'],
+            ];
+
+            $rules = $isFull ? ($baseRules + $fullOnlyRules) : $baseRules;
+            $data = $request->validate($rules);
+
+            // 2) Ensure parents
+            [$inspection, $lpi] = $this->ensureParents($application->id, 'LPI');
+
+            // 3) Upload files
+            $folder = 'inspection/lpi';
+            $fileKeys = [
+                'shipping_lights_picture_path',
+                'ems_picture_path',
+                'mtu_picture_path',
+                'ais_picture_path',
+            ];
+
+            $uploaded = [];
+            foreach ($fileKeys as $key) {
+                $meta = $this->saveUpload($request, $key, $folder); // returns ['path' => ...] or null
+                if (!empty($meta['path'])) {
+                    $uploaded[$key] = $meta['path'];
+                }
+            }
+
+            // 4) Build payload (cast to correct types; use isset() as requested)
+            $payload = [
+                // Shipping lights
+                'shipping_lights_status' => isset($data['shipping_lights_status']) ? ($data['shipping_lights_status'] === 1) : null,
+                'shipping_lights_quantity' => $data['shipping_lights_quantity'] ?? null,
+                'shipping_lights_condition' => isset($data['shipping_lights_condition']) ? ($data['shipping_lights_condition'] === 1) : null,
+
+                // EMS/CCTV
+                'ems_status' => isset($data['ems_status']) ? ($data['ems_status'] === 1) : null,
+                'ems_quantity' => $data['ems_quantity'] ?? null,
+                'ems_condition' => isset($data['ems_condition']) ? ($data['ems_condition'] === 1) : null,
+
+                // MTU
+                'mtu_status' => isset($data['mtu_status']) ? ($data['mtu_status'] === 1) : null,
+                'mtu_serial_no' => $data['mtu_serial_no'] ?? null,
+                'mtu_active' => isset($data['mtu_active']) ? ($data['mtu_active'] === 1) : null,
+
+                // AIS
+                'ais_status' => isset($data['ais_status']) ? ($data['ais_status'] === 1) : null,
+                'ais_serial_no' => $data['ais_serial_no'] ?? null,
+                'ais_active' => isset($data['ais_active']) ? ($data['ais_active'] === 1) : null,
+
+                // GPS
+                'gps_status' => isset($data['gps_status']) ? ($data['gps_status'] === 1) : null,
+                'gps_serial_no' => $data['gps_serial_no'] ?? null,
+                'gps_condition' => isset($data['gps_condition']) ? ($data['gps_condition'] === 1) : null,
+
+                'updated_by' => auth()->id(),
+            ];
+
+            // 5) Persist
+
             DB::transaction(function () use ($lpi, $payload, $uploaded) {
                 LpiNavigationEquipment::updateOrCreate(
                     ['lpi_inspection_id' => $lpi->id],
@@ -1429,20 +1426,20 @@ class FADController extends Controller
         $applicationId = $request->query('application_id');
         Application::query()->findOrFail($applicationId);
 
-        $data = $request->validate([
-            'has_echo_sounder' => ['nullable'],
-            'has_sonar' => ['nullable'],
-            'has_net_hauler' => ['nullable'],
-            'has_power_block' => ['nullable'],
-            'fish_compartment_quantity' => ['nullable'],
-            'has_rsw' => ['nullable'],
-        ]);
-
-        [$inspection, $lpi] = $this->ensureParents($applicationId, 'LPI');
-
-        $toBool = fn($v) => is_null($v) ? null : ($v === '1');
-
         try {
+            $data = $request->validate([
+                'has_echo_sounder' => ['nullable'],
+                'has_sonar' => ['nullable'],
+                'has_net_hauler' => ['nullable'],
+                'has_power_block' => ['nullable'],
+                'fish_compartment_quantity' => ['nullable'],
+                'has_rsw' => ['nullable'],
+            ]);
+
+            [$inspection, $lpi] = $this->ensureParents($applicationId, 'LPI');
+
+            $toBool = fn($v) => is_null($v) ? null : ($v === '1');
+
             DB::transaction(function () use ($data, $lpi, $toBool) {
                 LpiFishingGear::updateOrCreate(
                     ['lpi_inspection_id' => $lpi->id],
@@ -1470,28 +1467,28 @@ class FADController extends Controller
 
         $applicationId = $request->query('application_id');
         Application::query()->findOrFail($applicationId);
-
-        $data = $request->validate(rules: [
-            'keadaan_pemilik' => ['nullable', 'string', 'max:50'],
-            'keadaan_vesel' => ['required', 'in:baik,sederhana,buruk'],
-            'ketulinan_vesel' => ['required', 'in:asal,bukanasal'],
-            'jenis_kulit' => ['required', 'in:kayu,keluli,gentiankaca'],
-            'jenis_vesel' => ['required', 'in:binabarutempatan,binabaruluar,terpakaitempatan,terpakailuar'],
-            'tarikh_pemeriksaan' => ['required', 'date'],
-            'lokasi' => ['required', 'max:255'],
-            'borang_kehadiran' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
-            'gambar_vesel_semak' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
-            'gambar_pemeriksa_pemilik' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
-        ]);
-
-        [$inspection, $lpi] = $this->ensureParents($applicationId, 'LPI');
-
-        $folder = 'inspection/lpi';
-        $f1 = $this->saveUpload($request, 'borang_kehadiran', $folder);
-        $f2 = $this->saveUpload($request, 'gambar_vesel_semak', $folder);
-        $f3 = $this->saveUpload($request, 'gambar_pemeriksa_pemilik', $folder);
-
         try {
+            $data = $request->validate(rules: [
+                'keadaan_pemilik' => ['nullable', 'string', 'max:50'],
+                'keadaan_vesel' => ['required', 'in:baik,sederhana,buruk'],
+                'ketulinan_vesel' => ['required', 'in:asal,bukanasal'],
+                'jenis_kulit' => ['required', 'in:kayu,keluli,gentiankaca'],
+                'jenis_vesel' => ['required', 'in:binabarutempatan,binabaruluar,terpakaitempatan,terpakailuar'],
+                'tarikh_pemeriksaan' => ['required', 'date'],
+                'lokasi' => ['required', 'max:255'],
+                'borang_kehadiran' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
+                'gambar_vesel_semak' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
+                'gambar_pemeriksa_pemilik' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
+            ]);
+
+            [$inspection, $lpi] = $this->ensureParents($applicationId, 'LPI');
+
+            $folder = 'inspection/lpi';
+            $f1 = $this->saveUpload($request, 'borang_kehadiran', $folder);
+            $f2 = $this->saveUpload($request, 'gambar_vesel_semak', $folder);
+            $f3 = $this->saveUpload($request, 'gambar_pemeriksa_pemilik', $folder);
+
+
             DB::transaction(function () use ($data, $lpi, $f1, $f2, $f3) {
                 $lpi->fill([
                     'owner_health' => $data['keadaan_pemilik'],
@@ -1714,5 +1711,4 @@ class FADController extends Controller
 
         ];
     }
-
 }

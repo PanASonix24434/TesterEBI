@@ -31,8 +31,6 @@ class ApplicationLog extends Model
 
     public const ACT_REKOD_RESIT = 'RESIT PEMBAYARAN';
 
-
-
     /** Fast lookup set */
     public const REVIEW_STATUS_VALUES = [
         self::ACT_LENGKAP,
@@ -85,7 +83,6 @@ class ApplicationLog extends Model
     {
         return $this->creator?->entity?->name;
     }
-
 
     // --- Guard: only allow known constants ---
     public function setReviewStatusAttribute($value): void

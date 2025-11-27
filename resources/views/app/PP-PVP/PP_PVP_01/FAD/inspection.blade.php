@@ -29,7 +29,7 @@
                         <div class="col-12">
                             <div class="card mb-4">
                                 <div class="card-header bg-primary">
-                                    Semakan Pegawai
+                                    Semakan Pegawai a
                                 </div>
 
                                 <div class="card-body">
@@ -80,27 +80,29 @@
 
                                         <div class="tab-content p-4" id="myTabContent">
 
-                                            <div class="tab-pane fade" id="vesel" role="tabpanel" aria-labelledby="vesel-tab">
+                                            @php
+                               
+                                                // Decide which set of partials to use
+                                                $isSampanOrA = in_array(strtoupper( $inspectionScreen), ['SAMPAN', 'A'], true);
+                                                $partialBase = $isSampanOrA ? 'app.partial_faris.borangLpi.borangLpiSampan' : 'app.partial_faris.borangLpi';
+                                            @endphp
 
+                                            <div class="tab-pane fade" id="vesel" role="tabpanel" aria-labelledby="vesel-tab">
                                                 <form id="form_maklumat_vesel" method="POST"
                                                     action="{{ route('PP-PVP-01.fad.storeInspection_Vessel', ['application_id' => $application->id]) }}"
                                                     enctype="multipart/form-data">
                                                     @csrf
-
-                                                    <input type="hidden" name="application_id" id="application_id" value={{ $application->id }}>
-
-                                                    @include('app.partial_faris.borangLpi.borangLpiSampan.maklumat_vesel', [])
+                                                    <input type="hidden" name="application_id" id="application_id" value="{{ $application->id }}">
+                                                    @include($partialBase . '.maklumat_vesel', [])
                                                 </form>
                                             </div>
 
                                             <div class="tab-pane fade" id="enjin" role="tabpanel" aria-labelledby="enjin-tab">
-
                                                 <form id="maklumat_enjin" method="POST"
                                                     action="{{ route('PP-PVP-01.fad.storeInspection_Engine', ['application_id' => $application->id]) }}"
                                                     enctype="multipart/form-data">
                                                     @csrf
-
-                                                    @include('app.partial_faris.borangLpi.borangLpiSampan.maklumat_enjin', [])
+                                                    @include($partialBase . '.maklumat_enjin', [])
                                                 </form>
                                             </div>
 
@@ -109,7 +111,7 @@
                                                     action="{{ route('PP-PVP-01.fad.storeInspection_Equipment', ['application_id' => $application->id]) }}"
                                                     enctype="multipart/form-data">
                                                     @csrf
-                                                    @include('app.partial_faris.borangLpi.borangLpiSampan.peralatan', [])
+                                                    @include($partialBase . '.peralatan', [])
                                                 </form>
                                             </div>
 
@@ -118,7 +120,7 @@
                                                     action="{{ route('PP-PVP-01.fad.storeInspection_Navigation', ['application_id' => $application->id]) }}"
                                                     enctype="multipart/form-data">
                                                     @csrf
-                                                    @include('app.partial_faris.borangLpi.borangLpiSampan.peralatan_pelayaran', [])
+                                                    @include($partialBase . '.peralatan_pelayaran', [])
                                                 </form>
                                             </div>
 
@@ -127,27 +129,25 @@
                                                     action="{{ route('PP-PVP-01.fad.storeInspection_Safety', ['application_id' => $application->id]) }}"
                                                     enctype="multipart/form-data">
                                                     @csrf
-                                                    @include('app.partial_faris.borangLpi.borangLpiSampan.peralatan_keselamatan', [])
+                                                    @include($partialBase . '.peralatan_keselamatan', [])
                                                 </form>
                                             </div>
 
                                             <div class="tab-pane fade" id="kelengkapan" role="tabpanel" aria-labelledby="kelengkapan-tab">
-
                                                 <form id="form_kelengkapan" method="POST"
                                                     action="{{ route('PP-PVP-01.fad.storeInspection_FishingGear', ['application_id' => $application->id]) }}"
                                                     enctype="multipart/form-data">
                                                     @csrf
-                                                    @include('app.partial_faris.borangLpi.borangLpiSampan.kelengkapan', [])
+                                                    @include($partialBase . '.kelengkapan', [])
                                                 </form>
                                             </div>
 
                                             <div class="tab-pane fade" id="pemeriksaan" role="tabpanel" aria-labelledby="pemeriksaan-tab">
-
                                                 <form id="form_inspection_detail" method="POST"
                                                     action="{{ route('PP-PVP-01.fad.storeInspection_Detail', ['application_id' => $application->id]) }}"
                                                     enctype="multipart/form-data">
                                                     @csrf
-                                                    @include('app.partial_faris.borangLpi.borangLpiSampan.butiran_pemeriksaan', [])
+                                                    @include($partialBase . '.butiran_pemeriksaan', [])
                                                 </form>
                                             </div>
 

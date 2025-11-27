@@ -40,13 +40,13 @@ class KDPController extends Controller
 
     protected string $applicationType = 'PP-PVP-01';
     protected array $negativeFeedback = ['26'];
-    protected array $positiveFeedback = ['4', '6', '21', '10', '11', '13'];
+    protected array $positiveFeedback = ['4', '6', '21', '10', '11', '13','31'];
     protected array $appealFeedback = [];
 
     public function index()
     {
         $user = Auth::user();
-        $roleName = $user->roles()->pluck('name')->first();
+        $roleName = $user->roles->pluck('name')->first();
 
         $positiveFeedback = $this->positiveFeedback;
         $negativeFeedback = $this->negativeFeedback;
@@ -125,7 +125,7 @@ class KDPController extends Controller
             ->value('code');                                     // e.g. '1','2','3','10','16','17'
 
         // Normalize
-        $code = trim((string) ($statusCode ?? ''));
+        $code = trim( ($statusCode ?? ''));
 
         // First-true-wins mapping
         $screenKey = match (true) {
@@ -193,7 +193,7 @@ class KDPController extends Controller
 
         $license = ApplicationLicense::where('application_id', $application->id)->latest()->first();
 
-        $licenseNo = optional($application->license)->license_no ?? '—';
+        $licenseNo = optional($application->license)->license_no ?? 'ï¿½';
 
         return view('app.PP-PVP.PP_PVP_01.KDP.show', compact(
             'user',
@@ -232,7 +232,7 @@ class KDPController extends Controller
         DB::beginTransaction();
 
         try {
-            $tab = strtoupper((string) $request->input('current_tab'));
+            $tab = strtoupper( $request->input('current_tab'));
 
             $applicationStatusCode = null;
             $reviewStatusFinal = null;
@@ -274,13 +274,14 @@ class KDPController extends Controller
                     $appointmentAttrs['appointment_time'] = $request->input('inspection_time_new');
                 }
                 if ($data['lokasi_confirm_flag'] === 'pinda') {
-                    $appointmentAttrs['location'] = (string) $request->string('inspection_place_new');
+                    $appointmentAttrs['location'] =  $request->string('inspection_place_new');
                 }
                 $this->emailInspectionRecipients($request);
 
                 $appointment->update($appointmentAttrs);
 
                 $applicationStatusCode = '5';
+
                 $reviewStatusFinal = ApplicationLog::ACT_SAH_PINDA;
 
             } elseif ($tab === 'KEPUTUSAN') {
@@ -295,8 +296,8 @@ class KDPController extends Controller
                     'remarks.required' => 'Sila nyatakan ulasan.',
                 ]);
 
-                $reviewComplete = (int) $data['decision_review_flag'] === 1;
-                $decisionFlag = isset($data['decision_flag']) ? (int) $data['decision_flag'] : null;
+                $reviewComplete =   $data['decision_review_flag'] === '1';
+                $decisionFlag = isset($data['decision_flag']) ?   $data['decision_flag'] : null;
 
                 $applicationStatusCode = $reviewComplete ? '21' : '9';
 
@@ -306,7 +307,7 @@ class KDPController extends Controller
                         ? ApplicationLog::ACT_LULUS
                         : ApplicationLog::ACT_TIDAK_LULUS);
 
-                if ($reviewComplete && $decisionFlag === 1) {
+                if ($reviewComplete && $decisionFlag === '1') {
                     $resultMessage = 'DILULUSKAN.';
 
                     $pin = ApplicationPin::setRandomPinForApplication($application, 6, now()->addDays(7));
@@ -355,7 +356,7 @@ class KDPController extends Controller
                     'remarks.required' => 'Sila nyatakan ulasan.',
                 ]);
 
-                $reviewComplete = (int) $data['support_review_flag'] === 1;
+                $reviewComplete =   $data['support_review_flag'] === '1';
                 $applicationStatusCode = $reviewComplete ? '13' : '12';
                 $reviewStatusFinal = $reviewComplete
                     ? ApplicationLog::ACT_LENGKAP
@@ -393,11 +394,11 @@ class KDPController extends Controller
                 if (!$detail->exists) {
                     $detail->created_by = auth()->id();
                 }
-                $detail->health_declaration = (int) $data['health_status'] === 1; // boolean
+                $detail->health_declaration =   $data['health_status'] === '1'; // boolean
                 $detail->updated_by = auth()->id();
                 $detail->save();
 
-                $reviewComplete = (int) $data['health_status'] === 1;
+                $reviewComplete =   $data['health_status'] === '1';
                 $applicationStatusCode = $reviewComplete ? '10' : '22';
                 $reviewStatusFinal = $reviewComplete
                     ? ApplicationLog::ACT_SAH
