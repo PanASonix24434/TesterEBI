@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('darat_application_temps', function (Blueprint $table) {
-            $table->id();
-        
+            $table->uuid('id')->primary();
+
             $table->uuid('application_id')->nullable();
             $table->uuid('user_id')->nullable();
             $table->json('form_data')->nullable();

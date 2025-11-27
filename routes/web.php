@@ -23,6 +23,7 @@ use App\Http\Controllers\NelayanDarat\lebihTahun;
 use App\Http\Controllers\NelayanDarat\lesenBaharu;
 use App\Http\Controllers\NelayanDarat\lesenTahunan;
 use App\Http\Controllers\NelayanDarat\pindahPangkalan;
+use App\Http\Controllers\NelayanDarat\pindahMilik;
 use App\Http\Controllers\NelayanDarat\senarai;
 use App\Http\Controllers\NelayanDarat\tukarEnjin;
 use App\Http\Controllers\NelayanDarat\tukarPeralatan;
@@ -2286,6 +2287,220 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         Route::get('/view-equipment', [pindahPangkalan\sokonganUlasanBaruController::class, 'viewEquipment'])->name('viewEquipment');
         Route::get('/view-temp-document', [pindahPangkalan\sokonganUlasanBaruController::class, 'viewTempDocument'])->name('viewTempDocument');
         Route::get('/view-fault-record', [pindahPangkalan\sokonganUlasanBaruController::class, 'viewFaultRecord'])->name('viewFaultRecord');
+    });
+
+    // ===================================================================================================================================================================================================
+    // PINDAH MILIK (License Ownership Transfer) - PP-PM-01-B
+    // ===================================================================================================================================================================================================
+
+    Route::group(['prefix' => 'pindahMilik', 'as' => 'pindahMilik.'], function () {
+
+        // Applicant Routes (Pemohon & Pemilik Baru)
+        Route::group(['prefix' => 'permohonan-01', 'as' => 'permohonan-01.'], function () {
+            Route::get('/', [pindahMilik\permohonanController::class, 'index'])->name('index');
+            Route::get('/create', [pindahMilik\permohonanController::class, 'create'])->name('create');
+            Route::post('/store', [pindahMilik\permohonanController::class, 'store'])->name('store');
+            Route::post('/store-tab-2', [pindahMilik\permohonanController::class, 'storeTab2'])->name('store-tab-2');
+            Route::post('/store-tab-3', [pindahMilik\permohonanController::class, 'storeTab3'])->name('store-tab-3');
+            Route::post('/store-tab-4', [pindahMilik\permohonanController::class, 'storeTab4'])->name('store-tab-4');
+            Route::post('/store-tab-5', [pindahMilik\permohonanController::class, 'storeTab5'])->name('store-tab-5');
+            Route::post('/store-tab-6', [pindahMilik\permohonanController::class, 'storeTab6'])->name('store-tab-6');
+            Route::get('/status/{id}', [pindahMilik\permohonanController::class, 'status'])->name('status');
+            Route::get('/{id}/negative-feedback', [pindahMilik\permohonanController::class, 'negativeFeedback'])->name('negativeFeedback');
+            Route::post('/submit-negative-feedback', [pindahMilik\permohonanController::class, 'submitNegativeFeedback'])->name('submitNegativeFeedback');
+            Route::get('/{id}/appeal-feedback', [pindahMilik\permohonanController::class, 'appealFeedback'])->name('appealFeedback');
+            Route::post('/store-appeal', [pindahMilik\permohonanController::class, 'storeAppeal'])->name('storeAppeal');
+            Route::get('/view-temp-document', [pindahMilik\permohonanController::class, 'viewTempDocument'])->name('viewTempDocument');
+            Route::get('/get-vessel-info/{vessel_id}', [pindahMilik\permohonanController::class, 'getVesselInfo'])->name('getVesselInfo');
+            Route::post('/get-new-owner-info', [pindahMilik\permohonanController::class, 'getNewOwnerInfo'])->name('getNewOwnerInfo');
+        });
+
+        // FA(D) - Document Review
+        Route::group(['prefix' => 'semakanDokumen-01', 'as' => 'semakanDokumen-01.'], function () {
+            Route::get('/', [pindahMilik\semakanDokumenController::class, 'index'])->name('index');
+            Route::get('/{id}/create', [pindahMilik\semakanDokumenController::class, 'create'])->name('create');
+            Route::post('/store/{id}', [pindahMilik\semakanDokumenController::class, 'store'])->name('store');
+            Route::get('/view-temp-document', [pindahMilik\semakanDokumenController::class, 'viewTempDocument'])->name('viewTempDocument');
+            Route::get('/view-ownership-transfer', [pindahMilik\semakanDokumenController::class, 'viewOwnershipTransfer'])->name('viewOwnershipTransfer');
+        });
+
+        // FA(D) - Schedule Inspection
+        Route::group(['prefix' => 'pindaLpi-01', 'as' => 'pindaLpi-01.'], function () {
+            Route::get('/', [pindahMilik\pindaTarikhController::class, 'index'])->name('index');
+            Route::get('/{id}/create', [pindahMilik\pindaTarikhController::class, 'create'])->name('create');
+            Route::post('/store/{id}', [pindahMilik\pindaTarikhController::class, 'store'])->name('store');
+            Route::get('/view-temp-document', [pindahMilik\pindaTarikhController::class, 'viewTempDocument'])->name('viewTempDocument');
+            Route::get('/view-ownership-transfer', [pindahMilik\pindaTarikhController::class, 'viewOwnershipTransfer'])->name('viewOwnershipTransfer');
+        });
+
+        // LPI - Inspection Report
+        Route::group(['prefix' => 'laporanLpi-01', 'as' => 'laporanLpi-01.'], function () {
+            Route::get('/', [pindahMilik\laporanLpiController::class, 'index'])->name('index');
+            Route::get('/{id}/create', [pindahMilik\laporanLpiController::class, 'create'])->name('create');
+            Route::post('/store/{id}', [pindahMilik\laporanLpiController::class, 'store'])->name('store');
+            Route::post('/store-vessel-info/{id}', [pindahMilik\laporanLpiController::class, 'storeMaklumatVesel'])->name('storeMaklumatVesel');
+            Route::post('/store-engine-info/{id}', [pindahMilik\laporanLpiController::class, 'storeMaklumatEnjin'])->name('storeMaklumatEnjin');
+            Route::post('/store-safety-equipment/{id}', [pindahMilik\laporanLpiController::class, 'storePeralatanKeselamatan'])->name('storePeralatanKeselamatan');
+            Route::post('/store-fishing-equipment/{id}', [pindahMilik\laporanLpiController::class, 'storePeralatanMenangkapIkan'])->name('storePeralatanMenangkapIkan');
+            Route::post('/store-inspection-info/{id}', [pindahMilik\laporanLpiController::class, 'storePengesahanPemeriksaan'])->name('storePengesahanPemeriksaan');
+            Route::get('/view-inspection', [pindahMilik\laporanLpiController::class, 'viewInspection'])->name('viewInspection');
+            Route::get('/view-equipment', [pindahMilik\laporanLpiController::class, 'viewEquipment'])->name('viewEquipment');
+        });
+
+        // KDP - Violation Check
+        Route::group(['prefix' => 'semakanKesalahan-01', 'as' => 'semakanKesalahan-01.'], function () {
+            Route::get('/', [pindahMilik\semakanKesalahanController::class, 'index'])->name('index');
+            Route::get('/{id}/create', [pindahMilik\semakanKesalahanController::class, 'create'])->name('create');
+            Route::post('/store/{id}', [pindahMilik\semakanKesalahanController::class, 'store'])->name('store');
+            Route::get('/view-inspection', [pindahMilik\semakanKesalahanController::class, 'viewInspection'])->name('viewInspection');
+            Route::get('/view-temp-document', [pindahMilik\semakanKesalahanController::class, 'viewTempDocument'])->name('viewTempDocument');
+            Route::get('/view-fault-record', [pindahMilik\semakanKesalahanController::class, 'viewFaultRecord'])->name('viewFaultRecord');
+            Route::post('/create-fault-record', [pindahMilik\semakanKesalahanController::class, 'createFaultRecord'])->name('createFaultRecord');
+        });
+
+        // PPW - Decision (Approve/Reject/Hebahan/ATF)
+        Route::group(['prefix' => 'keputusan-01', 'as' => 'keputusan-01.'], function () {
+            Route::get('/', [pindahMilik\keputusanController::class, 'index'])->name('index');
+            Route::get('/{id}/create', [pindahMilik\keputusanController::class, 'create'])->name('create');
+            Route::post('/store/{id}', [pindahMilik\keputusanController::class, 'store'])->name('store');
+            Route::get('/view-inspection', [pindahMilik\keputusanController::class, 'viewInspection'])->name('viewInspection');
+            Route::get('/view-temp-document', [pindahMilik\keputusanController::class, 'viewTempDocument'])->name('viewTempDocument');
+            Route::get('/view-fault-record', [pindahMilik\keputusanController::class, 'viewFaultRecord'])->name('viewFaultRecord');
+        });
+
+        // Hebahan (Notification) Workflow for Non-Bumiputera
+        Route::group(['prefix' => 'hebahan-01', 'as' => 'hebahan-01.'], function () {
+            Route::get('/', [pindahMilik\hebahanController::class, 'index'])->name('index');
+            Route::get('/{id}/create', [pindahMilik\hebahanController::class, 'create'])->name('create');
+            Route::post('/store/{id}', [pindahMilik\hebahanController::class, 'store'])->name('store');
+            Route::get('/{id}/generate-letter', [pindahMilik\hebahanController::class, 'generateLetter'])->name('generateLetter');
+            Route::post('/{id}/record-objection', [pindahMilik\hebahanController::class, 'recordObjection'])->name('recordObjection');
+            Route::post('/{id}/resolve-objection', [pindahMilik\hebahanController::class, 'resolveObjection'])->name('resolveObjection');
+        });
+
+        // FA(N) - National Level Review
+        Route::group(['prefix' => 'semakanUlasanN-01', 'as' => 'semakanUlasanN-01.'], function () {
+            Route::get('/', [pindahMilik\semakanUlasanNController::class, 'index'])->name('index');
+            Route::get('/{id}/create', [pindahMilik\semakanUlasanNController::class, 'create'])->name('create');
+            Route::post('/store/{id}', [pindahMilik\semakanUlasanNController::class, 'store'])->name('store');
+            Route::get('/view-inspection', [pindahMilik\semakanUlasanNController::class, 'viewInspection'])->name('viewInspection');
+            Route::get('/view-temp-document', [pindahMilik\semakanUlasanNController::class, 'viewTempDocument'])->name('viewTempDocument');
+        });
+
+        // KCSPT - National Committee Review
+        Route::group(['prefix' => 'semakanKcspt-01', 'as' => 'semakanKcspt-01.'], function () {
+            Route::get('/', [pindahMilik\semakanKcsptController::class, 'index'])->name('index');
+            Route::get('/{id}/create', [pindahMilik\semakanKcsptController::class, 'create'])->name('create');
+            Route::post('/store/{id}', [pindahMilik\semakanKcsptController::class, 'store'])->name('store');
+            Route::get('/view-inspection', [pindahMilik\semakanKcsptController::class, 'viewInspection'])->name('viewInspection');
+            Route::get('/view-temp-document', [pindahMilik\semakanKcsptController::class, 'viewTempDocument'])->name('viewTempDocument');
+        });
+
+        // PPN/JPLS - Director Approval
+        Route::group(['prefix' => 'kelulusanPpn-01', 'as' => 'kelulusanPpn-01.'], function () {
+            Route::get('/', [pindahMilik\kelulusanPpnController::class, 'index'])->name('index');
+            Route::get('/{id}/create', [pindahMilik\kelulusanPpnController::class, 'create'])->name('create');
+            Route::post('/store/{id}', [pindahMilik\kelulusanPpnController::class, 'store'])->name('store');
+            Route::get('/view-inspection', [pindahMilik\kelulusanPpnController::class, 'viewInspection'])->name('viewInspection');
+            Route::get('/view-temp-document', [pindahMilik\kelulusanPpnController::class, 'viewTempDocument'])->name('viewTempDocument');
+        });
+
+        // PPL/PPLD/PPT - Old License Receipt
+        Route::group(['prefix' => 'resitLesen-01', 'as' => 'resitLesen-01.'], function () {
+            Route::get('/', [pindahMilik\resitLesenController::class, 'index'])->name('index');
+            Route::get('/{id}/create', [pindahMilik\resitLesenController::class, 'create'])->name('create');
+            Route::post('/store/{id}', [pindahMilik\resitLesenController::class, 'store'])->name('store');
+            Route::get('/view-inspection', [pindahMilik\resitLesenController::class, 'viewInspection'])->name('viewInspection');
+            Route::get('/view-temp-document', [pindahMilik\resitLesenController::class, 'viewTempDocument'])->name('viewTempDocument');
+        });
+
+        // Payment Processing (New Owner)
+        Route::group(['prefix' => 'resitBayaran-01', 'as' => 'resitBayaran-01.'], function () {
+            Route::get('/', [pindahMilik\resitPembayaranController::class, 'index'])->name('index');
+            Route::get('/{id}/create', [pindahMilik\resitPembayaranController::class, 'create'])->name('create');
+            Route::post('/store/{id}', [pindahMilik\resitPembayaranController::class, 'store'])->name('store');
+            Route::get('/view-receipt', [pindahMilik\resitPembayaranController::class, 'viewReceipt'])->name('viewReceipt');
+            Route::post('/submit/{id}', [pindahMilik\resitPembayaranController::class, 'submit'])->name('submit');
+        });
+
+        // Payment Verification
+        Route::group(['prefix' => 'semakanBayaran-01', 'as' => 'semakanBayaran-01.'], function () {
+            Route::get('/', [pindahMilik\semakanBayaranController::class, 'index'])->name('index');
+            Route::get('/{id}/create', [pindahMilik\semakanBayaranController::class, 'create'])->name('create');
+            Route::post('/store/{id}', [pindahMilik\semakanBayaranController::class, 'store'])->name('store');
+            Route::get('/view-receipt', [pindahMilik\semakanBayaranController::class, 'viewReceipt'])->name('viewReceipt');
+            Route::get('/view-inspection', [pindahMilik\semakanBayaranController::class, 'viewInspection'])->name('viewInspection');
+        });
+
+        // License Printing
+        Route::group(['prefix' => 'cetakLesen-01', 'as' => 'cetakLesen-01.'], function () {
+            Route::get('/', [pindahMilik\cetakLesenController::class, 'index'])->name('index');
+            Route::get('/{id}/create', [pindahMilik\cetakLesenController::class, 'create'])->name('create');
+            Route::post('/store/{id}', [pindahMilik\cetakLesenController::class, 'store'])->name('store');
+            Route::get('/print', [pindahMilik\cetakLesenController::class, 'print'])->name('print');
+            Route::post('/pin-check/{id}', [pindahMilik\cetakLesenController::class, 'semakPin'])->name('semakPin');
+            Route::get('/view-inspection', [pindahMilik\cetakLesenController::class, 'viewInspection'])->name('viewInspection');
+            Route::get('/view-temp-document', [pindahMilik\cetakLesenController::class, 'viewTempDocument'])->name('viewTempDocument');
+        });
+
+        // ATF Workflow (For B/C/C2/C3/MPPI Zones)
+        Route::group(['prefix' => 'atf-01', 'as' => 'atf-01.'], function () {
+
+            // FAT - Review ATF Application
+            Route::group(['prefix' => 'semakan', 'as' => 'semakan.'], function () {
+                Route::get('/', [pindahMilik\atfSemakanController::class, 'index'])->name('index');
+                Route::get('/{id}/create', [pindahMilik\atfSemakanController::class, 'create'])->name('create');
+                Route::post('/store/{id}', [pindahMilik\atfSemakanController::class, 'store'])->name('store');
+            });
+
+            // PPT/KCT - ATF Support
+            Route::group(['prefix' => 'sokongan', 'as' => 'sokongan.'], function () {
+                Route::get('/', [pindahMilik\atfSokonganController::class, 'index'])->name('index');
+                Route::get('/{id}/create', [pindahMilik\atfSokonganController::class, 'create'])->name('create');
+                Route::post('/store/{id}', [pindahMilik\atfSokonganController::class, 'store'])->name('store');
+            });
+
+            // KPP - ATF Decision
+            Route::group(['prefix' => 'keputusan', 'as' => 'keputusan.'], function () {
+                Route::get('/', [pindahMilik\atfKeputusanController::class, 'index'])->name('index');
+                Route::get('/{id}/create', [pindahMilik\atfKeputusanController::class, 'create'])->name('create');
+                Route::post('/store/{id}', [pindahMilik\atfKeputusanController::class, 'store'])->name('store');
+            });
+
+            // ATF Certificate Printing
+            Route::group(['prefix' => 'cetak', 'as' => 'cetak.'], function () {
+                Route::get('/', [pindahMilik\atfCetakController::class, 'index'])->name('index');
+                Route::get('/{id}/create', [pindahMilik\atfCetakController::class, 'create'])->name('create');
+                Route::post('/store/{id}', [pindahMilik\atfCetakController::class, 'store'])->name('store');
+                Route::get('/print', [pindahMilik\atfCetakController::class, 'print'])->name('print');
+            });
+
+            // ATF Certificate Signing
+            Route::group(['prefix' => 'tandatangan', 'as' => 'tandatangan.'], function () {
+                Route::get('/', [pindahMilik\atfTandatanganController::class, 'index'])->name('index');
+                Route::get('/{id}/create', [pindahMilik\atfTandatanganController::class, 'create'])->name('create');
+                Route::post('/store/{id}', [pindahMilik\atfTandatanganController::class, 'store'])->name('store');
+            });
+
+            // New Owner Acknowledgment
+            Route::group(['prefix' => 'pengakuan', 'as' => 'pengakuan.'], function () {
+                Route::get('/', [pindahMilik\atfPengakuanController::class, 'index'])->name('index');
+                Route::get('/{id}/create', [pindahMilik\atfPengakuanController::class, 'create'])->name('create');
+                Route::post('/store/{id}', [pindahMilik\atfPengakuanController::class, 'store'])->name('store');
+            });
+
+            // ATF Payment Processing
+            Route::group(['prefix' => 'bayaran', 'as' => 'bayaran.'], function () {
+                Route::get('/', [pindahMilik\atfBayaranController::class, 'index'])->name('index');
+                Route::get('/{id}/create', [pindahMilik\atfBayaranController::class, 'create'])->name('create');
+                Route::post('/store/{id}', [pindahMilik\atfBayaranController::class, 'store'])->name('store');
+            });
+        });
+
+        // Common Helper Routes
+        Route::get('/get-districts/{state_id}', [pindahMilik\permohonanController::class, 'getDistricts'])->name('getDistricts');
+        Route::get('/get-jetties/{district_id}', [pindahMilik\permohonanController::class, 'getJetties'])->name('getJetties');
+        Route::get('/get-rivers/{district_id}', [pindahMilik\permohonanController::class, 'getRivers'])->name('getRivers');
     });
 
     // ===================================================================================================================================================================================================
