@@ -33,7 +33,7 @@
                     <div class="card-header bg-primary pb-0">
                         <ul class="nav nav-tabs" id="semakanKickoffTab" role="tablist">
                             <li class="nav-item">
-                                <a class="nav-link" id="pemohon-tab" data-bs-toggle="tab" href="#pemohon" role="tab" aria-controls="pemohon" aria-selected="false">Pemohon</a>
+                                <a class="nav-link active" id="pemohon-tab" data-bs-toggle="tab" href="#pemohon" role="tab" aria-controls="pemohon" aria-selected="false">Pemohon</a>
                             </li>
 
                             <li class="nav-item">
@@ -45,7 +45,7 @@
                             </li>
 
                             <li class="nav-item">
-                                <a class="nav-link active" id="dokumen-tab" data-bs-toggle="tab" href="#dokumen" role="tab" aria-controls="dokumen" aria-selected="true">Dokumen</a>
+                                <a class="nav-link " id="dokumen-tab" data-bs-toggle="tab" href="#dokumen" role="tab" aria-controls="dokumen" aria-selected="true">Dokumen</a>
                             </li>
 
                             <li class="nav-item">
@@ -71,7 +71,7 @@
                     </div>
 
                     <div class="tab-content mt-3" id="semakanKickoffTabContent">
-                        <div class="tab-pane fade" id="pemohon" role="tabpanel" aria-labelledby="pemohon-tab">
+                        <div class="tab-pane fade show active" id="pemohon" role="tabpanel" aria-labelledby="pemohon-tab">
                             <div class="card-body">
                                 @include('app.application.PP_PPV_04_A.partials.tab.pemilik.skrin_1')
                             </div>
@@ -89,11 +89,9 @@
                             </div>
                         </div>
 
-                        <div class="tab-pane fade show active" id="dokumen" role="tabpanel" aria-labelledby="dokumen-tab">
+                        <div class="tab-pane fade " id="dokumen" role="tabpanel" aria-labelledby="dokumen-tab">
                             <div class="card-body">
-                                <div class="alert alert-info" role="alert">
-                                    Tiada dokumen khusus untuk dipaparkan. Sila teruskan ke tab Tindakan untuk semakan minit mesyuarat.
-                                </div>
+                                @include('app.application.PP_PPV_04_A.partials.tab.dokumen.skrin_1')
                             </div>
                         </div>
 
