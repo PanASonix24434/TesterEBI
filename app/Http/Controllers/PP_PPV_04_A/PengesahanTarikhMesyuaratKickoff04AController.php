@@ -197,6 +197,7 @@ class PengesahanTarikhMesyuaratKickoff04AController extends Controller
     public function date_approvalkickoff($id)
     {
         $application = ppv04aVesselApplication::findOrFail($id);
+        
 
             $logs = ppv04aVesselLog::with(['applicationStatus', 'creator'])
         ->where('application_id', $application->id)
@@ -365,10 +366,11 @@ class PengesahanTarikhMesyuaratKickoff04AController extends Controller
         $kickoff = ppv04aVesselKickoff::where('application_id', $id)->where('type_meeting', 'Kick-off Pembinaan')->first();
 
         $request->validate([
-            'persetujuan' => 'nullable',
+            'persetujuan' => 'nullable|in:ya,tidak',
             'meeting_place' => 'required|string|max:255',
-            'newdate' => 'nullable',
-            'new_meeting_time' => 'nullable',
+            'newdate' => 'nullable|date|required_if:persetujuan,tidak',
+            'new_meeting_time' => 'nullable|date_format:H:i|required_if:persetujuan,tidak',
+            'new_shipyard_suggestion' => 'nullable|string|max:255|required_if:persetujuan,tidak',
             'pk_spt_id' => 'required',
             'kcld_kcl_id' => 'required',
             'ppn_id' => 'required',
@@ -379,13 +381,20 @@ class PengesahanTarikhMesyuaratKickoff04AController extends Controller
             'kc_kej_limbungan_id' => 'required',
         ]);
 
-        if ($request->persetujuan === 'tidak') {
-            $kickoff->update([
-                'new_date' => $request->newdate,
-                'new_meeting_time' => $request->new_meeting_time,
-            ]);
-            $kickoff->save();
+        $newMeetingTime = null;
+        if ($request->persetujuan === 'tidak' && $request->filled('newdate') && $request->filled('new_meeting_time')) {
+            $newMeetingTime = Carbon::parse("{$request->newdate} {$request->new_meeting_time}");
         }
+
+        $kickoff->update([
+            'meeting_place' => $request->meeting_place ?? $kickoff->meeting_place,
+            'persetujuan' => $request->persetujuan,
+            'new_date' => $request->persetujuan === 'tidak' ? $request->newdate : null,
+            'new_meeting_time' => $newMeetingTime,
+            'new_shipyard_suggestion' => $request->persetujuan === 'tidak' ? $request->new_shipyard_suggestion : null,
+        ]);
+
+        $kickoff->refresh();
 
         // Create minute meeting record
         $minuteMeeting = ppv04aVesselMinuteMeeting::create([
@@ -464,7 +473,8 @@ class PengesahanTarikhMesyuaratKickoff04AController extends Controller
         $meeting_title = 'JEMPUTAN KE MESYUARAT KICKOFF'; // or get from $kickoff if dynamic
         $meeting_date = $kickoff->new_date ?? $kickoff->suggested_date;
         $meeting_time = $kickoff->new_meeting_time ?? $kickoff->meeting_time;
-        $meeting_place = $request->meeting_place ?? ($kickoff->meeting_place ?? 'Jabatan Perikanan Malaysia');
+        $meeting_place = $kickoff->new_shipyard_suggestion
+            ?? ($request->meeting_place ?? $kickoff->meeting_place ?? 'Jabatan Perikanan Malaysia');
         $vessel = $application->vessel->no_pendaftaran;
         $staff = Auth::user()->name; // or set as needed
         $ref_no = $application->ref_no ?? '-';
@@ -541,5 +551,4 @@ class PengesahanTarikhMesyuaratKickoff04AController extends Controller
 
 
 }
-
 

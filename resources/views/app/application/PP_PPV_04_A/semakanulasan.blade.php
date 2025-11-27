@@ -67,8 +67,7 @@
             @include('app.application.PP_PPV_04_A.partials.basicInfo', [])
 
             <!-- Tab headers -->
-            <form id="semakanUlasanForm" method="POST" action="{{ route('permohonan-vesel.semakan-dokumen.submit', $application->id) }}" enctype="multipart/form-data">
-                @csrf
+            
                 <input type="hidden" name="id" value="{{ $application->id }}">
             <div class="card card-primary">
                 <div class="card-header bg-primary pb-0">
@@ -140,7 +139,13 @@
 
                     <div class="tab-pane fade" id="dokumen" role="tabpanel" aria-labelledby="dokumen-tab">
                         <div class="card-body">
-                            @include('app.application.PP_PPV_04_A.partials.tab.dokumen.skrin_1')
+                            @php
+                                $extraFiles = $extraFiles ?? collect();
+                            @endphp
+
+                            @include('app.application.PP_PPV_04_A.partials.tab.dokumen.skrin_1', [
+                                'extraFiles' => $extraFiles,
+                            ])
                         </div>
                     </div>
 
@@ -168,6 +173,12 @@
                         </div>
                     </div>
 
+                    {{-- <form id="semakanUlasanForm" method="POST" action="{{ route('permohonan-vesel.semakan-dokumen.save', $application->id) }}" enctype="multipart/form-data">
+                @csrf --}}
+                <form id="semakanUlasanForm" method="POST" action="{{ route('permohonan-vesel.semakan-dokumen.submit', $application->id) }}"      enctype="multipart/form-data">
+    @csrf
+
+                
                     <div class="tab-pane fade" id="tindakan" role="tabpanel" aria-labelledby="tindakan-tab">
                         <div class="card-body">
                             @include('app.application.PP_PPV_04_A.partials.tab.tindakan.skrin_semakan_ulasan101')
@@ -240,19 +251,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (ulasanContainer) {
         reviewStatusRadios.forEach(radio => {
-            radio.addEventListener('change', function() {
-                if (this.value === '0') {
-                    ulasanContainer.style.display = 'block';
-                } else {
-                    ulasanContainer.style.display = 'none';
-                }
+            radio.addEventListener('change', function () {
+                ulasanContainer.style.display = 'block';
             });
         });
 
-        const checkedStatus = document.querySelector('input[name="review_status"]:checked');
-        if (checkedStatus) {
-            checkedStatus.dispatchEvent(new Event('change'));
-        }
+        ulasanContainer.style.display = 'block';
     }
 
     const tabLinks = Array.from(document.querySelectorAll('#myTab .nav-link'));
@@ -338,6 +342,3 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 @endpush
-
-
-

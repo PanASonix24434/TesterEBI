@@ -95,8 +95,10 @@ Route::group(['prefix' => 'permohonan-vesel', 'as' => 'permohonan-vesel.'], func
 			Route::get('/viewDocument', [SemakanUlasan04AController::class, 'viewDocument'])->name('viewDocument');
 			Route::get('/downloadDocument', [SemakanUlasan04AController::class, 'downloadDocument'])->name('downloadDocument');
 			Route::get('/preview-file', [SemakanUlasan04AController::class, 'previewFile'])->name('preview');
+            Route::get('/extra-file', [SemakanUlasan04AController::class, 'viewExtraFile'])->name('viewExtraFile');
 			Route::post('/saveDraft', [SemakanUlasan04AController::class, 'saveDraft'])->name('saveDraft');
 			Route::post('/submit/{id}', [SemakanUlasan04AController::class, 'submit'])->name('submit');
+            Route::post('/save/{id}', [SemakanUlasan04AController::class, 'save'])->name('save');
 		});
 		
 		Route::group(['prefix' => 'pengesahan-ga', 'as' => 'pengesahan-ga.'], function () {
@@ -122,6 +124,7 @@ Route::group(['prefix' => 'permohonan-vesel', 'as' => 'permohonan-vesel.'], func
 			Route::get('/viewDocument', [KeputusanMinitMesyuarat04AController::class, 'viewDocument'])->name('viewDocument');
 			Route::get('/downloadDocument', [KeputusanMinitMesyuarat04AController::class, 'downloadDocument'])->name('downloadDocument');
 			Route::get('/preview-file', [KeputusanMinitMesyuarat04AController::class, 'previewFile'])->name('preview');
+            Route::post('/preview-file/{id}', [KeputusanMinitMesyuarat04AController::class, 'preview'])->name('preview.post');
 			Route::post('/saveDraft', [KeputusanMinitMesyuarat04AController::class, 'saveDraft'])->name('saveDraft');
 		});
 

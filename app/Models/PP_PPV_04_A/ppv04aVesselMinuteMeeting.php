@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Carbon\Carbon;
 use Illuminate\Support\Str;
+use App\Models\PP_PPV_04_A\ppv04aVesselMeetingAttendance;
 
 class ppv04aVesselMinuteMeeting extends Model
 {
@@ -97,5 +98,11 @@ class ppv04aVesselMinuteMeeting extends Model
     public function attendance()
     {
         return $this->hasMany(ppv04aVesselMeetingAttendance::class, 'minute_meeting_id');
+    }
+
+    public function extraAttendees()
+    {
+        return $this->hasMany(ppv04aVesselMeetingAttendance::class, 'minute_meeting_id')
+            ->whereNull('user_id');
     }
 }

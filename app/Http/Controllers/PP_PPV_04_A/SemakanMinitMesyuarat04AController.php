@@ -73,20 +73,29 @@ class SemakanMinitMesyuarat04AController extends Controller
         ->orderBy('created_at', 'desc')
         ->get();
 
+        $kickoff = ppv04aVesselKickoff::where('application_id', $application->id)
+            ->where('type_meeting', 'Kick-off Pembinaan')
+            ->first();
 
-        $minuteMeeting = ppv04aVesselMinuteMeeting::where('application_id', $id)->first();
+        $minuteMeeting = ppv04aVesselMinuteMeeting::with([
+                'attendance.user',
+                'extraAttendees',
+                'messages',
+                'discussions',
+                'otherMatters',
+                'postponements',
+            ])
+            ->where('application_id', $id)
+            ->orderBy('created_at', 'desc')
+            ->first();
 
-        $perutusan = ppv04aVesselMinutePostponement::where('minute_meeting_id', $minuteMeeting->id)->get();
+        $log = ppv04aVesselLog::where('application_id', $id)
+            ->where('application_status_id', $application->application_status_id)
+            ->where('is_active', 0)
+            ->orderBy('created_at', 'desc')
+            ->first();
 
-        $discussion = ppv04aVesselMinuteDiscussion::where('minute_meeting_id', $minuteMeeting->id)->get();
-
-        $otherMatters = ppv04aVesselMinuteOtherMatters::where('minute_meeting_id', $minuteMeeting->id)->get();
-
-        $postponement = ppv04aVesselMinutePostponement::where('minute_meeting_id', $minuteMeeting->id)->get();
-
-        $log = ppv04aVesselLog::where('application_id', $id)->where('application_status_id', $application->application_status_id)->where('is_active', 0)->orderBy('created_at', 'desc')->first(); // Update to 106 if minute meeting is ok
-
-        return view('app.application.PP_PPV_04_A.semakanmesyuarat_kickoff', compact('application', 'minuteMeeting', 'perutusan', 'discussion', 'otherMatters', 'postponement', 'log','logs'));
+        return view('app.application.PP_PPV_04_A.semakanmesyuarat_kickoff', compact('application', 'minuteMeeting', 'log', 'logs', 'kickoff'));
     }
 
     public function save(Request $request, $id)

@@ -59,7 +59,16 @@ class PengesahanDokumen04AController extends Controller
     public function create($id)
     {
 
-        $application = ppv04aVesselApplication::with(['user', 'vessel', 'applicationStatus'])->findOrFail($id);
+        // $application = ppv04aVesselApplication::with(['user', 'vessel', 'applicationStatus'])->findOrFail($id);
+
+        $application = ppv04aVesselApplication::with([
+        'user',
+        'vessel',
+        'applicationStatus',
+        'extraFiles',      // ⬅️ eager load
+    ])->findOrFail($id);
+
+$extraFiles = $application->extraFiles;
 
         // Prefer the latest active log from Semakan step (sequence 101),
         // then fall back to any latest log for this application.
@@ -84,8 +93,10 @@ class PengesahanDokumen04AController extends Controller
 
 
         // Get existing extra files for this application
-        $extraFiles = ppv04aVesselExtraFile::where('application_id', $id)->get();
+        // $extraFiles = ppv04aVesselExtraFile::where('application_id', $id)->get();
 
+        //     $extraFiles = ppv04aVesselExtraFile::where('application_id', $application->id)
+        // ->get();
 
         return view('app.application.PP_PPV_04_A.pengesahandokumen', compact('application', 'logs', 'extraFiles'));
     }
@@ -96,225 +107,400 @@ class PengesahanDokumen04AController extends Controller
         return $this->create($id);
     }
 
-    public function save(Request $request, $id)
-    {
-        $application = ppv04aVesselApplication::findOrFail($id);
+    // public function save(Request $request, $id)
+    // {
+    //     $application = ppv04aVesselApplication::findOrFail($id);
 
-        $validated = $request->validate([
-            'review_status' => 'nullable|in:1,0,-1',
-            'ulasan' => 'nullable|string|max:255',
-            'approval_no' => 'nullable|string|max:255',
-        ]);
+    //     $validated = $request->validate([
+    //         'review_status' => 'nullable|in:1,0,-1',
+    //         'ulasan' => 'nullable|string|max:255',
+    //         'approval_no' => 'nullable|string|max:255',
+    //     ]);
 
-        if ($validated['review_status'] == 1 && $validated['approval_no']) {
-            $application->update([
-                'approval_ga_no' => $validated['approval_no']
-            ]);
-        }
+    //     if ($validated['review_status'] == 1 && $validated['approval_no']) {
+    //         $application->update([
+    //             'approval_ga_no' => $validated['approval_no']
+    //         ]);
+    //     }
 
-        $existingDraft = ppv04aVesselLog::where([
-            'application_id' => $application->id,
-            'created_by' => Auth::user()->id,
-            'is_active' => 0,
-        ])->latest('created_at')->first();
+    //     $existingDraft = ppv04aVesselLog::where([
+    //         'application_id' => $application->id,
+    //         'created_by' => Auth::user()->id,
+    //         'is_active' => 0,
+    //     ])->latest('created_at')->first();
 
-        if ($existingDraft) {
-            $existingDraft->update([
-                'application_status_id' => $application->application_status_id,
-                'confirmation_flag' => $validated['review_status'],
-                'remarks' => $validated['ulasan'],
-                'created_at' => now(),
-            ]);
-        } else {
-            ppv04aVesselLog::create([
-                'application_id' => $application->id,
-                'created_by' => Auth::user()->id,
-                'is_active' => 0, // Draft
-                'application_status_id' => $application->application_status_id,
-                'confirmation_flag' => $validated['review_status'],
-                'sequence_no' => '102',
-                'remarks' => $validated['ulasan'],
-                'created_at' => now(),
-            ]);
-        }
+    //     if ($existingDraft) {
+    //         $existingDraft->update([
+    //             'application_status_id' => $application->application_status_id,
+    //             'confirmation_flag' => $validated['review_status'],
+    //             'remarks' => $validated['ulasan'],
+    //             'created_at' => now(),
+    //         ]);
+    //     } else {
+    //         ppv04aVesselLog::create([
+    //             'application_id' => $application->id,
+    //             'created_by' => Auth::user()->id,
+    //             'is_active' => 0, // Draft
+    //             'application_status_id' => $application->application_status_id,
+    //             'confirmation_flag' => $validated['review_status'],
+    //             'sequence_no' => '102',
+    //             'remarks' => $validated['ulasan'],
+    //             'created_at' => now(),
+    //         ]);
+    //     }
 
-        return redirect()->route('permohonan-vesel.pengesahan-ga.index')->with('success', 'Draf berjaya disimpan!');
-    }
+    //     return redirect()->route('permohonan-vesel.pengesahan-ga.index')->with('success', 'Draf berjaya disimpan!');
+    // }
+
+    // public function submit(Request $request, $id)
+    // {
+    //     $application = ppv04aVesselApplication::findOrFail($id);
+
+    //     // Accept Miza-style field names from the view
+    //     $validated = $request->validate([
+    //         'action' => 'nullable|in:simpan,hantar',
+    //         'semakan_pkej' => 'required|in:Sah,Tidak Sah,Tidak Lengkap',
+    //         'ulasan_pkej' => 'nullable|string|max:255',
+    //         'nombor_pengesahan_dokumen' => 'nullable|numeric',
+    //         'additional_files.*.file' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:5120',
+    //         'additional_files.*.name' => 'nullable|string|max:255',
+    //     ]);
+
+    //     // Map semakan to numeric flag used by logs
+    //     $flag = match ($validated['semakan_pkej']) {
+    //         'Sah' => 1,
+    //         'Tidak Sah' => -1,
+    //         default => 0,
+    //     };
+
+    //     // Save additional files (both for draft and final)
+    //     if ($request->has('additional_files')) {
+    //         foreach ($request->additional_files as $fileData) {
+    //             if (isset($fileData['file']) && isset($fileData['name'])) {
+    //                 $file = $fileData['file'];
+    //                 $fileName = $fileData['name'];
+    //                 $filePath = $file->store('ppv04a_vessel_files', 'public');
+
+    //                 ppv04aVesselExtraFile::create([
+    //                     'application_id' => $application->id,
+    //                     'file_path' => $filePath,
+    //                     'file_name' => $fileName,
+    //                 ]);
+    //             }
+    //         }
+    //     }
+
+    //     // Draft save path
+    //     if ($request->input('action') === 'simpan') {
+    //         $existing = ppv04aVesselLog::where([
+    //             'application_id' => $application->id,
+    //             'created_by' => Auth::user()->id,
+    //             'is_active' => 0,
+    //         ])->latest('created_at')->first();
+
+    //         if ($existing) {
+    //             $existing->update([
+    //                 'application_status_id' => $application->application_status_id,
+    //                 'confirmation_flag' => $flag,
+    //                 'remarks' => $validated['ulasan_pkej'] ?? null,
+    //                 'sequence_no' => '102',
+    //                 'created_at' => now(),
+    //             ]);
+    //         } else {
+    //             ppv04aVesselLog::create([
+    //                 'application_id' => $application->id,
+    //                 'created_by' => Auth::user()->id,
+    //                 'is_active' => 0,
+    //                 'application_status_id' => $application->application_status_id,
+    //                 'confirmation_flag' => $flag,
+    //                 'sequence_no' => '102',
+    //                 'remarks' => $validated['ulasan_pkej'] ?? null,
+    //                 'created_at' => now(),
+    //             ]);
+    //         }
+
+    //         // If Sah and number provided, keep GA number as draft too
+    //         if ($flag === 1 && $request->filled('nombor_pengesahan_dokumen')) {
+    //             $application->approval_ga_no = $request->input('nombor_pengesahan_dokumen');
+    //             $application->save();
+    //         }
+
+    //         return redirect()
+    //             ->route('permohonan-vesel.pengesahan-ga.verify', $application->id)
+    //             ->with('active_tab', 'perakuan')
+    //             ->with('success', 'Draf berjaya disimpan!');
+    //     }
+
+    //     // Final submission path
+    //     DB::beginTransaction();
+    //     try {
+    //         $successMsg = 'Pengesahan berjaya dihantar!';
+    //         $finalSequenceNo = $application->sequence_no; // default to current in case branches skip updates
+    //         if ($flag === 1) { // Sah (Lulus)
+    //             // Require GA approval number
+    //             if (!$request->filled('nombor_pengesahan_dokumen')) {
+    //                 return back()->with('error', 'Nombor pengesahan diperlukan untuk status Sah.')->withInput();
+    //             }
+    //             $status103Id = DB::table('code_masters')->where('type', 'ppv04a-BDN')->where('code', '103')->value('id');
+    //             $application->update([
+    //                 'application_status_id' => $status103Id ?: $application->application_status_id,
+    //                 'approval_ga_no' => $request->input('nombor_pengesahan_dokumen'),
+    //                 'sequence_no' => '103',
+    //                 'status' => 'Pengesahan Diterima',
+    //                 'is_complete' => 1,
+    //                 'updated_at' => now(),
+    //             ]);
+    //             $finalSequenceNo = '103';
+    //             // $this->generateAndSendSuratGA($application, $request->input('nombor_pengesahan_dokumen'), 'LULUS');
+    //             $this->generateAndSendSuratGA(
+    //                 $application,
+    //                 $request->input('nombor_pengesahan_dokumen'),
+    //                 'LULUS',
+    //                 $validated['ulasan_pkej'] ?? null
+    //             );
+
+    //             $successMsg = 'Pengesahan berjaya dihantar! Emel surat GA telah dihantar.';
+    //         } elseif ($flag === -1) { // Tidak Sah
+    //             $status100Id = DB::table('code_masters')->where('type', 'ppv04a-BDN')->where('code', '100')->value('id');
+    //             $application->update([
+    //                 'application_status_id' => $status100Id ?: $application->application_status_id,
+    //                 'sequence_no' => '133',
+    //                 'status' => 'Pengesahan Ditolak',
+    //                 'is_complete' => 0,
+    //                 'updated_at' => now(),
+    //             ]);
+    //             $finalSequenceNo = '133';
+    //             $this->generateAndSendSuratGA($application, null, 'TIDAK LULUS', $validated['ulasan_pkej'] ?? null);
+    //             $successMsg = 'Pengesahan ditolak. Emel notifikasi telah dihantar.';
+    //         } else { // Tidak Lengkap
+    //             $status100Id = DB::table('code_masters')->where('type', 'ppv04a-BDN')->where('code', '100')->value('id');
+    //             $application->update([
+    //                 'application_status_id' => $status100Id ?: $application->application_status_id,
+    //                 'sequence_no' => '133',
+    //                 'status' => 'Tidak Lengkap',
+    //                 'is_complete' => 0,
+    //                 'updated_at' => now(),
+    //             ]);
+    //             $finalSequenceNo = '133';
+    //             $successMsg = 'Status dikemas kini kepada Tidak Lengkap.';
+    //         }
+
+    //         // Keep the in-memory model aligned with the final sequence so downstream logic uses the new code
+    //         $application->sequence_no = $finalSequenceNo;
+
+    //         // Promote any existing draft log to active, else create final log
+    //         $log = ppv04aVesselLog::where([
+    //             'application_id' => $application->id,
+    //             'created_by' => Auth::user()->id,
+    //             'is_active' => 0,
+    //         ])->latest('created_at')->first();
+
+    //         if ($log) {
+    //             $log->update([
+    //                 'is_active' => 1,
+    //                 'application_status_id' => $application->application_status_id,
+    //                 'confirmation_flag' => $flag,
+    //                 'sequence_no' => $finalSequenceNo,
+    //                 'remarks' => $validated['ulasan_pkej'] ?? null,
+    //                 'created_at' => now(),
+    //             ]);
+    //         } else {
+    //             ppv04aVesselLog::create([
+    //                 'application_id' => $application->id,
+    //                 'created_by' => Auth::user()->id,
+    //                 'is_active' => 1,
+    //                 'application_status_id' => $application->application_status_id,
+    //                 'confirmation_flag' => $flag,
+    //                 'sequence_no' => $finalSequenceNo,
+    //                 'remarks' => $validated['ulasan_pkej'] ?? null,
+    //                 'created_at' => now(),
+    //             ]);
+    //         }
+
+    //         DB::commit();
+    //         return redirect()->route('permohonan-vesel.pengesahan-ga.index')->with('success', $successMsg);
+
+    //     } catch (\Exception $e) {
+    //         DB::rollBack();
+    //         Log::error('Error submitting GA review: ' . $e->getMessage());
+    //         return redirect()->back()->with('error', 'Ralat berlaku semasa menghantar pengesahan. Sila cuba lagi.')->withInput();
+    //     }
+    // }
 
     public function submit(Request $request, $id)
-    {
-        $application = ppv04aVesselApplication::findOrFail($id);
+{
+    $application = ppv04aVesselApplication::findOrFail($id);
 
-        // Accept Miza-style field names from the view
-        $validated = $request->validate([
-            'action' => 'nullable|in:simpan,hantar',
-            'semakan_pkej' => 'required|in:Sah,Tidak Sah,Tidak Lengkap',
-            'ulasan_pkej' => 'nullable|string|max:255',
-            'nombor_pengesahan_dokumen' => 'nullable|numeric',
-            'additional_files.*.file' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:5120',
-            'additional_files.*.name' => 'nullable|string|max:255',
-        ]);
+    // Only final submission (no more simpan/hantar toggle)
+    $validated = $request->validate([
+        'semakan_pkej'               => 'required|in:Sah,Tidak Sah,Tidak Lengkap',
+        'ulasan_pkej'                => 'nullable|string|max:255',
+        'nombor_pengesahan_dokumen'  => 'nullable|numeric',
+        'additional_files'           => 'nullable|array',
+        'additional_files.*.file'    => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:5120',
+        'additional_files.*.name'    => 'nullable|string|max:255',
+    ]);
 
-        // Map semakan to numeric flag used by logs
-        $flag = match ($validated['semakan_pkej']) {
-            'Sah' => 1,
-            'Tidak Sah' => -1,
-            default => 0,
-        };
+    // Map semakan to numeric flag used by logs
+    $flag = match ($validated['semakan_pkej']) {
+        'Sah'         => 1,
+        'Tidak Sah'   => -1,
+        default       => 0, // Tidak Lengkap
+    };
 
-        // Save additional files (both for draft and final)
-        if ($request->has('additional_files')) {
-            foreach ($request->additional_files as $fileData) {
-                if (isset($fileData['file']) && isset($fileData['name'])) {
-                    $file = $fileData['file'];
-                    $fileName = $fileData['name'];
-                    $filePath = $file->store('ppv04a_vessel_files', 'public');
+    // Default remarks from form
+    $remarks = $validated['ulasan_pkej'] ?? null;
 
-                    ppv04aVesselExtraFile::create([
-                        'application_id' => $application->id,
-                        'file_path' => $filePath,
-                        'file_name' => $fileName,
-                    ]);
-                }
-            }
-        }
+    // Save additional files
+    if (!empty($validated['additional_files'])) {
+        foreach ($validated['additional_files'] as $fileData) {
+            if (!empty($fileData['file']) && !empty($fileData['name'])) {
+                $file = $fileData['file'];
+                $fileName = $fileData['name'];
+                $filePath = $file->store('ppv04a_vessel_files', 'public');
 
-        // Draft save path
-        if ($request->input('action') === 'simpan') {
-            $existing = ppv04aVesselLog::where([
-                'application_id' => $application->id,
-                'created_by' => Auth::user()->id,
-                'is_active' => 0,
-            ])->latest('created_at')->first();
-
-            if ($existing) {
-                $existing->update([
-                    'application_status_id' => $application->application_status_id,
-                    'confirmation_flag' => $flag,
-                    'remarks' => $validated['ulasan_pkej'] ?? null,
-                    'sequence_no' => '102',
-                    'created_at' => now(),
-                ]);
-            } else {
-                ppv04aVesselLog::create([
+                ppv04aVesselExtraFile::create([
                     'application_id' => $application->id,
-                    'created_by' => Auth::user()->id,
-                    'is_active' => 0,
-                    'application_status_id' => $application->application_status_id,
-                    'confirmation_flag' => $flag,
-                    'sequence_no' => '102',
-                    'remarks' => $validated['ulasan_pkej'] ?? null,
-                    'created_at' => now(),
+                    'file_path'      => $filePath,
+                    'file_name'      => $fileName,
                 ]);
             }
-
-            // If Sah and number provided, keep GA number as draft too
-            if ($flag === 1 && $request->filled('nombor_pengesahan_dokumen')) {
-                $application->approval_ga_no = $request->input('nombor_pengesahan_dokumen');
-                $application->save();
-            }
-
-            return redirect()
-                ->route('permohonan-vesel.pengesahan-ga.verify', $application->id)
-                ->with('active_tab', 'perakuan')
-                ->with('success', 'Draf berjaya disimpan!');
-        }
-
-        // Final submission path
-        DB::beginTransaction();
-        try {
-            $successMsg = 'Pengesahan berjaya dihantar!';
-            $finalSequenceNo = $application->sequence_no; // default to current in case branches skip updates
-            if ($flag === 1) { // Sah (Lulus)
-                // Require GA approval number
-                if (!$request->filled('nombor_pengesahan_dokumen')) {
-                    return back()->with('error', 'Nombor pengesahan diperlukan untuk status Sah.')->withInput();
-                }
-                $status103Id = DB::table('code_masters')->where('type', 'ppv04a-BDN')->where('code', '103')->value('id');
-                $application->update([
-                    'application_status_id' => $status103Id ?: $application->application_status_id,
-                    'approval_ga_no' => $request->input('nombor_pengesahan_dokumen'),
-                    'sequence_no' => '103',
-                    'status' => 'Pengesahan Diterima',
-                    'is_complete' => 1,
-                    'updated_at' => now(),
-                ]);
-                $finalSequenceNo = '102';
-                // $this->generateAndSendSuratGA($application, $request->input('nombor_pengesahan_dokumen'), 'LULUS');
-                $this->generateAndSendSuratGA(
-                    $application,
-                    $request->input('nombor_pengesahan_dokumen'),
-                    'LULUS',
-                    $validated['ulasan_pkej'] ?? null
-                );
-
-                $successMsg = 'Pengesahan berjaya dihantar! Emel surat GA telah dihantar.';
-            } elseif ($flag === -1) { // Tidak Sah
-                $status100Id = DB::table('code_masters')->where('type', 'ppv04a-BDN')->where('code', '100')->value('id');
-                $application->update([
-                    'application_status_id' => $status100Id ?: $application->application_status_id,
-                    'sequence_no' => '133',
-                    'status' => 'Pengesahan Ditolak',
-                    'is_complete' => 0,
-                    'updated_at' => now(),
-                ]);
-                $finalSequenceNo = '133';
-                $this->generateAndSendSuratGA($application, null, 'TIDAK LULUS', $validated['ulasan_pkej'] ?? null);
-                $successMsg = 'Pengesahan ditolak. Emel notifikasi telah dihantar.';
-            } else { // Tidak Lengkap
-                $status100Id = DB::table('code_masters')->where('type', 'ppv04a-BDN')->where('code', '100')->value('id');
-                $application->update([
-                    'application_status_id' => $status100Id ?: $application->application_status_id,
-                    'sequence_no' => '133',
-                    'status' => 'Tidak Lengkap',
-                    'is_complete' => 0,
-                    'updated_at' => now(),
-                ]);
-                $finalSequenceNo = '133';
-                $successMsg = 'Status dikemas kini kepada Tidak Lengkap.';
-            }
-
-            // Keep the in-memory model aligned with the final sequence so downstream logic uses the new code
-            $application->sequence_no = $finalSequenceNo;
-
-            // Promote any existing draft log to active, else create final log
-            $log = ppv04aVesselLog::where([
-                'application_id' => $application->id,
-                'created_by' => Auth::user()->id,
-                'is_active' => 0,
-            ])->latest('created_at')->first();
-
-            if ($log) {
-                $log->update([
-                    'is_active' => 1,
-                    'application_status_id' => $application->application_status_id,
-                    'confirmation_flag' => $flag,
-                    'sequence_no' => $finalSequenceNo,
-                    'remarks' => $validated['ulasan_pkej'] ?? null,
-                    'created_at' => now(),
-                ]);
-            } else {
-                ppv04aVesselLog::create([
-                    'application_id' => $application->id,
-                    'created_by' => Auth::user()->id,
-                    'is_active' => 1,
-                    'application_status_id' => $application->application_status_id,
-                    'confirmation_flag' => $flag,
-                    'sequence_no' => $finalSequenceNo,
-                    'remarks' => $validated['ulasan_pkej'] ?? null,
-                    'created_at' => now(),
-                ]);
-            }
-
-            DB::commit();
-            return redirect()->route('permohonan-vesel.pengesahan-ga.index')->with('success', $successMsg);
-
-        } catch (\Exception $e) {
-            DB::rollBack();
-            Log::error('Error submitting GA review: ' . $e->getMessage());
-            return redirect()->back()->with('error', 'Ralat berlaku semasa menghantar pengesahan. Sila cuba lagi.')->withInput();
         }
     }
+
+    DB::beginTransaction();
+
+    try {
+        $successMsg      = 'Pengesahan berjaya dihantar!';
+        $finalSequenceNo = $application->sequence_no; // default fallback
+
+        if ($flag === 1) {
+            // SAH (Lulus) – GA number is mandatory
+            if (!$request->filled('nombor_pengesahan_dokumen')) {
+                return back()
+                    ->with('error', 'Nombor pengesahan diperlukan untuk status Sah.')
+                    ->withInput();
+            }
+
+            $status103Id = DB::table('code_masters')
+                ->where('type', 'ppv04a-BDN')
+                ->where('code', '103')
+                ->value('id');
+
+            $gaNumber = $request->input('nombor_pengesahan_dokumen');
+
+            $application->update([
+                'application_status_id' => $status103Id ?: $application->application_status_id,
+                'approval_ga_no'        => $gaNumber,
+                'sequence_no'           => '103',
+                'status'                => 'Pengesahan Diterima',
+                'is_complete'           => 1,
+                'updated_at'            => now(),
+            ]);
+
+            $finalSequenceNo = '103';
+
+            // If no manual ulasan, force a default remark for 103
+            if (empty($remarks)) {
+                $remarks = 'Pengesahan GA Berjaya';
+            }
+
+            $this->generateAndSendSuratGA(
+                $application,
+                $gaNumber,
+                'LULUS',
+                $validated['ulasan_pkej'] ?? null
+            );
+
+            $successMsg = 'Pengesahan berjaya dihantar! Emel surat GA telah dihantar.';
+        } elseif ($flag === -1) {
+            // TIDAK SAH
+            $status100Id = DB::table('code_masters')
+                ->where('type', 'ppv04a-BDN')
+                ->where('code', '100')
+                ->value('id');
+
+            $application->update([
+                'application_status_id' => $status100Id ?: $application->application_status_id,
+                'sequence_no'           => '133',
+                'status'                => 'Pengesahan Ditolak',
+                'is_complete'           => 0,
+                'updated_at'            => now(),
+            ]);
+
+            $finalSequenceNo = '133';
+
+            $this->generateAndSendSuratGA(
+                $application,
+                null,
+                'TIDAK LULUS',
+                $validated['ulasan_pkej'] ?? null
+            );
+
+            $successMsg = 'Pengesahan ditolak. Emel notifikasi telah dihantar.';
+        } else {
+            // TIDAK LENGKAP
+            $status100Id = DB::table('code_masters')
+                ->where('type', 'ppv04a-BDN')
+                ->where('code', '100')
+                ->value('id');
+
+            $application->update([
+                'application_status_id' => $status100Id ?: $application->application_status_id,
+                'sequence_no'           => '133',
+                'status'                => 'Tidak Lengkap',
+                'is_complete'           => 0,
+                'updated_at'            => now(),
+            ]);
+
+            $finalSequenceNo = '133';
+            $successMsg      = 'Status dikemas kini kepada Tidak Lengkap.';
+        }
+
+        // Make sure the in-memory model has the final sequence
+        $application->sequence_no = $finalSequenceNo;
+
+        // If there is any existing DRAFT by this user, promote it; otherwise create a fresh active log
+        $log = ppv04aVesselLog::where([
+            'application_id' => $application->id,
+            'created_by'     => Auth::user()->id,
+            'is_active'      => 0,
+        ])->latest('created_at')->first();
+
+        $logData = [
+            'application_status_id' => $application->application_status_id,
+            'confirmation_flag'     => $flag,
+            'sequence_no'           => $finalSequenceNo,
+            'remarks'               => $remarks,
+            'created_at'            => now(),
+            'is_active'             => 1,
+        ];
+
+        if ($log) {
+            $log->update($logData);
+        } else {
+            ppv04aVesselLog::create(array_merge($logData, [
+                'application_id' => $application->id,
+                'created_by'     => Auth::user()->id,
+            ]));
+        }
+
+        DB::commit();
+
+        return redirect()
+            ->route('permohonan-vesel.pengesahan-ga.index')
+            ->with('success', $successMsg);
+    } catch (\Exception $e) {
+        DB::rollBack();
+        Log::error('Error submitting GA review: ' . $e->getMessage());
+
+        return redirect()
+            ->back()
+            ->with('error', 'Ralat berlaku semasa menghantar pengesahan. Sila cuba lagi.')
+            ->withInput();
+    }
+}
+
 
     // Stream document inline
     public function viewDocument(Request $request)
@@ -360,52 +546,106 @@ class PengesahanDokumen04AController extends Controller
         return $app->{$field} ?? null;
     }
 
+    // private function generateAndSendSuratGA($application, $approvalNo, $status, $ulasan)
+    // {
+    //     try {
+
+    //         if (!$ulasan) {
+    //             $ulasan = "Tiada Ulasan";
+    //         }
+
+    //         // Prepare data for the email template
+    //         $data = [
+    //             'application' => $application,
+    //             'date' => Carbon::now()->format('d/m/Y'),
+    //             'staff_name' => Auth::user()->name,
+    //             'meeting_title' => 'KEPUTUSAN PELAN LAKARAN VESEL (SGA)',
+    //             'ga_no' => $approvalNo,
+    //             'status' => $status,
+    //             'ulasan' => $ulasan,
+    //         ];
+
+    //         // Generate PDF using existing template
+    //         $pdf = Pdf::loadView('mail.JanaSuratGAppv04a', $data);
+    //         $pdfContent = $pdf->output();
+
+    //         // Save PDF to storage
+    //         $fileName = 'Surat_GA_' . $application->vessel->no_pendaftaran . '_' . date('Y-m-d_H-i-s') . '.pdf';
+    //         $filePath = 'surat_ga/' . $fileName;
+    //         Storage::disk('public')->put($filePath, $pdfContent);
+
+    //         // Save to archive table (PPV04A version)
+    //         ppv04aVesselArchive::create([
+    //             'application_id' => $application->id,
+    //             'file_path' => $filePath,
+    //             'file_name' => $fileName,
+    //         ]);
+
+    //         // Send email (PPV04A mailable)
+    //         Mail::to($application->user->email)->send(new JanaSuratGAppv04a($data));
+
+    //         Log::info('Surat GA generated and sent successfully for application: ' . $application->id . ' with status: ' . $status);
+
+    //     } catch (\Exception $e) {
+
+    //         Log::error('Error generating/sending Surat GA: ' . $e->getMessage());
+    //         throw $e;
+    //     }
+    // }
+
     private function generateAndSendSuratGA($application, $approvalNo, $status, $ulasan)
-    {
-        try {
+{
+    try {
 
-            if (!$ulasan) {
-                $ulasan = "Tiada Ulasan";
-            }
-
-            // Prepare data for the email template
-            $data = [
-                'application' => $application,
-                'date' => Carbon::now()->format('d/m/Y'),
-                'staff_name' => Auth::user()->name,
-                'meeting_title' => 'KEPUTUSAN PELAN LAKARAN VESEL (SGA)',
-                'ga_no' => $approvalNo,
-                'status' => $status,
-                'ulasan' => $ulasan,
-            ];
-
-            // Generate PDF using existing template
-            $pdf = Pdf::loadView('mail.JanaSuratGAppv04a', $data);
-            $pdfContent = $pdf->output();
-
-            // Save PDF to storage
-            $fileName = 'Surat_GA_' . $application->vessel->no_pendaftaran . '_' . date('Y-m-d_H-i-s') . '.pdf';
-            $filePath = 'surat_ga/' . $fileName;
-            Storage::disk('public')->put($filePath, $pdfContent);
-
-            // Save to archive table (PPV04A version)
-            ppv04aVesselArchive::create([
-                'application_id' => $application->id,
-                'file_path' => $filePath,
-                'file_name' => $fileName,
-            ]);
-
-            // Send email (PPV04A mailable)
-            Mail::to($application->user->email)->send(new JanaSuratGAppv04a($data));
-
-            Log::info('Surat GA generated and sent successfully for application: ' . $application->id . ' with status: ' . $status);
-
-        } catch (\Exception $e) {
-
-            Log::error('Error generating/sending Surat GA: ' . $e->getMessage());
-            throw $e;
+        // Default ulasan if none provided
+        if (!$ulasan) {
+            $ulasan = "Tiada Ulasan";
         }
+
+        // Prepare data for the email / PDF template
+        $data = [
+            'application'   => $application,
+            'date'          => Carbon::now()->format('d/m/Y'),
+            'staff_name'    => Auth::user()->name,
+            'meeting_title' => 'KEPUTUSAN PELAN LAKARAN VESEL (SGA)',
+            'ga_no'         => $approvalNo,
+            'status'        => $status,
+            'ulasan'        => $ulasan,
+        ];
+
+        // Generate PDF (PPV04A view)
+        $pdf = Pdf::loadView('mail.JanaSuratGAppv04a', $data);
+        $pdfContent = $pdf->output();
+
+        // Save PDF to storage
+        $fileName = 'Surat_GA_' . $application->vessel->no_pendaftaran . '_' . date('Y-m-d_H-i-s') . '.pdf';
+        $filePath = 'surat_ga/' . $fileName;
+        Storage::disk('public')->put($filePath, $pdfContent);
+
+        // Save to PPV04A archive table
+        ppv04aVesselArchive::create([
+            'application_id' => $application->id,
+            'file_path'      => $filePath,
+            'file_name'      => $fileName,
+        ]);
+
+        // Send email (PPV04A mailable)
+        Mail::to($application->user->email)->send(new JanaSuratGAppv04a($data));
+
+        Log::info(
+            'Surat GA generated and sent successfully for PPV04A application: '
+            . $application->id . ' with status: ' . $status
+        );
+
+    } catch (\Exception $e) {
+
+        Log::error('Error generating/sending Surat GA (PPV04A): ' . $e->getMessage());
+        throw $e;
     }
+}
+
+
+
 }
 
 //     private function generateAndSendSuratGA($application, $approvalNo, $status = 'LULUS', $ulasan = null)

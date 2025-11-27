@@ -9,6 +9,7 @@ use App\Models\CodeMaster;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\PP_PPV_04_A\ppv04aVesselExtraFile;
 use Illuminate\Support\Str;
 
 class ppv04aVesselApplication extends Model
@@ -115,4 +116,10 @@ class ppv04aVesselApplication extends Model
     {
         return $this->hasOne(ppv04aVesselSlp::class, 'application_id');
     }
+
+    public function extraFiles()
+{
+    return $this->hasMany(ppv04aVesselExtraFile::class, 'application_id');
+}
+
 }

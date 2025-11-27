@@ -110,7 +110,7 @@
                                     </tr>
                                 @endforelse
                         </tbody>
-                    </table> --}}
+                    </table> --}
 
                     <!-- Pagination Footer -->
 

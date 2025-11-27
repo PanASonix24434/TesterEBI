@@ -77,6 +77,16 @@
 <body>
 
 @php
+    $meetingData = is_object($meetingData ?? null) ? $meetingData : (object) ($meetingData ?? []);
+    $meetingData->attendees = $meetingData->attendees ?? [];
+    $meetingData->absentees = $meetingData->absentees ?? [];
+    $meetingData->chairman_remarks = $meetingData->chairman_remarks ?? [];
+    $meetingData->discussion_items = $meetingData->discussion_items ?? [];
+    $meetingData->other_matters = $meetingData->other_matters ?? [];
+    $meetingData->adjourned_at = $meetingData->adjourned_at ?? null;
+    $meetingData->approved_by = $meetingData->approved_by ?? [];
+    $meetingData->prepared_by = $meetingData->prepared_by ?? [];
+
     $meeting = (object) [
         'reference_no' => $meetingData->file_ref ?? $meetingData->ref_number ?? $meetingData->reference_number ?? null,
         'title' => $meetingData->title ?? null,
@@ -86,69 +96,6 @@
         'mc' => $meetingData->chairman ?? null,
         'note_taker' => $meetingData->secretary ?? null,
     ];
-
-    $attendeesCollection = collect($meetingData->attendees ?? [])->map(function ($attendee) {
-        return (object) [
-            'name' => $attendee['name'] ?? 'N/A',
-            'position' => $attendee['position'] ?? 'N/A',
-            'status' => 'hadir',
-        ];
-    });
-
-    $absenteesCollection = collect($meetingData->absentees ?? [])->map(function ($attendee) {
-        return (object) [
-            'name' => $attendee['name'] ?? 'N/A',
-            'position' => $attendee['position'] ?? 'N/A',
-            'status' => 'tidak_hadir',
-        ];
-    });
-
-    $attendees = $attendeesCollection->merge($absenteesCollection);
-
-    $contents = collect();
-
-    foreach ($meetingData->chairman_remarks ?? [] as $remark) {
-        if (!empty($remark['matter']) || !empty($remark['action'])) {
-            $contents->push((object) [
-                'section' => 'pengerusi',
-                'perkara' => $remark['matter'] ?? '',
-                'tindakan' => $remark['action'] ?? '',
-            ]);
-        }
-    }
-
-    foreach ($meetingData->discussion_items ?? [] as $item) {
-        if (!empty($item['points'])) {
-            foreach ($item['points'] as $point) {
-                if (!empty($point['matter']) || !empty($point['action']) || !empty($item['title'])) {
-                    $perkara = trim(($item['title'] ?? '') . "\n" . ($point['matter'] ?? ''));
-                    $contents->push((object) [
-                        'section' => 'perbincangan',
-                        'perkara' => $perkara,
-                        'tindakan' => $point['action'] ?? '',
-                    ]);
-                }
-            }
-        }
-    }
-
-    foreach ($meetingData->other_matters ?? [] as $matter) {
-        if (!empty($matter['matter']) || !empty($matter['action'])) {
-            $contents->push((object) [
-                'section' => 'hal',
-                'perkara' => $matter['matter'] ?? '',
-                'tindakan' => $matter['action'] ?? '',
-            ]);
-        }
-    }
-
-    if (!empty($meetingData->adjourned_at)) {
-        $contents->push((object) [
-            'section' => 'penutup',
-            'perkara' => $meetingData->adjourned_at,
-            'tindakan' => null,
-        ]);
-    }
 @endphp
 
 <div class="container">
@@ -194,10 +141,10 @@
             <tr>
                 <td class="label-col" style="vertical-align: middle;">Kehadiran</td>
                 <td colspan="3">
-                    @if($attendees->where('status', 'hadir')->count() > 0)
+                    @if(!empty($meetingData->attendees))
                         <ol style="margin:0; padding-left: 20px;">
-                            @foreach($attendees->where('status', 'hadir') as $attendee)
-                                <li>{{ $attendee->name }} - {{ $attendee->position ?? 'N/A' }}</li>
+                            @foreach($meetingData->attendees as $attendee)
+                                <li>{{ $attendee['name'] ?? 'N/A' }} - {{ $attendee['position'] ?? 'N/A' }}</li>
                             @endforeach
                         </ol>
                     @else
@@ -208,10 +155,10 @@
             <tr>
                 <td class="label-col" style="vertical-align: middle;">Tidak Hadir dengan Maaf</td>
                 <td colspan="3">
-                    @if($attendees->where('status', 'tidak_hadir')->count() > 0)
+                    @if(!empty($meetingData->absentees))
                          <ol style="margin:0; padding-left: 20px;">
-                            @foreach($attendees->where('status', 'tidak_hadir') as $attendee)
-                                <li>{{ $attendee->name }} - {{ $attendee->position ?? 'N/A' }}</li>
+                            @foreach($meetingData->absentees as $attendee)
+                                <li>{{ $attendee['name'] ?? 'N/A' }} - {{ $attendee['position'] ?? 'N/A' }}</li>
                             @endforeach
                         </ol>
                     @else
@@ -233,11 +180,11 @@
             </tr>
         </thead>
         <tbody>
-            @forelse($contents->where('section', 'pengerusi') as $index => $content)
+            @forelse($meetingData->chairman_remarks as $index => $remark)
             <tr>
-                <td class="text-center">{{ $loop->iteration }}</td>
-                <td>{!! nl2br(e($content->perkara)) !!}</td>
-                <td>{{ $content->tindakan ?? '' }}</td>
+                <td class="text-center">{{ $index + 1 }}</td>
+                <td>{!! nl2br(e($remark['matter'] ?? '')) !!}</td>
+                <td>{{ $remark['action'] ?? '' }}</td>
             </tr>
             @empty
             <tr>
@@ -265,18 +212,32 @@
             </tr>
         </thead>
         <tbody>
-            @forelse($contents->where('section', 'perbincangan') as $index => $content)
-            <tr>
-                <td class="text-center">{{ $loop->iteration }}</td>
-                <td>{!! nl2br(e($content->perkara)) !!}</td>
-                <td>{{ $content->tindakan ?? '' }}</td>
-            </tr>
+            @forelse($meetingData->discussion_items as $index => $item)
+                <tr style="background-color: #f5f5f5;">
+                    <td class="text-center">{{ $index + 1 }}.0</td>
+                    <td colspan="2"><strong>{{ $item['title'] ?? 'Perbincangan' }}</strong></td>
+                </tr>
+                @if(!empty($item['points']))
+                    @foreach($item['points'] as $pointIndex => $point)
+                        <tr>
+                            <td class="text-center">{{ $index + 1 }}.{{ $pointIndex + 1 }}</td>
+                            <td>{!! nl2br(e($point['matter'] ?? '')) !!}</td>
+                            <td>{{ $point['action'] ?? '' }}</td>
+                        </tr>
+                    @endforeach
+                @else
+                    <tr>
+                        <td>&nbsp;</td>
+                        <td>(Tiada perbincangan lanjut)</td>
+                        <td></td>
+                    </tr>
+                @endif
             @empty
-            <tr>
-                <td>&nbsp;</td>
-                <td>Tiada agenda perbincangan.</td>
-                <td></td>
-            </tr>
+                <tr>
+                    <td>&nbsp;</td>
+                    <td>Tiada agenda perbincangan.</td>
+                    <td></td>
+                </tr>
             @endforelse
         </tbody>
     </table>
@@ -292,11 +253,11 @@
             </tr>
         </thead>
         <tbody>
-            @forelse($contents->where('section', 'hal') as $index => $content)
+            @forelse($meetingData->other_matters as $index => $matter)
             <tr>
-                <td class="text-center">{{ $loop->iteration }}</td>
-                <td>{!! nl2br(e($content->perkara)) !!}</td>
-                <td>{{ $content->tindakan ?? '' }}</td>
+                <td class="text-center">{{ $index + 1 }}</td>
+                <td>{!! nl2br(e($matter['matter'] ?? '')) !!}</td>
+                <td>{{ $matter['action'] ?? '' }}</td>
             </tr>
             @empty
             <tr>
@@ -318,17 +279,26 @@
             </tr>
         </thead>
         <tbody>
-            @forelse($contents->where('section', 'penutup') as $index => $content)
-            <tr>
-                <td class="text-center">{{ $loop->iteration }}</td>
-                <td>{!! nl2br(e($content->perkara)) !!}</td>
-            </tr>
-            @empty
-            <tr>
-                <td class="text-center">1</td>
-                <td>Mesyuarat ditangguhkan pada ...</td>
-            </tr>
-            @endforelse
+            @php
+                $adjournedEntries = collect(explode(';', $meetingData->adjourned_at ?? ''))
+                    ->map(fn($line) => trim($line))
+                    ->filter()
+                    ->values();
+            @endphp
+
+            @if($adjournedEntries->isNotEmpty())
+                @foreach($adjournedEntries as $index => $entry)
+                    <tr>
+                        <td class="text-center">{{ $index + 1 }}</td>
+                        <td>{!! nl2br(e($entry)) !!}</td>
+                    </tr>
+                @endforeach
+            @else
+                <tr>
+                    <td class="text-center">1</td>
+                    <td>Mesyuarat ditangguhkan pada ...</td>
+                </tr>
+            @endif
         </tbody>
     </table>
 
