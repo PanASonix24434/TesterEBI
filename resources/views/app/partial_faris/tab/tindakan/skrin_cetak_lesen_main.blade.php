@@ -20,7 +20,7 @@
 
 {{-- Partial rendered now but hidden; only shown after success --}}
 <div id="partial-wrap" class="d-none mt-3">
-    @include('app.partial.tab.tindakan.skrin_cetak_lesen', [])
+    @include('app.partial_faris.tab.tindakan.skrin_cetak_lesen', [])
 </div>
 
 <script>

@@ -1,4 +1,9 @@
 <!DOCTYPE html>
+
+@php
+    use App\Models\Helper;
+@endphp
+
 <html lang="ms">
 
     <head>
@@ -152,7 +157,7 @@
                         <!-- Row 3 -->
                         <tr>
                             <td>Nama Pemunya (Individu / Syarikat)</td>
-                            <td class="value" colspan="5">{{ $profileUser->name ?? '-' }}</td>
+                            <td class="value" colspan="5">{{ strtoupper($profileUser->name) ?? '-' }}</td>
                         </tr>
 
                         <!-- Row 4 -->
@@ -166,14 +171,15 @@
                         <!-- Row 5 -->
                         <tr>
                             <td>Alamat</td>
-                            <td class="value" colspan="5">{{ $profileUser->address1 ?? '-' }} {{ $profileUser->address2 ?? '-' }}
-                                {{ $profileUser->address3 ?? '' }}</td>
+                            <td class="value" colspan="5">{{ strtoupper($profileUser->address1) ?? '-' }},
+                                {{ strtoupper($profileUser->address2) ?? '-' }},
+                                {{ strtoupper($profileUser->address3) ?? '' }}</td>
                         </tr>
 
                         <!-- Row 6 -->
                         <tr>
                             <td class="bg-blue">Jenis Kulit Vesel</td>
-                            <td class="value" colspan="2">{{ $latestInspection->lpiInspections->hull_type }}</td>
+                            <td class="value" colspan="2">{{ strtoupper($latestInspection->lpiInspections->hull_type) }}</td>
                             <td class="bg-blue">Bil. Kru Maksimum</td>
                             <td class="value" colspan="2">{{ strtoupper('-' ?? '-') }}</td>
                         </tr>
@@ -231,15 +237,16 @@
                         <!-- Row 13 -->
                         <tr>
                             <td class="bg-blue">Pangkalan Vesel</td>
-                            <td class="value" colspan="3">{{ strtoupper($vessel->base_main ?? '-') }}</td>
+                            <td class="value" colspan="3">{{ strtoupper(Helper::getLandingBasedNameById($mainLandingBaseId) ?? '-') }}
+                            </td>
                             <td class="bg-grey">Negeri</td>
-                            <td class="value">{{ strtoupper( $vessel->state->name ?? '-') }}</td>
+                            <td class="value">{{ strtoupper(Helper::getLandingBaseStateNameById($mainLandingBaseId) ?? '-') }}</td>
                         </tr>
 
                         <!-- Row 14 -->
                         <tr>
                             <td class="bg-blue">Pangkalan Tambahan</td>
-                            <td class="value" colspan="5">{{ strtoupper('-' ?? '-') }}</td>
+                            <td class="value" colspan="5">{{ strtoupper(Helper::getLandingBasedNameById($addtionalLandingBaseId) ?? '-') }}</td>
                         </tr>
 
                         <!-- Row 15 & 16 -->
@@ -247,12 +254,12 @@
                             <td class="bg-blue" rowspan="2">Peralatan Menangkap Ikan / Fungsi Vesel</td>
                             <td class="bg-grey">Utama</td>
                             <td class="value" colspan="4">
-                                {{ strtoupper($latestInspection->lpiInspections->equipmentDetail->main_equipment_id ?? '-') }}</td>
+                                {{ strtoupper(Helper::getCodeMasterNameById($mainEquipment) ?? '-') }}</td>
                         </tr>
                         <tr>
                             <td class="bg-grey">Tambahan</td>
                             <td class="value" colspan="4">
-                                {{ strtoupper($latestInspection->lpiInspections->equipmentDetail->addtional_equipment_id ?? '-') }}</td>
+                                {{ strtoupper(Helper::getCodeMasterNameById($additionalEquipment) ?? '-') }}</td>
 
                         </tr>
                     </tbody>

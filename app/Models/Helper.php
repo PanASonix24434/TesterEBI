@@ -53,14 +53,12 @@ class Helper extends Model
             foreach ($strs as $key => $value) {
                 if ($key == $lastkey) {
                     $array[] = Str::singular($value);
-                }
-                else {
+                } else {
                     $array[] = $value;
                 }
             }
             $new_str = $localize ? strtolower(implode('_', $array)) : implode(' ', $array);
-        }
-        else {
+        } else {
             $new_str = Str::singular($str);
         }
         return $localize ? Helper::localize($new_str) : $new_str;
@@ -95,13 +93,13 @@ class Helper extends Model
 
             return $x_display;
         }
-      
+
         return $num;
     }
 
     public function limitTextLength($text, $length = 50)
     {
-        return strlen($text) > $length ? substr($text, 0, $length).'...' : $text;
+        return strlen($text) > $length ? substr($text, 0, $length) . '...' : $text;
     }
 
     public function isEmptyArray($array)
@@ -130,14 +128,13 @@ class Helper extends Model
             if (!empty($parent_type)) {
                 $parent_id = $this->getCodeMasterIdByTypeName($parent_type, $parent_name);
                 $code_masters->where('parent_id', $parent_id);
-            }
-            else {
+            } else {
                 $code_masters->where('parent_name', $parent_name);
             }
         }
 
         $code_masters->where('is_active', true);
-        
+
         return $orderBy ? $code_masters->orderBy('order')->get() : $code_masters->orderBy('name')->get();
     }
 
@@ -152,14 +149,13 @@ class Helper extends Model
             if (!empty($parent_type)) {
                 $parent_id = $this->getCodeMasterIdByTypeName($parent_type, $parent_name);
                 $code_masters->where('parent_id', $parent_id);
-            }
-            else {
+            } else {
                 $code_masters->where('parent_name', $parent_name);
             }
         }
 
         $code_masters->where('is_active', true);
-        
+
         return $orderBy ? $code_masters->orderBy('order')->get() : $code_masters->orderBy('order')->get();
     }
 
@@ -172,7 +168,7 @@ class Helper extends Model
         }
 
         $code_masters->where('is_active', true);
-        
+
         return $orderBy ? $code_masters->orderBy('order')->get(['name']) : $code_masters->orderBy('name')->get(['name']);
     }
 
@@ -181,9 +177,9 @@ class Helper extends Model
         return !empty(CodeMaster::find($id)) ? CodeMaster::find($id) : null;
     }
 
-    public function getCodeMasterNameById($id)
+    public static function getCodeMasterNameById($id): string
     {
-        return !empty(CodeMaster::find($id)) ? CodeMaster::find($id)->name : '';
+        return CodeMaster::whereKey($id)->value('name') ?? '';
     }
 
     //Asyraf
@@ -233,35 +229,36 @@ class Helper extends Model
 
     public static function getCodeMasterNameByTypeCode($type, $code)
     {
-		$code_master = CodeMaster::where('type', $type)->where('name', $code)->first();
-		
-		if ( !is_null($code_master) ) 
-			return $code_master;
-		else
-			return '';
+        $code_master = CodeMaster::where('type', $type)->where('name', $code)->first();
+
+        if (!is_null($code_master))
+            return $code_master;
+        else
+            return '';
     }
-	
-	public function getCodeMasterNameByTypeLikeCode($type, $code)
+
+    public function getCodeMasterNameByTypeLikeCode($type, $code)
     {
-		$code_master = CodeMaster::where('type', $type)->where('code','like', $code)->get();
-		
-		if ( !is_null($code_master) ) 
-			return $code_master;
-		else
-			return '';
+        $code_master = CodeMaster::where('type', $type)->where('code', 'like', $code)->get();
+
+        if (!is_null($code_master))
+            return $code_master;
+        else
+            return '';
     }
 
     public function getCodeMasterNameByTypeLikeCodeOrder($type, $code)
     {
-		$code_master = CodeMaster::where('type', $type)->where('code','like', $code)->orderBy('order')->get();
-		
-		if ( !is_null($code_master) ) 
-			return $code_master;
-		else
-			return '';
+        $code_master = CodeMaster::where('type', $type)->where('code', 'like', $code)->orderBy('order')->get();
+
+        if (!is_null($code_master))
+            return $code_master;
+        else
+            return '';
     }
 
-    public function getCodeMasterIdByTypeName($type, $name) {
+    public function getCodeMasterIdByTypeName($type, $name)
+    {
         $name = ucwords(strtolower($name));
         return !empty(CodeMaster::where('type', $type)->where('name', $name)->first()) ? CodeMaster::where('type', $type)->where('name', $name)->first()->id : '';
     }
@@ -275,8 +272,7 @@ class Helper extends Model
                 $query->where('name', $name)
                     ->orWhere('code', $code);
             });
-        }
-        else {
+        } else {
             $code_master->where('name', $name);
         }
 
@@ -329,47 +325,48 @@ class Helper extends Model
         return !empty(Entity::find($id)) ? Entity::find($id)->entity_name : '';
     }
 
-    public function getRoleIdByRoleName($name) {
+    public function getRoleIdByRoleName($name)
+    {
         //$name = ucwords(strtolower($name));
         return !empty(Role::where('name', $name)->first()) ? Role::where('name', $name)->first()->id : '';
     }
-	
-	public function getEntityNameByStateId($id)
+
+    public function getEntityNameByStateId($id)
     {
-		$cm = CodeMaster::where('id', $id)->first();
-		$branch = Entity::where('state_code', $cm->code)
-                        ->where('entity_level','3')
-                        ->get();
-		
-		if ( !is_null($branch) ) 
-			return $branch;
-		else
-			return '';
+        $cm = CodeMaster::where('id', $id)->first();
+        $branch = Entity::where('state_code', $cm->code)
+            ->where('entity_level', '3')
+            ->get();
+
+        if (!is_null($branch))
+            return $branch;
+        else
+            return '';
     }
 
     //Asyraf
     public function getPostcodeByDistrict($id)
     {
-		$postcode = Postcode::where('district_id', $id)->get();
-		
-		if ( !is_null($postcode) ) 
-			return $postcode;
-		else
-			return '';
+        $postcode = Postcode::where('district_id', $id)->get();
+
+        if (!is_null($postcode))
+            return $postcode;
+        else
+            return '';
     }
 
     //Asyraf
     public function getJuruauditByRole($id)
     {
-		$juruaudit = User::where('users.is_active', true)
-        ->join('user_role','user_role.user_id','=','users.id')
-        ->join('roles','roles.id','=','user_role.role_id')
-        ->where('roles.id','=',$id);
-		
-		if ( !is_null($juruaudit) ) 
-			return $juruaudit->select('users.*')->get();
-		else
-			return '';
+        $juruaudit = User::where('users.is_active', true)
+            ->join('user_role', 'user_role.user_id', '=', 'users.id')
+            ->join('roles', 'roles.id', '=', 'user_role.role_id')
+            ->where('roles.id', '=', $id);
+
+        if (!is_null($juruaudit))
+            return $juruaudit->select('users.*')->get();
+        else
+            return '';
     }
 
     public function getLabNameById($id)
@@ -399,21 +396,21 @@ class Helper extends Model
         ->join('add_hatcheries', 'hatcheries_add_shrimps.hatcheries_species_id', '=', 'add_hatcheries.id')->first();*/
 
         $juruaudit = HatcheriesChecklistsPengawaiSokongDetails::where('hatcheries_checklists_pengawai_sokong_details.id', $id)
-        ->join('hatcheries_add_shrimps', 'hatcheries_checklists_pengawai_sokong_details.jenis_udang_id', '=', 'hatcheries_add_shrimps.id')
-        ->join('add_hatcheries', 'hatcheries_add_shrimps.hatcheries_species_id', '=', 'add_hatcheries.id')
-        ->first();
+            ->join('hatcheries_add_shrimps', 'hatcheries_checklists_pengawai_sokong_details.jenis_udang_id', '=', 'hatcheries_add_shrimps.id')
+            ->join('add_hatcheries', 'hatcheries_add_shrimps.hatcheries_species_id', '=', 'add_hatcheries.id')
+            ->first();
 
         $id = $juruaudit->id;
-            
+
         return !empty(AddHatcheries::find($id)) ? AddHatcheries::find($id) : null;
     }
     public function getAddHatcheriesById3($id)
     {
         //$juruaudit = HatcheriesAddShrimp::where('id', $id)->first();
         $juruaudit = HatcheriesChecklistsPengawaiSokongDetails::where('hatcheries_checklists_pengawai_sokong_details.id', $id)
-        ->join('hatcheries_add_shrimps', 'hatcheries_checklists_pengawai_sokong_details.jenis_udang_id', '=', 'hatcheries_add_shrimps.id')
-        ->first();
-		
+            ->join('hatcheries_add_shrimps', 'hatcheries_checklists_pengawai_sokong_details.jenis_udang_id', '=', 'hatcheries_add_shrimps.id')
+            ->first();
+
         $id = $juruaudit->id;
 
         return !empty(HatcheriesAddShrimp::find($id)) ? HatcheriesAddShrimp::find($id) : null;
@@ -422,8 +419,8 @@ class Helper extends Model
     {
         //$juruaudit = HatcheriesAddShrimp::where('id', $id)->first();
         $juruaudit = HatcheriesChecklistsPengawaiSokongDetails::where('id', $id)
-        ->first();
-		
+            ->first();
+
         $id = $juruaudit->id;
 
         return !empty(HatcheriesChecklistsPengawaiSokongDetails::find($id)) ? HatcheriesChecklistsPengawaiSokongDetails::find($id) : null;
@@ -431,17 +428,41 @@ class Helper extends Model
     public function getNamaPenuhById($id)
     {
         $juruaudit = AngkutFQ01BBorangs::where('fq01_id', $id)
-        ->first();
-        if(!empty($juruaudit)){
+            ->first();
+        if (!empty($juruaudit)) {
             //$id = $juruaudit->id;
             $nama_penuh = $juruaudit->nama_penuh;
-        }else{
+        } else {
             //$id = null;
             $nama_penuh = null;
         }
 
         return $nama_penuh;
     }
+
+    // Faris --------------------------------------------------------------------------------
+
+    public static function getLandingBaseById($id): ?LandingBase
+    {
+        return LandingBase::find($id);
+    }
+
+    public static function getLandingBasedNameById($id): string
+    {
+        return LandingBase::whereKey($id)->value('name') ?? '';
+    }
+
+    public static function getLandingBaseStateNameById(string $landingBaseId): string
+    {
+        $stateId = LandingBase::whereKey($landingBaseId)->value('state_id');
+
+        if (!$stateId) return '';
+
+        return CodeMaster::whereKey($stateId)->value('name') ?? '';
+     
+    }
+
+    // Faris --------------------------------------------------------------------------------
 
     //Nazran
     public function getCodeMasterCountryNameById($id)
@@ -467,12 +488,12 @@ class Helper extends Model
     //Asyraf
     public function getSpeciesBySpeciesTypeId($id)
     {
-		$species = Species::where('species_type_id', $id)->get();
-		
-		if ( !is_null($species) ) 
-			return $species;
-		else
-			return '';
+        $species = Species::where('species_type_id', $id)->get();
+
+        if (!is_null($species))
+            return $species;
+        else
+            return '';
     }
 
     //nazran - pensempalan ikan
@@ -498,18 +519,18 @@ class Helper extends Model
     public function getLabAuditorByRole($rolename = null, $orderBy = false)
     {
 
-        $rolename = 'MAKMAL - '.$rolename;
+        $rolename = 'MAKMAL - ' . $rolename;
 
         $users = User::where('users.is_active', true)
-        ->join('user_role','user_role.user_id','=','users.id')
-        ->join('roles','roles.id','=','user_role.role_id')
-        ->select('users.id','users.name','roles.name as rolename')
-        ->whereIn('roles.name',[$rolename]);
-        
+            ->join('user_role', 'user_role.user_id', '=', 'users.id')
+            ->join('roles', 'roles.id', '=', 'user_role.role_id')
+            ->select('users.id', 'users.name', 'roles.name as rolename')
+            ->whereIn('roles.name', [$rolename]);
+
         return $orderBy ? $users->orderBy('users.name')->get() : $users->orderBy('users.name')->get();
     }
-	
-	public function parliamentExists($name, $code, $state)
+
+    public function parliamentExists($name, $code, $state)
     {
         $code_master = Parliament::where('parliament_code', $code);
 
@@ -518,9 +539,7 @@ class Helper extends Model
                 $query->where('parliament_name', $name)
                     ->orWhere('parliament_code', $code);
             });
-        }
-        
-        else {
+        } else {
             $code_master->where('parliament_name', $name);
         }
 
@@ -536,8 +555,7 @@ class Helper extends Model
                 $query->where('parliament_seat_name', $name)
                     ->orWhere('parliament_seat_code', $code);
             });
-        }
-        else {
+        } else {
             $code_master->where('parliament_seat_name', $name);
         }
 
@@ -547,7 +565,7 @@ class Helper extends Model
     public function convertDateToFormat($date)
     {
         $date = Carbon::createFromFormat('Y-m-d', $date)->format('d/m/Y');
-      
+
         return $date;
     }
 
@@ -555,10 +573,10 @@ class Helper extends Model
     public function getEntitiesByLevel($level)
     {
         $entities = Entity::where('entity_level', $level)
-        ->where('is_active', true);
+            ->where('is_active', true);
 
-	//dd($level);
-        
+        //dd($level);
+
         return $entities->orderBy('entity_name')->get();
     }
 
@@ -572,19 +590,17 @@ class Helper extends Model
         return $age;
     }
 
- public static function convertCoordinateToDMS($decimal, $isLatitude = true)
-{
-    $direction = $isLatitude ? ($decimal >= 0 ? 'N' : 'S') : ($decimal >= 0 ? 'E' : 'W');
+    public static function convertCoordinateToDMS($decimal, $isLatitude = true)
+    {
+        $direction = $isLatitude ? ($decimal >= 0 ? 'N' : 'S') : ($decimal >= 0 ? 'E' : 'W');
 
-    $decimal = abs($decimal);
-    $degrees = floor($decimal);
-    $minutesDecimal = ($decimal - $degrees) * 60;
-    $minutes = floor($minutesDecimal);
-    $seconds = ($minutesDecimal - $minutes) * 60;
+        $decimal = abs($decimal);
+        $degrees = floor($decimal);
+        $minutesDecimal = ($decimal - $degrees) * 60;
+        $minutes = floor($minutesDecimal);
+        $seconds = ($minutesDecimal - $minutes) * 60;
 
-    // Use &deg; for PDF-safe degrees symbol
-    return sprintf("%d&deg;%d'%0.2f\" %s", $degrees, $minutes, $seconds, $direction);
-}
-
-
+        // Use &deg; for PDF-safe degrees symbol
+        return sprintf("%d&deg;%d'%0.2f\" %s", $degrees, $minutes, $seconds, $direction);
+    }
 }

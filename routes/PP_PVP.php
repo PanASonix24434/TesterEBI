@@ -77,11 +77,16 @@ Route::prefix('PP-PVP-01')->as('PP-PVP-01.')->group(function () {
 
 Route::prefix('PP-PVP-02')->as('PP-PVP-02.')->group(function () {
 
+    
+
     Route::prefix('PEMOHON')->as('PEMOHON.')->group(function () {
         Route::get('/', [PP_PVP_02\PEMOHONController::class, 'index'])->name('INDEX');
         Route::get('/show/vessels', [PP_PVP_02\PEMOHONController::class, 'show'])->name('SHOW');
         Route::get('/appeal', [PP_PVP_02\PEMOHONController::class, 'appeal'])->name('APPEAL');
+
+
         Route::post('/store/application', [PP_PVP_02\PEMOHONController::class, 'store'])->name('STORE');
+ 
         Route::get('/form', [PP_PVP_02\PEMOHONController::class, 'form'])->name('FORM');
         Route::get('/ship/surveyor/report', [PP_PVP_02\PemohonController::class, 'shipSuveyorReport'])->name('SHIP_SURVEYOR_REPORT');
         Route::get('/application/declarations', [PP_PVP_02\PemohonController::class, 'declaration'])->name('DECLARATION');

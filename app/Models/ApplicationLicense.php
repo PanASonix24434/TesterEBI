@@ -19,6 +19,7 @@ class ApplicationLicense extends Model
     protected $fillable = [
         'application_id',
         'record_type',
+        'vessel_id',
         'no_ssd',
         'license_no',
         'status',

@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\Application;
@@ -13,14 +14,18 @@ use Symfony\Component\Mime\MimeTypes;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use App\Models\ApplicationLicense;
+use App\Models\LandingBase;
+use App\Models\Helper;
+use Carbon\Carbon;
 
 class PublicController extends Controller
 {
+
     /**
      * Download the PKN PDF file (static asset).
      */
     public function downloadPKN()
-    { 
+    {
         $file = storage_path('app/public/documents/PKN.pdf');
 
         if (!file_exists($file)) {
@@ -221,20 +226,31 @@ class PublicController extends Controller
             $license->save();
         } else {
             // Optional: update non-number fields without touching license_no
-            // $license->expires_at = Carbon::parse($license->issued_at)->addMonthsNoOverflow(6);
-            // $license->save();
+            $license->expires_at = Carbon::parse($license->issued_at)->addMonthsNoOverflow(6);
+            $license->save();
         }
 
-        // Refresh relation so Blade gets the latest
+        $mainEquipment = $latestInspection->lpiInspections->equipmentDetail->main_equipment_id;
+
+        $additionalEquipment = $latestInspection->lpiInspections->equipmentDetail->additional_equipment_id;
+
+        $mainLandingBaseId = $vessel->main_landing_base_id;
+
+        $addtionalLandingBaseId = $vessel->addtional_landing_base_id;
+
         $application->setRelation('license', $license);
 
-         return view('app.doc.license', compact(
+        return view('app.doc.license', compact(
             'application',
             'user',
             'profileUser',
             'vessel',
             'latestInspection',
-            'license'
+            'license',
+            'mainEquipment',
+            'additionalEquipment',
+            'mainLandingBaseId',
+            'addtionalLandingBaseId'
         ));
     }
 
@@ -289,5 +305,4 @@ class PublicController extends Controller
 
         return back()->with('success', 'Dokumen berjaya dimuat naik.');
     }
-
 }

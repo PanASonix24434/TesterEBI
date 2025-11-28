@@ -81,7 +81,7 @@ class PEMOHONController extends Controller
     public function show()
     {
         $user = Auth::user();
-        $roleName = $user->roles()->pluck('name')->first();
+        $roleName = $user->roles->pluck('name')->first();
 
         $applicationTypeCode = $this->applicationType;
         $applicationType = CodeMaster::getApplicationTypeByCode($applicationTypeCode);
@@ -103,8 +103,6 @@ class PEMOHONController extends Controller
             ->latest()
             ->get();
 
- 
-
         return view('app.PP-PVP.PP_PVP_03.PEMOHON.show', compact(
             'user',
             'roleName',
@@ -119,7 +117,7 @@ class PEMOHONController extends Controller
     public function form(Request $request)
     {
         $user = Auth::user();
-        $roleName = $user->roles()->pluck('name')->first();
+        $roleName = $user->roles->pluck('name')->first();
 
         $applicationTypeCode = $this->applicationType;
         $applicationType = CodeMaster::getApplicationTypeByCode($applicationTypeCode);

@@ -20,14 +20,14 @@ class PemohonController extends Controller
 
     protected $negativeFeedback = ['22', '12'];
 
-    protected $positiveFeedback = ['1', '2', '5', '4', '6', '10', '11', '13', '16', '23', '25', '26', '27', '14'];
+    protected $positiveFeedback = ['1', '2', '5', '4', '6', '10', '11', '13', '16', '23', '25', '26', '27', '14','21'];
 
     protected $appealFeedback = ['9'];
 
     public function index()
     {
         $user = Auth::user();
-        $roleName = $user->roles()->pluck('name')->first();
+        $roleName = $user->roles->pluck('name')->first();
 
         $positiveFeedback = $this->positiveFeedback;
         $negativeFeedback = $this->negativeFeedback;
@@ -49,7 +49,7 @@ class PemohonController extends Controller
         $applications = Application::where('application_type_id', $applicationType->id)
             ->where('user_id', $user->id)
             ->whereHas('vessel', fn($q) => $q->where('zone', 'SAMPAN'))
-            ->with(['vessel', 'status_application'])
+            ->with(['vessel', 'status_application','pin'])
             ->latest()
             ->get();
 
@@ -78,7 +78,7 @@ class PemohonController extends Controller
     public function create()
     {
         $user = Auth::user();
-        $roleName = $user->roles()->pluck('name')->first();
+        $roleName = $user->roles->pluck('name')->first();
 
         $applicationTypeCode = $this->applicationType;
         $applicationType = CodeMaster::getApplicationTypeByCode($applicationTypeCode);
@@ -106,7 +106,7 @@ class PemohonController extends Controller
         $application = Application::findOrFail($applicationId);
 
         $user = Auth::user();
-        $roleName = $user->roles()->pluck('name')->first();
+        $roleName = $user->roles->pluck('name')->first();
 
         $applicationTypeCode = $this->applicationType;
         $applicationType = CodeMaster::getApplicationTypeByCode($applicationTypeCode);
@@ -279,7 +279,6 @@ class PemohonController extends Controller
                 reviewStatus: null,
             );
  
-
             DB::commit();
 
             return to_route('PP-PVP-01.pemohon.index')->with('success', 'Berjaya disimpan.');

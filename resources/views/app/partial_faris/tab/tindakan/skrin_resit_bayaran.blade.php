@@ -1,3 +1,7 @@
+@php
+    $paymentItems = \App\Models\CodeMaster::where('type', 'payment_item')->pluck('name', 'id');
+@endphp
+
 <input type="hidden" name="current_tab" value="RESIT BAYARAN">
 
 <div id="receiptSection" class="tab-pane-content">
@@ -29,10 +33,14 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
             </div>
             <div class="modal-body">
-                <div class="mb-3">
-                    <label class="form-label fw-bold mb-1">Item / Perihal</label>
-                    <input type="text" id="rcp_item_desc" class="form-control" placeholder="Contoh: ENJIN 4 STROKE MODEL F115">
-                </div>
+                <select id="rcp_item_desc" name="rcp_item_desc" class="form-select"  >
+                    <option value="" disabled selected>-- Sila pilih item --</option>
+
+                    @foreach ($paymentItems as $id => $name)
+                        <option value="{{ $name }}">{{ $name }}</option>
+                    @endforeach
+                </select>
+
                 <div class="mb-0">
                     <label class="form-label fw-bold mb-1">Amaun (RM)</label>
                     <input type="number" id="rcp_item_amt" class="form-control" min="0" step="0.01" placeholder="0.00">

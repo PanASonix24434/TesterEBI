@@ -1333,8 +1333,10 @@ class FADController extends Controller
     private function ensureParents($applicationId, string $type): array
     {
 
+        $application = Application::where('id', $applicationId)->latest()->first();
+
         $inspection = Inspection::firstOrCreate(
-            ['application_id' => $applicationId, 'type' => $type],
+            ['application_id' => $applicationId, 'type' => $type, 'vessel_id' => $application->vessel_id],
             ['created_by' => auth()->id()]
         );
 

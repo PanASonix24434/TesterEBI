@@ -287,4 +287,12 @@ class Vessel extends Model
         // or ->latestOfMany('inspection_date')
     }
 
+
+    // ---------------------------------
+
+     public function license()
+    {
+        return $this->hasOne(ApplicationLicense::class, 'vessel_id', 'id');
+    }
+
 }

@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\PP_PVP\PP_PVP_02;
 
 use App\Http\Controllers\Controller;
@@ -8,7 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use App\Support\{CreatesApplicationLog, HasStatusBadge};
-use App\Models\{Application, ApplicationDocument, CodeMaster, Vessel, ApplicationLog, PP_PVP_Application};
+use App\Models\{Application, ApplicationDocument, ApplicationLicense, CodeMaster, Vessel, ApplicationLog, PP_PVP_Application};
 use Illuminate\Http\UploadedFile;
 
 class PEMOHONController extends Controller
@@ -18,16 +19,16 @@ class PEMOHONController extends Controller
 
     protected $applicationType = 'PP-PVP-02';
 
-    protected $negativeFeedback = ['3','8','12','17','19','20','22','24','26','28','30','32','34','36','38','40','42','44','46','48','50','52','55','57','59','61','63','65','67','69','71','73','75','77','79','81','83','86'];
+    protected $negativeFeedback = ['3', '8', '12', '17', '19', '20', '22', '24', '26', '28', '30', '32', '34', '36', '38', '40', '42', '44', '46', '48', '50', '52', '55', '57', '59', '61', '63', '65', '67', '69', '71', '73', '75', '77', '79', '81', '83', '86'];
 
-    protected $positiveFeedback = ['1','2','4','5','6','10','11','13','14','15','16','18','21','23','25','27','29','31','33','35','37','39','41','43','45','47','49','51','53','54','56','58','60','62','64','66','68','70','72','74','78','80','82','84','85','87','88','89'];
+    protected $positiveFeedback = ['1', '2', '4', '5', '6', '10', '11', '13', '14', '15', '16', '18', '21', '23', '25', '27', '29', '31', '33', '35', '37', '39', '41', '43', '45', '47', '49', '51', '53', '54', '56', '58', '60', '62', '64', '66', '68', '70', '72', '74', '78', '80', '82', '84', '85', '87', '88', '89'];
 
     protected $appealFeedback = ['9'];
 
     public function index()
     {
         $user = Auth::user();
-        $roleName = $user->roles()->pluck('name')->first();
+        $roleName = $user->roles->pluck('name')->first();
 
         $positiveFeedback = $this->positiveFeedback;
         $negativeFeedback = $this->negativeFeedback;
@@ -45,8 +46,7 @@ class PEMOHONController extends Controller
 
         $applicationTypeCode = ['PP-PVP-02-A', 'PP-PVP-02-B', 'PP-PVP-02-C', 'PP-PVP-02-D'];
 
-        $applicationType = CodeMaster::getApplicationTypeByCode($applicationTypeCode)->pluck('id');
-        ;
+        $applicationType = CodeMaster::getApplicationTypeByCode($applicationTypeCode)->pluck('id');;
 
         $applications = Application::query()
             ->whereIn('application_type_id', $applicationType)
@@ -81,7 +81,7 @@ class PEMOHONController extends Controller
     public function show()
     {
         $user = Auth::user();
-        $roleName = $user->roles()->pluck('name')->first();
+        $roleName = $user->roles->pluck('name')->first();
 
         $applicationTypeCode = $this->applicationType;
         $applicationType = CodeMaster::getApplicationTypeByCode($applicationTypeCode);
@@ -92,14 +92,9 @@ class PEMOHONController extends Controller
 
         $certificate = PantasCertificate::where('user_id', $user->id)->latest()->first();
 
-         $vessels = Vessel::query()
-            ->where('user_id', $user->id)
+        $vessels = Vessel::where('user_id', $user->id)
             ->where(fn($q) => $q->where('zone', '!=', 'SAMPAN')->orWhereNull('zone'))
-            ->with([
-                'latestInspection.latestLpiInspection.vesselDetail',
-                'latestInspection.latestLpiInspection.engineDetail',
-                'applications.licenses'
-            ])
+            ->with('license')
             ->latest()
             ->get();
 
@@ -111,14 +106,14 @@ class PEMOHONController extends Controller
             'moduleName',
             'certificate',
             'vessels',
-         
+
         ));
     }
 
     public function form(Request $request)
     {
         $user = Auth::user();
-        $roleName = $user->roles()->pluck('name')->first();
+        $roleName = $user->roles->pluck('name')->first();
 
         $applicationTypeCode = $this->applicationType;
         $applicationType = CodeMaster::getApplicationTypeByCode($applicationTypeCode);
@@ -246,15 +241,17 @@ class PEMOHONController extends Controller
 
     public function store(Request $request)
     {
-     
+
         $applicationId = $request->query('application_id');
-        $application = Application::findOrFail($applicationId);
+        $vesselId = $request->input('vessel_id');
+        $vessel = Vessel::where('id', $vesselId)->latest('created_at')->first();
+        $application = Application::where('id', $applicationId)->latest('created_at')->first();
 
         $user = auth()->user();
         $userId = $user->id;
 
         $currentForm = $request->input('current_form');
-        $allowedForms = ['formA', 'formB', 'formC', 'formD', 'SHIP_SURVEYOR', 'RAYUAN','formDeclaration'];
+        $allowedForms = ['formA', 'formB', 'formC', 'formD', 'SHIP_SURVEYOR', 'RAYUAN', 'formDeclaration'];
         if (!in_array($currentForm, $allowedForms, true)) {
             abort(422, 'Tab tidak sah.');
         }
@@ -294,9 +291,7 @@ class PEMOHONController extends Controller
                 'attachments' => ['array'],
                 'attachments.*' => ['file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'], // 5MB
             ],
-            'formDeclaration' => [
-             
-            ],
+            'formDeclaration' => [],
         ];
         $messages = [
             'perakuan.required' => 'Perakuan diperlukan.',
@@ -314,10 +309,6 @@ class PEMOHONController extends Controller
 
         $validated = $request->validate($rules[$currentForm], $messages);
 
-        $vesselId = $request->input('vessel_id');
-
-        $vessel = Vessel::where('id', $vesselId)->latest('created_at')->first();
-
         DB::beginTransaction();
         try {
             switch ($currentForm) {
@@ -326,203 +317,203 @@ class PEMOHONController extends Controller
                 case 'formB':
                 case 'formC': {
 
-                    $applicationTypeId = CodeMaster::where('code', 'PP-PVP-02-A')->value('id');
-                    if (!$applicationTypeId) {
-                        throw new \RuntimeException('Ralat Berlaku (jenis permohonan).');
+                        $applicationTypeId = CodeMaster::where('code', 'PP-PVP-02-A')->value('id');
+                        if (!$applicationTypeId) {
+                            throw new \RuntimeException('Ralat Berlaku (jenis permohonan).');
+                        }
+
+                        // Status code 1 for A–C
+                        $statusObj = CodeMaster::getApplicationStatusFlowByCode('1', 'single');
+                        if (!$statusObj || !$statusObj->id) {
+                            throw new \RuntimeException('Ralat Berlaku (status).');
+                        }
+
+                        $application = $this->createApplication(
+                            $userId,
+                            $vessel->id,
+                            $applicationTypeId,
+                            $statusObj->id
+                        );
+
+                        if ($request->hasFile('pemeriksaan')) {
+                            [$storedPath, $originalName] = $this->storeUpload($request->file('pemeriksaan'), 'application/documents', 'pemeriksaan');
+                            $this->createDocument($application->id, $originalName, $storedPath);
+                        }
+
+                        PP_PVP_Application::updateOrCreate(
+                            ['application_id' => $application->id],
+                            [
+                                'health_declaration' => $request->input('perakuan'),
+                                'atf_area' => null,
+                                'atf_species' => null,
+                                'created_by' => $userId,
+                                'updated_by' => $userId,
+                            ]
+                        );
+
+                        break;
                     }
 
-                    // Status code 1 for A–C
-                    $statusObj = CodeMaster::getApplicationStatusFlowByCode('1', 'single');
-                    if (!$statusObj || !$statusObj->id) {
-                        throw new \RuntimeException('Ralat Berlaku (status).');
-                    }
-
-                    $application = $this->createApplication(
-                        $userId,
-                        $vessel->id,
-                        $applicationTypeId,
-                        $statusObj->id
-                    );
-
-                    if ($request->hasFile('pemeriksaan')) {
-                        [$storedPath, $originalName] = $this->storeUpload($request->file('pemeriksaan'), 'application/documents', 'pemeriksaan');
-                        $this->createDocument($application->id, $originalName, $storedPath);
-                    }
-
-                    PP_PVP_Application::updateOrCreate(
-                        ['application_id' => $application->id],
-                        [
-                            'health_declaration' => $request->input('perakuan'),
-                            'atf_area' => null,
-                            'atf_species' => null,
-                            'created_by' => $userId,
-                            'updated_by' => $userId,
-                        ]
-                    );
-
-                    break;
-                }
-
-                // -------------------- FORM D --------------------
+                    // -------------------- FORM D --------------------
                 case 'formD': {
 
-                    $applicationTypeId = CodeMaster::where('code', 'PP-PVP-02-A')->value('id'); // change if needed
-                    if (!$applicationTypeId) {
-                        throw new \RuntimeException('Ralat Berlaku (jenis permohonan).');
-                    }
-
-                    // Status code 1
-                    $statusObj = CodeMaster::getApplicationStatusFlowByCode('1', 'single');
-                    if (!$statusObj || !$statusObj->id) {
-                        throw new \RuntimeException('Ralat Berlaku (status).');
-                    }
-
-                    $application = $this->createApplication(
-                        $userId,
-                        $vessel->id,
-                        $applicationTypeId,
-                        $statusObj->id
-                    );
-
-                    // Required pemeriksaan (display name: human-friendly)
-                    [$pemeriksaanPath, $pemeriksaanOriginal] = $this->storeUpload(
-                        $request->file('pemeriksaan'),
-                        'application/documents',
-                        'pemeriksaan'
-                    );
-                    $this->createDocument($application->id, 'Laporan Pemeriksaan Kesihatan Nelayan', $pemeriksaanPath);
-
-                    // Supporting docs: description as stored name
-                    $descs = $request->input('file_description', []);
-                    $docs = $request->file('dokumen_sokongan', []);
-                    if (is_array($docs)) {
-                        foreach ($docs as $i => $doc) {
-                            if (!$doc)
-                                continue;
-                            [$path, $original] = $this->storeUpload($doc, 'application/documents', 'dokumen');
-                            $name = trim($descs[$i] ?? '') !== '' ? $descs[$i] : $original;
-                            $this->createDocument($application->id, $name, $path);
+                        $applicationTypeId = CodeMaster::where('code', 'PP-PVP-02-A')->value('id'); // change if needed
+                        if (!$applicationTypeId) {
+                            throw new \RuntimeException('Ralat Berlaku (jenis permohonan).');
                         }
+
+                        // Status code 1
+                        $statusObj = CodeMaster::getApplicationStatusFlowByCode('1', 'single');
+                        if (!$statusObj || !$statusObj->id) {
+                            throw new \RuntimeException('Ralat Berlaku (status).');
+                        }
+
+                        $application = $this->createApplication(
+                            $userId,
+                            $vessel->id,
+                            $applicationTypeId,
+                            $statusObj->id
+                        );
+
+                        // Required pemeriksaan (display name: human-friendly)
+                        [$pemeriksaanPath, $pemeriksaanOriginal] = $this->storeUpload(
+                            $request->file('pemeriksaan'),
+                            'application/documents',
+                            'pemeriksaan'
+                        );
+                        $this->createDocument($application->id, 'Laporan Pemeriksaan Kesihatan Nelayan', $pemeriksaanPath);
+
+                        // Supporting docs: description as stored name
+                        $descs = $request->input('file_description', []);
+                        $docs = $request->file('dokumen_sokongan', []);
+                        if (is_array($docs)) {
+                            foreach ($docs as $i => $doc) {
+                                if (!$doc)
+                                    continue;
+                                [$path, $original] = $this->storeUpload($doc, 'application/documents', 'dokumen');
+                                $name = trim($descs[$i] ?? '') !== '' ? $descs[$i] : $original;
+                                $this->createDocument($application->id, $name, $path);
+                            }
+                        }
+
+                        PP_PVP_Application::updateOrCreate(
+                            ['application_id' => $application->id],
+                            [
+                                'health_declaration' => $request->input('perakuan'),
+                                'atf_area' => $request->input('kawasan_tangkapan'),
+                                'atf_species' => $request->input('spesies_ikan'),
+                                'created_by' => $userId,
+                                'updated_by' => $userId,
+                            ]
+                        );
+                        break;
                     }
 
-                    PP_PVP_Application::updateOrCreate(
-                        ['application_id' => $application->id],
-                        [
-                            'health_declaration' => $request->input('perakuan'),
-                            'atf_area' => $request->input('kawasan_tangkapan'),
-                            'atf_species' => $request->input('spesies_ikan'),
-                            'created_by' => $userId,
-                            'updated_by' => $userId,
-                        ]
-                    );
-                    break;
-                }
-
-                // -------------------- SHIP SURVEYOR REPORT --------------------
+                    // -------------------- SHIP SURVEYOR REPORT --------------------
                 case 'SHIP_SURVEYOR': {
 
-                    if ($request->hasFile('report_file')) {
-                        [$storedPath, $originalName] = $this->storeUpload($request->file('report_file'), 'application/documents', 'ship_report');
-                        $this->createDocument($application->id, 'Laporan Pemeriksa Kapal', $storedPath);
+                        if ($request->hasFile('report_file')) {
+                            [$storedPath, $originalName] = $this->storeUpload($request->file('report_file'), 'application/documents', 'ship_report');
+                            $this->createDocument($application->id, 'Laporan Pemeriksa Kapal', $storedPath);
+                        }
+
+                        // Status code 54
+                        $statusObj = CodeMaster::getApplicationStatusFlowByCode('54', 'single');
+                        if (!$statusObj || !$statusObj->id) {
+                            throw new \RuntimeException('Ralat Berlaku (status).');
+                        }
+
+                        $application->update([
+                            'application_status_id' => $statusObj->id,
+                            'updated_by' => $userId,
+                        ]);
+
+                        $this->createApplicationLog(
+                            application: $application->id,
+                            applicationStatusId: $statusObj->id,
+                            remarks: null,
+                            reviewStatus: null,
+                        );
+                        break;
                     }
 
-                    // Status code 54
-                    $statusObj = CodeMaster::getApplicationStatusFlowByCode('54', 'single');
-                    if (!$statusObj || !$statusObj->id) {
-                        throw new \RuntimeException('Ralat Berlaku (status).');
-                    }
-
-                    $application->update([
-                        'application_status_id' => $statusObj->id,
-                        'updated_by' => $userId,
-                    ]);
-
-                    $this->createApplicationLog(
-                        application: $application->id,
-                        applicationStatusId: $statusObj->id,
-                        remarks: null,
-                        reviewStatus: null,
-                    );
-                    break;
-                }
-
-                // -------------------- ATF Declaration --------------------
+                    // -------------------- ATF Declaration --------------------
                 case 'formDeclaration': {
- 
-                    $statusObj = CodeMaster::getApplicationStatusFlowByCode('89', 'single');
-                  
-                    if (!$statusObj || !$statusObj->id) {
-                        throw new \RuntimeException('Ralat Berlaku (status).');
+
+                        $statusObj = CodeMaster::getApplicationStatusFlowByCode('89', 'single');
+
+                        if (!$statusObj || !$statusObj->id) {
+                            throw new \RuntimeException('Ralat Berlaku (status).');
+                        }
+
+                        $application->update([
+                            'application_status_id' => $statusObj->id,
+                            'updated_by' => $userId,
+                        ]);
+
+                        $this->createApplicationLog(
+                            application: $application->id,
+                            applicationStatusId: $statusObj->id,
+                            remarks: 'Perakuan telah dilakukan',
+                            reviewStatus: null,
+                        );
+
+                        break;
                     }
 
-                    $application->update([
-                        'application_status_id' => $statusObj->id,
-                        'updated_by' => $userId,
-                    ]);
-
-                    $this->createApplicationLog(
-                        application: $application->id,
-                        applicationStatusId: $statusObj->id,
-                        remarks: 'Perakuan telah dilakukan',
-                        reviewStatus: null,
-                    );
-
-                    break;
-                }
-
-                // -------------------- RAYUAN --------------------
+                    // -------------------- RAYUAN --------------------
                 case 'RAYUAN': {
 
-                    // Upload attachments (each => its own document row)
-                    $descs = $validated['file_descriptions'] ?? [];
-                    $files = $request->file('attachments', []);
-                    foreach ($files as $idx => $file) {
-                        if (!$file)
-                            continue;
-                        [$storedPath, $originalName] = $this->storeUpload($file, 'application/documents', 'document');
-                        $displayName = isset($descs[$idx]) && trim($descs[$idx]) !== '' ? $descs[$idx] : $originalName;
-                        $this->createDocument($application->id, $displayName, $storedPath);
+                        // Upload attachments (each => its own document row)
+                        $descs = $validated['file_descriptions'] ?? [];
+                        $files = $request->file('attachments', []);
+                        foreach ($files as $idx => $file) {
+                            if (!$file)
+                                continue;
+                            [$storedPath, $originalName] = $this->storeUpload($file, 'application/documents', 'document');
+                            $displayName = isset($descs[$idx]) && trim($descs[$idx]) !== '' ? $descs[$idx] : $originalName;
+                            $this->createDocument($application->id, $displayName, $storedPath);
+                        }
+
+                        // Sarawak (code 13) => status 23, else 25
+                        $sarawakId = CodeMaster::where('type', 'state')->where('code', '13')->value('id');
+
+                        $statusCode = (isset($vessel->state_id) && $vessel->state_id === $sarawakId) ? '23' : '25';
+
+                        switch ($vessel->zone) {
+                            case 'A':
+                                $statusCode = $vessel->state === $sarawakId ? '23' : '25';
+                                break;
+                            case 'B':
+                            case 'C':
+                            case 'C2':
+                            case 'SKL':
+                            case 'MPPI':
+                                $statusCode = $vessel->state === $sarawakId ? '23' : '58';
+                                break;
+                            default: //C3
+                                $statusCode = '60';
+                        }
+
+                        $statusObj = CodeMaster::getApplicationStatusFlowByCode($statusCode, 'single');
+                        if (!$statusObj || !$statusObj->id) {
+                            throw new \RuntimeException('Kod status tidak sah.');
+                        }
+
+                        $application->update([
+                            'application_status_id' => $statusObj->id,
+                            'is_appeal' => true,
+                            'updated_by' => $userId,
+                        ]);
+
+                        $this->createApplicationLog(
+                            application: $application->id,
+                            applicationStatusId: $statusObj->id,
+                            remarks: $validated['remarks'],
+                            reviewStatus: null,
+                        );
+                        break;
                     }
-
-                    // Sarawak (code 13) => status 23, else 25
-                    $sarawakId = CodeMaster::where('type', 'state')->where('code', '13')->value('id');
-
-                    $statusCode = (isset($vessel->state_id) && $vessel->state_id === $sarawakId) ? '23' : '25';
-
-                    switch ($vessel->zone) {
-                        case 'A':
-                            $statusCode = $vessel->state === $sarawakId ? '23' : '25';
-                            break;
-                        case 'B':
-                        case 'C':
-                        case 'C2':
-                        case 'SKL':
-                        case 'MPPI':
-                            $statusCode = $vessel->state === $sarawakId ? '23' : '58';
-                            break;
-                        default: //C3
-                            $statusCode = '60';
-                    }
-
-                    $statusObj = CodeMaster::getApplicationStatusFlowByCode($statusCode, 'single');
-                    if (!$statusObj || !$statusObj->id) {
-                        throw new \RuntimeException('Kod status tidak sah.');
-                    }
-
-                    $application->update([
-                        'application_status_id' => $statusObj->id,
-                        'is_appeal' => true,
-                        'updated_by' => $userId,
-                    ]);
-
-                    $this->createApplicationLog(
-                        application: $application->id,
-                        applicationStatusId: $statusObj->id,
-                        remarks: $validated['remarks'],
-                        reviewStatus: null,
-                    );
-                    break;
-                }
             }
 
             DB::commit();
@@ -566,5 +557,4 @@ class PEMOHONController extends Controller
             'path' => $storedPath,
         ]);
     }
-
 }

@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\PP_PVP\PP_PVP_01;
 
 use App\Http\Controllers\Controller;
@@ -40,7 +41,7 @@ class KDPController extends Controller
 
     protected string $applicationType = 'PP-PVP-01';
     protected array $negativeFeedback = ['26'];
-    protected array $positiveFeedback = ['4', '6', '21', '10', '11', '13','31'];
+    protected array $positiveFeedback = ['4', '6', '21', '11', '13', '31'];
     protected array $appealFeedback = [];
 
     public function index()
@@ -94,7 +95,7 @@ class KDPController extends Controller
     public function show(Request $request)
     {
 
-       $applicationId = $request->query('application_id');
+        $applicationId = $request->query('application_id');
 
         $application = Application::findOrFail($applicationId);
 
@@ -125,7 +126,7 @@ class KDPController extends Controller
             ->value('code');                                     // e.g. '1','2','3','10','16','17'
 
         // Normalize
-        $code = trim( ($statusCode ?? ''));
+        $code = trim(($statusCode ?? ''));
 
         // First-true-wins mapping
         $screenKey = match (true) {
@@ -161,9 +162,6 @@ class KDPController extends Controller
             ->unique('name') // in case of duplicates
             ->mapWithKeys(fn($r) => [$r->name => $r->id]);
 
-        // (Alternative, simpler if you don't need dedupe beyond DB): 
-        // $roles = Role::query()->whereNotNull('name')->pluck('id', 'name');   
-
         // 4) Roles with users (null-safe mapping)
         $rolesWithUsers = Role::query()
             ->with(['users:id,name,email'])
@@ -193,7 +191,7 @@ class KDPController extends Controller
 
         $license = ApplicationLicense::where('application_id', $application->id)->latest()->first();
 
-        $licenseNo = optional($application->license)->license_no ?? '�';
+        $licenseNo = optional($application->license)->license_no ?? '-';
 
         return view('app.PP-PVP.PP_PVP_01.KDP.show', compact(
             'user',
@@ -217,7 +215,6 @@ class KDPController extends Controller
             'license',
             'licenseNo'
         ));
-
     }
 
     public function store(Request $request)
@@ -232,7 +229,7 @@ class KDPController extends Controller
         DB::beginTransaction();
 
         try {
-            $tab = strtoupper( $request->input('current_tab'));
+            $tab = strtoupper($request->input('current_tab'));
 
             $applicationStatusCode = null;
             $reviewStatusFinal = null;
@@ -283,7 +280,6 @@ class KDPController extends Controller
                 $applicationStatusCode = '5';
 
                 $reviewStatusFinal = ApplicationLog::ACT_SAH_PINDA;
-
             } elseif ($tab === 'KEPUTUSAN') {
 
                 $data = $request->validate([
@@ -340,7 +336,6 @@ class KDPController extends Controller
                 } catch (\Throwable $e) {
                     return back()->withInput()->with('error', 'Email gagal dihantar. ' . $e->getMessage());
                 }
-
             } elseif ($tab === 'SEMAKAN BAYARAN') {
 
                 $applicationId = $request->query('application_id');
@@ -367,7 +362,6 @@ class KDPController extends Controller
                         $this->ensureLicenseFor($application);
                     }
                 }
-
             } elseif ($tab === 'LESEN LAMA + KESIHATAN') {
 
                 $data = $request->validate([
@@ -403,7 +397,6 @@ class KDPController extends Controller
                 $reviewStatusFinal = $reviewComplete
                     ? ApplicationLog::ACT_SAH
                     : ApplicationLog::ACT_TIDAK_SAH;
-
             } elseif ($tab === 'CETAK LESEN') {
 
                 $data = $request->validate([
@@ -444,6 +437,10 @@ class KDPController extends Controller
 
                 $applicationStatusCode = '14';
 
+                ApplicationPin::where('application_id', $application->id)
+                    ->latest()
+                    ->first()
+                    ?->delete();
             } else {
                 abort(422, 'Tab tidak sah.');
             }
@@ -479,5 +476,4 @@ class KDPController extends Controller
             return back()->withInput()->with('error', 'Permohonan gagal disimpan. Sila cuba lagi. ' . $e->getMessage());
         }
     }
-
 }

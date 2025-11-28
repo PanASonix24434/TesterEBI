@@ -51,6 +51,8 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
+                                             
+
                                                 @forelse ($applications as $i => $app)
                                                     <tr>
                                                         <td>{{ method_exists($applications, 'firstItem') ? $applications->firstItem() + $i : $loop->iteration }}
@@ -94,6 +96,11 @@
                                                                     @endisset
                                                                 </a>
                                                             @endif
+
+                                                            @if ($app->pin->pin_plain)
+                                                                ({{ $app->pin->pin_plain }})
+                                                            @endif
+
                                                         </td>
                                                     </tr>
                                                 @empty
