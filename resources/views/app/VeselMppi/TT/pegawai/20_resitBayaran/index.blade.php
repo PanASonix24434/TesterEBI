@@ -85,7 +85,18 @@
                                 <td>{{ $review->vessel->zon ?? 'N/A' }}</td>
                                 <td>Permohonan Pendaftaran Vesel MPPI (Terpakai Tempatan)</td>
                                 <td>{{ $review->created_at->format('d-m-Y') }}</td>
-                                <td><span class="badge badge-secondary">-</span></td>
+                                {{-- <td> <span class="badge badge-secondary"> -< /span> </td> --}}
+                                @php
+                                    $statusLabel = $review->applicationStatus->name ?? $review->status;
+                                    if (empty($statusLabel) && !empty($review->sequence_no)) {
+                                        $statusLabel = 'Sequence ' . $review->sequence_no;
+                                    }
+                                @endphp
+                                <td>
+                                    <span class="badge badge-secondary">
+                                        {{ $statusLabel ?? 'Tiada status' }}
+                                    </span>
+                                </td>
                                 <td>
                                     <a href="{{ route('ppv-mppi-tt.payment-filling.create', $review->id) }}" class="col-md btn btn-primary">
                                         <i class="fas fa-search"></i>

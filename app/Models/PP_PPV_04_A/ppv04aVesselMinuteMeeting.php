@@ -100,9 +100,13 @@ class ppv04aVesselMinuteMeeting extends Model
         return $this->hasMany(ppv04aVesselMeetingAttendance::class, 'minute_meeting_id');
     }
 
+    public function fixedAttendees()
+    {
+        return $this->attendance()->whereNotNull('user_id');
+    }
+
     public function extraAttendees()
     {
-        return $this->hasMany(ppv04aVesselMeetingAttendance::class, 'minute_meeting_id')
-            ->whereNull('user_id');
+        return $this->attendance()->whereNull('user_id');
     }
 }

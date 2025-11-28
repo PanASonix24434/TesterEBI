@@ -288,6 +288,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 function checkStatusAndShowUlasan() {
+    const statusLengkap = document.getElementById('status_lengkap');
     const statusTidakLengkap = document.getElementById('status_tidak_lengkap');
     const ulasanGroup = document.getElementById('ulasan_group');
     const ulasanField = document.getElementById('semakan_remarks');
@@ -296,16 +297,19 @@ function checkStatusAndShowUlasan() {
         return;
     }
 
-    if (statusTidakLengkap && statusTidakLengkap.checked) {
+    const isAnyStatusChecked = !!(
+        (statusLengkap && statusLengkap.checked) ||
+        (statusTidakLengkap && statusTidakLengkap.checked)
+    );
+
+    if (isAnyStatusChecked) {
         ulasanGroup.style.display = 'block';
-        if (ulasanField) {
-            ulasanField.required = true;
-        }
     } else {
         ulasanGroup.style.display = 'none';
-        if (ulasanField) {
-            ulasanField.required = false;
-        }
+    }
+
+    if (ulasanField) {
+        ulasanField.required = !!(statusTidakLengkap && statusTidakLengkap.checked);
     }
 }
 

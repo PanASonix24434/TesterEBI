@@ -8,12 +8,30 @@
     </div>
 @else
     @php
-        $fixedAttendees = collect($meeting->attendance ?? []);
-        $extraAttendees = collect($meeting->extra_attendees ?? []);
+        $fixedAttendees = collect($meeting->fixedAttendees ?? []);
+        $extraAttendees = collect($meeting->extraAttendees ?? []);
         $pengerusiItems = collect($meeting->messages ?? []);
         $perbincanganItems = collect($meeting->discussions ?? []);
         $halItems = collect($meeting->otherMatters ?? []);
         $penutupItems = collect($meeting->postponements ?? []);
+
+        $resolveAttendancePresence = function ($record) {
+            if (is_null($record)) {
+                return false;
+            }
+
+            $presentValue = data_get($record, 'is_present');
+            if (!is_null($presentValue)) {
+                return (bool) $presentValue;
+            }
+
+            $statusValue = data_get($record, 'status');
+            if (!is_null($statusValue)) {
+                return strtolower((string) $statusValue) === 'hadir';
+            }
+
+            return false;
+        };
     @endphp
 
     @push('styles')
@@ -125,7 +143,8 @@
                                             <td>{{ $invitation->position ?? '-' }}</td>
                                             <td>
                                                 <div class="d-flex gap-3">
-                                                    @if(isset($invitation->is_present) ? $invitation->is_present : ($invitation->status ?? null) === 'hadir')
+                                                    @php $isPresent = $resolveAttendancePresence($invitation); @endphp
+                                                    @if($isPresent)
                                                         <span class="badge bg-success text-uppercase badge-pill px-3 py-2">
                                                             <i class="fas fa-check-circle me-1"></i>Hadir
                                                         </span>
@@ -136,7 +155,7 @@
                                                     @endif
                                                 </div>
                                             </td>
-                                        </tr>
+                                       </tr>
                                     @empty
                                         <tr>
                                             <td colspan="4" class="text-muted text-center">Tiada peserta tetap ditemui.</td>
@@ -166,7 +185,8 @@
                                             <td>{{ $attendee['name'] ?? $attendee->name ?? '-' }}</td>
                                             <td>{{ $attendee['position'] ?? $attendee->position ?? '-' }}</td>
                                             <td>
-                                                @if(($attendee['status'] ?? $attendee->status ?? null) === 'hadir')
+                                                @php $isPresent = $resolveAttendancePresence($attendee); @endphp
+                                                @if($isPresent)
                                                     <span class="badge bg-success text-uppercase badge-pill px-3 py-2">
                                                         <i class="fas fa-check-circle me-1"></i>Hadir
                                                     </span>
