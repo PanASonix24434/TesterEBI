@@ -88,13 +88,27 @@
                                 {{-- <td> <span class="badge badge-secondary"> -< /span> </td> --}}
                                 @php
                                     $statusLabel = $review->applicationStatus->name ?? $review->status;
-                                    if (empty($statusLabel) && !empty($review->sequence_no)) {
-                                        $statusLabel = 'Sequence ' . $review->sequence_no;
+                                    $statusIcon = '';
+                                    $badgeClass = 'badge badge-secondary';
+
+                                    if ($review->sequence_no === '124') {
+                                        $statusLabel = 'Resit Bayaran Perlu Disemak';
+                                        $statusIcon = 'fas fa-receipt';
+                                        $badgeClass = 'btn col-md bg-warning';
+                                    } elseif (!empty($statusLabel)) {
+                                        $statusIcon = 'fas fa-check-circle';
+                                        $badgeClass = 'badge badge-success';
+                                    } else {
+                                        $statusLabel = 'Tiada status';
+                                        $statusIcon = 'fas fa-minus';
                                     }
                                 @endphp
                                 <td>
-                                    <span class="badge badge-secondary">
-                                        {{ $statusLabel ?? 'Tiada status' }}
+                                    <span class="{{ $badgeClass }}" style="pointer-events: none; cursor: default;">
+                                        @if(!empty($statusIcon))
+                                            <i class="{{ $statusIcon }} me-1"></i>
+                                        @endif
+                                        {{ $statusLabel }}
                                     </span>
                                 </td>
                                 <td>
