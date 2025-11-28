@@ -27,6 +27,10 @@ use App\Http\Controllers\NelayanDarat\pindahMilik;
 use App\Http\Controllers\NelayanDarat\senarai;
 use App\Http\Controllers\NelayanDarat\tukarEnjin;
 use App\Http\Controllers\NelayanDarat\tukarPeralatan;
+use App\Http\Controllers\PP_GE_01\PP_GE_01_A;
+use App\Http\Controllers\PP_GE_01\PP_GE_01_B;
+use App\Http\Controllers\PP_GE_01\PP_GE_01_C;
+use App\Http\Controllers\PP_GE_01\PP_GE_01_D;
 use App\Http\Controllers\PP_SLP\PP_SLP_01;
 use App\Http\Controllers\PP_SLP\PP_SLP_02;
 use App\Http\Controllers\PublicController;
@@ -5132,7 +5136,7 @@ Route::group(['middleware' => ['auth'], 'prefix' => 'semakan-myidentity', 'as' =
 // ppv08a min
 require __DIR__.'/ppv08a.php';
 
-require __DIR__.'/PP_GE_01.php';
+// require __DIR__.'/PP_GE_01.php';
 
 Route::get('/approval-letter', function () {
     return view('app.boat.letter.approval-letter');
@@ -5339,4 +5343,814 @@ Route::group(['prefix' => 'kdp/borang-lpi', 'as' => 'kdp.borang-lpi.'], function
     Route::post('/generate-invitation/{application_id}', [KdpBorangLpiController::class, 'generateInvitation'])->name('generate-invitation');
     Route::get('/print-invitation/{application_id}', [KdpBorangLpiController::class, 'printInvitation'])->name('print-invitation');
     Route::post('/confirm-inspection/{application_id}', [KdpBorangLpiController::class, 'confirmInspection'])->name('confirm-inspection');
+});
+
+// ======================================================================
+// PERMOHONAN GANTI ENJIN
+// ======================================================================
+
+// PP-GE-01-A
+
+Route::group(['prefix' => 'PP-GE-01-A', 'as' => 'PP-GE-01-A.'], function () {
+
+    Route::group(['prefix' => 'Permohonan', 'as' => 'Permohonan.'], function () {
+
+        Route::get('/', [PP_GE_01_A\Permohonan::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_A\Permohonan::class, 'create'])->name('create');
+        Route::get('/appeal', [PP_GE_01_A\Permohonan::class, 'appeal'])->name('appeal');
+        Route::get('/create-suggestInspecttionDate100', [PP_GE_01_A\Permohonan::class, 'suggestInspecttionDate100'])->name('suggestInspecttionDate100');
+        Route::post('/store', [PP_GE_01_A\Permohonan::class, 'store'])->name('store');
+        Route::post('/storeAppeal', [PP_GE_01_A\Permohonan::class, 'storeAppeal'])->name('storeAppeal');
+    });
+
+    Route::group(['prefix' => 'SemakanDokumen', 'as' => 'SemakanDokumen.'], function () {
+
+        Route::get('/', [PP_GE_01_A\SemakanDokumen::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_A\SemakanDokumen::class, 'create'])->name('create');
+        Route::post('/store', [PP_GE_01_A\SemakanDokumen::class, 'store'])->name('store');
+
+    });
+
+    Route::group(['prefix' => 'PindaTarikhJemputan', 'as' => 'PindaTarikhJemputan.'], function () {
+
+        Route::get('/', [PP_GE_01_A\PindaTarikhJemputan::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_A\PindaTarikhJemputan::class, 'create'])->name('create');
+        Route::post('/store', [PP_GE_01_A\PindaTarikhJemputan::class, 'store'])->name('store');
+
+    });
+
+    Route::group(['prefix' => 'PemeriksaanLPI', 'as' => 'PemeriksaanLPI.'], function () {
+
+        Route::get('/', [PP_GE_01_A\PemeriksaanLPI::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_A\PemeriksaanLPI::class, 'create'])->name('create');
+        Route::post('/storeInspection_Vessel', [PP_GE_01_A\PemeriksaanLPI::class, 'storeInspection_Vessel'])->name('storeInspection_Vessel');
+        Route::post('/storeInspection_Engine', [PP_GE_01_A\PemeriksaanLPI::class, 'storeInspection_Engine'])->name('storeInspection_Engine');
+        Route::post('/storeInspection_Equipment', [PP_GE_01_A\PemeriksaanLPI::class, 'storeInspection_Equipment'])->name('storeInspection_Equipment');
+        Route::post('/storeInspection_Navigation', [PP_GE_01_A\PemeriksaanLPI::class, 'storeInspection_Navigation'])->name('storeInspection_Navigation');
+        Route::post('/storeInspection_Safety', [PP_GE_01_A\PemeriksaanLPI::class, 'storeInspection_Safety'])->name('storeInspection_Safety');
+        Route::post('/storeInspection_FishingGear', [PP_GE_01_A\PemeriksaanLPI::class, 'storeInspection_FishingGear'])->name('storeInspection_FishingGear');
+        Route::post('/storeInspection_Detail', [PP_GE_01_A\PemeriksaanLPI::class, 'storeInspection_Detail'])->name('storeInspection_Detail');
+        Route::post('/finalizeInspectionLPI', [PP_GE_01_A\PemeriksaanLPI::class, 'finalizeInspectionLPI'])->name('finalizeInspectionLPI');
+        Route::post('/store', [PP_GE_01_A\PemeriksaanLPI::class, 'store'])->name('store');
+
+
+    });
+
+    Route::group(['prefix' => 'Keputusan', 'as' => 'Keputusan.'], function () {
+
+        Route::get('/', [PP_GE_01_A\Keputusan::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_A\Keputusan::class, 'create'])->name('create');
+        Route::post('/store', [PP_GE_01_A\Keputusan::class, 'store'])->name('store');
+
+    });
+
+    Route::group(['prefix' => 'SemakanUlasan', 'as' => 'SemakanUlasan.'], function () {
+
+        Route::get('/', [PP_GE_01_A\SemakanUlasan::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_A\SemakanUlasan::class, 'create'])->name('create');
+        Route::post('/store', [PP_GE_01_A\SemakanUlasan::class, 'store'])->name('store');
+
+    });
+
+    Route::group(['prefix' => 'SerahLesenGeran', 'as' => 'SerahLesenGeran.'], function () {
+
+        Route::get('/', [PP_GE_01_A\SerahLesenGeran::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_A\SerahLesenGeran::class, 'create'])->name('create');
+        Route::post('/store', [PP_GE_01_A\SerahLesenGeran::class, 'store'])->name('store');
+
+    });
+
+    Route::group(['prefix' => 'PindaTarikh100', 'as' => 'PindaTarikh100.'], function () {
+
+        Route::get('/', [PP_GE_01_A\PindaTarikh100::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_A\PindaTarikh100::class, 'create'])->name('create');
+
+    });
+
+    Route::group(['prefix' => 'PemeriksaanLPI-2', 'as' => 'PemeriksaanLPI-2.'], function () {
+
+        Route::get('/', [PP_GE_01_A\PemeriksaanLPI_2::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_A\PemeriksaanLPI_2::class, 'create'])->name('create');
+        Route::post('/storeInspection_Vessel', [PP_GE_01_A\PemeriksaanLPI_2::class, 'storeInspection_Vessel'])->name('storeInspection_Vessel');
+        Route::post('/storeInspection_Engine', [PP_GE_01_A\PemeriksaanLPI_2::class, 'storeInspection_Engine'])->name('storeInspection_Engine');
+        Route::post('/storeInspection_Equipment', [PP_GE_01_A\PemeriksaanLPI_2::class, 'storeInspection_Equipment'])->name('storeInspection_Equipment');
+        Route::post('/storeInspection_Navigation', [PP_GE_01_A\PemeriksaanLPI_2::class, 'storeInspection_Navigation'])->name('storeInspection_Navigation');
+        Route::post('/storeInspection_Safety', [PP_GE_01_A\PemeriksaanLPI_2::class, 'storeInspection_Safety'])->name('storeInspection_Safety');
+        Route::post('/storeInspection_FishingGear', [PP_GE_01_A\PemeriksaanLPI_2::class, 'storeInspection_FishingGear'])->name('storeInspection_FishingGear');
+        Route::post('/storeInspection_Detail', [PP_GE_01_A\PemeriksaanLPI_2::class, 'storeInspection_Detail'])->name('storeInspection_Detail');
+        Route::post('/finalizeInspectionLPI', [PP_GE_01_A\PemeriksaanLPI_2::class, 'finalizeInspectionLPI'])->name('finalizeInspectionLPI');
+
+    });
+
+    Route::group(['prefix' => 'LaporanPemeriksaan100', 'as' => 'LaporanPemeriksaan100.'], function () {
+
+        Route::get('/', [PP_GE_01_A\LaporanPemeriksaan100::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_A\LaporanPemeriksaan100::class, 'create'])->name('create');
+
+    });
+
+    Route::group(['prefix' => 'SemakanPengesahan100', 'as' => 'SemakanPengesahan100.'], function () {
+
+        Route::get('/', [PP_GE_01_A\SemakanPengesahan100::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_A\SemakanPengesahan100::class, 'create'])->name('create');
+
+    });
+
+    Route::group(['prefix' => 'PematuhanPelesenan', 'as' => 'PematuhanPelesenan.'], function () {
+
+        Route::get('/', [PP_GE_01_A\PematuhanPelesenan::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_A\PematuhanPelesenan::class, 'create'])->name('create');
+
+    });
+
+    Route::group(['prefix' => 'ResitPembayaran', 'as' => 'ResitPembayaran.'], function () {
+
+        Route::get('/', [PP_GE_01_A\ResitPembayaran::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_A\ResitPembayaran::class, 'create'])->name('create');
+        Route::post('/store', [PP_GE_01_A\ResitPembayaran::class, 'store'])->name('store');
+
+
+    });
+
+    Route::group(['prefix' => 'PengesahanBayaran', 'as' => 'PengesahanBayaran.'], function () {
+
+        Route::get('/', [PP_GE_01_A\PengesahanBayaran::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_A\PengesahanBayaran::class, 'create'])->name('create');
+        Route::post('/store', [PP_GE_01_A\PengesahanBayaran::class, 'store'])->name('store');
+
+    });
+
+    Route::group(['prefix' => 'CetakLesen', 'as' => 'CetakLesen.'], function () {
+
+        Route::get('/', [PP_GE_01_A\CetakLesen::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_A\CetakLesen::class, 'create'])->name('create');
+        Route::post('/verify-pin', [PP_GE_01_A\CetakLesen::class, 'verifyPin'])->name('verifyPin');
+        Route::post('/record-print', [PP_GE_01_A\CetakLesen::class, 'recordPrint'])->name('recordPrint');
+        Route::post('/store', [PP_GE_01_A\CetakLesen::class, 'store'])->name('store');
+
+    });
+
+    Route::group(['prefix' => 'SemakanDokumen-2', 'as' => 'SemakanDokumen-2.'], function () {
+
+        Route::get('/', [PP_GE_01_A\SemakanDokumen_2::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_A\SemakanDokumen_2::class, 'create'])->name('create');
+
+    });
+
+    Route::group(['prefix' => 'SokonganUlasan', 'as' => 'SokonganUlasan.'], function () {
+
+        Route::get('/', [PP_GE_01_A\SokonganUlasan::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_A\SokonganUlasan::class, 'create'])->name('create');
+
+    });
+
+    Route::group(['prefix' => 'SemakanUlasanPPW', 'as' => 'SemakanUlasanPPW.'], function () {
+
+        Route::get('/', [PP_GE_01_A\SemakanUlasanPPW::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_A\SemakanUlasanPPW::class, 'create'])->name('create');
+
+    });
+
+    Route::group(['prefix' => 'SemakanUlasanFAN', 'as' => 'SemakanUlasanFAN.'], function () {
+
+        Route::get('/', [PP_GE_01_A\SemakanUlasanFAN::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_A\SemakanUlasanFAN::class, 'create'])->name('create');
+
+    });
+
+    Route::group(['prefix' => 'SemakanUlasanKCSPTN', 'as' => 'SemakanUlasanKCSPTN.'], function () {
+
+        Route::get('/', [PP_GE_01_A\SemakanUlasanKCSPTN::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_A\SemakanUlasanKCSPTN::class, 'create'])->name('create');
+        Route::post('/store', [PP_GE_01_A\SemakanUlasanKCSPTN::class, 'store'])->name('store');
+
+    });
+
+    Route::group(['prefix' => 'LaporanLPI-3', 'as' => 'LaporanLPI-3.'], function () {
+
+        Route::get('/', [PP_GE_01_A\LaporanLPI_3::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_A\LaporanLPI_3::class, 'create'])->name('create');
+
+    });
+
+    Route::group(['prefix' => 'SokonganUlasanKCSPTN', 'as' => 'SokonganUlasanKCSPTN.'], function () {
+
+        Route::get('/', [PP_GE_01_A\SokonganUlasanKCSPTN::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_A\SokonganUlasanKCSPTN::class, 'create'])->name('create');
+        Route::post('/store', [PP_GE_01_A\SokonganUlasanKCSPTN::class, 'store'])->name('store');
+
+    });
+
+    Route::group(['prefix' => 'KeputusanRayuanPPN', 'as' => 'KeputusanRayuanPPN.'], function () {
+
+        Route::get('/', [PP_GE_01_A\KeputusanRayuanPPN::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_A\KeputusanRayuanPPN::class, 'create'])->name('create');
+        Route::post('/store', [PP_GE_01_A\KeputusanRayuanPPN::class, 'store'])->name('store');
+
+    });
+
+});
+
+// PP-GE-01-B  ===================================================================================================================================================================================================
+
+Route::group(['prefix' => 'PP-GE-01-B', 'as' => 'PP-GE-01-B.'], function () {
+
+    Route::group(['prefix' => 'Permohonan', 'as' => 'Permohonan.'], function () {
+
+        Route::get('/', [PP_GE_01_B\Permohonan::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_B\Permohonan::class, 'create'])->name('create');
+        Route::get('/appeal', [PP_GE_01_B\Permohonan::class, 'appeal'])->name('appeal');
+        Route::get('/create-suggestInspecttionDate100', [PP_GE_01_B\Permohonan::class, 'suggestInspecttionDate100'])->name('suggestInspecttionDate100');
+        Route::post('/store', [PP_GE_01_B\Permohonan::class, 'store'])->name('store');
+        Route::post('/storeDate', [PP_GE_01_B\Permohonan::class, 'storeDate'])->name('storeDate');
+
+    });
+
+    Route::group(['prefix' => 'SemakanDokumen', 'as' => 'SemakanDokumen.'], function () {
+
+        Route::get('/', [PP_GE_01_B\SemakanDokumen::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_B\SemakanDokumen::class, 'create'])->name('create');
+        Route::post('/store', [PP_GE_01_B\SemakanDokumen::class, 'store'])->name('store');
+    });
+
+    Route::group(['prefix' => 'PindaTarikhJemputan', 'as' => 'PindaTarikhJemputan.'], function () {
+
+        Route::get('/', [PP_GE_01_B\PindaTarikhJemputan::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_B\PindaTarikhJemputan::class, 'create'])->name('create');
+        Route::post('/store', [PP_GE_01_B\PindaTarikhJemputan::class, 'store'])->name('store');
+    });
+
+    Route::group(['prefix' => 'PemeriksaanLPI', 'as' => 'PemeriksaanLPI.'], function () {
+
+        Route::get('/', [PP_GE_01_B\PemeriksaanLPI::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_B\PemeriksaanLPI::class, 'create'])->name('create');
+        Route::get('/getEquipments', [PP_GE_01_B\PemeriksaanLPI::class, 'getEquipments'])->name('lpi-getEquipment');
+        Route::post('/storeInspection_Vessel', [PP_GE_01_B\PemeriksaanLPI::class, 'storeInspection_Vessel'])->name('storeInspection_Vessel');
+        Route::post('/storeInspection_Engine', [PP_GE_01_B\PemeriksaanLPI::class, 'storeInspection_Engine'])->name('storeInspection_Engine');
+        Route::post('/storeInspection_Equipment', [PP_GE_01_B\PemeriksaanLPI::class, 'storeInspection_Equipment'])->name('storeInspection_Equipment');
+        Route::post('/storeInspection_Navigation', [PP_GE_01_B\PemeriksaanLPI::class, 'storeInspection_Navigation'])->name('storeInspection_Navigation');
+        Route::post('/storeInspection_Safety', [PP_GE_01_B\PemeriksaanLPI::class, 'storeInspection_Safety'])->name('storeInspection_Safety');
+        Route::post('/storeInspection_FishingGear', [PP_GE_01_B\PemeriksaanLPI::class, 'storeInspection_FishingGear'])->name('storeInspection_FishingGear');
+        Route::post('/storeInspection_Detail', [PP_GE_01_B\PemeriksaanLPI::class, 'storeInspection_Detail'])->name('storeInspection_Detail');
+        Route::post('/finalizeInspectionLPI', [PP_GE_01_B\PemeriksaanLPI::class, 'finalizeInspectionLPI'])->name('finalizeInspectionLPI');
+    });
+
+    Route::group(['prefix' => 'Keputusan', 'as' => 'Keputusan.'], function () {
+
+        Route::get('/', [PP_GE_01_B\Keputusan::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_B\Keputusan::class, 'create'])->name('create');
+
+    });
+
+    Route::group(['prefix' => 'SemakanUlasan', 'as' => 'SemakanUlasan.'], function () {
+
+        Route::get('/', [PP_GE_01_B\SemakanUlasan::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_B\SemakanUlasan::class, 'create'])->name('create');
+
+    });
+
+    Route::group(['prefix' => 'SerahLesenGeran', 'as' => 'SerahLesenGeran.'], function () {
+
+        Route::get('/', [PP_GE_01_B\SerahLesenGeran::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_B\SerahLesenGeran::class, 'create'])->name('create');
+
+    });
+
+    Route::group(['prefix' => 'PindaTarikh100', 'as' => 'PindaTarikh100.'], function () {
+
+        Route::get('/', [PP_GE_01_B\PindaTarikh100::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_B\PindaTarikh100::class, 'create'])->name('create');
+        Route::post('/store', [PP_GE_01_B\PindaTarikh100::class, 'store'])->name('store');
+
+    });
+
+    Route::group(['prefix' => 'PemeriksaanLPI-2', 'as' => 'PemeriksaanLPI-2.'], function () {
+
+        Route::get('/', [PP_GE_01_B\PemeriksaanLPI_2::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_B\PemeriksaanLPI_2::class, 'create'])->name('create');
+        Route::post('/storeInspection_Navigation', [PP_GE_01_B\PemeriksaanLPI_2::class, 'storeInspection_Navigation'])->name('storeInspection_Navigation');
+        Route::post('/storeInspection_Safety', [PP_GE_01_B\PemeriksaanLPI_2::class, 'storeInspection_Safety'])->name('storeInspection_Safety');
+        Route::post('/storeInspection_FishingGear', [PP_GE_01_B\PemeriksaanLPI_2::class, 'storeInspection_FishingGear'])->name('storeInspection_FishingGear');
+        Route::post('/storeInspection_Detail', [PP_GE_01_B\PemeriksaanLPI_2::class, 'storeInspection_Detail'])->name('storeInspection_Detail');
+        Route::post('/finalizeInspectionLPI', [PP_GE_01_B\PemeriksaanLPI_2::class, 'finalizeInspectionLPI'])->name('finalizeInspectionLPI');
+    
+    });
+
+    Route::group(['prefix' => 'LaporanPemeriksaan100', 'as' => 'LaporanPemeriksaan100.'], function () {
+
+        Route::get('/', [PP_GE_01_B\LaporanPemeriksaan100::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_B\LaporanPemeriksaan100::class, 'create'])->name('create');
+
+    });
+
+    Route::group(['prefix' => 'SemakanPengesahan100', 'as' => 'SemakanPengesahan100.'], function () {
+
+        Route::get('/', [PP_GE_01_B\SemakanPengesahan100::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_B\SemakanPengesahan100::class, 'create'])->name('create');
+
+    });
+
+    Route::group(['prefix' => 'PengesahanPematuhanPelesenan', 'as' => 'PengesahanPematuhanPelesenan.'], function () {
+
+        Route::get('/', [PP_GE_01_B\PematuhanPelesenan::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_B\PematuhanPelesenan::class, 'create'])->name('create');
+        Route::post('/store', [PP_GE_01_B\PematuhanPelesenan::class, 'store'])->name('store');
+
+    });
+
+    Route::group(['prefix' => 'ResitPembayaran', 'as' => 'ResitPembayaran.'], function () {
+
+        Route::get('/', [PP_GE_01_B\ResitPembayaran::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_B\ResitPembayaran::class, 'create'])->name('create');
+        Route::post('/store', [PP_GE_01_B\ResitPembayaran::class, 'store'])->name('store');
+
+    });
+
+    Route::group(['prefix' => 'PindaTarikhJemputan-2', 'as' => 'PindaTarikhJemputan-2.'], function () {
+        Route::get('/', [PP_GE_01_B\PindaTarikh100::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_B\PindaTarikh100::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'PengesahanBayaran', 'as' => 'PengesahanBayaran.'], function () {
+
+        Route::get('/', [PP_GE_01_B\PengesahanBayaran::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_B\PengesahanBayaran::class, 'create'])->name('create');
+
+    });
+
+    Route::group(['prefix' => 'CetakLesen', 'as' => 'CetakLesen.'], function () {
+
+        Route::get('/', [PP_GE_01_B\CetakLesen::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_B\CetakLesen::class, 'create'])->name('create');
+
+    });
+
+    Route::group(['prefix' => 'SemakanDokumen-2', 'as' => 'SemakanDokumen-2.'], function () {
+
+        Route::get('/', [PP_GE_01_B\SemakanDokumen_2::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_B\SemakanDokumen_2::class, 'create'])->name('create');
+
+    });
+
+    Route::group(['prefix' => 'SokonganUlasan', 'as' => 'SokonganUlasan.'], function () {
+
+        Route::get('/', [PP_GE_01_B\SokonganUlasan::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_B\SokonganUlasan::class, 'create'])->name('create');
+
+    });
+
+    Route::group(['prefix' => 'SemakanUlasanPPW', 'as' => 'SemakanUlasanPPW.'], function () {
+
+        Route::get('/', [PP_GE_01_B\SemakanUlasanPPW::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_B\SemakanUlasanPPW::class, 'create'])->name('create');
+
+    });
+
+    Route::group(['prefix' => 'SemakanUlasanFAN', 'as' => 'SemakanUlasanFAN.'], function () {
+
+        Route::get('/', [PP_GE_01_B\SemakanUlasanFAN::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_B\SemakanUlasanFAN::class, 'create'])->name('create');
+
+    });
+
+    Route::group(['prefix' => 'SemakanUlasanKCSPTN', 'as' => 'SemakanUlasanKCSPTN.'], function () {
+
+        Route::get('/', [PP_GE_01_B\SemakanUlasanKCSPTN::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_B\SemakanUlasanKCSPTN::class, 'create'])->name('create');
+
+    });
+
+    Route::group(['prefix' => 'LaporanLPI-3', 'as' => 'LaporanLPI-3.'], function () {
+
+        Route::get('/', [PP_GE_01_B\LaporanLPI_3::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_B\LaporanLPI_3::class, 'create'])->name('create');
+
+    });
+
+    Route::group(['prefix' => 'SokonganUlasanKCSPTN', 'as' => 'SokonganUlasanKCSPTN.'], function () {
+
+        Route::get('/', [PP_GE_01_B\SokonganUlasanKCSPTN::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_B\SokonganUlasanKCSPTN::class, 'create'])->name('create');
+
+    });
+
+    Route::group(['prefix' => 'KeputusanRayuanPPN', 'as' => 'KeputusanRayuanPPN.'], function () {
+
+        Route::get('/', [PP_GE_01_B\KeputusanRayuanPPN::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_B\KeputusanRayuanPPN::class, 'create'])->name('create');
+
+    });
+
+});
+
+// PP-GE-01-C  ===================================================================================================================================================================================================
+
+Route::group(['prefix' => 'PP-GE-01-C', 'as' => 'PP-GE-01-C.'], function () {
+
+    Route::group(['prefix' => 'Permohonan', 'as' => 'Permohonan.'], function () {
+        Route::get('/', [PP_GE_01_C\Permohonan::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\Permohonan::class, 'create'])->name('create');
+        Route::get('/appeal', [PP_GE_01_C\Permohonan::class, 'appeal'])->name('appeal');
+        Route::get('/appeal-suggestInspecttionDate100', [PP_GE_01_C\Permohonan::class, 'suggestInspecttionDate100'])->name('suggestInspecttionDate100');
+    });
+
+    Route::group(['prefix' => 'SemakanDokumen', 'as' => 'SemakanDokumen.'], function () {
+        Route::get('/', [PP_GE_01_C\SemakanDokumen::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\SemakanDokumen::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'PindaTarikhJemputan', 'as' => 'PindaTarikhJemputan.'], function () {
+        Route::get('/', [PP_GE_01_C\PindaTarikhJemputan::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\PindaTarikhJemputan::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'PemeriksaanLPI', 'as' => 'PemeriksaanLPI.'], function () {
+        Route::get('/', [PP_GE_01_C\PemeriksaanLPI::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\PemeriksaanLPI::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'SokonganUlasan', 'as' => 'SokonganUlasan.'], function () {
+        Route::get('/', [PP_GE_01_C\SokonganUlasan::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\SokonganUlasan::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'SemakanUlasan', 'as' => 'SemakanUlasan.'], function () {
+        Route::get('/', [PP_GE_01_C\SemakanUlasan::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\SemakanUlasan::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'SemakanUlasan-2', 'as' => 'SemakanUlasan-2.'], function () {
+        Route::get('/', [PP_GE_01_C\SemakanUlasan_2::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\SemakanUlasan_2::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'SokonganUlasan-2', 'as' => 'SokonganUlasan-2.'], function () {
+        Route::get('/', [PP_GE_01_C\SokonganUlasan_2::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\SokonganUlasan_2::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'KeputusanPPN', 'as' => 'KeputusanPPN.'], function () {
+        Route::get('/', [PP_GE_01_C\KeputusanPPN::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\KeputusanPPN::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'KeputusanPPW', 'as' => 'KeputusanPPW.'], function () {
+        Route::get('/', [PP_GE_01_C\KeputusanPPW::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\KeputusanPPW::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'SerahLesenGeran', 'as' => 'SerahLesenGeran.'], function () {
+        Route::get('/', [PP_GE_01_C\SerahLesenGeran::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\SerahLesenGeran::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'PindaTarikhJemputan-2', 'as' => 'PindaTarikhJemputan-2.'], function () {
+        Route::get('/', [PP_GE_01_C\PindaTarikhJemputan_2::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\PindaTarikhJemputan_2::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'PemeriksaanLPI-2', 'as' => 'PemeriksaanLPI-2.'], function () {
+        Route::get('/', [PP_GE_01_C\PemeriksaanLPI_2::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\PemeriksaanLPI_2::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'Pemeriksaan100', 'as' => 'Pemeriksaan100.'], function () {
+        Route::get('/', [PP_GE_01_C\Pemeriksaan100::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\Pemeriksaan100::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'SemakanPengesahan100', 'as' => 'SemakanPengesahan100.'], function () {
+        Route::get('/', [PP_GE_01_C\SemakanPengesahan100::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\SemakanPengesahan100::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'PematuhanPelesenan', 'as' => 'PematuhanPelesenan.'], function () {
+        Route::get('/', [PP_GE_01_C\PematuhanPelesenan::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\PematuhanPelesenan::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'SemakanUlasan-3', 'as' => 'SemakanUlasan-3.'], function () {
+        Route::get('/', [PP_GE_01_C\SemakanUlasan_3::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\SemakanUlasan_3::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'SemakanUlasan-4', 'as' => 'SemakanUlasan-4.'], function () {
+        Route::get('/', [PP_GE_01_C\SemakanUlasan_4::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\SemakanUlasan_4::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'SokonganUlasan-3', 'as' => 'SokonganUlasan-3.'], function () {
+        Route::get('/', [PP_GE_01_C\SokonganUlasan_3::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\SokonganUlasan_3::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'KeputusanPPN-2', 'as' => 'KeputusanPPN-2.'], function () {
+        Route::get('/', [PP_GE_01_C\KeputusanPPN_2::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\KeputusanPPN_2::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'ResitPembayaran', 'as' => 'ResitPembayaran.'], function () {
+        Route::get('/', [PP_GE_01_C\ResitPembayaran::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\ResitPembayaran::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'PengesahanBayaran', 'as' => 'PengesahanBayaran.'], function () {
+        Route::get('/', [PP_GE_01_C\PengesahanBayaran::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\PengesahanBayaran::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'CetakLesen', 'as' => 'CetakLesen.'], function () {
+        Route::get('/', [PP_GE_01_C\CetakLesen::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\CetakLesen::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'KeputusanRayuanPPW', 'as' => 'KeputusanRayuanPPW.'], function () {
+        Route::get('/', [PP_GE_01_C\KeputusanRayuanPPW::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\KeputusanRayuanPPW::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'SokonganUlasanRayuanKDP', 'as' => 'SokonganUlasanRayuanKDP.'], function () {
+        Route::get('/', [PP_GE_01_C\SokonganUlasanRayuanKDP::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\SokonganUlasanRayuanKDP::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'SemakanDokumenRayuanFAD', 'as' => 'SemakanDokumenRayuanFAD.'], function () {
+        Route::get('/', [PP_GE_01_C\SemakanDokumenRayuanFAD::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\SemakanDokumenRayuanFAD::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'SemakanUlasanRayuanPPL_PPPLD', 'as' => 'SemakanUlasanRayuanPPL_PPPLD.'], function () {
+        Route::get('/', [PP_GE_01_C\SemakanUlasanRayuanPPL_PPPLD::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\SemakanUlasanRayuanPPL_PPPLD::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'SokonganUlasanRayuanPPN_JPLS', 'as' => 'SokonganUlasanRayuanPPN_JPLS.'], function () {
+        Route::get('/', [PP_GE_01_C\SokonganUlasanRayuanPPN_JPLS::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\SokonganUlasanRayuanPPN_JPLS::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'SokonganUlasanRayuanKCSPTN', 'as' => 'SokonganUlasanRayuanKCSPTN.'], function () {
+        Route::get('/', [PP_GE_01_C\SokonganUlasanRayuanKCSPTN::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\SokonganUlasanRayuanKCSPTN::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'SemakanUlasanRayuanFAN', 'as' => 'SemakanUlasanRayuanFAN.'], function () {
+        Route::get('/', [PP_GE_01_C\SemakanUlasanRayuanFAN::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\SemakanUlasanRayuanFAN::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'SemakanUlasanRayuanKCL_KCLD', 'as' => 'SemakanUlasanRayuanKCL_KCLD.'], function () {
+        Route::get('/', [PP_GE_01_C\SemakanUlasanRayuanKCL_KCLD::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\SemakanUlasanRayuanKCL_KCLD::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'PemeriksaanLPIRayuan-3', 'as' => 'PemeriksaanLPIRayuan-3.'], function () {
+        Route::get('/', [PP_GE_01_C\PemeriksaanLPIRayuan_3::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\PemeriksaanLPIRayuan_3::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'SokonganUlasanRayuanKCL_KCLD', 'as' => 'SokonganUlasanRayuanKCL_KCLD.'], function () {
+        Route::get('/', [PP_GE_01_C\SokonganUlasanRayuanKCL_KCLD::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\SokonganUlasanRayuanKCL_KCLD::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'KeputusanRayuanPKSPT', 'as' => 'KeputusanRayuanPKSPT.'], function () {
+        Route::get('/', [PP_GE_01_C\KeputusanRayuanPKSPT::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_C\KeputusanRayuanPKSPT::class, 'create'])->name('create');
+    });
+
+});
+
+// PP-GE-01-D  ===================================================================================================================================================================================================
+
+Route::group(['prefix' => 'PP-GE-01-D', 'as' => 'PP-GE-01-D.'], function () {
+
+    Route::group(['prefix' => 'Permohonan', 'as' => 'Permohonan.'], function () {
+        Route::get('/', [PP_GE_01_D\Permohonan::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\Permohonan::class, 'create'])->name('create');
+        Route::get('/appeal', [PP_GE_01_D\Permohonan::class, 'appeal'])->name('appeal');
+        Route::get('/appeal-suggestInspecttionDate100', [PP_GE_01_D\Permohonan::class, 'suggestInspecttionDate100'])->name('suggestInspecttionDate100');
+    });
+
+    Route::group(['prefix' => 'SemakanUlasan', 'as' => 'SemakanUlasan.'], function () {
+        Route::get('/', [PP_GE_01_D\SemakanUlasan::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\SemakanUlasan::class, 'create'])->name('create');
+    });
+
+
+    // C NA
+    Route::group(['prefix' => 'SemakanResit', 'as' => 'SemakanResit.'], function () {
+        Route::get('/', [PP_GE_01_D\SemakanResit::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\SemakanResit::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'SemakanUlasan-2', 'as' => 'SemakanUlasan-2.'], function () {
+        Route::get('/', [PP_GE_01_D\SemakanUlasan_2::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\SemakanUlasan_2::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'SokonganUlasan', 'as' => 'SokonganUlasan.'], function () {
+        Route::get('/', [PP_GE_01_D\SokonganUlasan::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\SokonganUlasan::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'SokonganUlasan-2', 'as' => 'SokonganUlasan-2.'], function () {
+        Route::get('/', [PP_GE_01_D\SokonganUlasan_2::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\SokonganUlasan_2::class, 'create'])->name('create');
+    });
+
+    // C NA
+    Route::group(['prefix' => 'KeputusanKPP', 'as' => 'KeputusanKPP.'], function () {
+        Route::get('/', [PP_GE_01_D\KeputusanKPP::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\KeputusanKPP::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'SemakanUlasan-3', 'as' => 'SemakanUlasan-3.'], function () {
+        Route::get('/', [PP_GE_01_D\SemakanUlasan_3::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\SemakanUlasan_3::class, 'create'])->name('create');
+    });
+    
+    Route::group(['prefix' => 'SemakanUlasan-4', 'as' => 'SemakanUlasan-4.'], function () {
+        Route::get('/', [PP_GE_01_D\SemakanUlasan_4::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\SemakanUlasan_4::class, 'create'])->name('create');
+    });
+    
+    // C NA
+    Route::group(['prefix' => 'SokonganUlasan-4', 'as' => 'SokonganUlasan-4.'], function () {
+        Route::get('/', [PP_GE_01_D\SokonganUlasan_4::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\SokonganUlasan_4::class, 'create'])->name('create');
+    });
+
+    // C NA
+    Route::group(['prefix' => 'SokonganUlasan-5', 'as' => 'SokonganUlasan-5.'], function () {
+        Route::get('/', [PP_GE_01_D\SokonganUlasan_5::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\SokonganUlasan_5::class, 'create'])->name('create');
+    });
+
+    // C NA
+    Route::group(['prefix' => 'SemakanUlasan-5', 'as' => 'SemakanUlasan-5.'], function () {
+        Route::get('/', [PP_GE_01_D\SemakanUlasan_5::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\SemakanUlasan_5::class, 'create'])->name('create');
+    });
+
+    // C NA
+    Route::group(['prefix' => 'SokonganUlasan-6', 'as' => 'SokonganUlasan-6.'], function () {
+        Route::get('/', [PP_GE_01_D\SokonganUlasan_6::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\SokonganUlasan_6::class, 'create'])->name('create');
+    });
+
+    // C NA
+    Route::group(['prefix' => 'SokonganUlasan-7', 'as' => 'SokonganUlasan-7.'], function () {
+        Route::get('/', [PP_GE_01_D\SokonganUlasan_7::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\SokonganUlasan_7::class, 'create'])->name('create');
+    });
+
+    // C NA
+    Route::group(['prefix' => 'KeputusanKPP2', 'as' => 'KeputusanKPP2.'], function () {
+        Route::get('/', [PP_GE_01_D\KeputusanKPP2::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\KeputusanKPP2::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'PindaTarikhJemputan', 'as' => 'PindaTarikhJemputan.'], function () {
+        Route::get('/', [PP_GE_01_D\PindaTarikhJemputan::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\PindaTarikhJemputan::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'PemeriksaanLPI', 'as' => 'PemeriksaanLPI.'], function () {
+        Route::get('/', [PP_GE_01_D\PemeriksaanLPI::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\PemeriksaanLPI::class, 'create'])->name('create');
+    });
+
+    // C NA
+    Route::group(['prefix' => 'SemakanUlasan-6', 'as' => 'SemakanUlasan-6.'], function () {
+        Route::get('/', [PP_GE_01_D\SemakanUlasan_6::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\SemakanUlasan_6::class, 'create'])->name('create');
+    });
+
+    // C NA
+    Route::group(['prefix' => 'PengesahanLPI', 'as' => 'PengesahanLPI.'], function () {
+        Route::get('/', [PP_GE_01_D\PengesahanLPI::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\PengesahanLPI::class, 'create'])->name('create');
+    });
+
+    // C NA
+    Route::group(['prefix' => 'SokonganUlasan-8', 'as' => 'SokonganUlasan-8.'], function () {
+        Route::get('/', [PP_GE_01_D\SokonganUlasan_8::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\SokonganUlasan_8::class, 'create'])->name('create');
+    });
+
+    // C NA
+    Route::group(['prefix' => 'SemakanUlasan-7', 'as' => 'SemakanUlasan-7.'], function () {
+        Route::get('/', [PP_GE_01_D\SemakanUlasan_7::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\SemakanUlasan_7::class, 'create'])->name('create');
+    });
+
+    // C NA
+    Route::group(['prefix' => 'SokonganUlasan-9', 'as' => 'SokonganUlasan-9.'], function () {
+        Route::get('/', [PP_GE_01_D\SokonganUlasan_9::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\SokonganUlasan_9::class, 'create'])->name('create');
+    });
+
+    // C NA
+    Route::group(['prefix' => 'KeputusanPKSPT', 'as' => 'KeputusanPKSPT.'], function () {
+        Route::get('/', [PP_GE_01_D\KeputusanPKSPT::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\KeputusanPKSPT::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'ResitPembayaran', 'as' => 'ResitPembayaran.'], function () {
+        Route::get('/', [PP_GE_01_D\ResitPembayaran::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\ResitPembayaran::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'PengesahanBayaran', 'as' => 'PengesahanBayaran.'], function () {
+        Route::get('/', [PP_GE_01_D\PengesahanBayaran::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\PengesahanBayaran::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'CetakLesen', 'as' => 'CetakLesen.'], function () {
+        Route::get('/', [PP_GE_01_D\CetakLesen::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\CetakLesen::class, 'create'])->name('create');
+    });
+
+    // C NA
+    Route::group(['prefix' => 'SemakanUlasanATF', 'as' => 'SemakanUlasanATF.'], function () {
+        Route::get('/', [PP_GE_01_D\SemakanUlasanATF::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\SemakanUlasanATF::class, 'create'])->name('create');
+    });
+
+    // C NA
+    Route::group(['prefix' => 'SokonganUlasanATF', 'as' => 'SokonganUlasanATF.'], function () {
+        Route::get('/', [PP_GE_01_D\SokonganUlasanATF::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\SokonganUlasanATF::class, 'create'])->name('create');
+    });
+
+    // C NA
+    Route::group(['prefix' => 'KeputusanUlasanATF', 'as' => 'KeputusanUlasanATF.'], function () {
+        Route::get('/', [PP_GE_01_D\KeputusanUlasanATF::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\KeputusanUlasanATF::class, 'create'])->name('create');
+    });
+
+    // C NA
+    Route::group(['prefix' => 'CetakSijilATF', 'as' => 'CetakSijilATF.'], function () {
+        Route::get('/', [PP_GE_01_D\CetakSijilATF::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\CetakSijilATF::class, 'create'])->name('create');
+    });
+
+    // C NA
+    Route::group(['prefix' => 'ResitPembayaran-2', 'as' => 'ResitPembayaran-2.'], function () {
+        Route::get('/', [PP_GE_01_D\ResitPembayaran_2::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\ResitPembayaran_2::class, 'create'])->name('create');
+    });
+
+    // +++RAYUAN ROUTE+++
+
+    // C NA
+    Route::group(['prefix' => 'SokonganUlasanRayuanPPT', 'as' => 'SokonganUlasanRayuanPPT.'], function () {
+        Route::get('/', [PP_GE_01_D\SokonganUlasanRayuanPPT::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\SokonganUlasanRayuanPPT::class, 'create'])->name('create');
+    });
+
+    // C NA
+    Route::group(['prefix' => 'SokonganUlasanRayuanKCT', 'as' => 'SokonganUlasanRayuanKCT.'], function () {
+        Route::get('/', [PP_GE_01_D\SokonganUlasanRayuanKCT::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\SokonganUlasanRayuanKCT::class, 'create'])->name('create');
+    });
+
+    // C NA
+    Route::group(['prefix' => 'SokonganUlasanRayuanPKSPT', 'as' => 'SokonganUlasanRayuanPKSPT.'], function () {
+        Route::get('/', [PP_GE_01_D\SokonganUlasanRayuanPKSPT::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\SokonganUlasanRayuanPKSPT::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'KeputusanRayuanPKSPT', 'as' => 'KeputusanRayuanPKSPT.'], function () {
+        Route::get('/', [PP_GE_01_D\KeputusanRayuanPKSPT::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\KeputusanRayuanPKSPT::class, 'create'])->name('create');
+    });
+
+    // C NA
+     Route::group(['prefix' => 'SemakanUlasanRayuanFAD', 'as' => 'SemakanUlasanRayuanFAD.'], function () {
+        Route::get('/', [PP_GE_01_D\SemakanUlasanRayuanFAD::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\SemakanUlasanRayuanFAD::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'SokonganUlasanRayuanKDP', 'as' => 'SokonganUlasanRayuanKDP.'], function () {
+        Route::get('/', [PP_GE_01_D\SokonganUlasanRayuanKDP::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\SokonganUlasanRayuanKDP::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'SemakanUlasanRayuanFAN', 'as' => 'SemakanUlasanRayuanFAN.'], function () {
+        Route::get('/', [PP_GE_01_D\SemakanUlasanRayuanFAN::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\SemakanUlasanRayuanFAN::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'SokonganUlasanRayuanKCSPTN', 'as' => 'SokonganUlasanRayuanKCSPTN.'], function () {
+        Route::get('/', [PP_GE_01_D\SokonganUlasanRayuanKCSPTN::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\SokonganUlasanRayuanKCSPTN::class, 'create'])->name('create');
+    });
+
+    Route::group(['prefix' => 'SokonganUlasanRayuanPPN_JPLS', 'as' => 'SokonganUlasanRayuanPPN_JPLS.'], function () {
+        Route::get('/', [PP_GE_01_D\SokonganUlasanRayuanPPN_JPLS::class, 'index'])->name('index');
+        Route::get('/create', [PP_GE_01_D\SokonganUlasanRayuanPPN_JPLS::class, 'create'])->name('create');
+    });
+
 });
