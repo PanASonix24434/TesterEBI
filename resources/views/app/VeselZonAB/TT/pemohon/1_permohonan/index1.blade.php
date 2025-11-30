@@ -190,11 +190,19 @@
                                     <a href="{{ route('ppv-ab-tt.vessel-inspection-meeting.create', $app->id) }}" class="col-md btn btn-primary">
                                         <i class="fas fa-search"></i>
                                     </a>
-                                    @elseif(in_array($app->sequence_no, [124, 125, 126]))
+                                    {{-- @elseif(in_array($app->sequence_no, [124, 125, 126]))
                                     <span class="badge bg-dark text-white px-3 py-2">
                                         {{ $app->pin_no ?? 'PIN belum dijana' }}
-                                    </span>
+                                    </span> --}}
                                     @endif
+
+                                    {{-- Show PIN ONLY when sequence_no between 118 and 126 --}} 
+    @if(!empty($app->pin_no) && (int)$app->sequence_no >= 118 && (int)$app->sequence_no <= 126)
+        <span class="badge bg-dark text-white px-3 py-2 ms-2">
+            {{ $app->pin_no }}
+        </span>
+    @endif
+
                                 </td>
                             </tr>
                             @empty
