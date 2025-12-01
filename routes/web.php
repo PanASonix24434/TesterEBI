@@ -104,7 +104,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Helper;
 
-use App\Http\Controllers\Systems\ModuleController;
+use App\Http\Controllers\Systems\{ModuleController,CodeMasterController};
 
 /*
 |--------------------------------------------------------------------------
@@ -3876,7 +3876,10 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 
     Route::middleware(['auth'])->prefix('systems')->group(function () {
         Route::resource('modules', ModuleController::class);
+        Route::resource('code-masters', CodeMasterController::class);
     });
+
+
 
     // });
     //END OF ROUTE
@@ -4390,22 +4393,19 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
             });
         });
 
-        // Rayuan routes (MUST be before wildcard routes)
-        Route::get('/rayuan', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'rayuan'])->name('rayuan');
-        Route::post('/rayuan', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'submitRayuan'])->name('rayuan.submit');
-        Route::get('/rayuan/{rayuan}/edit', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'editRayuan'])->name('rayuan.edit');
-        Route::post('/rayuan/{rayuan}/update', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'updateRayuan'])->name('rayuan.update');
+        Route::prefix('peralatan-tambahan/semakan')->name('peralatan-tambahan.semakan.')->group(function () {
+                // Rayuan routes (MUST be before wildcard routes)
+                Route::get('/rayuan', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'rayuan'])->name('rayuan');
+                Route::post('/rayuan', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'submitRayuan'])->name('rayuan.submit');
+                Route::get('/rayuan/{rayuan}/edit', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'editRayuan'])->name('rayuan.edit');
+                Route::post('/rayuan/{rayuan}/update', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'updateRayuan'])->name('rayuan.update');
 
-        // Wildcard routes (MUST be after specific routes)
-        Route::get('/{id}/edit', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'edit'])->name('edit');
-        Route::post('/{id}', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'update'])->name('update');
-        Route::post('/{id}/submit', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'submit'])->name('submit');
-        // });
+                // Wildcard routes (MUST be after specific routes)
+                Route::get('/{id}/edit', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'edit'])->name('edit');
+                Route::post('/{id}', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'update'])->name('update');
+                Route::post('/{id}/submit', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'submit'])->name('submit');
+                // });
 
-        Route::prefix('peralatan-tambahan/semakan')
-            ->name('peralatan-tambahan.semakan.')
-            ->middleware(['auth'])
-            ->group(function () {
                 // Route::get('/', [ReviewController::class, 'index'])->name('index');
                 // Route::get('{id}/show', [ReviewController::class, 'show'])->name('show');
                 // Route::get('rayuan/{id}/show', [ReviewController::class, 'showRayuan'])->name('show-rayuan');
@@ -4415,8 +4415,8 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 
         // PP_SLP_02
         Route::group(['prefix' => 'slp-luar-negara', 'as' => 'slp-luar-negara.'], function () {
-            Route::get('/get-vessel-details/{id}', [PP_SLP_02\PermohonanController::class, 'getVesselDetails'])->name('get-vessel-details');
 
+            Route::get('/get-vessel-details/{id}', [PP_SLP_02\PermohonanController::class, 'getVesselDetails'])->name('get-vessel-details');
             Route::group(['prefix' => 'permohonan', 'as' => 'permohonan.'], function () {
                 Route::get('/', [PP_SLP_02\PermohonanController::class, 'index'])->name('index');
                 Route::get('/create', [PP_SLP_02\PermohonanController::class, 'create'])->name('create');

@@ -17,6 +17,9 @@ class Module extends Model
      *
      * @var string
      */
+
+    protected $table = 'modules';
+
     protected $keyType = 'string';
 
     /**

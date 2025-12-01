@@ -31,11 +31,22 @@ class CodeMaster extends Model
      *
      * @var array
      */
+    // App\Models\CodeMaster.php
+
+    
+
     protected $fillable = [
+        'parent_id',
+        'parent_name',
         'type',
         'code',
         'name',
+        'name_ms',
         'order',
+        'is_active',
+        'created_by',
+        'updated_by',
+        'deleted_by',
     ];
 
     /**
@@ -128,15 +139,14 @@ class CodeMaster extends Model
         return $query->pluck('id')->toArray();
     }
 
-    public static function getCodeMasterByTypeParent($type,$parent)
+    public static function getCodeMasterByTypeParent($type, $parent)
     {
-        
+
         $record = CodeMaster::where('type', $type)
-                            ->where('parent_id',$parent)
-                            ->get()->keyBy('code');
+            ->where('parent_id', $parent)
+            ->get()->keyBy('code');
 
         return $record ?? '';;
-        
     }
 
     public static function seed($type, $code, $name, $name_ms, $order = null, $parent = null, $parent_name = null)
@@ -210,20 +220,18 @@ class CodeMaster extends Model
         return self::where('type', $type)->get();
     }
 
-
-
     public static function getSingleCodeMasterId(string $type, string $code)
     {
         return self::where('type', $type)
             ->where('code', $code)
             ->value('id'); // ✅ Returns a single ID (scalar)
-    } 
+    }
 
     public function jetties()
     {
         return $this->hasMany(\App\Models\NelayanDarat\Jetty::class, 'district_id');
     }
-     public static function getApplicationTypeByCode(string|array $code)
+    public static function getApplicationTypeByCode(string|array $code)
     {
         $query = self::where('type', 'application_type');
 
@@ -236,7 +244,6 @@ class CodeMaster extends Model
         return $query->where('code', $code)->first();
     }
 
-
     public static function getApplicationStatusFlowByCode(string|array $code, string $option = 'single'): CodeMaster|array|null
     {
         $q = self::query()->where('type', 'application_status_flow');
@@ -246,7 +253,6 @@ class CodeMaster extends Model
                 return null;
             }
             return $q->where('code', $code)->first();
-
         } elseif ($option === 'array') {
             if (!is_array($code) || empty($code)) {
                 return [];
@@ -256,5 +262,4 @@ class CodeMaster extends Model
 
         throw new \InvalidArgumentException('Option must be "single" or "array".');
     }
-
 }

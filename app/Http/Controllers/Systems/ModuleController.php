@@ -33,11 +33,11 @@ class ModuleController extends Controller
         $data = $request->validated();
 
         // mimic seeder uniqueness rule by name
-        if (Module::where('name', $data['name'])->exists()) {
-            return back()
-                ->withInput()
-                ->with('error', 'Module name already exists.');
-        }
+        // if (Module::where('name', $data['name'])->exists()) {
+        //     return back()
+        //         ->withInput()
+        //         ->with('error', 'Module name already exists.');
+        // }
 
         $module = new Module();
         $module->fill($data);

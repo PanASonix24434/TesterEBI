@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\DB;
 // Module::seedChild('SEMAKAN (KPP)', 'SEMAKAN (KPP)', 'KPP', '/PP-PPV-02/KPP', 6, 'PP-PPV-02');
 // Module::seedChild('SEMAKAN (KCBION)', 'SEMAKAN (KCBION)', 'KCBION', '/PP-PPV-02/KCBION', 7, 'PP-PPV-02');
 // Module::seedChild('SEMAKAN (KDP)', 'SEMAKAN (KDP)', 'KDP', '/PP-PPV-02/KDP', 8, 'PP-PPV-02');
+
 // Module::seedChild('SEMAKAN (FAD)', 'SEMAKAN (FAD)', 'FAD', '/PP-PPV-02/FAD', 9, 'PP-PPV-02');
 // Module::seedChild('SEMAKAN (PPN)', 'SEMAKAN (PPN)', 'PPN', '/PP-PPV-02/PPN', 10, 'PP-PPV-02');
 // Module::seedChild('SEMAKAN (FAT)', 'SEMAKAN (FAT)', 'FAT', '/PP-PPV-02/FAT', 11, 'PP-PPV-02');
