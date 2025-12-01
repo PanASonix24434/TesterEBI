@@ -142,7 +142,7 @@ class KDPController extends Controller
             in_array($code, ['21'], true) => 'skrin_serah_lesen_sahaja',
             in_array($code, ['31', '73', '72'], true) => 'skrin_sokongan_ulasan',
             in_array($code, ['4'], true) => 'skrin_pinda_penetapan_pemeriksaan',
-            default => 'skrin_semakan_dokumen',
+            default => 'skrin_pinda_penetapan_pemeriksaan',
         };
         // 1) Get the latest "PEGAWAI PEMERIKSA" role (or null)
         $role = Role::query()

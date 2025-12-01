@@ -153,7 +153,7 @@ class PPTController extends Controller
             in_array($code, ['45', '60','103'], true) => 'skrin_semakan_ulasan',
             in_array($code, ['84'], true) => 'skrin_semakan_atf',
             in_array($code, ['87'], true) => 'skrin_cetak_fat',
-            default => 'skrin_semakan_dokumen',
+            default => 'skrin_pinda_penetapan_pemeriksaan',
         };
 
         $inspections = Inspection::with('application', 'lpiInspection')->where('application_id', $applicationId)->get();

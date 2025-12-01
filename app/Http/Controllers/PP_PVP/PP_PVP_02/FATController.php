@@ -131,7 +131,7 @@ class FATController extends Controller
 
             in_array($code, ['89'], true) => 'skrin_resit_bayaran_atf',
 
-            default => 'skrin_semakan_dokumen',
+            default => 'skrin_pinda_penetapan_pemeriksaan',
         };
 
         $inspections = Inspection::with('application', 'lpiInspection')->where('application_id', $applicationId)->get();

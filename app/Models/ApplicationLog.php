@@ -33,6 +33,12 @@ class ApplicationLog extends Model
 
     public const ACT_PERMOHONAN_BARU = 'PERMOHONAN BARU';
 
+    public const ACT_SHIP_SURVEYOR = 'PEMERIKSA VESEL';
+
+    public const ACT_RAYUAN = 'RAYUAN';
+
+
+
     /** Fast lookup set */
     public const REVIEW_STATUS_VALUES = [
         self::ACT_LENGKAP,
@@ -49,6 +55,8 @@ class ApplicationLog extends Model
         self::ACT_SAH_PINDA,
         self::ACT_REKOD_RESIT,
         self::ACT_PERMOHONAN_BARU,
+        self::ACT_SHIP_SURVEYOR,
+        self::ACT_RAYUAN,
     ];
 
     protected $fillable = [

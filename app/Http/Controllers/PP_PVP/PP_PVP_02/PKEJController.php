@@ -122,7 +122,7 @@ class PKEJController extends Controller
 
             in_array($code, ['56'], true) => 'skrin_semakan_pengesahan',
 
-            default => 'skrin_semakan_dokumen',
+            default => 'skrin_pinda_penetapan_pemeriksaan',
         };
 
         $inspections = Inspection::with('application', 'lpiInspection')->where('application_id', $applicationId)->get();

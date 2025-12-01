@@ -41,7 +41,7 @@
                                     <div class="mb-3">
                                         <ul class="nav nav-tabs" id="myTab" role="tablist">
                                             <li class="nav-item">
-                                                <a class="nav-link active" id="pemohon-tab" data-bs-toggle="tab" href="#pemohon" role="tab"
+                                                <a class="nav-link" id="pemohon-tab" data-bs-toggle="tab" href="#pemohon" role="tab"
                                                     aria-controls="pemohon" aria-selected="true">Pemohon</a>
                                             </li>
 
@@ -87,7 +87,7 @@
                                         </ul>
 
                                         <div class="tab-content p-4" id="myTabContent">
-                                                                                       <div class="tab-pane fade show active" id="pemohon" role="tabpanel" aria-labelledby="pemohon-tab">
+                                            <div class="tab-pane fade" id="pemohon" role="tabpanel" aria-labelledby="pemohon-tab">
                                                 @include('app.partial_faris.tab.pemilik.skrin_1', [])
                                             </div>
 
@@ -179,7 +179,7 @@
                 </div>
             @endsection
 
-           @push('scripts')
+            @push('scripts')
                 <script src="{{ asset('js/tab-wizard.js') }}"></script>
                 <script>
                     document.addEventListener('DOMContentLoaded', function() {

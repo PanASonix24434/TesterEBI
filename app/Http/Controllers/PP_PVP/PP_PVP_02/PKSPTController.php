@@ -152,7 +152,7 @@ class PKSPTController extends Controller
             in_array($code, ['66'], true) => 'skrin_sokongan_ulasan',
             in_array($code, ['49'], true) => 'skrin_sokongan_semakan_atf',
             in_array($code, ['82'], true) => 'skrin_keputusan',
-            default => 'skrin_semakan_dokumen',
+            default => 'skrin_pinda_penetapan_pemeriksaan',
         };
 
         $inspections = Inspection::with('application', 'lpiInspection')->where('application_id', $applicationId)->get();

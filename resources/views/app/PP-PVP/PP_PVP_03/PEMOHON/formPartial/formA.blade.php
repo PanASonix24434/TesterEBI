@@ -1,8 +1,8 @@
 <input type="hidden" name="current_form" value="formA">
  
 @php
-    $ownerName = $ownerName ?? ($application->owner_name ?? '-');
-    $ownerId = $ownerId ?? ($application->owner_ic_or_reg ?? '-'); // IC or company reg
+    $ownerName = $name ?? '-';
+    $ownerId = $username ?? '-'; // IC or company reg
 @endphp
 
 {{-- ===================== Maklumat Umum ===================== --}}
@@ -17,13 +17,13 @@
 <div class="row g-3 mb-4">
     <div class="col-md-6">
         <label class="form-label mb-1" for="owner_name">Nama Pemilik Vesel (Individu / Syarikat)</label>
-        <input id="owner_name" type="text" class="form-control" name="owner_name" value="{{ $ownerName }}" aria-describedby="owner_name_help">
+        <input id="owner_name" type="text" class="form-control" name="owner_name" value="{{ $ownerName }}" aria-describedby="owner_name_help" readonly>
         <small id="owner_name_help" class="text-muted">Rujuk nama pada rekod pendaftaran.</small>
     </div>
     <div class="col-md-6">
         <label class="form-label mb-1" for="owner_identifier">No IC / No. Syarikat</label>
         <input id="owner_identifier" type="text" class="form-control" name="owner_identifier" value="{{ $ownerId }}"
-            aria-describedby="owner_identifier_help">
+            aria-describedby="owner_identifier_help" readonly>
         <small id="owner_identifier_help" class="text-muted">No. pengenalan pemilik atau entiti berdaftar.</small>
     </div>
 </div>

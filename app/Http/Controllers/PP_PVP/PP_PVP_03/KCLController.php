@@ -150,7 +150,7 @@ class KCLController extends Controller
         $screenKey = match (true) {
 
             in_array($code, ['97', '98','108'], true) => 'skrin_sokongan_ulasan',
-            default => 'skrin_semakan_dokumen',
+            default => 'skrin_pinda_penetapan_pemeriksaan',
         };
 
         $inspections = Inspection::with('application', 'lpiInspection')->where('application_id', $applicationId)->get();

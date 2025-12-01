@@ -152,7 +152,7 @@ class PPNJPLSController extends Controller
             in_array($code, ['39'], true) => 'skrin_keputusan',
 
             in_array($code, ['65'], true) => 'skrin_keputusan',
-            default => 'skrin_semakan_dokumen',
+            default => 'skrin_pinda_penetapan_pemeriksaan',
         };
 
         $inspections = Inspection::with('application', 'lpiInspection')->where('application_id', $applicationId)->get();

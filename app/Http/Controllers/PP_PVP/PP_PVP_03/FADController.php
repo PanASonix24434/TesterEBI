@@ -135,7 +135,6 @@ class FADController extends Controller
 
         $timeline = $this->buildApplicationTimeline($applicationId);
 
-
         $statusCode = CodeMaster::query()
             ->whereKey($application->application_status_id)
             ->where('type', 'application_status_flow')
@@ -145,10 +144,10 @@ class FADController extends Controller
 
         $screenKey = match (true) {
             in_array($code, ['54', '74'], true) => 'skrin_semakan_ulasan',
-            in_array($code, ['1'], true) => $vessel->in_country ? 'skrin_pinda_penetapan_pemeriksaan' : 'skrin_semakan_dokumen_sahaja',
+            in_array($code, ['1'], true) =>  'skrin_pinda_penetapan_pemeriksaan' ,
             in_array($code, [''], true) => 'skrin_resit_bayaran',
             in_array($code, [''], true) => 'skrin_semakan_dokumen_sahaja',
-            default => 'skrin_semakan_dokumen',
+            default => 'skrin_pinda_penetapan_pemeriksaan',
         };
 
         $inspections = Inspection::with('application', 'lpiInspection')->where('application_id', $applicationId)->get();
@@ -1487,7 +1486,6 @@ class FADController extends Controller
             $f1 = $this->saveUpload($request, 'borang_kehadiran', $folder);
             $f2 = $this->saveUpload($request, 'gambar_vesel_semak', $folder);
             $f3 = $this->saveUpload($request, 'gambar_pemeriksa_pemilik', $folder);
-
 
             DB::transaction(function () use ($data, $lpi, $f1, $f2, $f3) {
                 $lpi->fill([

@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use App\Support\{CreatesApplicationLog, HasStatusBadge};
-use App\Models\{Application, ApplicationDocument, CodeMaster, Vessel, ApplicationLog, PP_PVP_Application};
+use App\Models\{Application, ApplicationDocument, CodeMaster, Vessel, ApplicationLog, PP_PVP_Application, Helper};
 use Illuminate\Http\UploadedFile;
 
 class PEMOHONController extends Controller
@@ -92,19 +92,10 @@ class PEMOHONController extends Controller
 
         $certificate = PantasCertificate::where('user_id', $user->id)->latest()->first();
 
-        // $vessels = Vessel::query()
-        //     ->where('user_id', $user->id)
-        //     ->where(fn($q) => $q->where('zone', '!=', 'SAMPAN')->orWhereNull('zone'))
-        //     ->with([
-        //         'latestInspection.latestLpiInspection.vesselDetail',
-        //         'latestInspection.latestLpiInspection.engineDetail',
-        //         'applications.licenses'
-        //     ])
-        //     ->latest()
-        //     ->get();
-
         $vessels = Vessel::where('user_id', $user->id)
             ->where(fn($q) => $q->where('zone', '!=', 'SAMPAN')->orWhereNull('zone'))
+            ->where('zone ', '!=', null)
+            ->where('is_active ', '1')
             ->whereDoesntHave('applicationHas', function ($q) {
                 $q->where('status', '!=', 'approved');
             })
@@ -323,15 +314,14 @@ class PEMOHONController extends Controller
 
                 case 'formA': {
 
-                        // 1) Resolve app type & status (as per your current pattern)
                         $applicationTypeId = CodeMaster::where('code', 'PP-PVP-03-A')->value('id');
                         if (!$applicationTypeId) {
-                            throw new \RuntimeException('Ralat Berlaku (jenis permohonan).');
+                            throw new \RuntimeException('Jenis Permohonan Tidak Sah.');
                         }
 
                         $statusObj = CodeMaster::getApplicationStatusFlowByCode('1', 'single');
                         if (!$statusObj || !$statusObj->id) {
-                            throw new \RuntimeException('Ralat Berlaku (status).');
+                            throw new \RuntimeException('Status Permohonan Tidak Sah.');
                         }
 
                         // 2) Create the application
@@ -371,6 +361,7 @@ class PEMOHONController extends Controller
                             }
                         }
                         $statusCode = '1';
+                        $reviewStatusFinal = ApplicationLog::ACT_PERMOHONAN_BARU;
                         break;
                     }
 
@@ -380,12 +371,12 @@ class PEMOHONController extends Controller
                         // 1) Resolve app type & status
                         $applicationTypeId = CodeMaster::where('code', 'PP-PVP-03-B')->value('id'); // <- formB code
                         if (!$applicationTypeId) {
-                            throw new \RuntimeException('Ralat Berlaku (jenis permohonan).');
+                            throw new \RuntimeException('Jenis Permohonan Tidak Sah.');
                         }
 
                         $statusObj = CodeMaster::getApplicationStatusFlowByCode('1', 'single');
                         if (!$statusObj || !$statusObj->id) {
-                            throw new \RuntimeException('Ralat Berlaku (status).');
+                            throw new \RuntimeException('Status Permohonan Tidak Sah.');
                         }
 
                         // 2) Create the application
@@ -440,6 +431,7 @@ class PEMOHONController extends Controller
                         );
 
                         $statusCode = '1';
+                        $reviewStatusFinal = ApplicationLog::ACT_PERMOHONAN_BARU;
 
                         break;
                     }
@@ -453,23 +445,9 @@ class PEMOHONController extends Controller
                             $this->createDocument($application->id, 'Laporan Pemeriksa Kapal', $storedPath);
                         }
 
-                        // Status code 54
-                        $statusObj = CodeMaster::getApplicationStatusFlowByCode('54', 'single');
-                        if (!$statusObj || !$statusObj->id) {
-                            throw new \RuntimeException('Ralat Berlaku (status).');
-                        }
+                        $statusCode = '54';
+                        $reviewStatusFinal = ApplicationLog::ACT_SHIP_SURVEYOR;
 
-                        $application->update([
-                            'application_status_id' => $statusObj->id,
-                            'updated_by' => $userId,
-                        ]);
-
-                        $this->createApplicationLog(
-                            application: $application->id,
-                            applicationStatusId: $statusObj->id,
-                            remarks: null,
-                            reviewStatus: null,
-                        );
                         break;
                     }
 
@@ -506,27 +484,30 @@ class PEMOHONController extends Controller
                             default: //C3
                                 $statusCode = '60';
                         }
+
+                        $reviewStatusFinal = ApplicationLog::ACT_RAYUAN;
+                        break;
                     }
-
-                    $statusObj = CodeMaster::getApplicationStatusFlowByCode($statusCode, 'single');
-                    if (!$statusObj || !$statusObj->id) {
-                        throw new \RuntimeException('Kod status tidak sah.');
-                    }
-
-                    $application->update([
-                        'application_status_id' => $statusObj->id,
-                        'status' => 'appeal',
-                        'updated_by' => $userId,
-                    ]);
-
-                    $this->createApplicationLog(
-                        application: $application->id,
-                        applicationStatusId: $statusObj->id,
-                        remarks: $validated['remarks'],
-                        reviewStatus: null,
-                    );
-                    break;
             }
+
+            $statusObj = CodeMaster::getApplicationStatusFlowByCode($statusCode, 'single');
+            if (!$statusObj || !$statusObj->id) {
+                throw new \RuntimeException('Kod status tidak sah.');
+            }
+
+            if (in_array($currentForm, ['RAYUAN', 'SHIP_SURVEYOR'])) {
+                $application->update([
+                    'application_status_id' => $statusObj->id,
+                    'updated_by' => $userId,
+                ]);
+            }
+
+            $this->createApplicationLog(
+                application: $application->id,
+                applicationStatusId: $statusObj->id,
+                remarks: $validated['remarks'] ?? null,
+                reviewStatus: $reviewStatusFinal ?? null,
+            );
 
             DB::commit();
             return to_route('PP-PVP-03.PEMOHON.INDEX')->with('success', 'Berjaya disimpan.');
@@ -536,7 +517,7 @@ class PEMOHONController extends Controller
         }
     }
 
-    /* ==================== Helpers ==================== */
+    /* ==================== Helper ==================== */
 
     private function createApplication($userId, $vesselId, $typeId, $statusId): Application
     {

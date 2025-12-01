@@ -146,7 +146,7 @@ class FANController extends Controller
         $screenKey = match (true) {
             in_array($code, ['16', '17', '35', '26', '25'], true) => 'skrin_semakan_ulasan',
 
-            default => 'skrin_semakan_dokumen',
+            default => 'skrin_pinda_penetapan_pemeriksaan',
         };
 
         $inspections = Inspection::with('application', 'lpiInspection')->where('application_id', $applicationId)->get();

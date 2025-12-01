@@ -124,7 +124,7 @@ class KPPController extends Controller
             in_array($code, ['51', '68'], true) => 'skrin_keputusan',
             in_array($code, ['85'], true) => 'skrin_keputusan_atf',
 
-            default => 'skrin_semakan_dokumen',
+            default => 'skrin_pinda_penetapan_pemeriksaan',
         };
 
         $inspections = Inspection::with('application', 'lpiInspection')->where('application_id', $applicationId)->get();

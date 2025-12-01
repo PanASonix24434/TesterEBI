@@ -1,3 +1,7 @@
+@php
+    $landingBaseName = App\Models\LandingBase::where('state_id', $vessel->state_id)->pluck('name');
+@endphp
+
 <input type="hidden" name="current_tab" value="SAH/PINDA">
 
 {{-- ================= HEADER ================= --}}
@@ -80,13 +84,17 @@
         <label class="fw-bold mb-0">Pinda Lokasi Pemeriksaan <span class="text-danger">*</span></label><br>
         <small class="text-muted">Pilih lokasi baharu pemeriksaan.</small>
     </div>
-    <select class="form-select mt-1" name="inspection_place_new">
-        <option value="" selected disabled>Sila pilih tempat pemeriksaan</option>
-        <option value="LIMBUNGAN_ABC">Limbungan ABC</option>
-        <option value="LIMBUNGAN_DEF">Limbungan DEF</option>
-        <option value="PELABUHAN_KLANG">Pelabuhan Klang</option>
-        <option value="KUANTAN">Kuantan</option>
-        <option value="JOHOR">Johor</option>
+
+    <select name="inspection_place_new" id="placeCadang" class="form-select mt-2">
+
+        <option value="">-- Pilih lokasi --</option>
+
+        @foreach ($landingBaseName as $name)
+            <option value="{{ $name }}" @selected(old('inspection_place_new') == $name)>
+                {{ $name }}
+            </option>
+        @endforeach
+
     </select>
 </div>
 
@@ -114,7 +122,7 @@
                     </td>
                     <td>
                         <select class="form-select" name="assigned_internal_fixed[0][user_id]" id="inspector_1" required
-                            {{ $inspection_officer->isEmpty() ? 'disabled' : '' }}>
+                            {{ $inspection_officer->isEmpty() ?? '' }}>
                             <option value="" selected disabled>Sila pilih pegawai</option>
                             @foreach ($inspection_officer as $u)
                                 <option value="{{ $u->id }}" {{ old('assigned_internal_fixed.0.user_id') === $u->id ? 'selected' : '' }}>
@@ -136,7 +144,7 @@
                     </td>
                     <td>
                         <select class="form-select" name="assigned_internal_fixed[1][user_id]" id="inspector_2" required
-                            {{ $inspection_officer->isEmpty() ? 'disabled' : '' }}>
+                            {{ $inspection_officer->isEmpty() ?? '' }}>
                             <option value="" selected disabled>Sila pilih pegawai</option>
                             @foreach ($inspection_officer as $u)
                                 <option value="{{ $u->id }}" {{ old('assigned_internal_fixed.1.user_id') === $u->id ? 'selected' : '' }}>
@@ -182,7 +190,7 @@
         </td>
         <td>
             <label class="visually-hidden">Pegawai</label>
-            <select class="form-select user-select" name="assigned_internal_extra[0][user_id]" required disabled>
+            <select class="form-select user-select" name="assigned_internal_extra[0][user_id]" required>
                 <option value="" selected disabled>Sila pilih pegawai</option>
             </select>
         </td>

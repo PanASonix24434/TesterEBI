@@ -20,7 +20,7 @@ class PemohonController extends Controller
 
     protected $negativeFeedback = ['22', '12'];
 
-    protected $positiveFeedback = ['1', '2', '5', '4', '6', '10', '11', '13', '16', '23', '25', '26', '27', '14','21'];
+    protected $positiveFeedback = ['1', '2', '5', '4', '6', '10', '11', '13', '16', '23', '25', '26', '27', '14', '21'];
 
     protected $appealFeedback = ['9'];
 
@@ -49,7 +49,7 @@ class PemohonController extends Controller
         $applications = Application::where('application_type_id', $applicationType->id)
             ->where('user_id', $user->id)
             ->whereHas('vessel', fn($q) => $q->where('zone', 'SAMPAN'))
-            ->with(['vessel', 'status_application','pin'])
+            ->with(['vessel', 'status_application', 'pin'])
             ->latest()
             ->get();
 
@@ -160,20 +160,20 @@ class PemohonController extends Controller
                         ]);
 
                         // Resolve references
-                        $vessel = Vessel::where('user_id', $user->id)->where('zone', 'SAMPAN')->latest('created_at')->first();
- 
+                        $vessel = Vessel::where('user_id', $user->id)->where('zone', 'SAMPAN')->where('is_active', '1')->latest('created_at')->first();
+
                         $applicationTypeId = CodeMaster::where('code', $this->applicationType)->value('id');
                         $applicationStatusId = CodeMaster::getApplicationStatusFlowByCode('1', 'single');
 
                         if (!$applicationTypeId || !$applicationStatusId->id) {
                             throw new \RuntimeException('Ralat Berlaku');
                         }
- 
+
                         $application = Application::create([
                             'user_id' => $user->id,
                             'vessel_id' => $vessel->id,
                             'application_type_id' => $applicationTypeId,
-                            'application_status_id' => $applicationStatusId->id, 
+                            'application_status_id' => $applicationStatusId->id,
                             'entity_id' =>  $vessel->entity_id ?? null,
                             'status' => 'pending',
                             'updated_by' => $user->id,
@@ -272,13 +272,13 @@ class PemohonController extends Controller
             }
 
             // Final log (safe if PERMOHONAN/RAYUAN ran)
-            $test =$this->createApplicationLog(
+            $test = $this->createApplicationLog(
                 application: $applicationId,
                 applicationStatusId: $applicationStatusId->id,
                 remarks: $remarks,
                 reviewStatus: null,
             );
- 
+
             DB::commit();
 
             return to_route('PP-PVP-01.pemohon.index')->with('success', 'Berjaya disimpan.');

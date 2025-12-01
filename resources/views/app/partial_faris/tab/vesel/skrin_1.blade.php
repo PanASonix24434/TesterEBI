@@ -1,4 +1,4 @@
-<!-- Maklumat Vesel -->
+{{-- <!-- Maklumat Vesel -->
 <h5 class="fw-bold mb-0">Maklumat Vesel</h5>
 <small class="text-muted">Senarai vesel yang dimiliki oleh pemohon</small>
 <hr>
@@ -30,7 +30,8 @@
                     </td>
 
                     <td>
-                        <button class="btn btn-primary btn-sm" {{-- onclick="window.open('{{ route('vessels.show', $vessel) }}', '_blank')" --}}>
+                        <button class="btn btn-primary btn-sm"
+               >
                             <i class="fa fa-search"></i>
                         </button>
                     </td>
@@ -43,6 +44,16 @@
         </tbody>
     </table>
 
-    {{-- If you switch to paginate() --}}
-    {{-- <div class="px-3">{{ $vessels->links() }}</div> --}}
+  
+</div> --}}
+
+<div class="d-flex justify-content-center align-items-center my-4">
+    <div class="rounded   bg-default  text-center"  >
+        <h5 class="fw-semibold mb-1">
+            Bahagian Ini Sedang Diselenggara
+        </h5>
+        <div class="text-muted small">
+            Kami sedang mengemas kini bahagian ini. Sila cuba semula sebentar lagi.
+        </div>
+    </div>
 </div>

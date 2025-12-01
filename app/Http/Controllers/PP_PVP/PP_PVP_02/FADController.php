@@ -147,7 +147,7 @@ class FADController extends Controller
             in_array($code, ['1', '2', '3'], true) => 'skrin_pinda_penetapan_pemeriksaan',
             in_array($code, ['10'], true) => 'skrin_resit_bayaran',
             in_array($code, ['16'], true) => 'skrin_semakan_dokumen_sahaja',
-            default => 'skrin_semakan_dokumen',
+            default => 'skrin_pinda_penetapan_pemeriksaan',
         };
 
         $inspections = Inspection::with('application', 'lpiInspection')->where('application_id', $applicationId)->get();

@@ -151,7 +151,7 @@ class PPNController extends Controller
 
             in_array($code, ['43', '78'], true) => 'skrin_keputusan',
             in_array($code, ['65', '64', '91', '93', '105'], true) => 'skrin_sokongan_ulasan',
-            default => 'skrin_semakan_dokumen',
+            default => 'skrin_pinda_penetapan_pemeriksaan',
         };
 
         $inspections = Inspection::with('application', 'lpiInspection')->where('application_id', $applicationId)->get();

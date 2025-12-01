@@ -52,7 +52,7 @@
 
         <select name="inspection_place" id="placeCadang" class="form-select mt-2">
 
-            <option value="">-- pilih status --</option>
+            <option value="">-- Pilih lokasi --</option>
 
             @foreach ($landingBaseName as $name)
                 <option value="{{ $name }}" @selected(old('inspection_place') == $name)>

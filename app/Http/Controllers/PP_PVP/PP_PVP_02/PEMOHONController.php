@@ -97,9 +97,12 @@ class PEMOHONController extends Controller
             ->whereDoesntHave('applicationHas', function ($q) {
                 $q->where('status', '!=', 'approved');
             })
+            ->where('is_active', '1')
             ->with('license')
             ->latest()
             ->get();
+
+            
 
         return view('app.PP-PVP.PP_PVP_02.PEMOHON.show', compact(
             'user',
