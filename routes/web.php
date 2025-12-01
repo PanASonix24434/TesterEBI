@@ -104,6 +104,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Helper;
 
+use App\Http\Controllers\Systems\ModuleController;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -3871,6 +3873,10 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 
     require __DIR__ . '/PP_PVP.php';
     require __DIR__ . '/PP_PPV.php';
+
+    Route::middleware(['auth'])->prefix('systems')->group(function () {
+        Route::resource('modules', ModuleController::class);
+    });
 
     // });
     //END OF ROUTE

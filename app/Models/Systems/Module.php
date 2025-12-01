@@ -33,6 +33,19 @@ class Module extends Model
      */
     public $timestamps = false;
 
+    protected $fillable = [
+        'parent_id',
+        'name',
+        'name_eng',
+        'slug',
+        'url',
+        'icon',
+        'order',
+        'is_active',
+        'is_menu',
+        'is_parent_menu',
+    ];
+
     /**
      * The attributes that should be cast to native types.
      *
@@ -59,9 +72,15 @@ class Module extends Model
     /**
      * Module has many childs.
      */
+    // public function childs()
+    // {
+    //     return $this->hasMany('Module', 'parent_id');
+    // }
+
     public function childs()
     {
-        return $this->hasMany('Module', 'parent_id');
+        return $this->hasMany(self::class, 'parent_id');
+        // or: return $this->hasMany(\App\Models\Systems\Module::class, 'parent_id');
     }
 
     /**
@@ -92,12 +111,11 @@ class Module extends Model
     public function getMenus($parent_id = null, $is_active = true, $is_menu = true)
     {
         $menu = null;
-        
+
         if (Auth::user()->hasSpecialPermission()) {
             $menu = $this->join('user_module', 'modules.id', '=', 'user_module.module_id')
                 ->where('user_module.user_id', Auth::id());
-        }
-        else {
+        } else {
             $menu = $this->join('role_module', 'modules.id', '=', 'role_module.module_id')
                 ->join('user_role', 'role_module.role_id', '=', 'user_role.role_id')->where('user_role.user_id', Auth::id())
                 ->join('roles', 'user_role.role_id', '=', 'roles.id');
@@ -106,8 +124,7 @@ class Module extends Model
         if ($menu != null) {
             if (!empty($parent_id)) {
                 $menu->where('modules.parent_id', $parent_id);
-            }
-            else {
+            } else {
                 $menu->whereNull('modules.parent_id');
             }
 
@@ -154,8 +171,7 @@ class Module extends Model
 
         if (!empty($parent_id)) {
             $modules = $this->where('parent_id', $parent_id);
-        }
-        else {
+        } else {
             $modules = $this->whereNull('parent_id');
         }
 
@@ -189,18 +205,17 @@ class Module extends Model
         foreach ($segments as $segment) {
             if (Str::isUuid($segment) || is_numeric($segment)) {
                 $array[] = '{id}';
-            }
-            else {
+            } else {
                 $array[] = $segment;
             }
         }
-        $newUrl = '/'.implode('/', $array);
+        $newUrl = '/' . implode('/', $array);
 
         $module = $this->where('url', $newUrl)->first();
         if (empty($module)) {
-            $module = $this->where('url', 'like', $newUrl.'?%')->first();
+            $module = $this->where('url', 'like', $newUrl . '?%')->first();
         }
-        
+
         return $module;
     }
 
@@ -218,8 +233,7 @@ class Module extends Model
         if (empty($module)) {
             if (Str::isUuid($param)) {
                 $module = $this->find($param);
-            }
-            else {
+            } else {
                 $module = $this->getModuleByUrl($param);
             }
         }
@@ -288,10 +302,8 @@ class Module extends Model
         if (!empty($this->getParent($param))) {
             if ($this->getParent($param)->is_parent_menu) {
                 return '#';
-            }
-            else return $this->getParent($param)->url;
-        }
-        else return '#';
+            } else return $this->getParent($param)->url;
+        } else return '#';
     }
 
     /**
@@ -327,9 +339,9 @@ class Module extends Model
      */
     public function getGrandParentUrl($param)
     {
-        return !empty($this->getGrandParent($param)) ? 
-            $this->getGrandParent($param)->is_parent_menu ? 
-            '#' : 
+        return !empty($this->getGrandParent($param)) ?
+            $this->getGrandParent($param)->is_parent_menu ?
+            '#' :
             $this->getGrandParent($param)->url : '#';
     }
 
@@ -352,7 +364,6 @@ class Module extends Model
         //return ucwords(str_replace('_', ' ', $localeName));
         return str_replace('_', ' ', $localeName);
     }
-
 
     /************************* Start: Function used for seeder *************************/
     public static function seed($name, $name_eng, $slug, $url, $icon, $order, $is_parent_menu = false, $is_menu = true, $parent_name = null)
