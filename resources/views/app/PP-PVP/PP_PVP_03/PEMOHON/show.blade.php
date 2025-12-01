@@ -43,7 +43,7 @@
                                                 <th>No. Lesen</th>
                                                 <th>Tarikh Mula Lesen</th>
                                                 <th>Tarikh Akhir Lesen</th>
-                                               
+
                                                 <th>Status Lesen</th>
                                                 <th style="width:120px;">Tindakan</th>
                                             </tr>
@@ -51,17 +51,17 @@
                                         <tbody>
                                             @forelse ($vessels as $i => $vessel)
                                                 @php
-                                                    // Pick latest license across the vessel's applications
-                                                $latestLicense = $vessel->applications
-                                                    ->pluck('license') // each app's current license (may be null)
-                                                        ->filter() // remove nulls
-                                                        ->sortByDesc('issued_at')
-                                                        ->first();
+                                                    // ✅ Direct relation (already eager-loaded in controller)
+                                                    $license = $vessel->license;
 
-                                                    $licenseNo = $latestLicense?->license_no;
-                                                    $ssdNo = $latestLicense?->ssd_no ?? null;
-                                                    $startDate = $latestLicense?->issued_at;
-                                                    $endDate = $latestLicense?->expires_at;
+                                                    $licenseNo = $license?->license_no;
+                                                    $ssdNo = $license?->ssd_no;
+
+                                                    // issued_at / expires_at are cast to date in model,
+                                                    // but just in case they come as string, normalize to Carbon.
+                                                    $startDate = $license?->issued_at ? \Illuminate\Support\Carbon::parse($license->issued_at) : null;
+
+                                                    $endDate = $license?->expires_at ? \Illuminate\Support\Carbon::parse($license->expires_at) : null;
 
                                                     $now = \Illuminate\Support\Carbon::now();
                                                     $lesenActive = $endDate ? $endDate->gte($now) : false;
@@ -76,7 +76,6 @@
                                                     <td>{{ $regNo }}</td>
                                                     <td>{{ $vessel->zone ?? '—' }}</td>
 
-                                                    {{-- License info --}}
                                                     <td>{{ $licenseNo ?? '—' }}</td>
                                                     <td>{{ $fmt($startDate) }}</td>
                                                     <td>{{ $fmt($endDate) }}</td>
@@ -85,7 +84,7 @@
                                                         @if ($lesenActive)
                                                             <span class="badge bg-success">Aktif</span>
                                                         @else
-                                                            <span class="badge bg-secondary">Tidak Aktif</span>
+                                                            <span class="badge bg-danger">Tidak Aktif</span>
                                                         @endif
                                                     </td>
 
@@ -106,6 +105,7 @@
                                         </tbody>
 
                                     </table>
+
                                 </div>
 
                             </div>

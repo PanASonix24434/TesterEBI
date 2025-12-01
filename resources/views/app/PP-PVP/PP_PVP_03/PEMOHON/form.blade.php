@@ -29,10 +29,9 @@
                                     <form method="POST" action="{{ route('PP-PVP-03.PEMOHON.STORE', ['vessel_id' => $vessel->id]) }}"
                                         enctype="multipart/form-data">
                                         @csrf
+                                        @includeWhen($formScreen === 'FORM_A', 'app.PP-PVP.PP_PVP_03.PEMOHON.formPartial.formA')
 
-                                        @includeWhen($formScreen === 'FORM_A', 'app.PP_PVP_03.PEMOHON.formPartial.formA')
-
-                                        @includeWhen($formScreen === 'FORM_B', 'app.PP_PVP_03.PEMOHON.formPartial.formB')
+                                        @includeWhen($formScreen === 'FORM_B', 'app.PP-PVP.PP_PVP_03.PEMOHON.formPartial.formB')
  
                                     </form>
                                 </div>
