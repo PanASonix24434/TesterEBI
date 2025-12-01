@@ -66,7 +66,11 @@ class TarikhMesyuarat5004AController extends Controller
 
         $today = date('Y-m-d');
 
-        return view('app.application.PP_PPV_04_A.tarikhmesyuarat_50', compact('application', 'today','logs'));
+        $kickoff = ppv04aVesselKickoff::where('application_id', $application->id)
+            ->where('type_meeting', '50% Pembinaan')
+            ->first();
+
+        return view('app.application.PP_PPV_04_A.tarikhmesyuarat_50', compact('application', 'today', 'logs', 'kickoff'));
     }
 
     public function submit(Request $request, $id)

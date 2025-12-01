@@ -42,7 +42,7 @@
                     <div class="card-header bg-primary pb-0">
                         <ul class="nav nav-tabs" id="pengesahan50Tab" role="tablist">
                             <li class="nav-item">
-                                <a class="nav-link" id="pemohon-tab" data-bs-toggle="tab" href="#pemohon" role="tab" aria-controls="pemohon" aria-selected="false">Pemohon</a>
+                                <a class="nav-link active" id="pemohon-tab" data-bs-toggle="tab" href="#pemohon" role="tab" aria-controls="pemohon" aria-selected="false">Pemohon</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link" id="vesel-tab" data-bs-toggle="tab" href="#vesel" role="tab" aria-controls="vesel" aria-selected="false">Vesel</a>
@@ -66,13 +66,13 @@
                                 <a class="nav-link" id="status-tab" data-bs-toggle="tab" href="#status" role="tab" aria-controls="status" aria-selected="false">Status Permohonan</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link active" id="tindakan-tab" data-bs-toggle="tab" href="#tindakan" role="tab" aria-controls="tindakan" aria-selected="true">Tindakan</a>
+                                <a class="nav-link " id="tindakan-tab" data-bs-toggle="tab" href="#tindakan" role="tab" aria-controls="tindakan" aria-selected="true">Tindakan</a>
                             </li>
                         </ul>
                     </div>
 
                     <div class="tab-content mt-3" id="pengesahan50TabContent">
-                        <div class="tab-pane fade" id="pemohon" role="tabpanel" aria-labelledby="pemohon-tab">
+                        <div class="tab-pane fade show active" id="pemohon" role="tabpanel" aria-labelledby="pemohon-tab">
                             <div class="card-body">
                                 @include('app.application.PP_PPV_04_A.partials.tab.pemilik.skrin_1')
                             </div>
@@ -120,7 +120,7 @@
                             </div>
                         </div>
 
-                        <div class="tab-pane fade show active" id="tindakan" role="tabpanel" aria-labelledby="tindakan-tab">
+                        <div class="tab-pane fade " id="tindakan" role="tabpanel" aria-labelledby="tindakan-tab">
                             {{-- <div class="card-body">
                                 <div class="card mb-4">
                                     <div class="card-header bg-primary">
@@ -146,7 +146,7 @@
                                             <div class="form-group mb-3">
                                                 <label class="form-label fw-bold">Persetujuan</label><br>
                                                 <div class="form-check form-check-inline">
-                                                    <input class="form-check-input" type="radio" name="persetujuan" id="ya" value="ya" {{ old('persetujuan', $kickoff->persetujuan ?? '') == 'ya' ? 'checked' : '' }}>
+                                                    <input class="form-check-input" type="radio" name="persetujuan" id="ya" value="ya" required {{ old('persetujuan', $kickoff->persetujuan ?? '') == 'ya' ? 'checked' : '' }}>
                                                     <label class="form-check-label" for="ya">Ya</label>
                                                 </div>
                                                 <div class="form-check form-check-inline">
@@ -162,7 +162,7 @@
                                                 </div>
                                                 <div class="mb-3">
                                                     <label for="new_meeting_time" class="form-label fw-bold">Masa Baru</label>
-                                                    <input type="time" class="form-control" id="new_meeting_time" name="new_meeting_time" value="{{ old('new_meeting_time', $kickoff->new_meeting_time ?? '') }}">
+                                                    <input type="time" class="form-control" id="new_meeting_time" name="new_meeting_time" value="{{ old('new_meeting_time', optional($kickoff->new_meeting_time)->format('H:i') ?? '') }}">
                                                 </div>
                                                 <div class="mb-3">
                                                     <label for="new_shipyard_suggestion" class="form-label fw-bold">Tempat Mesyuarat Baru</label>

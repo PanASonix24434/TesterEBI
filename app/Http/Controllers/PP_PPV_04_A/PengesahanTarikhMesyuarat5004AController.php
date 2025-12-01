@@ -82,7 +82,7 @@ class PengesahanTarikhMesyuarat5004AController extends Controller
 
 
         $kickoff = ppv04aVesselKickoff::where('application_id', $id)
-            ->where('type_meeting', 'Kick-off Pembinaan')
+            ->where('type_meeting', '50% Pembinaan')
             ->first();
 
         $today = date('Y-m-d');
@@ -200,6 +200,10 @@ class PengesahanTarikhMesyuarat5004AController extends Controller
 
         $kickoff = ppv04aVesselKickoff::where('application_id', $id)->where('type_meeting', '50% Pembinaan')->first();
 
+        if (!$kickoff) {
+            return back()->with('error', 'Rekod mesyuarat tidak dijumpai.')->withInput();
+        }
+
         $request->validate([
             'persetujuan' => 'required|in:ya,tidak',
             'newdate' => 'nullable|date',
@@ -207,22 +211,28 @@ class PengesahanTarikhMesyuarat5004AController extends Controller
             'new_shipyard_suggestion' => 'nullable|string|max:255',
         ]);
 
-        // $kickoff->update([
-        //     'new_date' => $request->newdate,
-        //     'new_meeting_time' => $request->new_meeting_time,
-        //     'new_shipyard_suggestion' => $request->new_shipyard_suggestion,
-        // ]);
-
-        // // dd($kickoff);
         DB::beginTransaction();
         try {
-            $kickoff->update([
-                'new_date' => $request->newdate,
-                'new_meeting_time' => $request->new_meeting_time,
-                'new_shipyard_suggestion' => $request->new_shipyard_suggestion,
-            ]);
+            $kickoffUpdates = [
+                'persetujuan' => $request->persetujuan,
+            ];
 
-            // $kickoff->save();
+            if ($request->persetujuan === 'tidak') {
+                $kickoffUpdates += [
+                    'new_date' => $request->newdate,
+                    'new_meeting_time' => $request->new_meeting_time,
+                    'new_shipyard_suggestion' => $request->new_shipyard_suggestion,
+                ];
+            } else {
+                $kickoffUpdates += [
+                    'new_date' => null,
+                    'new_meeting_time' => null,
+                    'new_shipyard_suggestion' => null,
+                ];
+            }
+
+            $kickoff->update($kickoffUpdates);
+
             DB::commit();
         } catch (\Throwable $e) {
             DB::rollBack();
@@ -245,9 +255,9 @@ class PengesahanTarikhMesyuarat5004AController extends Controller
         // dd($request->all());
 
         $request->validate([
-            'persetujuan' => 'nullable',
-            'newdate' => 'nullable',
-            'new_meeting_time' => 'nullable',
+            'persetujuan' => 'required|in:ya,tidak',
+            'newdate' => 'nullable|date',
+            'new_meeting_time' => 'nullable|date_format:H:i',
             'meeting_place' => 'nullable',
 
             'pk_spt_id' => 'required',
@@ -259,6 +269,10 @@ class PengesahanTarikhMesyuarat5004AController extends Controller
             'kc_kej_limbungan_id' => 'required',
         ]);
 
+        if (!$kickoff) {
+            return back()->with('error', 'Rekod mesyuarat tidak dijumpai.')->withInput();
+        }
+
         // dd($request->all());
 
         // if ($request->persetujuan === 'tidak') {
@@ -269,55 +283,36 @@ class PengesahanTarikhMesyuarat5004AController extends Controller
         //     ]);
         //     $kickoff->save();
         // }
+        Log::debug('Submitting meeting confirmation (50%)', [
+            'application_id' => $application->id,
+            'persetujuan' => $request->persetujuan,
+            'newdate' => $request->newdate,
+            'new_meeting_time' => $request->new_meeting_time,
+            'meeting_place' => $request->meeting_place,
+        ]);
+
         DB::beginTransaction();
         try {
+            $kickoffUpdates = [
+                'persetujuan' => $request->persetujuan,
+            ];
+
             if ($request->persetujuan === 'tidak') {
-                $kickoff->update([
+                $kickoffUpdates += [
                     'new_date' => $request->newdate,
                     'new_meeting_time' => $request->new_meeting_time,
                     'new_shipyard_suggestion' => $request->new_shipyard_suggestion,
-                ]);
+                ];
+            } else {
+                $kickoffUpdates += [
+                    'new_date' => null,
+                    'new_meeting_time' => null,
+                    'new_shipyard_suggestion' => null,
+                ];
             }
 
-            // // Gather all selected participant IDs
-            // $recipientIds = [
-            //     $request->pk_spt_id,
-            //     $request->kcld_kcl_id,
-            //     $request->ppn_id,
-            //     $request->kdp_fa_daerah_id,
-            //     $request->kdp_fa_limbungan_id,
-            //     $request->kc_kej_daerah_id,
-            //     $request->kc_kej_limbungan_id,
-            // ];
-            // $recipientIds = array_unique(array_filter($recipientIds));
-            // $recipients = User::whereIn('id', $recipientIds)->get();
-            // $applicant = $application->user;
+            $kickoff->update($kickoffUpdates);
 
-            // // dd($recipients);
-
-            // // Prepare meeting info
-            // $meeting_title = 'JEMPUTAN KE MESYUARAT 50% PEMBINAAN'; // or get from $kickoff if dynamic
-            // $meeting_date = $kickoff->new_date ?? $kickoff->meeting_date;
-            // $meeting_time = $kickoff->new_meeting_time ?? $kickoff->meeting_time;
-            // $meeting_place = $kickoff->new_shipyard_suggestion ?? $kickoff->shipyard_suggestion ?? 'Jabatan Perikanan Malaysia';
-            // $staff = Auth::user()->name; // or set as needed
-            // $ref_no = $application->ref_no ?? '-';
-            // $date = Carbon::now()->format('d/m/Y');
-
-            // // Send to all participants
-            // foreach ($recipients as $recipient) {
-            //     Mail::to($recipient->email)->send(new JanaSuratKickoffMeetingppv04a([
-            //         'name' => $recipient->name,
-            //         'vessel' => $application->vessel->no_pendaftaran,
-            //         'meeting_title' => $meeting_title,
-            //         'meeting_date' => $meeting_date,
-            //         'meeting_time' => $meeting_time,
-            //         'meeting_place' => $meeting_place,
-            //         'staff' => $staff,
-            //         'ref_no' => $ref_no,
-            //         'date' => $date,
-            //     ]));
-            // }
             // Gather all selected participant IDs
             $recipientIds = [
                 $request->pk_spt_id,
@@ -341,39 +336,12 @@ class PengesahanTarikhMesyuarat5004AController extends Controller
             $ref_no = $application->ref_no ?? '-';
             $date = Carbon::now()->format('d/m/Y');
 
-            // We will send emails AFTER DB commit to avoid rolling back on mail failure.
-
-            // // Send to applicant if not already in recipients
-            // if (!$recipients->contains('id', $applicant->id)) {
-            //     Mail::to($applicant->email)->send(new JanaSuratKickoffMeetingppv04a([
-            //         'name' => $applicant->name,
-
             // Create minute meeting record
             $minuteMeeting = ppv04aVesselMinuteMeeting::create([
                 'application_id' => $application->id,
                 'meeting_title' => $meeting_title,
                 'meeting_date' => $meeting_date,
                 'meeting_time' => $meeting_time,
-                //         'meeting_place' => $meeting_place,
-                //         'staff' => $staff,
-                //         'ref_no' => $ref_no,
-                //         'date' => $date,
-                //     ]));
-                // }
-
-                // // Create minute meeting record
-                // $minuteMeeting = ppv04aVesselMinuteMeeting::create([
-                //     'application_id' => $application->id,
-                //     'meeting_title' => $meeting_title,
-                //     'meeting_date' => $meeting_date,
-                //     'meeting_time' => $meeting_time,
-                //     'meeting_location' => $meeting_place,
-                //     'chairperson_name' => Auth::user()->name,
-                //     'secretary_name' => Auth::user()->name,
-                //     'reference_number' => ppv04aVesselMinuteMeeting::generateReferenceNumber(),
-                //     'created_by' => Auth::user()->id,
-                //     'updated_by' => Auth::id(),
-                // ]);
                 'meeting_location' => $meeting_place,
                 'chairperson_name' => Auth::user()->name,
                 'secretary_name' => Auth::user()->name,
@@ -384,31 +352,6 @@ class PengesahanTarikhMesyuarat5004AController extends Controller
                 'updated_by' => Auth::id(),
             ]);
 
-            // // Save attendance records for all selected participants
-            // $positions = [
-            //     'pk_spt_id' => 'PK SPT',
-            //     'kcld_kcl_id' => 'KCLD/KCL',
-            //     'ppn_id' => 'PPN',
-            //     'kdp_fa_daerah_id' => 'KDP/FA Daerah',
-            //     'kdp_fa_limbungan_id' => 'KDP/FA Limbungan',
-            //     'kc_kej_daerah_id' => 'KC Kej Daerah',
-            //     'kc_kej_limbungan_id' => 'KC Kej Limbungan',
-            // ];
-
-            // $attendanceCount = 0;
-            // foreach ($positions as $field => $position) {
-            //     if ($request->has($field) && $request->$field) {
-            //         try {
-            //             ppv04aVesselMeetingAttendance::create([
-            //                 'minute_meeting_id' => $minuteMeeting->id,
-            //                 'user_id' => $request->$field,
-            //                 'position' => $position,
-            //                 'is_present' => false, // Will be updated when meeting is conducted
-            //             ]);
-            //             $attendanceCount++;
-            //         } catch (\Exception $e) {
-            //             Log::error('Error creating attendance record for user ' . $request->$field . ': ' . $e->getMessage());
-            // Save attendance records for all selected participants
             $positions = [
                 'pk_spt_id' => 'PK SPT',
                 'kcld_kcl_id' => 'KCLD/KCL',
@@ -436,25 +379,51 @@ class PengesahanTarikhMesyuarat5004AController extends Controller
                 }
             }
 
-
             Log::info('Created minute meeting ' . $minuteMeeting->id . ' with ' . $attendanceCount . ' attendance records');
 
-            // $application->update([
-            //     'application_status_id' => CodeMaster::where('code', '110')->where('type', 'ppv04a-BDN')->first()->id,
-            //     'sequence_no' => '110',
-            //     'status' => 'Surat Dihantar',
-            //     'updated_at' => now(),
-            // ]);
             $status110 = CodeMaster::where('code', '110')->where('type', 'ppv04a-BDN')->value('id');
             $update = [
                 'sequence_no' => '110',
                 'status' => 'Surat Dihantar',
-                'updated_at' => now(),
             ];
             if ($status110) {
                 $update['application_status_id'] = $status110;
             }
-            $application->update($update);
+
+            $applicationSequenceBefore = $application->sequence_no;
+            $applicationTypeBefore = $application->application_type_id;
+
+            $updateSucceeded = $application->update($update);
+            $application->refresh();
+
+            if (!$updateSucceeded || $application->sequence_no !== $update['sequence_no']) {
+                Log::error('Sequence update failed after pengesahan tarikh mesyuarat 50%', [
+                    'application_id' => $application->id,
+                    'expected_sequence_no' => $update['sequence_no'],
+                    'sequence_no_before' => $applicationSequenceBefore,
+                    'sequence_no_after' => $application->sequence_no,
+                    'application_type_id' => $application->application_type_id,
+                    'update_payload' => $update,
+                    'request_input' => $request->only([
+                        'persetujuan',
+                        'newdate',
+                        'new_meeting_time',
+                        'meeting_place',
+                        'pk_spt_id',
+                        'kcld_kcl_id',
+                        'ppn_id',
+                        'kdp_fa_daerah_id',
+                        'kdp_fa_limbungan_id',
+                        'kc_kej_daerah_id',
+                        'kc_kej_limbungan_id',
+                    ]),
+                ]);
+            }
+
+            Log::debug('Application updated to sequence/status 110', [
+                'application_id' => $application->id,
+                'update_payload' => $update,
+            ]);
 
             DB::commit();
         } catch (\Throwable $e) {
