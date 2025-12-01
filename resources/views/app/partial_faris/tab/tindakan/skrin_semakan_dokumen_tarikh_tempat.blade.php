@@ -1,5 +1,8 @@
-<input type="hidden" name="current_tab" value="SEMAKAN DOKUMEN + CADANG">
+@php
+    $landingBaseName = App\Models\LandingBase::where('state_id', $vessel->state_id)->pluck('name');
+@endphp
 
+<input type="hidden" name="current_tab" value="SEMAKAN DOKUMEN + CADANG">
 
 <h5 class="fw-bold mb-0">Tindakan: Semakan Permohonan, Cadangan Tarikh & Lokasi Pemeriksaan</h5>
 <small class="text-muted">
@@ -39,22 +42,24 @@
         </div>
 
         <div class="col-md-6">
-            <input type="time" name="inspection_time" id="timeCadang" class="form-control"
-                value="{{ old('inspection_time') }}">
+            <input type="time" name="inspection_time" id="timeCadang" class="form-control" value="{{ old('inspection_time') }}">
         </div>
     </div>
 
-    <div class="mt-4 mb-3">
+    <div class="mb-3 mt-4">
         <label class="fw-bold mb-0">Cadangan Lokasi Pemeriksaan <span class="text-danger">*</span></label><br>
         <small class="text-muted">Pilih lokasi cadangan pemeriksaan</small>
 
         <select name="inspection_place" id="placeCadang" class="form-select mt-2">
-            <option value="" selected disabled hidden>Sila pilih tempat pemeriksaan</option>
-            <option value="LIMBUNGAN_ABC">Limbungan ABC</option>
-            <option value="LIMBUNGAN_DEF">Limbungan DEF</option>
-            <option value="PELABUHAN_KLANG">Pelabuhan Klang</option>
-            <option value="KUANTAN">Kuantan</option>
-            <option value="JOHOR">Johor</option>
+
+            <option value="">-- pilih status --</option>
+
+            @foreach ($landingBaseName as $name)
+                <option value="{{ $name }}" @selected(old('inspection_place') == $name)>
+                    {{ $name }}
+                </option>
+            @endforeach
+
         </select>
     </div>
 </div>

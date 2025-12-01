@@ -4,9 +4,111 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
+| Web Routes PP-PPV-02 , TERPAKAI 
+|--------------------------------------------------------------------------
+ */
+
+use App\Http\Controllers\PP_PPV\PP_PPV_02\TERPAKAI;
+
+Route::prefix('PP-PPV-02')->as('PP-PPV-02.')->group(function () {
+
+    Route::prefix('PEMOHON')->as('PEMOHON.')->group(function () {
+        Route::get('/', [TERPAKAI\PEMOHONController::class, 'index'])->name('INDEX');
+        Route::get('/show', [TERPAKAI\PEMOHONController::class, 'show'])->name('SHOW');
+        Route::get('/form', [TERPAKAI\PEMOHONController::class, 'form'])->name('FORM');
+        Route::post('/store', [TERPAKAI\PEMOHONController::class, 'store'])->name('STORE');
+        Route::get('/ship/surveyor/report', [TERPAKAI\PEMOHONController::class, 'shipSuveyorReport'])->name('SHIP_SURVEYOR_REPORT');
+        Route::get('/activity/form', [TERPAKAI\PEMOHONController::class, 'activityForm'])->name('ACTIVITY_FORM');
+        Route::get('/inspection_set_100', [TERPAKAI\PEMOHONController::class, 'inspection_set_100'])->name('INSPECTION_SET_100');
+        Route::get('/upload/document', [TERPAKAI\PEMOHONController::class, 'upload_document'])->name('UPLOAD_DCOUMENT');
+        Route::get('/registration_no_approval', [TERPAKAI\PEMOHONController::class, 'registration_no_approval'])->name('REGISTRATION_NO_APPROVAL');
+        Route::get('/inspection_set_date', [TERPAKAI\PEMOHONController::class, 'inspection_set_date'])->name('INSPECTION_SET_DATE');
+
+        Route::get('/application/declarations', [TERPAKAI\PEMOHONController::class, 'declaration'])->name('DECLARATION');
+    });
+
+    Route::prefix('PPT')->as('PPT.')->group(function () {
+        Route::get('/', [TERPAKAI\PPTController::class, 'index'])->name('INDEX');
+        Route::get('/show', [TERPAKAI\PPTController::class, 'show'])->name('SHOW');
+        Route::post('/store', [TERPAKAI\PPTController::class, 'store'])->name('STORE');
+    });
+
+    Route::prefix('PKEJ')->as('PKEJ.')->group(function () {
+        Route::get('/', [TERPAKAI\PKEJController::class, 'index'])->name('INDEX');
+        Route::get('/show', [TERPAKAI\PKEJController::class, 'show'])->name('SHOW');
+        Route::post('/store', [TERPAKAI\PKEJController::class, 'store'])->name('STORE');
+
+        Route::get('/inspection_100', [TERPAKAI\PKEJController::class, 'inspection_100'])->name('INSPECTION_100');
+        Route::post('/inspection_100/store', [TERPAKAI\PKEJController::class, 'inspection_100_store'])->name('100_INSPECTION_STORE');
+        Route::get('/inspection_100/submit', [TERPAKAI\PKEJController::class, 'inspection_100_submit'])->name('100_INSPECTION_SUBMIT');
+    });
+
+    Route::prefix('KCT')->as('KCT.')->group(function () {
+        Route::get('/', [TERPAKAI\KCTController::class, 'index'])->name('INDEX');
+        Route::get('/show', [TERPAKAI\KCTController::class, 'show'])->name('SHOW');
+        Route::post('/store', [TERPAKAI\KCTController::class, 'store'])->name('STORE');
+    });
+
+    Route::prefix('PKSPT')->as('PKSPT.')->group(function () {
+        Route::get('/', [TERPAKAI\PKSPTController::class, 'index'])->name('INDEX');
+        Route::get('/show', [TERPAKAI\PKSPTController::class, 'show'])->name('SHOW');
+        Route::post('/store', [TERPAKAI\PKSPTController::class, 'store'])->name('STORE');
+    });
+
+    Route::prefix('KPP')->as('KPP.')->group(function () {
+        Route::get('/', [TERPAKAI\KPPController::class, 'index'])->name('INDEX');
+        Route::get('/show', [TERPAKAI\KPPController::class, 'show'])->name('SHOW');
+        Route::post('/store', [TERPAKAI\KPPController::class, 'store'])->name('STORE');
+    });
+
+    Route::prefix('KCBION')->as('KCBION.')->group(function () {
+        Route::get('/', [TERPAKAI\KCBIONController::class, 'index'])->name('INDEX');
+        Route::get('/show', [TERPAKAI\KCBIONController::class, 'show'])->name('SHOW');
+        Route::post('/store', [TERPAKAI\KCBIONController::class, 'store'])->name('STORE');
+        Route::get('/inspection_hob', [TERPAKAI\KCBIONController::class, 'inspection_hob'])->name('INSPECTION_HOB');
+        Route::post('/inspection_hob/store', [TERPAKAI\KCBIONController::class, 'inspection_hob_store'])->name('INSPECTION_HOB_STORE');
+    });
+
+    Route::prefix('KDP')->as('KDP.')->group(function () {
+        Route::get('/', [TERPAKAI\KDPController::class, 'index'])->name('INDEX');
+        Route::get('/show', [TERPAKAI\KDPController::class, 'show'])->name('SHOW');
+        Route::post('/store', [TERPAKAI\KDPController::class, 'store'])->name('STORE');
+    });
+
+    Route::prefix('FAD')->as('FAD.')->group(function () {
+        Route::get('/', [TERPAKAI\FADController::class, 'index'])->name('INDEX');
+        Route::get('/semakan', [TERPAKAI\FADController::class, 'show'])->name('SHOW');
+        Route::post('/simpan_semakan', [TERPAKAI\FADController::class, 'store'])->name('STORE');
+        Route::get('/show_inspection', [TERPAKAI\FADController::class, 'inspection'])->name('inspection');
+        Route::post('/store_inspection_vessel', [TERPAKAI\FADController::class, 'storeInspection_Vessel'])->name('storeInspection_Vessel');
+        Route::post('/store_inspection_engine', [TERPAKAI\FADController::class, 'storeInspection_Engine'])->name('storeInspection_Engine');
+        Route::post('/store_inspection_equipment', [TERPAKAI\FADController::class, 'storeInspection_Equipment'])->name('storeInspection_Equipment');
+        Route::post('/store_inspection_navigation', [TERPAKAI\FADController::class, 'storeInspection_Navigation'])->name('storeInspection_Navigation');
+        Route::post('/store_inspection_safety', [TERPAKAI\FADController::class, 'storeInspection_Safety'])->name('storeInspection_Safety');
+        Route::post('/store_inspection_fishing_gear', [TERPAKAI\FADController::class, 'storeInspection_FishingGear'])->name('storeInspection_FishingGear');
+        Route::post('/store_inspection_fishing_detail', [TERPAKAI\FADController::class, 'storeInspection_Detail'])->name('storeInspection_Detail');
+        Route::post('/store_inspection_submit_inspection', [TERPAKAI\FADController::class, 'finalizeInspectionLPI'])->name('finalizeInspectionLPI');
+    });
+
+    Route::prefix('PPN')->as('PPN.')->group(function () {
+        Route::get('/', [TERPAKAI\PPNController::class, 'index'])->name('INDEX');
+        Route::get('/show', [TERPAKAI\PPNController::class, 'show'])->name('SHOW');
+        Route::post('/store', [TERPAKAI\PPNController::class, 'store'])->name('STORE');
+    });
+
+    Route::prefix('FAT')->as('FAT.')->group(function () {
+        Route::get('/', [TERPAKAI\FATController::class, 'index'])->name('INDEX');
+        Route::get('/show', [TERPAKAI\FATController::class, 'show'])->name('SHOW');
+        Route::post('/store', [TERPAKAI\FATController::class, 'store'])->name('STORE');
+    });
+});
+
+/*
+|--------------------------------------------------------------------------
 | Web Routes PP-PPV-04-A
 |--------------------------------------------------------------------------
  */
+
 use App\Http\Controllers\PP_PPV_04_A\Permohonan04AController;
 use App\Http\Controllers\PP_PPV_04_A\SemakanUlasan04AController;
 use App\Http\Controllers\PP_PPV_04_A\PengesahanDokumen04AController;
@@ -53,170 +155,170 @@ use App\Http\Controllers\PP_PPV_04_A\LesenGeranFizikal04AController;
 
 Route::group(['prefix' => 'permohonan-vesel', 'as' => 'permohonan-vesel.'], function () {
 
-            Route::group(['prefix' => 'permohonan', 'as' => 'permohonan.'], function () {
-                        Route::get('/', [Permohonan04AController::class, 'index'])->name('index');
-                        Route::get('/register/{application?}', [Permohonan04AController::class, 'register'])->name('register');
-			            Route::get('/edit/{uuid}', [Permohonan04AController::class, 'edit'])->name('edit');
-                        Route::post('/submit', [Permohonan04AController::class, 'store'])->name('submit');
-                        Route::get('/preview-file', [Permohonan04AController::class, 'previewFile'])->name('preview');
+    Route::group(['prefix' => 'permohonan', 'as' => 'permohonan.'], function () {
+        Route::get('/', [Permohonan04AController::class, 'index'])->name('index');
+        Route::get('/register/{application?}', [Permohonan04AController::class, 'register'])->name('register');
+        Route::get('/edit/{uuid}', [Permohonan04AController::class, 'edit'])->name('edit');
+        Route::post('/submit', [Permohonan04AController::class, 'store'])->name('submit');
+        Route::get('/preview-file', [Permohonan04AController::class, 'previewFile'])->name('preview');
 
-                        Route::get('/date_kickoff/{uuid}', [TarikhMesyuaratKickoff04AController::class, 'date_kickoff'])->name('date_kickoff.show');
-                        Route::get('/date_kickoff/edit/{uuid}', [TarikhMesyuaratKickoff04AController::class, 'edit'])->name('date_kickoff.edit');
-                        Route::post('/date_kickoff/submit', [TarikhMesyuaratKickoff04AController::class, 'store'])->name('date_kickoff.submit');
-                        Route::get('/date_kickoff/preview', [TarikhMesyuaratKickoff04AController::class, 'preview'])->name('date_kickoff.preview');
-                        Route::post('/date_kickoff/dummy-submit', [TarikhMesyuaratKickoff04AController::class, 'dummySubmit'])->name('date_kickoff.dummy-submit');
+        Route::get('/date_kickoff/{uuid}', [TarikhMesyuaratKickoff04AController::class, 'date_kickoff'])->name('date_kickoff.show');
+        Route::get('/date_kickoff/edit/{uuid}', [TarikhMesyuaratKickoff04AController::class, 'edit'])->name('date_kickoff.edit');
+        Route::post('/date_kickoff/submit', [TarikhMesyuaratKickoff04AController::class, 'store'])->name('date_kickoff.submit');
+        Route::get('/date_kickoff/preview', [TarikhMesyuaratKickoff04AController::class, 'preview'])->name('date_kickoff.preview');
+        Route::post('/date_kickoff/dummy-submit', [TarikhMesyuaratKickoff04AController::class, 'dummySubmit'])->name('date_kickoff.dummy-submit');
 
-                        Route::get('/date_50/{id}', [TarikhMesyuarat5004AController::class, 'date_50'])->name('date_50');
-                        Route::post('/submit/{id}', [TarikhMesyuarat5004AController::class, 'submit'])->name('date_50.submit');
-                        Route::get('/viewDocument', [TarikhMesyuarat5004AController::class, 'viewDocument'])->name('date_50.viewDocument');
-                        Route::get('/downloadDocument', [TarikhMesyuarat5004AController::class, 'downloadDocument'])->name('date_50.downloadDocument');
-                        Route::get('/preview-file', [TarikhMesyuarat5004AController::class, 'previewFile'])->name('date_50.preview');
-                        Route::post('/saveDraft', [TarikhMesyuarat5004AController::class, 'saveDraft'])->name('date_50.saveDraft');
+        Route::get('/date_50/{id}', [TarikhMesyuarat5004AController::class, 'date_50'])->name('date_50');
+        Route::post('/submit/{id}', [TarikhMesyuarat5004AController::class, 'submit'])->name('date_50.submit');
+        Route::get('/viewDocument', [TarikhMesyuarat5004AController::class, 'viewDocument'])->name('date_50.viewDocument');
+        Route::get('/downloadDocument', [TarikhMesyuarat5004AController::class, 'downloadDocument'])->name('date_50.downloadDocument');
+        Route::get('/preview-file', [TarikhMesyuarat5004AController::class, 'previewFile'])->name('date_50.preview');
+        Route::post('/saveDraft', [TarikhMesyuarat5004AController::class, 'saveDraft'])->name('date_50.saveDraft');
 
-                        Route::get('/date_100/{id}', [TarikhMesyuarat10004AController::class, 'date_100'])->name('date_100');
-                        Route::post('/date_100/submit/{id}', [TarikhMesyuarat10004AController::class, 'submit'])->name('date_100.submit');
-                        Route::get('/date_100/viewDocument', [TarikhMesyuarat10004AController::class, 'viewDocument'])->name('date_100.viewDocument');
-                        Route::get('/date_100/downloadDocument', [TarikhMesyuarat10004AController::class, 'downloadDocument'])->name('date_100.downloadDocument');
-                        Route::get('/date_100/preview-file', [TarikhMesyuarat10004AController::class, 'previewFile'])->name('date_100.preview');
-                        Route::post('/date_100/saveDraft', [TarikhMesyuarat10004AController::class, 'saveDraft'])->name('date_100.saveDraft');
+        Route::get('/date_100/{id}', [TarikhMesyuarat10004AController::class, 'date_100'])->name('date_100');
+        Route::post('/date_100/submit/{id}', [TarikhMesyuarat10004AController::class, 'submit'])->name('date_100.submit');
+        Route::get('/date_100/viewDocument', [TarikhMesyuarat10004AController::class, 'viewDocument'])->name('date_100.viewDocument');
+        Route::get('/date_100/downloadDocument', [TarikhMesyuarat10004AController::class, 'downloadDocument'])->name('date_100.downloadDocument');
+        Route::get('/date_100/preview-file', [TarikhMesyuarat10004AController::class, 'previewFile'])->name('date_100.preview');
+        Route::post('/date_100/saveDraft', [TarikhMesyuarat10004AController::class, 'saveDraft'])->name('date_100.saveDraft');
 
-                        Route::get('/register_SLP/{uuid}', [AktivitiSLP04AController::class, 'register_SLP'])->name('register_SLP');
-                        Route::post('/register_SLP/{uuid}', [AktivitiSLP04AController::class, 'store'])->name('register_SLP.submit');
+        Route::get('/register_SLP/{uuid}', [AktivitiSLP04AController::class, 'register_SLP'])->name('register_SLP');
+        Route::post('/register_SLP/{uuid}', [AktivitiSLP04AController::class, 'store'])->name('register_SLP.submit');
 
-                        Route::get('/register_inspection/{uuid}', [PemeriksaanPendaftaran04AController::class, 'register_inspection'])
-                            ->name('register_inspection');
-                        Route::post('/register_inspection', [PemeriksaanPendaftaran04AController::class, 'store'])
-                            ->name('register_inspection.submit');
-                });
+        Route::get('/register_inspection/{uuid}', [PemeriksaanPendaftaran04AController::class, 'register_inspection'])
+            ->name('register_inspection');
+        Route::post('/register_inspection', [PemeriksaanPendaftaran04AController::class, 'store'])
+            ->name('register_inspection.submit');
+    });
 
-		Route::group(['prefix' => 'semakan-dokumen', 'as' => 'semakan-dokumen.'], function () {
-			Route::get('/', [SemakanUlasan04AController::class, 'index2'])->name('index2');
-			Route::get('/check/{id}', [SemakanUlasan04AController::class, 'check'])->name('check');
-			Route::get('/viewDocument', [SemakanUlasan04AController::class, 'viewDocument'])->name('viewDocument');
-			Route::get('/downloadDocument', [SemakanUlasan04AController::class, 'downloadDocument'])->name('downloadDocument');
-			Route::get('/preview-file', [SemakanUlasan04AController::class, 'previewFile'])->name('preview');
-            Route::get('/extra-file', [SemakanUlasan04AController::class, 'viewExtraFile'])->name('viewExtraFile');
-			Route::post('/saveDraft', [SemakanUlasan04AController::class, 'saveDraft'])->name('saveDraft');
-			Route::post('/submit/{id}', [SemakanUlasan04AController::class, 'submit'])->name('submit');
-            Route::post('/save/{id}', [SemakanUlasan04AController::class, 'save'])->name('save');
-		});
-		
-		Route::group(['prefix' => 'pengesahan-ga', 'as' => 'pengesahan-ga.'], function () {
-			Route::get('/', [PengesahanDokumen04AController::class, 'index'])->name('index');
-			Route::get('/verify/{id}', [PengesahanDokumen04AController::class, 'verify'])->name('verify');
-			Route::get('/preview-file', [PengesahanDokumen04AController::class, 'previewFile'])->name('preview');
-			Route::post('/submit/{id}', [PengesahanDokumen04AController::class, 'submit'])->name('submit');
-			Route::get('/viewDocument', [PengesahanDokumen04AController::class, 'viewDocument'])->name('viewDocument');
-			Route::get('/downloadDocument', [PengesahanDokumen04AController::class, 'downloadDocument'])->name('downloadDocument');
-			Route::get('/preview-file', [PengesahanDokumen04AController::class, 'previewFile'])->name('preview'); // optional alias
-		});
+    Route::group(['prefix' => 'semakan-dokumen', 'as' => 'semakan-dokumen.'], function () {
+        Route::get('/', [SemakanUlasan04AController::class, 'index2'])->name('index2');
+        Route::get('/check/{id}', [SemakanUlasan04AController::class, 'check'])->name('check');
+        Route::get('/viewDocument', [SemakanUlasan04AController::class, 'viewDocument'])->name('viewDocument');
+        Route::get('/downloadDocument', [SemakanUlasan04AController::class, 'downloadDocument'])->name('downloadDocument');
+        Route::get('/preview-file', [SemakanUlasan04AController::class, 'previewFile'])->name('preview');
+        Route::get('/extra-file', [SemakanUlasan04AController::class, 'viewExtraFile'])->name('viewExtraFile');
+        Route::post('/saveDraft', [SemakanUlasan04AController::class, 'saveDraft'])->name('saveDraft');
+        Route::post('/submit/{id}', [SemakanUlasan04AController::class, 'submit'])->name('submit');
+        Route::post('/save/{id}', [SemakanUlasan04AController::class, 'save'])->name('save');
+    });
+
+    Route::group(['prefix' => 'pengesahan-ga', 'as' => 'pengesahan-ga.'], function () {
+        Route::get('/', [PengesahanDokumen04AController::class, 'index'])->name('index');
+        Route::get('/verify/{id}', [PengesahanDokumen04AController::class, 'verify'])->name('verify');
+        Route::get('/preview-file', [PengesahanDokumen04AController::class, 'previewFile'])->name('preview');
+        Route::post('/submit/{id}', [PengesahanDokumen04AController::class, 'submit'])->name('submit');
+        Route::get('/viewDocument', [PengesahanDokumen04AController::class, 'viewDocument'])->name('viewDocument');
+        Route::get('/downloadDocument', [PengesahanDokumen04AController::class, 'downloadDocument'])->name('downloadDocument');
+        Route::get('/preview-file', [PengesahanDokumen04AController::class, 'previewFile'])->name('preview'); // optional alias
+    });
 
     Route::group(['prefix' => 'tarikh-kickoff-pinda', 'as' => 'tarikh-kickoff-pinda.'], function () {
-			Route::get('/', [PengesahanTarikhMesyuaratKickoff04AController::class, 'index'])->name('index');
-			Route::get('/date_approvalkickoff/{uuid}', [PengesahanTarikhMesyuaratKickoff04AController::class, 'date_approvalkickoff'])->name('date_approvalkickoff');
-			Route::post('/submit', [PengesahanTarikhMesyuaratKickoff04AController::class, 'store'])->name('submit');
-		});
+        Route::get('/', [PengesahanTarikhMesyuaratKickoff04AController::class, 'index'])->name('index');
+        Route::get('/date_approvalkickoff/{uuid}', [PengesahanTarikhMesyuaratKickoff04AController::class, 'date_approvalkickoff'])->name('date_approvalkickoff');
+        Route::post('/submit', [PengesahanTarikhMesyuaratKickoff04AController::class, 'store'])->name('submit');
+    });
 
     Route::group(['prefix' => 'keputusan-minit-mesyuarat', 'as' => 'keputusan-minit-mesyuarat.'], function () {
-			Route::get('/', [KeputusanMinitMesyuarat04AController::class, 'index'])->name('index');
-			Route::get('/result_kickoff/{id}', [KeputusanMinitMesyuarat04AController::class, 'result_kickoff'])->name('result_kickoff');
-			Route::post('/submit/{id}', [KeputusanMinitMesyuarat04AController::class, 'submit'])->name('submit');
-			Route::get('/viewDocument', [KeputusanMinitMesyuarat04AController::class, 'viewDocument'])->name('viewDocument');
-			Route::get('/downloadDocument', [KeputusanMinitMesyuarat04AController::class, 'downloadDocument'])->name('downloadDocument');
-			Route::get('/preview-file', [KeputusanMinitMesyuarat04AController::class, 'previewFile'])->name('preview');
-            Route::post('/preview-file/{id}', [KeputusanMinitMesyuarat04AController::class, 'preview'])->name('preview.post');
-			Route::post('/saveDraft', [KeputusanMinitMesyuarat04AController::class, 'saveDraft'])->name('saveDraft');
-		});
+        Route::get('/', [KeputusanMinitMesyuarat04AController::class, 'index'])->name('index');
+        Route::get('/result_kickoff/{id}', [KeputusanMinitMesyuarat04AController::class, 'result_kickoff'])->name('result_kickoff');
+        Route::post('/submit/{id}', [KeputusanMinitMesyuarat04AController::class, 'submit'])->name('submit');
+        Route::get('/viewDocument', [KeputusanMinitMesyuarat04AController::class, 'viewDocument'])->name('viewDocument');
+        Route::get('/downloadDocument', [KeputusanMinitMesyuarat04AController::class, 'downloadDocument'])->name('downloadDocument');
+        Route::get('/preview-file', [KeputusanMinitMesyuarat04AController::class, 'previewFile'])->name('preview');
+        Route::post('/preview-file/{id}', [KeputusanMinitMesyuarat04AController::class, 'preview'])->name('preview.post');
+        Route::post('/saveDraft', [KeputusanMinitMesyuarat04AController::class, 'saveDraft'])->name('saveDraft');
+    });
 
     Route::group(['prefix' => 'semakan-ulasan', 'as' => 'semakan-ulasan.'], function () {
-			Route::get('/', [SemakanMinitMesyuarat04AController::class, 'index'])->name('index');
-			Route::get('/check_kickoff/{uuid}', [SemakanMinitMesyuarat04AController::class, 'check_kickoff'])->name('check_kickoff');
-			Route::post('/save/{id}', [SemakanMinitMesyuarat04AController::class, 'save'])->name('save');
-			Route::post('/submit/{id}', [SemakanMinitMesyuarat04AController::class, 'submit'])->name('submit');
-			Route::get('/viewDocument', [SemakanMinitMesyuarat04AController::class, 'viewDocument'])->name('viewDocument');
-			Route::get('/downloadDocument', [SemakanMinitMesyuarat04AController::class, 'downloadDocument'])->name('downloadDocument');
-			Route::get('/preview-file', [SemakanMinitMesyuarat04AController::class, 'previewFile'])->name('preview');
-			Route::post('/saveDraft', [SemakanMinitMesyuarat04AController::class, 'saveDraft'])->name('saveDraft');
-		});
+        Route::get('/', [SemakanMinitMesyuarat04AController::class, 'index'])->name('index');
+        Route::get('/check_kickoff/{uuid}', [SemakanMinitMesyuarat04AController::class, 'check_kickoff'])->name('check_kickoff');
+        Route::post('/save/{id}', [SemakanMinitMesyuarat04AController::class, 'save'])->name('save');
+        Route::post('/submit/{id}', [SemakanMinitMesyuarat04AController::class, 'submit'])->name('submit');
+        Route::get('/viewDocument', [SemakanMinitMesyuarat04AController::class, 'viewDocument'])->name('viewDocument');
+        Route::get('/downloadDocument', [SemakanMinitMesyuarat04AController::class, 'downloadDocument'])->name('downloadDocument');
+        Route::get('/preview-file', [SemakanMinitMesyuarat04AController::class, 'previewFile'])->name('preview');
+        Route::post('/saveDraft', [SemakanMinitMesyuarat04AController::class, 'saveDraft'])->name('saveDraft');
+    });
 
     Route::group(['prefix' => 'pengesahan-minit-mesyuarat', 'as' => 'pengesahan-minit-mesyuarat.'], function () {
-			Route::get('/', [PengesahanMinitMesyuarat04AController::class, 'index'])->name('index');
-			Route::get('/approval_kickoff/{uuid}', [PengesahanMinitMesyuarat04AController::class, 'approval_kickoff'])->name('approval_kickoff');
-			Route::post('/submit/{id}', [PengesahanMinitMesyuarat04AController::class, 'submit'])->name('submit');
-            Route::post('/save/{id}', [PengesahanMinitMesyuarat04AController::class, 'save'])->name('save');
-            Route::get('/viewDocument', [PengesahanMinitMesyuarat04AController::class, 'viewDocument'])->name('viewDocument');
-            Route::get('/downloadDocument', [PengesahanMinitMesyuarat04AController::class, 'downloadDocument'])->name('downloadDocument');
-            Route::get('/preview-file', [PengesahanMinitMesyuarat04AController::class, 'previewFile'])->name('preview');
-		});
+        Route::get('/', [PengesahanMinitMesyuarat04AController::class, 'index'])->name('index');
+        Route::get('/approval_kickoff/{uuid}', [PengesahanMinitMesyuarat04AController::class, 'approval_kickoff'])->name('approval_kickoff');
+        Route::post('/submit/{id}', [PengesahanMinitMesyuarat04AController::class, 'submit'])->name('submit');
+        Route::post('/save/{id}', [PengesahanMinitMesyuarat04AController::class, 'save'])->name('save');
+        Route::get('/viewDocument', [PengesahanMinitMesyuarat04AController::class, 'viewDocument'])->name('viewDocument');
+        Route::get('/downloadDocument', [PengesahanMinitMesyuarat04AController::class, 'downloadDocument'])->name('downloadDocument');
+        Route::get('/preview-file', [PengesahanMinitMesyuarat04AController::class, 'previewFile'])->name('preview');
+    });
 
     Route::group(['prefix' => 'surat-jemputan-50', 'as' => 'surat-jemputan-50.'], function () {
-            Route::get('/', [PengesahanTarikhMesyuarat5004AController::class, 'index'])->name('index');
-            Route::get('/date_approval50/{uuid}', [PengesahanTarikhMesyuarat5004AController::class, 'date_approval50'])->name('date_approval50');
-            Route::post('/save/{id}', [PengesahanTarikhMesyuarat5004AController::class, 'save'])->name('save');
-            Route::post('/submit/{id}', [PengesahanTarikhMesyuarat5004AController::class, 'submit'])->name('submit');
-            Route::post('/saveDraft', [PengesahanTarikhMesyuarat5004AController::class, 'saveDraft'])->name('saveDraft');
-        });
+        Route::get('/', [PengesahanTarikhMesyuarat5004AController::class, 'index'])->name('index');
+        Route::get('/date_approval50/{uuid}', [PengesahanTarikhMesyuarat5004AController::class, 'date_approval50'])->name('date_approval50');
+        Route::post('/save/{id}', [PengesahanTarikhMesyuarat5004AController::class, 'save'])->name('save');
+        Route::post('/submit/{id}', [PengesahanTarikhMesyuarat5004AController::class, 'submit'])->name('submit');
+        Route::post('/saveDraft', [PengesahanTarikhMesyuarat5004AController::class, 'saveDraft'])->name('saveDraft');
+    });
 
     Route::group(['prefix' => 'kemajuan-50', 'as' => 'kemajuan-50.'], function () {
-			Route::get('/', [LaporanPembinaanVesel5004AController::class, 'index'])->name('index');
-			Route::get('/vesselreport_50/{uuid}', [LaporanPembinaanVesel5004AController::class, 'vesselreport_50'])->name('vesselreport_50');
-			Route::post('/save/{id}', [LaporanPembinaanVesel5004AController::class, 'save'])->name('save');
-            Route::post('/submit/{id}', [LaporanPembinaanVesel5004AController::class, 'submit'])->name('submit');
-			Route::post('/submit-1', [LaporanPembinaanVesel5004AController::class, 'submit1'])->name('submit-1');
-			Route::post('/submit-2', [LaporanPembinaanVesel5004AController::class, 'submit2'])->name('submit-2');
-			Route::post('/submit-3', [LaporanPembinaanVesel5004AController::class, 'submit3'])->name('submit-3');
-			Route::post('/submit-4', [LaporanPembinaanVesel5004AController::class, 'submit4'])->name('submit-4');
-		});
+        Route::get('/', [LaporanPembinaanVesel5004AController::class, 'index'])->name('index');
+        Route::get('/vesselreport_50/{uuid}', [LaporanPembinaanVesel5004AController::class, 'vesselreport_50'])->name('vesselreport_50');
+        Route::post('/save/{id}', [LaporanPembinaanVesel5004AController::class, 'save'])->name('save');
+        Route::post('/submit/{id}', [LaporanPembinaanVesel5004AController::class, 'submit'])->name('submit');
+        Route::post('/submit-1', [LaporanPembinaanVesel5004AController::class, 'submit1'])->name('submit-1');
+        Route::post('/submit-2', [LaporanPembinaanVesel5004AController::class, 'submit2'])->name('submit-2');
+        Route::post('/submit-3', [LaporanPembinaanVesel5004AController::class, 'submit3'])->name('submit-3');
+        Route::post('/submit-4', [LaporanPembinaanVesel5004AController::class, 'submit4'])->name('submit-4');
+    });
 
     Route::group(['prefix' => 'surat-jemputan-100', 'as' => 'surat-jemputan-100.'], function () {
-			Route::get('/', [PengesahanTarikhMesyuarat10004AController::class, 'index'])->name('index');
-			Route::get('/date_approval100/{uuid}', [PengesahanTarikhMesyuarat10004AController::class, 'date_approval100'])->name('date_approval100');
-			Route::match(['get', 'post', 'delete'], '/submit/{uuid}', [PengesahanTarikhMesyuarat10004AController::class, 'submit'])->name('submit');
-		});
+        Route::get('/', [PengesahanTarikhMesyuarat10004AController::class, 'index'])->name('index');
+        Route::get('/date_approval100/{uuid}', [PengesahanTarikhMesyuarat10004AController::class, 'date_approval100'])->name('date_approval100');
+        Route::match(['get', 'post', 'delete'], '/submit/{uuid}', [PengesahanTarikhMesyuarat10004AController::class, 'submit'])->name('submit');
+    });
 
     Route::group(['prefix' => 'kemajuan-100', 'as' => 'kemajuan-100.'], function () {
-			Route::get('/', [LaporanPembinaanVesel10004AController::class, 'index'])->name('index');
-			Route::get('/vesselreport_100/{uuid}', [LaporanPembinaanVesel10004AController::class, 'vesselreport_100'])->name('vesselreport_100');
-			Route::post('/save/{id}', [LaporanPembinaanVesel10004AController::class, 'save'])->name('save');
-                        Route::post('/submit/{id}', [LaporanPembinaanVesel10004AController::class, 'submit'])->name('submit');
-                        Route::post('/submit-1', [LaporanPembinaanVesel10004AController::class, 'submit1'])->name('submit-1');
-                        Route::post('/submit-2', [LaporanPembinaanVesel10004AController::class, 'submit2'])->name('submit-2');
-                        Route::post('/submit-3', [LaporanPembinaanVesel10004AController::class, 'submit3'])->name('submit-3');
-                        Route::post('/submit-4', [LaporanPembinaanVesel10004AController::class, 'submit4'])->name('submit-4');
-                        Route::post('/submit-5', [LaporanPembinaanVesel10004AController::class, 'submit5'])->name('submit-5');
-                        Route::post('/submit-6', [LaporanPembinaanVesel10004AController::class, 'submit6'])->name('submit-6');
-                        Route::get('/viewDocument', [LaporanPembinaanVesel10004AController::class, 'viewDocument'])->name('viewDocument');
-                        Route::get('/downloadDocument', [LaporanPembinaanVesel10004AController::class, 'downloadDocument'])->name('downloadDocument');
-                        Route::get('/preview-file', [LaporanPembinaanVesel10004AController::class, 'previewFile'])->name('preview');
-                        Route::get('/view-pdf/{file}', [LaporanPembinaanVesel10004AController::class, 'viewPdf'])->name('view-pdf');
-                        Route::post('/saveDraft', [LaporanPembinaanVesel10004AController::class, 'saveDraft'])->name('saveDraft');
-                });
+        Route::get('/', [LaporanPembinaanVesel10004AController::class, 'index'])->name('index');
+        Route::get('/vesselreport_100/{uuid}', [LaporanPembinaanVesel10004AController::class, 'vesselreport_100'])->name('vesselreport_100');
+        Route::post('/save/{id}', [LaporanPembinaanVesel10004AController::class, 'save'])->name('save');
+        Route::post('/submit/{id}', [LaporanPembinaanVesel10004AController::class, 'submit'])->name('submit');
+        Route::post('/submit-1', [LaporanPembinaanVesel10004AController::class, 'submit1'])->name('submit-1');
+        Route::post('/submit-2', [LaporanPembinaanVesel10004AController::class, 'submit2'])->name('submit-2');
+        Route::post('/submit-3', [LaporanPembinaanVesel10004AController::class, 'submit3'])->name('submit-3');
+        Route::post('/submit-4', [LaporanPembinaanVesel10004AController::class, 'submit4'])->name('submit-4');
+        Route::post('/submit-5', [LaporanPembinaanVesel10004AController::class, 'submit5'])->name('submit-5');
+        Route::post('/submit-6', [LaporanPembinaanVesel10004AController::class, 'submit6'])->name('submit-6');
+        Route::get('/viewDocument', [LaporanPembinaanVesel10004AController::class, 'viewDocument'])->name('viewDocument');
+        Route::get('/downloadDocument', [LaporanPembinaanVesel10004AController::class, 'downloadDocument'])->name('downloadDocument');
+        Route::get('/preview-file', [LaporanPembinaanVesel10004AController::class, 'previewFile'])->name('preview');
+        Route::get('/view-pdf/{file}', [LaporanPembinaanVesel10004AController::class, 'viewPdf'])->name('view-pdf');
+        Route::post('/saveDraft', [LaporanPembinaanVesel10004AController::class, 'saveDraft'])->name('saveDraft');
+    });
 
     Route::group(['prefix' => 'laporan-hob', 'as' => 'laporan-hob.'], function () {
-			Route::get('/', [LaporanHOB04AController::class, 'index'])->name('index');
-			Route::get('/HOBreport/{uuid}', [LaporanHOB04AController::class, 'HOBreport'])->name('HOBreport');
-			Route::post('/submit', [LaporanHOB04AController::class, 'store'])->name('submit');
-			Route::post('/submit-1', [LaporanHOB04AController::class, 'submit1'])->name('submit-1');
-			Route::post('/submit-2', [LaporanHOB04AController::class, 'submit2'])->name('submit-2');
-			Route::post('/submit-3', [LaporanHOB04AController::class, 'submit3'])->name('submit-3');
-			Route::post('/submit-4', [LaporanHOB04AController::class, 'submit4'])->name('submit-4');
-		});
+        Route::get('/', [LaporanHOB04AController::class, 'index'])->name('index');
+        Route::get('/HOBreport/{uuid}', [LaporanHOB04AController::class, 'HOBreport'])->name('HOBreport');
+        Route::post('/submit', [LaporanHOB04AController::class, 'store'])->name('submit');
+        Route::post('/submit-1', [LaporanHOB04AController::class, 'submit1'])->name('submit-1');
+        Route::post('/submit-2', [LaporanHOB04AController::class, 'submit2'])->name('submit-2');
+        Route::post('/submit-3', [LaporanHOB04AController::class, 'submit3'])->name('submit-3');
+        Route::post('/submit-4', [LaporanHOB04AController::class, 'submit4'])->name('submit-4');
+    });
 
     Route::group(['prefix' => 'semakan-ulasan-fa', 'as' => 'semakan-ulasan-fa.'], function () {
-			Route::get('/', [SemakanSokongan04AController::class, 'index'])->name('index');
-			Route::get('/review_support/{id}', [SemakanSokongan04AController::class, 'review_support'])->name('review_support');
-                        Route::post('/save/{id}', [SemakanSokongan04AController::class, 'save'])->name('save');
-                        Route::post('/submit/{id}', [SemakanSokongan04AController::class, 'submit'])->name('submit');
-		});
+        Route::get('/', [SemakanSokongan04AController::class, 'index'])->name('index');
+        Route::get('/review_support/{id}', [SemakanSokongan04AController::class, 'review_support'])->name('review_support');
+        Route::post('/save/{id}', [SemakanSokongan04AController::class, 'save'])->name('save');
+        Route::post('/submit/{id}', [SemakanSokongan04AController::class, 'submit'])->name('submit');
+    });
 
     Route::group(['prefix' => 'semakan-ulasan-kcspt', 'as' => 'semakan-ulasan-kcspt.'], function () {
-			Route::get('/', [SemakanKcspt04AController::class, 'index'])->name('index');
-                        Route::get('/review/{id}', [SemakanKcspt04AController::class, 'review'])->name('review');
-                        Route::post('/save/{id}', [SemakanKcspt04AController::class, 'save'])->name('save');
-                        Route::post('/submit/{id}', [SemakanKcspt04AController::class, 'submit'])->name('submit');
-		});
+        Route::get('/', [SemakanKcspt04AController::class, 'index'])->name('index');
+        Route::get('/review/{id}', [SemakanKcspt04AController::class, 'review'])->name('review');
+        Route::post('/save/{id}', [SemakanKcspt04AController::class, 'save'])->name('save');
+        Route::post('/submit/{id}', [SemakanKcspt04AController::class, 'submit'])->name('submit');
+    });
 
-            // 3. Semakan & Ulasan – PPN/JLPS
+    // 3. Semakan & Ulasan – PPN/JLPS
     Route::group(['prefix' => 'semakan-ulasan-ppn', 'as' => 'semakan-ulasan-ppn.'], function () {
         Route::get('/', [SemakanPpnJpls04AController::class, 'index'])->name('index');
         Route::get('/review/{id}', [SemakanPpnJpls04AController::class, 'review'])->name('review');
@@ -240,88 +342,88 @@ Route::group(['prefix' => 'permohonan-vesel', 'as' => 'permohonan-vesel.'], func
         Route::post('/submit/{id}', [SemakanKcpl04AController::class, 'submit'])->name('submit');
     });
 
-        Route::group(['prefix' => 'semakan-ulasan-pkspt', 'as' => 'semakan-ulasan-pkspt.'], function () {
-			Route::get('/', [SemakanPkspt04AController::class, 'index'])->name('index');
-                        Route::get('/review/{id}', [SemakanPkspt04AController::class, 'review'])->name('review');
-                        Route::post('/submit/{id}', [SemakanPkspt04AController::class, 'submit'])->name('submit');
-		});
+    Route::group(['prefix' => 'semakan-ulasan-pkspt', 'as' => 'semakan-ulasan-pkspt.'], function () {
+        Route::get('/', [SemakanPkspt04AController::class, 'index'])->name('index');
+        Route::get('/review/{id}', [SemakanPkspt04AController::class, 'review'])->name('review');
+        Route::post('/submit/{id}', [SemakanPkspt04AController::class, 'submit'])->name('submit');
+    });
 
     Route::group(['prefix' => 'semakan-aktiviti', 'as' => 'semakan-aktiviti.'], function () {
-                        Route::get('/', [SemakanAktivitiSLP04AController::class, 'index'])->name('index');
-                        Route::get('/review_SLP/{uuid}', [SemakanAktivitiSLP04AController::class, 'review_SLP'])->name('review_SLP');
-                        Route::post('/save', [SemakanAktivitiSLP04AController::class, 'save'])->name('save');
-                        Route::post('/submit', [SemakanAktivitiSLP04AController::class, 'store'])->name('submit');
-                });
+        Route::get('/', [SemakanAktivitiSLP04AController::class, 'index'])->name('index');
+        Route::get('/review_SLP/{uuid}', [SemakanAktivitiSLP04AController::class, 'review_SLP'])->name('review_SLP');
+        Route::post('/save', [SemakanAktivitiSLP04AController::class, 'save'])->name('save');
+        Route::post('/submit', [SemakanAktivitiSLP04AController::class, 'store'])->name('submit');
+    });
 
     Route::group(['prefix' => 'tarikh-hadir-pemeriksaan', 'as' => 'tarikh-hadir-pemeriksaan.'], function () {
-			Route::get('/', [PemeriksaanVesel04AController::class, 'index'])->name('index');
-			Route::get('/vessel_inspection/{uuid}', [PemeriksaanVesel04AController::class, 'vessel_inspection'])->name('vessel_inspection');
-            Route::post('/save/{uuid}', [PemeriksaanVesel04AController::class, 'save'])->name('save');
-            Route::post('/submit/{uuid}', [PemeriksaanVesel04AController::class, 'submit'])->name('submit');
-            });
+        Route::get('/', [PemeriksaanVesel04AController::class, 'index'])->name('index');
+        Route::get('/vessel_inspection/{uuid}', [PemeriksaanVesel04AController::class, 'vessel_inspection'])->name('vessel_inspection');
+        Route::post('/save/{uuid}', [PemeriksaanVesel04AController::class, 'save'])->name('save');
+        Route::post('/submit/{uuid}', [PemeriksaanVesel04AController::class, 'submit'])->name('submit');
+    });
 
     Route::group(['prefix' => 'laporan-lpi', 'as' => 'laporan-lpi.'], function () {
-			Route::get('/', [LaporanLPI04AController::class, 'index'])->name('index');
-			Route::get('/report_lpi/{uuid}', [LaporanLPI04AController::class, 'report_lpi'])->name('report_lpi');
-            Route::post('/save/{uuid}', [LaporanLPI04AController::class, 'save'])
-                            ->whereUuid('uuid')
-                            ->name('save');
-            Route::post('/submit/{uuid}', [LaporanLPI04AController::class, 'submit'])
-                            ->whereUuid('uuid')
-                            ->name('submit');
-			Route::post('/submit-1', [LaporanLPI04AController::class, 'submit1'])->name('submit-1');
-			Route::post('/submit-2', [LaporanLPI04AController::class, 'submit2'])->name('submit-2');
-			Route::post('/submit-3', [LaporanLPI04AController::class, 'submit3'])->name('submit-3');
-			Route::post('/submit-4', [LaporanLPI04AController::class, 'submit4'])->name('submit-4');
-			Route::post('/submit-5', [LaporanLPI04AController::class, 'submit5'])->name('submit-5');
-			Route::post('/submit-6', [LaporanLPI04AController::class, 'submit6'])->name('submit-6');
-		});
+        Route::get('/', [LaporanLPI04AController::class, 'index'])->name('index');
+        Route::get('/report_lpi/{uuid}', [LaporanLPI04AController::class, 'report_lpi'])->name('report_lpi');
+        Route::post('/save/{uuid}', [LaporanLPI04AController::class, 'save'])
+            ->whereUuid('uuid')
+            ->name('save');
+        Route::post('/submit/{uuid}', [LaporanLPI04AController::class, 'submit'])
+            ->whereUuid('uuid')
+            ->name('submit');
+        Route::post('/submit-1', [LaporanLPI04AController::class, 'submit1'])->name('submit-1');
+        Route::post('/submit-2', [LaporanLPI04AController::class, 'submit2'])->name('submit-2');
+        Route::post('/submit-3', [LaporanLPI04AController::class, 'submit3'])->name('submit-3');
+        Route::post('/submit-4', [LaporanLPI04AController::class, 'submit4'])->name('submit-4');
+        Route::post('/submit-5', [LaporanLPI04AController::class, 'submit5'])->name('submit-5');
+        Route::post('/submit-6', [LaporanLPI04AController::class, 'submit6'])->name('submit-6');
+    });
 
     Route::group(['prefix' => 'semakan-ulasan-kpp', 'as' => 'semakan-ulasan-kpp.'], function () {
 
-			Route::get('/', [SemakanLesen04AController::class, 'index'])->name('index');
-			Route::get('/review/{uuid}', [SemakanLesen04AController::class, 'review'])->name('review');
-			Route::post('/submit', [SemakanLesen04AController::class, 'store'])->name('submit');
-		});
-		
+        Route::get('/', [SemakanLesen04AController::class, 'index'])->name('index');
+        Route::get('/review/{uuid}', [SemakanLesen04AController::class, 'review'])->name('review');
+        Route::post('/submit', [SemakanLesen04AController::class, 'store'])->name('submit');
+    });
+
     Route::group(['prefix' => 'no-ssd-geran', 'as' => 'no-ssd-geran.'], function () {
-			Route::get('/', [NoSsdGeran04AController::class, 'index'])->name('index');
-			Route::get('/form/{uuid}', [NoSsdGeran04AController::class, 'form'])->name('form');
-			Route::post('/submit', [NoSsdGeran04AController::class, 'store'])->name('submit');
-			Route::post('/store/{id}', [NoSsdGeran04AController::class, 'store'])->name('store');
-		});
+        Route::get('/', [NoSsdGeran04AController::class, 'index'])->name('index');
+        Route::get('/form/{uuid}', [NoSsdGeran04AController::class, 'form'])->name('form');
+        Route::post('/submit', [NoSsdGeran04AController::class, 'store'])->name('submit');
+        Route::post('/store/{id}', [NoSsdGeran04AController::class, 'store'])->name('store');
+    });
 
     Route::group(['prefix' => 'resit-pemasangan-tinplate', 'as' => 'resit-pemasangan-tinplate.'], function () {
-			Route::get('/', [ResitPemasangan04AController::class, 'index'])->name('index');
-			Route::get('/form/{uuid}', [ResitPemasangan04AController::class, 'form'])->name('form');
-			Route::post('/submit', [ResitPemasangan04AController::class, 'store'])->name('submit');
-			Route::post('/store/{id}', [ResitPemasangan04AController::class, 'store'])->name('store');
-			Route::get('/upload/{id}', [ResitPemasangan04AController::class, 'upload'])->name('upload');
-		});
+        Route::get('/', [ResitPemasangan04AController::class, 'index'])->name('index');
+        Route::get('/form/{uuid}', [ResitPemasangan04AController::class, 'form'])->name('form');
+        Route::post('/submit', [ResitPemasangan04AController::class, 'store'])->name('submit');
+        Route::post('/store/{id}', [ResitPemasangan04AController::class, 'store'])->name('store');
+        Route::get('/upload/{id}', [ResitPemasangan04AController::class, 'upload'])->name('upload');
+    });
 
     Route::group(['prefix' => 'semakan-pengesahan', 'as' => 'semakan-pengesahan.'], function () {
-			Route::get('/', [SemakanPengesahan04AController::class, 'index'])->name('index');
-			Route::get('/show', [SemakanPengesahan04AController::class, 'show'])->name('show');
-			Route::get('/form/{uuid}', [SemakanPengesahan04AController::class, 'form'])->name('form');
-			Route::post('/submit', [SemakanPengesahan04AController::class, 'store'])->name('submit');
-			Route::post('/store/{id}', [SemakanPengesahan04AController::class, 'store'])->name('store');
-		});
+        Route::get('/', [SemakanPengesahan04AController::class, 'index'])->name('index');
+        Route::get('/show', [SemakanPengesahan04AController::class, 'show'])->name('show');
+        Route::get('/form/{uuid}', [SemakanPengesahan04AController::class, 'form'])->name('form');
+        Route::post('/submit', [SemakanPengesahan04AController::class, 'store'])->name('submit');
+        Route::post('/store/{id}', [SemakanPengesahan04AController::class, 'store'])->name('store');
+    });
 
     Route::group(['prefix' => 'lesen-geran-fizikal', 'as' => 'lesen-geran-fizikal.'], function () {
-                        Route::get('/', [LesenGeranFizikal04AController::class, 'index'])->name('index');
-                        Route::get('/form/{uuid}', [LesenGeranFizikal04AController::class, 'form'])->name('form');
-                        Route::post('/submit', [LesenGeranFizikal04AController::class, 'store'])->name('submit');
-                        Route::post('/store/{id}', [LesenGeranFizikal04AController::class, 'store'])->name('store');
-                        Route::post('/verify-pin/{id}', [LesenGeranFizikal04AController::class, 'verifyPin'])->name('verify-pin');
-                });
-
-	});
+        Route::get('/', [LesenGeranFizikal04AController::class, 'index'])->name('index');
+        Route::get('/form/{uuid}', [LesenGeranFizikal04AController::class, 'form'])->name('form');
+        Route::post('/submit', [LesenGeranFizikal04AController::class, 'store'])->name('submit');
+        Route::post('/store/{id}', [LesenGeranFizikal04AController::class, 'store'])->name('store');
+        Route::post('/verify-pin/{id}', [LesenGeranFizikal04AController::class, 'verifyPin'])->name('verify-pin');
+    });
+});
 
 /*
 |--------------------------------------------------------------------------
 | Web Routes PP-PPV-04-B
 |--------------------------------------------------------------------------
  */
+
 use App\Http\Controllers\PP_PPV_04_B\B as B;
 
 Route::group(['prefix' => 'PP-PPV-04-B', 'as' => 'PP-PPV-04-B.'], function () {
@@ -374,7 +476,6 @@ Route::group(['prefix' => 'PP-PPV-04-B', 'as' => 'PP-PPV-04-B.'], function () {
         Route::post('/store', [B\SokonganUlasanController::class, 'store'])->name('store');
     });
 
-
     // Page 4: FAD Input Pemeriksaan
     Route::group(['prefix' => 'PindaTarikh', 'as' => 'PindaTarikh.'], function () {
         Route::get('/', [B\PindaLpiController::class, 'index'])->name('index');
@@ -382,16 +483,13 @@ Route::group(['prefix' => 'PP-PPV-04-B', 'as' => 'PP-PPV-04-B.'], function () {
         Route::post('/store', [B\PindaLpiController::class, 'store'])->name('store');
     });
 
-
     // Page 5: KDP Panggil Pegawai 
 
     Route::group(['prefix' => 'SuratPemeriksaan', 'as' => 'SuratPemeriksaan.'], function () {
         Route::get('/', [B\SuratPemeriksaanController::class, 'index'])->name('index');
         Route::get('/create', [B\SuratPemeriksaanController::class, 'create'])->name('create');
         Route::post('/store', [B\SuratPemeriksaanController::class, 'store'])->name('store');
-
     });
-
 
     // Page 6: PKEJ Laporan Pemeriksaan
     Route::group(['prefix' => 'LaporanPemeriksaan', 'as' => 'LaporanPemeriksaan.'], function () {
@@ -399,7 +497,6 @@ Route::group(['prefix' => 'PP-PPV-04-B', 'as' => 'PP-PPV-04-B.'], function () {
         Route::get('/create', [B\LaporanPemeriksaanController::class, 'create'])->name('create');
         Route::post('/store-vesel', [B\LaporanPemeriksaanController::class, 'store1'])->name('store1');
         Route::post('/store-enjin', [B\LaporanPemeriksaanController::class, 'store2'])->name('store2');
-
     });
 
     // Page 7: KCSPT Semakan
@@ -450,7 +547,6 @@ Route::group(['prefix' => 'PP-PPV-04-B', 'as' => 'PP-PPV-04-B.'], function () {
         Route::post('/peralatan', [B\LaporanHOBController::class, 'storePeralatan'])->name('store2');
         Route::post('/perakuan', [B\LaporanHOBController::class, 'storePerakuan'])->name('store3');
     });
-
 
     // Page 12: KCSPT Semakan 2
     Route::group(['prefix' => 'SemakanUlasan', 'as' => 'SemakanUlasan.'], function () {
@@ -598,66 +694,6 @@ Route::group(['prefix' => 'PP-PPV-04-B', 'as' => 'PP-PPV-04-B.'], function () {
         Route::post('/store', [B\CetakLesenGeranController::class, 'store'])->name('store');
         Route::post('/verify-pin/{ppv04b}', [B\CetakLesenGeranController::class, 'verifyPin'])->name('verify-pin');
     });
-
-});
-
-/*
-|--------------------------------------------------------------------------
-| Web Routes PP-PPV-02 , TERPAKAI 
-|--------------------------------------------------------------------------
- */
-
-use App\Http\Controllers\PP_PPV\PP_PPV_02\TERPAKAI;
-
-Route::prefix('PP-PPV-02')->as('PP-PPV-02.')->group(function () {
-
-    Route::prefix('PEMOHON')->as('PEMOHON.')->group(function () {
-        Route::get('/', [TERPAKAI\PEMOHONController::class, 'index'])->name('INDEX');
-        Route::get('/show', [TERPAKAI\PEMOHONController::class, 'show'])->name('SHOW');
-        Route::get('/form', [TERPAKAI\PEMOHONController::class, 'form'])->name('FORM');
-        Route::post('/store', [TERPAKAI\PEMOHONController::class, 'store'])->name('STORE');
-        Route::get('/ship/surveyor/report', [TERPAKAI\PEMOHONController::class, 'shipSuveyorReport'])->name('SHIP_SURVEYOR_REPORT');
-        Route::get('/activity/form', [TERPAKAI\PEMOHONController::class, 'activityForm'])->name('ACTIVITY_FORM');
-        Route::get('/inspection_set_100', [TERPAKAI\PEMOHONController::class, 'inspection_set_100'])->name('INSPECTION_SET_100');
- 
-    });
-
-    Route::prefix('PPT')->as('PPT.')->group(function () {
-        Route::get('/', [TERPAKAI\PPTController::class, 'index'])->name('INDEX');
-        Route::get('/show', [TERPAKAI\PPTController::class, 'show'])->name('SHOW');
-        Route::post('/store', [TERPAKAI\PPTController::class, 'store'])->name('STORE');
-    });
-
-    Route::prefix('PKEJ')->as('PKEJ.')->group(function () {
-        Route::get('/', [TERPAKAI\PKEJController::class, 'index'])->name('INDEX');
-        Route::get('/show', [TERPAKAI\PKEJController::class, 'show'])->name('SHOW');
-        Route::post('/store', [TERPAKAI\PKEJController::class, 'store'])->name('STORE');
-        Route::get('/inspection_100', [TERPAKAI\PKEJController::class, 'inspection_100'])->name('INSPECTION_100');
-        Route::get('/inspection_100/store', [TERPAKAI\PKEJController::class, 'inspection_100_store'])->name('100_INSPECTION_STORE');
-        Route::get('/inspection_100/submit', [TERPAKAI\PKEJController::class, 'inspection_100_submit'])->name('100_INSPECTION_SUBMIT');
-
-    });
-
-    Route::prefix('KCT')->as('KCT.')->group(function () {
-        Route::get('/', [TERPAKAI\KCTController::class, 'index'])->name('INDEX');
-        Route::get('/show', [TERPAKAI\KCTController::class, 'show'])->name('SHOW');
-        Route::post('/store', [TERPAKAI\KCTController::class, 'store'])->name('STORE');
-    });
-
-    Route::prefix('PKSPT')->as('PKSPT.')->group(function () {
-        Route::get('/', [TERPAKAI\PKSPTController::class, 'index'])->name('INDEX');
-        Route::get('/show', [TERPAKAI\PKSPTController::class, 'show'])->name('SHOW');
-        Route::post('/store', [TERPAKAI\PKSPTController::class, 'store'])->name('STORE');
-    });
-
-    Route::prefix('KPP')->as('KPP.')->group(function () {
-        Route::get('/', [TERPAKAI\KPPController::class, 'index'])->name('INDEX');
-        Route::get('/show', [TERPAKAI\KPPController::class, 'show'])->name('SHOW');
-        Route::post('/store', [TERPAKAI\KPPController::class, 'store'])->name('STORE');
-    });
-
-
-
 });
 
 /*
@@ -666,7 +702,7 @@ Route::prefix('PP-PPV-02')->as('PP-PPV-02.')->group(function () {
 |--------------------------------------------------------------------------
  */
 
- Route::group(['prefix' => 'ppv-mppi-tt', 'as' => 'ppv-mppi-tt.'], function () {
+Route::group(['prefix' => 'ppv-mppi-tt', 'as' => 'ppv-mppi-tt.'], function () {
 
     Route::group(['prefix' => 'form', 'as' => 'form.'], function () {
         Route::get('/', 'VeselMppi\TT\pemohon\permohonanController@index')->name('index');
@@ -859,7 +895,6 @@ Route::prefix('PP-PPV-02')->as('PP-PPV-02.')->group(function () {
         Route::get('/preview/{meeting_id}', 'VeselMppi\TT\pegawai\meetingController@preview')->name('preview');
         Route::get('/documents/{application_id}', 'VeselMppi\TT\pegawai\meetingController@getMinuteMeetingDocuments')->name('documents');
     });
-
 });
 
 /*
@@ -869,7 +904,7 @@ Route::prefix('PP-PPV-02')->as('PP-PPV-02.')->group(function () {
  */
 
 Route::group(['prefix' => 'ppv-ab', 'as' => 'ppv-ab.'], function () {
- 
+
     //
     Route::group(['prefix' => 'form', 'as' => 'form.'], function () {
         Route::get('/', 'VeselZonAB\BDN\pemohon\permohonanController@index')->name('index');
@@ -903,7 +938,6 @@ Route::group(['prefix' => 'ppv-ab', 'as' => 'ppv-ab.'], function () {
         Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\janasuratKickoffController@save')->name('save');
         Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\janasuratKickoffController@submit')->name('submit');
     });
-
 
     Route::group(['prefix' => 'kickoff-minute-review', 'as' => 'kickoff-minute-review.'], function () {
         Route::get('/', 'VeselZonAB\BDN\pegawai\semakanminitMesyuaratController@index')->name('index');
@@ -1039,12 +1073,12 @@ Route::group(['prefix' => 'ppv-ab', 'as' => 'ppv-ab.'], function () {
         Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\terimaResitController@submit')->name('submit');
     });
 
-Route::group(['prefix' => 'payment-confirm', 'as' => 'payment-confirm.'], function () {
-    Route::get('/', 'VeselZonAB\BDN\pegawai\semakanBayaranController@index')->name('index');
-    Route::get('/{encrypted_id}', 'VeselZonAB\BDN\pegawai\semakanBayaranController@create')->name('create');
-    Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\semakanBayaranController@save')->name('save');
-    Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\semakanBayaranController@submit')->name('submit');
-});
+    Route::group(['prefix' => 'payment-confirm', 'as' => 'payment-confirm.'], function () {
+        Route::get('/', 'VeselZonAB\BDN\pegawai\semakanBayaranController@index')->name('index');
+        Route::get('/{encrypted_id}', 'VeselZonAB\BDN\pegawai\semakanBayaranController@create')->name('create');
+        Route::post('/save/{id}', 'VeselZonAB\BDN\pegawai\semakanBayaranController@save')->name('save');
+        Route::post('/submit/{id}', 'VeselZonAB\BDN\pegawai\semakanBayaranController@submit')->name('submit');
+    });
 
     Route::group(['prefix' => 'generate-card', 'as' => 'generate-card.'], function () {
         Route::get('/', 'VeselZonAB\BDN\pegawai\cetakanKadController@index')->name('index');
@@ -1055,7 +1089,7 @@ Route::group(['prefix' => 'payment-confirm', 'as' => 'payment-confirm.'], functi
         Route::get('/print-card/{id}', 'VeselZonAB\BDN\pegawai\cetakanKadController@printCard')->name('print-card');
     });
 
-   Route::group(['prefix' => 'kickoff-minute-meeting', 'as' => 'kickoff-minute-meeting.'], function () {
+    Route::group(['prefix' => 'kickoff-minute-meeting', 'as' => 'kickoff-minute-meeting.'], function () {
         Route::get('/', 'VeselZonAB\BDN\pegawai\meetingController@index')->name('index');
         Route::get('/index2', 'VeselZonAB\BDN\pegawai\meetingController@index2')->name('index2');
         Route::post('/meetings', 'VeselZonAB\BDN\pegawai\meetingController@store')->name('meetings.store');
@@ -1063,7 +1097,6 @@ Route::group(['prefix' => 'payment-confirm', 'as' => 'payment-confirm.'], functi
         Route::get('/preview/{meeting_id}', 'VeselZonAB\BDN\pegawai\meetingController@preview')->name('preview');
         Route::get('/documents/{application_id}', 'VeselZonAB\BDN\pegawai\meetingController@getMinuteMeetingDocuments')->name('documents');
     });
-
 });
 
 /*
@@ -1107,7 +1140,6 @@ Route::group(['prefix' => 'ppv-mppi', 'as' => 'ppv-mppi.'], function () {
         Route::post('/save/{id}', 'VeselMppi\BDN\pegawai\janasuratKickoffController@save')->name('save');
         Route::post('/submit/{id}', 'VeselMppi\BDN\pegawai\janasuratKickoffController@submit')->name('submit');
     });
-
 
     Route::group(['prefix' => 'kickoff-minute-review', 'as' => 'kickoff-minute-review.'], function () {
         Route::get('/', 'VeselMppi\BDN\pegawai\semakanminitMesyuaratController@index')->name('index');
@@ -1243,12 +1275,12 @@ Route::group(['prefix' => 'ppv-mppi', 'as' => 'ppv-mppi.'], function () {
         Route::post('/submit/{id}', 'VeselMppi\BDN\pegawai\terimaResitController@submit')->name('submit');
     });
 
-Route::group(['prefix' => 'payment-confirm', 'as' => 'payment-confirm.'], function () {
-    Route::get('/', 'VeselMppi\BDN\pegawai\semakanBayaranController@index')->name('index');
-    Route::get('/{encrypted_id}', 'VeselMppi\BDN\pegawai\semakanBayaranController@create')->name('create');
-    Route::post('/save/{id}', 'VeselMppi\BDN\pegawai\semakanBayaranController@save')->name('save');
-    Route::post('/submit/{id}', 'VeselMppi\BDN\pegawai\semakanBayaranController@submit')->name('submit');
-});
+    Route::group(['prefix' => 'payment-confirm', 'as' => 'payment-confirm.'], function () {
+        Route::get('/', 'VeselMppi\BDN\pegawai\semakanBayaranController@index')->name('index');
+        Route::get('/{encrypted_id}', 'VeselMppi\BDN\pegawai\semakanBayaranController@create')->name('create');
+        Route::post('/save/{id}', 'VeselMppi\BDN\pegawai\semakanBayaranController@save')->name('save');
+        Route::post('/submit/{id}', 'VeselMppi\BDN\pegawai\semakanBayaranController@submit')->name('submit');
+    });
 
     Route::group(['prefix' => 'generate-card', 'as' => 'generate-card.'], function () {
         Route::get('/', 'VeselMppi\BDN\pegawai\cetakanKadController@index')->name('index');
@@ -1259,7 +1291,7 @@ Route::group(['prefix' => 'payment-confirm', 'as' => 'payment-confirm.'], functi
         Route::get('/print-card/{id}', 'VeselMppi\BDN\pegawai\cetakanKadController@printCard')->name('print-card');
     });
 
-   Route::group(['prefix' => 'kickoff-minute-meeting', 'as' => 'kickoff-minute-meeting.'], function () {
+    Route::group(['prefix' => 'kickoff-minute-meeting', 'as' => 'kickoff-minute-meeting.'], function () {
         Route::get('/', 'VeselMppi\BDN\pegawai\meetingController@index')->name('index');
         Route::get('/index2', 'VeselMppi\BDN\pegawai\meetingController@index2')->name('index2');
         Route::post('/meetings', 'VeselMppi\BDN\pegawai\meetingController@store')->name('meetings.store');
@@ -1267,14 +1299,13 @@ Route::group(['prefix' => 'payment-confirm', 'as' => 'payment-confirm.'], functi
         Route::get('/preview/{meeting_id}', 'VeselMppi\BDN\pegawai\meetingController@preview')->name('preview');
         Route::get('/documents/{application_id}', 'VeselMppi\BDN\pegawai\meetingController@getMinuteMeetingDocuments')->name('documents');
     });
-
 });
 
 // Test routes for meeting functionality
 Route::group(['prefix' => 'test', 'as' => 'test.'], function () {
 
     Route::group(['prefix' => 'test1', 'as' => 'test1.'], function () {
-        Route::get('/', 'VeselZonAB\BDN\pegawai\meetingController@index')->name('index');   
+        Route::get('/', 'VeselZonAB\BDN\pegawai\meetingController@index')->name('index');
         Route::get('/index2', 'VeselZonAB\BDN\pegawai\meetingController@index2')->name('index2');
         Route::post('/meetings', 'VeselZonAB\BDN\pegawai\meetingController@store')->name('meetings.store');
         Route::post('/meetingsContent', 'VeselZonAB\BDN\pegawai\meetingController@store2')->name('meetingsContent.store');
@@ -1482,7 +1513,6 @@ Route::group(['prefix' => 'ppv-mppi-tt', 'as' => 'ppv-mppi-tt.'], function () {
         Route::get('/preview/{meeting_id}', 'VeselMppi\TT\pegawai\meetingController@preview')->name('preview');
         Route::get('/documents/{application_id}', 'VeselMppi\TT\pegawai\meetingController@getMinuteMeetingDocuments')->name('documents');
     });
-
 });
 
 /*
@@ -1491,8 +1521,8 @@ Route::group(['prefix' => 'ppv-mppi-tt', 'as' => 'ppv-mppi-tt.'], function () {
 |--------------------------------------------------------------------------
  */
 
- Route::group(['prefix' => 'ppv-ab-tt', 'as' => 'ppv-ab-tt.'], function () {
- 
+Route::group(['prefix' => 'ppv-ab-tt', 'as' => 'ppv-ab-tt.'], function () {
+
     //
     Route::group(['prefix' => 'form', 'as' => 'form.'], function () {
         Route::get('/', 'VeselZonAB\TT\pemohon\permohonanController@index')->name('index');
@@ -1526,7 +1556,6 @@ Route::group(['prefix' => 'ppv-mppi-tt', 'as' => 'ppv-mppi-tt.'], function () {
         Route::post('/save/{id}', 'VeselZonAB\TT\pegawai\janasuratKickoffController@save')->name('save');
         Route::post('/submit/{id}', 'VeselZonAB\TT\pegawai\janasuratKickoffController@submit')->name('submit');
     });
-
 
     Route::group(['prefix' => 'kickoff-minute-review', 'as' => 'kickoff-minute-review.'], function () {
         Route::get('/', 'VeselZonAB\TT\pegawai\semakanminitMesyuaratController@index')->name('index');
@@ -1663,12 +1692,12 @@ Route::group(['prefix' => 'ppv-mppi-tt', 'as' => 'ppv-mppi-tt.'], function () {
         Route::post('/submit/{id}', 'VeselZonAB\TT\pegawai\terimaResitController@submit')->name('submit');
     });
 
-Route::group(['prefix' => 'payment-confirm', 'as' => 'payment-confirm.'], function () {
-    Route::get('/', 'VeselZonAB\TT\pegawai\semakanBayaranController@index')->name('index');
-    Route::get('/{encrypted_id}', 'VeselZonAB\TT\pegawai\semakanBayaranController@create')->name('create');
-    Route::post('/save/{id}', 'VeselZonAB\TT\pegawai\semakanBayaranController@save')->name('save');
-    Route::post('/submit/{id}', 'VeselZonAB\TT\pegawai\semakanBayaranController@submit')->name('submit');
-});
+    Route::group(['prefix' => 'payment-confirm', 'as' => 'payment-confirm.'], function () {
+        Route::get('/', 'VeselZonAB\TT\pegawai\semakanBayaranController@index')->name('index');
+        Route::get('/{encrypted_id}', 'VeselZonAB\TT\pegawai\semakanBayaranController@create')->name('create');
+        Route::post('/save/{id}', 'VeselZonAB\TT\pegawai\semakanBayaranController@save')->name('save');
+        Route::post('/submit/{id}', 'VeselZonAB\TT\pegawai\semakanBayaranController@submit')->name('submit');
+    });
 
     Route::group(['prefix' => 'generate-card', 'as' => 'generate-card.'], function () {
         Route::get('/', 'VeselZonAB\TT\pegawai\cetakanKadController@index')->name('index');
@@ -1679,7 +1708,7 @@ Route::group(['prefix' => 'payment-confirm', 'as' => 'payment-confirm.'], functi
         Route::get('/print-card/{id}', 'VeselZonAB\TT\pegawai\cetakanKadController@printCard')->name('print-card');
     });
 
-   Route::group(['prefix' => 'kickoff-minute-meeting', 'as' => 'kickoff-minute-meeting.'], function () {
+    Route::group(['prefix' => 'kickoff-minute-meeting', 'as' => 'kickoff-minute-meeting.'], function () {
         Route::get('/', 'VeselZonAB\TT\pegawai\meetingController@index')->name('index');
         Route::get('/index2', 'VeselZonAB\TT\pegawai\meetingController@index2')->name('index2');
         Route::post('/meetings', 'VeselZonAB\TT\pegawai\meetingController@store')->name('meetings.store');
@@ -1687,5 +1716,4 @@ Route::group(['prefix' => 'payment-confirm', 'as' => 'payment-confirm.'], functi
         Route::get('/preview/{meeting_id}', 'VeselZonAB\TT\pegawai\meetingController@preview')->name('preview');
         Route::get('/documents/{application_id}', 'VeselZonAB\TT\pegawai\meetingController@getMinuteMeetingDocuments')->name('documents');
     });
-
 });

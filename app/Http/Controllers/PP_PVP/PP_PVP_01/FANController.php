@@ -25,7 +25,7 @@ class FANController extends Controller
     public function index()
     {
         $user = Auth::user();
-        $roleName = $user->roles()->pluck('name')->first();
+        $roleName = $user->roles->pluck('name')->first();
 
         $positiveFeedback = $this->positiveFeedback;
         $negativeFeedback = $this->negativeFeedback;
@@ -80,7 +80,7 @@ class FANController extends Controller
         $application = Application::findOrFail($applicationId);
 
         $user = $application->user;
-        $roleName = $user->roles()->pluck('name')->first();
+        $roleName = $user->roles->pluck('name')->first();
 
         $applicationTypeCode = $this->applicationType;
         $applicationType = CodeMaster::getApplicationTypeByCode($applicationTypeCode);
@@ -96,7 +96,6 @@ class FANController extends Controller
         $documents = ApplicationDocument::where('application_id', $applicationId)->get();
 
         $timeline = $this->buildApplicationTimeline($applicationId);
-
 
         // Resolve code from CodeMaster (type = application_status_flow)
         $statusCode = CodeMaster::query()

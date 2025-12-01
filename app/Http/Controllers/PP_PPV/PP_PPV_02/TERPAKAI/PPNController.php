@@ -1,0 +1,286 @@
+<?php
+namespace App\Http\Controllers\PP_PPV\PP_PPV_02\TERPAKAI;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+
+use App\Mail\ApplicationResultNotification;
+
+use Illuminate\Support\Facades\{
+    DB,
+    Storage,
+    Auth,
+    Mail
+};
+
+use App\Support\{
+    BuildsApplicationTimeline,
+    CreatesApplicationLog
+};
+
+use App\Models\LPI\{
+    LpiInspection,
+    LpiEquipment,
+    LpiEquipmentItem,
+    LpiEngine,
+    LpiFishingGear,
+    LpiFishingEquipment,
+    LpiInlandFishingEquipment,
+    LpiInlandFishingEquipmentItem,
+    LpiVessel,
+    LpiSafetyEquipment,
+    LpiInspectionItem,
+    LpiNavigationEquipment
+};
+
+use App\Models\{
+    User,
+    Application,
+    ApplicationDocument,
+    CodeMaster,
+    Vessel,
+    ApplicationLog,
+    Inspection,
+    FishingEquipmentLpi,
+    ApplicationReceipt,
+    ApplicationReceiptItem,
+    ApplicationPin
+};
+
+class PPNController extends Controller
+{
+
+    use BuildsApplicationTimeline, CreatesApplicationLog;
+
+    protected string $applicationType = 'PP-PPV-02';
+    protected array $negativeFeedback = ['65'];
+    protected array $positiveFeedback = ['151'];
+    protected array $appealFeedback = [];
+
+    public function index()
+    {
+
+        $user = Auth::user();
+        $roleName = $user->roles()->pluck('name')->first();
+
+        $positiveFeedback = $this->positiveFeedback;
+        $negativeFeedback = $this->negativeFeedback;
+        $statusCodes = array_merge($positiveFeedback, $negativeFeedback);
+
+        $statusIds = CodeMaster::query()
+            ->where('type', 'application_status_flow')
+            ->whereIn('code', $statusCodes)
+            ->pluck('id')
+            ->all();
+
+        $currentUrlPath = '/' . request()->segment(1) . '/' . request()->segment(2);
+        $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
+
+        $applicationTypeCodes = ['PP-PPV-02-C', 'PP-PPV-02-D'];
+
+        $applicationTypes = CodeMaster::query()
+            ->where('type', 'application_type')
+            ->whereIn('code', $applicationTypeCodes)
+            ->get();
+
+        abort_if($applicationTypes->isEmpty(), 404, 'Application type not found');
+
+        $applicationTypeIds = $applicationTypes->pluck('id')->all();
+
+        $applications = Application::query()
+            ->whereIn('application_type_id', $applicationTypeIds)
+            ->when(!empty($statusIds), fn($q) => $q->whereIn('application_status_id', $statusIds))
+            ->with(['vessel', 'status_application', 'type'])
+            ->latest('updated_at')
+            ->get();
+
+        $sets = [
+            'positive' => $positiveFeedback,
+            'negative' => $negativeFeedback,
+        ];
+        $applications->each->withStatusSets($sets);
+
+        $generalApplicationType = CodeMaster::getApplicationTypeByCode($this->applicationType); // single type
+
+        return view('app.PP_PPV_02.TERPAKAI.PPN.index', compact(
+            'applications',
+            'positiveFeedback',
+            'negativeFeedback',
+            'applicationTypes',
+            'moduleName',
+            'roleName',
+            'user',
+            'generalApplicationType'
+        ));
+    }
+
+    public function show(Request $request)
+    {
+        $applicationId = $request->query('application_id');
+
+        $application = Application::findOrFail($applicationId);
+
+        $user = Auth::user();
+        $roleName = $user->roles()->pluck('name')->first();
+
+        $applicationTypeCode = $this->applicationType;
+        $applicationType = CodeMaster::getApplicationTypeByCode($applicationTypeCode);
+        $applicationTypeId = CodeMaster::where('code', $applicationTypeCode)->value('id');
+
+        $currentUrlPath = '/' . request()->segment(1) . '/' . request()->segment(2);
+        $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
+
+        $vessel = Vessel::where('id', $application->vessel_id)->latest()->first();
+
+        $vessels = Vessel::where('user_id', $user->id)->get();
+
+        $documents = ApplicationDocument::where('application_id', $applicationId)->get();
+
+        $timeline = $this->buildApplicationTimeline($applicationId);
+
+        $statusCode = CodeMaster::query()
+            ->whereKey($application->application_status_id)
+            ->where('type', 'application_status_flow')
+            ->value('code');
+
+        $code = trim(($statusCode ?? ''));
+
+        $screenKey = match (true) {
+
+            // in_array($code, ['43', '78'], true) => 'skrin_keputusan',
+            // in_array($code, ['65', '64', '91', '93', '105'], true) => 'skrin_sokongan_ulasan',
+            in_array($code, ['151'], true) => 'skrin_semakan_pengesahan',
+            default => 'skrin_semakan_dokumen',
+        };
+
+        $inspections = Inspection::with('application', 'lpiInspection')->where('application_id', $applicationId)->get();
+
+        return view('app.PP_PPV_02.TERPAKAI.PPN.show', compact(
+            'user',
+            'roleName',
+            'applicationType',
+            'applicationTypeId',
+            'moduleName',
+            'application',
+            'vessel',
+            'vessels',
+            'documents',
+            'timeline',
+            'screenKey',
+            'inspections'
+        ));
+    }
+
+    public function store(Request $request)
+    {
+
+        $applicationId = $request->query('application_id');
+
+        $application = Application::findOrFail($applicationId);
+
+        $vessel = $application->vessel;
+
+        $user = $application->user;
+
+        DB::beginTransaction();
+
+        try {
+
+            $tab = strtoupper($request->input('current_tab'));
+
+            $applicationStatusCode = null;
+            $reviewStatusFinal = null;
+            $remarks = null;
+
+            if ($tab === 'SEMAKAN PENGESAHAN') {
+                $data = $request->validate([
+
+                    'review_flag' => ['required', 'in:0,1'],
+                    'verification_flag' => ['nullable', 'in:0,1', 'required_if:review_flag,1'],
+                    'remarks' => ['required', 'string', 'max:2000'],
+                ], [
+                    'review_flag.required' => 'Sila pilih status semakan.',
+                    'review_flag.in' => 'Nilai semakan tidak sah.',
+                    'verification_flag.required_if' => 'Sila pilih status pengesahan.',
+                    'verification_flag.in' => 'Nilai pengesahan tidak sah.',
+                    'remarks.required' => 'Ulasan diperlukan.',
+                ]);
+
+                $applicationId = $request->query('application_id');
+
+                $application = Application::with('applicationStatus')->findOrFail($applicationId);
+
+                $reviewComplete = $data['review_flag'] === '1';
+                $verificationValue = $reviewComplete ? ($data['verification_flag'] ?? null) : null;
+
+                $applicationStatusCode = $reviewComplete ? '21' : '150';
+
+                $reviewStatusFinal = !$reviewComplete
+                    ? ApplicationLog::ACT_TIDAK_LENGKAP
+                    : ($verificationValue === '1'
+                        ? ApplicationLog::ACT_SAH
+                        : ApplicationLog::ACT_TIDAK_SAH);
+
+                if ($reviewComplete && $verificationValue === '1') {
+                    $resultMessage = 'DILULUSKAN.';
+
+                    $pin = ApplicationPin::setRandomPinForApplication($application, 6, now()->addDays(7));
+                } else {
+                    $resultMessage = $reviewComplete
+                        ? 'TIDAK LULUS.'
+                        : 'Semakan tidak lengkap. Sila lengkapkan maklumat yang diperlukan.';
+                    $pin = null; 
+                }
+
+                $entityName = $user->entityUser->entity_name ?? 'Pejabat';
+
+                $officerDetails = auth()->user();
+
+                $resultDetails = [
+                    'no_rujukan' => $application->reference_no,
+                    'applicant_icno' => $user->username,
+                    'application_type' => $application->applicationType->name ?? 'Tidak Diketahui',
+                    'generate_date' => now()->format('d-m-Y'),
+                    'ulasan' => $resultMessage,
+                    'pin_number' => $pin,
+                    'applicant_name' => $application->user->name ?? 'Pemohon',
+                    'phone_number' => $officerDetails->contact_number ?? '-',
+                    'address' => $userDetails->address ?? '-',
+                    'office_address' => $entityName,
+                ];
+
+                try {
+                    Mail::to($user->email)->send(new ApplicationResultNotification($resultDetails));
+                } catch (\Throwable $e) {
+                    return back()->withInput()->with('error', 'Email gagal dihantar. ' . $e->getMessage());
+                }
+
+            } else {
+                throw new \Exception('Tab tidak dikenali.');
+            }
+
+            $applicationStatusId = CodeMaster::where('type', 'application_status_flow')->where('code', $applicationStatusCode)->value('id');
+
+            $application->update([
+                'application_status_id' => $applicationStatusId,
+                'updated_by' => auth()->id(),
+            ]);
+
+            $this->createApplicationLog(
+                application: $applicationId,
+                applicationStatusId: $applicationStatusId,
+                remarks: $request->input('remarks') ?? null,
+                reviewStatus: $reviewStatusFinal,
+            );
+
+            DB::commit();
+
+            return to_route('PP-PPV-02.PPN.INDEX')->with('success', 'Berjaya disimpan.');
+        } catch (\Throwable $e) {
+            DB::rollBack();
+            return back()->withInput()->with('error', 'Permohonan gagal disimpan. Sila cuba lagi. ' . $e->getMessage());
+        }
+    }
+
+}

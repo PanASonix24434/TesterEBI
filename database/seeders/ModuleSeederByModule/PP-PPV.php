@@ -16,7 +16,11 @@ use Illuminate\Support\Facades\DB;
 // Module::seedChild('SEMAKAN (KCT)', 'SEMAKAN (KCT)', 'KCT', '/PP-PPV-02/KCT', 4, 'PP-PPV-02');
 // Module::seedChild('SEMAKAN (PKSPT)', 'SEMAKAN (PKSPT)', 'PKSPT', '/PP-PPV-02/PKSPT', 5, 'PP-PPV-02');
 // Module::seedChild('SEMAKAN (KPP)', 'SEMAKAN (KPP)', 'KPP', '/PP-PPV-02/KPP', 6, 'PP-PPV-02');
-
+// Module::seedChild('SEMAKAN (KCBION)', 'SEMAKAN (KCBION)', 'KCBION', '/PP-PPV-02/KCBION', 7, 'PP-PPV-02');
+// Module::seedChild('SEMAKAN (KDP)', 'SEMAKAN (KDP)', 'KDP', '/PP-PPV-02/KDP', 8, 'PP-PPV-02');
+// Module::seedChild('SEMAKAN (FAD)', 'SEMAKAN (FAD)', 'FAD', '/PP-PPV-02/FAD', 9, 'PP-PPV-02');
+// Module::seedChild('SEMAKAN (PPN)', 'SEMAKAN (PPN)', 'PPN', '/PP-PPV-02/PPN', 10, 'PP-PPV-02');
+// Module::seedChild('SEMAKAN (FAT)', 'SEMAKAN (FAT)', 'FAT', '/PP-PPV-02/FAT', 11, 'PP-PPV-02');
 /*
 |--------------------------------------------------------------------------
 | Module Seeder PP-PPV-05-B

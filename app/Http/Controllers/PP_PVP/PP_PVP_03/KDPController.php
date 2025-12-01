@@ -46,7 +46,7 @@ class KDPController extends Controller
     public function index()
     {
         $user = Auth::user();
-        $roleName = $user->roles()->pluck('name')->first();
+        $roleName = $user->roles->pluck('name')->first();
 
         $positiveFeedback = $this->positiveFeedback;
         $negativeFeedback = $this->negativeFeedback;
@@ -106,7 +106,7 @@ class KDPController extends Controller
         $application = Application::with('license')->findOrFail($applicationId);
 
         $user = Auth::user();
-        $roleName = $user->roles()->pluck('name')->first();
+        $roleName = $user->roles->pluck('name')->first();
 
         $applicationTypeCode = $this->applicationType;
         $applicationType = CodeMaster::getApplicationTypeByCode($applicationTypeCode);

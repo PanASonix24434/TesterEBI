@@ -26,7 +26,7 @@ class KCSPTNController extends Controller
     {
 
         $user = Auth::user();
-        $roleName = $user->roles()->pluck('name')->first();
+        $roleName = $user->roles->pluck('name')->first();
 
         $positiveFeedback = $this->positiveFeedback;
         $negativeFeedback = $this->negativeFeedback;
@@ -78,7 +78,7 @@ class KCSPTNController extends Controller
         $application = Application::findOrFail($applicationId);
 
         $user = $application->user;
-        $roleName = $user->roles()->pluck('name')->first();
+        $roleName = $user->roles->pluck('name')->first();
 
         $applicationTypeCode = $this->applicationType;
         $applicationType = CodeMaster::getApplicationTypeByCode($applicationTypeCode);

@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\PP_PVP\PP_PVP_03;
 
 use App\Http\Controllers\Controller;
@@ -27,7 +28,7 @@ class PEMOHONController extends Controller
     public function index()
     {
         $user = Auth::user();
-        $roleName = $user->roles()->pluck('name')->first();
+        $roleName = $user->roles->pluck('name')->first();
 
         $positiveFeedback = $this->positiveFeedback;
         $negativeFeedback = $this->negativeFeedback;
@@ -45,8 +46,7 @@ class PEMOHONController extends Controller
 
         $applicationTypeCode = ['PP-PVP-03-A', 'PP-PVP-03-B'];
 
-        $applicationType = CodeMaster::getApplicationTypeByCode($applicationTypeCode)->pluck('id');
-        ;
+        $applicationType = CodeMaster::getApplicationTypeByCode($applicationTypeCode)->pluck('id');;
 
         $applications = Application::query()
             ->whereIn('application_type_id', $applicationType)
@@ -92,14 +92,23 @@ class PEMOHONController extends Controller
 
         $certificate = PantasCertificate::where('user_id', $user->id)->latest()->first();
 
-        $vessels = Vessel::query()
-            ->where('user_id', $user->id)
+        // $vessels = Vessel::query()
+        //     ->where('user_id', $user->id)
+        //     ->where(fn($q) => $q->where('zone', '!=', 'SAMPAN')->orWhereNull('zone'))
+        //     ->with([
+        //         'latestInspection.latestLpiInspection.vesselDetail',
+        //         'latestInspection.latestLpiInspection.engineDetail',
+        //         'applications.licenses'
+        //     ])
+        //     ->latest()
+        //     ->get();
+
+        $vessels = Vessel::where('user_id', $user->id)
             ->where(fn($q) => $q->where('zone', '!=', 'SAMPAN')->orWhereNull('zone'))
-            ->with([
-                'latestInspection.latestLpiInspection.vesselDetail',
-                'latestInspection.latestLpiInspection.engineDetail',
-                'applications.licenses'
-            ])
+            ->whereDoesntHave('applicationHas', function ($q) {
+                $q->where('status', '!=', 'approved');
+            })
+            ->with('license')
             ->latest()
             ->get();
 
@@ -154,7 +163,7 @@ class PEMOHONController extends Controller
         $application = Application::findOrFail($applicationId);
 
         $user = Auth::user();
-        $roleName = $user->roles()->pluck('name')->first();
+        $roleName = $user->roles->pluck('name')->first();
 
         $applicationTypeCode = $this->applicationType;
         $applicationType = CodeMaster::getApplicationTypeByCode($applicationTypeCode);
@@ -185,7 +194,7 @@ class PEMOHONController extends Controller
         $application = Application::findOrFail($applicationId);
 
         $user = Auth::user();
-        $roleName = $user->roles()->pluck('name')->first();
+        $roleName = $user->roles->pluck('name')->first();
 
         $applicationTypeCode = $this->applicationType;
         $applicationType = CodeMaster::getApplicationTypeByCode($applicationTypeCode);
@@ -211,7 +220,7 @@ class PEMOHONController extends Controller
         $application = Application::findOrFail($applicationId);
 
         $user = Auth::user();
-        $roleName = $user->roles()->pluck('name')->first();
+        $roleName = $user->roles->pluck('name')->first();
 
         $applicationTypeCode = $this->applicationType;
         $applicationType = CodeMaster::getApplicationTypeByCode($applicationTypeCode);
@@ -314,193 +323,190 @@ class PEMOHONController extends Controller
 
                 case 'formA': {
 
-                    // 1) Resolve app type & status (as per your current pattern)
-                    $applicationTypeId = CodeMaster::where('code', 'PP-PVP-03-A')->value('id');
-                    if (!$applicationTypeId) {
-                        throw new \RuntimeException('Ralat Berlaku (jenis permohonan).');
-                    }
-
-                    $statusObj = CodeMaster::getApplicationStatusFlowByCode('1', 'single');
-                    if (!$statusObj || !$statusObj->id) {
-                        throw new \RuntimeException('Ralat Berlaku (status).');
-                    }
-
-                    // 2) Create the application
-                    $application = $this->createApplication(
-                        $userId,
-                        $vessel->id,
-                        $applicationTypeId,
-                        $statusObj->id
-                    );
-
-                    // 4) Handle all FormA uploads based on your validation map
-                    //    Keys below must match the validated field names.
-                    $fileFields = [
-                        'doc_fisher_card_zon_b' => 'Kad Pendaftaran Nelayan',
-                        'doc_declaration' => 'Pengisytiharan Pendaratan (C2)',
-                        'doc_company_reg_sdn' => 'Dokumen Pendaftaran Syarikat',
-                        'doc_form_49' => 'Borang 49 (Maklumat Pengarah)',
-                        'doc_form_24' => 'Borang 24 (Pemegang Saham)',
-                        'doc_form_44' => 'Borang 44 (Alamat Berdaftar)',
-                        'doc_business_reg_ent' => 'Dokumen Pendaftaran Perniagaan',
-                    ];
-
-                    foreach ($fileFields as $field => $label) {
-                        if ($request->hasFile($field)) {
-                            // Store under a per-application folder to keep things tidy
-                            [$storedPath, $originalName] = $this->storeUpload(
-                                $request->file($field),
-                                "application/documents/",
-                                $field
-                            );
-
-                            $this->createDocument(
-                                $application->id,
-                                $label,
-                                $storedPath
-                            );
-
+                        // 1) Resolve app type & status (as per your current pattern)
+                        $applicationTypeId = CodeMaster::where('code', 'PP-PVP-03-A')->value('id');
+                        if (!$applicationTypeId) {
+                            throw new \RuntimeException('Ralat Berlaku (jenis permohonan).');
                         }
-                    }
-                    $statusCode = '1';
-                    break;
-                }
 
-                // -------------------- FORM B --------------------
+                        $statusObj = CodeMaster::getApplicationStatusFlowByCode('1', 'single');
+                        if (!$statusObj || !$statusObj->id) {
+                            throw new \RuntimeException('Ralat Berlaku (status).');
+                        }
+
+                        // 2) Create the application
+                        $application = $this->createApplication(
+                            $userId,
+                            $vessel->id,
+                            $applicationTypeId,
+                            $statusObj->id
+                        );
+
+                        // 4) Handle all FormA uploads based on your validation map
+                        //    Keys below must match the validated field names.
+                        $fileFields = [
+                            'doc_fisher_card_zon_b' => 'Kad Pendaftaran Nelayan',
+                            'doc_declaration' => 'Pengisytiharan Pendaratan (C2)',
+                            'doc_company_reg_sdn' => 'Dokumen Pendaftaran Syarikat',
+                            'doc_form_49' => 'Borang 49 (Maklumat Pengarah)',
+                            'doc_form_24' => 'Borang 24 (Pemegang Saham)',
+                            'doc_form_44' => 'Borang 44 (Alamat Berdaftar)',
+                            'doc_business_reg_ent' => 'Dokumen Pendaftaran Perniagaan',
+                        ];
+
+                        foreach ($fileFields as $field => $label) {
+                            if ($request->hasFile($field)) {
+                                // Store under a per-application folder to keep things tidy
+                                [$storedPath, $originalName] = $this->storeUpload(
+                                    $request->file($field),
+                                    "application/documents/",
+                                    $field
+                                );
+
+                                $this->createDocument(
+                                    $application->id,
+                                    $label,
+                                    $storedPath
+                                );
+                            }
+                        }
+                        $statusCode = '1';
+                        break;
+                    }
+
+                    // -------------------- FORM B --------------------
                 case 'formB': {
 
-                    // 1) Resolve app type & status
-                    $applicationTypeId = CodeMaster::where('code', 'PP-PVP-03-B')->value('id'); // <- formB code
-                    if (!$applicationTypeId) {
-                        throw new \RuntimeException('Ralat Berlaku (jenis permohonan).');
-                    }
-
-                    $statusObj = CodeMaster::getApplicationStatusFlowByCode('1', 'single');
-                    if (!$statusObj || !$statusObj->id) {
-                        throw new \RuntimeException('Ralat Berlaku (status).');
-                    }
-
-                    // 2) Create the application
-                    $application = $this->createApplication(
-                        $userId,
-                        $vessel->id,
-                        $applicationTypeId,
-                        $statusObj->id
-                    );
-
-                    // 3) Save meta (ATF + declaration if you track it)
-                    if (method_exists($this, 'saveApplicationMeta')) {
-                        $this->saveApplicationMeta($application->id, [
-                            'orig_area' => $request->input('orig_area'),
-                            'orig_species' => $request->input('orig_species'),
-                            'new_catch_area' => $request->input('new_catch_area'),
-                            'new_species' => $request->input('new_species'),
-                            'declaration' => $request->boolean('declaration'),
-                        ]);
-                    }
-
-                    $fileFields = [
-                        'doc_show_cause' => 'Surat Tunjuk Sebab',
-                        'doc_supporting' => 'Dokumen Sokongan',
-                    ];
-
-                    foreach ($fileFields as $field => $label) {
-                        if ($request->hasFile($field)) {
-                            // Save the file
-                            [$storedPath, $clientName, $disk] = $this->storeUpload(
-                                $request->file($field),
-                                "application/documents/{$application->id}",
-                                $field
-                            );
-
-                            $this->createDocument(
-                                $application->id,
-                                $label,
-                                $storedPath
-                            );
-
+                        // 1) Resolve app type & status
+                        $applicationTypeId = CodeMaster::where('code', 'PP-PVP-03-B')->value('id'); // <- formB code
+                        if (!$applicationTypeId) {
+                            throw new \RuntimeException('Ralat Berlaku (jenis permohonan).');
                         }
+
+                        $statusObj = CodeMaster::getApplicationStatusFlowByCode('1', 'single');
+                        if (!$statusObj || !$statusObj->id) {
+                            throw new \RuntimeException('Ralat Berlaku (status).');
+                        }
+
+                        // 2) Create the application
+                        $application = $this->createApplication(
+                            $userId,
+                            $vessel->id,
+                            $applicationTypeId,
+                            $statusObj->id
+                        );
+
+                        // 3) Save meta (ATF + declaration if you track it)
+                        if (method_exists($this, 'saveApplicationMeta')) {
+                            $this->saveApplicationMeta($application->id, [
+                                'orig_area' => $request->input('orig_area'),
+                                'orig_species' => $request->input('orig_species'),
+                                'new_catch_area' => $request->input('new_catch_area'),
+                                'new_species' => $request->input('new_species'),
+                                'declaration' => $request->boolean('declaration'),
+                            ]);
+                        }
+
+                        $fileFields = [
+                            'doc_show_cause' => 'Surat Tunjuk Sebab',
+                            'doc_supporting' => 'Dokumen Sokongan',
+                        ];
+
+                        foreach ($fileFields as $field => $label) {
+                            if ($request->hasFile($field)) {
+                                // Save the file
+                                [$storedPath, $clientName, $disk] = $this->storeUpload(
+                                    $request->file($field),
+                                    "application/documents/{$application->id}",
+                                    $field
+                                );
+
+                                $this->createDocument(
+                                    $application->id,
+                                    $label,
+                                    $storedPath
+                                );
+                            }
+                        }
+
+                        PP_PVP_Application::updateOrCreate(
+                            ['application_id' => $application->id],
+                            [
+                                'new_catch_area' => $request->input('new_catch_area'),
+                                'new_species' => $request->input('new_species'),
+                                'created_by' => $userId,
+                                'updated_by' => $userId,
+                            ]
+                        );
+
+                        $statusCode = '1';
+
+                        break;
                     }
-
-                    PP_PVP_Application::updateOrCreate(
-                        ['application_id' => $application->id],
-                        [
-                            'new_catch_area' => $request->input('new_catch_area'),
-                            'new_species' => $request->input('new_species'),
-                            'created_by' => $userId,
-                            'updated_by' => $userId,
-                        ]
-                    );
-
-                    $statusCode = '1';
-
-                    break;
-                }
                 case 'SHIP_SURVEYOR': {
 
-                    $applicationId = $request->query('application_id');
-                    $application = Application::findOrFail($applicationId);
+                        $applicationId = $request->query('application_id');
+                        $application = Application::findOrFail($applicationId);
 
-                    if ($request->hasFile('report_file')) {
-                        [$storedPath, $originalName] = $this->storeUpload($request->file('report_file'), 'application/documents', 'ship_report');
-                        $this->createDocument($application->id, 'Laporan Pemeriksa Kapal', $storedPath);
+                        if ($request->hasFile('report_file')) {
+                            [$storedPath, $originalName] = $this->storeUpload($request->file('report_file'), 'application/documents', 'ship_report');
+                            $this->createDocument($application->id, 'Laporan Pemeriksa Kapal', $storedPath);
+                        }
+
+                        // Status code 54
+                        $statusObj = CodeMaster::getApplicationStatusFlowByCode('54', 'single');
+                        if (!$statusObj || !$statusObj->id) {
+                            throw new \RuntimeException('Ralat Berlaku (status).');
+                        }
+
+                        $application->update([
+                            'application_status_id' => $statusObj->id,
+                            'updated_by' => $userId,
+                        ]);
+
+                        $this->createApplicationLog(
+                            application: $application->id,
+                            applicationStatusId: $statusObj->id,
+                            remarks: null,
+                            reviewStatus: null,
+                        );
+                        break;
                     }
 
-                    // Status code 54
-                    $statusObj = CodeMaster::getApplicationStatusFlowByCode('54', 'single');
-                    if (!$statusObj || !$statusObj->id) {
-                        throw new \RuntimeException('Ralat Berlaku (status).');
-                    }
-
-                    $application->update([
-                        'application_status_id' => $statusObj->id,
-                        'updated_by' => $userId,
-                    ]);
-
-                    $this->createApplicationLog(
-                        application: $application->id,
-                        applicationStatusId: $statusObj->id,
-                        remarks: null,
-                        reviewStatus: null,
-                    );
-                    break;
-                }
-
-                // -------------------- RAYUAN --------------------
+                    // -------------------- RAYUAN --------------------
                 case 'RAYUAN': {
 
-                    $applicationId = $request->query('application_id');
-                    $application = Application::findOrFail($applicationId);
-                    $vessel = $application->vessel;
+                        $applicationId = $request->query('application_id');
+                        $application = Application::findOrFail($applicationId);
+                        $vessel = $application->vessel;
 
-                    // Upload attachments (each => its own document row)
-                    $descs = $validated['file_descriptions'] ?? [];
-                    $files = $request->file('attachments', []);
-                    foreach ($files as $idx => $file) {
-                        if (!$file)
-                            continue;
-                        [$storedPath, $originalName] = $this->storeUpload($file, 'application/documents', 'document');
-                        $displayName = isset($descs[$idx]) && trim($descs[$idx]) !== '' ? $descs[$idx] : $originalName;
-                        $this->createDocument($application->id, $displayName, $storedPath);
+                        // Upload attachments (each => its own document row)
+                        $descs = $validated['file_descriptions'] ?? [];
+                        $files = $request->file('attachments', []);
+                        foreach ($files as $idx => $file) {
+                            if (!$file)
+                                continue;
+                            [$storedPath, $originalName] = $this->storeUpload($file, 'application/documents', 'document');
+                            $displayName = isset($descs[$idx]) && trim($descs[$idx]) !== '' ? $descs[$idx] : $originalName;
+                            $this->createDocument($application->id, $displayName, $storedPath);
+                        }
+
+                        // Sarawak (code 13) => status 23, else 25
+                        $sarawakId = CodeMaster::where('type', 'state')->where('code', '13')->value('id');
+
+                        switch ($vessel->zone) {
+                            case 'A':
+                            case 'B':
+                            case 'C':
+                            case 'C2':
+                            case 'SKL':
+                            case 'MPPI':
+                                $statusCode = $vessel->state === $sarawakId ? '23' : '103';
+                                break;
+                            default: //C3
+                                $statusCode = '60';
+                        }
                     }
-
-                    // Sarawak (code 13) => status 23, else 25
-                    $sarawakId = CodeMaster::where('type', 'state')->where('code', '13')->value('id');
-
-                    switch ($vessel->zone) {
-                        case 'A':
-                        case 'B':
-                        case 'C':
-                        case 'C2':
-                        case 'SKL':
-                        case 'MPPI':
-                            $statusCode = $vessel->state === $sarawakId ? '23' : '103';
-                            break;
-                        default: //C3
-                            $statusCode = '60';
-                    }
-
-                }
 
                     $statusObj = CodeMaster::getApplicationStatusFlowByCode($statusCode, 'single');
                     if (!$statusObj || !$statusObj->id) {
@@ -565,5 +571,4 @@ class PEMOHONController extends Controller
             'path' => $storedPath,
         ]);
     }
-
 }

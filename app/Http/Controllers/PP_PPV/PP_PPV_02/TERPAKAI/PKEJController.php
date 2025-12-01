@@ -22,19 +22,19 @@ use App\Support\{
     GeneratesLicenseNumber
 };
 
-use App\Models\LPI\{
-    LpiInspection,
-    LpiEquipment,
-    LpiEquipmentItem,
-    LpiEngine,
-    LpiFishingGear,
-    LpiFishingEquipment,
-    LpiInlandFishingEquipment,
-    LpiInlandFishingEquipmentItem,
-    LpiVessel,
-    LpiSafetyEquipment,
-    LpiInspectionItem,
-    LpiNavigationEquipment
+use App\Models\inspection_100\{
+    inspection_100Inspection,
+    inspection_100Equipment,
+    inspection_100EquipmentItem,
+    inspection_100Engine,
+    inspection_100FishingGear,
+    inspection_100FishingEquipment,
+    inspection_100InlandFishingEquipment,
+    inspection_100InlandFishingEquipmentItem,
+    inspection_100Vessel,
+    inspection_100SafetyEquipment,
+    inspection_100InspectionItem,
+    inspection_100NavigationEquipment
 };
 
 use App\Models\{
@@ -45,13 +45,18 @@ use App\Models\{
     Vessel,
     ApplicationLog,
     Inspection,
-    FishingEquipmentLpi,
+    FishingEquipmentinspection_100,
     ApplicationReceipt,
     ApplicationReceiptItem,
     ApplicationPin,
     PP_PPV_Application,
     ApplicationAppointment,
-    Role
+    Role,
+    VesselInspection,
+    VesselInspectionEngine,
+    VesselInspectionVessel,
+    FishingEquipmentLpi,
+    HobInspection
 };
 
 class PKEJController extends Controller
@@ -61,7 +66,7 @@ class PKEJController extends Controller
 
     protected string $applicationType = 'PP-PPV-02';
     protected array $negativeFeedback = [];
-    protected array $positiveFeedback = ['56', '113', '124', '125'];
+    protected array $positiveFeedback = ['56', '113', '124', '125', '129', '130','131'];
     protected array $appealFeedback = [];
 
     public function index()
@@ -159,7 +164,8 @@ class PKEJController extends Controller
             default => 'skrin_semakan_dokumen',
         };
 
-        $inspections = Inspection::with('application', 'lpiInspection')->where('application_id', $applicationId)->get();
+        // $inspections = Inspection::with('application', 'inspection_100Inspection')->where('application_id', $applicationId)->get();
+        $inspections = Inspection::with('application')->where('application_id', $applicationId)->get();
 
         $appointment = ApplicationAppointment::where('application_id', $application->id)->latest()->first();
 
@@ -233,10 +239,11 @@ class PKEJController extends Controller
 
         $applicationId = $request->query('application_id');
 
-        $application = Application::findOrFail($applicationId);
+        $application = Application::with('user.entityUser', 'user')->findOrFail($applicationId);
 
-        $user = Auth::user();
-        $roleName = $user->roles()->pluck('name')->first();
+        $userRole = $application->user->roles()->where('name', '!=', 'PEMERIKSA')->first();
+
+        $userEnity = $application->user->entityUser->entity_name;
 
         $applicationTypeCode = $this->applicationType;
         $applicationType = CodeMaster::getApplicationTypeByCode($applicationTypeCode);
@@ -255,16 +262,16 @@ class PKEJController extends Controller
             ->value('code');
 
         $fishingEquipmentsGroup = FishingEquipmentLpi::where('type', 'group')->pluck('name', 'id');
- 
+
         return view('app.PP_PPV_02.TERPAKAI.PKEJ.inspection_100', compact(
-            'user',
-            'roleName',
+            'userRole',
             'applicationType',
             'applicationTypeId',
             'moduleName',
             'application',
             'vessel',
             'fishingEquipmentsGroup',
+            'userEnity'
         ));
     }
 
@@ -357,7 +364,7 @@ class PKEJController extends Controller
 
                 $appointment->update($appointmentAttrs);
 
-                $applicationStatusCode = '5';
+                $applicationStatusCode = '126';
                 $reviewStatusFinal = ApplicationLog::ACT_SAH_PINDA;
 
             }
@@ -382,6 +389,254 @@ class PKEJController extends Controller
             DB::rollBack();
             return back()->withInput()->with('error', 'Permohonan gagal disimpan. Sila cuba lagi. ' . $e->getMessage());
         }
+    }
+
+    public function inspection_hob_store(Request $request)
+    {
+        $applicationId = $request->query('application_id');
+        $application = Application::findOrFail($applicationId);
+        $tab = $request->input('inspection_tab');
+
+        $type = 'PEMERIKSAAN_HOB';
+
+        try {
+            if ($tab === 'inspection__hob_submit') {
+
+                [$inspection] = $this->ensureParents($application->id, $type);
+
+                $checks = [
+                    // At least one answered question for tab vessel_build_structure
+                    'inspection_hob_build' => fn() =>
+                        HobInspection::where('inspection_id', $inspection->id)
+                            ->whereHas('question', function ($q) {
+                                $q->where('tab', 'vessel_build_structure');
+                            })
+                            ->exists(),
+
+                    // At least one answered question for tab equipment
+                    'inspection_hob_equipment' => fn() =>
+                        HobInspection::where('inspection_id', $inspection->id)
+                            ->whereHas('question', function ($q) {
+                                $q->where('tab', 'equipment');
+                            })
+                            ->exists(),
+
+                    'inspection_hob_validation' => fn() =>
+                        Inspection::where('id', $inspection->id)
+                            ->whereNotNull('remarks')
+                            ->where('remarks', '!=', '')
+                            ->exists(),
+                ];
+
+                // Labels for nicer error message
+                $labels = [
+                    'inspection_hob_build' => 'HOB: Struktur Binaan Vesel',
+                    'inspection_hob_equipment' => 'HOB: Peralatan',
+                    'inspection_hob_validation' => 'HOB: Ulasan Pemeriksaan',
+                ];
+
+                $missing = [];
+                foreach ($checks as $key => $fn) {
+                    if (!$fn()) {
+                        $missing[] = $key;
+                    }
+                }
+
+                if (!empty($missing)) {
+                    $missingForMessage = array_map(
+                        fn($key) => $labels[$key] ?? $key,
+                        $missing
+                    );
+
+                    return back()->withInput()->with([
+                        'error' => 'Tidak boleh hantar. Sila lengkapkan tab berikut: ' . implode(', ', $missingForMessage),
+                        'lpi_missing_tabs' => $missing, // raw keys if you need to highlight tabs
+                    ]);
+                }
+
+                DB::transaction(function () use ($request, $application, $applicationId) {
+
+                    $application = Application::findOrFail($applicationId);
+
+                    $applicationStatusCode = $application->applicationStatus->code === '131'
+                        ? '133'
+                        : '131';
+
+                    $applicationStatusId = CodeMaster::where('type', 'application_status_flow')
+                        ->where('code', $applicationStatusCode)
+                        ->value('id');
+
+                    $application->update([
+                        'application_status_id' => $applicationStatusId,
+                        'updated_by' => auth()->id(),
+                    ]);
+
+                    $this->createApplicationLog(
+                        application: $applicationId,
+                        applicationStatusId: $applicationStatusId,
+                        remarks: $request->remarks,
+                        reviewStatus: null,
+                    );
+                });
+
+                return to_route('PP-PPV-02.KCBION.INDEX')->with('success', 'Pemeriksaan HOB lengkap dan dihantar.');
+            }
+
+            // Normal tabs
+            $successMessage = DB::transaction(function () use ($request, $application, $type, $tab) {
+
+                switch ($tab) {
+
+                    case 'inspection_hob_build': {
+                        $validated = $request->validate([
+                            'answers' => 'required|array',
+                            'answers.*.compliance' => 'required|string|in:COMPLY,NOT_COMPLY,NA',
+                            'answers.*.notes' => 'nullable|string|max:1000',
+                        ], [
+                            'answers.required' => 'Sila isi semua pematuhan.',
+                            'answers.array' => 'Format data pematuhan tidak sah.',
+
+                            'answers.*.compliance.required' => 'Sila pilih pematuhan bagi setiap keperluan.',
+                            'answers.*.compliance.in' => 'Nilai pematuhan tidak sah. Sila pilih pilihan yang disediakan.',
+
+                            'answers.*.notes.string' => 'Catatan mesti dalam bentuk teks.',
+                            'answers.*.notes.max' => 'Catatan tidak boleh melebihi 1000 aksara.',
+                        ]);
+
+                        [$inspection] = $this->ensureParents($application->id, $type);
+
+                        $answers = $validated['answers'] ?? [];
+
+                        DB::transaction(function () use ($answers, $inspection) {
+                            foreach ($answers as $questionId => $answer) {
+                                $compliance = $answer['compliance'] ?? null;
+                                $notes = $answer['notes'] ?? null;
+
+                                // skip completely empty rows
+                                if (is_null($compliance) && ($notes === null || $notes === '')) {
+                                    continue;
+                                }
+
+                                HobInspection::updateOrCreate(
+                                    [
+                                        'inspection_id' => $inspection->id,
+                                        'question_id' => $questionId,
+                                    ],
+                                    [
+                                        'compliance' => $compliance,
+                                        'notes' => $notes,
+                                        'created_by' => auth()->id(),
+                                        'updated_by' => auth()->id(),
+                                    ]
+                                );
+                            }
+                        });
+
+                        return 'Maklumat pemeriksaan (struktur vesel)  berjaya disimpan.';
+                    }
+
+                    case 'inspection_hob_equipment': {
+                        $validated = $request->validate([
+                            'answers' => 'required|array',
+                            'answers.*.compliance' => 'required|string|in:COMPLY,NOT_COMPLY,NA',
+                            'answers.*.notes' => 'nullable|string|max:1000',
+                        ], [
+                            'answers.required' => 'Sila isi semua pematuhan.',
+                            'answers.array' => 'Format data pematuhan tidak sah.',
+
+                            'answers.*.compliance.required' => 'Sila pilih pematuhan bagi setiap keperluan.',
+                            'answers.*.compliance.in' => 'Nilai pematuhan tidak sah. Sila pilih pilihan yang disediakan.',
+
+                            'answers.*.notes.string' => 'Catatan mesti dalam bentuk teks.',
+                            'answers.*.notes.max' => 'Catatan tidak boleh melebihi 1000 aksara.',
+                        ]);
+
+                        [$inspection] = $this->ensureParents($application->id, $type);
+
+                        $answers = $validated['answers'] ?? [];
+
+                        DB::transaction(function () use ($answers, $inspection) {
+                            foreach ($answers as $questionId => $answer) {
+                                $compliance = $answer['compliance'] ?? null;
+                                $notes = $answer['notes'] ?? null;
+
+                                // skip completely empty rows
+                                if (is_null($compliance) && ($notes === null || $notes === '')) {
+                                    continue;
+                                }
+
+                                HobInspection::updateOrCreate(
+                                    [
+                                        'inspection_id' => $inspection->id,
+                                        'question_id' => $questionId,
+                                    ],
+                                    [
+                                        'compliance' => $compliance,
+                                        'notes' => $notes,
+                                        'created_by' => auth()->id(),
+                                        'updated_by' => auth()->id(),
+                                    ]
+                                );
+                            }
+                        });
+
+                        return 'Maklumat pemeriksaan (peralatan) berjaya disimpan.';
+                    }
+
+                    case 'inspection_hob_validation': {
+                        $validated = $request->validate([
+                            'inspection_remarks' => ['required', 'string', 'max:2000'],
+                            'confirm_inspection' => ['accepted'],
+                        ], [
+                            'inspection_remarks.required' => 'Sila masukkan ulasan pemeriksaan.',
+                            'inspection_remarks.string' => 'Ulasan pemeriksaan mesti dalam bentuk teks.',
+                            'inspection_remarks.max' => 'Ulasan pemeriksaan tidak boleh melebihi 2000 aksara.',
+
+                            'confirm_inspection.accepted' => 'Sila sahkan bahawa semua maklumat pemeriksaan adalah benar dan tepat.',
+                        ]);
+
+                        [$inspection] = $this->ensureParents($application->id, $type);
+
+                        Inspection::updateOrCreate(
+                            ['id' => $inspection->id],
+                            [
+                                'remarks' => $validated['inspection_remarks'],
+                                'updated_by' => auth()->id(),
+                            ]
+                        );
+
+                        return 'Maklumat perakuan berjaya disimpan.';
+                    }
+
+                }
+
+                abort(422, 'Tab tidak sah.');
+            });
+
+            return back()->with('success', $successMessage);
+
+        } catch (\Throwable $e) {
+            $label = match ($tab) {
+                'inspection_info' => 'pemeriksaan',
+                'inspection_vessel' => 'vesel',
+                'inspection_engine' => 'enjin',
+                'inspection_validation' => 'perakuan',
+                default => 'pemeriksaan',
+            };
+
+            return back()->withInput()->with('error', 'Gagal simpan ' . $label . '. ' . $e->getMessage());
+        }
+    }
+
+    private function ensureParents($applicationId, string $type): array
+    {
+
+        $inspection = Inspection::firstOrCreate(
+            ['application_id' => $applicationId, 'type' => $type],
+            ['created_by' => auth()->id()]
+        );
+
+        return [$inspection];
     }
 
 }

@@ -31,6 +31,8 @@ class ApplicationLog extends Model
 
     public const ACT_REKOD_RESIT = 'RESIT PEMBAYARAN';
 
+    public const ACT_PERMOHONAN_BARU = 'PERMOHONAN BARU';
+
     /** Fast lookup set */
     public const REVIEW_STATUS_VALUES = [
         self::ACT_LENGKAP,
@@ -46,6 +48,7 @@ class ApplicationLog extends Model
         self::ACT_TIDAK_LULUS,
         self::ACT_SAH_PINDA,
         self::ACT_REKOD_RESIT,
+        self::ACT_PERMOHONAN_BARU,
     ];
 
     protected $fillable = [

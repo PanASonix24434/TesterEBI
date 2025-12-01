@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\PP_PVP\PP_PVP_02;
 
 use App\Http\Controllers\Controller;
@@ -57,7 +58,7 @@ class FADController extends Controller
     public function index()
     {
         $user = Auth::user();
-        $roleName = $user->roles()->pluck('name')->first();
+        $roleName = $user->roles->pluck('name')->first();
 
         $positiveFeedback = $this->positiveFeedback;
         $negativeFeedback = $this->negativeFeedback;
@@ -112,12 +113,12 @@ class FADController extends Controller
 
     public function show(Request $request)
     {
-       $applicationId = $request->query('application_id');
+        $applicationId = $request->query('application_id');
 
         $application = Application::findOrFail($applicationId);
 
         $user = $application->user;
-        $roleName = $user->roles()->pluck('name')->first();
+        $roleName = $user->roles->pluck('name')->first();
 
         $applicationTypeCode = $this->applicationType;
         $applicationType = CodeMaster::getApplicationTypeByCode($applicationTypeCode);
@@ -134,7 +135,6 @@ class FADController extends Controller
 
         $timeline = $this->buildApplicationTimeline($applicationId);
 
-
         $statusCode = CodeMaster::query()
             ->whereKey($application->application_status_id)
             ->where('type', 'application_status_flow')
@@ -143,8 +143,8 @@ class FADController extends Controller
         $code = trim(($statusCode ?? ''));
 
         $screenKey = match (true) {
-            in_array($code, ['16', '17', '54', '75', '74','54'], true) => 'skrin_semakan_ulasan',
-            in_array($code, ['1', '2', '3'], true) => $vessel->in_country ? 'skrin_pinda_penetapan_pemeriksaan' : 'skrin_semakan_dokumen_sahaja',
+            in_array($code, ['16', '17', '54', '75', '74', '54'], true) => 'skrin_semakan_ulasan',
+            in_array($code, ['1', '2', '3'], true) => 'skrin_pinda_penetapan_pemeriksaan',
             in_array($code, ['10'], true) => 'skrin_resit_bayaran',
             in_array($code, ['16'], true) => 'skrin_semakan_dokumen_sahaja',
             default => 'skrin_semakan_dokumen',
@@ -176,7 +176,7 @@ class FADController extends Controller
         $application = Application::findOrFail($applicationId);
 
         $user = Auth::user();
-        $roleName = $user->roles()->pluck('name')->first();
+        $roleName = $user->roles->pluck('name')->first();
 
         $applicationTypeCode = $this->applicationType;
         $applicationType = CodeMaster::getApplicationTypeByCode($applicationTypeCode);
@@ -247,8 +247,9 @@ class FADController extends Controller
                 ]);
 
                 $applicationStatusCode = $request->boolean('review_flag') ? '4' : '1';
+                $reviewFlag = $request->input('review_flag') === '1';
 
-                $reviewStatusFinal = $request->reviewFlag === '1' ? ApplicationLog::ACT_LENGKAP : ApplicationLog::ACT_TIDAK_LENGKAP;
+                $reviewStatusFinal = $reviewFlag ? ApplicationLog::ACT_LENGKAP : ApplicationLog::ACT_TIDAK_LENGKAP;
 
                 if ($request->review_flag === '1') {
                     $application->appointments()->create([
@@ -259,7 +260,6 @@ class FADController extends Controller
                         'created_by' => auth()->id(),
                     ]);
                 }
-
             } elseif ($tab === 'SEMAKAN DOKUMEN SAHAJA') {
 
                 $request->validate([
@@ -273,7 +273,6 @@ class FADController extends Controller
                 $applicationStatusCode = $request->boolean('review_flag') ? '45' : '1';
 
                 $reviewStatusFinal = $request->reviewFlag === '1' ? ApplicationLog::ACT_LENGKAP : ApplicationLog::ACT_TIDAK_LENGKAP;
-
             } elseif ($tab === 'SEMAKAN ULASAN') {
 
                 $request->validate([
@@ -293,10 +292,9 @@ class FADController extends Controller
                 }
 
                 $reviewStatusFinal = $request->reviewFlag === '1' ? ApplicationLog::ACT_LENGKAP : ApplicationLog::ACT_TIDAK_LENGKAP;
-
             } elseif ($tab === 'RESIT BAYARAN') {
 
-                 $this->processReceipts($request, $application);
+                $this->processReceipts($request, $application);
 
                 $applicationStatusCode = '11';
                 $reviewStatusFinal = ApplicationLog::ACT_REKOD_RESIT;
@@ -960,7 +958,6 @@ class FADController extends Controller
             if (!empty($rows)) {
 
                 LpiEquipmentItem::insert($rows);
-
             }
         });
 
@@ -1721,5 +1718,4 @@ class FADController extends Controller
 
         ];
     }
-
 }

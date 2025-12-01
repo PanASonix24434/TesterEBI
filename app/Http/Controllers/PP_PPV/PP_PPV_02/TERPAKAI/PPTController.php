@@ -48,7 +48,8 @@ use App\Models\{
     ApplicationReceiptItem,
     ApplicationPin,
     PP_PVP_Application,
-    Slp
+    Slp,
+    PP_PPV_Application
 };
 
 class PPTController extends Controller
@@ -58,7 +59,7 @@ class PPTController extends Controller
 
     protected string $applicationType = 'PP-PPV-02';
     protected array $negativeFeedback = [];
-    protected array $positiveFeedback = ['1', '45', '115', '122'];
+    protected array $positiveFeedback = ['1', '45', '115', '122', '134', '84'];
     protected array $appealFeedback = [];
 
     public function index()
@@ -151,9 +152,10 @@ class PPTController extends Controller
 
         $screenKey = match (true) {
 
-            in_array($code, ['1'], true) => 'skrin_semakan_dokumen_sahaja',
+            in_array($code, ['1', '134'], true) => 'skrin_semakan_dokumen_sahaja',
             in_array($code, ['45', '115'], true) => 'skrin_semakan_ulasan',
             in_array($code, ['122'], true) => 'skrin_semakan_ulasan_aktiviti',
+            in_array($code, ['84'], true) => 'skrin_semakan_atf_pendaftaran',
             default => 'skrin_semakan_dokumen',
         };
 
@@ -203,12 +205,11 @@ class PPTController extends Controller
 
                 $reviewComplete = ($data['review_flag']) === '1';
 
-                $applicationStatusCode = $reviewComplete ? '56' : '0';
+                $applicationStatusCode = $reviewComplete ? (($application->applicationStatus->code === '134') ? '47' : '56') : '0';
 
                 $reviewStatusFinal = $reviewComplete
                     ? ApplicationLog::ACT_LENGKAP
                     : ApplicationLog::ACT_TIDAK_LENGKAP;
-
             } elseif ($tab === 'SEMAKAN ULASAN') {
 
                 $data = $request->validate([
@@ -232,7 +233,6 @@ class PPTController extends Controller
                 $reviewStatusFinal = $request->reviewFlag === '1'
                     ? ApplicationLog::ACT_LENGKAP
                     : ApplicationLog::ACT_TIDAK_LENGKAP;
-
             } elseif ($tab === 'SEMAKAN_AKTIVITI') {
 
                 $data = $request->validate([
@@ -251,7 +251,50 @@ class PPTController extends Controller
                 $reviewStatusFinal = $reviewComplete
                     ? ApplicationLog::ACT_PERLU
                     : ApplicationLog::ACT_TIDAK_PERLU;
+            } elseif ($tab === 'SEMAKAN ULASAN PENDAFTARAN ATF') {
 
+                $data = $request->validate([
+                    // Maklumat vesel
+                    'vessel_name'        => ['required', 'string', 'max:150'],
+                    'vessel_no'          => ['required', 'string', 'max:100'],
+                    'operation_location' => ['required', 'string', 'max:150'],
+                    'target_species'     => ['required', 'string', 'max:150'],
+
+                    'ircs_no'            => ['nullable', 'string', 'max:50'],
+                    'imo_no'             => ['nullable', 'string', 'max:50'],
+                    'registered_port'    => ['nullable', 'string', 'max:100'],
+                    'marine_department'  => ['nullable', 'string', 'max:150'],
+
+                    // Semakan & Sokongan
+                    'support_review_flag' => ['required', 'boolean'], // 1 = Lengkap, 0 = Tidak Lengkap
+
+                    // Ulasan
+                    'remarks' => ['required', 'string', 'max:5000'],
+                ]);
+
+                $reviewComplete = ($data['support_review_flag']) === '1';
+
+                $applicationStatusCode = '101';
+
+                $reviewStatusFinal = $reviewComplete
+                    ? ApplicationLog::ACT_PERLU
+                    : ApplicationLog::ACT_TIDAK_PERLU;
+
+                $test =     PP_PPV_Application::updateOrCreate(
+                    // FK ke jadual aplikasi utama
+                    ['applications_id' => $application->id],
+                    [
+                        'vessel_name'        => $data['vessel_name'],
+                        'vessel_no'          => $data['vessel_no'],
+                        'operation_location' => $data['operation_location'],
+                        'target_species'     => $data['target_species'],
+                        'ircs_no'            => $data['ircs_no'] ?? null,
+                        'imo_no'             => $data['imo_no'] ?? null,
+                        'registered_port'    => $data['registered_port'] ?? null,
+                        'marine_department'  => $data['marine_department'] ?? null,
+                        'updated_by' => auth()->id(),
+                    ]
+                );
             } else {
                 throw new \RuntimeException('Tab tidak sah.');
             }
@@ -272,11 +315,9 @@ class PPTController extends Controller
 
             DB::commit();
             return to_route('PP-PPV-02.PPT.INDEX')->with('success', 'Berjaya disimpan.');
-
         } catch (\Throwable $e) {
             DB::rollBack();
             return back()->withInput()->with('error', 'Permohonan gagal disimpan. Sila cuba lagi. ' . $e->getMessage());
         }
     }
-
 }

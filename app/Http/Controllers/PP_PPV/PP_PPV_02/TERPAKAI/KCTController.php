@@ -57,7 +57,7 @@ class KCTController extends Controller
 
     protected string $applicationType = 'PP-PPV-02';
     protected array $negativeFeedback = [];
-    protected array $positiveFeedback = ['111', '117', '119'];
+    protected array $positiveFeedback = ['111', '117', '119', '47', '84'];
     protected array $appealFeedback = [];
 
     public function index()
@@ -151,6 +151,8 @@ class KCTController extends Controller
 
             in_array($code, ['111'], true) => 'skrin_semakan_ulasan',
             in_array($code, ['117', '119'], true) => 'skrin_keputusan',
+            in_array($code, ['47'], true) => 'skrin_sokongan_ulasan',
+            in_array($code, ['84'], true) => 'skrin_semakan_atf',
             default => 'skrin_semakan_dokumen',
         };
 
@@ -203,7 +205,27 @@ class KCTController extends Controller
                 $reviewStatusFinal = $request->reviewFlag === '1'
                     ? ApplicationLog::ACT_LENGKAP
                     : ApplicationLog::ACT_TIDAK_LENGKAP;
+            } elseif ($tab === 'SOKONGAN ULASAN') {
+                $data = $request->validate([
+                    'support_review_flag' => ['required', 'in:0,1'],
+                    'support_flag' => ['required_if:support_review_flag,1', 'nullable', 'in:0,1'],
+                    'remarks' => ['required', 'string', 'max:2000'],
+                ], [
+                    'support_review_flag.required' => 'Sila pilih status semakan.',
+                    'support_flag.required_if' => 'Sila pilih sokongan apabila semakan lengkap.',
+                    'remarks.required' => 'Sila nyatakan ulasan.',
+                ]);
 
+                $reviewComplete = $data['support_review_flag'] === '1';
+                $supportFlag = isset($data['support_flag']) ? $data['support_flag'] : null;
+
+                $applicationStatusCode = $reviewComplete ? '136' : '135';
+
+                $reviewStatusFinal = !$reviewComplete
+                    ? ApplicationLog::ACT_TIDAK_LENGKAP
+                    : ($supportFlag === '1'
+                        ? ApplicationLog::ACT_SOKONG
+                        : ApplicationLog::ACT_TIDAK_SOKONG);
             } elseif ($tab === 'KEPUTUSAN') {
 
                 $data = $request->validate([
@@ -219,14 +241,37 @@ class KCTController extends Controller
                 $reviewComplete = $data['decision_review_flag'] === '1';
                 $decisionFlag = isset($data['decision_flag']) ? $data['decision_flag'] : null;
 
-                $applicationStatusCode =  '121';
+                $applicationStatusCode = '121';
 
                 $reviewStatusFinal = !$reviewComplete
                     ? ApplicationLog::ACT_TIDAK_LENGKAP
                     : ($decisionFlag === '1'
-                    ? ApplicationLog::ACT_LULUS
-                    : ApplicationLog::ACT_TIDAK_LULUS);
+                        ? ApplicationLog::ACT_LULUS
+                        : ApplicationLog::ACT_TIDAK_LULUS);
+            } elseif ($tab === 'SEMAKAN ATF') {
 
+                $data = $request->validate([
+                    'atf_condition' => ['required'],
+                    'kawasan_penangkapan_ikan' => ['nullable', 'string', 'max:255', 'required_if:atf_condition,tukar'],
+                    'spesies_ikan' => ['nullable', 'string', 'max:255', 'required_if:atf_condition,tukar'],
+                    'remarks' => ['required', 'string', 'max:5000'],
+                ]);
+
+                if ($request->input('atf_condition') === 'tukar') {
+                    PP_PVP_Application::updateOrCreate(
+                        ['application_id' => $application->id],
+                        [
+                            'health_declaration' => $request->input('perakuan'),
+                            'atf_area' => $request->input('kawasan_penangkapan_ikan'),
+                            'atf_species' => $request->input('spesies_ikan'),
+                            'updated_by' => auth()->id(),
+                        ]
+                    );
+                }
+
+                $applicationStatusCode = '101';
+
+                $reviewStatusFinal = ApplicationLog::ACT_LENGKAP;
             } else {
                 throw new \RuntimeException('Tab tidak sah.');
             }
@@ -238,7 +283,7 @@ class KCTController extends Controller
                 'updated_by' => auth()->id(),
             ]);
 
-            $this->createApplicationLog(
+         $this->createApplicationLog(
                 application: $application->id,
                 applicationStatusId: $applicationStatus->id,
                 remarks: $data['remarks'],
@@ -247,11 +292,9 @@ class KCTController extends Controller
 
             DB::commit();
             return to_route('PP-PPV-02.KCT.INDEX')->with('success', 'Berjaya disimpan.');
-
         } catch (\Throwable $e) {
             DB::rollBack();
             return back()->withInput()->with('error', 'Permohonan gagal disimpan. Sila cuba lagi. ' . $e->getMessage());
         }
     }
-
 }

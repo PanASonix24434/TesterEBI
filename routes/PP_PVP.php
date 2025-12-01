@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
- 
+
 use App\Http\Controllers\PP_PVP\PP_PVP_01;
 use App\Http\Controllers\PP_PVP\PP_PVP_02;
 use App\Http\Controllers\PP_PVP\PP_PVP_03;
@@ -40,7 +40,6 @@ Route::prefix('PP-PVP-01')->as('PP-PVP-01.')->group(function () {
         Route::get('/', [PP_PVP_01\KDPController::class, 'index'])->name('index');
         Route::get('/semakan', [PP_PVP_01\KDPController::class, 'show'])->name('show');
         Route::post('/', [PP_PVP_01\KDPController::class, 'store'])->name('store');
-
     });
 
     Route::prefix('ppw')->as('ppw.')->group(function () {
@@ -59,7 +58,6 @@ Route::prefix('PP-PVP-01')->as('PP-PVP-01.')->group(function () {
         Route::get('/', [PP_PVP_01\KCSPTNController::class, 'index'])->name('index');
         Route::get('/semakan', [PP_PVP_01\KCSPTNController::class, 'show'])->name('show');
         Route::post('/simpan_semakan', [PP_PVP_01\KCSPTNController::class, 'store'])->name('store');
-
     });
 
     Route::prefix('ppnjpls')->as('ppnjpls.')->group(function () {
@@ -77,20 +75,16 @@ Route::prefix('PP-PVP-01')->as('PP-PVP-01.')->group(function () {
 
 Route::prefix('PP-PVP-02')->as('PP-PVP-02.')->group(function () {
 
-    
-
     Route::prefix('PEMOHON')->as('PEMOHON.')->group(function () {
         Route::get('/', [PP_PVP_02\PEMOHONController::class, 'index'])->name('INDEX');
         Route::get('/show/vessels', [PP_PVP_02\PEMOHONController::class, 'show'])->name('SHOW');
         Route::get('/appeal', [PP_PVP_02\PEMOHONController::class, 'appeal'])->name('APPEAL');
 
-
         Route::post('/store/application', [PP_PVP_02\PEMOHONController::class, 'store'])->name('STORE');
- 
+
         Route::get('/form', [PP_PVP_02\PEMOHONController::class, 'form'])->name('FORM');
         Route::get('/ship/surveyor/report', [PP_PVP_02\PemohonController::class, 'shipSuveyorReport'])->name('SHIP_SURVEYOR_REPORT');
         Route::get('/application/declarations', [PP_PVP_02\PemohonController::class, 'declaration'])->name('DECLARATION');
-
     });
 
     Route::prefix('FAD')->as('FAD.')->group(function () {
@@ -191,7 +185,6 @@ Route::prefix('PP-PVP-02')->as('PP-PVP-02.')->group(function () {
         Route::get('/semakan', [PP_PVP_02\FATController::class, 'show'])->name('SHOW');
         Route::post('/simpan_semakan', [PP_PVP_02\FATController::class, 'store'])->name('STORE');
     });
-
 });
 
 /*
@@ -199,7 +192,6 @@ Route::prefix('PP-PVP-02')->as('PP-PVP-02.')->group(function () {
 | Web Routes PP-PVP-03
 |--------------------------------------------------------------------------
 */
-
 
 Route::prefix('PP-PVP-03')->as('PP-PVP-03.')->group(function () {
 
@@ -211,7 +203,6 @@ Route::prefix('PP-PVP-03')->as('PP-PVP-03.')->group(function () {
         Route::get('/form', [PP_PVP_03\PEMOHONController::class, 'form'])->name('FORM');
         Route::get('/ship/surveyor/report', [PP_PVP_03\PemohonController::class, 'shipSuveyorReport'])->name('SHIP_SURVEYOR_REPORT');
         Route::get('/application/declarations', [PP_PVP_03\PemohonController::class, 'declaration'])->name('DECLARATION');
-
     });
 
     Route::prefix('FAD')->as('FAD.')->group(function () {
@@ -307,7 +298,7 @@ Route::prefix('PP-PVP-03')->as('PP-PVP-03.')->group(function () {
         Route::post('/simpan_semakan', [PP_PVP_03\PPLController::class, 'store'])->name('STORE');
     });
 
-     Route::prefix('PPLD')->as('PPLD.')->group(function () {
+    Route::prefix('PPLD')->as('PPLD.')->group(function () {
         Route::get('/', [PP_PVP_03\PPLDController::class, 'index'])->name('INDEX');
         Route::get('/semakan', [PP_PVP_03\PPLDController::class, 'show'])->name('SHOW');
         Route::post('/simpan_semakan', [PP_PVP_03\PPLDController::class, 'store'])->name('STORE');
@@ -330,7 +321,4 @@ Route::prefix('PP-PVP-03')->as('PP-PVP-03.')->group(function () {
         Route::get('/semakan', [PP_PVP_03\FATController::class, 'show'])->name('SHOW');
         Route::post('/simpan_semakan', [PP_PVP_03\FATController::class, 'store'])->name('STORE');
     });
-
 });
-
- 

@@ -118,7 +118,7 @@ class FADController extends Controller
         $application = Application::findOrFail($applicationId);
 
         $user = $application->user;
-        $roleName = $user->roles()->pluck('name')->first();
+        $roleName = $user->roles->pluck('name')->first();
 
         $applicationTypeCode = $this->applicationType;
         $applicationType = CodeMaster::getApplicationTypeByCode($applicationTypeCode);

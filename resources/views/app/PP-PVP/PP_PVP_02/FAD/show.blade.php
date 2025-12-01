@@ -41,7 +41,7 @@
                                     <div class="mb-3">
                                         <ul class="nav nav-tabs" id="myTab" role="tablist">
                                             <li class="nav-item">
-                                                <a class="nav-link active" id="pemohon-tab" data-bs-toggle="tab" href="#pemohon" role="tab"
+                                                <a class="nav-link" id="pemohon-tab" data-bs-toggle="tab" href="#pemohon" role="tab"
                                                     aria-controls="pemohon" aria-selected="true">Pemohon</a>
                                             </li>
 
@@ -124,7 +124,7 @@
 
                                                 <form method="POST" id="submitSemakan"
                                                     action="{{ route('PP-PVP-02.FAD.STORE', ['application_id' => $application->id]) }}"
-                                                    enctype="multipart/form-data" {{-- onsubmit="sessionStorage.clear();" --}}>
+                                                    enctype="multipart/form-data" onsubmit="sessionStorage.clear();">
                                                     @csrf
 
                                                     @includeWhen(
@@ -180,226 +180,13 @@
             @endsection
 
             @push('scripts')
-                <script type="text/javascript">
-                    $(document).ready(function() {
-
-                        $("input[type=text], textarea").each(function() {
-                            const currentVal = $(this).val();
-                            if (currentVal && typeof currentVal === "string") {
-                                $(this).val(currentVal.toUpperCase());
-                            }
-                        });
-
-                        $(document).on('input', "input[type=text], textarea", function() {
-                            $(this).val(function(_, val) {
-                                return val.toUpperCase();
-                            });
-                        });
-                    });
-                </script>
-
+                <script src="{{ asset('js/tab-wizard.js') }}"></script>
                 <script>
                     document.addEventListener('DOMContentLoaded', function() {
-                        // ====== Controller messages ======
-                        const msgSuccess = @json(Session::get('success'));
-                        const msgError = @json(Session::get('error'));
-
-                        // ====== TAB NAV CORE ======
-                        const TAB_ID = 'myTab';
-                        const tabContainer = document.getElementById(TAB_ID);
-                        if (!tabContainer) return;
-
-                        const btnPrev = document.getElementById('btnPrevTab'); // Kembali
-                        const btnNext = document.getElementById('btnNextTab'); // Seterusnya
-                        const btnSend = document.getElementById('btnSubmit'); // Hantar
-
-                        // sessionStorage keys (namespaced)
-                        const ACTIVE_KEY = `tabs:${TAB_ID}:active`;
-                        const VISITED_KEY = `tabs:${TAB_ID}:visited`;
-                        const UNLOCK_KEY = `tabs:${TAB_ID}:unlocked`;
-
-                        const getTarget = (el) => el.getAttribute('data-bs-target') || el.getAttribute('href');
-                        const getTabs = () => Array.from(tabContainer.querySelectorAll('.nav-link'));
-
-                        let visited = new Set(JSON.parse(sessionStorage.getItem(VISITED_KEY) || '[]'));
-                        let unlocked = sessionStorage.getItem(UNLOCK_KEY) === '1';
-
-                        function activeIndex() {
-                            return getTabs().findIndex(t => t.classList.contains('active'));
-                        }
-
-                        function showIndex(i) {
-                            const tabs = getTabs();
-                            if (i < 0 || i >= tabs.length) return;
-                            new bootstrap.Tab(tabs[i]).show();
-                        }
-
-                        function toggleHeaderClicks(lock) {
-                            // Kunci semua header kecuali tab aktif
-                            getTabs().forEach((t) => {
-                                const isActive = t.classList.contains('active');
-                                if (lock && !isActive) {
-                                    t.classList.add('disabled');
-                                    t.setAttribute('aria-disabled', 'true');
-                                } else {
-                                    t.classList.remove('disabled');
-                                    t.setAttribute('aria-disabled', 'false');
-                                }
-                            });
-                        }
-
-                        function updateButtons() {
-                            const tabs = getTabs();
-                            const i = activeIndex();
-                            const isFirst = i <= 0;
-                            const isLast = i >= tabs.length - 1;
-
-                            if (btnPrev) {
-                                btnPrev.classList.toggle('d-none', isFirst); // sembunyi di tab pertama
-                                btnPrev.disabled = isFirst;
-                            }
-                            if (btnNext) {
-                                btnNext.classList.toggle('d-none', isLast); // sembunyi di tab terakhir
-                                btnNext.disabled = isLast;
-                            }
-                            if (btnSend) {
-                                btnSend.classList.toggle('d-none', !isLast); // Hantar hanya di tab terakhir
-                            }
-
-                            if (tabs.length === 1) {
-                                btnPrev && btnPrev.classList.add('d-none');
-                                btnNext && btnNext.classList.add('d-none');
-                                btnSend && btnSend.classList.remove('d-none');
-                            }
-                        }
-
-                        // Halang klik pada header tab jika disabled
-                        tabContainer.addEventListener('click', (e) => {
-                            const link = e.target.closest('.nav-link');
-                            if (link && link.classList.contains('disabled')) {
-                                e.preventDefault();
-                                e.stopPropagation();
-                            }
+                        window.initTabWizard({
+                            tabId: 'myTab',
+                            defaultTabSelector: '#pemohon-tab'
                         });
-
-                        // ====== Keep current tab across submissions (CRITICAL) ======
-                        // Save active tab right before any form submit (extra safety on validation error)
-                        document.querySelectorAll('form').forEach(form => {
-                            form.addEventListener('submit', () => {
-                                const tabs = getTabs();
-                                const idx = activeIndex();
-                                const tgt = idx >= 0 ? getTarget(tabs[idx]) : null;
-                                if (tgt) sessionStorage.setItem(ACTIVE_KEY, tgt);
-                            }, {
-                                capture: true
-                            });
-                        });
-
-                        // ====== Restore active tab (from storage or URL hash), else default to first ======
-                        (function restoreOrDefault() {
-                            let restored = false;
-
-                            // 1) sessionStorage (preferred)
-                            const saved = sessionStorage.getItem(ACTIVE_KEY);
-                            if (saved) {
-                                const savedTab = tabContainer.querySelector(`.nav-link[href="${saved}"], .nav-link[data-bs-target="${saved}"]`);
-                                if (savedTab) {
-                                    new bootstrap.Tab(savedTab).show();
-                                    restored = true;
-                                }
-                            }
-
-                            // 2) URL hash fallback (e.g., /page#permohonan)
-                            if (!restored && location.hash) {
-                                const hashTab = tabContainer.querySelector(
-                                    `.nav-link[href="${location.hash}"], .nav-link[data-bs-target="${location.hash}"]`);
-                                if (hashTab) {
-                                    new bootstrap.Tab(hashTab).show();
-                                    sessionStorage.setItem(ACTIVE_KEY, location.hash);
-                                    restored = true;
-                                }
-                            }
-
-                            // 3) Otherwise default to first tab
-                            if (!restored) {
-                                const tabs = getTabs();
-                                if (tabs.length > 0) {
-                                    new bootstrap.Tab(tabs[0]).show();
-                                    const target0 = getTarget(tabs[0]);
-                                    if (target0) sessionStorage.setItem(ACTIVE_KEY, target0);
-                                }
-                            }
-                        })();
-
-                        // Lock/Unlock header ikut state sedia ada
-                        toggleHeaderClicks(!unlocked);
-                        updateButtons();
-
-                        // ====== On tab change ======
-                        tabContainer.addEventListener('shown.bs.tab', (e) => {
-                            const target = getTarget(e.target);
-                            if (target) {
-                                sessionStorage.setItem(ACTIVE_KEY, target);
-                                visited.add(target);
-                                sessionStorage.setItem(VISITED_KEY, JSON.stringify(Array.from(visited)));
-                            }
-
-                            const totalTabs = getTabs().length;
-                            if (!unlocked && visited.size >= totalTabs) {
-                                unlocked = true;
-                                sessionStorage.setItem(UNLOCK_KEY, '1');
-                                toggleHeaderClicks(false);
-                            } else if (!unlocked) {
-                                toggleHeaderClicks(true);
-                            }
-
-                            updateButtons();
-                        });
-
-                        // ====== Prev/Next/Hantar ======
-                        btnPrev && btnPrev.addEventListener('click', () => showIndex(activeIndex() - 1));
-                        btnNext && btnNext.addEventListener('click', () => showIndex(activeIndex() + 1));
-                        btnSend && btnSend.addEventListener('click', () => {
-                            // TIP: jika butang ini submit form, pastikan type="submit" pada butang di dalam <form>
-                            // Atau: document.getElementById('yourFormId')?.submit();
-                            console.log('Hantar ditekan');
-                        });
-
-                        // ====== Observe tab DOM changes (add/remove) ======
-                        const mo = new MutationObserver(() => {
-                            const saved = sessionStorage.getItem(ACTIVE_KEY);
-                            const stillExists = saved && tabContainer.querySelector(
-                                `.nav-link[href="${saved}"], .nav-link[data-bs-target="${saved}"]`);
-                            if (!stillExists) {
-                                const tabs = getTabs();
-                                if (tabs.length > 0) {
-                                    new bootstrap.Tab(tabs[0]).show();
-                                    const target0 = getTarget(tabs[0]);
-                                    if (target0) sessionStorage.setItem(ACTIVE_KEY, target0);
-                                }
-                            }
-
-                            const total = getTabs().length;
-                            if (visited.size < total) {
-                                unlocked = false;
-                                sessionStorage.removeItem(UNLOCK_KEY);
-                                toggleHeaderClicks(true);
-                            }
-
-                            updateButtons();
-                        });
-                        mo.observe(tabContainer, {
-                            childList: true,
-                            subtree: true
-                        });
-
-                        // ====== Finally, show messages (AFTER tab is restored) ======
-                        if (msgSuccess) alert(msgSuccess);
-                        if (msgError) alert(msgError); // On error, we did not reset the tab; it stays where it was.
                     });
                 </script>
-
-                <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-
-                <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
             @endpush

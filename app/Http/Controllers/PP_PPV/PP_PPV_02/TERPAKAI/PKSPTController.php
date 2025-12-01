@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\PP_PPV\PP_PPV_02\TERPAKAI;
 
 use App\Http\Controllers\Controller;
+use App\Models\PP_PPV_Application;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -57,7 +58,7 @@ class PKSPTController extends Controller
 
     protected string $applicationType = 'PP-PPV-02';
     protected array $negativeFeedback = [];
-    protected array $positiveFeedback = ['49'];
+    protected array $positiveFeedback = ['49', '136', '101'];
     protected array $appealFeedback = [];
 
     public function index()
@@ -150,11 +151,14 @@ class PKSPTController extends Controller
 
         $screenKey = match (true) {
 
-            in_array($code, ['49'], true) => 'skrin_sokongan_ulasan',
+            in_array($code, ['49', '136'], true) => 'skrin_sokongan_ulasan',
+            in_array($code, ['101'], true) => 'skrin_sokongan_semakan_atf_pendaftaran',
             default => 'skrin_semakan_dokumen',
         };
 
         $inspections = Inspection::with('application', 'lpiInspection')->where('application_id', $applicationId)->get();
+
+        $ppvDetail = PP_PPV_Application::where('applications_id', $application->id)->latest()->first();
 
         return view('app.PP_PPV_02.TERPAKAI.PKSPT.show', compact(
             'user',
@@ -168,12 +172,14 @@ class PKSPTController extends Controller
             'documents',
             'timeline',
             'screenKey',
-            'inspections'
+            'inspections',
+            'ppvDetail'
         ));
     }
 
     public function store(Request $request)
     {
+
         $tab = $request->input('current_tab');
 
         $applicationId = $request->query('application_id');
@@ -198,7 +204,34 @@ class PKSPTController extends Controller
                 $reviewComplete = $data['support_review_flag'] === '1';
                 $supportFlag = isset($data['support_flag']) ? $data['support_flag'] : null;
 
-                $applicationStatusCode = $reviewComplete ? '51' : '112';
+                $applicationStatusCode = $reviewComplete
+                    ? (($application->applicationStatus->code === '136')
+                        ? '138' : '51')
+                    : (($application->applicationStatus->code === '136')
+                        ? '137' : '112');
+
+                $reviewStatusFinal = !$reviewComplete
+                    ? ApplicationLog::ACT_TIDAK_LENGKAP
+                    : ($supportFlag === '1'
+                        ? ApplicationLog::ACT_SOKONG
+                        : ApplicationLog::ACT_TIDAK_SOKONG);
+            } elseif ($tab === 'SOKONGAN ATF PENDAFTARAN') {
+
+                $data = $request->validate([
+                    'support_review_flag' => ['required', 'in:0,1'],
+                    'support_flag' => ['required_if:support_review_flag,1', 'nullable', 'in:0,1'],
+                    'remarks' => ['required', 'string', 'max:2000'],
+                ], [
+                    'support_review_flag.required' => 'Sila pilih status semakan.',
+                    'support_flag.required_if' => 'Sila pilih sokongan apabila semakan lengkap.',
+                    'remarks.required' => 'Sila nyatakan ulasan.',
+                ]);
+
+                $reviewComplete = $data['support_review_flag'] === '1';
+                $supportFlag = isset($data['support_flag']) ? $data['support_flag'] : null;
+
+                $applicationStatusCode = $reviewComplete
+                    ? '85' : '102';
 
                 $reviewStatusFinal = !$reviewComplete
                     ? ApplicationLog::ACT_TIDAK_LENGKAP
@@ -226,11 +259,9 @@ class PKSPTController extends Controller
 
             DB::commit();
             return to_route('PP-PPV-02.PKSPT.INDEX')->with('success', 'Berjaya disimpan.');
-
         } catch (\Throwable $e) {
             DB::rollBack();
             return back()->withInput()->with('error', 'Permohonan gagal disimpan. Sila cuba lagi. ' . $e->getMessage());
         }
     }
-
 }

@@ -94,6 +94,9 @@ class PEMOHONController extends Controller
 
         $vessels = Vessel::where('user_id', $user->id)
             ->where(fn($q) => $q->where('zone', '!=', 'SAMPAN')->orWhereNull('zone'))
+            ->whereDoesntHave('applicationHas', function ($q) {
+                $q->where('status', '!=', 'approved');
+            })
             ->with('license')
             ->latest()
             ->get();
@@ -152,7 +155,7 @@ class PEMOHONController extends Controller
         $application = Application::findOrFail($applicationId);
 
         $user = Auth::user();
-        $roleName = $user->roles()->pluck('name')->first();
+        $roleName = $user->roles->pluck('name')->first();
 
         $applicationTypeCode = $this->applicationType;
         $applicationType = CodeMaster::getApplicationTypeByCode($applicationTypeCode);
@@ -183,7 +186,7 @@ class PEMOHONController extends Controller
         $application = Application::findOrFail($applicationId);
 
         $user = Auth::user();
-        $roleName = $user->roles()->pluck('name')->first();
+        $roleName = $user->roles->pluck('name')->first();
 
         $applicationTypeCode = $this->applicationType;
         $applicationType = CodeMaster::getApplicationTypeByCode($applicationTypeCode);
@@ -209,7 +212,7 @@ class PEMOHONController extends Controller
         $application = Application::findOrFail($applicationId);
 
         $user = Auth::user();
-        $roleName = $user->roles()->pluck('name')->first();
+        $roleName = $user->roles->pluck('name')->first();
 
         $applicationTypeCode = $this->applicationType;
         $applicationType = CodeMaster::getApplicationTypeByCode($applicationTypeCode);
@@ -239,60 +242,344 @@ class PEMOHONController extends Controller
         ));
     }
 
+    // public function store(Request $request)
+    // {
+
+    //     $applicationId = $request->query('application_id');
+    //     $vesselId = $request->input('vessel_id');
+    //     $vessel = Vessel::where('id', $vesselId)->latest('created_at')->first();
+    //     $application = Application::where('id', $applicationId)->latest('created_at')->first();
+
+    //     $user = auth()->user();
+    //     $userId = $user->id;
+
+    //     $currentForm = $request->input('current_form');
+    //     $allowedForms = ['formA', 'formB', 'formC', 'formD', 'SHIP_SURVEYOR', 'RAYUAN', 'formDeclaration'];
+    //     if (!in_array($currentForm, $allowedForms, true)) {
+    //         abort(422, 'Tab tidak sah.');
+    //     }
+
+    //     // Validation map
+    //     $rules = [
+    //         'formA' => [
+    //             'perakuan' => ['required', 'string', 'max:100'],
+    //             'pemeriksaan' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png,doc,docx', 'max:10240'],
+    //         ],
+    //         'formB' => [
+    //             'perakuan' => ['required', 'string', 'max:100'],
+    //             'pemeriksaan' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png,doc,docx', 'max:10240'],
+    //         ],
+    //         'formC' => [
+    //             'perakuan' => ['required', 'string', 'max:100'],
+    //             'pemeriksaan' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png,doc,docx', 'max:10240'],
+    //         ],
+    //         'formD' => [
+    //             'perakuan' => ['required', ' '],
+    //             'pemeriksaan' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'], // 10MB
+    //             'kawasan_tangkapan' => ['required', 'string', 'max:100'],
+    //             'spesies_ikan' => ['required', 'string', 'max:100'],
+    //             'file_description' => ['array'],
+    //             'file_description.*' => ['required_with:dokumen_sokongan.*', 'string', 'max:255'],
+    //             'dokumen_sokongan' => ['array'],
+    //             'dokumen_sokongan.*' => ['required_with:file_description.*', 'file', 'mimes:pdf,jpg,jpeg,png,doc,docx', 'max:10240'], // 5MB
+    //         ],
+    //         'SHIP_SURVEYOR' => [
+    //             'report_file' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png,doc,docx', 'max:10240'],
+    //         ],
+    //         'RAYUAN' => [
+    //             'application_id' => ['required'],
+    //             'remarks' => ['required', 'string', 'max:5000'],
+    //             'file_descriptions' => ['array'],
+    //             'file_descriptions.*' => ['nullable', 'string', 'max:255'],
+    //             'attachments' => ['array'],
+    //             'attachments.*' => ['file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'], // 5MB
+    //         ],
+    //         'formDeclaration' => [],
+    //     ];
+    //     $messages = [
+    //         'perakuan.required' => 'Perakuan diperlukan.',
+    //         'pemeriksaan.required' => 'Fail pemeriksaan kesihatan diperlukan.',
+    //         'kawasan_tangkapan.required' => 'Kawasan tangkapan diperlukan.',
+    //         'spesies_ikan.required' => 'Spesies ikan diperlukan.',
+    //         'file_description.*.required_with' => 'Keterangan dokumen diperlukan untuk setiap fail yang dimuat naik.',
+    //         'dokumen_sokongan.*.required_with' => 'Fail dokumen diperlukan apabila keterangan diberikan.',
+    //         'application_id.required' => 'Rujukan permohonan diperlukan.',
+    //         'remarks.required' => 'Ulasan diperlukan.',
+    //         'file_descriptions.*.max' => 'Keterangan dokumen melebihi 255 aksara.',
+    //         'attachments.*.mimes' => 'Format lampiran tidak sah (hanya PDF/JPG/PNG).',
+    //         'attachments.*.max' => 'Saiz lampiran melebihi 5MB.',
+    //     ];
+
+    //     $validated = $request->validate($rules[$currentForm], $messages);
+
+    //     DB::beginTransaction();
+    //     try {
+    //         switch ($currentForm) {
+    //             // -------------------- FORMS A–C --------------------
+    //             case 'formA':
+    //             case 'formB':
+    //             case 'formC': {
+
+    //                     $applicationType = CodeMaster::where('code', 'PP-PVP-02-A');
+    //                     if (!$applicationType) {
+    //                         throw new \RuntimeException('Ralat Berlaku (jenis permohonan).');
+    //                     }
+
+    //                     // Status code 1 for A–C
+    //                     $applicationStatus = CodeMaster::getApplicationStatusFlowByCode('1', 'single');
+    //                     if (!$applicationStatus || !$applicationStatus->id) {
+    //                         throw new \RuntimeException('Ralat Berlaku (status).');
+    //                     }
+
+    //                     $application = $this->createApplication(
+    //                         $userId,
+    //                         $vessel->id,
+    //                         $applicationType->id,
+    //                         $applicationStatus->id
+    //                     );
+
+    //                     if ($request->hasFile('pemeriksaan')) {
+    //                         [$storedPath, $originalName] = $this->storeUpload($request->file('pemeriksaan'), 'application/documents', 'pemeriksaan');
+    //                         $this->createDocument($application->id, $originalName, $storedPath);
+    //                     }
+
+    //                     PP_PVP_Application::updateOrCreate(
+    //                         ['application_id' => $application->id],
+    //                         [
+    //                             'health_declaration' => $request->input('perakuan'),
+    //                             'atf_area' => null,
+    //                             'atf_species' => null,
+    //                             'created_by' => $userId,
+    //                             'updated_by' => $userId,
+    //                         ]
+    //                     );
+
+    //                     break;
+    //                 }
+
+    //                 // -------------------- FORM D --------------------
+    //             case 'formD': {
+
+    //                     $applicationTypeId = CodeMaster::where('code', 'PP-PVP-02-A')->value('id'); // change if needed
+    //                     if (!$applicationTypeId) {
+    //                         throw new \RuntimeException('Ralat Berlaku (jenis permohonan).');
+    //                     }
+
+    //                     // Status code 1
+    //                     $statusObj = CodeMaster::getApplicationStatusFlowByCode('1', 'single');
+    //                     if (!$statusObj || !$statusObj->id) {
+    //                         throw new \RuntimeException('Ralat Berlaku (status).');
+    //                     }
+
+    //                     $application = $this->createApplication(
+    //                         $userId,
+    //                         $vessel->id,
+    //                         $applicationTypeId,
+    //                         $statusObj->id
+    //                     );
+
+    //                     // Required pemeriksaan (display name: human-friendly)
+    //                     [$pemeriksaanPath, $pemeriksaanOriginal] = $this->storeUpload(
+    //                         $request->file('pemeriksaan'),
+    //                         'application/documents',
+    //                         'pemeriksaan'
+    //                     );
+    //                     $this->createDocument($application->id, 'Laporan Pemeriksaan Kesihatan Nelayan', $pemeriksaanPath);
+
+    //                     // Supporting docs: description as stored name
+    //                     $descs = $request->input('file_description', []);
+    //                     $docs = $request->file('dokumen_sokongan', []);
+    //                     if (is_array($docs)) {
+    //                         foreach ($docs as $i => $doc) {
+    //                             if (!$doc)
+    //                                 continue;
+    //                             [$path, $original] = $this->storeUpload($doc, 'application/documents', 'dokumen');
+    //                             $name = trim($descs[$i] ?? '') !== '' ? $descs[$i] : $original;
+    //                             $this->createDocument($application->id, $name, $path);
+    //                         }
+    //                     }
+
+    //                     PP_PVP_Application::updateOrCreate(
+    //                         ['application_id' => $application->id],
+    //                         [
+    //                             'health_declaration' => $request->input('perakuan'),
+    //                             'atf_area' => $request->input('kawasan_tangkapan'),
+    //                             'atf_species' => $request->input('spesies_ikan'),
+    //                             'created_by' => $userId,
+    //                             'updated_by' => $userId,
+    //                         ]
+    //                     );
+
+    //                     $finalReviewStatus = null;
+
+    //                     break;
+    //                 }
+
+    //                 // -------------------- SHIP SURVEYOR REPORT --------------------
+    //             case 'SHIP_SURVEYOR': {
+
+    //                     if ($request->hasFile('report_file')) {
+    //                         [$storedPath, $originalName] = $this->storeUpload($request->file('report_file'), 'application/documents', 'ship_report');
+    //                         $this->createDocument($application->id, 'Laporan Pemeriksa Kapal', $storedPath);
+    //                     }
+
+    //                     // Status code 54
+    //                     $statusObj = CodeMaster::getApplicationStatusFlowByCode('54', 'single');
+    //                     if (!$statusObj || !$statusObj->id) {
+    //                         throw new \RuntimeException('Ralat Berlaku (status).');
+    //                     }
+
+    //                     $application->update([
+    //                         'application_status_id' => $statusObj->id,
+    //                         'updated_by' => $userId,
+    //                     ]);
+
+    //                     $finalReviewStatus = null;
+
+    //                     break;
+    //                 }
+
+    //                 // -------------------- ATF Declaration --------------------
+    //             case 'formDeclaration': {
+
+    //                     $applicationStatus = CodeMaster::getApplicationStatusFlowByCode('89', 'single');
+
+    //                     if (!$applicationStatus || !$applicationStatus->id) {
+    //                         throw new \RuntimeException('Ralat Berlaku (status).');
+    //                     }
+
+    //                     $application->update([
+    //                         'application_status_id' => $applicationStatus->id,
+    //                         'updated_by' => $userId,
+    //                     ]);
+
+    //                     $finalremarks = 'Perakuan telah dilakukan';
+
+    //                     $finalReviewStatus = null;
+
+    //                     break;
+    //                 }
+
+    //                 // -------------------- RAYUAN --------------------
+    //             case 'RAYUAN': {
+
+    //                     // Upload attachments (each => its own document row)
+    //                     $descs = $validated['file_descriptions'] ?? [];
+    //                     $files = $request->file('attachments', []);
+    //                     foreach ($files as $idx => $file) {
+    //                         if (!$file)
+    //                             continue;
+    //                         [$storedPath, $originalName] = $this->storeUpload($file, 'application/documents', 'document');
+    //                         $displayName = isset($descs[$idx]) && trim($descs[$idx]) !== '' ? $descs[$idx] : $originalName;
+    //                         $this->createDocument($application->id, $displayName, $storedPath);
+    //                     }
+
+    //                     // Sarawak (code 13) => status 23, else 25
+    //                     $sarawakId = CodeMaster::where('type', 'state')->where('code', '13')->value('id');
+
+    //                     $statusCode = (isset($vessel->state_id) && $vessel->state_id === $sarawakId) ? '23' : '25';
+
+    //                     switch ($vessel->zone) {
+    //                         case 'A':
+    //                             $statusCode = $vessel->state === $sarawakId ? '23' : '25';
+    //                             break;
+    //                         case 'B':
+    //                         case 'C':
+    //                         case 'C2':
+    //                         case 'SKL':
+    //                         case 'MPPI':
+    //                             $statusCode = $vessel->state === $sarawakId ? '23' : '58';
+    //                             break;
+    //                         default: //C3
+    //                             $statusCode = '60';
+    //                     }
+
+    //                     $applicationStatus = CodeMaster::getApplicationStatusFlowByCode($statusCode, 'single');
+    //                     if (!$applicationStatus || !$applicationStatus->id) {
+    //                         throw new \RuntimeException('Kod status tidak sah.');
+    //                     }
+
+    //                     $application->update([
+    //                         'application_status_id' => $applicationStatus->id,
+    //                         'is_appeal' => true,
+    //                         'updated_by' => $userId,
+    //                     ]);
+
+    //                     break;
+    //                 }
+    //         }
+
+    //         $this->createApplicationLog(
+    //             application: $application->id,
+    //             applicationStatusId: $applicationStatus->id,
+    //             remarks: $validated['remarks'] ?? $finalremarks,
+    //             reviewStatus: $finalReviewStatus ?? null,
+    //         );
+
+    //         DB::commit();
+    //         return to_route('PP-PVP-02.PEMOHON.INDEX')->with('success', 'Berjaya disimpan.');
+    //     } catch (\Throwable $e) {
+    //         DB::rollBack();
+    //         return back()->withInput()->with('error', 'Permohonan gagal disimpan. Sila cuba lagi. ' . $e->getMessage());
+    //     }
+    // }
+
     public function store(Request $request)
     {
-
         $applicationId = $request->query('application_id');
-        $vesselId = $request->input('vessel_id');
-        $vessel = Vessel::where('id', $vesselId)->latest('created_at')->first();
-        $application = Application::where('id', $applicationId)->latest('created_at')->first();
+        $vesselId      = $request->input('vessel_id');
 
-        $user = auth()->user();
-        $userId = $user->id;
+        $userId = auth()->id();
 
-        $currentForm = $request->input('current_form');
+        $currentForm  = $request->input('current_form');
         $allowedForms = ['formA', 'formB', 'formC', 'formD', 'SHIP_SURVEYOR', 'RAYUAN', 'formDeclaration'];
+
         if (!in_array($currentForm, $allowedForms, true)) {
             abort(422, 'Tab tidak sah.');
         }
 
-        // Validation map
+        // Load models properly
+        $vessel      = Vessel::findOrFail($vesselId);
+        $application = $applicationId ? Application::findOrFail($applicationId) : null;
+
+        // -------- Validation rules --------
+        $commonABC = [
+            'perakuan'    => ['required', 'string', 'max:100'],
+            'pemeriksaan' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png,doc,docx', 'max:10240'],
+        ];
+
         $rules = [
-            'formA' => [
-                'perakuan' => ['required', 'string', 'max:100'],
-                'pemeriksaan' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png,doc,docx', 'max:10240'],
-            ],
-            'formB' => [
-                'perakuan' => ['required', 'string', 'max:100'],
-                'pemeriksaan' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png,doc,docx', 'max:10240'],
-            ],
-            'formC' => [
-                'perakuan' => ['required', 'string', 'max:100'],
-                'pemeriksaan' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png,doc,docx', 'max:10240'],
-            ],
+            'formA' => $commonABC,
+            'formB' => $commonABC,
+            'formC' => $commonABC,
+
             'formD' => [
-                'perakuan' => ['required', ' '],
-                'pemeriksaan' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'], // 10MB
+                'perakuan'          => ['required', 'string', 'max:100'],
+                'pemeriksaan'       => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
                 'kawasan_tangkapan' => ['required', 'string', 'max:100'],
-                'spesies_ikan' => ['required', 'string', 'max:100'],
-                'file_description' => ['array'],
+                'spesies_ikan'      => ['required', 'string', 'max:100'],
+                'file_description'  => ['array'],
                 'file_description.*' => ['required_with:dokumen_sokongan.*', 'string', 'max:255'],
-                'dokumen_sokongan' => ['array'],
-                'dokumen_sokongan.*' => ['required_with:file_description.*', 'file', 'mimes:pdf,jpg,jpeg,png,doc,docx', 'max:10240'], // 5MB
+                'dokumen_sokongan'  => ['array'],
+                'dokumen_sokongan.*' => ['required_with:file_description.*', 'file', 'mimes:pdf,jpg,jpeg,png,doc,docx', 'max:10240'],
             ],
+
             'SHIP_SURVEYOR' => [
                 'report_file' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png,doc,docx', 'max:10240'],
             ],
+
             'RAYUAN' => [
-                'application_id' => ['required'],
-                'remarks' => ['required', 'string', 'max:5000'],
+                'application_id'    => ['required'],
+                'remarks'           => ['required', 'string', 'max:5000'],
                 'file_descriptions' => ['array'],
                 'file_descriptions.*' => ['nullable', 'string', 'max:255'],
-                'attachments' => ['array'],
-                'attachments.*' => ['file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'], // 5MB
+                'attachments'       => ['array'],
+                'attachments.*'     => ['file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
             ],
+
             'formDeclaration' => [],
         ];
+
         $messages = [
             'perakuan.required' => 'Perakuan diperlukan.',
             'pemeriksaan.required' => 'Fail pemeriksaan kesihatan diperlukan.',
@@ -310,221 +597,194 @@ class PEMOHONController extends Controller
         $validated = $request->validate($rules[$currentForm], $messages);
 
         DB::beginTransaction();
+
         try {
+            // defaults for logging
+            $finalRemarks      = $validated['remarks'] ?? null;
+            $finalReviewStatus = null;
+            $applicationStatus = null;
+
+            // helper: create new application with status code
+            $createNewApplication = function (string $typeCode, string $statusCode) use ($userId, $vessel) {
+                $typeId = CodeMaster::where('code', $typeCode)->value('id');
+                if (!$typeId) throw new \RuntimeException('Ralat Berlaku (jenis permohonan).');
+
+                $status = CodeMaster::getApplicationStatusFlowByCode($statusCode, 'single');
+                if (!$status?->id) throw new \RuntimeException('Ralat Berlaku (status).');
+
+                return [$this->createApplication($userId, $vessel->id, $typeId, $status->id), $status];
+            };
+
             switch ($currentForm) {
-                // -------------------- FORMS A–C --------------------
+
+                // -------- FORMS A–C --------
                 case 'formA':
                 case 'formB':
                 case 'formC': {
-
-                        $applicationTypeId = CodeMaster::where('code', 'PP-PVP-02-A')->value('id');
-                        if (!$applicationTypeId) {
-                            throw new \RuntimeException('Ralat Berlaku (jenis permohonan).');
-                        }
-
-                        // Status code 1 for A–C
-                        $statusObj = CodeMaster::getApplicationStatusFlowByCode('1', 'single');
-                        if (!$statusObj || !$statusObj->id) {
-                            throw new \RuntimeException('Ralat Berlaku (status).');
-                        }
-
-                        $application = $this->createApplication(
-                            $userId,
-                            $vessel->id,
-                            $applicationTypeId,
-                            $statusObj->id
-                        );
+                        [$application, $applicationStatus] = $createNewApplication('PP-PVP-02-A', '1');
 
                         if ($request->hasFile('pemeriksaan')) {
-                            [$storedPath, $originalName] = $this->storeUpload($request->file('pemeriksaan'), 'application/documents', 'pemeriksaan');
-                            $this->createDocument($application->id, $originalName, $storedPath);
+                            [$path, $original] = $this->storeUpload(
+                                $request->file('pemeriksaan'),
+                                'application/documents',
+                                'pemeriksaan'
+                            );
+                            $this->createDocument($application->id, $original, $path);
                         }
 
                         PP_PVP_Application::updateOrCreate(
                             ['application_id' => $application->id],
                             [
-                                'health_declaration' => $request->input('perakuan'),
-                                'atf_area' => null,
-                                'atf_species' => null,
-                                'created_by' => $userId,
-                                'updated_by' => $userId,
+                                'health_declaration' => $validated['perakuan'],
+                                'atf_area'           => null,
+                                'atf_species'        => null,
+                                'created_by'         => $userId,
+                                'updated_by'         => $userId,
                             ]
                         );
+
+                        $finalReviewStatus = ApplicationLog::ACT_PERMOHONAN_BARU;
 
                         break;
                     }
 
-                    // -------------------- FORM D --------------------
+                    // -------- FORM D --------
                 case 'formD': {
+                        [$application, $applicationStatus] = $createNewApplication('PP-PVP-02-A', '1');
 
-                        $applicationTypeId = CodeMaster::where('code', 'PP-PVP-02-A')->value('id'); // change if needed
-                        if (!$applicationTypeId) {
-                            throw new \RuntimeException('Ralat Berlaku (jenis permohonan).');
-                        }
-
-                        // Status code 1
-                        $statusObj = CodeMaster::getApplicationStatusFlowByCode('1', 'single');
-                        if (!$statusObj || !$statusObj->id) {
-                            throw new \RuntimeException('Ralat Berlaku (status).');
-                        }
-
-                        $application = $this->createApplication(
-                            $userId,
-                            $vessel->id,
-                            $applicationTypeId,
-                            $statusObj->id
-                        );
-
-                        // Required pemeriksaan (display name: human-friendly)
-                        [$pemeriksaanPath, $pemeriksaanOriginal] = $this->storeUpload(
+                        [$pemeriksaanPath] = $this->storeUpload(
                             $request->file('pemeriksaan'),
                             'application/documents',
                             'pemeriksaan'
                         );
-                        $this->createDocument($application->id, 'Laporan Pemeriksaan Kesihatan Nelayan', $pemeriksaanPath);
+                        $this->createDocument(
+                            $application->id,
+                            'Laporan Pemeriksaan Kesihatan Nelayan',
+                            $pemeriksaanPath
+                        );
 
-                        // Supporting docs: description as stored name
-                        $descs = $request->input('file_description', []);
-                        $docs = $request->file('dokumen_sokongan', []);
-                        if (is_array($docs)) {
-                            foreach ($docs as $i => $doc) {
-                                if (!$doc)
-                                    continue;
-                                [$path, $original] = $this->storeUpload($doc, 'application/documents', 'dokumen');
-                                $name = trim($descs[$i] ?? '') !== '' ? $descs[$i] : $original;
-                                $this->createDocument($application->id, $name, $path);
-                            }
+                        $descs = $validated['file_description'] ?? [];
+                        $docs  = $request->file('dokumen_sokongan', []);
+
+                        foreach ((array) $docs as $i => $doc) {
+                            if (!$doc) continue;
+                            [$path, $original] = $this->storeUpload($doc, 'application/documents', 'dokumen');
+                            $name = trim($descs[$i] ?? '') ?: $original;
+                            $this->createDocument($application->id, $name, $path);
                         }
 
                         PP_PVP_Application::updateOrCreate(
                             ['application_id' => $application->id],
                             [
-                                'health_declaration' => $request->input('perakuan'),
-                                'atf_area' => $request->input('kawasan_tangkapan'),
-                                'atf_species' => $request->input('spesies_ikan'),
-                                'created_by' => $userId,
-                                'updated_by' => $userId,
+                                'health_declaration' => $validated['perakuan'],
+                                'atf_area'           => $validated['kawasan_tangkapan'],
+                                'atf_species'        => $validated['spesies_ikan'],
+                                'created_by'         => $userId,
+                                'updated_by'         => $userId,
                             ]
                         );
+
+                        $finalReviewStatus = 'Permohonan Baru';
+
                         break;
                     }
 
-                    // -------------------- SHIP SURVEYOR REPORT --------------------
+                    // -------- SHIP SURVEYOR --------
                 case 'SHIP_SURVEYOR': {
 
                         if ($request->hasFile('report_file')) {
-                            [$storedPath, $originalName] = $this->storeUpload($request->file('report_file'), 'application/documents', 'ship_report');
-                            $this->createDocument($application->id, 'Laporan Pemeriksa Kapal', $storedPath);
+                            [$path] = $this->storeUpload(
+                                $request->file('report_file'),
+                                'application/documents',
+                                'ship_report'
+                            );
+                            $this->createDocument($application->id, 'Laporan Pemeriksa Kapal', $path);
                         }
 
-                        // Status code 54
-                        $statusObj = CodeMaster::getApplicationStatusFlowByCode('54', 'single');
-                        if (!$statusObj || !$statusObj->id) {
-                            throw new \RuntimeException('Ralat Berlaku (status).');
-                        }
+                        $applicationStatus = CodeMaster::getApplicationStatusFlowByCode('54', 'single');
+                        if (!$applicationStatus?->id) throw new \RuntimeException('Ralat Berlaku (status).');
 
                         $application->update([
-                            'application_status_id' => $statusObj->id,
-                            'updated_by' => $userId,
+                            'application_status_id' => $applicationStatus->id,
+                            'updated_by'            => $userId,
                         ]);
 
-                        $this->createApplicationLog(
-                            application: $application->id,
-                            applicationStatusId: $statusObj->id,
-                            remarks: null,
-                            reviewStatus: null,
-                        );
                         break;
                     }
 
-                    // -------------------- ATF Declaration --------------------
+                    // -------- DECLARATION --------
                 case 'formDeclaration': {
 
-                        $statusObj = CodeMaster::getApplicationStatusFlowByCode('89', 'single');
-
-                        if (!$statusObj || !$statusObj->id) {
-                            throw new \RuntimeException('Ralat Berlaku (status).');
-                        }
+                        $applicationStatus = CodeMaster::getApplicationStatusFlowByCode('89', 'single');
+                        if (!$applicationStatus?->id) throw new \RuntimeException('Ralat Berlaku (status).');
 
                         $application->update([
-                            'application_status_id' => $statusObj->id,
-                            'updated_by' => $userId,
+                            'application_status_id' => $applicationStatus->id,
+                            'updated_by'            => $userId,
                         ]);
 
-                        $this->createApplicationLog(
-                            application: $application->id,
-                            applicationStatusId: $statusObj->id,
-                            remarks: 'Perakuan telah dilakukan',
-                            reviewStatus: null,
-                        );
+                        $finalRemarks = $finalRemarks ?? 'Perakuan telah dilakukan';
 
                         break;
                     }
 
-                    // -------------------- RAYUAN --------------------
+                    // -------- RAYUAN --------
                 case 'RAYUAN': {
 
-                        // Upload attachments (each => its own document row)
                         $descs = $validated['file_descriptions'] ?? [];
                         $files = $request->file('attachments', []);
-                        foreach ($files as $idx => $file) {
-                            if (!$file)
-                                continue;
-                            [$storedPath, $originalName] = $this->storeUpload($file, 'application/documents', 'document');
-                            $displayName = isset($descs[$idx]) && trim($descs[$idx]) !== '' ? $descs[$idx] : $originalName;
-                            $this->createDocument($application->id, $displayName, $storedPath);
+
+                        foreach ((array) $files as $idx => $file) {
+                            if (!$file) continue;
+                            [$path, $original] = $this->storeUpload($file, 'application/documents', 'document');
+                            $display = trim($descs[$idx] ?? '') ?: $original;
+                            $this->createDocument($application->id, $display, $path);
                         }
 
-                        // Sarawak (code 13) => status 23, else 25
                         $sarawakId = CodeMaster::where('type', 'state')->where('code', '13')->value('id');
 
-                        $statusCode = (isset($vessel->state_id) && $vessel->state_id === $sarawakId) ? '23' : '25';
+                        $isSarawak = isset($vessel->state_id) && (int)$vessel->state_id === (int)$sarawakId;
 
-                        switch ($vessel->zone) {
-                            case 'A':
-                                $statusCode = $vessel->state === $sarawakId ? '23' : '25';
-                                break;
-                            case 'B':
-                            case 'C':
-                            case 'C2':
-                            case 'SKL':
-                            case 'MPPI':
-                                $statusCode = $vessel->state === $sarawakId ? '23' : '58';
-                                break;
-                            default: //C3
-                                $statusCode = '60';
-                        }
+                        $statusCode = match ($vessel->zone) {
+                            'A' => $isSarawak ? '23' : '25',
+                            'B', 'C', 'C2', 'SKL', 'MPPI' => $isSarawak ? '23' : '58',
+                            default => '60',
+                        };
 
-                        $statusObj = CodeMaster::getApplicationStatusFlowByCode($statusCode, 'single');
-                        if (!$statusObj || !$statusObj->id) {
-                            throw new \RuntimeException('Kod status tidak sah.');
-                        }
+                        $applicationStatus = CodeMaster::getApplicationStatusFlowByCode($statusCode, 'single');
+                        if (!$applicationStatus?->id) throw new \RuntimeException('Kod status tidak sah.');
 
                         $application->update([
-                            'application_status_id' => $statusObj->id,
-                            'is_appeal' => true,
-                            'updated_by' => $userId,
+                            'application_status_id' => $applicationStatus->id,
+                            'is_appeal'             => true,
+                            'updated_by'            => $userId,
                         ]);
 
-                        $this->createApplicationLog(
-                            application: $application->id,
-                            applicationStatusId: $statusObj->id,
-                            remarks: $validated['remarks'],
-                            reviewStatus: null,
-                        );
                         break;
                     }
             }
+
+            // -------- Centralized logging --------
+            if (!$applicationStatus?->id) {
+                throw new \RuntimeException('Status tidak ditetapkan untuk log.');
+            }
+
+            $this->createApplicationLog(
+                application: $application->id,
+                applicationStatusId: $applicationStatus->id,
+                remarks: $finalRemarks,
+                reviewStatus: $finalReviewStatus
+            );
 
             DB::commit();
             return to_route('PP-PVP-02.PEMOHON.INDEX')->with('success', 'Berjaya disimpan.');
         } catch (\Throwable $e) {
             DB::rollBack();
-            return back()->withInput()->with('error', 'Permohonan gagal disimpan. Sila cuba lagi. ' . $e->getMessage());
+            return back()
+                ->withInput()
+                ->with('error', 'Permohonan gagal disimpan. Sila cuba lagi. ' . $e->getMessage());
         }
     }
-
-    /* ==================== Helpers ==================== */
 
     private function createApplication($userId, $vesselId, $typeId, $statusId): Application
     {
