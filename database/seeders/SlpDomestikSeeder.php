@@ -16,10 +16,10 @@ class SlpDomestikSeeder extends Seeder
      */
     public function run(): void
     {
-        // Resolve created_by user id (username '111111111111') to avoid FK failures
-        $creator = DB::table('users')->where('username', '111111111111')->first();
-        $createdBy = $creator ? $creator->id : DB::table('users')->value('id');
 
+        // Resolve created_by user id (username '111111111111') to avoid FK failures
+        // $creator = DB::table('users')->where('username', '111111111111')->first();
+        // $createdBy = $creator ? $creator->id : DB::table('users')->value('id');
         // 1. Seed CodeMaster entries for SLP application types
         CodeMaster::seed('slp_application_type', 'PP-SLP-01-A', 'Pendaftaran / Melesen', 'Pendaftaran / Melesen', 1);
         CodeMaster::seed('slp_application_type', 'PP-SLP-01-B', 'Ganti Kulit', 'Ganti Kulit', 2);
@@ -40,7 +40,7 @@ class SlpDomestikSeeder extends Seeder
             'is_active' => 1,
             'is_menu' => 1,
             'is_parent_menu' => 1,
-            'created_by' => $createdBy,
+            'created_by' => '111111111111',
             'created_at' => now(),
         ]);
 
@@ -57,7 +57,7 @@ class SlpDomestikSeeder extends Seeder
             'is_active' => 1,
             'is_menu' => 1,
             'is_parent_menu' => 0,
-            'created_by' => $createdBy,
+            'created_by' => '111111111111',
             'created_at' => now(),
         ]);
 
@@ -74,7 +74,7 @@ class SlpDomestikSeeder extends Seeder
             'is_active' => 1,
             'is_menu' => 1,
             'is_parent_menu' => 0,
-            'created_by' => $createdBy,
+            'created_by' => '111111111111',
             'created_at' => now(),
         ]);
 
@@ -138,7 +138,5 @@ class SlpDomestikSeeder extends Seeder
                 'module_id' => $slpSemakan->id,
             ]);
         }
-
-        $this->command->info('SLP Domestik modules and permissions seeded successfully!');
     }
 }
