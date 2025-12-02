@@ -2,12 +2,12 @@
 
 namespace Database\Seeders;
 
-use App\Models\CodeMaster;
-use App\Models\Role;
-use App\Models\Systems\Module;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use App\Models\CodeMaster;
+use App\Models\Systems\Module;
+use App\Models\Role;
 
 class SlpDomestikSeeder extends Seeder
 {
@@ -78,50 +78,50 @@ class SlpDomestikSeeder extends Seeder
             'created_at' => now(),
         ]);
 
-        // 5. Get all required roles
-        $pemohonRoles = Role::whereIn('name', [
-            'PEMOHON',
-            'PEMOHON KERANG-KERANGAN',
-            'PEMOHON LESEN VESEL (NELAYAN DARAT)',
-            'PEMOHON LESEN VESEL (NELAYAN LAUT)',
-        ])->get();
+		$pegawaiRoles = Role::whereIn('name', [
+			'FAD(D)',
+			'KDP',
+			'PENGARAH PERIKANAN NEGERI',
+			'PPN',
+			'PEMBANTU PERIKANAN NEGERI',
+			'PEMBANTU PERIKANAN NEGERI JOHOR',
+			'PEMBANTU PERIKANAN NEGERI KEDAH',
+			'PEMBANTU PERIKANAN NEGERI KELANTAN',
+			'PEMBANTU PERIKANAN NEGERI MELAKA',
+			'PEMBANTU PERIKANAN NEGERI PAHANG',
+			'PENGARAH PERIKANAN NEGERI (PPN) KELANTAN',
+			'PENGARAH PERIKANAN NEGERI JOHOR',
+			'PENGARAH PERIKANAN NEGERI KEDAH',
+			'PENGARAH PERIKANAN NEGERI KELANTAN',
+			'PENGARAH PERIKANAN NEGERI MELAKA',
+			'PENGARAH PERIKANAN NEGERI PAHANG',
+			'PPL',
+			'PPLD',
+			'PPT',
+			'KCL',
+			'KCLD',
+			'KCT',
+			'PK(SPT)',
+			'KCSPT(N)',
+			'KCSPT NEGERI PAHANG',
+		])->get();
 
-        $pegawaiRoles = Role::whereIn('name', [
-            'FAD(D)',
-            'KDP',
-            'PENGARAH PERIKANAN NEGERI',
-            'PPN',
-            'PEMBANTU PERIKANAN NEGERI',
-            'PEMBANTU PERIKANAN NEGERI JOHOR',
-            'PEMBANTU PERIKANAN NEGERI KEDAH',
-            'PEMBANTU PERIKANAN NEGERI KELANTAN',
-            'PEMBANTU PERIKANAN NEGERI MELAKA',
-            'PEMBANTU PERIKANAN NEGERI PAHANG',
-            'PENGARAH PERIKANAN NEGERI (PPN) KELANTAN',
-            'PENGARAH PERIKANAN NEGERI JOHOR',
-            'PENGARAH PERIKANAN NEGERI KEDAH',
-            'PENGARAH PERIKANAN NEGERI KELANTAN',
-            'PENGARAH PERIKANAN NEGERI MELAKA',
-            'PENGARAH PERIKANAN NEGERI PAHANG',
-            'PPL',
-            'PPLD',
-            'PPT',
-            'KCL',
-            'KCLD',
-            'KCT',
-            'PK(SPT)',
-            'KCSPT(N)',
-            'KCSPT NEGERI PAHANG',
-        ])->get();
+		// 6. Assign Parent Module (SLP Domestik) to ALL roles (pemohon + pegawai)
+		$allSlpRoles = $pemohonRoles->merge($pegawaiRoles);
+		foreach ($allSlpRoles as $role) {
+			DB::table('role_module')->insert([
+				'role_id' => $role->id,
+				'module_id' => $slpDomestikParent->id,
+			]);
+		}
 
-        // 6. Assign Parent Module (SLP Domestik) to ALL roles (pemohon + pegawai)
-        $allSlpRoles = $pemohonRoles->merge($pegawaiRoles);
-        foreach ($allSlpRoles as $role) {
-            DB::table('role_module')->insert([
-                'role_id' => $role->id,
-                'module_id' => $slpDomestikParent->id,
-            ]);
-        }
+		// 7. Assign "Permohonan" submenu to PEMOHON roles only
+		foreach ($pemohonRoles as $role) {
+			DB::table('role_module')->insert([
+				'role_id' => $role->id,
+				'module_id' => $slpPermohonan->id,
+			]);
+		}
 
         // 7. Assign "Permohonan" submenu to PEMOHON roles only
         foreach ($pemohonRoles as $role) {

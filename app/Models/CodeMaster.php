@@ -33,7 +33,7 @@ class CodeMaster extends Model
      */
     // App\Models\CodeMaster.php
 
-    
+
 
     protected $fillable = [
         'parent_id',
@@ -119,7 +119,7 @@ class CodeMaster extends Model
     /**
      * New method added for your scope filtering.
      * Get IDs of CodeMaster entries filtered by type and one or more codes.
-     * 
+     *
      * @param string $type The type field to filter by.
      * @param string|array|null $codes One code or array of codes to filter by. If null, returns all IDs for type.
      * @return array IDs matching the criteria.
@@ -227,10 +227,6 @@ class CodeMaster extends Model
             ->value('id'); // ✅ Returns a single ID (scalar)
     }
 
-    public function jetties()
-    {
-        return $this->hasMany(\App\Models\NelayanDarat\Jetty::class, 'district_id');
-    }
     public static function getApplicationTypeByCode(string|array $code)
     {
         $query = self::where('type', 'application_type');
