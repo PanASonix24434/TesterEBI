@@ -6,7 +6,7 @@
     $activeIndex = array_search($activeTab, $tabOrder, true) ?? 0;
 @endphp
 
-@push('styles')
+{{-- @push('styles')
 <style type="text/css">
     .nav-link { border-bottom: none !important; }
     .nav.nav-tabs { border-bottom: none !important; }
@@ -17,7 +17,48 @@
         opacity: 0.6;
     }
 </style>
+@endpush --}}
+@push('styles')
+<style type="text/css">
+
+    /* Follow template structure */
+    .form-label { font-weight: 600; }
+    .nav-link { border-bottom: none !important; }
+    .nav.nav-tabs { border-bottom: none !important; }
+
+    /* Active tab – follow template */
+    .nav-tabs {
+        background-color: #4d2d90;
+        border-radius: 0.375rem;
+        padding: 0.25rem;
+    }
+
+    .nav-link {
+        border-radius: 0.35rem;
+    }
+
+    .nav-link.active {
+        background-color: #f3f1ff !important;
+        color: #4d2d90 !important;
+        border-color: transparent;
+    }
+
+    .nav-tabs .nav-link:not(.active) {
+        color: #ffffff !important;
+        background-color: transparent;
+        border-color: transparent;
+    }
+
+    /* Disabled tab – your requirement */
+    .nav-tabs .nav-link.disabled {
+        pointer-events: none;
+        user-select: none;
+        opacity: 0.6;
+    }
+
+</style>
 @endpush
+
 
 @section('content')
 <!-- Page Content -->
@@ -44,7 +85,7 @@
             <!-- Laporan Card -->
             <div class="card mb-4">
                 <div class="card-header bg-primary">
-                    <h4 class="mb-0" style="color:white;">Laporan Pemantauan Kemajuan</h4>
+                    <h4 class="mb-0" style="color:white;">Laporan Pemantauan Kemajuan 50%</h4>
                 </div>
                 <div class="card-body">
                     <ul class="nav nav-tabs" id="laporanTab" role="tablist">

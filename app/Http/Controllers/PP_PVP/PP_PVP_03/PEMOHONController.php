@@ -52,7 +52,7 @@ class PEMOHONController extends Controller
             ->whereIn('application_type_id', $applicationType)
             ->where('user_id', $user->id)
             ->whereHas('vessel', fn($q) => $q->where('zone', '!=', 'SAMPAN'))
-            ->with(['vessel', 'status_application'])
+            ->with(['vessel', 'status_application','pin'])
             ->latest()
             ->get();
 

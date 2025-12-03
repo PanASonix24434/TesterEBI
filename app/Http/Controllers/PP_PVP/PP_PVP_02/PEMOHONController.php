@@ -52,7 +52,7 @@ class PEMOHONController extends Controller
             ->whereIn('application_type_id', $applicationType)
             ->where('user_id', $user->id)
             ->whereHas('vessel', fn($q) => $q->where('zone', '!=', 'SAMPAN'))
-            ->with(['vessel', 'status_application'])
+            ->with(['vessel', 'status_application', 'pin'])
             ->latest()
             ->get();
 
@@ -90,8 +90,6 @@ class PEMOHONController extends Controller
         $currentUrlPath = '/' . request()->segment(1) . '/' . request()->segment(2);
         $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
 
-        $certificate = PantasCertificate::where('user_id', $user->id)->latest()->first();
-
         $vessels = Vessel::where('user_id', $user->id)
             ->where(fn($q) => $q->where('zone', '!=', 'SAMPAN')->orWhereNull('zone'))
             ->whereDoesntHave('applicationHas', function ($q) {
@@ -110,7 +108,7 @@ class PEMOHONController extends Controller
             'applicationType',
             'applicationTypeId',
             'moduleName',
-            'certificate',
+
             'vessels',
 
         ));
@@ -140,6 +138,8 @@ class PEMOHONController extends Controller
             default => throw new \RuntimeException('Ralat Berlaku'),
         };
 
+        $certificate = PantasCertificate::where('user_id', $user->id)->latest()->first();
+
         return view('app.PP-PVP.PP_PVP_02.PEMOHON.form', compact(
             'user',
             'roleName',
@@ -147,7 +147,8 @@ class PEMOHONController extends Controller
             'applicationTypeId',
             'moduleName',
             'formScreen',
-            'vessel'
+            'vessel',
+            'certificate'
         ));
     }
 

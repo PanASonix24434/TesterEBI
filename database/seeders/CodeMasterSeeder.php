@@ -586,5 +586,57 @@ class CodeMasterSeeder extends Seeder
     // CodeMaster::seed('base_transfer_status', null, 'SOKONGAN PK', 'DIPROSES IBU PEJABAT', 53);
     // CodeMaster::seed('base_transfer_status', null, 'KEPUTUSAN KP', 'DIPROSES IBU PEJABAT', 54);
     // ===================  PK PINDAH PANGKALAN - IRFAN  =================
+
+    // ============ APPLICATION STATUS (SLP) ============
+
+    // // Draft / Disimpan (code '0')
+    // CodeMaster::seed(
+    //     'application_status',   // type
+    //     '0',                    // code
+    //     'DISIMPAN',             // name
+    //     'DISIMPAN',             // name_ms
+    //     1                       // order
+    // );
+
+    // // Submitted
+    // CodeMaster::seed(
+    //     'application_status',
+    //     'DIHANTAR',
+    //     'DIHANTAR',
+    //     'DIHANTAR',
+    //     2
+    // );
+
+    // // Under review
+    // CodeMaster::seed(
+    //     'application_status',
+    //     'DISEMAK',
+    //     'DISEMAK',
+    //     'DISEMAK',
+    //     3
+    // );
+
+    // // Approved
+    // CodeMaster::seed(
+    //     'application_status',
+    //     'DILULUSKAN',
+    //     'DILULUSKAN',
+    //     'DILULUSKAN',
+    //     4
+    // );
+
+    // // Rejected
+    // CodeMaster::seed(
+    //     'application_status',
+    //     'TIDAK_DILULUSKAN',
+    //     'TIDAK DILULUSKAN',
+    //     'TIDAK DILULUSKAN',
+    //     5
+    // );
+
+
+
+
+
   }
 }

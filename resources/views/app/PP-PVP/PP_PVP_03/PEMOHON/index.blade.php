@@ -111,6 +111,10 @@
                                                                 @endif
                                                             @endif
 
+                                                            @if ($app->pin->pin_plain)
+                                                                ({{ $app->pin->pin_plain }})
+                                                            @endif
+
                                                         </td>
                                                     </tr>
                                                 @empty

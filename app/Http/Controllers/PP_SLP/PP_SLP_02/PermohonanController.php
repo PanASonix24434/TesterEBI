@@ -11,6 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Log;
 
 class PermohonanController extends Controller
 {
@@ -103,7 +104,7 @@ class PermohonanController extends Controller
 				'crew' => $crew
 			]);
 		} catch (\Exception $e) {
-			\Log::error('getVesselDetails error', [
+			Log::error('getVesselDetails error', [
 				'vessel_id' => $id,
 				'error' => $e->getMessage(),
 				'trace' => $e->getTraceAsString()
@@ -118,7 +119,7 @@ class PermohonanController extends Controller
 	public function store(Request $request)
 	{
 		// Log incoming request for debugging
-		\Log::info('SLP Luar Negara store request', [
+		Log::info('SLP Luar Negara store request', [
 			'user_id' => auth()->id(),
 			'action' => $request->action,
 			'all_fields' => $request->all(),
@@ -170,7 +171,7 @@ class PermohonanController extends Controller
 		try {
 			$validated = $request->validate($rules);
 		} catch (\Illuminate\Validation\ValidationException $e) {
-			\Log::error('SLP Luar Negara validation failed', [
+			Log::error('SLP Luar Negara validation failed', [
 				'errors' => $e->errors(),
 				'user_id' => auth()->id()
 			]);
@@ -317,7 +318,7 @@ class PermohonanController extends Controller
 
 		} catch (\Exception $e) {
 			DB::rollBack();
-			\Log::error('SLP Luar Negara store error', [
+			Log::error('SLP Luar Negara store error', [
 				'user_id' => auth()->id(),
 				'error' => $e->getMessage(),
 				'trace' => $e->getTraceAsString()
@@ -445,7 +446,7 @@ class PermohonanController extends Controller
 		}
 
 		// Log incoming request for debugging
-		\Log::info('SLP Luar Negara update request', [
+		Log::info('SLP Luar Negara update request', [
 			'user_id' => auth()->id(),
 			'action' => $request->action,
 			'id' => $id
@@ -493,7 +494,7 @@ class PermohonanController extends Controller
 		try {
 			$validated = $request->validate($rules);
 		} catch (\Illuminate\Validation\ValidationException $e) {
-			\Log::error('SLP Luar Negara update validation failed', [
+			Log::error('SLP Luar Negara update validation failed', [
 				'errors' => $e->errors(),
 				'user_id' => auth()->id()
 			]);
@@ -647,7 +648,7 @@ class PermohonanController extends Controller
 
 		} catch (\Exception $e) {
 			DB::rollBack();
-			\Log::error('SLP Luar Negara update error', [
+			Log::error('SLP Luar Negara update error', [
 				'user_id' => auth()->id(),
 				'error' => $e->getMessage(),
 				'trace' => $e->getTraceAsString()

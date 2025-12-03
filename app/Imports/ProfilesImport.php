@@ -23,34 +23,32 @@ class ProfilesImport extends StringValueBinder implements
 {
     /** @var array<string,int|string> */
     private $statesMap;
+
     /** @var array<string,int|string> */
-    private $parliamentMap;
+    private $parliamentMap; // by NAME
+
     /** @var array<string,int|string> */
-    private $seatMap;
+    private $seatMap; // by NAME
+
     private $userTypeId;
     private $poskodAsString;
     private $defaultNoPhone;
 
     public function __construct($poskodAsString = true, $defaultNoPhone = '')
     {
-        // Preload lookups ONCE (not per-row)
         $this->statesMap = CodeMaster::where('type', 'state')
             ->get(['id', 'name'])
-            ->mapWithKeys(function ($cm) {
-                return [strtoupper($cm->name) => $cm->id];
-            })
+            ->mapWithKeys(fn ($cm) => [strtoupper(trim($cm->name)) => $cm->id])
             ->toArray();
 
-        $this->parliamentMap = Parliament::pluck('id', 'parliament_code')
-            ->mapWithKeys(function ($id, $code) {
-                return [strtoupper($code) => $id];
-            })
+        // ✅ PARLIAMENT column is parliament_name
+        $this->parliamentMap = Parliament::pluck('id', 'parliament_name')
+            ->mapWithKeys(fn ($id, $name) => [strtoupper(trim((string) $name)) => $id])
             ->toArray();
 
-        $this->seatMap = ParliamentSeat::pluck('id', 'parliament_seat_code')
-            ->mapWithKeys(function ($id, $code) {
-                return [strtoupper($code) => $id];
-            })
+        // ✅ SEAT column is parliament_seat_name
+        $this->seatMap = ParliamentSeat::pluck('id', 'parliament_seat_name')
+            ->mapWithKeys(fn ($id, $name) => [strtoupper(trim((string) $name)) => $id])
             ->toArray();
 
         $this->userTypeId = CodeMaster::where('type', 'user_type')
@@ -67,52 +65,62 @@ class ProfilesImport extends StringValueBinder implements
             throw new \RuntimeException('Missing codemaster for user_type=2');
         }
 
-        // Normalize headers to UPPERCASE keys
-        $r   = $row->toArray();
-        $row = [];
+        // Normalize headers to UPPERCASE keys (keep underscores)
+        $r = $row->toArray();
+        $data = [];
         foreach ($r as $k => $v) {
-            $row[strtoupper((string) $k)] = $v;
+            $data[strtoupper((string) $k)] = $v;
         }
 
-        // Required
-        $name = trim((string)(isset($row['NAMA']) ? $row['NAMA'] : ''));
-        $noKp = trim((string)(isset($row['NO_KP']) ? $row['NO_KP'] : ''));
+        $rowNum = $row->getIndex();
+
+        // Required fields
+        $name = trim((string) ($data['NAMA'] ?? ''));
+        $noKp = trim((string) ($data['NO_KP'] ?? ''));
 
         if ($name === '' && $noKp === '') {
-            return; // skip empty row
+            return;
         }
 
         if ($name === '' || $noKp === '') {
-            $rowNum = isset($row['__rowNum']) ? $row['__rowNum'] : '';
             throw new \RuntimeException("Row {$rowNum}: missing NAMA or NO_KP");
         }
 
-        // Find user
+        // Clean KP to match users.username (remove spaces/hyphens)
+        $noKp = $this->cleanNumber($noKp);
+
         $user = User::where('username', $noKp)->first();
         if (! $user) {
-            $rowNum = isset($row['__rowNum']) ? $row['__rowNum'] : '';
             throw new \RuntimeException("Row {$rowNum}: user not found for NO_KP {$noKp}");
         }
 
         // Optional columns
-        $alamat1 = isset($row['ADDRESS1']) ? $row['ADDRESS1'] : null;
-        $alamat2 = isset($row['ADDRESS2']) ? $row['ADDRESS2'] : null;
-        $alamat3 = isset($row['ADDRESS3']) ? $row['ADDRESS3'] : null;
-        $bandar  = isset($row['BANDAR'])   ? $row['BANDAR']   : null;
-        $negeri  = isset($row['NEGERI'])   ? $row['NEGERI']   : null;
+        $alamat1 = $data['ALAMAT1'] ?? null;
+        $alamat2 = $data['ALAMAT2'] ?? null;
+        $alamat3 = $data['ALAMAT3'] ?? null;
+        $bandar  = $data['BANDAR']  ?? null;
+        $negeri  = $data['NEGERI']  ?? null;
 
-        $poskod  = $this->preparePoskod(isset($row['POSKOD']) ? $row['POSKOD'] : null);
-        $phone   = isset($row['TEL_BIMBIT']) ? (string) $row['TEL_BIMBIT'] : $this->defaultNoPhone;
+        $poskod = $this->preparePoskod($data['POSKOD'] ?? null);
 
-        // Codes
-        $kodParl = $this->cleanParlCode(isset($row['KOD_PARLIMEN']) ? $row['KOD_PARLIMEN'] : null);
-        $kodDun  = $this->cleanDunCode(isset($row['KOD_DUN']) ? $row['KOD_DUN'] : null);
+        // TEL_BIMBIT: remove '-' & spaces, keep only digits if possible
+        $rawPhone = $this->pick($data, ['TEL_BIMBIT', 'NO_BIMBIT', 'TEL']);
+        $phone = $this->cleanPhone($rawPhone);
 
-        $stateId          = $negeri ? (isset($this->statesMap[strtoupper((string) $negeri)]) ? $this->statesMap[strtoupper((string) $negeri)] : null) : null;
-        $parliamentId     = $kodParl ? (isset($this->parliamentMap[strtoupper($kodParl)]) ? $this->parliamentMap[strtoupper($kodParl)] : null) : null;
-        $parliamentSeatId = $kodDun  ? (isset($this->seatMap[strtoupper($kodDun)]) ? $this->seatMap[strtoupper($kodDun)] : null) : null;
+        // ====== STATE ======
+        $stateKey = $this->normalizeState($negeri);
+        $stateId  = $stateKey ? ($this->statesMap[$stateKey] ?? null) : null;
 
-        // Upsert profile
+        // ====== PARLIAMENT (name only OR old "P.xxx Name") ======
+        $rawParl  = $this->pick($data, ['KOD_PARLIMEN', 'PARLIMEN']);
+        $parlKey  = $this->normalizeParliamentOrSeat($rawParl);
+        $parliamentId = $parlKey ? ($this->parliamentMap[$parlKey] ?? null) : null;
+
+        // ====== DUN/SEAT (name only OR old "N.xx Name") ======
+        $rawDun   = $this->pick($data, ['KOD_DUN', 'DUN', 'PARLIMEN_SEAT']);
+        $seatKey  = $this->normalizeParliamentOrSeat($rawDun);
+        $parliamentSeatId = $seatKey ? ($this->seatMap[$seatKey] ?? null) : null;
+
         $profile = ProfileUsers::firstOrNew(['user_id' => $user->id]);
         if (! $profile->exists) {
             $profile->id = (string) Str::uuid();
@@ -141,20 +149,73 @@ class ProfilesImport extends StringValueBinder implements
         return 1000;
     }
 
-    private function cleanParlCode($raw)
+    private function pick(array $data, array $keys)
     {
-        if (! $raw) {
-            return null;
+        foreach ($keys as $k) {
+            $key = strtoupper($k);
+            if (array_key_exists($key, $data) && $data[$key] !== null && $data[$key] !== '') {
+                return $data[$key];
+            }
         }
-        return ltrim(strtoupper($raw), 'P');
+        return null;
     }
 
-    private function cleanDunCode($raw)
+    private function cleanNumber(?string $val): ?string
     {
-        if (! $raw) {
-            return null;
+        if ($val === null) return null;
+        return preg_replace('/[\s-]+/', '', $val);
+    }
+
+    private function cleanPhone($raw): string
+    {
+        if ($raw === null || $raw === '') {
+            return $this->defaultNoPhone;
         }
-        return ltrim(strtoupper($raw), 'N');
+
+        $s = $this->cleanNumber((string) $raw);
+
+        // If after cleaning there are no digits, fallback
+        $digits = preg_replace('/\D+/', '', $s);
+        return $digits !== '' ? $digits : $this->defaultNoPhone;
+    }
+
+    /**
+     * Normalize state names / aliases from Excel
+     */
+    private function normalizeState($negeri): ?string
+    {
+        if (! $negeri) return null;
+
+        $n = strtoupper(trim((string) $negeri));
+
+        $aliases = [
+            'KL'               => 'W.P. KUALA LUMPUR',
+            'KUALA LUMPUR'     => 'W.P. KUALA LUMPUR',
+            'WP KUALA LUMPUR'  => 'W.P. KUALA LUMPUR',
+            'W.P KUALA LUMPUR' => 'W.P. KUALA LUMPUR',
+            'PUTRAJAYA'        => 'W.P. PUTRAJAYA',
+            'WP PUTRAJAYA'     => 'W.P. PUTRAJAYA',
+            'LABUAN'           => 'W.P. LABUAN',
+            'WP LABUAN'        => 'W.P. LABUAN',
+        ];
+
+        return $aliases[$n] ?? $n;
+    }
+
+    /**
+     * Accept name-only, or strip old prefixes like "P.192 Mas Gading"
+     * and "N.01 Opar", then uppercase for map lookup.
+     */
+    private function normalizeParliamentOrSeat($val): ?string
+    {
+        if (! $val) return null;
+
+        $s = trim((string) $val);
+
+        // strip leading "P.xxx " or "N.xx " if present
+        $s = preg_replace('/^[A-Z]\.\d+\s*/', '', $s);
+
+        return strtoupper(trim($s)) ?: null;
     }
 
     private function preparePoskod($raw)

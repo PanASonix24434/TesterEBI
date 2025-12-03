@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Mail\SlpDomestikApproval;
+use Illuminate\Support\Facades\Log;
 
 class PegawaiController extends Controller
 {
@@ -151,7 +152,7 @@ class PegawaiController extends Controller
     public function semakan(Request $request, $id)
     {
         // Debug logging
-        \Log::info('Semakan request received', [
+        Log::info('Semakan request received', [
             'id' => $id,
             'data' => $request->all(),
             'user_id' => auth()->id()
@@ -370,7 +371,7 @@ class PegawaiController extends Controller
                         Mail::to($applicant->email)->send(new SlpDomestikApproval($emailData));
                     }
                 } catch (\Exception $e) {
-                    \Log::error('Failed to send SLP Domestik approval email: ' . $e->getMessage());
+                    Log::error('Failed to send SLP Domestik approval email: ' . $e->getMessage());
                 }
                 
                 // Route after STAGE8 decision
@@ -539,7 +540,7 @@ class PegawaiController extends Controller
             return response()->json(['success' => true]);
         } catch (\Throwable $e) {
             DB::rollBack();
-            \Log::error('Semakan error', [
+            Log::error('Semakan error', [
                 'id' => $id,
                 'error' => $e->getMessage(),
                 'trace' => $e->getTraceAsString()

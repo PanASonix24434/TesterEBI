@@ -51,7 +51,6 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                             
 
                                                 @forelse ($applications as $i => $app)
                                                     <tr>
@@ -96,9 +95,8 @@
                                                                     @endisset
                                                                 </a>
                                                             @endif
-
-                                                            @if ($app->pin->pin_plain)
-                                                                ({{ $app->pin->pin_plain }})
+                                                            @if (optional($app->pin)->pin_plain)
+                                                                {{ $app->pin->pin_plain }}
                                                             @endif
 
                                                         </td>

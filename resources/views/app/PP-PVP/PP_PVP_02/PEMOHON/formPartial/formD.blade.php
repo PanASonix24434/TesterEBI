@@ -52,17 +52,19 @@
 </div>
 <hr>
 
-<div class="row">
+<div class="row g-3">
     <!-- Nombor Siri Kursus -->
     <div class="col-md-6">
         <label for="no_siri_kursus" class="form-label">Nombor Siri Kursus</label>
-        <input type="text" id="no_siri_kursus" name="no_siri_kursus" class="form-control" value="KRS-001-2024" readonly>
+        <input type="text" id="no_siri_kursus" name="no_siri_kursus" class="form-control" value="{{ $certificate->batch->batch_code ?? '-' }}"
+            readonly>
     </div>
 
     <!-- Nombor Siri Sijil -->
     <div class="col-md-6">
         <label for="no_siri_sijil" class="form-label">Nombor Siri Sijil</label>
-        <input type="text" id="no_siri_sijil" name="no_siri_sijil" class="form-control" value="SJL-12345" readonly>
+        <input type="text" id="no_siri_sijil" name="no_siri_sijil" class="form-control" value="{{ $certificate->certificate_number ?? '-' }}"
+            readonly>
     </div>
 </div>
 

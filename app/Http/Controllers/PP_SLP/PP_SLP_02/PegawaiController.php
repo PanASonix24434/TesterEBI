@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class PegawaiController extends Controller
 {
@@ -145,7 +146,7 @@ class PegawaiController extends Controller
 	public function semakan(Request $request, $id)
 	{
 		// Debug logging
-		\Log::info('Semakan request received for SLP Luar Negara', [
+		Log::info('Semakan request received for SLP Luar Negara', [
 			'id' => $id,
 			'data' => $request->all(),
 			'user_id' => auth()->id()
@@ -251,7 +252,7 @@ class PegawaiController extends Controller
 						\Mail::to($applicant->email)->send(new \App\Mail\SlpLuarNegaraApproval($emailData));
 					}
 				} catch (\Exception $e) {
-					\Log::error('Failed to send SLP Luar Negara approval email: ' . $e->getMessage());
+					Log::error('Failed to send SLP Luar Negara approval email: ' . $e->getMessage());
 				}
 				
 				// Route after PK_SPT decision
@@ -362,7 +363,7 @@ class PegawaiController extends Controller
 			return response()->json(['success' => true]);
 		} catch (\Throwable $e) {
 			DB::rollBack();
-			\Log::error('Semakan error for SLP Luar Negara', [
+			Log::error('Semakan error for SLP Luar Negara', [
 				'id' => $id,
 				'error' => $e->getMessage(),
 				'trace' => $e->getTraceAsString()

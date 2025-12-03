@@ -11,6 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Log;
 
 class PermohonanController extends Controller
 {
@@ -101,7 +102,7 @@ class PermohonanController extends Controller
     public function store(Request $request)
     {
         // Log incoming request for debugging
-        \Log::info('SLP Domestik store request', [
+        Log::info('SLP Domestik store request', [
             'user_id' => auth()->id(),
             'action' => $request->action,
             'data' => $request->except(['_token'])
@@ -265,7 +266,7 @@ class PermohonanController extends Controller
 
         } catch (\Exception $e) {
             DB::rollBack();
-            \Log::error('SLP Domestik store error', [
+            Log::error('SLP Domestik store error', [
                 'user_id' => auth()->id(),
                 'error' => $e->getMessage(),
                 'trace' => $e->getTraceAsString()

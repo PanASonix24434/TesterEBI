@@ -8,7 +8,7 @@ use App\Imports\ProfilesImport;
 
 class ProfileExcelSeeder extends Seeder
 {
-    private const RELATIVE_XLSX = 'app/public/dataMigration/Nelayan_Darat.xlsx';
+    private const RELATIVE_XLSX = 'app/public/dataMigration/Nelayan_Darat.csv';
 
     public function run(): void
     {

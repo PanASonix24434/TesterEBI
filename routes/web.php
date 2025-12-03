@@ -3697,7 +3697,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         Route::post('save', 'saveform')->name('saveform');
         route::get('license/create', 'form')->name('form');
         route::get('license/{id}', 'formview')->name('formview');
-    });
+        });
 
     include_once __DIR__ . '/PP_GK_01.php';
 
@@ -3851,7 +3851,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
         // KPV01 dan KPV02 END NAZRAN
     });
 
-    Route::get('/document/pkn', [PublicController::class, 'downloadPKN'])->name('public.download.pkn');
+    Route::get('/document/pkn/download', [PublicController::class, 'downloadPKN'])->name('public.download.pkn');
     Route::get('/documents/{document}/download', [PublicController::class, 'downloadDocument'])->name('public.documents.download');
     Route::get('/documents/{document}/view', [PublicController::class, 'viewDocument'])->name('public.documents.view');
     Route::get('/receipts/{receipt}/view', [PublicController::class, 'veiwReceipt'])->name('public.receipts.view');
@@ -4220,6 +4220,80 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
                 Route::post('/submit/{id}', 'VeselMppi\BDN\pegawai\janasuratKickoffController@submit')->name('submit');
             });
 
+        // Rayuan routes (MUST be before wildcard routes)
+        Route::get('/rayuan', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'rayuan'])->name('rayuan');
+        Route::post('/rayuan', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'submitRayuan'])->name('rayuan.submit');
+        Route::get('/rayuan/{rayuan}/edit', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'editRayuan'])->name('rayuan.edit');
+        Route::post('/rayuan/{rayuan}/update', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'updateRayuan'])->name('rayuan.update');
+
+        // Wildcard routes (MUST be after specific routes)
+        Route::get('/{id}/edit', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'edit'])->name('edit');
+        Route::post('/{id}', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'update'])->name('update');
+        Route::post('/{id}/submit', [\App\Http\Controllers\PeralatanTambahan\ApplicationController::class, 'submit'])->name('submit');
+        // });
+
+        Route::prefix('peralatan-tambahan/semakan')
+            ->name('peralatan-tambahan.semakan.')
+            ->middleware(['auth'])
+            ->group(function () {
+                // Route::get('/', [ReviewController::class, 'index'])->name('index');
+                // Route::get('{id}/show', [ReviewController::class, 'show'])->name('show');
+                // Route::get('rayuan/{id}/show', [ReviewController::class, 'showRayuan'])->name('show-rayuan');
+                // Route::post('{id}/submit-action', [ReviewController::class, 'submitAction'])->name('submit-action');
+                // Route::post('rayuan/{id}/submit-action', [ReviewController::class, 'submitRayuanAction'])->name('submit-rayuan-action');
+            });
+
+
+        //      // PP_SLP_01
+        // Route::group(['prefix' => 'slp-domestik', 'as' => 'slp-domestik.'], function () {
+        //     Route::get('/get-vessel-details/{id}', [PP_SLP_01\PermohonanController::class, 'getVesselDetails'])->name('get-vessel-details');
+
+        //     Route::group(['prefix' => 'permohonan', 'as' => 'permohonan.'], function () {
+        //         Route::get('/', [PP_SLP_01\PermohonanController::class, 'index'])->name('index');
+        //         Route::get('/create', [PP_SLP_01\PermohonanController::class, 'create'])->name('create');
+        //         Route::post('/store', [PP_SLP_01\PermohonanController::class, 'store'])->name('store');
+        //         Route::get('/{id}/show', [PP_SLP_01\PermohonanController::class, 'show'])->name('show');
+        //         Route::get('/{id}/edit', [PP_SLP_01\PermohonanController::class, 'edit'])->name('edit');
+        //         Route::put('/{id}/update', [PP_SLP_01\PermohonanController::class, 'update'])->name('update');
+        //         Route::delete('/{id}', [PP_SLP_01\PermohonanController::class, 'destroy'])->name('destroy');
+        //         // Status timeline
+        //         Route::get('/{id}/status/{historyId}', [PP_SLP_01\PermohonanController::class, 'viewStatusDetails'])->name('status.details');
+        //         Route::get('/{id}/document/{historyId}', [PP_SLP_01\PermohonanController::class, 'viewDocument'])->name('document.view');
+        //     });
+
+        //     // Pegawai views
+        //     Route::group(['prefix' => 'pegawai', 'as' => 'pegawai.'], function () {
+        //         Route::get('/', [PP_SLP_01\PegawaiController::class, 'index'])->name('index');
+        //         Route::get('/{id}/show', [PP_SLP_01\PegawaiController::class, 'show'])->name('show');
+        //         Route::post('/{id}/semakan', [PP_SLP_01\PegawaiController::class, 'semakan'])->name('semakan');
+        //     });
+        // });
+
+        // PP_SLP_02
+        Route::group(['prefix' => 'slp-luar-negara', 'as' => 'slp-luar-negara.'], function () {
+            Route::get('/get-vessel-details/{id}', [PP_SLP_02\PermohonanController::class, 'getVesselDetails'])->name('get-vessel-details');
+
+            Route::group(['prefix' => 'permohonan', 'as' => 'permohonan.'], function () {
+                Route::get('/', [PP_SLP_02\PermohonanController::class, 'index'])->name('index');
+                Route::get('/create', [PP_SLP_02\PermohonanController::class, 'create'])->name('create');
+                Route::post('/store', [PP_SLP_02\PermohonanController::class, 'store'])->name('store');
+                Route::get('/{id}/show', [PP_SLP_02\PermohonanController::class, 'show'])->name('show');
+                Route::get('/{id}/edit', [PP_SLP_02\PermohonanController::class, 'edit'])->name('edit');
+                Route::put('/{id}/update', [PP_SLP_02\PermohonanController::class, 'update'])->name('update');
+                Route::delete('/{id}', [PP_SLP_02\PermohonanController::class, 'destroy'])->name('destroy');
+                // Status timeline
+                Route::get('/{id}/status/{historyId}', [PP_SLP_02\PermohonanController::class, 'viewStatusDetails'])->name('status.details');
+                Route::get('/{id}/document/{historyId}', [PP_SLP_02\PermohonanController::class, 'viewDocument'])->name('document.view');
+            });
+
+            // Pegawai views
+            Route::group(['prefix' => 'pegawai', 'as' => 'pegawai.'], function () {
+                Route::get('/', [PP_SLP_02\PegawaiController::class, 'index'])->name('index');
+                Route::get('/{id}/show', [PP_SLP_02\PegawaiController::class, 'show'])->name('show');
+                Route::post('/{id}/semakan', [PP_SLP_02\PegawaiController::class, 'semakan'])->name('semakan');
+            });
+        });
+
             Route::group(['prefix' => 'kickoff-minute-review', 'as' => 'kickoff-minute-review.'], function () {
                 Route::get('/', 'VeselMppi\BDN\pegawai\semakanminitMesyuaratController@index')->name('index');
                 Route::get('/create/{id}', 'VeselMppi\BDN\pegawai\semakanminitMesyuaratController@create')->name('create');
@@ -4227,6 +4301,7 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
                 Route::post('/save/{id}', 'VeselMppi\BDN\pegawai\semakanminitMesyuaratController@save')->name('save');
                 Route::post('/submit/{id}', 'VeselMppi\BDN\pegawai\semakanminitMesyuaratController@submit')->name('submit');
             });
+
 
             Route::group(['prefix' => 'kickoff-minute-decision', 'as' => 'kickoff-minute-decision.'], function () {
                 Route::get('/', 'VeselMppi\BDN\pegawai\pengesahanminitMesyuaratController@index')->name('index');
@@ -5466,9 +5541,40 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => config('app.url_
 
         Route::group(['prefix' => 'PematuhanPelesenan', 'as' => 'PematuhanPelesenan.'], function () {
 
+
+    // PP_SLP_01
+        Route::group(['prefix' => 'slp-domestik', 'as' => 'slp-domestik.'], function () {
+            Route::get('/get-vessel-details/{id}', [PP_SLP_01\PermohonanController::class, 'getVesselDetails'])->name('get-vessel-details');
+
+            Route::group(['prefix' => 'permohonan', 'as' => 'permohonan.'], function () {
+                Route::get('/', [PP_SLP_01\PermohonanController::class, 'index'])->name('index');
+                Route::get('/create', [PP_SLP_01\PermohonanController::class, 'create'])->name('create');
+                Route::post('/store', [PP_SLP_01\PermohonanController::class, 'store'])->name('store');
+                Route::get('/{id}/show', [PP_SLP_01\PermohonanController::class, 'show'])->name('show');
+                Route::get('/{id}/edit', [PP_SLP_01\PermohonanController::class, 'edit'])->name('edit');
+                Route::put('/{id}/update', [PP_SLP_01\PermohonanController::class, 'update'])->name('update');
+                Route::delete('/{id}', [PP_SLP_01\PermohonanController::class, 'destroy'])->name('destroy');
+                // Status timeline
+                Route::get('/{id}/status/{historyId}', [PP_SLP_01\PermohonanController::class, 'viewStatusDetails'])->name('status.details');
+                Route::get('/{id}/document/{historyId}', [PP_SLP_01\PermohonanController::class, 'viewDocument'])->name('document.view');
+            });
+
+            // Pegawai views
+            Route::group(['prefix' => 'pegawai', 'as' => 'pegawai.'], function () {
+                Route::get('/', [PP_SLP_01\PegawaiController::class, 'index'])->name('index');
+                Route::get('/{id}/show', [PP_SLP_01\PegawaiController::class, 'show'])->name('show');
+                Route::post('/{id}/semakan', [PP_SLP_01\PegawaiController::class, 'semakan'])->name('semakan');
+            });
+        });
+
+    // ======================================================================
+    // PERMOHONAN GANTI ENJIN
+    // ======================================================================
+
             Route::get('/', [PP_GE_01_A\PematuhanPelesenan::class, 'index'])->name('index');
             Route::get('/create', [PP_GE_01_A\PematuhanPelesenan::class, 'create'])->name('create');
         });
+
 
         Route::group(['prefix' => 'ResitPembayaran', 'as' => 'ResitPembayaran.'], function () {
 
