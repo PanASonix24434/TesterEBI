@@ -195,12 +195,11 @@ class PermohonanController extends Controller
         $vessel = Vessel::withTrashed()->find($app->vessel_id);
         $vesselOwner = User::withTrashed()->select('name')->find($vessel->user_id);
 
-        $immigrationGates = ImmigrationGate::orderBy('immigration_gates.gate_type')->orderBy('immigration_gates.name')->select('id','name','gate_type')->get();
-        // $immigrationGates = null;
-        // if($appForeign != null && $appForeign->immigration_office_id != null){
-        //     $stateId = optional(ImmigrationOffice::find($appForeign->immigration_office_id))->state_id;
-        //     $immigrationGates = ImmigrationGate::where('state_id', $stateId)->orderBy('immigration_gates.gate_type')->orderBy('immigration_gates.name')->select('id','name','gate_type')->get();
-        // }
+        $immigrationGates = null;
+        if($appForeign != null && $appForeign->immigration_office_id != null){
+            $stateId = optional(ImmigrationOffice::find($appForeign->immigration_office_id))->state_id;
+            $immigrationGates = ImmigrationGate::where('state_id', $stateId)->orderBy('immigration_gates.gate_type')->orderBy('immigration_gates.name')->select('id','name','gate_type')->get();
+        }
 
         return view('app.kru.kru05.editB', [
             'id' => $id,
@@ -209,7 +208,7 @@ class PermohonanController extends Controller
             'vessel' => $vessel,
             'vesselOwner' => $vesselOwner,
             'imigresenOffices' => ImmigrationOffice::orderBy('name')->get(),
-            'imigresenGates' => $immigrationGates,//ImmigrationGate::orderBy('immigration_gates.gate_type')->orderBy('immigration_gates.name')->select('id','name','gate_type')->get()
+            'imigresenGates' => ImmigrationGate::orderBy('immigration_gates.gate_type')->orderBy('immigration_gates.name')->select('id','name','gate_type')->get()
         ]);
     }
 
@@ -667,7 +666,7 @@ class PermohonanController extends Controller
         $app = KruApplication::find($id);
         $appForeign = KruApplicationForeign::where('kru_application_id',$id)->first();
         $vessel = Vessel::find($app->vessel_id);
-        $foreignKrus = KruApplicationForeignKru::where('kru_application_id',$id)->where('approved',true)->get();
+        $foreignKrus = KruApplicationForeignKru::where('kru_application_id',$id)->get();
 
         $owner = User::find($vessel->user_id);
         $allVessel = Vessel::where('user_id',$owner->id)->get();
@@ -676,7 +675,6 @@ class PermohonanController extends Controller
         $stateEntity = Entity::find($entity->parent_id);
 
         $data = [
-            'refNo' => $app->reference_number,
             'immigrationOffice' => ImmigrationOffice::find($appForeign->immigration_office_id)->name,
             'owner' => $owner->name,
 

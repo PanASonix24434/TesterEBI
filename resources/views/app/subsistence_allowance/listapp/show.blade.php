@@ -6,11 +6,14 @@
 @endpush
 
 @section('content')
+    <!-- Page Content -->
     <div id="app-content">
+        <!-- Container fluid -->
         <div class="app-content-area">
         <div class="container-fluid">
             <div class="row">
                 <div class="col-md-8">
+                    <!-- Page header -->
                     <div class="mb-8">
                         <h3 class="mb-0">Permohonan Elaun Sara Hidup Nelayan Darat</h3>
                     </div>
@@ -18,8 +21,10 @@
                 <div class="col-md-4">
                 </div>
             </div>
+            <!-- row -->
             <div class="row">
                 <div class="col-12">
+                    <!-- card -->
                     <div class="card mb-4">
                         <div class="card-header bg-primary">
                             <h4 class="mb-0" style="color:white;">Senarai Permohonan</h4>
@@ -27,7 +32,7 @@
                         <div class="card-body">
                             <div class="row mb-3">
                                 <div class="col-md-6">
-                                    <label class="form-label">Nama Pemohon</label>
+                                    <label class="form-label">Nama Pemilik Vesel</label>
                                     <input type="text" class="form-control" value="{{$subApplication->fullname}}" readonly>
                                 </div>
                                 <div class="col-md-6">
@@ -195,7 +200,7 @@
                                     <div class="row">
                                         <div class="col-sm-6">
                                             <div class="form-group">
-                                                <label class="col-form-label">Purata Pendapatan Tahunan Terkini:</label>
+                                                <label class="col-form-label">Purata Pendapatan Bulanan:</label>
                                             </div>
                                         </div>
                                     </div>
@@ -576,7 +581,7 @@
                                                 </div>
                                                 <div class="form-group mt-3">
                                                     <label for="ulasan">Ulasan</label>
-                                                    <textarea id="ulasan" name="ulasan" class="form-control" rows="3"></textarea>
+                                                    <textarea id="ulasan" name="ulasan" class="form-control" rows="3">{{ $subApplication->checked_remarks ?? '' }}</textarea>
                                                 </div>
                                             </div>
                                         </div>

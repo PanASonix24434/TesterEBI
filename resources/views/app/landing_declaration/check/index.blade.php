@@ -66,7 +66,7 @@
                                                     <td>{{ $a->month }}</td>
                                                     <td>{{ $a->landing_status_id != null ? Helper::getCodeMasterNameById($a->landing_status_id) : '' }}</td>
                                                     <td>
-                                                        <a href="{{ route('landinghelper.exportSummary',['userId'=>$a->user_id, 'year'=>$a->year, 'month'=>$a->month]) }}" class="btn btn-sm btn-info" title="Cetak"  target="_blank">
+                                                        <a href="{{ route('landinghelper.exportExcel',['userId'=>$a->user_id, 'year'=>$a->year, 'month'=>$a->month]) }}" class="btn btn-sm btn-info" title="Cetak">
                                                             <i class="fas fa-print"></i>
                                                         </a>
                                                     </td>
@@ -76,7 +76,7 @@
                                                         </a>
                                                     </td>
                                                 </tr>
-                                            @endforeach 
+                                            @endforeach
                                         @else
                                             <tr class="text-center">
                                                 <td colspan="7">{{ __('app.no_record_found') }}</td>

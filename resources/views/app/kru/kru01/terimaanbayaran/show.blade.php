@@ -76,27 +76,6 @@
                                     </div>
                                 </div>
                             </div>
-                            <hr/>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Dipohon Oleh: @if ($app->submitted_by!=null)
-                                            @if ($app->submitted_by == $app->user_id)
-                                                Pemilik
-                                            @else
-                                                Pengurus
-                                            @endif
-                                        @endif</label>
-                                        <input type="text" class="form-control" value="{{  $app->submitted_by!=null ? App\Models\User::find($app->submitted_by)->name : '' }}" disabled>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>No Kad Pengenalan</label>
-                                        <input type="text" class="form-control" value="{{  $app->submitted_by!=null ? App\Models\User::find($app->submitted_by)->username : '' }}" disabled>
-                                    </div>
-                                </div>
-                            </div>
                             <br/>
                             <ul class="nav nav-tabs" id="myTab" role="tablist">
                                 <li class="nav-item">
@@ -126,21 +105,6 @@
                             </ul>
                             <div class="tab-content p-4" id="tabContent">
                                 <div class="tab-pane fade" id="application" role="tabpanel" aria-labelledby="application-tab">
-                                    <div class="row">
-                                        <div class="col-12">
-                                            <div class="mb-3">
-                                                <label class="form-label">Status Kewarganegaraan : </label>
-                                                @if ($kru->kewarganegaraan_status_id == $warganegaraId)
-                                                    <input class="form-control" style="background-color: lightblue;" value="{{ $kru->kewarganegaraan_status_id != null ? App\Models\Codemaster::withTrashed()->find($kru->kewarganegaraan_status_id)->name_ms : ''}}" disabled/>
-                                                @elseif ($kru->kewarganegaraan_status_id == $pemastautinTetapId)
-                                                    <input class="form-control" style="background-color: salmon;" value="{{ $kru->kewarganegaraan_status_id != null ? App\Models\Codemaster::withTrashed()->find($kru->kewarganegaraan_status_id)->name_ms : ''}}" disabled/>
-                                                @else
-                                                    <input class="form-control" value="{{ $kru->kewarganegaraan_status_id != null ? App\Models\Codemaster::withTrashed()->find($kru->kewarganegaraan_status_id)->name_ms : ''}}" disabled/>
-                                                @endif
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <hr/>
                                     <div class="row">
                                         <!-- AppType -->
                                         <div class="mb-6">
@@ -177,7 +141,7 @@
                                             </div>
                                         </div>
                                         <div class="col-lg-12 text-lg-center mt-3">
-                                            <a href="{{ route('kadpendaftarannelayan.terimaanbayaran.index') }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                            <a href="{{ route('kadpendaftarannelayan.terimaanbayaran.index') }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
                                         </div>
                                     </div>
                                 </div>
@@ -214,25 +178,8 @@
                                                 <input type="text" class="form-control" value="{{Helper::getCodeMasterNameById($kru->state_id)}}" disabled/>
                                             </div>
                                         </div>
-                                    </div>
-                                    <hr/>
-                                    <div class="row">
-                                        <div class="col-6">
-                                            <div class="mb-3">
-                                                <label class="form-label">Parlimen : </label>
-                                                <input type="text" class="form-control" value="{{ $kru->parliament_id != null ? App\Models\Parliament::withTrashed()->find($kru->parliament_id)->parliament_name : ''}}" disabled/>
-                                            </div>
-                                        </div>
-                                        <div class="col-6">
-                                            <div class="mb-3">
-                                                <label class="form-label">Dun : </label>
-                                                <input type="text" class="form-control" value="{{ $kru->parliament_seat_id != null ? App\Models\ParliamentSeat::withTrashed()->find($kru->parliament_seat_id)->parliament_seat_name : ''}}" disabled/>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row">
                                         <div class="col-lg-12 text-lg-center mt-3">
-                                            <a href="{{ route('kadpendaftarannelayan.terimaanbayaran.index') }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                            <a href="{{ route('kadpendaftarannelayan.terimaanbayaran.index') }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
                                         </div>
                                     </div>
                                 </div>
@@ -266,7 +213,7 @@
                                             </div>
                                         </div>
                                         <div class="col-lg-12 text-lg-center mt-3 mt-lg-0">
-                                            <a href="{{ route('kadpendaftarannelayan.terimaanbayaran.index') }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                            <a href="{{ route('kadpendaftarannelayan.terimaanbayaran.index') }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
                                         </div>
                                     </div>
                                 </div>
@@ -309,7 +256,7 @@
                                             </table>
                                         </div>
                                         <div class="col-lg-12 text-lg-center mt-3 mt-lg-0">
-                                            <a href="{{ route('kadpendaftarannelayan.terimaanbayaran.index') }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                            <a href="{{ route('kadpendaftarannelayan.terimaanbayaran.index') }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
                                         </div>
                                     </div>
                                 </div>
@@ -405,7 +352,7 @@
                                     <br\>
                                     <div class="row">
                                         <div class="col-lg-12 text-lg-center mt-3">
-                                            <a href="{{ route('kadpendaftarannelayan.terimaanbayaran.index') }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                            <a href="{{ route('kadpendaftarannelayan.terimaanbayaran.index') }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
                                         </div>
                                     </div>
                                 </div>
@@ -478,8 +425,8 @@
                                             </div>
                                             <div class="row">
                                                 <div class="col-lg-12 text-lg-center mt-3">
-                                                    <a href="{{ route('kadpendaftarannelayan.terimaanbayaran.index') }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
-                                                    <button id="btnSubmit" type="submit" name="action" value="submit" class="btn btn-success btn-sm" onclick="return confirm($('<span>Hantar Maklumat Bayaran?</span>').text())">
+                                                    <a href="{{ route('kadpendaftarannelayan.terimaanbayaran.index') }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                                    <button id="btnSubmit" type="submit" name="action" value="submit" class="btn btn-primary btn-sm" onclick="return confirm($('<span>Hantar Maklumat Bayaran?</span>').text())">
                                                         <i class="fas fa-paper-plane"></i> Hantar
                                                     </button>
                                                 </div>

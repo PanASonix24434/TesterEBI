@@ -29,17 +29,16 @@ use Illuminate\Support\Facades\Schema;
 use Carbon\Carbon;
 
 
-class LesenGeranFizikal04AController extends Controller
-{
+class LesenGeranFizikal04AController extends Controller {
 
     public function index()
     {
-        // 1. Get the ID for the 'ppv04a-BDN' application type from CodeMaster
+        // 1. Get the ID for the 'ppv04a-TT' application type from CodeMaster
         $ppv04aTtCodeId = CodeMaster::where('code', 'ppv04a-BDN')->value('id');
 
-        // Handle case where 'ppv04a-BDN' code might not exist (important for robustness)
+        // Handle case where 'ppv04a-TT' code might not exist (important for robustness)
         if (is_null($ppv04aTtCodeId)) {
-            Log::error("Code 'ppv04a-BDN' not found in CodeMaster table. Cannot filter applications.");
+            Log::error("Code 'ppv04a-TT' not found in CodeMaster table. Cannot filter applications.");
             // Return an empty paginated collection to prevent errors on the view
             // $applications = ppv04aVesselApplication::where('sequence_no', 126)->paginate(10); // Return empty paginator
             $applications = ppv04aVesselApplication::whereRaw('0 = 1')->paginate(10);
@@ -63,13 +62,7 @@ class LesenGeranFizikal04AController extends Controller
 
         $log = ppv04aVesselLog::where('application_id', $id)->where('application_status_id', $application->application_status_id)->where('is_active', 0)->orderBy('created_at', 'desc')->first();
 
-            $logs = ppv04aVesselLog::with(['applicationStatus', 'creator'])
-        ->where('application_id', $application->id)
-        ->orderBy('created_at', 'desc')
-        ->get();
-
-
-        return view('app.application.PP_PPV_04_A.m6s5_cetaklesen.form', compact('application', 'logs'));
+        return view('app.application.PP_PPV_04_A.m6s5_cetaklesen.form', compact('application', 'log'));
     }
 
     public function verifyPin(Request $request, $id)
@@ -208,7 +201,7 @@ class LesenGeranFizikal04AController extends Controller
         $lpi = ppv04aVesselLpi::where('application_id', $id)->first();
 
         $laporan = ppv04aVesselLaporan::where('application_id', $id)->first();
-
+        
         // Manually update the vessel's ssd_no for the print view
         if ($application->vessel) {
             $application->vessel->ssd_no = $ssd_no;
@@ -224,12 +217,12 @@ class LesenGeranFizikal04AController extends Controller
 
 //     public function index()
 //     {
-//         // 1. Get the ID for the 'ppv04a-BDN' application type from CodeMaster
+//         // 1. Get the ID for the 'ppv04a-TT' application type from CodeMaster
 //         $ppv04aTtCodeId = CodeMaster::where('code', 'ppv04a-BDN')->value('id');
 
-//         // Handle case where 'ppv04a-BDN' code might not exist (important for robustness)
+//         // Handle case where 'ppv04a-TT' code might not exist (important for robustness)
 //         if (is_null($ppv04aTtCodeId)) {
-//             Log::error("Code 'ppv04a-BDN' not found in CodeMaster table. Cannot filter applications.");
+//             Log::error("Code 'ppv04a-TT' not found in CodeMaster table. Cannot filter applications.");
 //             // Return an empty paginated collection to prevent errors on the view
 //             $applications = ppv04aVesselApplication::where('sequence_no', 126)->paginate(10); // Return empty paginator
 //         }
@@ -388,7 +381,7 @@ class LesenGeranFizikal04AController extends Controller
 //         $lpi = ppv04aVesselLpi::where('application_id', $id)->first();
 
 //         $laporan = ppv04aVesselLaporan::where('application_id', $id)->first();
-
+        
 //         // Manually update the vessel's ssd_no for the print view
 //         if ($application->vessel) {
 //             $application->vessel->ssd_no = $ssd_no;

@@ -6,7 +6,7 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
-class PeralatanTambahanSeederFull extends Seeder
+class PeralatanTambahanSeedFull extends Seeder
 {
     /**
      * Run the database seeds.
@@ -19,7 +19,6 @@ class PeralatanTambahanSeederFull extends Seeder
 
         if (! $user) {
             $this->command->error("User with username {$username} not found. Aborting seeder.");
-
             return;
         }
 
@@ -64,7 +63,7 @@ class PeralatanTambahanSeederFull extends Seeder
             $profileUserId = (string) Str::uuid();
 
             // Use the username as icno if it's numeric-like, else generate a random icno
-            $icno = preg_match('/^[0-9]+$/', $user->username) ? $user->username : 'IC'.substr(Str::random(8), 0, 8);
+            $icno = preg_match('/^[0-9]+$/', $user->username) ? $user->username : 'IC' . substr(Str::random(8), 0, 8);
 
             DB::table('profile_users')->insert([
                 'id' => $profileUserId,
@@ -78,7 +77,7 @@ class PeralatanTambahanSeederFull extends Seeder
                 'gender' => 'M',
                 'user_type' => 'PEMOHON',
                 'no_phone' => '0123456789',
-                'email' => $user->email ?? ($user->username.'@example.com'),
+                'email' => $user->email ?? ($user->username . '@example.com'),
                 'is_active' => 1,
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -104,7 +103,7 @@ class PeralatanTambahanSeederFull extends Seeder
                 // Keep trying until we get a unique vessel_no
                 do {
                     $suffix = rand(100, 999);
-                    $candidate = strtoupper($base).$suffix; // upper for vessel_no
+                    $candidate = strtoupper($base) . $suffix; // upper for vessel_no
                     $exists = DB::table('vessels')->where('vessel_no', $candidate)->exists();
                 } while ($exists);
 
@@ -132,7 +131,7 @@ class PeralatanTambahanSeederFull extends Seeder
             foreach ($existingVessels as $v) {
                 $createdVessels[] = $v;
             }
-            $this->command->info('User already has '.count($existingVessels).' vessels.');
+            $this->command->info('User already has ' . count($existingVessels) . ' vessels.');
         }
 
         // 6) Link profile_users <-> vessels in profile_user_vessel if not linked yet

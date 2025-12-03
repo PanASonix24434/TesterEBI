@@ -6,7 +6,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
 use App\Models\User;
-use App\Models\User\UserBankAccount;
 use App\Models\ProfileCompany;
 use App\Models\ProfileCompanyAlp;
 use App\Models\ProfileCompanyAsset;
@@ -17,27 +16,13 @@ use App\Models\PendaftaranPerniagaan;
 use App\Models\PenglibatanSyarikat;
 use App\Models\Parliament;
 use App\Models\ParliamentSeat;
-use App\Models\darat_user_fisherman_info;
-use App\Models\darat_base_jetties;
-use App\Models\darat_application_approved;
-use App\Models\darat_user_equipment;
-use App\Models\darat_application;
-
-use App\Models\darat_vessel;
-use App\Models\darat_vessel_engine;
-use App\Models\darat_vessel_hull;
-use App\Models\darat_fault_record;
-
-
-use App\Models\SubsistenceAllowance\SubApplication;
-use App\Models\ElaunSaraHidupNelayanDarat\ElaunSaraHidupNd;
 use App\Models\CodeMaster;
 use Illuminate\Validation\Rule;
 
 
 
 
-use Auth;
+// ...existing code...
 use Audit;
 use Hash;
 use DB;
@@ -47,16 +32,11 @@ use PDF;
 use Storage;
 use Image;
 use Helper;
+use Illuminate\Support\Facades\Auth;
+
 
 class ProfileController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        //
-    }
 
     public function getDuns(Request $request)
     {
@@ -67,7 +47,7 @@ class ProfileController extends Controller
   
     public function user(Request $request)
     {
-        $user = User::where('id', Auth::id());
+        $user = Auth::user();
         $user_roles_skl = Auth::user()->hasRole('PENGUSAHA SKL');
         $user_roles_pentadbir_harta = Auth::user()->hasRole('PENTADBIR HARTA');
         $user_roles_darat = Auth::user()->hasRole('PEMOHON LESEN VESEL (NELAYAN DARAT)');
@@ -134,7 +114,7 @@ class ProfileController extends Controller
     public function handleProfile(Request $request)
     {
         $user = Auth::user();
-        $profile = $user->profile;
+        $profile = $user ? $user->profile : null;
 
         if (!$profile) {
             // Handle the case where there is no profile
@@ -180,10 +160,8 @@ class ProfileController extends Controller
             ? ParliamentSeat::find($profile->parliament_seat)
             : null;
 
-             
- 
 
-        if ($profile) { // && $profile->race
+        if ($profile && $profile->race) {
             return view('app.profile.userview', [
                 'profile' => $profile,
                 'userTypes' => Helper::getCodeMastersByType('user_type'),
@@ -202,7 +180,6 @@ class ProfileController extends Controller
                 'selectedDistrict' => $selectedDistrict, // ? Pass to view
                 'selectedSecondaryDistrict' => $selectedSecondaryDistrict,
                 'selectedState' => $request->negeri ?? null,
-               'age' => $user?->age_from_username ?? null,
             ]);
             
         }
@@ -223,9 +200,8 @@ class ProfileController extends Controller
             'selectedDistrict' => $selectedDistrict,
             'selectedSecondaryDistrict' => $selectedSecondaryDistrict,
             'selectedState' => $request->negeri ?? null,
-              'age' => $user?->age_from_username ?? null,
         ]);
-	}
+    }
 
 
     public function storeprofileuser(Request $request)
@@ -299,7 +275,6 @@ class ProfileController extends Controller
             $profile->age = $request->age;
 
             $genderValue = $request->gender;
-
             $genderUuid = match ($genderValue) {
                 'LELAKI' => 'c62838ff-b29e-401e-a007-f6abf5a5868c',
                 'PEREMPUAN' => 'f624fbcf-7bda-4e95-9e54-b5c205d63172',
@@ -457,10 +432,6 @@ class ProfileController extends Controller
             ? ParliamentSeat::find($profile->parliament_seat)
             : null;
 
-         $approved = darat_application_approved::whereHas('application', function ($query) use ($user) {
-            $query->where('user_id', $user->id);
-        })->latest()->first();
-    
         return view('app.profile.userview', [
             'profile' => $profile,
             'userTypes' => Helper::getCodeMastersByType('user_type'),
@@ -468,7 +439,6 @@ class ProfileController extends Controller
             'states' => Helper::getCodeMastersByType('state'),
             'gender' => Helper::getCodeMastersByType('gender'),
             'religion' => Helper::getCodeMastersByTypeOrder('religion'),
-            'approved' => $approved,
             'marital_status' => Helper::getCodeMastersByTypeOrder('marital_status'),
             'user_roles_skl' => $user_roles_skl,
             'user_roles_darat' => $user_roles_darat,
@@ -754,61 +724,15 @@ class ProfileController extends Controller
 
     public function kewanganDarat(Request $request)
     {
-        $user = Auth::user();
         $profile = ProfileUsers::where('user_id', Auth::id())->first();
         $user_roles_skl = Auth::user()->hasRole('PENGUSAHA SKL');
         $user_roles_pentadbir_harta = Auth::user()->hasRole('PENTADBIR HARTA');
         $user_roles_darat = Auth::user()->hasRole('PEMOHON LESEN VESEL (NELAYAN DARAT)');
         $user_roles_laut = Auth::user()->hasRole('PEMOHON LESEN VESEL (NELAYAN LAUT)');
-
-        // Fetch data
-        $fishermanInfo = darat_user_fisherman_info::where('user_id', Auth::id())->first();
-        // $subsistenceApp = SubApplication::where('user_id', Auth::id())->latest()->first();
-
-        $eshnd = ElaunSaraHidupNd::where('user_id',Auth::id())->latest()->first();
-
-        $bank = UserBankAccount::where('user_id',Auth::id())->latest()->first();
-        if ($bank) {
-            $bank->bank_name = $bank->bank_code_cm_id != null ? CodeMaster::where('id', $bank->bank_code_cm_id)->value('name') : '';
-            $bank->no_account = $bank->account_number ?? '';
-            $bank->bank_branch = '';
-            
-            $bank->bank2_name = '';
-            $bank->bank2_branch = '';
-        }
-
-        if ($eshnd) {
-            $eshnd->bank_name = $eshnd->bank_id != null ? CodeMaster::where('id', $eshnd->bank_id)->value('name') : '';
-            $eshnd->bank_branch = $eshnd->state_bank_id != null ? CodeMaster::where('id', $eshnd->state_bank_id)->value('name') : '';
-            
-            $eshnd->bank2_name = $eshnd->bank2_id  != null ? CodeMaster::where('id', $eshnd->bank2_id)->value('name') : '';
-            $eshnd->bank2_branch = $eshnd->bank2_state_id  != null ? CodeMaster::where('id', $eshnd->bank2_state_id )->value('name') : '';
-        }
-
-        if($eshnd==null){
-            $eshnd = $bank;
-        }
-
-        $approved = darat_application_approved::whereHas('application', function ($query) use ($user) {
-            $query->where('user_id', $user->id);
-        })->latest()->first();
-
-        // If exists, get bank and branch names
-        // if ($subsistenceApp) {
-        //     $subsistenceApp->bank_name = CodeMaster::where('id', $subsistenceApp->bank_id)->value('name');
-        //     $subsistenceApp->bank_branch = CodeMaster::where('id', $subsistenceApp->state_bank_id)->value('name');
-        // }
-
-        // New: Check if both tables have records
-        $hasFinancialData = $eshnd;//$subsistenceApp;$fishermanInfo && 
+    
 
         return view('app.profile.kewanganDarat', [
             'profile' => $profile,
-            'fishermanInfo' => $fishermanInfo,
-            // 'subsistenceApp' => $subsistenceApp,
-            'hasFinancialData' => $hasFinancialData,
-            'eshnd' => $eshnd,
-            'approved' => $approved,
             'userTypes' => Helper::getCodeMastersByType('user_type'),
             'race' => Helper::getCodeMastersByTypeOrder('race'),
             'state' => Helper::getCodeMastersByType('state'),
@@ -820,51 +744,20 @@ class ProfileController extends Controller
             'user_roles_laut' => $user_roles_laut,
         ]);
     }
+    
 
     public function pangkalanDarat(Request $request)
     {
-        $user = Auth::user();
 
-        $profile = ProfileUsers::where('user_id', $user->id)->first(); 
-        $user_roles_skl = $user->hasRole('PENGUSAHA SKL');
-        $user_roles_pentadbir_harta = $user->hasRole('PENTADBIR HARTA');
-        $user_roles_darat = $user->hasRole('PEMOHON LESEN VESEL (NELAYAN DARAT)');
-        $user_roles_laut = $user->hasRole('PEMOHON LESEN VESEL (NELAYAN LAUT)');
-
-        // New: Get Jetty Info
-        $jettyOff = darat_base_jetties::with(['state', 'district', 'jetty', 'river'])
-            ->where('user_id', $user->id)
-            ->where('is_active', 1)
-            ->first();
-
-        // New: Get Approved Application Info
-        $approved = darat_application_approved::whereHas('application', function ($query) use ($user) {
-            $query->where('user_id', $user->id);
-        })->latest()->first();
-
-        // New: Get Equipment
-        $equipmentUtama = darat_user_equipment::where('user_id', $user->id)
-            ->whereRaw("LOWER(type) = 'utama'")
-            ->pluck('name');
-
-        $equipmentTambahan = darat_user_equipment::where('user_id', $user->id)
-            ->whereRaw("LOWER(type) = 'tambahan'")
-            ->pluck('name');
-
-        // New: Check if all required data exists
-        $hasJettyData = $jettyOff !== null;
-        $hasApprovedData = $approved !== null;
-        $hasEquipmentData = $equipmentUtama->isNotEmpty() || $equipmentTambahan->isNotEmpty();
-
-        $hasJettyInfo = $hasJettyData && $hasApprovedData && $hasEquipmentData;
+        $profile = ProfileUsers::where('user_id', Auth::id())->first(); 
+        $user_roles_skl = Auth::user()->hasRole('PENGUSAHA SKL');
+        $user_roles_pentadbir_harta = Auth::user()->hasRole('PENTADBIR HARTA');
+        $user_roles_darat = Auth::user()->hasRole('PEMOHON LESEN VESEL (NELAYAN DARAT)');
+        $user_roles_laut = Auth::user()->hasRole('PEMOHON LESEN VESEL (NELAYAN LAUT)');
 
         return view('app.profile.pangkalanDarat', [		
+
             'profile' => $profile, 
-            'jettyOff' => $jettyOff,
-            'approved' => $approved,
-            'equipmentUtama' => $equipmentUtama,
-            'equipmentTambahan' => $equipmentTambahan,
-            'hasJettyInfo' => $hasJettyInfo,
             'userTypes' => Helper::getCodeMastersByType('user_type'),
             'race' => Helper::getCodeMastersByTypeOrder('race'),
             'state' => Helper::getCodeMastersByType('state'),
@@ -874,45 +767,22 @@ class ProfileController extends Controller
             'user_roles_skl' => $user_roles_skl,
             'user_roles_darat' => $user_roles_darat,
             'user_roles_laut' => $user_roles_laut,
+    
         ]);
     }
 
     public function veselDarat(Request $request)
     {
 
-        $userId = $id ?? Auth::id();
+        $profile = ProfileUsers::where('user_id', Auth::id())->first();
+        $user_roles_skl = Auth::user()->hasRole('PENGUSAHA SKL');
+        $user_roles_pentadbir_harta = Auth::user()->hasRole('PENTADBIR HARTA');
+        $user_roles_darat = Auth::user()->hasRole('PEMOHON LESEN VESEL (NELAYAN DARAT)');
+        $user_roles_laut = Auth::user()->hasRole('PEMOHON LESEN VESEL (NELAYAN LAUT)');
 
-        $user = User::findOrFail($userId);
-        $profile = ProfileUsers::where('user_id', $user->id)->first();
-        $approved = darat_application_approved::whereHas('application', function ($query) use ($user) {
-            $query->where('user_id', $user->id);
-        })->latest()->first();
+        return view('app.profile.veselDarat', [		
 
-
-        $user_roles_skl = $user->hasRole('PENGUSAHA SKL');
-        $user_roles_pentadbir_harta = $user->hasRole('PENTADBIR HARTA');
-        $user_roles_darat = $user->hasRole('PEMOHON LESEN VESEL (NELAYAN DARAT)');
-        $user_roles_laut = $user->hasRole('PEMOHON LESEN VESEL (NELAYAN LAUT)');
-
-        $vessel = darat_vessel::where('user_id', $user->id)->first();
-        $vesselEngine = darat_vessel_engine::where('user_id', $user->id)->first();
-        $vesselHull = darat_vessel_hull::where('user_id', $user->id)->first();
-        $fishermanInfo = darat_user_fisherman_info::where('user_id', $user->id)->first();
-        $jettyOff = darat_base_jetties::with(['state', 'district', 'jetty', 'river'])
-            ->where('user_id', $user->id)
-            ->where('is_active', 1)
-            ->first();
-
-        $hasVesselData = $vessel;
-
-        return view('app.profile.veselDarat', [
-            'profile' => $profile,
-            'vessel' => $vessel,
-            'vesselEngine' => $vesselEngine,
-            'vesselHull' => $vesselHull,
-            'fishermanInfo' => $fishermanInfo,
-            'jettyOff' => $jettyOff,
-            'hasVesselData' => $hasVesselData,
+            'profile' => $profile, 
             'userTypes' => Helper::getCodeMastersByType('user_type'),
             'race' => Helper::getCodeMastersByTypeOrder('race'),
             'state' => Helper::getCodeMastersByType('state'),
@@ -922,32 +792,22 @@ class ProfileController extends Controller
             'user_roles_skl' => $user_roles_skl,
             'user_roles_darat' => $user_roles_darat,
             'user_roles_laut' => $user_roles_laut,
+    
         ]);
     }
-
 
     public function aktivitiDarat(Request $request)
     {
-        $user = Auth::user();
-        $profile = ProfileUsers::where('user_id', $user->id)->first(); 
-        $user_roles_skl = $user->hasRole('PENGUSAHA SKL');
-        $user_roles_pentadbir_harta = $user->hasRole('PENTADBIR HARTA');
-        $user_roles_darat = $user->hasRole('PEMOHON LESEN VESEL (NELAYAN DARAT)');
-        $user_roles_laut = $user->hasRole('PEMOHON LESEN VESEL (NELAYAN LAUT)');
 
-        $approved = darat_application_approved::whereHas('application', function ($query) use ($user) {
-            $query->where('user_id', $user->id);
-        })->latest()->first();
-
-
-        $fishermanInfo = darat_user_fisherman_info::where('user_id', $user->id)->first();
-
-        $hasFishermanActivity = $fishermanInfo && $fishermanInfo->year_become_fisherman != null;
+        $profile = ProfileUsers::where('user_id', Auth::id())->first(); 
+        $user_roles_skl = Auth::user()->hasRole('PENGUSAHA SKL');
+        $user_roles_pentadbir_harta = Auth::user()->hasRole('PENTADBIR HARTA');
+        $user_roles_darat = Auth::user()->hasRole('PEMOHON LESEN VESEL (NELAYAN DARAT)');
+        $user_roles_laut = Auth::user()->hasRole('PEMOHON LESEN VESEL (NELAYAN LAUT)');
 
         return view('app.profile.aktivitiDarat', [		
+
             'profile' => $profile,
-            'fishermanInfo' => $fishermanInfo,
-            'hasFishermanActivity' => $hasFishermanActivity,
             'userTypes' => Helper::getCodeMastersByType('user_type'),
             'race' => Helper::getCodeMastersByTypeOrder('race'),
             'state' => Helper::getCodeMastersByType('state'),
@@ -957,31 +817,22 @@ class ProfileController extends Controller
             'user_roles_skl' => $user_roles_skl,
             'user_roles_darat' => $user_roles_darat,
             'user_roles_laut' => $user_roles_laut,
+    
         ]);
     }
 
-
-
     public function kesalahanDarat(Request $request)
     {
-        $user = Auth::user();
-        $profile = ProfileUsers::where('user_id', $user->id)->first();
-        $user_roles_skl = $user->hasRole('PENGUSAHA SKL');
-        $user_roles_pentadbir_harta = $user->hasRole('PENTADBIR HARTA');
-        $user_roles_darat = $user->hasRole('PEMOHON LESEN VESEL (NELAYAN DARAT)');
-        $user_roles_laut = $user->hasRole('PEMOHON LESEN VESEL (NELAYAN LAUT)');
 
-        $approved = darat_application_approved::whereHas('application', function ($query) use ($user) {
-            $query->where('user_id', $user->id);
-        })->latest()->first();
-
-        $faultRecords = darat_fault_record::where('user_id', $user->id)->get();
-        $hasFaulty = $faultRecords->count() > 0;
+        $profile = ProfileUsers::where('user_id', Auth::id())->first();
+        $user_roles_skl = Auth::user()->hasRole('PENGUSAHA SKL');
+        $user_roles_pentadbir_harta = Auth::user()->hasRole('PENTADBIR HARTA');
+        $user_roles_darat = Auth::user()->hasRole('PEMOHON LESEN VESEL (NELAYAN DARAT)');
+        $user_roles_laut = Auth::user()->hasRole('PEMOHON LESEN VESEL (NELAYAN LAUT)');
 
         return view('app.profile.kesalahanDarat', [		
+
             'profile' => $profile,
-            'faultRecords' => $faultRecords,
-            'hasFaulty' => $hasFaulty,
             'userTypes' => Helper::getCodeMastersByType('user_type'),
             'race' => Helper::getCodeMastersByTypeOrder('race'),
             'state' => Helper::getCodeMastersByType('state'),
@@ -991,6 +842,7 @@ class ProfileController extends Controller
             'user_roles_skl' => $user_roles_skl,
             'user_roles_darat' => $user_roles_darat,
             'user_roles_laut' => $user_roles_laut,
+    
         ]);
     }
 
@@ -1147,57 +999,57 @@ class ProfileController extends Controller
     }
 
     public function storeMaklumatSyarikat(Request $request)
-	{
-		DB::beginTransaction();
+    {
+        DB::beginTransaction();
 
-		try {
+        try {
 
-			$company = new MaklumatSyarikat;
-			$table_id = Helper::uuid();
+            $company = new MaklumatSyarikat;
+            $table_id = Helper::uuid();
 
-			$company->id = $table_id;
-			$company->company_name = $request->company_name;
-			$company->address1 = $request->company_address1;
-			$company->address2 = $request->company_address2;
-			$company->address3 = $request->company_address3;
-			$company->poskod = $request->poskod;
-			$company->district = $request->district;
-			$company->state = $request->state_code;
-			$company->ownership = $request->ownership_code;
-			$company->no_phone = "60" . $request->no_phone;
-			$company->no_phone_office = $request->no_phone_office ? "60" . $request->no_phone_office : null;
-			$company->no_fax = $request->fax;
-			$company->email = $request->email;
-			$company->bumiputera_status = $request->bumiputera_status == "tidak_bumiputera" ? 0 : 1;
-			
-			$company->user_id = Auth::id();
-			$company->created_by = Auth::id();
-			$company->updated_by = Auth::id();
-			
-			$company->save();
+            $company->id = $table_id;
+            $company->company_name = $request->company_name;
+            $company->address1 = $request->company_address1;
+            $company->address2 = $request->company_address2;
+            $company->address3 = $request->company_address3;
+            $company->poskod = $request->poskod;
+            $company->district = $request->district;
+            $company->state = $request->state_code;
+            $company->ownership = $request->ownership_code;
+            $company->no_phone = "60" . $request->no_phone;
+            $company->no_phone_office = $request->no_phone_office ? "60" . $request->no_phone_office : null;
+            $company->no_fax = $request->fax;
+            $company->email = $request->email;
+            $company->bumiputera_status = $request->bumiputera_status == "tidak_bumiputera" ? 0 : 1;
+            
+            $company->user_id = Auth::id();
+            $company->created_by = Auth::id();
+            $company->updated_by = Auth::id();
+            
+            $company->save();
 
-			$audit_details = json_encode([
-				'Nama Syarikat' => $request->company_name,
-				'Alamat' => $request->company_address1 . ', ' . $request->company_address2 . ', ' . $request->company_address3,
-				'Negeri' => $request->state_code,
-			]);
-			Audit::log('Syarikat', 'Tambah Maklumat Syarikat', $audit_details);
+            $audit_details = json_encode([
+                'Nama Syarikat' => $request->company_name,
+                'Alamat' => $request->company_address1 . ', ' . $request->company_address2 . ', ' . $request->company_address3,
+                'Negeri' => $request->state_code,
+            ]);
+            Audit::log('Syarikat', 'Tambah Maklumat Syarikat', $audit_details);
 
-			DB::commit();
-		} catch (Exception $e) {
+            DB::commit();
+        } catch (Exception $e) {
 
-			DB::rollback();
+            DB::rollback();
 
-			$audit_details = json_encode([
-				'Nama Syarikat' => $request->company_name,
-			]);
-			Audit::log('Syarikat', 'Tambah Maklumat Syarikat Gagal', $audit_details, $e->getMessage());
+            $audit_details = json_encode([
+                'Nama Syarikat' => $request->company_name,
+            ]);
+            Audit::log('Syarikat', 'Tambah Maklumat Syarikat Gagal', $audit_details, $e->getMessage());
 
-			return redirect()->back()->with('alert', __('app.error_occured'));
-		}
+            return redirect()->back()->with('alert', __('app.error_occured'));
+        }
 
-		return redirect()->route('indexSyarikat')->with('alert', 'Maklumat syarikat berjaya disimpan.');
-	}
+        return redirect()->route('indexSyarikat')->with('alert', 'Maklumat syarikat berjaya disimpan.');
+    }
 
     
 
@@ -1247,57 +1099,57 @@ class ProfileController extends Controller
     }
 
     public function updatePenglibatanSyarikat(Request $request, string $company_id)
-	{
-		DB::beginTransaction();
+    {
+        DB::beginTransaction();
 
-		try {
-		
-			$company = MaklumatSyarikat::findOrFail($company_id);
+        try {
+        
+            $company = MaklumatSyarikat::findOrFail($company_id);
 
-			$penglibatan = PenglibatanSyarikat::where('company_id', $company_id)->first();
+            $penglibatan = PenglibatanSyarikat::where('company_id', $company_id)->first();
 
-			if ($request->penglibatan == 'pernah_terlibat') {
-				$penglibatan->bil_vesel = $request->bilangan_vesel;
-				$penglibatan->jenis_industri = $request->has('industri') 
-				? json_encode(array_map('intval', $request->industri)) 
-				: null;
-				$penglibatan->industri_lain = $request->lain_lain_input;
-			} else {
-				$penglibatan->bil_vesel = 0;
-				$penglibatan->jenis_industri = null;
-				$penglibatan->industri_lain = null;
-			}
+            if ($request->penglibatan == 'pernah_terlibat') {
+                $penglibatan->bil_vesel = $request->bilangan_vesel;
+                $penglibatan->jenis_industri = $request->has('industri') 
+                ? json_encode(array_map('intval', $request->industri)) 
+                : null;
+                $penglibatan->industri_lain = $request->lain_lain_input;
+            } else {
+                $penglibatan->bil_vesel = 0;
+                $penglibatan->jenis_industri = null;
+                $penglibatan->industri_lain = null;
+            }
 
-			$penglibatan->updated_by = Auth::id();
-			$penglibatan->save();
+            $penglibatan->updated_by = Auth::id();
+            $penglibatan->save();
 
-			$audit_details = json_encode([
-				'Nama Syarikat' => $company->company_name,
-				'Bilangan Vesel' => $penglibatan->bil_vesel,
-				'Industri' => $penglibatan->jenis_industri,
-				'Industri Lain' => $penglibatan->industri_lain,
-			]);
-			Audit::log('Syarikat', 'Kemaskini Penglibatan Syarikat', $audit_details);
+            $audit_details = json_encode([
+                'Nama Syarikat' => $company->company_name,
+                'Bilangan Vesel' => $penglibatan->bil_vesel,
+                'Industri' => $penglibatan->jenis_industri,
+                'Industri Lain' => $penglibatan->industri_lain,
+            ]);
+            Audit::log('Syarikat', 'Kemaskini Penglibatan Syarikat', $audit_details);
 
-			DB::commit();
+            DB::commit();
 
-			} 
-			
-			catch (Exception $e) {
+            } 
+            
+            catch (Exception $e) {
 
-				DB::rollback();
+                DB::rollback();
 
-				$audit_details = json_encode([
-					'Nama Syarikat' => $company->company_name,
-				]);
-				Audit::log('Syarikat', 'Kemaskini Penglibatan Syarikat Gagal', $audit_details, $e->getMessage());
+                $audit_details = json_encode([
+                    'Nama Syarikat' => $company->company_name,
+                ]);
+                Audit::log('Syarikat', 'Kemaskini Penglibatan Syarikat Gagal', $audit_details, $e->getMessage());
 
-				return redirect()->back()->with('alert', __('app.error_occured'));
-			}
+                return redirect()->back()->with('alert', __('app.error_occured'));
+            }
 
-		return redirect()->route('profile.penglibatanSyarikat', ['company_id' => $company_id])
-		->with('alert', 'Maklumat Penglibatan Syarikat Berjaya Dikemaskini.');
-	}
+        return redirect()->route('profile.penglibatanSyarikat', ['company_id' => $company_id])
+        ->with('alert', 'Maklumat Penglibatan Syarikat Berjaya Dikemaskini.');
+    }
 
     
 
@@ -1324,54 +1176,54 @@ class ProfileController extends Controller
     }
 
 
-	public function pemilikanPentadbiran($company_id)
-	{
+    public function pemilikanPentadbiran($company_id)
+    {
 
-		$user = Auth::user();
-	
-		$company = MaklumatSyarikat::find($company_id);
+        $user = Auth::user();
+    
+        $company = MaklumatSyarikat::find($company_id);
 
-		if (!$company) {
-			return redirect()->back()->with('error', 'Maklumat syarikat tidak dijumpai.');
-		}
+        if (!$company) {
+            return redirect()->back()->with('error', 'Maklumat syarikat tidak dijumpai.');
+        }
 
-		$user_roles_skl = $user->hasRole('PENGUSAHA SKL');
-		$user_roles_darat = $user->hasRole('PEMOHON LESEN VESEL (NELAYAN DARAT)');
-		$user_roles_laut = $user->hasRole('PEMOHON LESEN VESEL (NELAYAN LAUT)');
+        $user_roles_skl = $user->hasRole('PENGUSAHA SKL');
+        $user_roles_darat = $user->hasRole('PEMOHON LESEN VESEL (NELAYAN DARAT)');
+        $user_roles_laut = $user->hasRole('PEMOHON LESEN VESEL (NELAYAN LAUT)');
 
-		return view('app.profile.pemilikanPentadbiran', [
-			'company' => $company, 
-			'user_roles_skl' => $user_roles_skl,
-			'user_roles_darat' => $user_roles_darat,
-			'user_roles_laut' => $user_roles_laut,
-		
-			]);
-	}
+        return view('app.profile.pemilikanPentadbiran', [
+            'company' => $company, 
+            'user_roles_skl' => $user_roles_skl,
+            'user_roles_darat' => $user_roles_darat,
+            'user_roles_laut' => $user_roles_laut,
+        
+            ]);
+    }
 
-	public function kewanganSyarikat($company_id)
-	{
+    public function kewanganSyarikat($company_id)
+    {
 
-		$user = Auth::user();
-		
-		$company = MaklumatSyarikat::find($company_id);
+        $user = Auth::user();
+        
+        $company = MaklumatSyarikat::find($company_id);
 
-		if (!$company) {
-			return redirect()->back()->with('error', 'Maklumat syarikat tidak dijumpai.');
-		}
+        if (!$company) {
+            return redirect()->back()->with('error', 'Maklumat syarikat tidak dijumpai.');
+        }
 
-		$user_roles_skl = $user->hasRole('PENGUSAHA SKL');
-		$user_roles_darat = $user->hasRole('PEMOHON LESEN VESEL (NELAYAN DARAT)');
-		$user_roles_laut = $user->hasRole('PEMOHON LESEN VESEL (NELAYAN LAUT)');
+        $user_roles_skl = $user->hasRole('PENGUSAHA SKL');
+        $user_roles_darat = $user->hasRole('PEMOHON LESEN VESEL (NELAYAN DARAT)');
+        $user_roles_laut = $user->hasRole('PEMOHON LESEN VESEL (NELAYAN LAUT)');
 
-		return view('app.profile.kewanganSyarikat', [
-			'company' => $company,  
-			'user_roles_skl' => $user_roles_skl,
-			'user_roles_darat' => $user_roles_darat,
-			'user_roles_laut' => $user_roles_laut,
-			'month' => Helper::getCodeMastersByTypeOrder('month'),
-		
-			]);
-	}
+        return view('app.profile.kewanganSyarikat', [
+            'company' => $company,  
+            'user_roles_skl' => $user_roles_skl,
+            'user_roles_darat' => $user_roles_darat,
+            'user_roles_laut' => $user_roles_laut,
+            'month' => Helper::getCodeMastersByTypeOrder('month'),
+        
+            ]);
+    }
 
     public function dokumenSyarikat($company_id)
     {
@@ -1397,7 +1249,7 @@ class ProfileController extends Controller
             'user_roles_darat' => $user_roles_darat,
             'user_roles_laut' => $user_roles_laut,
     
-		]);
+        ]);
     }
 
     //--------------------------- PROJEK SKL ---------------------------------
@@ -1458,7 +1310,7 @@ class ProfileController extends Controller
             'user_roles_darat' => $user_roles_darat,
             'user_roles_laut' => $user_roles_laut,
         ]);
-	}
+    }
 
 
     /**
@@ -1479,7 +1331,7 @@ class ProfileController extends Controller
             'states' => Helper::getCodeMastersByType('state'),
             'q' => '',
             'companies' => $companies->orderBy('company_name')->paginate(10),
-		]);
+        ]);
     }
 
     public function profileCompanyAlpList($id)
@@ -1492,14 +1344,14 @@ class ProfileController extends Controller
         return view('app.profile.companyAlpList', [		
             'company_profile_id' => $id,
             'alps' => $alps->orderBy('alp_name')->paginate(10),
-		]);
+        ]);
     }
 
     public function profileCompanyAlpCreate($id)
     {
         return view('app.profile.companyAlpCreate', [		
             'company_profile_id' => $id,
-		]);
+        ]);
     }
 
     public function profileCompanyAssetList($id)
@@ -1512,14 +1364,14 @@ class ProfileController extends Controller
         return view('app.profile.companyAssetList', [		
             'company_profile_id' => $id,
             'assets' => $assets->orderBy('asset_name')->paginate(10),
-		]);
+        ]);
     }
 
     public function profileCompanyAssetCreate($id)
     {
         return view('app.profile.companyAssetCreate', [		
             'company_profile_id' => $id,
-		]);
+        ]);
     }
 
     public function profileCompanyAccountList($id)
@@ -1532,14 +1384,14 @@ class ProfileController extends Controller
         return view('app.profile.companyAccountList', [		
             'company_profile_id' => $id,
             'accs' => $accs->orderBy('title')->paginate(10),
-		]);
+        ]);
     }
 
     public function profileCompanyAccountCreate($id)
     {
         return view('app.profile.companyAccountCreate', [		
             'company_profile_id' => $id,
-		]);
+        ]);
     }
 
     /**
@@ -1559,33 +1411,33 @@ class ProfileController extends Controller
 
             $comp = new ProfileCompany;
 
-            $comp->company_name = $request->txtCompanyName;
-            $comp->company_reg_no = $request->txtCompanyRegNo;
-            $comp->company_reg_date = $request->txtCompanyRegDate;
-            $comp->lhdn_account_no = $request->txtLhdnAccountNo;
-            $comp->current_address1 = $request->txtCurrentAddress1;
-            $comp->current_address2 = $request->txtCurrentAddress2;
-            $comp->current_address3 = $request->txtCurrentAddress3;
-            $comp->current_postcode = $request->txtCurrentPostcode;
-            $comp->current_district = $request->txtCurrentCity;
-            $comp->current_state_id = $request->selCurrentState;
-            $comp->letter_address1 = $request->txtLetterAddress1;
-            $comp->letter_address2 = $request->txtLetterAddress2;
-            $comp->letter_address3 = $request->txtLetterAddress3;
-            $comp->letter_postcode = $request->txtLetterPostcode;
-            $comp->letter_district = $request->txtLetterCity;
-            $comp->letter_state_id = $request->selLetterState;
-            $comp->phone_no = $request->txtPhoneNo;
-            $comp->fax_no = $request->txtFaxNo;
-            $comp->email = $request->txtEmail;
-            $comp->comp_sec = $request->txtSecretary;
-            $comp->ownership = $request->txtOwnership;
-            $comp->bumiputera_status = $request->bumiputera;
-            $comp->modal_allow = $request->txtModalAllow;
-            $comp->modal_paid = $request->txtModalPaid;
-            $comp->company_business = $request->txtCompanyBusiness;
-            $comp->company_exp_fish = $request->txtCompanyExpFish;
-            $comp->company_exp_other = $request->txtCompanyExpOther;
+            $comp->company_name = $request->input('txtCompanyName');
+            $comp->company_reg_no = $request->input('txtCompanyRegNo');
+            $comp->company_reg_date = $request->input('txtCompanyRegDate');
+            $comp->lhdn_account_no = $request->input('txtLhdnAccountNo');
+            $comp->current_address1 = $request->input('txtCurrentAddress1');
+            $comp->current_address2 = $request->input('txtCurrentAddress2');
+            $comp->current_address3 = $request->input('txtCurrentAddress3');
+            $comp->current_postcode = $request->input('txtCurrentPostcode');
+            $comp->current_district = $request->input('txtCurrentCity');
+            $comp->current_state_id = $request->input('selCurrentState');
+            $comp->letter_address1 = $request->input('txtLetterAddress1');
+            $comp->letter_address2 = $request->input('txtLetterAddress2');
+            $comp->letter_address3 = $request->input('txtLetterAddress3');
+            $comp->letter_postcode = $request->input('txtLetterPostcode');
+            $comp->letter_district = $request->input('txtLetterCity');
+            $comp->letter_state_id = $request->input('selLetterState');
+            $comp->phone_no = $request->input('txtPhoneNo');
+            $comp->fax_no = $request->input('txtFaxNo');
+            $comp->email = $request->input('txtEmail');
+            $comp->comp_sec = $request->input('txtSecretary');
+            $comp->ownership = $request->input('txtOwnership');
+            $comp->bumiputera_status = $request->input('bumiputera');
+            $comp->modal_allow = $request->input('txtModalAllow');
+            $comp->modal_paid = $request->input('txtModalPaid');
+            $comp->company_business = $request->input('txtCompanyBusiness');
+            $comp->company_exp_fish = $request->input('txtCompanyExpFish');
+            $comp->company_exp_other = $request->input('txtCompanyExpOther');
             $comp->user_id = Auth::id();
 
             
@@ -1774,27 +1626,27 @@ class ProfileController extends Controller
             
             if ($request->file('fileDoc')) {
 
-				/*$file = $request->file('fileDoc');
-				$file_replace = str_replace(' ', '', $file->getClientOriginalName());
-				$file_lower = strtolower($file_replace);
-				$filename = $file_lower;				
-				//Store file into public folder
-				$file->move(public_path('storage/'), $filename);*/
+                /*$file = $request->file('fileDoc');
+                $file_replace = str_replace(' ', '', $file->getClientOriginalName());
+                $file_lower = strtolower($file_replace);
+                $filename = $file_lower;				
+                //Store file into public folder
+                $file->move(public_path('storage/'), $filename);*/
                 
                 $file = $request->file('fileDoc');
                 $file_replace = str_replace(' ', '', $file->getClientOriginalName());
                 $filename = $file_replace;				
                 $path = $request->file('fileDoc')->store('public/penyataakaun');
 
-				//store your file into database
-				$acc = new ProfileCompanyAccount;
+                //store your file into database
+                $acc = new ProfileCompanyAccount;
                 $acc->company_profile_id = $request->hide_appid;            
-				$acc->account_year = $request->selAccountYear;
+                $acc->account_year = $request->selAccountYear;
                 $acc->title = $request->txtTitle;
                 $acc->file_path = $path;
                 $acc->filename = $filename;
 
-				$acc->created_by = $request->user()->id;
+                $acc->created_by = $request->user()->id;
                 $acc->updated_by = $request->user()->id;
 
                 $acc->save();
@@ -1806,7 +1658,7 @@ class ProfileController extends Controller
                 ]);
 
                 Audit::log('profile_company_account', 'add', $audit_details);
-        	}
+            }
 
             DB::commit();
         }

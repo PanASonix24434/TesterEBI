@@ -32,7 +32,7 @@ class CetakanSuratController extends Controller
      */
     public function index(Request $request)
     {
-        // $request->user()->isAuthorize('keputusandaerah');
+        $request->user()->isAuthorize('keputusandaerah');
         $user = $request->user();
 
         $helper = new Helper();

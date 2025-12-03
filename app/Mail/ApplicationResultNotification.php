@@ -29,7 +29,7 @@ class ApplicationResultNotification extends Mailable
      */
     public function build()
     {
-        return $this->subject('Notifikasi Keputusan Permohonan')
+        return $this->subject('Notifisaki Keputusan Permohonan')
             ->view('emails.application_result')
             ->with('resultDetails', $this->resultDetails);
     }

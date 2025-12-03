@@ -213,7 +213,7 @@
                                     <div class="row">
                                         <div class="col-md-6">
                                             <div class="form-group">
-                                                <label class="col-form-label">Purata Pendapatan Tahunan Terkini:</label>
+                                                <label class="col-form-label">Purata Pendapatan Bulanan:</label>
                                             </div>
                                         </div>
                                     </div>

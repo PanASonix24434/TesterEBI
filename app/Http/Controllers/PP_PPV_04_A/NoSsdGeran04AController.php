@@ -54,16 +54,10 @@ class NoSsdGeran04AController extends Controller
     {
         $application = ppv04aVesselApplication::find($id);
 
-        // $logs = ppv04aVesselLog::with(['applicationStatus', 'creator'])
-        //     ->where('application_id', $application->id)
-        //     ->orderBy('created_at', 'desc') // <-- This ensures newest first!
-        //     ->get();
-
-                $logs = ppv04aVesselLog::with(['applicationStatus', 'creator'])
-        ->where('application_id', $application->id)
-        ->orderBy('created_at', 'desc')
-        ->get();
-
+        $logs = ppv04aVesselLog::with(['applicationStatus', 'creator'])
+            ->where('application_id', $application->id)
+            ->orderBy('created_at', 'desc') // <-- This ensures newest first!
+            ->get();
 
         return view('app.application.PP_PPV_04_A.m6s2_nossd.form', compact('application', 'logs'));
     }

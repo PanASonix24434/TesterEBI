@@ -27,9 +27,6 @@ class DatabaseSeeder extends Seeder
         $this->call(LandingWaterTypeSeeder::class);
         $this->call(LandingActivityTypeSeeder::class);
         $this->call(SpeciesSeeder::class);
-        $this->call(RefCauseLetterWorkflowSeeder::class);
 
-        include __DIR__.'/ModuleSeederByModule/PP_GK_01.php';
-        include __DIR__.'/ModuleSeederByModule/PP_KPV_03.php';
     }
 }

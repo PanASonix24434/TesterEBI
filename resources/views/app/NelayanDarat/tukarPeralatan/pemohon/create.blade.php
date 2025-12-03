@@ -130,7 +130,7 @@
 
                         <div class="tab-content" id="pills-tabContent">
 
-                            <div class="tab-pane fade    " id="content-tab1" role="tabpanel"
+                            <div class="tab-pane fade show active" id="content-tab1" role="tabpanel"
                                 aria-labelledby="tab1-link">
 
                                 <div class="mb-4">
@@ -199,20 +199,20 @@
                                         <div class="col-md-4 mb-3">
                                             <label for="poskod" class="form-label">Poskod</label>
                                             <input type="text" class="form-control" id="poskod" name="poskod"
-                                                value="{{ old('poskod', $userDetail->secondary_postcode ?? '') }}"
+                                                value="{{ old('poskod', $userDetail->secondary_poskod ?? '') }}"
                                                 placeholder="Masukkan Poskod" readonly>
                                         </div>
                                         <div class="col-md-4 mb-3">
                                             <label for="district" class="form-label">Daerah</label>
                                             <input type="text" class="form-control" id="district" name="district"
-                                                value="{{ old('district', $userDetail->secondary_district_name ?? '') }}"
+                                                value="{{ old('district', $userDetail->secondary_district ?? '') }}"
                                                 placeholder="Masukkan Daerah" readonly>
                                         </div>
                                         <div class="col-md-4 mb-3">
                                             <label for="state" class="form-label">Negeri</label>
-                                           <input type="text" class="form-control" id="state" name="state"
-       value="{{ old('state', strtoupper($userDetail->secondary_state_name ?? '')) }}"
-       placeholder="Masukkan Negeri" readonly>
+                                            <input type="text" class="form-control" id="state" name="state"
+                                                value="{{ old('state', $userDetail->secondary_state ?? '') }}"
+                                                placeholder="Masukkan Negeri" readonly>
                                         </div>
                                     </div>
                                 </div>
@@ -248,14 +248,14 @@
                                             <label for="secondary_district" class="form-label">Daerah</label>
                                             <input type="text" class="form-control" id="secondary_district"
                                                 name="secondary_district"
-                                                value="{{ old('secondary_district', $userDetail->district_name ?? '') }}"
+                                                value="{{ old('secondary_district', $userDetail->district ?? '') }}"
                                                 placeholder="Masukkan Daerah" readonly>
                                         </div>
                                         <div class="col-md-4 mb-3">
                                             <label for="secondary_state  " class="form-label">Negeri</label>
                                             <input type="text" class="form-control" id="secondary_state  "
                                                 name="secondary_state  "
-                                                value="{{ old('secondary_state  ', $userDetail->state_name?? '') }}"
+                                                value="{{ old('secondary_state  ', $userDetail->state ?? '') }}"
                                                 placeholder="Masukkan Negeri" readonly>
                                         </div>
                                     </div>
@@ -343,13 +343,13 @@
                                         <div class="col-md-4 mb-3">
                                             <label class="form-label">Menerima Pencen</label>
                                             <input type="text" class="form-control"
-                                                value="{{ $fishermanDetail->receive_pension == 1 ? 'YA' : 'TIDAK' }}"
+                                                value="{{ $fishermanDetail->receive_pension == 1 ? 'Ya' : 'Tidak' }}"
                                                 readonly>
                                         </div>
                                         <div class="col-md-4 mb-3">
                                             <label class="form-label">Pencarum KWSP</label>
                                             <input type="text" class="form-control"
-                                                value="{{ $fishermanDetail->epf_contributor == 1 ? 'YA' : 'TIDAK' }}"
+                                                value="{{ $fishermanDetail->epf_contributor == 1 ? 'Ya' : 'Tidak' }}"
                                                 readonly>
                                         </div>
                                         <div class="col-md-4 mb-3">
@@ -363,7 +363,7 @@
                                         <div class="col-md-6 mb-3">
                                             <label class="form-label">Menerima Bantuan Kewangan</label>
                                             <input type="text" class="form-control"
-                                                value="{{ $fishermanDetail->receive_financial_aid == 1 ? 'YA' : 'TIDAK' }}"
+                                                value="{{ $fishermanDetail->receive_financial_aid == 1 ? 'Ya' : 'Tidak' }}"
                                                 readonly>
                                         </div>
                                     </div>
@@ -427,68 +427,8 @@
                                     action="{{ route('tukarPeralatan.permohonan-04.store_tab4') }}">
                                     @csrf
 
-                                    <section>
-                                        <!-- Current Equipment -->
-
-                                          @if($equipmentGroupLatest)
-
                                     <div class="mb-3">
-                                        <h4 class="fw-bold mb-0">Peralatan Menangkap Ikan (Semasa)</h4>
-                                        <small class="text-muted">Berikut adalah senarai peralatan yang telah direkodkan
-                                            di bawah permohonan terkini anda.</small>
-                                        <hr>
-                                    </div>
-
-                                    <table class="table table-borderless">
-                                        <thead class="table-light">
-                                            <tr>
-                                                <th style="width: 5%">Bil</th>
-                                                <th class="col-md-7">Nama Peralatan</th>
-                                                <th class="col-md-2">Jenis</th>
-                                                <th class="col-md-1">Kuantiti</th>
-                                                <th class="col-md-1">Paparan</th>
-
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            @foreach($equipmentGroupLatest as $index => $equipment)
-                                            <tr>
-                                                <td>{{ $index + 1 }}</td>
-                                                <td>
-                                                    <input type="text" class="form-control"
-                                                        value="{{ $equipment->name ?? '-' }}" readonly>
-                                                </td>
-                                                <td>
-                                                    <input type="text" class="form-control"
-                                                        value="{{ $equipment->type ?? '-' }}" readonly>
-                                                </td>
-                                                <td>
-                                                    <input type="text" class="form-control"
-                                                        value="{{ $equipment->quantity ?? '-' }}" readonly>
-                                                </td>
-
-                                                <td>
-                                                    <button href="#" class="btn btn-primary"
-   onclick="window.open('{{ route('tukarPeralatan.permohonan-04.viewTempEquipment', ['id' => $equipment->id]) }}', 'popupWindow', 'width=800,height=800,scrollbars=yes'); return false;">
-   <i class="fa fa-search"></i>
-                                                    </button>
-                                                </td>
-                                            </tr>
-                                            @endforeach
-                                        </tbody>
-                                    </table>
-                                    @else
-                                    <div class="alert alert-info">
-                                        Tiada data peralatan untuk dipaparkan.
-                                    </div>
-                                    @endif
-                                    </section>
-
-                                    <section>
-                                        <!-- New Equipment -->
-
-                                        <div class="mb-3">
-                                        <h4>Maklumat Peralatan Menangkap Ikan (Baharu)</h4>
+                                        <h4>Maklumat Peralatan Menangkap Ikan</h4>
                                         <small>Sila isi kan bahagian yang kosong dengan maklumat peralatan
                                             baharu</small>
                                         <hr>
@@ -547,7 +487,7 @@
 
                                                     <div class="custom-file">
                                                         <input type="file" class="custom-file-input" id="main_0_file"
-                                                            name="main[0][file]" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx"
+                                                            name="main[0][file]" accept=".jpg,.jpeg,.png,.pdf"
                                                             @if(empty($main['file_path'])) required @endif>
 
                                                         <label class="custom-file-label" for="main_0_file">
@@ -556,7 +496,7 @@
                                                     </div>
 
                                                     <small class="text-muted">
-                                                        Format dibenarkan: PDF,JPG, JPEG, PNG, DOC, DOCX. Saiz maksimum: 5MB.
+                                                        Format dibenarkan: JPG, JPEG, PNG, PDF. Saiz maksimum: 5MB.
                                                     </small>
 
                                                 </div>
@@ -564,11 +504,10 @@
                                                 @if (!empty($main['file_path']))
                                                 <div class="col-md-auto text-center">
                                                     <label class="form-label d-none d-md-block">&nbsp;</label>
-                                                 <a type="button" class="btn btn-primary"
-   onclick="window.open('{{ route('tukarPeralatan.permohonan-04.viewTempEquipment', ['type' => 'UTAMA', 'index' => 0]) }}', '_blank', 'width=800,height=600,noopener,noreferrer')">
-   <i class="fa fa-search p-1"></i>
-</a>
-
+                                                    <a type="button" class="btn btn-primary"
+                                                        onclick="window.open('{{ route('tukarPeralatan.permohonan-04.viewTempEquipment', ['type' => 'UTAMA', 'index' => 0]) }}', '_blank')">
+                                                        <i class="fa fa-search p-1"></i>
+                                                    </a>
                                                 </div>
                                                 @endif
 
@@ -641,7 +580,7 @@
                                                             <input type="file" class="custom-file-input"
                                                                 id="additional_{{ $i }}_file"
                                                                 name="additional[{{ $i }}][file]"
-                                                                accept=".jpg,.jpeg,.png,.pdf,.doc,.docx">
+                                                                accept=".jpg,.jpeg,.png,.pdf">
                                                             <label class="custom-file-label"
                                                                 for="additional_{{ $i }}_file">
                                                                 {{ $item['original_name'] ?? 'Pilih Fail' }}
@@ -649,7 +588,7 @@
                                                         </div>
 
                                                         <small class="text-muted">
-                                                            Format dibenarkan: PDF,JPG, JPEG, PNG, DOC, DOCX. Saiz maksimum: 5MB.
+                                                            Format dibenarkan: JPG, JPEG, PNG, PDF. Saiz maksimum: 5MB.
                                                         </small>
                                                     </div>
 
@@ -657,11 +596,10 @@
                                                     <div class="col-md-auto text-center">
 
                                                         <label class="form-label d-none d-md-block">&nbsp;</label>
-                                                      <button type="button" class="btn btn-primary"
-    onclick="window.open('{{ route('tukarPeralatan.permohonan-04.viewTempEquipment', ['type' => 'TAMBAHAN', 'index' => $i]) }}', '_blank', 'width=800,height=600')">
-    <i class="fa fa-search p-1"></i>
-</button>
-
+                                                        <button type="button" class="btn btn-primary"
+                                                            onclick="window.open('{{ route('tukarPeralatan.permohonan-04.viewTempEquipment', ['type' => 'TAMBAHAN', 'index' => $i]) }}', '_blank')">
+                                                            <i class="fa fa-search p-1"></i>
+                                                        </button>
                                                     </div>
 
                                                     @endif
@@ -689,8 +627,6 @@
                                     </section>
 
                                 </form>
-                                    </section>
-
                             </div>
 
                             <div class="tab-pane fade" id="content-tab5" role="tabpanel" aria-labelledby="tab5-link">
@@ -800,6 +736,92 @@
 
                             </div>
 
+                            {{-- <div class="tab-pane fade" id="content-tab6" role="tabpanel"
+                                aria-labelledby="tab6-link">
+                                <form method="POST" id="store_tab6"
+                                    action="{{ route('tukarPeralatan.permohonan-04.store_tab6') }}"
+                                    enctype="multipart/form-data">
+                                    @csrf
+
+                                    <!-- Dokumen Tunjuk Sebab Section -->
+                                    <section>
+                                        <div class="mb-3">
+                                            <h5 class="fw-bold m-0">Dokumen Sokongan</h5>
+                                            <small class="text-muted d-block mb-3">
+                                                Sila muat naik salinan dokumen tunjuk sebab yang lengkap dan sah.
+                                            </small>
+                                            <hr>
+                                        </div>
+
+                                        <div class="alert alert-warning" role="alert">
+                                            <strong>Perhatian:</strong> Hanya dokumen <strong>Tunjuk Sebab</strong>
+                                            diperlukan
+                                            untuk dimuat naik dalam medan di bawah.
+                                        </div>
+
+                                        <div class="mb-4">
+                                            <label for="justification_doc" class="form-label">
+                                                Dokumen Tunjuk Sebab <span class="text-danger">*</span>
+                                            </label>
+
+                                            <div class="d-flex align-items-center gap-2">
+                                                <div style="flex-grow: 1;">
+                                                    <div class="custom-file">
+                                                        <input type="file" class="custom-file-input"
+                                                            id="justification_doc" name="justification_doc"
+                                                            accept=".pdf,.jpg,.jpeg,.png">
+
+                                                        <label class="custom-file-label" for="justification_doc">
+                                                            @php
+                                                            $originalName = 'Pilih Fail';
+                                                            $justificationIndex = null;
+                                                            @endphp
+                                                            @foreach(($documentsData ?? []) as $index => $doc)
+                                                            @if(($doc['title'] ?? '') === 'Dokumen Tunjuk Sebab')
+                                                            @php
+                                                            $originalName = $doc['original_name'] ?? 'Pilih Fail';
+                                                            $justificationIndex = $index;
+                                                            @endphp
+                                                            @break
+                                                            @endif
+                                                            @endforeach
+                                                            {{ $originalName }}
+                                                        </label>
+                                                    </div>
+                                                </div>
+
+                                                @if(!is_null($justificationIndex))
+                                                <a class="btn btn-primary"
+                                                    href="{{ route('tukarPeralatan.permohonan-04.viewDocument', ['type' => 'required', 'index' => $justificationIndex]) }}"
+                                                    target="_blank">
+                                                    <i class="fa fa-search p-1"></i>
+                                                </a>
+                                                @endif
+                                            </div>
+
+                                            <small class="text-muted">
+                                                Format dibenarkan: PDF, JPG, JPEG, PNG. Saiz maksimum: 2MB.
+                                            </small>
+                                        </div>
+                                    </section>
+                                </form>
+
+                                @push('scripts')
+                                <script>
+                                    document.addEventListener('DOMContentLoaded', function () {
+            const input = document.getElementById('justification_doc');
+            const label = input?.nextElementSibling;
+
+            if (input && label) {
+                input.addEventListener('change', function () {
+                    label.textContent = this.files.length > 0 ? this.files[0].name : 'Pilih Fail';
+                });
+            }
+        });
+                                </script>
+                                @endpush
+                            </div> --}}
+
                             {{-- <div class="tab-pane fade" id="content-tab7" role="tabpanel"
                                 aria-labelledby="tab7-link"> --}}
                                 <div class="tab-pane fade" id="content-tab6" role="tabpanel"
@@ -857,16 +879,25 @@
 
                                         <!-- Right: Navigation Buttons -->
                                         <div class="d-flex justify-content-end mb-2 flex-wrap gap-2">
-                                            <button id="backTabBtn" type="button" class="btn btn-dark" style="width:120px"><i class="fa fa-arrow-left"></i> Kembali</button>
+                                            <button id="backTabBtn" type="button" class="btn btn-light"
+                                                style="width: 120px;">Kembali</button>
 
-
+                                            {{-- <button id="saveBtn2" type="submit" form="store_tab2"
+                                                class="btn btn-warning" style="width: 120px;">Simpan</button> --}}
+                                            {{-- <button id="saveBtn3" type="submit" form="store_tab3"
+                                                class="btn btn-warning" style="width: 120px;">Simpan</button> --}}
                                             <button id="saveBtn4" type="submit" form="store_tab4"
-                                                class="btn btn-primary" style="width: 120px; display: none;"><i class="fa fa-save"></i> Simpan</button>
+                                                class="btn btn-warning" style="width: 120px;">Simpan</button>
+                                            {{-- <button id="saveBtn5" type="submit" form="store_tab5"
+                                                class="btn btn-warning" style="width: 120px;">Simpan</button> --}}
+                                            {{-- <button id="saveBtn6" type="submit" form="store_tab6"
+                                                class="btn btn-warning" style="width: 120px;">Simpan</button> --}}
 
+                                            <button id="nextTabBtn" type="button" class="btn btn-light"
+                                                style="width: 120px;">Seterusnya</button>
 
-                                            <button id="nextTabBtn" type="button" class="btn btn-light" style="width:130px">Seterusnya <i class="fa fa-arrow-right"></i></button>
-
-                                            <button id="submitBtn" type="button" class="btn btn-success" style="display: none; width: 120px;" ><i class="fa fa-paper-plane"></i> Hantar</button>
+                                            <button id="submitBtn" type="button" class="btn btn-success"
+                                                style="display: none; width: 120px;">Hantar</button>
                                         </div>
                                     </div>
                                 </div>
@@ -896,200 +927,73 @@
 
                         <script>
                             document.addEventListener("DOMContentLoaded", function() {
-                                // Keep keys in one place (match your main tab script)
-                                const SK = {
-                                    last: 'lastTab',
-                                    pendingSubmitTab: 'pendingSubmitTab',
-                                    pendingNextTab: 'pendingNextTab',
-                                    advanceAfterPost: 'advanceAfterPost',
-                                    savedPrefix: 'tab_saved_' // e.g. tab_saved_3 -> 'true'
-                                };
+                                                var msgSuccess = @json(Session::get('success'));
+                                                if (msgSuccess) {
+                                                    alert(msgSuccess);
+                                                }
 
-                                var msgSuccess = @json(Session::get('success'));
-                                if (msgSuccess) {
-                                    alert(msgSuccess);
-
-                                    // Mark the submitted tab as saved so "Next" is allowed
-                                    const pendingTab = parseInt(sessionStorage.getItem(SK.pendingSubmitTab), 10);
-                                    if (!isNaN(pendingTab)) {
-                                        sessionStorage.setItem(`${SK.savedPrefix}${pendingTab}`, 'true');
-                                        // Keep advanceAfterPost intact so your main script can auto-advance if needed
-                                    }
-                                }
-
-                                var msgError = @json(Session::get('error'));
-                                if (msgError) {
-                                    alert(msgError);
-
-                                    // On failure: stay on the tab that was submitted and prevent auto-advance
-                                    const pendingTab = parseInt(sessionStorage.getItem(SK.pendingSubmitTab), 10);
-                                    if (!isNaN(pendingTab)) {
-                                        sessionStorage.setItem(SK.last, String(pendingTab)); // restore same tab
-                                        sessionStorage.removeItem(SK.advanceAfterPost); // block auto-advance
-                                        sessionStorage.removeItem(`${SK.savedPrefix}${pendingTab}`); // ensure not marked saved
-                                    }
-                                }
-                            });
+                                                var msgError = @json(Session::get('error'));
+                                                if (msgError) {
+                                                    alert(msgError);
+                                                }
+                                            });
                         </script>
 
                         <script>
-                            let currentTab = 1;
-                          const totalTabs = 6;
+    let currentTab = 1;
+    const totalTabs = 6;
 
-                          // Tabs that require Simpan before allowing Next
-                          const tabsWithSaveRequirement = [4];
+    document.addEventListener("DOMContentLoaded", () => {
+        const storedTab = parseInt(sessionStorage.getItem("lastSavedTab"));
+        if (storedTab >= 1 && storedTab <= totalTabs) {
+            currentTab = storedTab;
+        }
 
-                          // Map tab -> form id
-                          const formIdsByTab = {
-                            4: 'store_tab4',
-                          };
+        activateCurrentTab();
+        updateButtonVisibility();
 
-                          // SessionStorage keys
-                          const SK = {
-                            last: 'lastSavedTab',
-                            pendingSubmitTab: 'pendingSubmitTab',
-                            pendingNextTab: 'pendingNextTab',
-                            advanceAfterPost: 'advanceAfterPost',
-                            savedPrefix: 'tab_saved_', // e.g. tab_saved_4 -> 'true'
-                          };
+        document.getElementById("nextTabBtn").onclick = () => switchTab(1);
+        document.getElementById("backTabBtn").onclick = () => switchTab(-1);
+    });
 
-                          function isTabSaved(tab) {
-                            return sessionStorage.getItem(`${SK.savedPrefix}${tab}`) === 'true';
-                          }
-                          function markTabSaved(tab) {
-                            sessionStorage.setItem(`${SK.savedPrefix}${tab}`, 'true');
-                          }
+    const switchTab = (direction) => {
+        const newTab = currentTab + direction;
+        if (newTab < 1 || newTab > totalTabs) return;
 
-                          document.addEventListener("DOMContentLoaded", () => {
-                            const storedTab = parseInt(sessionStorage.getItem(SK.last));
-                            if (!isNaN(storedTab) && storedTab >= 1 && storedTab <= totalTabs) {
-                              currentTab = storedTab;
-                            }
+        currentTab = newTab;
+        sessionStorage.setItem("lastSavedTab", currentTab);
 
-                            activateCurrentTab();
-                            updateButtonVisibility();
+        activateCurrentTab();
+        updateButtonVisibility();
+    };
 
-                            document.getElementById("nextTabBtn")?.addEventListener("click", handleNext);
-                            document.getElementById("backTabBtn")?.addEventListener("click", handleBack);
+    const activateCurrentTab = () => {
+        for (let i = 1; i <= totalTabs; i++) {
+            const link = document.getElementById(`tab${i}-link`);
+            const content = document.getElementById(`content-tab${i}`);
 
-                            // Wire save buttons (record intent BEFORE native submit)
-                            tabsWithSaveRequirement.forEach(tabNum => {
-                              const btn  = document.getElementById(`saveBtn${tabNum}`);
-                              const form = document.getElementById(formIdsByTab[tabNum] || '');
-                              if (!btn || !form) return;
+            const isActive = (i === currentTab);
+            link?.classList.toggle("active", isActive);
+            content?.classList.toggle("show", isActive);
+            content?.classList.toggle("active", isActive);
+        }
+    };
 
-                              btn.type = 'submit'; // ensure native submit
+    const updateButtonVisibility = () => {
+        document.getElementById('backTabBtn').style.display = (currentTab === 1) ? 'none' : 'inline-block';
+        document.getElementById('nextTabBtn').style.display = (currentTab === totalTabs) ? 'none' : 'inline-block';
 
-                              btn.addEventListener('click', () => {
-                                sessionStorage.setItem(SK.pendingSubmitTab, String(tabNum));
-                                sessionStorage.setItem(SK.pendingNextTab, String(Math.min(tabNum + 1, totalTabs)));
-                                sessionStorage.setItem(SK.advanceAfterPost, '1');
-                              });
+        const saveBtnIds = ['saveBtn2', 'saveBtn3', 'saveBtn4', 'saveBtn5'];
+        saveBtnIds.forEach(id => {
+            const btn = document.getElementById(id);
+            if (btn) btn.style.display = (id === `saveBtn${currentTab}`) ? 'inline-block' : 'none';
+        });
 
-                              // Also handle Enter/implicit form submits
-                              form.addEventListener('submit', () => {
-                                if (!sessionStorage.getItem(SK.pendingSubmitTab)) {
-                                  sessionStorage.setItem(SK.pendingSubmitTab, String(tabNum));
-                                  sessionStorage.setItem(SK.pendingNextTab, String(Math.min(tabNum + 1, totalTabs)));
-                                  sessionStorage.setItem(SK.advanceAfterPost, '1');
-                                }
-                                sessionStorage.setItem(SK.last, String(tabNum));
-                                // keep native submission; don't preventDefault
-                              });
-                            });
-
-                            // Handle auto-advance after store
-                            const shouldAdvance = sessionStorage.getItem(SK.advanceAfterPost) === '1';
-                            const pendingTab    = parseInt(sessionStorage.getItem(SK.pendingSubmitTab));
-                            const nextPlanned   = parseInt(sessionStorage.getItem(SK.pendingNextTab));
-
-                            if (shouldAdvance && !isNaN(pendingTab)) {
-                              if (!hasValidationErrors()) {
-                                markTabSaved(pendingTab);
-                                const target = (!isNaN(nextPlanned) && nextPlanned >= 1 && nextPlanned <= totalTabs)
-                                  ? nextPlanned
-                                  : Math.min(pendingTab + 1, totalTabs);
-                                currentTab = target;
-                              } else {
-                                // stay on same tab to fix errors
-                                currentTab = pendingTab;
-                              }
-                              // persist and clear flags
-                              sessionStorage.setItem(SK.last, String(currentTab));
-                              sessionStorage.removeItem(SK.pendingSubmitTab);
-                              sessionStorage.removeItem(SK.pendingNextTab);
-                              sessionStorage.removeItem(SK.advanceAfterPost);
-
-                              activateCurrentTab();
-                              updateButtonVisibility();
-                            }
-                          });
-
-                          function handleNext() {
-                            if (tabsWithSaveRequirement.includes(currentTab) && !isTabSaved(currentTab)) {
-                              alert("Sila klik butang Simpan sebelum meneruskan.");
-                              return;
-                            }
-                            if (currentTab < totalTabs) {
-                              currentTab++;
-                              sessionStorage.setItem(SK.last, String(currentTab));
-                              activateCurrentTab();
-                              updateButtonVisibility();
-                            }
-                          }
-
-                          function handleBack() {
-                            if (currentTab > 1) {
-                              currentTab--;
-                              sessionStorage.setItem(SK.last, String(currentTab));
-                              activateCurrentTab();
-                              updateButtonVisibility();
-                            }
-                          }
-
-                          function activateCurrentTab() {
-                            for (let i = 1; i <= totalTabs; i++) {
-                              const link = document.getElementById(`tab${i}-link`);
-                              const content = document.getElementById(`content-tab${i}`);
-                              const isActive = (i === currentTab);
-                              link?.classList.toggle("active", isActive);
-                              content?.classList.toggle("show", isActive);
-                              content?.classList.toggle("active", isActive);
-                            }
-                          }
-
-                          function updateButtonVisibility() {
-                            const backBtn = document.getElementById('backTabBtn');
-                            const nextBtn = document.getElementById('nextTabBtn');
-                            if (backBtn) backBtn.style.display = (currentTab === 1) ? 'none' : 'inline-block';
-                            if (nextBtn) nextBtn.style.display = (currentTab === totalTabs) ? 'none' : 'inline-block';
-
-                            // Show Simpan only on the active tab *and* only if that tab requires saving
-                            for (let i = 1; i <= totalTabs; i++) {
-                              const simpanBtn = document.getElementById(`saveBtn${i}`);
-                              if (!simpanBtn) continue;
-                              const shouldShow = tabsWithSaveRequirement.includes(i) && currentTab === i && i !== totalTabs;
-                              simpanBtn.style.display = shouldShow ? 'inline-block' : 'none';
-                              if (shouldShow) simpanBtn.type = 'submit';
-                            }
-                          }
-
-                          function hasValidationErrors() {
-                            if (document.querySelector('.is-invalid')) return true;
-                            if (document.querySelector('.invalid-feedback.d-block, .invalid-feedback:not(.d-none)')) return true;
-                            if (document.querySelector('.alert-danger')) return true;
-                            const marker = document.getElementById('validationState');
-                            if (marker && marker.getAttribute('data-has-errors') === '1') return true;
-                            return false;
-                          }
-
-                          window.addEventListener("load", () => {
-                            const storedTab = parseInt(sessionStorage.getItem(SK.last));
-                            currentTab = (!isNaN(storedTab) && storedTab >= 1 && storedTab <= totalTabs) ? storedTab : 1;
-                            activateCurrentTab();
-                            updateButtonVisibility();
-                          });
-                        </script>
+        // Explicitly hide saveBtn6 (or any save button for last tab)
+        const lastTabSaveBtn = document.getElementById(`saveBtn${totalTabs}`);
+        if (lastTabSaveBtn) lastTabSaveBtn.style.display = 'none';
+    };
+</script>
 
 
 

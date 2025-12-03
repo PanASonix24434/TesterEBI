@@ -98,7 +98,7 @@
                                                         <tr>
                                                             <td class="col-md-3">Nama Pemohon</td>
                                                             <td class="col-md-1">:</td>
-                                                            <td><input type="text" class="form-control" value="{{ $user->name ?? 'TIDAK DIKETAHUI' }}" readonly></td>
+                                                            <td><input type="text" class="form-control" value="{{ $user->name ?? 'Tidak Diketahui' }}" readonly></td>
                                                         </tr>
                                                         <tr>
                                                             <td>No. Kad Pengenalan</td>
@@ -108,7 +108,7 @@
                                                         <tr>
                                                             <td>Pangkalan</td>
                                                             <td>:</td>
-                                                            <td><input type="text" class="form-control" value="{{ $currentBase->jetty->name ?? 'TIDAK DIKETAHUI' }}" readonly></td>
+                                                            <td><input type="text" class="form-control" value="{{ $currentBase->jetty->name ?? 'Tidak Diketahui' }}" readonly></td>
                                                         </tr>
                                                         <tr>
                                                             <td>No. Pendaftaran Vesel</td>
@@ -126,17 +126,17 @@
                                                         <tr>
                                                             <td class="col-md-3">Jenis Permohonan</td>
                                                             <td class="col-md-1">:</td>
-                                                            <td><input type="text" class="form-control" value="{{ $application->applicationType->name_ms ?? 'TIDAK DIKETAHUI' }}" readonly></td>
+                                                            <td><input type="text" class="form-control" value="{{ $application->applicationType->name_ms ?? 'Tidak Diketahui' }}" readonly></td>
                                                         </tr>
                                                         <tr>
                                                             <td>No. Rujukan</td>
                                                             <td>:</td>
-                                                            <td><input type="text" class="form-control" value="{{ $application->no_rujukan ?? 'TIDAK DIKETAHUI' }}" readonly></td>
+                                                            <td><input type="text" class="form-control" value="{{ $application->no_rujukan ?? 'Tidak Diketahui' }}" readonly></td>
                                                         </tr>
                                                         <tr>
                                                             <td>Tarikh Permohonan</td>
                                                             <td>:</td>
-                                                            <td><input type="text" class="form-control" value="{{ $application->created_at->format('d-m-Y') ?? 'TIDAK DIKETAHUI' }}" readonly></td>
+                                                            <td><input type="text" class="form-control" value="{{ $application->created_at->format('d-m-Y') ?? 'Tidak Diketahui' }}" readonly></td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
@@ -224,7 +224,7 @@
                                                                 <td class="col-md-3">Alamat</td>
                                                                 <td class="col-md-1">:</td>
                                                                 <td>
-                                                                    {{ $user->address1 ?? 'TIDAK DIKETAHUI' }}<br>
+                                                                    {{ $user->address1 ?? 'Tidak Diketahui' }}<br>
                                                                     {{ $user->address2 ?? '' }}<br>
                                                                     {{ $user->address3 ?? '' }}
                                                                 </td>
@@ -232,23 +232,23 @@
                                                             <tr>
                                                                 <td>Poskod</td>
                                                                 <td>:</td>
-                                                                <td>{{ $user->postcode ?? 'TIDAK DIKETAHUI' }}</td>
+                                                                <td>{{ $user->postcode ?? 'Tidak Diketahui' }}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td>Daerah</td>
                                                                 <td>:</td>
-                                                                <td>{{ $user->district ?? 'TIDAK DIKETAHUI' }}</td>
+                                                                <td>{{ $user->district ?? 'Tidak Diketahui' }}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td>Negeri</td>
                                                                 <td>:</td>
-                                                                <td>{{ $user->state_id ?? 'TIDAK DIKETAHUI' }}</td>
+                                                                <td>{{ $user->state_id ?? 'Tidak Diketahui' }}</td>
                                                             </tr>
                                                         </tbody>
                                                     </table>
                                                 </div>
 
-                                                <div class="tab-pane fade" id="content-tab2" role="tabpanel" aria-labelledby="tab2-link">
+                                                <div class="tab-pane fade p-4" id="content-tab2" role="tabpanel" aria-labelledby="tab2-link">
 
                                                     <h4>Maklumat Pangkalan Pendaratan</h4>
                                                     <hr>
@@ -259,22 +259,22 @@
                                                             <tr>
                                                                 <td class="col-md-3">Negeri</td>
                                                                 <td class="col-md-1">:</td>
-                                                                <td>{{ $currentBase->state->name ?? 'TIDAK DIKETAHUI' }}</td>
+                                                                <td>{{ $currentBase->state->name ?? 'Tidak Diketahui' }}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td>Daerah</td>
                                                                 <td>:</td>
-                                                                <td>{{ $currentBase->district->name ?? 'TIDAK DIKETAHUI' }}</td>
+                                                                <td>{{ $currentBase->district->name ?? 'Tidak Diketahui' }}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td>Nama Sungai/Tasik</td>
                                                                 <td>:</td>
-                                                                <td>{{ $currentBase->river->name ?? 'TIDAK DIKETAHUI' }}</td>
+                                                                <td>{{ $currentBase->river->name ?? 'Tidak Diketahui' }}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td>Pangkalan</td>
                                                                 <td>:</td>
-                                                                <td>{{ $currentBase->jetty->name ?? 'TIDAK DIKETAHUI' }}</td>
+                                                                <td>{{ $currentBase->jetty->name ?? 'Tidak Diketahui' }}</td>
                                                             </tr>
                                                         </tbody>
                                                     </table>
@@ -341,7 +341,7 @@
 
                                                 </div>
 
-                                                <div class="tab-pane fade" id="content-tab3" role="tabpanel" aria-labelledby="tab3-link">
+                                                <div class="tab-pane fade p-4" id="content-tab3" role="tabpanel" aria-labelledby="tab3-link">
                                                     <h4>Peralatan Menangkap Ikan</h4>
                                                     <hr>
 
@@ -451,27 +451,27 @@
                                                             <tr>
                                                                 <td class="col-md-3">No. Pendaftaran Vesel</td>
                                                                 <td class="col-md-1">:</td>
-                                                                <td>{{ $vessel->vessel_registration_number ?? 'TIDAK DIKETAHUI' }}</td>
+                                                                <td>{{ $vessel->vessel_registration_number ?? 'Tidak Diketahui' }}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td>Jenis Bahan Vesel</td>
                                                                 <td>:</td>
-                                                                <td>{{ $vessel->hullType->name ?? 'TIDAK DIKETAHUI' }}</td>
+                                                                <td>{{ $vessel->hullType->name ?? 'Tidak Diketahui' }}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td>Panjang Vesel (m)</td>
                                                                 <td>:</td>
-                                                                <td>{{ $vessel->length ?? 'TIDAK DIKETAHUI' }}</td>
+                                                                <td>{{ $vessel->length ?? 'Tidak Diketahui' }}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td>Jenama Enjin</td>
                                                                 <td>:</td>
-                                                                <td>{{ $vessel->brand ?? 'TIDAK DIKETAHUI' }}</td>
+                                                                <td>{{ $vessel->brand ?? 'Tidak Diketahui' }}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td>Kuasa Kuda (kk)</td>
                                                                 <td>:</td>
-                                                                <td>{{ $vessel->horsepower ?? 'TIDAK DIKETAHUI' }}</td>
+                                                                <td>{{ $vessel->horsepower ?? 'Tidak Diketahui' }}</td>
                                                             </tr>
                                                         </tbody>
                                                     </table>
@@ -503,40 +503,40 @@
                                                                             <tr>
                                                                                 <td class="col-md-3">Memiliki Vesel</td>
                                                                                 <td class="col-md-1">:</td>
-                                                                                <td>{{ $record->owns_vessel ? 'YA' : 'TIDAK' }}</td>
+                                                                                <td>{{ $record->owns_vessel ? 'Ya' : 'Tidak' }}</td>
                                                                             </tr>
 
                                                                             @if(!$record->owns_vessel)
                                                                             <tr>
                                                                                 <td class="col-md-3">Pengangkutan</td>
                                                                                 <td class="col-md-1">:</td>
-                                                                                <td>{{ $record->transportName->name ?? 'TIDAK DIKETAHUI' }}</td>
+                                                                                <td>{{ $record->transportName->name ?? 'Tidak Diketahui' }}</td>
                                                                             </tr>
                                                                             @else
                                                                             <tr>
                                                                                 <td class="col-md-3">No. Pendaftaran Vesel</td>
                                                                                 <td class="col-md-1">:</td>
-                                                                                <td>{{ $record->vessel_registration_number ?? 'TIDAK DIKETAHUI' }}</td>
+                                                                                <td>{{ $record->vessel_registration_number ?? 'Tidak Diketahui' }}</td>
                                                                             </tr>
                                                                             <tr>
                                                                                 <td>Jenis Bahan Vesel</td>
                                                                                 <td>:</td>
-                                                                                <td>{{ $record->hullType->name ?? 'TIDAK DIKETAHUI' }}</td>
+                                                                                <td>{{ $record->hullType->name ?? 'Tidak Diketahui' }}</td>
                                                                             </tr>
                                                                             <tr>
                                                                                 <td>Panjang Vesel (m)</td>
                                                                                 <td>:</td>
-                                                                                <td>{{ $record->length ?? 'TIDAK DIKETAHUI' }}</td>
+                                                                                <td>{{ $record->length ?? 'Tidak Diketahui' }}</td>
                                                                             </tr>
                                                                             <tr>
                                                                                 <td>Jenama Enjin</td>
                                                                                 <td>:</td>
-                                                                                <td>{{ $record->brand ?? 'TIDAK DIKETAHUI' }}</td>
+                                                                                <td>{{ $record->brand ?? 'Tidak Diketahui' }}</td>
                                                                             </tr>
                                                                             <tr>
                                                                                 <td>Kuasa Kuda (kk)</td>
                                                                                 <td>:</td>
-                                                                                <td>{{ $record->horsepower ?? 'TIDAK DIKETAHUI' }}</td>
+                                                                                <td>{{ $record->horsepower ?? 'Tidak Diketahui' }}</td>
                                                                             </tr>
                                                                             @endif
                                                                         </tbody>
@@ -818,17 +818,17 @@
                                                             <tr>
                                                                 <td class="col-md-3">1. Menerima Pencen</td>
                                                                 <td class="col-md-1">:</td>
-                                                                <td>{{ $kadPendaftaran->pension ? 'YA' : 'TIDAK' }}</td>
+                                                                <td>{{ $kadPendaftaran->pension ? 'Ya' : 'Tidak' }}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td>2. Bantuan Kewangan dari Agensi</td>
                                                                 <td>:</td>
-                                                                <td>{{ $kadPendaftaran->financial_aid ? 'YA' : 'TIDAK' }}</td>
+                                                                <td>{{ $kadPendaftaran->financial_aid ? 'Ya' : 'Tidak' }}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td>3. Pencarum KWSP</td>
                                                                 <td>:</td>
-                                                                <td>{{ $kadPendaftaran->kwsp ? 'YA' : 'TIDAK' }}</td>
+                                                                <td>{{ $kadPendaftaran->kwsp ? 'Ya' : 'Tidak' }}</td>
                                                             </tr>
                                                         </tbody>
                                                     </table>
@@ -861,7 +861,7 @@
                                                                     <div class="timeline-item border p-3">
 
                                                                         <!-- Header: name_ms -->
-                                                                        <h5 class="mb-2 timeline-header">{{ $log->applicationStatus->name_ms ?? 'TIDAK DIKETAHUI' }}</h5>
+                                                                        <h5 class="mb-2 timeline-header">{{ $log->applicationStatus->name_ms ?? 'Tidak Diketahui' }}</h5>
 
                                                                         <div class="timeline-body">
 
@@ -899,7 +899,7 @@
                                                                                     <label class="form-label mb-0 me-2" style="white-space: nowrap; min-width: 90px; font-weight: bold;">
                                                                                         Pelaku :
                                                                                     </label>
-                                                                                    <span>{{ strtoupper($log->creator->name ?? 'TIDAK DIKETAHUI') }}</span>
+                                                                                    <span>{{ strtoupper($log->creator->name ?? 'Tidak Diketahui') }}</span>
                                                                                 </div>
                                                                                 <hr>
 
@@ -989,8 +989,8 @@
                                                 <div class="d-flex justify-content-end gap-3">
                                                     <!-- Back and Next Buttons -->
 
-                                                        <button id="backTabBtn" type="button" class="btn btn-dark" style="width:120px"><i class="fa fa-arrow-left"></i> Kembali</button>
-                                                        <button id="nextTabBtn" type="button" class="btn btn-light" style="width:130px">Seterusnya <i class="fa fa-arrow-right"></i></button>
+                                                        <button id="backTabBtn" type="button" class="btn btn-light" style="width:120px">Kembali</button>
+                                                        <button id="nextTabBtn" type="button" class="btn btn-light" style="width:120px">Seterusnya</button>
 
                                                         <button id="submitBtn" type="button" class="btn btn-success" style="width:120px; display:none;">
                                                             Hantar
@@ -1183,7 +1183,7 @@
             <h5>Bilangan Hari Beroperasi: <input type="text" class="form-control" value="${response.daysOfOperation}"></h5>
         </div>
         <div class="col-md">
-            <h5>Negeri Didaftarkan: <input type="text" class="form-control" value="${response.pangkalan.state.name || 'TIDAK DIKETAHUI'}"></h5>
+            <h5>Negeri Didaftarkan: <input type="text" class="form-control" value="${response.pangkalan.state.name || 'Tidak Diketahui'}"></h5>
         </div>
     </div>
 

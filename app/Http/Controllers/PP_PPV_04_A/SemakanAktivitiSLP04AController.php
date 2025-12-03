@@ -55,17 +55,11 @@ class SemakanAktivitiSLP04AController extends Controller
     {
         $application = ppv04aVesselApplication::with(['user', 'vessel', 'slp'])->findOrFail($id);
 
-        // $log = ppv04aVesselLog::where('application_id', $id)
-        //     ->where('application_status_id', $application->application_status_id)
-        //     ->where('is_active', 0)
-        //     ->orderBy('created_at', 'desc')
-        //     ->first(); // Update to 106 if minute meeting is ok
-
-            $logs = ppv04aVesselLog::with(['applicationStatus', 'creator'])
-        ->where('application_id', $application->id)
-        ->orderBy('created_at', 'desc')
-        ->get();
-
+        $log = ppv04aVesselLog::where('application_id', $id)
+            ->where('application_status_id', $application->application_status_id)
+            ->where('is_active', 0)
+            ->orderBy('created_at', 'desc')
+            ->first(); // Update to 106 if minute meeting is ok
 
         $slp = $application->slp;
 
@@ -82,7 +76,7 @@ class SemakanAktivitiSLP04AController extends Controller
             ]);
         }
 
-        $reviewFlag = data_get($logs, 'review_flag');
+        $reviewFlag = data_get($log, 'review_flag');
 
         if (!is_null($reviewFlag)) {
             $semakanSlp = $reviewFlag ? 'Perlu' : 'Tidak Perlu';
@@ -95,10 +89,10 @@ class SemakanAktivitiSLP04AController extends Controller
         $kelulusan = (object) [
             'uuid' => $application->id,
             'semakan_SLP' => $semakanSlp,
-            'ulasan_SLP' => data_get($logs, 'remarks'),
+            'ulasan_SLP' => data_get($log, 'remarks'),
         ];
 
-        return view('app.application.PP_PPV_04_A.semakan_aktivitiSLP', compact('application', 'log', 'kelulusan', 'aktivitiList','logs'));
+        return view('app.application.PP_PPV_04_A.semakan_aktivitiSLP', compact('application', 'log', 'kelulusan', 'aktivitiList'));
     }
 
     public function save(Request $request)

@@ -21,8 +21,8 @@ class VerificationController extends Controller
     {
         if (request()->ajax()) {
 
-            //$query = ProfilePentadbirHarta::select('*');
-            $query = ProfilePentadbirHarta::where('status', '!=', 'verified');
+            $query = ProfilePentadbirHarta::select('*'); // remove where() for now
+
 
             return datatables()->of($query)
                 ->addIndexColumn()
@@ -52,10 +52,8 @@ class VerificationController extends Controller
                 ->rawColumns(['status', 'action'])
                 ->make(true);
         }
-
         return view('app.inheritance.admin.verification.index');
     }
-
 
     /**
      * Show the form for creating a new resource.
@@ -142,7 +140,7 @@ class VerificationController extends Controller
         }
 
         return redirect()->route('profile_verification.inheritance.admin.index')
-            ->with('sa_success', 'Pengesahan maklumat pentadbir harta / pewaris telah disimpan.');
+            ->with('sa_success', 'Pengesahan maklumat pentadbir harta / pewaris ['.$profile->icno.'] telah disimpan.');
     }
 
     /**

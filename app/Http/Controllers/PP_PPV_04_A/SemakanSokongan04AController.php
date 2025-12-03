@@ -76,16 +76,10 @@ class SemakanSokongan04AController extends Controller {
 
         $laporan = ppv04aVesselLaporan::where('application_id', $id)->first();
 
-        // $log = ppv04aVesselLog::where('application_id', $id)
-        //     ->where('application_status_id', $application->application_status_id)
-        //     ->where('is_active', 0)
-        //     ->first();
-
-            $logs = ppv04aVesselLog::with(['applicationStatus', 'creator'])
-        ->where('application_id', $application->id)
-        ->orderBy('created_at', 'desc')
-        ->get();
-
+        $log = ppv04aVesselLog::where('application_id', $id)
+            ->where('application_status_id', $application->application_status_id)
+            ->where('is_active', 0)
+            ->first();
 
         $negativeFeedbackLog = ppv04aVesselLog::where('application_id', $id)
             ->where('is_active', 1)
@@ -96,7 +90,7 @@ class SemakanSokongan04AController extends Controller {
             ->latest('created_at')
             ->first();
 
-        return view('app.application.PP_PPV_04_A.semakansokongan', compact('application', 'laporan', 'logs', 'negativeFeedbackLog'));
+        return view('app.application.PP_PPV_04_A.semakansokongan', compact('application', 'laporan', 'log', 'negativeFeedbackLog'));
     }
 
     public function save(Request $request, $id)

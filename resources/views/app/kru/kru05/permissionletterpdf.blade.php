@@ -48,7 +48,7 @@
 					<table>
 						<tr>
 							<td>
-								<img src="{{ public_path('images/kru/jata_negara.png') }}" alt="Left Logo" style="height: 100px;">
+								<img src="{{ public_path('images/kru/jata_negara.png') }}" alt="DOF Logo" height="130">
 							</td>
 							<td style="vertical-align: top;">
 								<div>{{ $stateEntity->entity_name }}</div>
@@ -66,12 +66,9 @@
 						</tr>
 					</table>
 					<hr style="height:1px;border-width:0;color:black;background-color:black">
-					<table style="width:100%;">
-						<tr>
-							<td style="text-align:left;"><b><i>SEGERA DENGAN FAKS</i></b></td>
-							<td style="text-align:right;"><b>No Rujukan: {{ $refNo }}</b></td>
-						</tr>
-					</table>
+					<div>
+						<b><i>SEGERA DENGAN FAKS</i></b>
+					</div>
 					<br/>
 					{{----Alamat----}}
 					<div class="row">

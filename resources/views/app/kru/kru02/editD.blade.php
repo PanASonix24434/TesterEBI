@@ -1,15 +1,7 @@
 @extends('layouts.app')
 
 @push('styles')
-    <style>
-        .custom-file-label::after {
-            content: "Pilih" !important; /* Change this to your desired text */
-        }
-        /* Error styling for Select2 */
-        .select2-container--default .select2-selection--single.error {
-            border-color: #ef4444; /* red-500 */
-        }
-    </style>
+    <link rel="stylesheet" href="{{ asset('plugins/jstree/dist/themes/default/style.min.css') }}">
 @endpush
 
 @section('content')
@@ -85,26 +77,27 @@
                                                                 <label>Pemeriksaan Kesihatan Nelayan (PKN.01.2024) (jika tidak sihat)</label>
                                                                 <a href="{{ route('kruhelper.downloadPKN') }}" download><i class="fas fa-download"></i> Pemeriksaan Kesihatan Nelayan (PKN.01.2024).pdf</a>
                                                                 
-                                                                @if ( $healthDoc != null)
-                                                                    <a href="{{ route('kruhelper.previewKruDoc', $healthDoc->id) }}">{{$healthDoc->file_name}}</a>&nbsp;
-                                                                    <button type="button" class="btn btn-danger btn-sm"
-                                                                        onclick="event.preventDefault(); if (confirm('Hapus Dokumen?')) {
-                                                                                document.getElementById('delete-link-form-{{ $healthDoc->id }}').submit();
-                                                                            }">
-                                                                        <i class="fas fa-trash"></i>
-                                                                    </button>
-                                                                @else
-                                                                    <div class="custom-file">
-                                                                        <input type="file" class="custom-file-input" id="healthDoc" name="healthDoc">
-                                                                        <label class="custom-file-label" for="healthDoc">Pilih Fail</label>
-                                                                        <div><small>Format dibenarkan: *. Saiz maksimum: 5MB</small></div>
-                                                                    </div>
-                                                                @endif
+                                                                <div class="input-group">
+                                                                    @if ( $healthDoc != null)
+                                                                        <a href="{{ route('kruhelper.previewKruDoc', $healthDoc->id) }}">{{$healthDoc->file_name}}</a>&nbsp;
+                                                                        <button type="button" class="btn btn-danger btn-sm"
+                                                                            onclick="event.preventDefault(); if (confirm('Hapus Dokumen?')) {
+                                                                                    document.getElementById('delete-link-form-{{ $healthDoc->id }}').submit();
+                                                                                }">
+                                                                            <i class="fas fa-trash"></i>
+                                                                        </button>
+                                                                    @else
+                                                                        <div class="custom-file">
+                                                                            <input type="file" class="custom-file-input" id="healthDoc" name="healthDoc">
+                                                                            <label class="custom-file-label" for="healthDoc">Pilih Fail</label>
+                                                                        </div>
+                                                                    @endif
+                                                                </div>
                                                             </div>
                                                         </div>
                                                         <div class="col-lg-12 text-lg-center mt-3 mt-lg-0">
-                                                            <a href="{{ route('pembaharuankadpendaftarannelayan.permohonan.editC',$appKru->id) }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
-                                                            <button type="submit" class="btn btn-primary btn-sm" onclick="return confirm($('<span>Simpan Maklumat Perhubungan?</span>').text())">
+                                                            <a href="{{ route('pembaharuankadpendaftarannelayan.permohonan.editC',$appKru->id) }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                                            <button type="submit" class="btn btn-secondary btn-sm" onclick="return confirm($('<span>Simpan Maklumat Perhubungan?</span>').text())">
                                                                 <i class="fas fa-save"></i> Simpan & Seterusnya
                                                             </button>
                                                         </div>
@@ -136,41 +129,12 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('template/plugins/jquery-validation/jquery.validate.min.js') }}"></script>
     <script src="{{ asset('template/plugins/bs-custom-file-input/bs-custom-file-input.min.js') }}"></script>
     <script type="text/javascript">
-        $.extend($.validator.messages, {
-            required: "Medan ini diperlukan", // New default required message
-            // minlength: $.validator.format("No. Kad Pengenalan mestilah {0} digit.")
-            // email: "Sila masukkan alamat emel yang betul",
-        });
- 
-        $(document).ready(function () {
-            bsCustomFileInput.init();
-        
-            $('#form').validate({
-                errorElement: 'span',
-                errorPlacement: function (error, element) {
-                    error.addClass('text-danger');
-                    element.closest('.form-group').append(error);
-                },
-                highlight: function (element, errorClass, validClass) {
-                    $(element).addClass('is-invalid');
-                    if ($(element).attr("name") == "health") {
-                        $(element).next('.select2-container').find('.select2-selection--single').addClass('error');
-                    }
-                },
-                unhighlight: function (element, errorClass, validClass) {
-                    $(element).removeClass('is-invalid');
-                    if ($(element).attr("name") == "health") {
-                        $(element).next('.select2-container').find('.select2-selection--single').removeClass('error');
-                    }
-                }
-            });
 
-            $('#health').on('change', function() {
-                $(this).valid();
-            });
+        bsCustomFileInput.init();  
+        $(document).ready(function () {
+
         });
 
         var msg = '{{Session::get('alert')}}';
@@ -178,6 +142,13 @@
         if(exist){
             alert(msg);
         }
-        
+
+        //Peranan tidak dipilih
+        var msg2 = '{{Session::get('alert2')}}';
+        var exist2 = '{{Session::has('alert2')}}';
+        if(exist2){
+            alert(msg2);
+        }
+
     </script>
 @endpush

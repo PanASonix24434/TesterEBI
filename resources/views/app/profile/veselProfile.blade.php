@@ -13,7 +13,7 @@
             <div class="row">
                 <div class="col-lg-12 col-md-12 col-12">
                     <div class="mb-5">
-                        <h3 class="mb-0">Senarai Vesel & Peralatan</h3>
+                        <h3 class="mb-0">Senarai Vesel</h3>
                     </div>
                 </div>
             </div>
@@ -24,12 +24,12 @@
                 <form method="GET" action="{{ route('profile.veselProfile') }}">
                         <div class="row">
                             <div class="col-md-3">
-                                <label>No. IC/No. Pendaftaran Syarikat :</label>
-                                <input type="text" name="no_ic_syarikat" class="form-control" value="{{ request('no_ic_syarikat') }}">
-                            </div>
-                            <div class="col-md-3">
                                 <label>No. Pendaftaran Vesel:</label>
                                 <input type="text" name="no_pendaftaran" class="form-control" value="{{ request('no_pendaftaran') }}">
+                            </div>
+                            <div class="col-md-3">
+                                <label>No. IC/No. Pendaftaran Syarikat :</label>
+                                <input type="text" name="no_ic_syarikat" class="form-control" value="{{ request('no_ic_syarikat') }}">
                             </div>
                             <div class="col-md-3">
                                 <label>Negeri:</label>
@@ -77,8 +77,8 @@
                                 <thead class="table-light">
                                     <tr>
                                         <th>Bil</th>
+                                        <th>No. Pendaftaran Vesel</th>
                                         <th>No. IC/No. Pendaftaran Syarikat</th>
-                                         <th>No. Pendaftaran Vesel</th>
                                         <th>Negeri</th>
                                         <th>Daerah</th>
                                         <th>Pangkalan</th>
@@ -87,7 +87,7 @@
                                         <th>Tarikh Mula</th>
                                         <th>Tarikh Tamat Lesen</th>
                                         <th>Baki Tempoh Sah LPI 1B/95</th>
-                                        <th>Status</th>
+                                        <th>Status Vesel</th>
                                         <th>Tindakan</th>
                                     </tr>
                                 </thead>
@@ -95,41 +95,28 @@
                                     @forelse($vessels as $index => $vessel)
                                     <tr>
                                         <td>{{ $index + 1 }}</td>
-                                        <td>{{ $vessel->username}}</td>
-                                          @if($vessel->kategori_vessel == 'Darat Tiada Vesel')
-                                           <td>-</td>
-                                           @else
-                                           <td>{{ $vessel->no_pendaftaran }}</td>
-                                           @endif
+                                        <td>{{ $vessel->no_pendaftaran }}</td>
+                                        <td>{{ $vessel->no_ic_atau_syarikat}}</td>
                                         <td>{{ $vessel->negeri }}</td>
                                         <td>{{ $vessel->daerah }}</td>
                                         <td>{{ $vessel->pangkalan }}</td>
-                                         @if($vessel->kategori_vessel == 'Laut')
                                         <td>{{ $vessel->zon }}</td>
-                                        @else
-                                        <td>-</td>
-                                        @endif
-                                          @if($vessel->kategori_vessel == 'Darat Tiada Vesel')
-                                           <td>-</td>
-                                           @else
-                                           <td>{{ $vessel->bil_enjin }}</td>
-                                           @endif
+                                        <td>{{ $vessel->bil_enjin }}</td>
                                         <td>{{ $vessel->tarikh_mula ? $vessel->tarikh_mula->format('d-m-Y') : '-' }}</td>
                                         <td>{{ $vessel->tarikh_tamat_lesen ? $vessel->tarikh_tamat_lesen->format('d-m-Y') : '-' }}</td>
-                                           @if($vessel->kategori_vessel == 'Darat Tiada Vesel')
-                                           <td>-</td>
-                                           @else
-                                           <td>5 Bulan 15 Hari</td>
-                                           @endif
+                                        <td>5 Bulan 15 Hari</td>
                                         <td>
 
                                             @php
-                                                if ( $vessel->is_active == 1) {
+                                                if ( $vessel->status_vesel == 1) {
                                                     $badgeClass = 'badge-success-soft text-dark-success';
                                                     $statusText = 'Aktif';
-                                                } elseif ( $vessel->is_active == 0) {
+                                                } elseif ( $vessel->status_vesel == 0) {
                                                     $badgeClass = 'badge-warning-soft text-dark-warning';
                                                     $statusText = 'Tidak Aktif';
+                                                } else {
+                                                    $badgeClass = 'badge-danger-soft text-dark-danger';
+                                                    $statusText = 'Batal';
                                                 }
                                             @endphp
                                             <span class="badge {{ $badgeClass }}">

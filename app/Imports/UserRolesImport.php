@@ -3,67 +3,56 @@
 namespace App\Imports;
 
 use App\Models\User;
-use App\Models\CodeMaster;
+use Illuminate\Support\Facades\DB;
+use Maatwebsite\Excel\Row;
 use Maatwebsite\Excel\Concerns\OnEachRow;
 use Maatwebsite\Excel\Concerns\WithHeadingRow;
 use Maatwebsite\Excel\Concerns\WithChunkReading;
-use Maatwebsite\Excel\Row;
 
+/**
+ * Memory-safe import: assigns a single role_id to users found by NO_KP.
+ */
 class UserRolesImport implements OnEachRow, WithHeadingRow, WithChunkReading
 {
-    private string $roleId;
-    private string $userTypeId;
-    private string $userTypeCode;
+    /** @var string */
+    private $roleId;
 
-    public function __construct(string $roleId, string $userTypeId)
+    public function __construct(string $roleId)
     {
-        $this->roleId     = $roleId;
-        $this->userTypeId = $userTypeId;
-
-        // Lookup user_type code once
-        $code = CodeMaster::where('type', 'user_type')
-            ->where('id', $userTypeId)
-            ->value('code');
-
-        if (! $code) {
-            throw new \RuntimeException("Invalid user_type id: {$userTypeId}");
-        }
-
-        $this->userTypeCode = (string) $code;
+        $this->roleId = $roleId;
     }
 
     public function onRow(Row $row): void
     {
-        // Normalize headers
-        $r = $row->toArray();
-        $data = [];
-        foreach ($r as $k => $v) {
+        // Normalize to UPPERCASE keys
+        $input = $row->toArray();
+        $data  = [];
+        foreach ($input as $k => $v) {
             $data[strtoupper((string) $k)] = $v;
         }
 
-        $noKp = trim((string)($data['NO_KP'] ?? ''));
-        if ($noKp === '') return;
-
-        // Clean KP to match users.username
-        $noKp = preg_replace('/[\s-]+/', '', $noKp);
-
-        $user = User::where('username', $noKp)->first();
-        if (! $user) return;
-
-        /**
-         * A) Bind user_id + role_id into pivot table user_role
-         * No "id" column in pivot, so use relationship.
-         */
-        $user->roles()->syncWithoutDetaching([$this->roleId]);
-
-        /**
-         * B) Store user_type CODE into users.user_type
-         */
-        if ((string) $user->user_type !== $this->userTypeCode) {
-            $user->forceFill([
-                'user_type' => $this->userTypeCode,
-            ])->save();
+        // Require NO_KP
+        $noKp = isset($data['NO_KP']) ? trim((string) $data['NO_KP']) : '';
+        if ($noKp === '') {
+            return; // skip empty
         }
+
+        // If your Excel sometimes has spaces/hyphens in IC, uncomment:
+        // $noKp = preg_replace('/[\s-]+/', '', $noKp);
+
+        // Find user by username
+        $userId = User::where('username', $noKp)->value('id');
+        if (! $userId) {
+            // Optional: log via stdout if running as seeder, else silently skip
+            // fwrite(STDERR, "User not found for NO_KP={$noKp}\n");
+            return;
+        }
+
+        // Upsert pivot (user_role). If your pivot has timestamps, use the commented version.
+        DB::table('user_role')->updateOrInsert(
+            ['user_id' => $userId, 'role_id' => $this->roleId],
+            [] // if pivot has created_at/updated_at NOT NULL, use: ['created_at' => now(), 'updated_at' => now()]
+        );
     }
 
     public function chunkSize(): int

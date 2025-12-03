@@ -12,7 +12,6 @@ use Faker\Factory as Faker;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Illuminate\Support\Facades\Storage;
 use App\Models\User;
-use App\Models\PP_PPV_04_A\ppv04aVesselLog;
 
 class NomborVesel04AController extends Controller
 {
@@ -35,13 +34,7 @@ class NomborVesel04AController extends Controller
                 ->with('error', 'Sila lengkapkan Tarikh dan Jana Surat terlebih dahulu.');
         }
 
-            $logs = ppv04aVesselLog::with(['applicationStatus', 'creator'])
-        ->where('application_id', $application->id)
-        ->orderBy('created_at', 'desc')
-        ->get();
-
-
-        return view('app.application.PP_PPV_04_A.persetujuan_NoVesel', compact('application', 'mesyuarat50', 'logs','users'));
+        return view('app.application.PP_PPV_04_A.persetujuan_NoVesel', compact('application', 'mesyuarat50', 'users'));
     }
 
         public function store(Request $request)

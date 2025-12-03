@@ -1,15 +1,7 @@
 @extends('layouts.app')
 
 @push('styles')
-    <style type="text/css">
-        /* Error styling for Select2 */
-        .select2-container--default .select2-selection--single.error {
-            border-color: #ef4444; /* red-500 */
-        }
-        .custom-file-label::after {
-            content: "Pilih" !important; /* Change this to your desired text */
-        }
-    </style>
+    <link rel="stylesheet" href="{{ asset('plugins/jstree/dist/themes/default/style.min.css') }}">
 @endpush
 
 @section('content')
@@ -50,19 +42,19 @@
                                         role="tabpanel" aria-labelledby="pills-javascript-behavior-design-tab">
                                         <ul class="nav nav-tabs mb-3" id="myTab" role="tablist">
                                             <li class="nav-item">
-                                                <a class="nav-link disabled" href="{{route('kebenaranpenggunaankrubukanwarganegara.permohonan.edit',$id)}}">Senarai Vesel</a>
+                                                <a class="nav-link" href="{{route('kebenaranpenggunaankrubukanwarganegara.permohonan.edit',$id)}}">Senarai Vesel</a>
                                             </li>
                                             <li class="nav-item">
-                                                <a class="nav-link disabled" href="{{route('kebenaranpenggunaankrubukanwarganegara.permohonan.editB',$id)}}">Maklumat Am</a>
+                                                <a class="nav-link" href="{{route('kebenaranpenggunaankrubukanwarganegara.permohonan.editB',$id)}}">Maklumat Am</a>
                                             </li>
                                             <li class="nav-item">
                                                 <a class="nav-link active" href="{{route('kebenaranpenggunaankrubukanwarganegara.permohonan.editC',$id)}}">Senarai Kru Bukan Warganegara</a>
                                             </li>
                                             <li class="nav-item">
-                                                <a class="nav-link disabled" href="{{route('kebenaranpenggunaankrubukanwarganegara.permohonan.editD',$id)}}">Maklumat Dokumen</a>
+                                                <a class="nav-link" href="{{route('kebenaranpenggunaankrubukanwarganegara.permohonan.editD',$id)}}">Maklumat Dokumen</a>
                                             </li>
                                             <li class="nav-item">
-                                                <a class="nav-link disabled" href="{{route('kebenaranpenggunaankrubukanwarganegara.permohonan.editE',$id)}}">Perakuan</a>
+                                                <a class="nav-link" href="{{route('kebenaranpenggunaankrubukanwarganegara.permohonan.editE',$id)}}">Perakuan</a>
                                             </li>
                                         </ul>
                                         <div class="tab-content p-4" id="myTabContent">
@@ -92,7 +84,7 @@
                                                         </div>
                                                         <div class="col-6">
                                                             <div class="mb-3">
-                                                                <label for="birthDate" class="form-label">Tarikh Lahir <span style="color:red;">*</span></label>
+                                                                <label for="birthDate" class="form-label">Tarikh Lahir : <span style="color:red;">*</span></label>
                                                                 <input type="date" id="birthDate" name="birthDate" value="{{old('birthDate')}}" class="form-control" max="{{ now()->toDateString() }}" required />
                                                             </div>
                                                         </div>
@@ -132,19 +124,18 @@
                                                         </div>
                                                         <div class="col-6">
                                                             <div class="mb-3">
-                                                                <label for="passportEndDate" class="form-label">Tarikh Tamat Pasport <span style="color:red;">*</span></label>
+                                                                <label for="passportEndDate" class="form-label">Tarikh Tamat Pasport : <span style="color:red;">*</span></label>
                                                                 <input type="date" id="passportEndDate" name="passportEndDate" value="{{old('passportEndDate')}}" class="form-control" min="{{  $minPassport  }}" required />
                                                             </div>
                                                         </div>
                                                         <div class="col-sm-6">
                                                             <div class="form-group">
-                                                                <label>Salinan Pasport Kru (muka depan maklumat sahaja) <span style="color: red;">*</span></label>
-                                                                <div>
+                                                                <label>Salinan Pasport Kru (muka depan maklumat sahaja) : <span style="color: red;">(saiz maksimum: 5mb)*</span></label>
+                                                                <div class="input-group">
                                                                     <div class="custom-file">
                                                                         <input type="file" class="custom-file-input" id="passportDoc" name="passportDoc" required>
                                                                         <label class="custom-file-label" for="passportDoc">Pilih Fail</label>
                                                                     </div>
-                                                                    <div><small>Format dibenarkan: *. Saiz maksimum: 5MB</small></div>
                                                                 </div>
                                                             </div>
                                                             @error('passportDoc')
@@ -153,12 +144,9 @@
                                                                 </span>
                                                             @enderror
                                                         </div>
-                                                    </div>
-                                                    <br/>
-                                                    <div class="row">
-                                                        <div class="col-12 text-center">
-                                                            <a href="{{ route('kebenaranpenggunaankrubukanwarganegara.permohonan.editC',$id) }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
-                                                            <button type="submit" class="btn btn-primary btn-sm" onclick="return confirm($('<span>Simpan Maklumat Kru?</span>').text())">
+                                                        <div class="col-lg-12 text-lg-center mt-3 mt-lg-0">
+                                                            <a href="{{ route('kebenaranpenggunaankrubukanwarganegara.permohonan.editC',$id) }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                                            <button type="submit" class="btn btn-secondary btn-sm" onclick="return confirm($('<span>Simpan Maklumat Kru?</span>').text())">
                                                                 <i class="fas fa-save"></i> Simpan
                                                             </button>
                                                         </div>
@@ -179,60 +167,25 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('template/plugins/jquery-validation/jquery.validate.min.js') }}"></script>
     <script src="{{ asset('template/plugins/bs-custom-file-input/bs-custom-file-input.min.js') }}"></script>
     <script type="text/javascript">
-        $.extend($.validator.messages, {
-            required: "Medan ini diperlukan", // New default required message
-            // minlength: $.validator.format("No. Kad Pengenalan mestilah {0} digit.")
-            // email: "Sila masukkan alamat emel yang betul",
-        });
- 
-        $(document).ready(function () {
-            bsCustomFileInput.init(); 
-            
-			$('#form').validate({
-				errorElement: 'span',
-                errorPlacement: function (error, element) {
-                    error.addClass('text-danger');
-                    element.closest('.form-group').append(error);
-                },
-                highlight: function (element, errorClass, validClass) {
-                    $(element).addClass('is-invalid');
-                    if ($(element).attr("name") == "nationality" ||
-                        $(element).attr("name") == "gender" ||
-                        $(element).attr("name") == "position") {
-                        $(element).next('.select2-container').find('.select2-selection--single').addClass('error');
-                    }
-                },
-                unhighlight: function (element, errorClass, validClass) {
-                    $(element).removeClass('is-invalid');
-                    if ($(element).attr("name") == "nationality" ||
-                        $(element).attr("name") == "gender" ||
-                        $(element).attr("name") == "position") {
-                        $(element).next('.select2-container').find('.select2-selection--single').removeClass('error');
-                    }
-                }
-			});
 
-            // Trigger validation on Select2 change:
-            // The validation plugin doesn't automatically re-validate Select2 on change.
-            // We need to manually trigger validation when the Select2 value changes.
-            $('#nationality').on('change', function() {
-                $(this).valid();
-            });
-            $('#gender').on('change', function() {
-                $(this).valid();
-            });
-            $('#position').on('change', function() {
-                $(this).valid();
-            });
+        bsCustomFileInput.init();  
+        $(document).ready(function () {
+
         });
 
         var msg = '{{Session::get('alert')}}';
         var exist = '{{Session::has('alert')}}';
         if(exist){
             alert(msg);
+        }
+
+        //Peranan tidak dipilih
+        var msg2 = '{{Session::get('alert2')}}';
+        var exist2 = '{{Session::has('alert2')}}';
+        if(exist2){
+            alert(msg2);
         }
 
     </script>

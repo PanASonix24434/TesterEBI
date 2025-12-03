@@ -17,9 +17,8 @@ class darat_vessel_engine extends Model
 
     protected $fillable = [
         'vessel_id',
-        'user_id',
-        'model',
-        'brand',
+        'engine_model',
+        'engine_brand',
         'horsepower',
         'engine_number',
         'engine_image_path',

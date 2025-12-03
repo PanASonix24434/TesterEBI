@@ -29,7 +29,7 @@ class SubApplication extends Model
      * @var array
      */
     protected $fillable = [
-       'status_quota','status_hq', 'batch_id', 'bank_id', 'no_account', 'state_bank_id'
+       'status_quota', 'batch_id', 'bank_id', 'no_account', 'state_bank_id'
     ];
 	
     /**

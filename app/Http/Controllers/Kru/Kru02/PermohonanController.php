@@ -23,30 +23,21 @@ use Carbon\Carbon;
 
 class PermohonanController extends Controller
 {
-    public static $KRU02 = 'KRU02'; // code for application, based on table kru_application_type
-    public static $PENGURUS = 'PENGURUS VESEL'; // TODO: rename to pengurus role name
     /**
      * Display a listing of the resource.
      */
     public function index(Request $request)
     {
+        $request->user()->isAuthorize('permohonan');
+
         $helper = new Helper();
-        $user = User::find(Auth::id());
         $statusDisimpanId = $helper->getCodeMasterIdByTypeName('kru_application_status','DISIMPAN');
 
-        $appTypeId = KruApplicationType::where('code',self::$KRU02)->first()->id;
+        $appTypeId = KruApplicationType::where('code','KRU02')->first()->id;
         $apps = KruApplication::leftJoin('vessels', 'kru_applications.vessel_id', '=', 'vessels.id')
-        ->where('kru_application_type_id', $appTypeId);
-        
-        if($user->hasRole(self::$PENGURUS)){
-            // TODO: Get vessel id managed by pengurus vesel
-            $managedVesselIds = [];
-            $apps->whereIn('kru_applications.vessel_id',$managedVesselIds);
-        }
-        else{
-            $apps->where('kru_applications.user_id',$user->id);
-        }
-        $apps->select('kru_applications.id','reference_number','no_pendaftaran','kru_applications.entity_id','kru_applications.kru_application_status_id','kru_applications.created_at')->sortable();
+        ->where('kru_application_type_id', $appTypeId)
+        ->where('kru_applications.user_id',$request->user()->id)
+        ->select('kru_applications.id','reference_number','no_pendaftaran','kru_applications.entity_id','kru_applications.kru_application_status_id','kru_applications.created_at')->sortable();
 
         return view('app.kru.kru02.index', [
             'applications' => $request->has('sort') ? $apps->paginate(10) : $apps->orderBy('kru_applications.created_at','DESC')->paginate(10),
@@ -61,18 +52,9 @@ class PermohonanController extends Controller
     {
         $helper = new Helper();
         $user = User::find(Auth::id());
-        $vessels = collect();
-        if($user->hasRole(self::$PENGURUS)){
-            // TODO: Get vessel id managed by pengurus vesel
-            $vesselIdsByPengurus = [];
-            $vessels = Vessel::whereIn('id',$vesselIdsByPengurus)->orderBy('no_pendaftaran')->get();
-        }
-        else{
-            $vessels = Vessel::where('user_id',$user->id)->orderBy('no_pendaftaran')->get();
-        }
 
         return view('app.kru.kru02.create', [
-            'vessels' => $vessels,
+            'vessels' => Vessel::where('user_id',$user->id)->orderBy('no_pendaftaran')->get(),
         ]);
     }
 
@@ -91,13 +73,12 @@ class PermohonanController extends Controller
             $status_id = $helper->getCodeMasterIdByTypeName('kru_application_status','DISIMPAN');
 
             //get vessel's entity (pejabat perikanan daerah)
-            $vessel = Vessel::find($request->selVessel);
-            $vessel_entity = $vessel->entity_id;
+            $vessel_entity = Vessel::find($request->selVessel)->entity_id;
 
             //create new application
             $app = new KruApplication();
             $app->kru_application_type_id = $appType->id;
-            $app->user_id = $vessel->user_id;
+            $app->user_id = $request->user()->id;
             $app->vessel_id = $request->selVessel;
             $app->kru_application_status_id = $status_id;
             $app->entity_id = $vessel_entity;
@@ -381,22 +362,6 @@ class PermohonanController extends Controller
             $auditLog = new AuditLog();
             $auditLog->log('kru02', 'edit', $audit_details);
             DB::commit();
-
-            $appKrus = KruApplicationKru::where('kru_application_id',$app->id)->get();
-
-            $allHealthUpdated = true;
-            foreach ($appKrus as $appKru) {
-                if($appKru->health_declaration == null){
-                    $allHealthUpdated = false;
-                    break;
-                }
-            }
-
-            if($allHealthUpdated){
-                return redirect()->route('pembaharuankadpendaftarannelayan.permohonan.editF', $app->id)->with('alert', 'Permohonan berjaya disimpan !!');
-            }else{
-                return redirect()->back()->with('alert', 'Sila Kemaskini Maklumat Kesihatan Kru !!');
-            }
         }
         catch (Exception $e) {
             DB::rollback();
@@ -408,7 +373,7 @@ class PermohonanController extends Controller
 
             return redirect()->back()->with('alert', 'Permohonan gagal disimpan !!');
         }
-        // return redirect()->route('pembaharuankadpendaftarannelayan.permohonan.edit', $app->id)->with('alert', 'Permohonan berjaya disimpan !!');
+        return redirect()->route('pembaharuankadpendaftarannelayan.permohonan.edit', $app->id)->with('alert', 'Permohonan berjaya disimpan !!');
     }
 
     public function updateB(Request $request, string $id)
@@ -679,7 +644,6 @@ class PermohonanController extends Controller
 
             $app->kru_application_status_id = $status_id;
             $app->entity_id = $veselEntity;
-            $app->submitted_by = Auth::id();
             if($app->submitted_at == null){
                 $app->submitted_at = Carbon::now()->toDateTimeString();
             }
@@ -693,7 +657,7 @@ class PermohonanController extends Controller
             $appLog = new KruApplicationLog();
             $appLog->kru_application_id =  $id;
             $appLog->kru_application_status_id = $status_id;
-            $appLog->remark	= '';
+            $appLog->remark	= 'Pemohon';
             $appLog->created_by = Auth::id();
             $appLog->updated_by = Auth::id();
             $appLog->save();

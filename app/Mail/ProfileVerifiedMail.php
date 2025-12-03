@@ -35,7 +35,7 @@ class ProfileVerifiedMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'PENGESAHAN PROFIL PENGGUNA - SISTEM ELESEN PERIKANAN'
+            subject: 'Profil Anda Telah Disahkan - E-Lesen Perikanan'
         );
     }
 

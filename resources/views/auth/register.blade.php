@@ -140,30 +140,22 @@
 
 
 
-								<!-- Username -->
+								<!-- No. Kad Pengenalan -->
 								<div class="mb-3">
-									<label for="username" class="form-label">No. Kad Pengenalan ( Tanpa '-' ) : <span style="color:red;">*</span></label>
-                                    @if(session('user_info')['nric'] ?? false)
-                                        <input type="text" id="username" class="form-control" name="username" required maxlength="12" value="{{ session('user_info')['nric'] }}" />
-                                    @else
-                                        <input type="text" id="username" class="form-control" name="username" required maxlength="12" />
-                                    @endif
-                                    <label id="errUsername" class="form-label" style="color:red; display:none;">Sila masukkan 12 digit No. Kad Pengenalan.</label>
-								</div>
-                                @error('username')
-                                    <span id="username_error" class="text-danger" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
+    									<label for="username" class="form-label">No. Kad Pengenalan ( Tanpa '-' ) : <span style="color:red;">*</span></label>
+    									<input type="text" id="username" class="form-control @error('username') is-invalid @enderror" value="{{ old('username') }}" name="username" required="" maxlength="12" />
+    									<label id="errUsername" class="form-label" style="color:red; display:none;"></label>
+									</div>
+								@error('username')
+    									<span id="username_error" class="text-danger" role="alert">
+       									 <strong>{{ $message }}</strong>
+    									</span>
+								@enderror                              
 
-                                <!-- Username -->
-								<div class="mb-3">
+								 <!-- Username -->
+								<div class="mb-3 mt-3">
 									<label for="name" class="form-label">Nama Penuh ( Mengikut Kad Pengenalan ) : <span style="color:red;">*</span></label>
-                                     @if(session('user_info')['nama'] ?? false)
-									    <input type="text" id="name" class="form-control" name="name" required="" value="{{ session('user_info')['nama'] }}" />
-                                    @else
-                                        <input type="text" id="name" class="form-control" name="name" required="" />
-                                    @endif
+									<input type="text" id="name" class="form-control" value="{{ old('name') }}" name="name" required="" />
                                     <label id="errName" class="form-label" style="color:red; display:none;">Sila masukkan Nama Penuh.</label>
 								</div>
 
@@ -411,27 +403,27 @@ $('#password').on('input', function () {
 
     // Semak panjang
     if (password.length < 12) {
-        errors.push("<strong>ï¿½ Kata laluan mesti ada sekurang-kurangnya 12 aksara.</strong>");
+        errors.push("<strong>• Kata laluan mesti ada sekurang-kurangnya 12 aksara.</strong>");
     }
 
     // Semak huruf besar
     if (!/[A-Z]/.test(password)) {
-        errors.push("<strong>ï¿½ Kata laluan mesti mengandungi sekurang-kurangnya satu huruf besar.</strong>");
+        errors.push("<strong>• Kata laluan mesti mengandungi sekurang-kurangnya satu huruf besar.</strong>");
     }
 
     // Semak huruf kecil
     if (!/[a-z]/.test(password)) {
-        errors.push("<strong>ï¿½ Kata laluan mesti mengandungi sekurang-kurangnya satu huruf kecil.</strong>");
+        errors.push("<strong>• Kata laluan mesti mengandungi sekurang-kurangnya satu huruf kecil.</strong>");
     }
 
     // Semak nombor
     if (!/\d/.test(password)) {
-        errors.push("<strong>ï¿½ Kata laluan mesti mengandungi sekurang-kurangnya satu nombor.</strong>");
+        errors.push("<strong>• Kata laluan mesti mengandungi sekurang-kurangnya satu nombor.</strong>");
     }
 
     // Semak simbol
     if (!/[\W_]/.test(password)) {
-        errors.push("<strong>ï¿½ Kata laluan mesti mengandungi sekurang-kurangnya satu simbol.</strong>");
+        errors.push("<strong>• Kata laluan mesti mengandungi sekurang-kurangnya satu simbol.</strong>");
     }
 
     if (errors.length > 0) {
@@ -452,10 +444,10 @@ $('#password').on('input', function () {
         const passwordConfirmation = $(this).val();
 
         if (passwordConfirmation === '') {
-            $('#passwordConfirmationError').html("<strong>ï¿½ Sila isi pengesahan kata laluan.</strong>").show();
+            $('#passwordConfirmationError').html("<strong>• Sila isi pengesahan kata laluan.</strong>").show();
             $('#password_confirmation').addClass('is-invalid').removeClass('is-valid');
         } else if (passwordConfirmation !== password) {
-            $('#passwordConfirmationError').html("<strong>ï¿½ Kata laluan pengesahan mesti sama dengan kata laluan asal.</strong>").show();
+            $('#passwordConfirmationError').html("<strong>• Kata laluan pengesahan mesti sama dengan kata laluan asal.</strong>").show();
             $('#password_confirmation').addClass('is-invalid').removeClass('is-valid');
         } else {
             $('#passwordConfirmationError').hide();

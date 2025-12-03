@@ -31,7 +31,6 @@ class ppv04aVesselLog extends Model
         'support_flag',
         'decision_flag',
         'confirmation_flag',
-        'payment_flag',   // <-- this is only for semakan bayaran resit only 
         'created_by',
         'updated_by',
         'deleted_by',

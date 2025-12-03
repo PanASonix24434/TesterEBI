@@ -54,8 +54,8 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-lg-12 text-lg-center mt-3">
-                                        <a id="btnBack" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
-                                        <button id="btnSubmit" type="submit" name="action" value="submit" class="btn btn-primary btn-sm" onclick="return confirm($('<span>Simpan No. SSD?</span>').text())">
+                                        <a id="btnBack" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                        <button id="btnSubmit" type="submit" name="action" value="submit" class="btn btn-secondary btn-sm" onclick="return confirm($('<span>Simpan No. SSD?</span>').text())">
                                             <i class="fas fa-save"></i> Simpan
                                         </button>
                                     </div>
@@ -88,5 +88,13 @@
         if(exist){
             alert(msg);
         }
+
+        //Peranan tidak dipilih
+        var msg2 = '{{Session::get('alert2')}}';
+        var exist2 = '{{Session::has('alert2')}}';
+        if(exist2){
+            alert(msg2);
+        }
+
     </script>
 @endpush

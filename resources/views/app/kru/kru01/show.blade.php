@@ -33,43 +33,43 @@
                         <!-- card body -->
                         <div class="card-body">
                             <div class="row">
-                                <div class="col-md-6">
-                                    <div class="mb-3">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
                                         <label>Jenis Permohonan</label>
                                         <input type="text" class="form-control" value="{{ App\Models\Kru\KruApplicationType::find($app->kru_application_type_id)->name }}" disabled>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="mb-3">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
                                         <label>Nombor Rujukan</label>
                                         <input type="text" class="form-control" value="{{$app->reference_number}}" disabled>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="mb-3">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
                                         <label>Pejabat Permohonan</label>
                                         <input type="text" class="form-control" value="{{ $app->entity_id != null ? strtoupper(Helper::getEntityNameById($app->entity_id)) : '' }}" disabled>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="mb-3">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
                                         <label>Status</label>
                                         <input type="text" class="form-control" value="{{ Helper::getCodeMasterNameById($app->kru_application_status_id) }}" disabled>
                                     </div>
                                 </div>
                                 @if ($app->kru_application_status_id == $statusIncompleteId)
-                                    <div class="col-12">
-                                        <div class="mb-3">
+                                    <div class="col-sm-12">
+                                        <div class="form-group">
                                             <label>Sebab Tidak Lengkap</label>
-                                            <textarea class="form-control" style="background-color: yellow;" rows="4" disabled>{{ $incompleteLog->remark }}</textarea>
+                                            <textarea class="form-control" rows="4" disabled>{{ $incompleteLog->remark }}</textarea>
                                         </div>
                                     </div>
                                 @endif
                                 @if ($app->kru_application_status_id == $statusRejectedId)
-                                    <div class="col-12">
-                                        <div class="mb-3">
+                                    <div class="col-sm-12">
+                                        <div class="form-group">
                                             <label>Sebab Tidak Lengkap</label>
-                                            <textarea class="form-control" style="background-color: salmon;" rows="4" disabled>{{ $rejectedLog->remark }}</textarea>
+                                            <textarea class="form-control" rows="4" disabled>{{ $rejectedLog->remark }}</textarea>
                                         </div>
                                     </div>
                                 @endif
@@ -100,28 +100,13 @@
                             <div class="tab-content p-4" id="tabContent">
                                 <div class="tab-pane fade show active" id="application" role="tabpanel" aria-labelledby="application-tab">
                                     <div class="row">
-                                        <div class="col-12">
-                                            <div class="mb-3">
-                                                <label class="form-label">Status Kewarganegaraan : </label>
-                                                @if ($kru->kewarganegaraan_status_id == $warganegaraId)
-                                                    <input class="form-control" style="background-color: lightblue;" value="{{ $kru->kewarganegaraan_status_id != null ? App\Models\Codemaster::withTrashed()->find($kru->kewarganegaraan_status_id)->name_ms : ''}}" disabled/>
-                                                @elseif ($kru->kewarganegaraan_status_id == $pemastautinTetapId)
-                                                    <input class="form-control" style="background-color: salmon;" value="{{ $kru->kewarganegaraan_status_id != null ? App\Models\Codemaster::withTrashed()->find($kru->kewarganegaraan_status_id)->name_ms : ''}}" disabled/>
-                                                @else
-                                                    <input class="form-control" value="{{ $kru->kewarganegaraan_status_id != null ? App\Models\Codemaster::withTrashed()->find($kru->kewarganegaraan_status_id)->name_ms : ''}}" disabled/>
-                                                @endif
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <hr/>
-                                    <div class="row">
-                                        <div class="col-md-6">
+                                        <div class="col-6">
                                             <div class="mb-3">
                                                 <label class="form-label">Vesel : </label>
                                                 <input class="form-control" value="{{ $app->vessel_id != null ? App\Models\Vessel::withTrashed()->find($app->vessel_id)->no_pendaftaran : ''}}" disabled/>
                                             </div>
                                         </div>
-                                        <div class="col-md-6">
+                                        <div class="col-6">
                                             <div class="mb-3">
                                                 <label class="form-label">Jawatan : </label>
                                                 <input class="form-control" value="{{ $kru->kru_position_id != null ? App\Models\Codemaster::withTrashed()->find($kru->kru_position_id)->name_ms : ''}}" disabled/>
@@ -130,7 +115,7 @@
                                     </div>
                                     <hr/>
                                     <div class="row">
-                                        <div class="col-md-6">
+                                        <div class="col-6">
                                             <div class="mb-3">
                                                 <label class="form-label">No. Kad Pengenalan : </label>
                                                 <input class="form-control" value="{{$kru->ic_number}}" disabled/>
@@ -139,8 +124,12 @@
                                                 <label class="form-label">Bangsa : </label>
                                                 <input class="form-control" value="{{ $kru->race_id != null ? App\Models\Codemaster::withTrashed()->find($kru->race_id)->name_ms : ''}}" disabled/>
                                             </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Status Kewarganegaraan : </label>
+                                                <input class="form-control" value="{{ $kru->kewarganegaraan_status_id != null ? App\Models\Codemaster::withTrashed()->find($kru->kewarganegaraan_status_id)->name_ms : ''}}" disabled/>
+                                            </div>
                                         </div>
-                                        <div class="col-md-6">
+                                        <div class="col-6">
                                             <div class="mb-3">
                                                 <label class="form-label">Nama : </label>
                                                 <input class="form-control" value="{{$kru->name}}" disabled />
@@ -151,19 +140,18 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <br/>
                                     <div class="row">
-                                        <div class="col-12 text-center">
-                                            <a href="{{ route('kadpendaftarannelayan.permohonan.index') }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                        <div class="col-lg-12 text-lg-center mt-3">
+                                            <a href="{{ route('kadpendaftarannelayan.permohonan.index') }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
                                             @if ($app->kru_application_status_id == $statusIncompleteId)
-                                                <a href="{{ route('kadpendaftarannelayan.permohonan.edit',$id) }}" class="btn btn-warning btn-sm"><i class="fas fa-edit"></i> Kemaskini</a>
+                                                <a href="{{ route('kadpendaftarannelayan.permohonan.edit',$id) }}" class="btn btn-secondary btn-sm"><i class="fas fa-edit"></i> Kemaskini</a>
                                             @endif
                                         </div>
                                     </div>
                                 </div>
                                 <div class="tab-pane fade" id="address" role="tabpanel" aria-labelledby="address-tab">
                                     <div class="row">
-                                        <div class="col-md-6">
+                                        <div class="col-6">
                                             <div class="mb-3">
                                                 <label class="form-label">Alamat : </label>
                                                 <input type="text" class="form-control" style="text-transform: uppercase" value="{{$kru->address1}}" disabled />
@@ -179,7 +167,7 @@
                                                 <input type="text" class="form-control" style="text-transform: uppercase" value="{{$kru->city}}" disabled />
                                             </div>
                                         </div>
-                                        <div class="col-md-6">
+                                        <div class="col-6">
                                             <div class="mb-3">
                                                 <label class="form-label">Daerah : </label>
                                                 <input type="text" class="form-control" value="{{Helper::getCodeMasterNameById($kru->district_id)}}" disabled/>
@@ -192,32 +180,31 @@
                                     </div>
                                     <hr/>
                                     <div class="row">
-                                        <div class="col-md-6">
+                                        <div class="col-6">
                                             <div class="mb-3">
                                                 <label class="form-label">Parlimen : </label>
                                                 <input type="text" class="form-control" value="{{ $kru->parliament_id != null ? App\Models\Parliament::withTrashed()->find($kru->parliament_id)->parliament_name : ''}}" disabled/>
                                             </div>
                                         </div>
-                                        <div class="col-md-6">
+                                        <div class="col-6">
                                             <div class="mb-3">
                                                 <label class="form-label">Dun : </label>
                                                 <input type="text" class="form-control" value="{{ $kru->parliament_seat_id != null ? App\Models\ParliamentSeat::withTrashed()->find($kru->parliament_seat_id)->parliament_seat_name : ''}}" disabled/>
                                             </div>
                                         </div>
                                     </div>
-                                    <br/>
                                     <div class="row">
-                                        <div class="col-12 text-center">
-                                            <a href="{{ route('kadpendaftarannelayan.permohonan.index') }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                        <div class="col-lg-12 text-lg-center mt-3">
+                                            <a href="{{ route('kadpendaftarannelayan.permohonan.index') }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
                                             @if ($app->kru_application_status_id == $statusIncompleteId)
-                                                <a href="{{ route('kadpendaftarannelayan.permohonan.edit',$id) }}" class="btn btn-warning btn-sm"><i class="fas fa-edit"></i> Kemaskini</a>
+                                                <a href="{{ route('kadpendaftarannelayan.permohonan.edit',$id) }}" class="btn btn-secondary btn-sm"><i class="fas fa-edit"></i> Kemaskini</a>
                                             @endif
                                         </div>
                                     </div>
                                 </div>
                                 <div class="tab-pane fade" id="contact" role="tabpanel" aria-labelledby="contact-tab">
                                     <div class="row">
-                                        <div class="col-md-6">
+                                        <div class="col-6">
                                             <!-- Mobile Phone No -->
                                             <div class="mb-3">
                                                 <label for="mobilePhoneNumber" class="form-label">Nombor Telefon Bimbit : </label>
@@ -233,7 +220,7 @@
                                                 <input type="email" class="form-control" disabled value="{{$kru->email}}"/>
                                             </div>
                                         </div>
-                                        <div class="col-md-6">
+                                        <div class="col-6">
                                             <!-- Mobile Phone No -->
                                             <div class="mb-3">
                                                 <label for="homePhoneNumber" class="form-label">Nombor Telefon Rumah : </label>
@@ -244,13 +231,10 @@
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <br/>
-                                    <div class="row">
-                                        <div class="col-12 text-center">
-                                            <a href="{{ route('kadpendaftarannelayan.permohonan.index') }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                        <div class="col-lg-12 text-lg-center mt-3 mt-lg-0">
+                                            <a href="{{ route('kadpendaftarannelayan.permohonan.index') }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
                                             @if ($app->kru_application_status_id == $statusIncompleteId)
-                                                <a href="{{ route('kadpendaftarannelayan.permohonan.edit',$id) }}" class="btn btn-warning btn-sm"><i class="fas fa-edit"></i> Kemaskini</a>
+                                                <a href="{{ route('kadpendaftarannelayan.permohonan.edit',$id) }}" class="btn btn-secondary btn-sm"><i class="fas fa-edit"></i> Kemaskini</a>
                                             @endif
                                         </div>
                                     </div>
@@ -258,7 +242,7 @@
                                 <div class="tab-pane fade" id="document" role="tabpanel" aria-labelledby="document-tab">
                                     <div class="row">
                                         <div class="col-sm-12 table-responsive">
-                                            <div class="mb-3">
+                                            <div class="form-group">
                                                 <label class="col-form-label">Senarai Dokumen:</label>
                                             </div>
                                         </div>
@@ -293,13 +277,10 @@
                                                 </tbody>
                                             </table>
                                         </div>
-                                    </div>
-                                    <br/>
-                                    <div class="row">
-                                        <div class="col-12 text-center">
-                                            <a href="{{ route('kadpendaftarannelayan.permohonan.index') }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                        <div class="col-lg-12 text-lg-center mt-3 mt-lg-0">
+                                            <a href="{{ route('kadpendaftarannelayan.permohonan.index') }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
                                             @if ($app->kru_application_status_id == $statusIncompleteId)
-                                                <a href="{{ route('kadpendaftarannelayan.permohonan.edit',$id) }}" class="btn btn-warning btn-sm"><i class="fas fa-edit"></i> Kemaskini</a>
+                                                <a href="{{ route('kadpendaftarannelayan.permohonan.edit',$id) }}" class="btn btn-secondary btn-sm"><i class="fas fa-edit"></i> Kemaskini</a>
                                             @endif
                                         </div>
                                     </div>
@@ -307,7 +288,7 @@
                                 <div class="tab-pane fade" id="acknowledgement" role="tabpanel" aria-labelledby="acknowledgement-tab">
                                     <div class="row">
                                         <div class="col-12 text-center">
-                                            <div class="mb-3">
+                                            <div class="form-group">
                                                 <div class="custom-control custom-checkbox">
                                                     <input type="checkbox" name="terms" class="custom-control-input" id="terms" checked disabled>
                                                     <label class="custom-control-label" for="terms">Saya dengan ini mengakui dan mengesahkan bahawa semua maklumat yang diberikan oleh saya adalah benar. Sekiranya terdapat maklumat yang tidak benar, pihak Jabatan boleh menolak permohonan saya dan tindakan undang-undang boleh dikenakan ke atas saya.</label>
@@ -317,10 +298,10 @@
                                     </div>
                                     <br\>
                                     <div class="row">
-                                        <div class="col-12 text-center">
-                                            <a href="{{ route('kadpendaftarannelayan.permohonan.index') }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                        <div class="col-lg-12 text-lg-center mt-3">
+                                            <a href="{{ route('kadpendaftarannelayan.permohonan.index') }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
                                             @if ($app->kru_application_status_id == $statusIncompleteId)
-                                                <a href="{{ route('kadpendaftarannelayan.permohonan.edit',$id) }}" class="btn btn-warning btn-sm"><i class="fas fa-edit"></i> Kemaskini</a>
+                                                <a href="{{ route('kadpendaftarannelayan.permohonan.edit',$id) }}" class="btn btn-secondary btn-sm"><i class="fas fa-edit"></i> Kemaskini</a>
                                             @endif
                                         </div>
                                     </div>

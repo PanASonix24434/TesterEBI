@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\CodeMaster;
 use App\Models\Kru\ImmigrationGate;
 use App\Models\Kru\ImmigrationOffice;
-use App\Models\LandingBase;
 use App\Models\Parliament;
 use App\Models\ParliamentSeat;
 use App\Models\Systems\AuditLog;
@@ -31,27 +30,6 @@ class HelperController extends Controller
 
             $auditLog = new AuditLog();
             $auditLog->log('helper', 'getDistricts', $audit_details, $e->getMessage());
-            return response()->json([]);
-        }
-    }
-
-    public function getMarineBasesFromDistrictId(Request $request)
-    {
-        $districtId = $request->input('district_id');
-        try{
-            if ($districtId) {
-                $bases = LandingBase::where('district_id', $districtId)->where('fishery_type',LandingBase::FISHERYTYPE_MARINE)->orderBy('name')->pluck('name','id');
-                return response()->json($bases);
-            }
-            return response()->json([]);
-        }
-        catch(Exception $e){
-            $audit_details = json_encode([
-                'state_id' => $districtId,
-            ]);
-
-            $auditLog = new AuditLog();
-            $auditLog->log('helper', 'getMarineBases', $audit_details, $e->getMessage());
             return response()->json([]);
         }
     }
@@ -94,27 +72,6 @@ class HelperController extends Controller
 
             $auditLog = new AuditLog();
             $auditLog->log('helper', 'getDuns', $audit_details, $e->getMessage());
-            return response()->json([]);
-        }
-    }
-
-    public function getJetties(Request $request)
-    {
-        $districtId = $request->input('district_id');
-        try{
-            if ($districtId) {
-                $jetties = \App\Models\NelayanDarat\Jetty::where('district_id', $districtId)->orderBy('name')->pluck('name','id');
-                return response()->json($jetties);
-            }
-            return response()->json([]);
-        }
-        catch(Exception $e){
-            $audit_details = json_encode([
-                'district_id' => $districtId,
-            ]);
-
-            $auditLog = new AuditLog();
-            $auditLog->log('helper', 'getJetties', $audit_details, $e->getMessage());
             return response()->json([]);
         }
     }

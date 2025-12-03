@@ -37,7 +37,7 @@ class SubPayGenerateNameHqController extends Controller
         $lists = SubPaymentHq::sortable();
 
         return view('app.subsistence_allowance_payment.generatenamehq.index',  [
-            'lists' => $request->has('sort') ? $lists->paginate(10) : $lists->orderBy('created_at','desc')->paginate(10),
+            'lists' => $request->has('sort') ? $lists->paginate(10) : $lists->orderBy('created_at')->paginate(10),
             'entity_id' => $entity_id,
         ]);
     }
@@ -47,13 +47,13 @@ class SubPayGenerateNameHqController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create(Request $request)
+    public function create(Request $request, $entity_id)
     {
-        $statesIds = SubPaymentState::where('status','Dilulus Negeri')
-        ->whereNull('subsistence_payment_hq_id')
+        $statesIds = SubPaymentState::leftJoin('entities','entities.id','subsistence_payment_states.entity_id')
+        ->where('subsistence_payment_hq_id',null)
         ->where('year',$request->selYear)
         ->where('month',$request->selMonth)
-        ->pluck('subsistence_payment_states.id')->toArray();
+        ->where('parent_id',$entity_id)->pluck('subsistence_payment_states.id')->toArray();
         
         $activeESH = SubPayment::leftJoin('entities','entities.id','subsistence_payments.entity_id')
         ->leftJoin('subsistence_payment_payees','subsistence_payment_payees.subsistence_payment_id','subsistence_payments.id')
@@ -61,6 +61,7 @@ class SubPayGenerateNameHqController extends Controller
 
         return view('app.subsistence_allowance_payment.generatenamehq.create',  [
             'lists' => $request->has('sort') ? $activeESH->paginate(10) : $activeESH->paginate(10),
+            'entity_id' => $entity_id,
             'year' => $request->selYear,
             'month' => $request->selMonth,
         ]);
@@ -76,55 +77,26 @@ class SubPayGenerateNameHqController extends Controller
     {
         DB::beginTransaction();
         try{
-            $states = SubPaymentState::whereNull('subsistence_payment_hq_id')
-            ->where('status','Dilulus Negeri')
-            ->where('year',$request->selYear)
-            ->where('month',$request->selMonth)
-            ->get();
+            $states = SubPaymentState::where('subsistence_payment_hq_id',null)->get();
 
-            if($states->count() > 0){
+            $hqGen = new SubPaymentHq();
+            $hqGen->generated_date = Carbon::now();
+            $hqGen->status = 'Dijana';
+            $hqGen->year = $request->selYear;
+            $hqGen->month = $request->selMonth;
+            $hqGen->created_by = Auth::user()->id;
+            $hqGen->updated_by = Auth::user()->id;
+            $hqGen->save();
 
-                $hqGen = new SubPaymentHq();
-                $hqGen->generated_date = Carbon::now();
-                $hqGen->status = 'Dijana';
-                $hqGen->year = $request->selYear;
-                $hqGen->month = $request->selMonth;
-                $hqGen->created_by = Auth::user()->id;
-                $hqGen->updated_by = Auth::user()->id;
-                $hqGen->save();
-
-                if(!$states->isEmpty()){
-                    foreach ($states as $state){
-                    foreach ($states as $state){
-                        $state->subsistence_payment_hq_id = $hqGen->id;
-                        $state->updated_by = Auth::user()->id;
-                        $state->save();
-
-                        $districts = SubPayment::where('subsistence_payment_states_id',$state->id)->get();
-                        
-                        if(!$districts->isEmpty()){
-                            foreach ($districts as $district){
-                                $payees = SubPaymentPayee::where('subsistence_payment_id',$district->id)->get();
-                                
-                                if(!$payees->isEmpty()){
-                                    foreach ($payees as $payee){
-                                        $approvedSubsistence = SubApplication::where('user_id',$payee->user_id)->latest('application_expired_date')->first();
-                                        $payee->bank_id = $approvedSubsistence->bank_id;
-                                        $payee->no_account = $approvedSubsistence->no_account;
-                                        $payee->save();
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    }
+            if(!$states->isEmpty()){
+                foreach ($states as $state){
+                    $state->subsistence_payment_hq_id = $hqGen->id;
+                    $state->updated_by = Auth::user()->id;
+                    $state->save();
                 }
-                DB::commit();
-                return redirect()->route('subsistenceallowancepayment.generatenamehq.index')->with('alert', 'Senarai berjaya disimpan !!');
-            }else{
-                DB::commit();
-                return redirect()->back()->with('alert', 'Tiada Pendaratan Yang Belum Diproses!');
             }
+            DB::commit();
+            return redirect()->route('subsistenceallowancepayment.generatenamehq.index')->with('alert', 'Senarai berjaya disimpan !!');
         }
         catch(Exception $e){
             DB::rollback();

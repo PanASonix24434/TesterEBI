@@ -268,7 +268,6 @@ class PermohonanController extends Controller
         $docSsm = KruApplicationDocument::where('kru_application_id',$id)->where('description',KruApplicationDocument::DOC_PENDAFTARAN_SYARIKAT)->latest()->first();
         $docPenggajian = KruApplicationDocument::where('kru_application_id',$id)->where('description',KruApplicationDocument::DOC_PENGGAJIAN)->latest()->first();
         // $docPassport = KruApplicationDocument::where('kru_application_id',$id)->where('description',KruApplicationDocument::DOC_PASSPORTS)->latest()->first();
-        $docExtra = KruApplicationDocument::where('kru_application_id',$id)->whereNotIn('description',KruApplicationDocument::DOC_ALL)->latest()->get();
 
         return view('app.kru.kru07.editD', [
             'id' => $id,
@@ -277,7 +276,6 @@ class PermohonanController extends Controller
             'docIc' => $docIc,
             'docSsm' => $docSsm,
             'docPenggajian' => $docPenggajian,
-            'docExtra' => $docExtra,
             // 'docPassport' => $docPassport,
         ]);
     }
@@ -611,25 +609,6 @@ class PermohonanController extends Controller
                 $doc->updated_by = $request->user()->id;
                 $doc->save();
             }
-            if ($request->file('extraDoc')) {
-                if($request->description == null){
-                    return redirect()->back()->with('alert', 'Dokumen Tambahan Perlu Keterangan !!');
-                }
-
-                $file = $request->file('extraDoc');
-                $file_replace = str_replace(' ', '', $file->getClientOriginalName());
-                $filename = $file_replace;
-                $path = $request->file('extraDoc')->store('public/kru');
-
-                $doc = new KruApplicationDocument();
-                $doc->kru_application_id = $app->id;
-                $doc->file_name = $filename;
-                $doc->file_path = $path;
-                $doc->description = strtoupper($request->description);
-				$doc->created_by = $request->user()->id;
-                $doc->updated_by = $request->user()->id;
-                $doc->save();
-            }
 
             $audit_details = json_encode([
             ]);
@@ -747,7 +726,7 @@ class PermohonanController extends Controller
         $app = KruApplication::find($id);
         $appForeign = KruApplicationForeign::where('kru_application_id',$id)->first();
         $vessel = Vessel::find($app->vessel_id);
-        $foreignKrus = KruApplicationForeignKru::where('kru_application_id',$id)->where('approved',true)->get();
+        $foreignKrus = KruApplicationForeignKru::where('kru_application_id',$id)->where('selected_for_approval',true)->get();
 
         $owner = User::find($vessel->user_id);
         $allVessel = Vessel::where('user_id',$owner->id)->get();

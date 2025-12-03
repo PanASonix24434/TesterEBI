@@ -6,8 +6,6 @@ use App\Models\SubsistenceAllowance\SubsistenceListQuota;
 use App\Models\SubsistenceAllowance\SubApplication;
 
 use App\Http\Controllers\Controller;
-use App\Models\CodeMaster;
-use App\Models\Entity;
 use App\Models\User;
 use Illuminate\Support\Str;
 
@@ -34,7 +32,7 @@ class SubAllowanceGenerateNameController extends Controller
         $entity_id = $user->entity_id;
 
         return view('app.subsistence_allowance.generatename.index',  [
-            'lists' => $request->has('sort') ? $lists->paginate(10) : $lists->orderBy('created_at','desc')->paginate(10),
+            'lists' => $request->has('sort') ? $lists->paginate(10) : $lists->orderBy('created_at')->paginate(10),
             'entity_id' =>  $entity_id,
         ]);
     }
@@ -44,11 +42,10 @@ class SubAllowanceGenerateNameController extends Controller
         $user = User::find(Auth::user()->id);
         $subApplication = SubApplication::leftJoin('entities','entities.id','subsistence_application.entity_id')
         ->wherein('type_registration', ['Baru', 'Rayuan'])
-        ->wherein('sub_application_status', ['Permohonan Disokong KDP', 'Permohonan Tidak Disokong KDP','Permohonan Dalam Senarai Menunggu'])
+        ->wherein('sub_application_status', ['Permohonan Disokong KDP', 'Permohonan Tidak Disokong KDP'])
         ->where(function ($query) {
             $query->where('status_quota', 'menunggu')
-            // ->orwhere('status_quota', 'layak tidak diluluskan')
-            ->orwhere('status_hq', 'layak tidak diluluskan');
+            ->orwhere('status_quota', 'layak tidak diluluskan');
         })
         ->where('entities.parent_id',$user->entity_id)
         ->select('subsistence_application.*');
@@ -71,23 +68,23 @@ class SubAllowanceGenerateNameController extends Controller
         //check if already exist
         $quota = SubsistenceListQuota::where('year',$request->selYear)->where('phase',$request->selPhase)->where('entities_id',$entityId)->get();
         if(!$quota->isEmpty()){
-            // return redirect()->back()->with('alert', 'Mesyuarat untuk tahun tersebut telah diisi!');
+            return redirect()->back()->with('alert', 'Mesyuarat untuk tahun tersebut telah diisi!');
         }
 
         $totalApplicants = SubApplication::leftJoin('entities','entities.id','subsistence_application.entity_id')
         ->wherein('type_registration', ['Baru', 'Rayuan'])
-        ->wherein('sub_application_status', ['Permohonan Disokong KDP','Permohonan Tidak Disokong KDP','Permohonan Dalam Senarai Menunggu']) //'Permohonan Tidak Disokong KDP'
+        ->wherein('sub_application_status', ['Permohonan Disokong KDP']) //'Permohonan Tidak Disokong KDP'
         ->where(function ($query) {
             $query->where('subsistence_application.status_quota', 'menunggu')
-            // ->orwhere('status_quota', 'layak tidak diluluskan')
-            ->orwhere('subsistence_application.status_hq', 'layak tidak diluluskan');
+            ->orwhere('subsistence_application.status_quota', 'layak tidak diluluskan');
         })
         ->where('entities.parent_id',$user->entity_id)->count();
 
         if($totalApplicants<=0){
             return redirect()->back()->with('alert', 'Tiada Pemohon!');
         }
-        
+
+
         $listq = SubsistenceListQuota::create([
             'id' => Str::uuid(),  // Generate UUID manually
             'generated_date' => now()->format('Y-m-d'),
@@ -103,11 +100,10 @@ class SubAllowanceGenerateNameController extends Controller
         $pendingApps = SubApplication::join('users', 'subsistence_application.icno', '=', 'users.username')
         ->leftJoin('entities','entities.id','subsistence_application.entity_id')
         ->whereIn('type_registration', ['Baru', 'Rayuan'])
-        ->whereIn('subsistence_application.sub_application_status', ['Permohonan Disokong KDP','Permohonan Tidak Disokong KDP','Permohonan Dalam Senarai Menunggu']) //'Permohonan Tidak Disokong KDP'
+        ->whereIn('subsistence_application.sub_application_status', ['Permohonan Disokong KDP']) //'Permohonan Tidak Disokong KDP'
         ->where(function ($query) {
             $query->where('subsistence_application.status_quota', 'menunggu')
-            // ->orwhere('status_quota', 'layak tidak diluluskan')
-            ->orwhere('subsistence_application.status_hq', 'layak tidak diluluskan');
+            ->orwhere('subsistence_application.status_quota', 'layak tidak diluluskan');
         })
         ->where('entities.parent_id', $listq->entities_id)   // sementara guna users entities - perlu tukar
         ->orderBy('subsistence_application.submitted_at', 'asc')
@@ -120,14 +116,13 @@ class SubAllowanceGenerateNameController extends Controller
 
         if (!empty($pendingAppIds)) {
             SubApplication::whereIn('id', $pendingAppIds)
-            ->update([
-                'status_quota' => 'senarai_menunggu',
-                'status_hq' => 'belum disemak',
-                'batch_id' => $listq->id,
-                'sub_application_status' => 'Permohonan Dalam Senarai Menunggu',
-            ]);
+                ->update([
+                    'status_quota' => 'senarai_menunggu',
+                    'batch_id' => $listq->id,
+                    'sub_application_status' => 'Permohonan Dalam Senarai Menunggu',
+                ]);
         }
-        return redirect()->route('subsistence-allowance.generate-name-state.index')->with('alert', 'Senarai berjaya dijana!');
+        return redirect()->route('subsistence-allowance.generate-name-state.index')->with('success', 'Senarai berjaya dijana!');
     }
 
     public function storeListName($id, Request $request)
@@ -138,22 +133,21 @@ class SubAllowanceGenerateNameController extends Controller
         return redirect()->route('subsistence-allowance.generate-name-state.index')->with('alert', 'Senarai nama berjaya dihantar !!');
     }
 
-    // public function updateStatus($id, $status)
-    // {
-    //     $list = SubsistenceListQuota::findOrFail($id);
-    //     $list->update(['status' => $status]);
+    public function updateStatus($id, $status)
+    {
+        $list = SubsistenceListQuota::findOrFail($id);
+        $list->update(['status' => $status]);
 
-    //     return redirect()->back()->with('success', 'Status berjaya dikemaskini!');
-    // }
+        return redirect()->back()->with('success', 'Status berjaya dikemaskini!');
+    }
 
     public function destroy($id)
     {
         SubApplication::where('batch_id', $id)
         ->update([
             'status_quota' => 'menunggu',
-            'status_hq' => 'belum disemak',
             'batch_id' => null,
-            // 'sub_application_status' => 'Permohonan Disokong KDP',
+            'sub_application_status' => 'Permohonan Disokong KDP',
         ]);
         SubsistenceListQuota::findOrFail($id)->delete();
         return redirect()->back()->with('success', 'Senarai berjaya dipadam!');
@@ -175,24 +169,6 @@ class SubAllowanceGenerateNameController extends Controller
         $pdf->getDomPDF()->set_option('enable_php', true);
 
 
-        // View on page
-        return $pdf->stream('senarai_permohonan.pdf');
-    }
-
-    public function generateListNamePDF2($id)
-    {
-        $app = SubsistenceListQuota::find($id);
-        $entity = Entity::find($app->entities_id);
-        $state = CodeMaster::where('type','state')->where('code',$entity->state_code)->first();
-
-        // Ambil senarai permohonan dari database
-        $nameList = SubApplication::orderBy('created_at', 'asc')
-        ->where('batch_id', $id)->get();
-
-        $pdf = PDF::loadView('app.subsistence_allowance.generatename.applistnamepdf2',  compact('state','app','nameList'));
-        $pdf->setPaper('A4', 'landscape');
-        $pdf->getDomPDF()->set_option('enable_php', true);
-        
         // View on page
         return $pdf->stream('senarai_permohonan.pdf');
     }
@@ -221,42 +197,33 @@ class SubAllowanceGenerateNameController extends Controller
         if ($request->status == 'ditolak') {
             $application->status_quota = 'ditolak';
 
-            // $application->sub_application_status = 'Permohonan Ditolak Peringkat Negeri';
+            $application->sub_application_status = 'Permohonan Ditolak Peringkat Negeri';
         }
-        elseif($request->status == 'layak tidak diluluskan'){
-            $application->status_quota = 'layak tidak diluluskan';
+        else {
+            if ($approvedCount < $appq->quota) {
+                $application->status_quota = 'layak diluluskan';  // Approve if quota is available
 
-            // $application->sub_application_status = 'Permohonan Ditolak Peringkat Negeri';
-        }
-        elseif($request->status == 'layak diluluskan') {
-            $application->status_quota = 'layak diluluskan';
+                $application->sub_application_status = 'Permohonan Diluluskan Peringkat Negeri';
 
-            // $application->sub_application_status = 'Permohonan Diluluskan Peringkat Negeri';
+            } else {
+                $application->status_quota = 'layak tidak diluluskan';  // Reject if quota exceeded
 
-            // if ($approvedCount < $appq->quota) {
-            //     $application->status_quota = 'layak diluluskan';  // Approve if quota is available
-
-            //     $application->sub_application_status = 'Permohonan Diluluskan Peringkat Negeri';
-
-            // } else {
-            //     $application->status_quota = 'layak tidak diluluskan';  // Reject if quota exceeded
-
-            //     $application->sub_application_status = 'Permohonan Tidak Diluluskan Peringkat Negeri';
+                $application->sub_application_status = 'Permohonan Tidak Diluluskan Peringkat Negeri';
 
 
-            //     // Get an existing batch_id from the latest quota record
-            //     // $existingBatch = SubsistenceListQuota::whereNotNull('id')->where('status', 'Dijana')->latest('created_at')->value('id');
+                // Get an existing batch_id from the latest quota record
+                // $existingBatch = SubsistenceListQuota::whereNotNull('id')->where('status', 'Dijana')->latest('created_at')->value('id');
 
-            //     // if ($existingBatch) {
-            //     //     $application->batch_id = $existingBatch; // Assign the latest existing batch_id
-            //     // } else {
-            //     //     $application->batch_id = null;  // Fallback to a new batch_id if none exist
-            //     // }
-            // }
+                // if ($existingBatch) {
+                //     $application->batch_id = $existingBatch; // Assign the latest existing batch_id
+                // } else {
+                //     $application->batch_id = null;  // Fallback to a new batch_id if none exist
+                // }
+            }
         }
         $application->save();
 
-        return back()->with('alert', 'Status berjaya dikemaskini!');
+        return back()->with('success', 'Status berjaya dikemaskini!');
     }
 
     /**
@@ -268,9 +235,7 @@ class SubAllowanceGenerateNameController extends Controller
     public function edit(Request $request, $id)
     {
         /// Ambil senarai permohonan dari database
-        $allApplicationHaveUpdated = !(SubApplication::where('batch_id', $id)
-        ->where('status_quota','senarai_menunggu')
-        ->count() > 0);
+        $allApplicationHaveUpdated = !(SubApplication::where('batch_id', $id)->where('status_quota','senarai_menunggu')->count() > 0);
 
         $applications = SubApplication::orderBy('registration_no', 'asc')
         ->where('batch_id', $id);

@@ -115,9 +115,6 @@ class CetakanKadController extends Controller
             $paymentTotal = number_format($receiptItems->sum('fee'), 2);
         }
 
-        $warganegaraId = $helper->getCodeMasterIdByTypeName('kewarganegaraan_status','WARGANEGARA');
-        $pemastautinTetapId = $helper->getCodeMasterIdByTypeName('kewarganegaraan_status','PEMASTAUTIN TETAP');
-
         return view('app.kru.kru01.cetakankad.show', [
             'id' => $id,
             'app' => $app,
@@ -132,10 +129,8 @@ class CetakanKadController extends Controller
             //------------start payment------------
             'payment' => $payment,
             'receipts' => $receipts,
-            'paymentTotal' => $paymentTotal,
+            'paymentTotal' => $paymentTotal
             //-------------end payment-------------
-            'warganegaraId' => $warganegaraId,
-            'pemastautinTetapId' => $pemastautinTetapId,
         ]);
     }
     

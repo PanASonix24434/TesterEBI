@@ -2,15 +2,14 @@
 
 namespace App\Models;
 
-use App\Traits\UuidKey;
-use App\Models\Kru\ForeignCrew;
-
-use App\Models\Kru\NelayanMarin;
-use Kyslik\ColumnSortable\Sortable;
-use Illuminate\Database\Eloquent\Model;
-use App\Models\SupportDocument\CauseLetter;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+use App\Traits\UuidKey;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Kyslik\ColumnSortable\Sortable;
+use App\Models\Kru\ForeignCrew;
+use App\Models\Kru\NelayanMarin;
 
 class Vessel extends Model
 {
@@ -31,51 +30,8 @@ class Vessel extends Model
      * @var array
      */
     protected $fillable = [
-        'user_id',
-        'state_id',
-        'fishery_type',
-        'registration_no',
-        'in_country',
-        'zon',
-        'zone',
-        'grt',
-        'peralatan_utama',
-        'no_pendaftaran',
-        'negeri',
-        'daerah',
-        'pangkalan',
-        'bil_enjin',
-        'kategori_vessel',
-        'license_start',
-        'license_end',
-        'entity_id',
-        'is_active',
-        'pangkalan_utama_id',
-        'pangkalan_tambahan_id',
-        'vessel_no',
-        'main_landing_base_id',
-        'additional_landing_base_id',
-        'start_date',
-        'end_date',
-        'approval_no',
-        'created_by',
-        'updated_by',
-        'deleted_by',
     ];
 
-    protected $casts = [
-        'in_country'    => 'boolean',
-        'grt'           => 'float',
-        'bil_enjin'     => 'integer',
-        'license_start' => 'date',
-        'license_end'   => 'date',
-        'start_date'    => 'datetime',
-        'end_date'      => 'datetime',
-        'is_active'     => 'boolean',
-        'created_at'    => 'datetime',
-        'updated_at'    => 'datetime',
-        'deleted_at'    => 'datetime',
-    ];
     //calculation based on buku dasar page 180
     public function maximumKru()
     {
@@ -85,19 +41,21 @@ class Vessel extends Model
         if ($peralatan_utama == null || $grt == null) return null;
 
         $maximumKru = 0;
-        if ($peralatan_utama->name_ms == 'PUKAT TUNDA') {
+        if($peralatan_utama->name_ms=='PUKAT TUNDA'){
             if ($grt < 40)      $maximumKru = 4;
             elseif ($grt < 70)  $maximumKru = 7;
             elseif ($grt < 100) $maximumKru = 10;
             elseif ($grt < 150) $maximumKru = 12;
             else                $maximumKru = 14;
-        } else if ($peralatan_utama->name_ms == 'PUKAT JERUT') {
+        }
+        else if($peralatan_utama->name_ms=='PUKAT JERUT') {
             if ($grt < 40)      $maximumKru = 15;
             elseif ($grt < 70)  $maximumKru = 30;
             elseif ($grt < 100) $maximumKru = 35;
             elseif ($grt < 150) $maximumKru = 40;
             else                $maximumKru = 45;
-        } else {
+        }
+        else{
             if ($grt < 40)      $maximumKru = 3;
             elseif ($grt < 70)  $maximumKru = 10;
             elseif ($grt < 100) $maximumKru = 15;
@@ -116,9 +74,10 @@ class Vessel extends Model
         if ($maximumKruInVessel == null || $zon == null) return null;
 
         $maximumForeignKru = 0;
-        if ($zon == 'C2' || $zon == 'C3') {
+        if( $zon=='C2' || $zon=='C3' ){
             $maximumForeignKru = $maximumKruInVessel;
-        } else {
+        }
+        else{
             $maximumForeignKru = (int) ($maximumKruInVessel * 0.8);
         }
         return $maximumForeignKru;
@@ -127,13 +86,13 @@ class Vessel extends Model
     //total nelayan tempatan / pemastatutin
     public function totalLocalKru()
     {
-        return NelayanMarin::where('vessel_id', $this->id)->get()->count();
+        return NelayanMarin::where('vessel_id',$this->id)->get()->count();
     }
 
     //total kru bukan warganegara
     public function totalForeignKru()
     {
-        return ForeignCrew::where('vessel_id', $this->id)->get()->count();
+        return ForeignCrew::where('vessel_id',$this->id)->get()->count();
     }
 
     //total all kru
@@ -150,13 +109,13 @@ class Vessel extends Model
         $totalForeign = $this->totalForeignKru();
         return $maximumKru != null ? $maximumKru - $totalLocal - $totalForeign : 0;
     }
-
+    
     //total kru bukan warganegara
     public function totalForeignKruQuotaLeft()
     {
         $maximumKru = $this->maximumKru();
         $maximumForeignKru = $this->maximumForeignKru();
-        if ($maximumKru == null || $maximumForeignKru == null) return 0;
+        if( $maximumKru == null || $maximumForeignKru == null ) return 0;
 
         $totalLocal = $this->totalLocalKru();
         $totalForeign = $this->totalForeignKru();
@@ -164,9 +123,10 @@ class Vessel extends Model
         $maxLocalBeforeExcess = $maximumKru - $maximumForeignKru;
         $excessLocal = $totalLocal - $maxLocalBeforeExcess;
 
-        if ($excessLocal > 0) {
+        if( $excessLocal>0 ){
             return $maximumForeignKru - $totalForeign - $excessLocal;
-        } else {
+        }
+        else{
             return $maximumForeignKru - $totalForeign;
         }
     }
@@ -262,64 +222,7 @@ class Vessel extends Model
 
     public function pentadbirHartaProfiles()
     {
-        return $this->belongsToMany(ProfilePentadbirHarta::class, 'profile_pentadbir_harta_vessel');
+    return $this->belongsToMany(ProfilePentadbirHarta::class, 'profile_pentadbir_harta_vessel');
     }
 
-    public function causeLetter()
-    {
-        return $this->hasMany(CauseLetter::class);
-    }
-
-    public function user()
-    {
-        return $this->belongsTo(User::class, 'user_id');
-    }
-
-    public function applications()
-    {
-        return $this->hasMany(Application::class, 'vessel_id', 'id');
-    }
-
-    public function application()
-    {
-        return $this->hasOne(Application::class, 'vessel_id', 'id');
-    }
-
-    // FIX: belongsTo(foreignKey, ownerKey) is ('state_id','id')
-    public function state()
-    {
-        return $this->belongsTo(CodeMaster::class, 'state_id', 'id');
-    }
-
-    // Optional helper
-    public function codemasterName(): ?string
-    {
-        return CodeMaster::whereKey($this->state_id)->value('name');
-    }
-
-    // Keep ONE hasMany name for consistency
-    public function inspections()
-    {
-        return $this->hasMany(Inspection::class, 'vessel_id', 'id');
-    }
-
-    // NEW: a singleton to get the latest inspection
-    public function latestInspection()
-    {
-        // choose the column that defines "latest": 'created_at' or 'inspection_date'
-        return $this->hasOne(Inspection::class, 'vessel_id', 'id')->latestOfMany('created_at');
-        // or ->latestOfMany('inspection_date')
-    }
-
-    // ---------------------------------
-
-    public function license()
-    {
-        return $this->hasOne(ApplicationLicense::class, 'vessel_id', 'id');
-    }
-
-    public function applicationHas()
-    {
-        return $this->hasOne(Application::class, 'vessel_id', 'id');
-    }
 }

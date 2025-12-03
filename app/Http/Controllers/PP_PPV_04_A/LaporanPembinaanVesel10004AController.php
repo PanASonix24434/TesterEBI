@@ -37,12 +37,12 @@ class LaporanPembinaanVesel10004AController extends Controller
 
     public function index()
     {
-        // 1. Get the ID for the 'ppv04a-BDN' application type from CodeMaster
+        // 1. Get the ID for the 'ppv04a-TT' application type from CodeMaster
         $ppv04aTtCodeId = CodeMaster::where('code', 'ppv04a-BDN')->value('id');
 
-        // Handle case where 'ppv04a-BDN' code might not exist (important for robustness)
+        // Handle case where 'ppv04a-TT' code might not exist (important for robustness)
         if (is_null($ppv04aTtCodeId)) {
-            Log::error("Code 'ppv04a-BDN' not found in CodeMaster table. Cannot filter applications.");
+            Log::error("Code 'ppv04a-TT' not found in CodeMaster table. Cannot filter applications.");
             // Return an empty paginated collection to prevent errors on the view
             // return ppv04aVesselApplication::whereRaw('0 = 1')->paginate(10); // Return empty paginator
             $applications = ppv04aVesselApplication::whereRaw('0 = 1')->paginate(10);
@@ -52,7 +52,7 @@ class LaporanPembinaanVesel10004AController extends Controller
         // 2. Build the main query, chaining all filters and eager loads
         // before calling paginate()
         // $reviews = ppv04aVesselApplication::with(['user', 'vessel', 'applicationStatus']) // Include 'vessel' and 'applicationStatus' if used in the view
-        $applications = ppv04aVesselApplication::with(['user', 'vessel', 'applicationStatus'])
+            $applications = ppv04aVesselApplication::with(['user', 'vessel', 'applicationStatus'])
             ->where('application_type_id', $ppv04aTtCodeId)
             // ->where('sequence_no', '113')
             ->whereIn('sequence_no', ['113', '143'])
@@ -72,16 +72,10 @@ class LaporanPembinaanVesel10004AController extends Controller
 
         // return view('app.application.PP_PPV_04_A.laporanpembinaanvesel_100', compact('application', 'laporan', 'log'));
 
-        // $log = ppv04aVesselLog::where('application_id', $id)
-        //     ->where('application_status_id', $application->application_status_id)
-        //     ->where('is_active', 0)
-        //     ->first();
-
-            $logs = ppv04aVesselLog::with(['applicationStatus', 'creator'])
-        ->where('application_id', $application->id)
-        ->orderBy('created_at', 'desc')
-        ->get();
-
+        $log = ppv04aVesselLog::where('application_id', $id)
+            ->where('application_status_id', $application->application_status_id)
+            ->where('is_active', 0)
+            ->first();
 
         $negativeFeedbackLog = ppv04aVesselLog::where('application_id', $id)
             ->where('is_active', 1)
@@ -92,7 +86,7 @@ class LaporanPembinaanVesel10004AController extends Controller
             ->latest('created_at')
             ->first();
 
-        return view('app.application.PP_PPV_04_A.laporanpembinaanvesel_100', compact('application', 'laporan', 'logs', 'negativeFeedbackLog'));
+        return view('app.application.PP_PPV_04_A.laporanpembinaanvesel_100', compact('application', 'laporan', 'log', 'negativeFeedbackLog'));
     }
 
     public function save(Request $request, $id)
@@ -262,7 +256,7 @@ class LaporanPembinaanVesel10004AController extends Controller
             }
 
             $existingLaporan->update($updateData);
-        } else {
+        }else{
             $createData = [
                 'application_id' => $application->id,
                 'user_id' => $application->user_id,
@@ -320,7 +314,7 @@ class LaporanPembinaanVesel10004AController extends Controller
             ->with('success', 'Laporan 100% Pembinaan Vesel berjaya disimpan.')
             ->with('activeTab', $request->input('active_tab', 'pemeriksa'));
 
-    }
+        }
 
     public function viewPdf($file)
     {
@@ -343,7 +337,7 @@ class LaporanPembinaanVesel10004AController extends Controller
         }
 
         abort(404, 'Fail panduan tidak dijumpai.');
-
+            
     }
 
     public function submit(Request $request, $id)
@@ -351,7 +345,7 @@ class LaporanPembinaanVesel10004AController extends Controller
         $application = ppv04aVesselApplication::findOrFail($id);
 
         $validated = $request->validate([
-            // Maklumat Pemeriksa
+                // Maklumat Pemeriksa
             'date_meeting' => 'nullable',
             'time_meeting' => 'nullable',
             'location' => 'nullable',
@@ -403,7 +397,7 @@ class LaporanPembinaanVesel10004AController extends Controller
             'remarks' => 'nullable',
             'confirmation_flag' => 'nullable',
         ]);
-
+        
 
         $files = [
             'vessel_picture_right_path' => 'vessel_picture_right_path',
@@ -448,7 +442,7 @@ class LaporanPembinaanVesel10004AController extends Controller
             ppv04aVesselLog::create([
                 'application_id' => $application->id,
                 'created_by' => Auth::user()->id,
-                'is_active' => 1,
+                'is_active' => 1, 
                 'application_status_id' => $application->application_status_id,
                 'confirmation_flag' => $request->confirmation_flag,
                 'sequence_no' => '113',

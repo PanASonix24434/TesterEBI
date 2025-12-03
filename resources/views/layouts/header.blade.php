@@ -58,16 +58,16 @@
         <li class="dropdown ms-2">
             <a class="rounded-circle" href="#!" role="button" id="dropdownUser" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <div class="avatar avatar-md avatar-indicators avatar-online">
-                <img alt="avatar" src="{{ empty(Auth::user()->profile_picture) ? asset('/images/avatar.png') : asset('/storage/profile-picture/'.Auth::user()->profile_picture) }}" class="rounded-circle" />
+                <img alt="avatar" src="{{ empty(Auth::user()?->profile_picture) ? asset('/images/avatar.png') : asset('/storage/profile-picture/'.Auth::user()->profile_picture) }}" class="rounded-circle" />
             </div>
             </a>
             <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownUser">
             <div class="px-4 pb-0 pt-2">
                 <div class="lh-1">
-                <h5 class="mb-1">{{ Auth::user()->name }}</h5>
+                <h5 class="mb-1">{{ Auth::user()?->name ?? '' }}</h5>
                 <h5 class="mb-1">
                     <span style="font-weight: normal;">
-                        @if(Auth::user()->roles->isNotEmpty())
+                        @if(Auth::user() && Auth::user()->roles && Auth::user()->roles->isNotEmpty())
                             {{ Auth::user()->roles->map(fn($role) => $role->name)->join(', ') }}
                         @endif
                     </span>
@@ -79,49 +79,9 @@
 
             <ul class="list-unstyled">
                 <li>
-                @php
-                    $profile = \App\Models\ProfileUser::where('user_id', auth()->id())->first();
-                @endphp
-
-                @if ($profile)
-                    @php
-                        $link = null;
-
-                        switch ($profile->user_type) {
-                            case 1: // PEMOHON LESEN VESEL (NELAYAN LAUT)
-                            case 2: // PEMOHON LESEN VESEL (NELAYAN DARAT)
-                            case 3: // PENGUSAHA SKL
-                                $link = route('profile.handleProfile');
-                                break;
-
-                            case 4: // PENTADBIR HARTA
-                            case 6: // PEWARIS
-                                $link = route('profile.inheritance.admin.edit', $profile->id);
-                                break;
-
-                            case 5: // PENGURUS VESEL
-                                // Cari permohonan berkaitan
-                                $application = $profile->applications()->latest()->first();
-                                if ($application) {
-                                    $link = route('profile.vesselmanager.edit', $application->id);
-                                }
-                                break;
-                        }
-                    @endphp
-
-                    @if ($link)
-                        <a class="dropdown-item d-flex align-items-center" href="{{ $link }}">
-                            <i class="me-2 icon-xxs dropdown-item-icon" data-feather="user"></i>
-                            Kemaskini Profil
-                        </a>
-                    @endif
-                @endif
-
-                </li>
-                <li>
-                <a class="dropdown-item" href="{{ route('profile.password.change', auth()->id()) }}">
-                    <i class="me-2 icon-xxs dropdown-item-icon" data-feather="lock"></i>
-                    Tukar Kata Laluan
+                <a class="dropdown-item d-flex align-items-center" href="{{ route('profile.handleProfile') }}">
+                    <i class="me-2 icon-xxs dropdown-item-icon" data-feather="user"></i>
+                    Kemaskini Profil
                 </a>
                 </li>
                 <li>

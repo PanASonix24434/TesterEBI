@@ -17,7 +17,6 @@ class darat_document extends Model
     protected $fillable = [
         'id',
         'user_id',
-        'application_id',
         'title',
         'file_path',
         'application_type',

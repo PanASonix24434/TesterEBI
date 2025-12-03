@@ -27,18 +27,18 @@ use Illuminate\Support\Facades\Storage;
 class Permohonan04AController extends Controller
 {
 
-    public function index()
+public function index()
     {
 
-        // 1. Get the ID of the 'ppv04a-BDN' code from CodeMaster
+        // 1. Get the ID of the 'ppv04a-TT' code from CodeMaster
         // Use value('id') to get just the ID, and first() for a single record.
-        // Handle case where 'ppv04a-BDN' code might not exist.
+        // Handle case where 'ppv04a-TT' code might not exist.
         $ppv04aTtCodeId = CodeMaster::where('code', 'ppv04a-BDN')->value('id');
 
         // If the CodeMaster entry doesn't exist, return an empty paginated collection
         // or handle the error as appropriate for your application.
         if (is_null($ppv04aTtCodeId)) {
-            // Log::error("Code 'ppv04a-BDN' not found in CodeMaster table."); // Example for logging
+            // Log::error("Code 'ppv04a-TT' not found in CodeMaster table."); // Example for logging
             $applications = ppv04aVesselApplication::whereRaw('0 = 1')->paginate(10); // Returns an empty paginated collection
             $statuses = collect(); // Returns an empty collection for statuses
             // return view('app.mppiVessel.TT.pemohon.1_permohonan.index', compact('applications', 'statuses'));
@@ -55,18 +55,18 @@ class Permohonan04AController extends Controller
         // If this is an admin view showing ALL applications of this type, remove this block.
         $userId = Auth::id();
         // if ($userId) {
-        // $applicationsQuery->where('user_id', $userId);
+            // $applicationsQuery->where('user_id', $userId);
         // }
 
         // 4. Apply pagination to the filtered and eager-loaded query
         $applications = $applicationsQuery->paginate(10);
 
-        // 5. Get distinct statuses (consider if you need statuses for only ppv04a-BDN applications or all)
-        // If statuses are relevant only to 'ppv04a-BDN' applications:
+        // 5. Get distinct statuses (consider if you need statuses for only ppv04a-TT applications or all)
+        // If statuses are relevant only to 'ppv04a-TT' applications:
         $statuses = ppv04aVesselApplication::where('application_type_id', $ppv04aTtCodeId)
-            ->select('status')
-            ->distinct()
-            ->pluck('status');
+                                      ->select('status')
+                                      ->distinct()
+                                      ->pluck('status');
 
         // If you need statuses from ALL applications, regardless of type, then:
         // $statuses = ppv04aVesselApplication::select('status')->distinct()->pluck('status');
@@ -75,110 +75,64 @@ class Permohonan04AController extends Controller
         return view('app.application.PP_PPV_04_A.index1', compact('applications', 'statuses'));
     }
 
-    // public function register(?string $applicationId = null)
-    // {
-    //     $user = Auth::user();
-    //     // Get current user ID from Auth (default User model)
-    //     $authUserId = Auth::id();
-    //     // Assuming 'profile_user_id' is referenced in User or you have a way to link them
-    //     $profileUser = ProfileUsers::where('user_id', $authUserId)->first();
-    //     // Now use Eloquent relationship
-    //     $vessels = $profileUser?->vessels ?? collect();
-    //     // Fallback: if user has no linked vessels, show a small list so the form remains usable
-    //     if ($vessels->isEmpty()) {
-    //         $vessels = Vessel::orderBy('created_at', 'desc')->take(10)->get();
-    //     }
-    //     $managedVessels = $profileUser?->managedVessels ?? collect(); // Only managed and verified
-    //     $shipyardProposals = [
-    //         (object) ['value' => 'Rembau', 'label' => 'Rembau'],
-    //         (object) ['value' => 'Putrajaya', 'label' => 'Putrajaya'],
-    //     ];
-    //     $application = null;
-    //     $reviewLogs = collect();
-    //     if ($applicationId) {
-    //         $application = ppv04aVesselApplication::with('vessel')
-    //             ->where('id', $applicationId)
-    //             ->where('user_id', $authUserId)
-    //             ->first();
-    //         if (!$application) {
-    //             abort(404);
-    //         }
-    //         $reviewLogs = ppv04aVesselLog::where('application_id', $application->id)
-    //             ->whereIn('sequence_no', ['132', '133'])
-    //             ->where('is_active', 1)
-    //             ->orderByDesc('created_at')
-    //             ->get()
-    //             ->unique('sequence_no')
-    //             ->keyBy('sequence_no');
-    //     }
-    //     return view('app.application.PP_PPV_04_A.permohonanvesel', compact(
-    //         'user',
-    //         'vessels',
-    //         'shipyardProposals',
-    //         'managedVessels',
-    //         'application',
-    //         'reviewLogs',
-    //     ));
-    // }
-
     public function register(?string $applicationId = null)
-{
-    $user = Auth::user();
-    $authUserId = Auth::id();
+    {
+        $user = Auth::user();
 
-    // If you still need profile info for other parts of the page, keep this:
-    $profileUser   = ProfileUsers::where('user_id', $authUserId)->first();
-    $managedVessels = $profileUser?->managedVessels ?? collect();
+        // Get current user ID from Auth (default User model)
+        $authUserId = Auth::id();
 
-    // 🔹 1) Make Zon C use the SAME vessel source as Zon A/B
-    $vessels = Vessel::where('is_active', true)->get();
+        // Assuming 'profile_user_id' is referenced in User or you have a way to link them
+         $profileUser = ProfileUsers::where('user_id', $authUserId)->first();
 
-    // 🔹 2) Make shipyards match Zon A/B (or whatever list you want)
-    $shipyardProposals = collect([
-        (object)['value' => 'Klang',         'label' => 'Klang'],
-        (object)['value' => 'Putrajaya',     'label' => 'Putrajaya'],
-        (object)['value' => 'Kuala Berang',  'label' => 'Kuala Berang'],
-    ]);
+        // Now use Eloquent relationship
+         $vessels = $profileUser?->vessels ?? collect();
 
-    // 🔹 3) Existing application logic stays the same
-    $application = null;
-    $reviewLogs  = collect();
-
-    if ($applicationId) {
-        $application = ppv04aVesselApplication::with('vessel')
-            ->where('id', $applicationId)
-            ->where('user_id', $authUserId)
-            ->first();
-
-        if (!$application) {
-            abort(404);
+        // Fallback: if user has no linked vessels, show a small list so the form remains usable
+        if ($vessels->isEmpty()) {
+            $vessels = Vessel::orderBy('created_at', 'desc')->take(10)->get();
         }
 
-        $reviewLogs = ppv04aVesselLog::where('application_id', $application->id)
-            ->whereIn('sequence_no', ['132', '133'])
-            ->where('is_active', 1)
-            ->orderByDesc('created_at')
-            ->get()
-            ->unique('sequence_no')
-            ->keyBy('sequence_no');
+        $managedVessels = $profileUser?->managedVessels ?? collect(); // Only managed and verified
+
+        $shipyardProposals = [
+            (object)['value' => 'Rembau', 'label' => 'Rembau'],
+            (object)['value' => 'Putrajaya', 'label' => 'Putrajaya'],
+        ];
+
+        $application = null;
+        $reviewLogs = collect();
+        if ($applicationId) {
+            $application = ppv04aVesselApplication::with('vessel')
+                ->where('id', $applicationId)
+                ->where('user_id', $authUserId)
+                ->first();
+
+            if (!$application) {
+                abort(404);
+            }
+
+            $reviewLogs = ppv04aVesselLog::where('application_id', $application->id)
+                ->whereIn('sequence_no', ['132', '133'])
+                ->where('is_active', 1)
+                ->orderByDesc('created_at')
+                ->get()
+                ->unique('sequence_no')
+                ->keyBy('sequence_no');
+        }
+
+        return view('app.application.PP_PPV_04_A.permohonanvesel', compact(
+            'user',
+            'vessels',
+            'shipyardProposals',
+            'managedVessels',
+            'application',
+            'reviewLogs',
+        ));
     }
-
-    return view('app.application.PP_PPV_04_A.permohonanvesel', compact(
-        'user',
-        'vessels',
-        'shipyardProposals',
-        'managedVessels',
-        'application',
-        'reviewLogs',
-    ));
-}
-
 
     public function store(Request $request)
     {
-
-        
-
         $user = Auth::user();
         $authUserId = Auth::id();
 
@@ -188,13 +142,13 @@ class Permohonan04AController extends Controller
 
         // 1. Validate the input
         $validated = $request->validate([
-            'application_id' => 'nullable|exists:ppv04a_vessel_application,id',
-            'geran_vesel_file' => 'required|file|mimes:pdf,jpg,jpeg,png,doc,docx|max:20480',
-            'surat_jual_beli_file' => 'required|file|mimes:pdf,jpg,jpeg,png,doc,docx|max:20480',
-            'vessel_id' => 'required|exists:vessels,id',
+            'application_id'        => 'nullable|exists:ppv04a_vessel_application,id',
+            'geran_vesel_file'      => 'required|file|mimes:pdf,jpg,jpeg,png,doc,docx|max:20480',
+            'surat_jual_beli_file'  => 'required|file|mimes:pdf,jpg,jpeg,png,doc,docx|max:20480',
+            'vessel_id'             => 'required|exists:vessels,id',
             // Frontend auto-fills this from the selected vessel; fallback server-side if missing
-            'kelulusan_no' => 'nullable|string',
-            'shipyard_proposal' => 'required',
+            'kelulusan_no'          => 'nullable|string',
+            'shipyard_proposal'     => 'required',
         ]);
 
 
@@ -206,32 +160,19 @@ class Permohonan04AController extends Controller
             return redirect()->back()->with('error', 'Vesel yang dipilih tidak sah.');
         }
 
-        // // If kelulusan_no not provided, fallback from selected vessel
-        // if (empty($validated['kelulusan_no'])) {
-        //     $fallbackKel = $selectedVessel->kelulusan_no ?? $selectedVessel->approval_no ?? null;
-        //     if ($fallbackKel) {
-        //         $validated['kelulusan_no'] = $fallbackKel;
-        //     } else {
-        //         return back()->withErrors(['kelulusan_no' => 'Nombor Kelulusan Perolehan tidak dijumpai untuk vesel dipilih.'])->withInput();
-        //     }
-        // }
+        // If kelulusan_no not provided, fallback from selected vessel
         if (empty($validated['kelulusan_no'])) {
-            $fallbackKel = $selectedVessel->approval_no ?? null;
-
+            $fallbackKel = $selectedVessel->kelulusan_no ?? $selectedVessel->approval_no ?? null;
             if ($fallbackKel) {
                 $validated['kelulusan_no'] = $fallbackKel;
             } else {
-                return back()->withErrors([
-                    'kelulusan_no' => 'Nombor Kelulusan Perolehan tidak dijumpai untuk vesel dipilih.'
-                ])->withInput();
+                return back()->withErrors(['kelulusan_no' => 'Nombor Kelulusan Perolehan tidak dijumpai untuk vesel dipilih.'])->withInput();
             }
         }
 
-
-
         // 2. Handle file uploads
         $files = [
-            'general_arrangement_path' => 'geran_vesel_file',
+            'general_arrangement_path'          => 'geran_vesel_file',
             'appointment_shipyard_letter_path' => 'surat_jual_beli_file',
         ];
         $filePaths = [];
@@ -250,17 +191,17 @@ class Permohonan04AController extends Controller
         }
         $vesselNoForRef = $selectedVessel->no_pendaftaran ?? $selectedVessel->vessel_no ?? 'VESSEL';
         $applicationData = [
-            'application_type_id' => $appTypeId,
-            'application_status_id' => $status101Id,
-            'vessel_id' => $validated['vessel_id'],
-            'approval_no' => $validated['kelulusan_no'],
-            'updated_by' => $authUserId,
-            'sequence_no' => 101,
-            'status' => 'Permohonan Diterima',
-            'shipyard' => $validated['shipyard_proposal'],
-            'is_appeal' => false,
-            'is_approved' => false,
-            'is_active' => true,
+            'application_type_id'           => $appTypeId,
+            'application_status_id'         => $status101Id,
+            'vessel_id'                     => $validated['vessel_id'],
+            'approval_no'                   => $validated['kelulusan_no'],
+            'updated_by'                    => $authUserId,
+            'sequence_no'                   => 101,
+            'status'                        => 'Permohonan Diterima',
+            'shipyard'                      => $validated['shipyard_proposal'],
+            'is_appeal'                     => false,
+            'is_approved'                   => false,
+            'is_active'                     => true,
         ];
 
         foreach ($filePaths as $dbField => $path) {
@@ -287,9 +228,9 @@ class Permohonan04AController extends Controller
             $application->save();
         } else {
             $applicationData = array_merge($applicationData, [
-                'user_id' => $authUserId,
-                'created_by' => $authUserId,
-                'ref_no' => "PRK.ML.{$vesselNoForRef}",
+                'user_id'   => $authUserId,
+                'created_by'=> $authUserId,
+                'ref_no'    => "PRK.ML.{$vesselNoForRef}",
             ]);
 
             $application = ppv04aVesselApplication::create($applicationData);
@@ -303,7 +244,7 @@ class Permohonan04AController extends Controller
 
 
 
-/** Resolve CodeMaster UUID by code (and optional type) */
+    /** Resolve CodeMaster UUID by code (and optional type) */
 //     private function codeId(string $code, ?string $type = null): ?string
 //     {
 //         $q = CodeMaster::where('code', $code);

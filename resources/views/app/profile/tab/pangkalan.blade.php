@@ -12,9 +12,7 @@
                             <th>Bil.</th>
                             <th>No. Rujukan Permohonan</th>
                             <th>Nama Pangkalan</th>
-                             @if($vessel->kategori_vessel == 'Laut')
                             <th>Jenis Pangkalan</th>
-                            @endif
                             <th>Daerah</th>
                             <th>Negeri</th>
                             <th>Tarikh Mula Beroperasi</th>
@@ -35,9 +33,7 @@
                                     @endif
                                 </td>
                                 <td>{{ $pangkalan_item->nama_pangkalan ?? 'Tiada' }}</td>
-                                 @if($vessel->kategori_vessel == 'Laut')
                                 <td>{{ $pangkalan_item->jenis_pangkalan ?? 'Tiada' }}</td>
-                                @endif
                                 <td>{{ $pangkalan_item->daerah ?? 'Tiada' }}</td>
                                 <td>{{ $pangkalan_item->negeri ?? 'Tiada' }}</td>
                                 <td>{{ $pangkalan_item->tarikh_mula_beroperasi ? \Carbon\Carbon::parse($pangkalan_item->tarikh_mula_beroperasi)->format('d-m-Y') : 'Tiada' }}</td>

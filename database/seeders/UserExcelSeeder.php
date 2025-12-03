@@ -9,7 +9,7 @@ use App\Imports\UsersImport;
 class UserExcelSeeder extends Seeder
 {
     // Keep the relative path readable; resolve it with storage_path()
-    private const RELATIVE_EXCEL_PATH = 'app/public/dataMigration/Nelayan_Darat.csv';
+    private const RELATIVE_EXCEL_PATH = 'app/public/dataMigration/Nelayan_Darat.xlsx';
 
     public function run(): void
     {

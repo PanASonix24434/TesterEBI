@@ -26,10 +26,10 @@ class SemakanNegeriController extends Controller
      */
     public function index(Request $request)
     {
-        // $request->user()->isAuthorize('semakannegeri');
-        $helper = new Helper();
+        $request->user()->isAuthorize('semakannegeri');
         $user = $request->user();
 
+        $helper = new Helper();
         $statusId = $helper->getCodeMasterIdByTypeName('kru_application_status','DISOKONG DAERAH');
         $statusId2 = $helper->getCodeMasterIdByTypeName('kru_application_status','TIDAK DISOKONG DAERAH');
         
@@ -57,7 +57,7 @@ class SemakanNegeriController extends Controller
                     $query->where('entities2.parent_id',$user->entity_id);
                 }
         })
-        ->select('kru_applications.id','reference_number','vessel_id','kru_application_type_id','kru_applications.submitted_at','kru_application_status_id')->sortable();
+        ->select('kru_applications.id','kru_applications.reference_number','users.name','kru_applications.vessel_id','kru_applications.entity_id','kru_applications.kru_application_status_id','kru_applications.submitted_at')->sortable();
 
         return view('app.kru.kru01.semakannegeri.index', [
             'applications' => $request->has('sort') ? $apps->paginate(10) : $apps->orderBy('kru_applications.submitted_at','DESC')->paginate(10),
@@ -127,13 +127,6 @@ class SemakanNegeriController extends Controller
         ])->select('id')->get();
         //----------------end statusIds--------------------
 
-        $warganegaraId = $helper->getCodeMasterIdByTypeName('kewarganegaraan_status','WARGANEGARA');
-        $pemastautinTetapId = $helper->getCodeMasterIdByTypeName('kewarganegaraan_status','PEMASTAUTIN TETAP');
-
-        $sihatId = $helper->getCodeMasterIdByTypeName('kru_health','SIHAT');
-        $tidakSihatSementaraId = $helper->getCodeMasterIdByTypeName('kru_health','TIDAK SIHAT SEMENTARA');
-        $tidakSihatKekalId = $helper->getCodeMasterIdByTypeName('kru_health','TIDAK SIHAT KEKAL');
-
         return view('app.kru.kru01.semakannegeri.show', [
             'id' => $id,
             'app' => $app,
@@ -147,12 +140,6 @@ class SemakanNegeriController extends Controller
             'orangeStatusIds' => $orangeStatusIds,
             //-------------end logs----------------
             'savedLog' => $savedLog,
-
-            'warganegaraId' => $warganegaraId,
-            'pemastautinTetapId' => $pemastautinTetapId,
-            'sihatId' => $sihatId,
-            'tidakSihatSementaraId' => $tidakSihatSementaraId,
-            'tidakSihatKekalId' => $tidakSihatKekalId,
         ]);
     }
 

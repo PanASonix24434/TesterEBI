@@ -2,13 +2,12 @@
 
 namespace App\Models\Kru;
 
-use App\Traits\UuidKey;
-use Kyslik\ColumnSortable\Sortable;
-
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
-use App\Models\LicenseApplication\FishermanMerit;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+use App\Traits\UuidKey;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Kyslik\ColumnSortable\Sortable;
 
 class NelayanMarin extends Model
 {
@@ -41,8 +40,4 @@ class NelayanMarin extends Model
         'registration_end' => 'date',
     ];
 
-    public function fishermanMerits()
-    {
-        return $this->hasMany(FishermanMerit::class);
-    }
 }

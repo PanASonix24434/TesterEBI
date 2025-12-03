@@ -116,7 +116,7 @@
                                 <tr>
                                     <td style="width: 35%;"><b>No. Kad Pendaftaran Nelayan</b></td>
                                     <td style="width: 5%;">:</td>
-                                    <td style="width: 70%;"><a class="ml-2">{{ $approved->certificate_number ?? '-' }}</a></td>
+                                    <td style="width: 70%;"><a class="ml-2">-</a></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -205,81 +205,72 @@
                              <div class="tab-pane fade show active" id="aktiviti" role="tabpanel" aria-labelledby="aktiviti-tab">
                              <h6 class="section-title" style="font-weight: bold; font-size: 0.9rem; color: #1070d5; border-bottom: 2px solid #1070d5; padding-bottom: 5px; margin-bottom: 2%;">Butiran Aktivti Menangkap Ikan</h6>
                           <div class="row">
-                           @if (!$hasFishermanActivity)
-                                <p class="text-black">Tiada maklumat direkodkan.</p> 
+                          @if(!$profile || is_null($profile->verified_at))
+                                <!-- If verified_at is NULL, hide all input fields and show a message -->
+                                <p class="text-black">Tiada maklumat direkodkan.</p>
+                                <script>
+                                    document.addEventListener("DOMContentLoaded", function() {
+                                        document.querySelectorAll("input[type='radio'], input[type='text']").forEach(input => {
+                                            input.checked = false;
+                                            input.value = "";
+                                        });
+                                    });
+                                </script>
                             @else
-
                             <div class="col-sm-12">
                                 <div class="form-group">
-                                    <label>Tahun Mula Menjadi Nelayan</label>
-                                    <input type="text" class="form-control" 
-                                        value="{{ $fishermanInfo->year_become_fisherman ?? '-' }}" disabled>
+                                    <label>Tarikh Mula & Tempoh Menjadi Nelayan</label>
+                                    <input type="text" name="tarikh_tempoh" class="form-control" 
+                                        value="12/04/2017 (7 TAHUN)" id="tarikhTempoh" placeholder="" disabled>
                                 </div>
                             </div>
-
                             <div class="col-sm-12">
-                                <div class="form-group">
-                                    <label>Tempoh Menjadi Nelayan</label>
-                                    <input type="text" class="form-control" 
-                                        value="{{ $fishermanInfo->becoming_fisherman_duration ?? '-' }}" disabled>
-                                </div>
+                              <div class="form-group">
+                                <label>Bilangan Hari Aktiviti Penangkapan Ikan Dijalankan Dalam Sebulan (Hari/Bulan)</label>
+                                <input type="text" name="nama_syarikat" class="form-control" id="ic" value="20" disabled>
+                              </div>
                             </div>
-
                             <div class="col-sm-12">
-                                <div class="form-group">
-                                    <label>Bilangan Hari Aktiviti Penangkapan Ikan Dijalankan Dalam Sebulan (Hari/Bulan)</label>
-                                    <input type="text" class="form-control" 
-                                        value="{{ $fishermanInfo->working_days_fishing_per_month ?? '-' }}" disabled>
-                                </div>
+                              <div class="form-group">
+                                <label>Anggaran Pendapatan Bulanan Dari Aktiviti Penangkapan Ikan (RM) </label>
+                                <input type="text" name="nama_syarikat" class="form-control" id="ic" value="650" disabled>
+                              </div>
                             </div>
-
                             <div class="col-sm-12">
-                                <div class="form-group">
-                                    <label>Anggaran Pendapatan Bulanan Dari Aktiviti Penangkapan Ikan (RM)</label>
-                                    <input type="text" class="form-control" 
-                                        value="{{ $fishermanInfo->estimated_income_yearly_fishing ?? '-' }}" disabled>
+                              <div class="form-group">
+                                <label for="status" style="margin-right: 10%;">Mempunyai Pekerjaan Lain Selain Nelayan? <span style="color: red;">*</span></label>
+                                <br>
+                                <div class="form-check form-check-inline">
+                                  <input class="form-check-input" type="radio" name="status" id="nelayan_sampingan" value="nelayan_sampingan" checked required>
+                                  <label class="form-check-label" for="nelayan_sampingan">Ya (Nelayan Sambilan)</label>
                                 </div>
+                                <br>
+                                <div class="form-check form-check-inline">
+                                  <input class="form-check-input" type="radio" name="status" id="nelayan_tetap" value="nelayan_tetap" required>
+                                  <label class="form-check-label" for="nelayan_tetap">Tidak (Nelayan Tulen)</label>
+                                </div>
+                              </div>
                             </div>
-
                             <div class="col-sm-12">
-                                <div class="form-group">
-                                    <label for="status" style="margin-right: 10%;">Mempunyai Pekerjaan Lain Selain Nelayan? <span style="color: red;">*</span></label><br>
-
-                                    <div class="form-check form-check-inline">
-                                        <input class="form-check-input" type="radio" name="status" id="nelayan_sampingan" value="nelayan_sampingan"
-                                            {{ is_null($fishermanInfo->estimated_income_other_job) ? 'checked' : '' }} disabled>
-                                        <label class="form-check-label" for="nelayan_sampingan">Ya (Nelayan Sambilan)</label>
-                                    </div><br>
-
-                                    <div class="form-check form-check-inline">
-                                        <input class="form-check-input" type="radio" name="status" id="nelayan_tetap" value="nelayan_tetap"
-                                            {{ !is_null($fishermanInfo->estimated_income_other_job) ? 'checked' : '' }} disabled>
-                                        <label class="form-check-label" for="nelayan_tetap">Tidak (Nelayan Tulen)</label>
-                                    </div>
-                                </div>
+                              <div class="form-group">
+                                <label>Nyatakan </label>
+                                <input type="text" name="nama_syarikat" class="form-control" id="ic" value="PENOREH GETAH" disabled>
+                              </div>
                             </div>
-
-                            @if(!is_null($fishermanInfo->estimated_income_other_job))
-                                <div class="col-sm-6">
-                                    <div class="form-group">
-                                        <label>Anggaran Pendapatan Tahunan Dari Perkerjaan Tersebut (RM)</label>
-                                        <input type="text" class="form-control" 
-                                            value="{{ $fishermanInfo->estimated_income_other_job }}" disabled>
-                                    </div>
-                                </div>
-
-                                <div class="col-sm-6">
-                                    <div class="form-group">
-                                        <label>Bilangan Hari Pekerjaan Tersebut Dijalankan Dalam Sebulan (Hari/Bulan)</label>
-                                        <input type="text" class="form-control" 
-                                            value="{{ $fishermanInfo->days_working_other_job_per_month ?? '-' }}" disabled>
-                                    </div>
-                                </div>
+                            <div class="col-sm-6">
+                              <div class="form-group">
+                                <label>Anggaran Pendapatan Bulanan Dari Perkerjaan Tersebut (RM) </label>
+                                <input type="text" name="nama_syarikat" class="form-control" id="ic" value="300" disabled>
+                              </div>
+                            </div>
+                            <div class="col-sm-6">
+                              <div class="form-group">
+                                <label>Bilangan Hari Pekerjaan Tersebut Dijalankan Dalam Sebulan (Hari/Bulan) </label>
+                                <input type="text" name="nama_syarikat" class="form-control" id="ic" value="15" disabled>
+                              </div>
+                            </div>
                             @endif
-                            @endif
-
-                            
-                          </div>
+                                </div>
   
                             
                           

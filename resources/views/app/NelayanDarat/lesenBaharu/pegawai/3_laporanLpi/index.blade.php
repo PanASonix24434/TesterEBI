@@ -70,7 +70,7 @@
                                                         @elseif (in_array($application->applicationStatus->code, $negativeFeedback)) btn-warning
                                                         @else bg-success @endif
                                                         " style="pointer-events: none; cursor: default;">
-                                                            {{ $application->applicationStatus->name_ms ?? 'Tidak
+                                                            {{ $application->applicationStatus->name ?? 'Tidak
                                                             Diketahui' }}
                                                         </span>
                                                     </td>
@@ -84,12 +84,12 @@
                                                         </button>
                                                         @else
                                                         @if ($application->owns_transportation == 0)
-                                                        <button class="btn btn-primary col-md"
+                                                        <button class="btn btn-success col-md"
                                                             onclick="window.location.href='{{ route('lesenBaharu.laporanLpi-01.create', $application->id) }}'">
                                                             <i class="fa fa-search"></i>
                                                         </button>
                                                         @else
-                                                        <button class="btn btn-primary col-md"
+                                                        <button class="btn btn-success col-md"
                                                             onclick="window.location.href='{{ route('lesenBaharu.laporanLpi-01.create', $application->id) }}'">
                                                             <i class="fa fa-search"></i>
                                                         </button>
@@ -102,7 +102,7 @@
                                                 @endforeach
                                                 @else
                                                 <tr>
-                                                    <td class="text-center" colspan="7">TIADA PERMOHONAN DITEMUI.</td>
+                                                    <td class="text-center" colspan="6">Tiada permohonan ditemui.</td>
                                                 </tr>
                                                 <tr></tr>
                                                 @endif

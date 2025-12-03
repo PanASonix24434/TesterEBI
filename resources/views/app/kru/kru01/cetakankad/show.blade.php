@@ -110,21 +110,6 @@
                             <div class="tab-content p-4" id="tabContent">
                                 <div class="tab-pane fade" id="application" role="tabpanel" aria-labelledby="application-tab">
                                     <div class="row">
-                                        <div class="col-12">
-                                            <div class="mb-3">
-                                                <label class="form-label">Status Kewarganegaraan : </label>
-                                                @if ($kru->kewarganegaraan_status_id == $warganegaraId)
-                                                    <input class="form-control" style="background-color: lightblue;" value="{{ $kru->kewarganegaraan_status_id != null ? App\Models\Codemaster::withTrashed()->find($kru->kewarganegaraan_status_id)->name_ms : ''}}" disabled/>
-                                                @elseif ($kru->kewarganegaraan_status_id == $pemastautinTetapId)
-                                                    <input class="form-control" style="background-color: salmon;" value="{{ $kru->kewarganegaraan_status_id != null ? App\Models\Codemaster::withTrashed()->find($kru->kewarganegaraan_status_id)->name_ms : ''}}" disabled/>
-                                                @else
-                                                    <input class="form-control" value="{{ $kru->kewarganegaraan_status_id != null ? App\Models\Codemaster::withTrashed()->find($kru->kewarganegaraan_status_id)->name_ms : ''}}" disabled/>
-                                                @endif
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <hr/>
-                                    <div class="row">
                                         <!-- AppType -->
                                         <div class="mb-6">
                                             <label class="form-label">Jenis Permohonan : </label>
@@ -160,7 +145,7 @@
                                             </div>
                                         </div>
                                         <div class="col-lg-12 text-lg-center mt-3">
-                                            <a href="{{ route('kadpendaftarannelayan.cetakankad.index') }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                            <a href="{{ route('kadpendaftarannelayan.cetakankad.index') }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
                                         </div>
                                     </div>
                                 </div>
@@ -195,25 +180,8 @@
                                                 <input type="text" class="form-control" value="{{Helper::getCodeMasterNameById($kru->state_id)}}" disabled/>
                                             </div>
                                         </div>
-                                    </div>
-                                    <hr/>
-                                    <div class="row">
-                                        <div class="col-6">
-                                            <div class="mb-3">
-                                                <label class="form-label">Parlimen : </label>
-                                                <input type="text" class="form-control" value="{{ $kru->parliament_id != null ? App\Models\Parliament::withTrashed()->find($kru->parliament_id)->parliament_name : ''}}" disabled/>
-                                            </div>
-                                        </div>
-                                        <div class="col-6">
-                                            <div class="mb-3">
-                                                <label class="form-label">Dun : </label>
-                                                <input type="text" class="form-control" value="{{ $kru->parliament_seat_id != null ? App\Models\ParliamentSeat::withTrashed()->find($kru->parliament_seat_id)->parliament_seat_name : ''}}" disabled/>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row">
                                         <div class="col-lg-12 text-lg-center mt-3">
-                                            <a href="{{ route('kadpendaftarannelayan.cetakankad.index') }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                            <a href="{{ route('kadpendaftarannelayan.cetakankad.index') }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
                                         </div>
                                     </div>
                                 </div>
@@ -247,7 +215,7 @@
                                             </div>
                                         </div>
                                         <div class="col-lg-12 text-lg-center mt-3 mt-lg-0">
-                                            <a href="{{ route('kadpendaftarannelayan.cetakankad.index') }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                            <a href="{{ route('kadpendaftarannelayan.cetakankad.index') }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
                                         </div>
                                     </div>
                                 </div>
@@ -290,7 +258,7 @@
                                             </table>
                                         </div>
                                         <div class="col-lg-12 text-lg-center mt-3 mt-lg-0">
-                                            <a href="{{ route('kadpendaftarannelayan.cetakankad.index') }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                            <a href="{{ route('kadpendaftarannelayan.cetakankad.index') }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
                                         </div>
                                     </div>
                                 </div>
@@ -445,7 +413,7 @@
                                     <br\>
                                     <div class="row">
                                         <div class="col-lg-12 text-lg-center mt-3">
-                                            <a href="{{ route('kadpendaftarannelayan.cetakankad.index') }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                            <a href="{{ route('kadpendaftarannelayan.cetakankad.index') }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
                                         </div>
                                     </div>
                                 </div>
@@ -463,7 +431,7 @@
                                         </div>
                                         <div class="row">
                                             <div class="col-lg-12 text-lg-center mt-3">
-                                                <a href="{{ route('kadpendaftarannelayan.cetakankad.index') }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                                <a href="{{ route('kadpendaftarannelayan.cetakankad.index') }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
                                                 <button id="btnSubmit" type="submit" name="action" value="submit" class="btn btn-primary btn-sm" onclick="return confirm($('<span>Semak No. Pin?</span>').text())">
                                                     <i class="fas fa-paper-plane"></i> Semak
                                                 </button>

@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @push('styles')
+    <link rel="stylesheet" href="{{ asset('plugins/jstree/dist/themes/default/style.min.css') }}">
 @endpush
 
 @section('content')
@@ -45,7 +46,7 @@
                                                 aria-controls="application" aria-selected="true">Maklumat Permohonan</a>
                                             </li>
                                             <li class="nav-item">
-                                                <a class="nav-link disabled" id="acknowledgement-tab" href="{{route('pembaharuankadpendaftarannelayan.permohonan.editF',$id)}}"
+                                                <a class="nav-link" id="acknowledgement-tab" href="{{route('pembaharuankadpendaftarannelayan.permohonan.editF',$id)}}"
                                                 aria-controls="acknowledgement" aria-selected="false">Perakuan</a>
                                             </li>
                                         </ul>
@@ -112,9 +113,9 @@
                                                             </div>
                                                         </div>
                                                         <div class="col-lg-12 text-lg-center mt-3 mt-lg-0">
-                                                            <a href="{{ route('pembaharuankadpendaftarannelayan.permohonan.index') }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
-                                                            <button type="submit" class="btn btn-primary btn-sm" onclick="return confirm($('<span>Simpan Maklumat Permohonan?</span>').text())">
-                                                                <i class="fas fa-save"></i> Simpan & Seterusnya
+                                                            <a href="{{ route('pembaharuankadpendaftarannelayan.permohonan.index') }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                                            <button type="submit" class="btn btn-secondary btn-sm" onclick="return confirm($('<span>Simpan Maklumat Permohonan?</span>').text())">
+                                                                <i class="fas fa-save"></i> Simpan
                                                             </button>
                                                         </div>
                                                     </div>

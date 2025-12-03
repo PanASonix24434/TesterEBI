@@ -107,16 +107,12 @@
                                                     <div class="mb-5">
                                                         <label for="vessel_owner" class="form-label">Nama Pemilik Vesel yang Terlibat</label>
                                                         @if ($profile->isVerified())
-                                                            {{-- Display-only: no name attribute, so not sent in form --}}
-                                                            <input id="vessel_owner" type="text" class="form-control" value="{{ $profile->pemilik_vesel ?? '-' }}" readonly>
+                                                            <input id="vessel_owner" type="text" class="form-control" name="pemilik_vesel" placeholder="Nama Pemilik Vesel" value="{{ old('pemilik_vesel', $profile->pemilik_vesel) }}" readonly>
                                                         @else
-                                                            {{-- Editable field for unverified profiles --}}
                                                             <select id="vessel_owner" class="form-control select2bs4" name="vessel_owner">
                                                                 <option value="">Pilih Pemilik Vesel</option>
                                                                 @foreach ($vessel_owners as $owner)
-                                                                    <option value="{{ $owner->id }}"{{ old('vessel_owner', $profile->vessel_owner_id) == $owner->id ? ' selected' : '' }}>
-                                                                        {{ $owner->name }} ({{ $owner->username }})
-                                                                    </option>
+                                                                    <option value="{{ $owner->id }}"{{ old('vessel_owner', $profile->vessel_owner_id) == $owner->id ? ' selected' : '' }}>{{ $owner->name }}</option>
                                                                 @endforeach
                                                             </select>
                                                         @endif
@@ -181,11 +177,12 @@
                                                 <div class="col-lg-6">
                                                     <div class="mb-5">
                                                         <label for="vessel" class="form-label">Vesel Yang Terlibat</label>
-                                                        @if ($profile->isVerified() || $profile->isSubmitted())
+                                                        @if ($profile->isVerified())
                                                             <input id="vessel" type="text" class="form-control" name="vessel" value="{{ old('vessel', $profile->no_vesel) }}" readonly>
                                                         @else
                                                             <div class="form-text mb-2" style="margin-top: 0px; color: red;">Sila pilih satu atau lebih vesel yang terlibat.</div>
                                                             <select id="vessel" class="form-control select2bs4" name="vessel[]" multiple required>
+                                                                <option value="">Pilih Vesel</option>
                                                             </select>
                                                         @endif
                                                         @error('vessel')
@@ -205,141 +202,77 @@
                                             </div>
                                             <div class="row mb-5">
                                                 <div class="col-lg-4">
-                                                    <label id="doc1-label" for="doc1" class="form-label">
-                                                        Surat Amanahraya (Pelantikan Pentadbir Pusaka / Keputusan Waris Pemilik)
-                                                    </label>
+                                                    <label id="doc1-label" for="doc1" class="form-label">Surat Amanahraya (Pelantikan Pentadbir Pusaka / Keputusan Waris Pemilik)</label>
                                                 </div>
                                                 <div class="col-lg-8">
                                                     @if (!$profile->isSubmitted() && !$profile->isVerified())
-                                                        <input id="doc1" type="file" class="form-control mb-2" name="doc1">
+                                                        <input id="doc1" type="file" class="form-control" name="doc1">
                                                     @endif
-
-                                                    @if ($profile->dokumen_sokongan_1)
-                                                        <div class="input-group">
-                                                            <input type="text" class="form-control"
-                                                                value="{{ basename($profile->dokumen_sokongan_1) }}"
-                                                                style="border-top: 1px solid #ced4da; border-bottom: 1px solid #ced4da; border-left: 1px solid #ced4da; border-right: none;"
-                                                                readonly>
-                                                            <div class="input-group-append">
-                                                                <a href="{{ asset('storage/'.$profile->dokumen_sokongan_1) }}" target="_blank"
-                                                                    class="btn btn-light"
-                                                                    style="background-color: #e9ecef; border-top: 1px solid #ced4da; border-bottom: 1px solid #ced4da; border-right: 1px solid #ced4da; border-left: none; color: rgb(4, 148, 4);">
-                                                                    <i class="fas fa-check"></i>
-                                                                </a>
-                                                            </div>
-                                                        </div>
-                                                    @endif
-
+                                                    <a href="{{ asset('storage/'.$profile->dokumen_sokongan_1) }}" class="{{ $profile->dokumen_sokongan_1 ? '' : 'd-none' }}" target="_blank">
+                                                        {{ basename($profile->dokumen_sokongan_1) }}&nbsp;&nbsp;
+                                                    </a>
                                                     @error('doc1')
-                                                        <div class="invalid-feedback d-block">
+                                                        <div class="invalid-feedback">
                                                             {{ $message }}
                                                         </div>
                                                     @enderror
                                                 </div>
                                             </div>
-
                                             <div class="row mb-5">
                                                 <div class="col-lg-4">
                                                     <label id="doc2-label" for="doc2" class="form-label">Surat Majistret</label>
                                                 </div>
                                                 <div class="col-lg-8">
                                                     @if (!$profile->isSubmitted() && !$profile->isVerified())
-                                                        <input id="doc2" type="file" class="form-control mb-2" name="doc2">
+                                                        <input id="doc2" type="file" class="form-control" name="doc2">
                                                     @endif
-
-                                                    @if ($profile->dokumen_sokongan_2)
-                                                        <div class="input-group">
-                                                            <input type="text" class="form-control"
-                                                                value="{{ basename($profile->dokumen_sokongan_2) }}"
-                                                                style="border-top: 1px solid #ced4da; border-bottom: 1px solid #ced4da; border-left: 1px solid #ced4da; border-right: none;"
-                                                                readonly>
-                                                            <div class="input-group-append">
-                                                                <a href="{{ asset('storage/'.$profile->dokumen_sokongan_2) }}" target="_blank"
-                                                                    class="btn btn-light"
-                                                                    style="background-color: #e9ecef; border-top: 1px solid #ced4da; border-bottom: 1px solid #ced4da; border-right: 1px solid #ced4da; border-left: none; color: rgb(4, 148, 4);">
-                                                                    <i class="fas fa-check"></i>
-                                                                </a>
-                                                            </div>
-                                                        </div>
-                                                    @endif
-
+                                                    <a href="{{ asset('storage/'.$profile->dokumen_sokongan_2) }}" class="{{ $profile->dokumen_sokongan_2 ? '' : 'd-none' }}" target="_blank">
+                                                        {{ basename($profile->dokumen_sokongan_2) }}&nbsp;&nbsp;
+                                                    </a>
                                                     @error('doc2')
-                                                        <div class="invalid-feedback d-block">
+                                                        <div class="invalid-feedback">
                                                             {{ $message }}
                                                         </div>
                                                     @enderror
                                                 </div>
                                             </div>
-
                                             <div class="row mb-5">
                                                 <div class="col-lg-4">
-                                                    <label id="doc3-label" for="doc3" class="form-label">
-                                                        Surat (Jabatan Ketua Pengarah Tanah & Galian Persekutuan)
-                                                    </label>
+                                                    <label id="doc3-label" for="doc3" class="form-label">Surat (Jabatan Ketua Pengarah Tanah & Galian Persekutuan)</label>
                                                 </div>
                                                 <div class="col-lg-8">
                                                     @if (!$profile->isSubmitted() && !$profile->isVerified())
-                                                        <input id="doc3" type="file" class="form-control mb-2" name="doc3">
+                                                        <input id="doc3" type="file" class="form-control" name="doc3">
                                                     @endif
-
-                                                    @if ($profile->dokumen_sokongan_3)
-                                                        <div class="input-group">
-                                                            <input type="text" class="form-control"
-                                                                value="{{ basename($profile->dokumen_sokongan_3) }}"
-                                                                style="border-top: 1px solid #ced4da; border-bottom: 1px solid #ced4da; border-left: 1px solid #ced4da; border-right: none;"
-                                                                readonly>
-                                                            <div class="input-group-append">
-                                                                <a href="{{ asset('storage/'.$profile->dokumen_sokongan_3) }}" target="_blank"
-                                                                    class="btn btn-light"
-                                                                    style="background-color: #e9ecef; border-top: 1px solid #ced4da; border-bottom: 1px solid #ced4da; border-right: 1px solid #ced4da; border-left: none; color: rgb(4, 148, 4);">
-                                                                    <i class="fas fa-check"></i>
-                                                                </a>
-                                                            </div>
-                                                        </div>
-                                                    @endif
-
+                                                    <a href="{{ asset('storage/'.$profile->dokumen_sokongan_3) }}" class="{{ $profile->dokumen_sokongan_3 ? '' : 'd-none' }}" target="_blank">
+                                                        {{ basename($profile->dokumen_sokongan_3) }}&nbsp;&nbsp;
+                                                    </a>
                                                     @error('doc3')
-                                                        <div class="invalid-feedback d-block">
+                                                        <div class="invalid-feedback">
                                                             {{ $message }}
                                                         </div>
                                                     @enderror
                                                 </div>
                                             </div>
-
-                                            {{--<div class="row mb-4">
+                                            {{-- <div class="row mb-4">
                                                 <div class="col-lg-4">
                                                     <label for="doc4" class="form-label">Dokumen Sokongan</label>
                                                 </div>
                                                 <div class="col-lg-8">
-                                                    @if (!$profile->dokumen_sokongan_4)
-                                                        <input id="doc4" type="file" class="form-control mb-2" name="doc4">
-                                                    @else
-                                                        <div class="input-group">
-                                                            <input type="text" class="form-control"
-                                                                value="{{ basename($profile->dokumen_sokongan_4) }}"
-                                                                style="border-top: 1px solid #ced4da; border-bottom: 1px solid #ced4da; border-left: 1px solid #ced4da; border-right: none;"
-                                                                readonly>
-                                                            <div class="input-group-append">
-                                                                <a href="{{ asset('storage/'.$profile->dokumen_sokongan_4) }}" target="_blank"
-                                                                    class="btn btn-light"
-                                                                    style="background-color: #e9ecef; border-top: 1px solid #ced4da; border-bottom: 1px solid #ced4da; border-right: 1px solid #ced4da; border-left: none; color: rgb(4, 148, 4);">
-                                                                    <i class="fas fa-check"></i>
-                                                                </a>
-                                                                <a href="javascript:void(0);" class="btn btn-light"
-                                                                    style="background-color: #e9ecef; border: 1px solid #ced4da; border-left: none; color: #dc3545;">
-                                                                    <i class="fas fa-times"></i>
-                                                                </a>
-                                                            </div>
-                                                        </div>
-                                                    @endif
-
+                                                    <a href="{{ asset('storage/'.$profile->dokumen_sokongan_4) }}" class="{{ $profile->dokumen_sokongan_4 ? '' : 'd-none' }}" target="_blank">
+                                                        {{ basename($profile->dokumen_sokongan_4) }}&nbsp;&nbsp;
+                                                    </a>
+                                                    <a href="javascript:void(0);" class="{{ $profile->dokumen_sokongan_4 ? '' : 'd-none' }}">
+                                                        <i class="fas fa-times text-danger"></i>
+                                                    </a>
+                                                    <input id="doc4" type="file" class="form-control{{ $profile->dokumen_sokongan_4 ? ' d-none' : '' }}" name="doc4">
                                                     @error('doc4')
-                                                        <div class="invalid-feedback d-block">
+                                                        <div class="invalid-feedback">
                                                             {{ $message }}
                                                         </div>
                                                     @enderror
                                                 </div>
-                                            </div> --}} 
+                                            </div> --}}
                                         </div>
                                     </div>
                                     <div class="card-footer">
@@ -353,47 +286,6 @@
                                             @endif
                                         </div>
                                     </div>
-                                    @if(session('modal_source'))
-                                    <!-- Modal -->
-                                    <div class="modal fade" id="flashModal" tabindex="-1" aria-labelledby="flashModalLabel" aria-hidden="true">
-                                        <div class="modal-dialog">
-                                            <div class="modal-content border-primary">
-                                                <div class="modal-header bg-primary">
-                                                    <h5 class="modal-title text-white" id="flashModalLabel">Makluman</h5>
-                                                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
-                                                </div>
-                                                <div class="modal-body">
-                                                    @if(session('modal_source') === 'verified')
-                                                        <p>Anda hanya boleh mengemaskini maklumat berikut sahaja:</p>
-                                                        <ul class="mb-0">
-                                                            <li><strong>Alamat Semasa</strong></li>
-                                                            <li><strong>No. Telefon Bimbit</strong></li>
-                                                            <li><strong>Emel</strong></li>
-                                                        </ul>
-                                                    @elseif(session('modal_source') === 'unverified')
-                                                        <p class="mb-0">Profil anda <strong><span style="color: red;">GAGAL</span></strong> disahkan.</p>
-                                                        <p class="mt-0">Sila kemaskini profil anda mengikut ulasan pegawai.</p>
-                                                        <p><strong>ULASAN :</strong> <strong>{{ session('modal_remarks') }}</strong></p>
-                                                    @endif
-                                                </div>
-                                                <div class="modal-footer">
-                                                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Tutup</button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <!-- Auto-show the modal -->
-
-                                    <script>
-                                        document.addEventListener("DOMContentLoaded", function () {
-                                            var flashModal = new bootstrap.Modal(document.getElementById('flashModal'));
-                                            flashModal.show();
-                                        });
-                                    </script>
-
-                                    @endif
-
                                 </div>
                             </form>
                         </div>
@@ -417,8 +309,7 @@
         })
     );
 
-    const selectedVessels = @json($selectedVesselIds);
-
+    const selectedVessels = @json(explode(',', $profile->vessel_id));
 
     $(document).ready(function () {
         const ownerId = $('#vessel_owner').val();
@@ -472,13 +363,4 @@
             }
         }
     </script>
-    
-    @if (session('sa_success'))
-        <script>
-            document.addEventListener("DOMContentLoaded", function () {
-                alert("{{ session('sa_success') }}");
-            });
-        </script>
-    @endif
-
 @endpush

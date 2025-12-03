@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use App\Traits\UuidKey;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Kyslik\ColumnSortable\Sortable;
+use Illuminate\Routing\Controller;
 
 class CodeMaster extends Model
 {
@@ -97,7 +98,8 @@ class CodeMaster extends Model
 
     public static function getCodeMasterIdByTypeName($type, $name)
     {
-        return !empty(CodeMaster::where('type', $type)->where('name', $name)->first()) ? CodeMaster::where('type', $type)->where('name', $name)->first()->id : '';
+        $model = CodeMaster::where('type', $type)->where('name', $name)->first();
+        return $model ? $model->id : '';
     }
 
     public static function seed($type, $code, $name, $name_ms, $order = null, $parent = null, $parent_name = null)
@@ -121,8 +123,12 @@ class CodeMaster extends Model
             $code_master->name = $name;
             $code_master->name_ms = $name_ms;
             $code_master->order = $order;
-            $code_master->created_by = \App\Models\User::getAdminUser()->id;
-            $code_master->updated_by = \App\Models\User::getAdminUser()->id;
+            $adminUser = \App\Models\User::getAdminUser();
+            if ($adminUser instanceof \Illuminate\Database\Eloquent\Builder) {
+                $adminUser = $adminUser->first();
+            }
+            $code_master->created_by = $adminUser ? $adminUser->id : null;
+            $code_master->updated_by = $adminUser ? $adminUser->id : null;
             $code_master->save();
         }
     }
@@ -157,3 +163,16 @@ class CodeMaster extends Model
         return $this->belongsToMany('App\Models\ApplicationPremise', 'application_premise_details');
     }
 }
+
+// Remove duplicate import and keep only the controller definition
+
+class SomeController extends Controller
+{
+    public function show() {
+        // Fetching all active CodeMasters of a certain type (e.g., 'races')
+        $codeMasters = CodeMaster::where('type', 'races')->get();
+
+        return view('someview', compact('codeMasters'));
+    }
+}
+

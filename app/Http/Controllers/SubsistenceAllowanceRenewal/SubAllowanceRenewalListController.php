@@ -9,10 +9,18 @@ use App\Models\SubsistenceAllowance\SubsistenceDocuments;
 use App\Models\SubsistenceAllowance\SubsistenceAuditLogStatus;
 
 use App\Http\Controllers\Controller;
-use App\Models\Helper;
+use Auth;
+use Audit;
+use Hash;
+use Exception;
+use Carbon\Carbon;
+use Storage;
+use Module;
+use Helper;
+use DB;
+use App\Models\CodeMaster;
 use App\Models\LandingDeclaration\LandingDeclarationMonthly;
 use App\Models\User;
-use Illuminate\Support\Facades\Auth;
 
 class SubAllowanceRenewalListController extends Controller
 {
@@ -21,42 +29,69 @@ class SubAllowanceRenewalListController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index(Request $request)
+    public function index()
     {
-        $user = User::find(Auth::user()->id);
-        $subApplication = SubApplication::wherein('type_registration', ['Renew', 'Rayuan Pembaharuan'])
-        ->whereIn('sub_application_status', ['Permohonan Dihantar','Permohonan Dihantar Semula','Permohonan Disemak KDP (TIDAK LENGKAP)'])
-        ->where('entity_id',$user->entity_id)
-        ->sortable();
-        
-        return view('app.subsistence_allowance_renewal.listapp.index', [
-            'subApplication' => $request->has('sort') ? $subApplication->paginate(10) : $subApplication->orderBy('created_at')->paginate(10),
-		]);
+       
     }
 
     /**
-     * Display the specified resource.
+     * Show the form for creating a new resource.
      *
-     * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function create()
     {
-        $helper = new Helper();
+        //
+    }
+
+    
+
+    public function formlistApp(Request $request)
+    {
+        $subApplication = SubApplication::wherein('type_registration', ['Renew', 'Rayuan Pembaharuan'])->whereIn('sub_application_status', ['Permohonan Dihantar']);
+
+        $filterNoAccount = !empty($request->txtNoAccount) ? $request->txtNoAccount : '';
+        $filterName = !empty($request->txtName) ? $request->txtName : '';
+        $filterNoFail = !empty($request->txtNoFail) ? $request->txtNoFail : '';
+        $filterNoKP = !empty($request->txtNoKP) ? $request->txtNoKP : '';
+
+        if(!empty($filterNoAccount)){
+            
+            $subApplication->where('no_account', 'like', '%'.$filterNoAccount.'%');
+        }
+
+        if(!empty($filterName)){
+         
+            $subApplication->where('fullname', 'like', '%'.$filterName.'%');
+        }
+
+        if (!empty($filterNoFail)) {
+            $subApplication->where('registration_no', 'like', '%'.$filterNoFail.'%');
+        }
+
+        if (!empty($filterNoKP )) {
+            $subApplication->where('icno', 'like', '%'.$filterNoKP .'%');
+        }
+
+        return view('app.subsistence_allowance_renewal.listapp.index', [		
+            'q' => '',
+            'subApplication' => $request->has('sort') ? $subApplication->paginate(10) : $subApplication->orderBy('created_at')->paginate(10), 
+            'filterNoAccount' => !empty($filterNoAccount) ? $filterNoAccount : '',
+            'filterName' => !empty($filterName) ? $filterName : '',
+            'filterNoFail' => !empty($filterNoFail) ? $filterNoFail : '',
+            'filterNoKP' => !empty($filterNoKP ) ? $filterNoKP  : '',
+		]);
+    }
+
+    public function details($id)
+    {
         $subApplication = SubApplication::where('id', $id)->first();
-        $docs = SubsistenceDocuments::where('subsistence_application_id', $id)->get();
-        $logs = SubsistenceAuditLogStatus::where('subsistence_application_id', $id)->orderBy('created_at', 'asc')->get();
 
-        $approvedId = $helper->getCodeMasterIdByTypeName('landing_status','DISAHKAN DAERAH');
-        $landings = LandingDeclarationMonthly::where('user_id',$subApplication->user_id)->where('landing_status_id',$approvedId)->orderBy('year','desc')->orderBy('month','desc')->get();
-
-        return view('app.subsistence_allowance_renewal.listapp.show', [
-            'subApplication' => $subApplication,
-            'docs' => $docs,
-            'logs' => $logs,
-            'landings' => $landings,
-            'states' => $helper->getCodeMastersByType('state'),
-            'bank' => $helper->getCodeMastersByType('bank'),
+        return view('app.subsistence_allowance_renewal.listapp.edit', [	
+            'subApplication' => $subApplication,	
+            'states' => Helper::getCodeMastersByType('state'),
+            'bank' => Helper::getCodeMastersByType('bank'),
+			
 		]);
     }
 
@@ -64,8 +99,8 @@ class SubAllowanceRenewalListController extends Controller
     {
         $subApplication = SubApplication::where('id', $id)->first();
 
-        return view('app.subsistence_allowance_renewal.listapp.editwork', [
-			'subApplication' => $subApplication,
+        return view('app.subsistence_allowance_renewal.listapp.editwork', [		
+			'subApplication' => $subApplication,	
 		]);
     }
 
@@ -73,8 +108,8 @@ class SubAllowanceRenewalListController extends Controller
     {
         $subApplication = SubApplication::where('id', $id)->first();
 
-        return view('app.subsistence_allowance_renewal.listapp.editdependent', [
-			'subApplication' => $subApplication,
+        return view('app.subsistence_allowance_renewal.listapp.editdependent', [		
+			'subApplication' => $subApplication,	
 		]);
     }
 
@@ -82,8 +117,8 @@ class SubAllowanceRenewalListController extends Controller
     {
         $subApplication = SubApplication::where('id', $id)->first();
 
-        return view('app.subsistence_allowance_renewal.listapp.editeducation', [
-			'subApplication' => $subApplication,
+        return view('app.subsistence_allowance_renewal.listapp.editeducation', [		
+			'subApplication' => $subApplication,	
 		]);
     }
 
@@ -93,7 +128,7 @@ class SubAllowanceRenewalListController extends Controller
 
         $doc = SubsistenceDocuments::where('subsistence_application_id', $id)->get();
 
-        return view('app.subsistence_allowance_renewal.listapp.editdoc', [
+        return view('app.subsistence_allowance_renewal.listapp.editdoc', [		
 			'subApplication' => $subApplication,
             'doc' => $doc,
 		]);
@@ -105,10 +140,10 @@ class SubAllowanceRenewalListController extends Controller
 
         $subAuditLog = SubsistenceAuditLogStatus::where('subsistence_application_id', $id)->orderBy('created_at', 'asc')->get();
 
-        return view('app.subsistence_allowance_renewal.listapp.editstatus', [
+        return view('app.subsistence_allowance_renewal.listapp.editstatus', [	
             'subApplication' => $subApplication,
-            'subAuditLog' => $subAuditLog,
-
+            'subAuditLog' => $subAuditLog,	
+			
 		]);
     }
 
@@ -119,10 +154,10 @@ class SubAllowanceRenewalListController extends Controller
         $applicant = User::where('username',$subApplication->icno)->first();
         $landings = LandingDeclarationMonthly::where('user_id',$applicant->id)->where('landing_status_id',$approvedId)->orderBy('year','desc')->orderBy('month','desc')->take(3)->get();
 
-        return view('app.subsistence_allowance_renewal.listapp.editcheck', [
-            'subApplication' => $subApplication,
-            'landings' => $landings,
-
+        return view('app.subsistence_allowance_renewal.listapp.editcheck', [	
+            'subApplication' => $subApplication,		
+            'landings' => $landings,		
+			
 		]);
     }
 
@@ -142,7 +177,7 @@ class SubAllowanceRenewalListController extends Controller
     }
 
 
-
+    
 
     /**
      * Store a newly created resource in storage.
@@ -150,12 +185,12 @@ class SubAllowanceRenewalListController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function storeCheck(Request $request)
     {
-
+        
         // Find existing record by application_id
             $subApplication= SubApplication::where('id',  $request->application_id)->first();
-
+            
 
             if($request->dokumen == "lengkap"){
                 $subApplication->status_checked = 'Permohonan Disemak (LENGKAP)';
@@ -165,13 +200,14 @@ class SubAllowanceRenewalListController extends Controller
 
                 //save in log audit status
                 $subAuditLog = new SubsistenceAuditLogStatus;
+                $subAuditLog->id = Helper::uuid();
                 $subAuditLog->subsistence_application_id =  $request->application_id;
                 $subAuditLog->status = 'Permohonan Disemak (LENGKAP)';
                 $subAuditLog->remark = $request->ulasan ?? '';
                 $subAuditLog->created_by = Auth::user()->id;
-                $subAuditLog->save();
+                $subAuditLog->save(); 
             }
-            else if($request->dokumen == "tidak_lengkap"){
+            else if($request->dokumen == "tidak_lengkap"){ 
                 $subApplication->status_checked = 'Permohonan Disemak (TIDAK LENGKAP)';
                 $subApplication->checked_remarks = $request->ulasan ?? '';
                 $subApplication->checked_by = Auth::user()->id;
@@ -179,19 +215,35 @@ class SubAllowanceRenewalListController extends Controller
 
                 //save in log audit status
                 $subAuditLog = new SubsistenceAuditLogStatus;
+                $subAuditLog->id = Helper::uuid();
                 $subAuditLog->subsistence_application_id =  $request->application_id;
                 $subAuditLog->status = 'Permohonan Disemak (TIDAK LENGKAP)';
                 $subAuditLog->remark = $request->ulasan ?? '';
                 $subAuditLog->created_by = Auth::user()->id;
-                $subAuditLog->save();
+                $subAuditLog->save(); 
             }
 
             $subApplication->save(); // This will insert a new record
 
             // Redirect back with success message
         // return back()->with('success', 'Status dokumen berjaya dikemaskini!');
-        return redirect()->route('subsistence-allowance-renewal.list-renewal.index')->with('alert', 'Permohonan berjaya dihantar!');
+        return redirect()->route('subsistence-allowance-renewal.formlistApp')->with('success', 'Status dokumen berjaya dikemaskini!');
 
+    }
+
+    
+
+   
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        //
     }
 
     /**
@@ -228,5 +280,5 @@ class SubAllowanceRenewalListController extends Controller
         //
     }
 
-
+   
 }

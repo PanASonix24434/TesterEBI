@@ -6,6 +6,7 @@
 @endpush
 
 @section('content')
+
     <div id="app-content">
         <div class="app-content-area">
             <div class="container-fluid">
@@ -27,7 +28,7 @@
                                 </div>
                                 <div class="card-body" style="padding: 0;">
                                     <div class="table-responsive">
-                                        <table class="table table-centered table-hover">
+                                        <table class="table text-nowrap table-centered table-hover">
                                             <thead class="table-light">
                                                 <tr> 
                                                     <th><b>Nama</b></th>
@@ -41,30 +42,15 @@
                                                 @if (!$lists->isEmpty())
                                                     @foreach ($lists as $a)
                                                         @php
-                                                            $selectedMonth = $month;
-                                                            $selectedYear = $year;
-                                                            $prevMonth = $selectedMonth-1;
-                                                            $prevYear = $selectedYear;
-                                                            if($prevMonth <= 0){
-                                                                $prevYear = $prevYear-1;
-                                                                $prevMonth = 12;
-                                                            }
-                                                            $landing = App\Models\LandingDeclaration\LandingDeclarationMonthly::where('user_id',$a->user_id)->where('year',$selectedYear)->where('month',$selectedMonth)->first();
-                                                            //$landingPrev = App\Models\LandingDeclaration\LandingDeclarationMonthly::where('user_id',$a->user_id)->where('year',$prevYear)->where('month',$prevMonth)->first();
+                                                            $landing = App\Models\LandingDeclaration\LandingDeclarationMonthly::where('user_id',$a->user_id)->where('year',$year)->where('month',$month)->first();
                                                         @endphp
                                                         <tr>
                                                             <td>{{ $a->fullname }}</td>
                                                             <td>{{ $a->icno }}</td>
                                                             <td>{{ optional($a->application_expired_date)->format('d/m/Y') }}</td>
-                                                            <td style="text-align: center;">
+                                                            <td>
                                                                 @if ($landing != null)
-                                                                    @if ($landing->has_payed)
-                                                                        <span class="badge bg-success">Telah Dibayar</span>
-                                                                    @elseif ($landing->used_in_payment)
-                                                                        <span class="badge bg-warning">Dalam Proses</span>
-                                                                    @else
-                                                                        <span class="badge bg-success">Ada Pendaratan</span>
-                                                                    @endif
+                                                                    <span class="badge bg-success">Ada Pendaratan</span>
                                                                 @else
                                                                     <span class="badge bg-danger">Tiada Pendaratan</span>
                                                                 @endif
@@ -104,9 +90,9 @@
                                             <input type="hidden" name="selMonth" value="{{$month}}">
                                             <input type="hidden" name="selYear" value="{{$year}}">
 
-                                            <div class="col-12 text-center">
-                                                <a href="{{ route('subsistenceallowancepayment.generatenamedistrict.index') }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
-                                                <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-save"></i> Simpan Janaan Senarai Nama</button>
+                                            <div class="col-lg-12 text-lg-center mt-3 mt-lg-0" style="margin-top:-10px;">
+                                                <a href="{{ route('subsistenceallowancepayment.generatenamedistrict.index') }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                                <button type="submit" class="btn btn-primary btn-sm">Simpan Janaan Senarai Nama</button>
                                             </div>
                                         </div>
                                     </form>
@@ -118,16 +104,11 @@
             </div>
         </div>
     </div>
+
 @endsection
 
 @push('scripts')
 <script type="text/javascript">
-
-    var msg = '{{Session::get('alert')}}';
-    var exist = '{{Session::has('alert')}}';
-    if(exist){
-        alert(msg);
-    }
-
+    
 </script>   
 @endpush

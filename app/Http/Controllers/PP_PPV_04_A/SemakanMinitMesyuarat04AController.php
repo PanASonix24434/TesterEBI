@@ -36,17 +36,16 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 
-class SemakanMinitMesyuarat04AController extends Controller
-{
+class SemakanMinitMesyuarat04AController extends Controller {
 
-    public function index()
+        public function index()
     {
-        // 1. Get the ID for the 'ppv04a-BDN' application type from CodeMaster
+        // 1. Get the ID for the 'ppv04a-TT' application type from CodeMaster
         $ppv04aTtCodeId = CodeMaster::where('code', 'ppv04a-BDN')->value('id');
 
-        // Handle case where 'ppv04a-BDN' code might not exist (important for robustness)
+        // Handle case where 'ppv04a-TT' code might not exist (important for robustness)
         if (is_null($ppv04aTtCodeId)) {
-            Log::error("Code 'ppv04a-BDN' not found in CodeMaster table. Cannot filter applications.");
+            Log::error("Code 'ppv04a-TT' not found in CodeMaster table. Cannot filter applications.");
             // Return an empty paginated collection to prevent errors on the view
             // return ppv04aVesselApplication::whereRaw('0 = 1')->paginate(10); // Return empty paginator
             $applications = ppv04aVesselApplication::whereRaw('0 = 1')->paginate(10);
@@ -68,34 +67,19 @@ class SemakanMinitMesyuarat04AController extends Controller
     {
         $application = ppv04aVesselApplication::findOrFail($id);
 
-            $logs = ppv04aVesselLog::with(['applicationStatus', 'creator'])
-        ->where('application_id', $application->id)
-        ->orderBy('created_at', 'desc')
-        ->get();
+        $minuteMeeting = ppv04aVesselMinuteMeeting::where('application_id', $id)->first();
 
-        $kickoff = ppv04aVesselKickoff::where('application_id', $application->id)
-            ->where('type_meeting', 'Kick-off Pembinaan')
-            ->first();
+        $perutusan = ppv04aVesselMinutePostponement::where('minute_meeting_id', $minuteMeeting->id)->get();
 
-        $minuteMeeting = ppv04aVesselMinuteMeeting::with([
-                'attendance.user',
-                'extraAttendees',
-                'messages',
-                'discussions',
-                'otherMatters',
-                'postponements',
-            ])
-            ->where('application_id', $id)
-            ->orderBy('created_at', 'desc')
-            ->first();
+        $discussion = ppv04aVesselMinuteDiscussion::where('minute_meeting_id', $minuteMeeting->id)->get();
 
-        $log = ppv04aVesselLog::where('application_id', $id)
-            ->where('application_status_id', $application->application_status_id)
-            ->where('is_active', 0)
-            ->orderBy('created_at', 'desc')
-            ->first();
+        $otherMatters = ppv04aVesselMinuteOtherMatters::where('minute_meeting_id', $minuteMeeting->id)->get();
 
-        return view('app.application.PP_PPV_04_A.semakanmesyuarat_kickoff', compact('application', 'minuteMeeting', 'log', 'logs', 'kickoff'));
+        $postponement = ppv04aVesselMinutePostponement::where('minute_meeting_id', $minuteMeeting->id)->get();
+
+        $log = ppv04aVesselLog::where('application_id', $id)->where('application_status_id', $application->application_status_id)->where('is_active', 0)->orderBy('created_at', 'desc')->first(); // Update to 106 if minute meeting is ok
+
+        return view('app.application.PP_PPV_04_A.semakanmesyuarat_kickoff', compact('application', 'minuteMeeting', 'perutusan', 'discussion', 'otherMatters', 'postponement', 'log'));
     }
 
     public function save(Request $request, $id)
@@ -149,7 +133,7 @@ class SemakanMinitMesyuarat04AController extends Controller
         // //     'application_id' => $application->id,
         // //     'is_active' => 0,
         // // ])->first();
-
+        
         // // if ($log) {
         // //     $log->update([
         // //         'application_status_id' => $application->application_status_id,
@@ -209,31 +193,31 @@ class SemakanMinitMesyuarat04AController extends Controller
 
                 $log = ppv04aVesselLog::where([
                     'application_id' => $application->id,
-                    //         'created_by' => Auth::user()->id,
-                    //         'is_active' => 1,
-                    //         'application_status_id' => $application->application_status_id,
-                    //         'review_flag' => $validated['review_status'],
-                    //         'remarks' => $validated['ulasan'],
-                    //         'created_at' => now(),
-                    //     ]);
-                    // }
+            //         'created_by' => Auth::user()->id,
+            //         'is_active' => 1,
+            //         'application_status_id' => $application->application_status_id,
+            //         'review_flag' => $validated['review_status'],
+            //         'remarks' => $validated['ulasan'],
+            //         'created_at' => now(),
+            //     ]);
+            // }
 
-                    // if ($validated['review_status'] == '1') {
-                    //     $application->update([
-                    //         'application_status_id' => CodeMaster::where('code', '107')->where('type', 'ppv04a-BDN')->first()->id,
-                    //         'updated_at' => now(),
-                    //         'sequence_no' => '107',
-                    //         'status' => 'Semakan Berjaya',
-                    //     ]);
-                    // } else {
-                    //     $application->update([
-                    //         // Do NOT update application_status_id
-                    //         'updated_at' => now(),
-                    //         'status' => 'Tidak Lengkap',
-                    //     ]);
-                    // }
+            // if ($validated['review_status'] == '1') {
+            //     $application->update([
+            //         'application_status_id' => CodeMaster::where('code', '107')->where('type', 'ppv04a-BDN')->first()->id,
+            //         'updated_at' => now(),
+            //         'sequence_no' => '107',
+            //         'status' => 'Semakan Berjaya',
+            //     ]);
+            // } else {
+            //     $application->update([
+            //         // Do NOT update application_status_id
+            //         'updated_at' => now(),
+            //         'status' => 'Tidak Lengkap',
+            //     ]);
+            // }
 
-                    // DB::commit();
+            // DB::commit();
                     'is_active' => 0,
                 ])->first();
 
@@ -298,32 +282,32 @@ class SemakanMinitMesyuarat04AController extends Controller
             });
 
             return redirect()->route('permohonan-vesel.semakan-ulasan.index')
-                ->with('success', 'Semakan berjaya disimpan!');
+                ->with('success', 'Semakan berjaya disimpan!');            
         } catch (\Throwable $e) {
             // DB::rollBack();
             Log::error('Failed to submit minute meeting review', [
                 'request' => $request->all(),
-                'exception' => $e,
+                'exception' => $e,                
             ]);
-            // }
+        // }
 
-            // if ($validated['review_status'] == '1') {
-            //     $application->update([
-            //         'application_status_id' => CodeMaster::where('code', '107')->where('type', 'ppv04a-BDN')->first()->id,
-            //         'updated_at' => now(),
-            //         'sequence_no' => '107',
-            //         'status' => 'Semakan Berjaya',
-            //     ]);
-            // } else {
-            //     $application->update([
-            //         // Do NOT update application_status_id
-            //         'updated_at' => now(),
-            //         'status' => 'Tidak Lengkap',
-            //     ]);
+        // if ($validated['review_status'] == '1') {
+        //     $application->update([
+        //         'application_status_id' => CodeMaster::where('code', '107')->where('type', 'ppv04a-BDN')->first()->id,
+        //         'updated_at' => now(),
+        //         'sequence_no' => '107',
+        //         'status' => 'Semakan Berjaya',
+        //     ]);
+        // } else {
+        //     $application->update([
+        //         // Do NOT update application_status_id
+        //         'updated_at' => now(),
+        //         'status' => 'Tidak Lengkap',
+        //     ]);
 
             return back()
                 ->withInput()
-                ->with('error', 'Semakan gagal disimpan.');
+                ->with('error', 'Semakan gagal disimpan.');        
         }
 
         // // return redirect()->route('permohonan-vesel.semakan-ulasan.index')->with('success', 'Semakan berjaya disimpan!');
@@ -419,7 +403,7 @@ class SemakanMinitMesyuarat04AController extends Controller
 //             'app.application.PP_PPV_04_A.semakanmesyuarat_kickoff',
 //             compact('application', 'kickoff', 'minuteMeeting', 'log')
 //         );
-
+        
 //     }
 
 //     public function store(Request $request)

@@ -105,7 +105,7 @@
                                                             {{ $a->no_pendaftaran }}
                                                         </a>
                                                     </td>
-                                                    <td>{{ $a->user_id != null ? ( App\Models\User::withTrashed()->find($a->user_id) != null ? App\Models\User::withTrashed()->find($a->user_id)->name : '' ) : '' }}</td>
+                                                    <td>{{ $a->user_id!=null ? App\Models\User::find($a->user_id)->name : '' }}</td>
                                                     <td>{{ $a->zon }}</td>
                                                     <td>{{ $a->grt }}</td>
                                                     <td>{{ $a->peralatan_utama!=null ? Helper::getCodeMasterNameById($a->peralatan_utama) : '' }}</td>

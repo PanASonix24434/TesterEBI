@@ -96,7 +96,7 @@
                                                                 <tr>
                                                                     <td style="width: 35%;"><b>No. Kad Pendaftaran Nelayan</b></td>
                                                                     <td style="width: 5%;">:</td>
-                                                                    <td style="width: 70%;"><a class="ml-2">{{ $approved->certificate_number ?? '-' }}</a></td>
+                                                                    <td style="width: 70%;"><a class="ml-2">-</a></td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
@@ -317,9 +317,7 @@
                                                                 <div class="col-sm-6">
                                                                     <div class="form-group">
                                                                         <label for="ic">Umur <span style="color: red;">*</span></label>
-                                                                        <input type="text" name="age" class="form-control" id="age" value="{{ $age ?? '' }}" style="margin-top: 5px; background-color: #F1F2F4" reaadonly >
-                                                                        
-                                                                        <!-- <input type="text" name="age" class="form-control" id="age" value="{{ $profile->age ?? '' }}" style="margin-top: 5px; background-color: #F1F2F4" reaadonly > -->
+                                                                        <input type="text" name="age" class="form-control" id="age" value="{{ $profile->age ?? '' }}" style="margin-top: 5px; background-color: #F1F2F4" reaadonly >
                                                                     </div>
 
                                                                     <div class="form-group">

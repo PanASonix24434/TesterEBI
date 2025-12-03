@@ -20,6 +20,7 @@ class CreateUsersTable extends Migration
             $table->string('name')->nullable();
             $table->string('username');
             $table->string('email');
+            $table->string('peranan')->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->rememberToken();

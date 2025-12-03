@@ -12,15 +12,16 @@
 
         <!-- Container fluid -->
         <div class="app-content-area">
-            <div class="container-fluid">
-                <div class="row">
-                    <div class="col-md-6">
-                        <!-- Page header -->
-                        <div class="mb-5">
-                            <h3 class="mb-0">Senarai Permohonan Kad Pendaftaran Nelayan (Tempatan / Pemastautin Tetap)</h3>
-                        </div>
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6">
+                    <!-- Page header -->
+                    <div class="mb-5">
+                        <h3 class="mb-0">Senarai Permohonan Kad Pendaftaran Nelayan (Tempatan / Pemastautin Tetap)</h3>
                     </div>
                 </div>
+            </div>
+            <div>
                 <!-- row -->
                 <div class="row">
                     <div class="col-12">
@@ -106,17 +107,8 @@
                     </div>
 
                 </div>
-                <!-- Back Button -->
-                <div class="row">
-                    <div class="col-12">
-                        <div class="d-flex align-items-center">
-                            <a href="{{ route('menu_PermohonanPendaftaranNelayan') }}" class="btn btn-dark btn-sm d-flex align-items-center">
-                                <i class="fas fa-arrow-left me-2"></i> Kembali
-                            </a>
-                        </div>
-                    </div>
-                </div>
             </div>
+        </div>
         </div>
     </div>
 

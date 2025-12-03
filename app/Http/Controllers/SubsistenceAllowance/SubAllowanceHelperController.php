@@ -11,8 +11,6 @@ use App\Models\LandingDeclaration\LandingDeclarationMonthly;
 use App\Models\LandingDeclaration\LandingInfo;
 use App\Models\LandingDeclaration\LandingInfoActivity;
 use App\Models\Species;
-use App\Models\SubsistenceAllowance\SubApplication;
-use App\Models\SubsistenceAllowance\SubsistenceAuditLogStatus;
 use App\Models\SubsistenceAllowance\SubsistenceDocuments;
 use Exception;
 use Illuminate\Http\Request;
@@ -46,7 +44,6 @@ class SubAllowanceHelperController extends Controller
             'Content-Disposition' => 'inline; filename="' . $doc->file_name . '"', // Crucial for preview
         ]);
     
-        ob_end_clean();
         return $response;
     }
 
@@ -67,6 +64,7 @@ class SubAllowanceHelperController extends Controller
             return redirect()->back()->with('alert', 'Dokumen berjaya dihapus !!');
         }
         catch (Exception $e) {
+
             DB::rollback();
             return redirect()->back()->with('alert', 'Dokumen gagal dihapus !!');
         }
@@ -178,46 +176,5 @@ class SubAllowanceHelperController extends Controller
                 // 'speciesData' => $speciesData,
             ]);
         }
-    }
-    public function showApplicant(Request $request,$id){
-        $helper = new Helper();
-
-        $subApplication = SubApplication::where('id', $id)->first();
-        $docs = SubsistenceDocuments::where('subsistence_application_id', $id)->get();
-        $logs = SubsistenceAuditLogStatus::where('subsistence_application_id', $id)
-        ->leftJoin('users', 'subsistence_audit_log_status.created_by', '=', 'users.id')
-        ->select('subsistence_audit_log_status.*','users.name')
-        ->orderBy('updated_at','ASC')->get();
-
-        $approvedId = $helper->getCodeMasterIdByTypeName('landing_status','DISAHKAN DAERAH');
-        $landings = LandingDeclarationMonthly::where('user_id',$subApplication->user_id)->where('landing_status_id',$approvedId)->orderBy('year','desc')->orderBy('month','desc')->get();//->take(3)
-        
-        //----------------start statusIds--------------------
-        $redStatusIds = CodeMaster::where('type','kru_application_status') //used at logs
-        ->whereIn('name',[
-            'TIDAK DISOKONG DAERAH',
-            'TIDAK DISOKONG WILAYAH',
-            'TIDAK DISOKONG NEGERI',
-            'DITOLAK',
-        ])->select('id')->get();
-        $orangeStatusIds = CodeMaster::where('type','kru_application_status') //used at logs
-        ->whereIn('name',[
-            'TIDAK LENGKAP',
-            'BAYARAN TIDAK DISAHKAN',
-        ])->select('id')->get();
-        //----------------end statusIds--------------------
-
-        return view('app.subsistence_allowance_helper.showapplication', [
-            'subApplication' => $subApplication,
-            'docs' => $docs,
-            'logs' => $logs,
-            'landings' => $landings,
-            //------------start logs----------------
-            'logs' => $logs,
-            'redStatusIds' => $redStatusIds,
-            'orangeStatusIds' => $orangeStatusIds,
-            // 'savedLog' => $savedLog,
-            //-------------end logs----------------
-        ]);
     }
 }

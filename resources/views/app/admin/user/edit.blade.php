@@ -71,7 +71,7 @@
                                             <label for="txtMobileNo" class="form-label">No. Telefon Bimbit : <span style="color:red;">*</span></label>
                                             <div class="input-group has-validation">
                                                 <span class="input-group-text" id="inputGroupPrepend">+60</span>
-                                                <input type="number" class="form-control" id="txtMobileNo" name="txtMobileNo" value="{{ str_replace('+60', '', $user->mobile_contact_number) }}"
+                                                <input type="number" class="form-control" id="txtMobileNo" name="txtMobileNo" value="{{ str_replace('+60', '', $user->mobile_contact_number); }}"
                                                 aria-describedby="inputGroupPrepend" required>
                                             </div>
                                         </div>
@@ -119,7 +119,7 @@
 									<select class="form-select select2" id="selEntity" name="selEntity" autocomplete="off" height="100%">
                                         <option value="">{{ __('app.please_select')}}</option>
                                         @foreach($entities as $entity)
-                                            @if ($user->entity_id == $entity->id)
+                                            @if (isset($user->entity) && $user->entity->id == $entity->id)
                                             <option value="{{$entity->id}}" selected>{{$entity->entity_name}}</option>
                                             @else
                                             <option value="{{$entity->id}}">{{$entity->entity_name}}</option>

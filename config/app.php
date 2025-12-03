@@ -133,6 +133,7 @@ return [
     */
 
     'audit_log' => (bool) env('AUDIT_LOG', true),
+    'url_prefix' => env('APP_URL_PREFIX', ''),
 
     /*
     |--------------------------------------------------------------------------

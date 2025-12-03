@@ -124,19 +124,20 @@
 
                             <!-- Form -->
 							<form method="POST" action="{{ route('password.email') }}">
+                                @csrf
                                 <div class="input-group">
-                                    <input id="username" type="text" class="form-control @error('username') is-invalid @enderror"
-                                        name="username" value="{{ old('username') }}" required
-                                        placeholder="Sila Masukkan No. MyKad Berdaftar">
+                                    <input id="username" type="text" class="form-control @error('username') is-invalid @enderror" name="username" value="{{ old('username') }}" required placeholder="Sila Masukkan No. MyKad Berdaftar">
                                     <div class="input-group-append">
                                         <div class="input-group-text">
                                             <span class="fas fa-id-card"></span>
                                         </div>
                                     </div>
                                 </div>
-                                <span id="errUsername" class="text-danger" role="alert" style="display:none;">
-                                    Sila masukkan 12 digit No. Kad Pengenalan.
-                                </span>
+                                @error('username')
+                                    <span id="icno_error" class="text-danger" role="alert">
+                                        <strong>{{ $message }}</strong>
+                                    </span>
+                                @enderror
 
                                 <div class="d-grid mt-3">
                                     <button type="submit" class="btn btn-primary">Hantar Pautan Reset Kata Laluan</button>
@@ -216,20 +217,27 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
 
-    <script type="text/javascript">
-        var errUsername = document.getElementById("errUsername");
+  <script type="text/javascript">
 
-        $("#username").on("input", function () {
-            // allow only digits
-            this.value = this.value.replace(/[^0-9]/g, '');
+    var errUsername = document.getElementById("errUsername");
 
-            if ($(this).val().length !== 12) {
-                errUsername.style.display = "block";
-            } else {
-                errUsername.style.display = "none";
-            }
-        });
-    
+    $("#username").keyup('input', function(event){
+
+        this.value = this.value.replace(/[^0-9]/g, '');
+
+        if ( $("#username").val().length != 12) {
+            
+            // If username is too short
+            errUsername.style.display = "block";
+        
+        } else {
+            
+            // If there is no errors, clear the HTML
+            errUsername.style.display = "none";
+            event.preventDefault();    
+            
+        }
+    })
         
     const togglePassword = document.querySelector('#togglePassword');
     const password = document.querySelector('#password');

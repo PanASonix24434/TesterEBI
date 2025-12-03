@@ -28,7 +28,7 @@
                         <div class="card-body">
                             <div class="container mt-4">
                                 <div class="d-flex justify-content-end mb-3">
-                                    <a class="btn btn-info" href="{{ route('subsistence-allowance.generate-name-state.generateListNamePDF2', $id) }}"  target="_blank">
+                                    <a class="btn btn-info" href="{{ route('subsistence-allowance.generate-name-state.generateListNamePDF', $id) }}"  target="_blank">
                                         <i class="fas fa-print" ></i> Cetak Senarai Nama
                                     </a>
                                 </div>
@@ -36,21 +36,10 @@
                                     <table id="dataTable" class="table table-striped">
                                         <thead>
                                             <tr>
-                                                <th>
-                                                    <div>Tarikh</div>
-                                                    <div>Permohonan</div>
-                                                </th>
-                                                <th>
-                                                    <div>Jenis</div>
-                                                    <div>Permohonan</div>
-                                                </th>
+                                                <th>Tarikh Permohonan</th>
                                                 <th>No Rujukan</th>
                                                 <th>Nama Pemohon</th>
                                                 <th>No KP</th>
-                                                <th>
-                                                    <div>Keputusan</div>
-                                                    <div>KDP</div>
-                                                </th>
                                                 <!-- <th>Jenis Permohonan</th> -->
                                                 <th>Status</th>
                                                 <th></th>
@@ -61,11 +50,9 @@
                                                 @foreach($applications as $data)
                                                 <tr>
                                                     <td>{{ $data->created_at }}</td>
-                                                    <td>{{ $data->type_registration }}</td>
                                                     <td>{{ $data->registration_no }}</td>
                                                     <td>{{ $data->fullname }}</td>
                                                     <td>{{ $data->icno }}</td>
-                                                    <td>{{ $data->status_supported }}</td>
                                                     {{--
                                                     <td>
                                                         @if($data->type_registration == 'Baru')
@@ -79,51 +66,42 @@
                                                         @if ($data->status_quota == 'layak diluluskan')
                                                             <span class="badge bg-success">Disokong</span>
                                                         @elseif ($data->status_quota == 'layak tidak diluluskan')
-                                                            <span class="badge bg-warning">
-                                                                <div>Layak Tidak</div>
-                                                                <div>Disokong</div>
-                                                            </span>
+                                                        <span class="badge bg-warning">Layak Tidak Diluluskan</span>
                                                         @elseif ($data->status_quota == 'ditolak')
-                                                            <span class="badge bg-danger">
-                                                                <div>Tidak</div>
-                                                                <div>Disokong</div>
-                                                            </span>
+                                                            <span class="badge bg-danger">Ditolak</span>
                                                         @else
-                                                            <span class="badge bg-secondary">
-                                                                <div>Belum</div>
-                                                                <div>Dikemaskini</div>
-                                                            </span>
+                                                            <span class="badge bg-secondary">Senarai Menunggu</span>
                                                         @endif
                                                     </td>
                                                     <td>
                                                         <div class="btn-group" role="group">
-                                                            <a href="{{ route('subsistenceallowancehelper.showApplicant', $data->id) }}" class="btn btn-sm btn-primary" target="_blank"><i class="fas fa-search"></i></a>
-                                                            @if($canUpdate) {{--$data->status_quota == 'senarai_menunggu'--}}
+                                                            <a href="{{ route('subsistence-allowance.application.show', $data->id) }}" class="btn btn-sm btn-primary" target="_blank"><i class="fas fa-search"></i></a>
+                                                            @if($data->status_quota == 'senarai_menunggu')
                                                                 <form action="{{ route('subsistence-allowance.generate-name-state.verifyListName') }}" method="POST" class="d-inline">
                                                                     @csrf
                                                                     <input type="hidden" name="application_id" value="{{ $data->id }}">
                                                                     <input type="hidden" name="status" value="layak diluluskan">
-                                                                    <button type="submit" class="btn btn-sm btn-success" onclick="return confirm('Disokong?')" title="Sokong">
+                                                                    <button type="submit" class="btn btn-sm btn-success" onclick="return confirm('Disokong?')">
                                                                         <i class="fas fa-check"></i>
                                                                     </button>
                                                                 </form>
                                                             @endif
-                                                            @if($canUpdate) {{--$data->status_quota == 'senarai_menunggu'--}}
+                                                            @if($data->status_quota == 'senarai_menunggu')
                                                                 <form action="{{ route('subsistence-allowance.generate-name-state.verifyListName') }}" method="POST" class="d-inline">
                                                                     @csrf
                                                                     <input type="hidden" name="application_id" value="{{ $data->id }}">
                                                                     <input type="hidden" name="status" value="layak tidak diluluskan">
-                                                                    <button type="submit" class="btn btn-sm btn-warning" onclick="return confirm('Layak tetapi Tidak Disokong?')" title="Layak tetapi Tidak Disokong">
+                                                                    <button type="submit" class="btn btn-sm btn-warning" onclick="return confirm('Layak tetapi Tidak Disokong?')">
                                                                         <i class="fas fa-minus"></i>
                                                                     </button>
                                                                 </form>
                                                             @endif
-                                                            @if($canUpdate) {{--$data->status_quota == 'senarai_menunggu'--}}
+                                                            @if($data->status_quota == 'senarai_menunggu' )
                                                                 <form action="{{ route('subsistence-allowance.generate-name-state.verifyListName') }}" method="POST" class="d-inline">
                                                                     @csrf
                                                                     <input type="hidden" name="application_id" value="{{ $data->id }}">
                                                                     <input type="hidden" name="status" value="ditolak">
-                                                                    <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Tidak Disokong?')" title="Tidak Disokong">
+                                                                    <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Tidak Disokong?')">
                                                                         <i class="fas fa-times"></i>
                                                                     </button>
                                                                 </form>

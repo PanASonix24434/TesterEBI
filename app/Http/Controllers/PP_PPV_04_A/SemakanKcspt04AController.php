@@ -59,12 +59,12 @@ class SemakanKcspt04AController extends Controller
 
         public function index()
     {
-        // 1. Get the ID for the 'ppv04a-BDN' application type from CodeMaster
+        // 1. Get the ID for the 'ppv04a-TT' application type from CodeMaster
         $ppv04aTtCodeId = CodeMaster::where('code', 'ppv04a-BDN')->value('id');
 
-        // Handle case where 'ppv04a-BDN' code might not exist (important for robustness)
+        // Handle case where 'ppv04a-TT' code might not exist (important for robustness)
         if (is_null($ppv04aTtCodeId)) {
-            Log::error("Code 'ppv04a-BDN' not found in CodeMaster table. Cannot filter applications.");
+            Log::error("Code 'ppv04a-TT' not found in CodeMaster table. Cannot filter applications.");
             // Return an empty paginated collection to prevent errors on the view
             // return ppv04aVesselApplication::whereRaw('0 = 1')->paginate(10); // Return empty paginator
             $applications = ppv04aVesselApplication::whereRaw('0 = 1')->paginate(10);
@@ -86,13 +86,6 @@ class SemakanKcspt04AController extends Controller
     public function review($id)
     {
         $application = ppv04aVesselApplication::findOrFail($id);
-
-            $logs = ppv04aVesselLog::with(['applicationStatus', 'creator'])
-        ->where('application_id', $application->id)
-        ->orderBy('created_at', 'desc')
-        ->get();
-
-
         $mesyuarat = ppv04aVesselMinuteMeeting::where('application_id', $id)->first();
         $message = collect();
         $discussion = collect();
@@ -107,7 +100,7 @@ class SemakanKcspt04AController extends Controller
         }
         $pemantauan = ppv04aVesselPemantauan::where('application_id', $id)->first();
         $laporan = ppv04aVesselLaporan::where('application_id', $id)->first();
-        // $logs = ppv04aVesselLog::where('application_id', $id)->orderBy('created_at', 'desc')->get();
+        $logs = ppv04aVesselLog::where('application_id', $id)->orderBy('created_at', 'desc')->get();
         $newlog = ppv04aVesselLog::where('application_id', $id)->where('application_status_id', $application->application_status_id)->where('is_active', 0)->first();
         $negativeFeedbackLog = ppv04aVesselLog::where('application_id', $id)
             ->where('is_active', 1)
@@ -118,7 +111,7 @@ class SemakanKcspt04AController extends Controller
             ->latest('created_at')
             ->first();
 
-        return view('app.application.PP_PPV_04_A.m4s6_semakan.review', compact('application', 'laporan', 'logs', 'newlog', 'mesyuarat', 'message', 'discussion', 'otherMatters', 'postponement', 'pemantauan', 'negativeFeedbackLog','logs'));
+        return view('app.application.PP_PPV_04_A.m4s6_semakan.review', compact('application', 'laporan', 'logs', 'newlog', 'mesyuarat', 'message', 'discussion', 'otherMatters', 'postponement', 'pemantauan', 'negativeFeedbackLog'));
     }
 
     public function save(Request $request, $id)

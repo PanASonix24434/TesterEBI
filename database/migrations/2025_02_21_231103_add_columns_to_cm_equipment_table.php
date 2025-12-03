@@ -11,37 +11,18 @@ return new class extends Migration
      */
     public function up(): void
     {
-        if (!Schema::hasTable('cm_equipment')) {
-            return;
-        }
-
         Schema::table('cm_equipment', function (Blueprint $table) {
-            if (!Schema::hasColumn('cm_equipment', 'vessel_id')) {
-                $table->uuid('vessel_id')->nullable()->after('id');
-            }
+            // New columns to add
+            $table->string('vessel_id')->after('id');
+            $table->date('date_licensed')->nullable()->after('equipment_type');
+            $table->string('notes')->nullable()->after('amount');
 
-            if (!Schema::hasColumn('cm_equipment', 'date_licensed')) {
-                $table->date('date_licensed')->nullable()->after('equipment_type');
-            }
-
-            if (!Schema::hasColumn('cm_equipment', 'notes')) {
-                $table->string('notes')->nullable()->after('amount');
-            }
+            // Foreign key constraint
+            $table->foreign('vessel_id')
+                ->references('no_pendaftaran')
+                ->on('vessels')
+                ->onDelete('cascade');
         });
-
-        if (
-            Schema::hasTable('cm_equipment')
-            && Schema::hasColumn('cm_equipment', 'vessel_id')
-            && Schema::hasTable('vessels')
-            && Schema::hasColumn('vessels', 'id')
-        ) {
-            Schema::table('cm_equipment', function (Blueprint $table) {
-                $table->foreign('vessel_id')
-                    ->references('id')
-                    ->on('vessels')
-                    ->onDelete('cascade');
-            });
-        }
     }
 
     /**
@@ -49,28 +30,14 @@ return new class extends Migration
      */
     public function down(): void
     {
-        if (!Schema::hasTable('cm_equipment')) {
-            return;
-        }
-
         Schema::table('cm_equipment', function (Blueprint $table) {
-            if (Schema::hasColumn('cm_equipment', 'vessel_id')) {
-                try {
-                    $table->dropForeign(['vessel_id']);
-                } catch (\Throwable $th) {
-                    // Ignore if the foreign key was never created
-                }
-            }
+            // Drop new columns
+            $table->dropColumn('vessel_id');
+            $table->dropColumn('date_licensed');
+            $table->dropColumn('notes');
 
-            if (Schema::hasColumn('cm_equipment', 'notes')) {
-                $table->dropColumn('notes');
-            }
-            if (Schema::hasColumn('cm_equipment', 'date_licensed')) {
-                $table->dropColumn('date_licensed');
-            }
-            if (Schema::hasColumn('cm_equipment', 'vessel_id')) {
-                $table->dropColumn('vessel_id');
-            }
+            // Drop foreign key constraint
+            $table->dropForeign(['vessel_id']);
         });
     }
 };

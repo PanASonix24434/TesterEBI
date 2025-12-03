@@ -4,14 +4,11 @@ namespace App\Http\Controllers\Kru;
 
 use App\Http\Controllers\Controller;
 use App\Models\CodeMaster;
-use App\Models\Kru\KruApplication;
 use App\Models\Kru\KruApplicationDocument;
-use App\Models\Kru\KruApplicationLog;
 use App\Models\Kru\KruDocument;
 use App\Models\Kru\KruForeignDocument;
 use App\Models\Payment\Receipt;
 use App\Models\Systems\AuditLog;
-use Barryvdh\DomPDF\Facade\Pdf;
 use App\Models\Vessel;
 use Exception;
 use Illuminate\Http\Request;
@@ -260,7 +257,6 @@ class KruHelperController extends Controller
             'Content-Type' => $mimeType, // Set the correct MIME type
             'Content-Disposition' => 'inline; filename="' . $doc->file_name . '"', // Crucial for preview
         ]);
-        ob_end_clean();
     
         return $response;
     }
@@ -275,7 +271,7 @@ class KruHelperController extends Controller
     
         // 2. Determine the MIME type (important for browser rendering)
         $mimeType = Storage::mimeType($doc->file_path);
-        ob_end_clean();
+    
         // 3. Create a streamed response (more efficient for large files)
         $response = new StreamedResponse(function () use ($doc) {
             $stream = Storage::readStream($doc->file_path);
@@ -471,29 +467,4 @@ class KruHelperController extends Controller
     //     }
     //     return $maximumKru;
     // }
-
-    //Export permission letter PDF
-    public function printStatusList(Request $request, $id) 
-    {
-        // $helper = new Helper();
-        $app = KruApplication::find($id);
-        $logs = KruApplicationLog::where('kru_application_id',$id)
-        ->where('is_editing',false)
-        ->leftJoin('users', 'kru_application_logs.created_by', '=', 'users.id')
-        ->select('kru_application_logs.*','users.name')
-        ->orderBy('updated_at','ASC')
-        ->get();
-
-        $data = [
-            'app' => $app,
-            'logs' => $logs,
-        ];
-
-        $pdf = Pdf::loadView('app.kru.statuslistpdf', $data);
-        $pdf->setPaper('letter');//setPaper('A4', 'portrait');
-        $pdf->getDomPDF()->set_option('enable_php', true);
-
-        // View on page
-        return $pdf->stream('kru_app_status_list_'.$app->reference_number.'.pdf');
-    }
 }

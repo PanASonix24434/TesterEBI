@@ -50,7 +50,6 @@
                                 </div>
 
                                 <div class="card-body">
-                                    <div class="table-responsive">
                                     <table class="table table-borderless">
                                         <thead class="table-light">
                                             <tr>
@@ -69,14 +68,14 @@
                                                 <th scope="row">{{ $loop->iteration }}</th>
                                                 <td>{{ $application->created_at->format('d/m/Y') }}</td>
                                                 <!-- Updated Date Format -->
-                                                <td>{{ $application->applicationType->name_ms ?? 'TIDAK DIKETAHUI' }}</td>
+                                                <td>{{ $application->applicationType->name ?? 'TIDAK DIKETAHUI' }}</td>
                                                 <td>
                                                     <span class="btn col-md
                                                             @if (in_array($application->applicationStatus->code, $positiveFeedback)) bg-success
                                                             @elseif (in_array($application->applicationStatus->code, $negativeFeedback)) btn-warning
                                                             @else bg-secondary @endif
                                                         " style="pointer-events: none; cursor: default;">
-                                                        {{ $application->applicationStatus->name_ms ?? 'TIDAK DIKETAHUI' }}
+                                                        {{ $application->applicationStatus->name ?? 'TIDAK DIKETAHUI' }}
                                                     </span>
                                                 </td>
                                                 <td>{{ $application->no_rujukan }}</td>
@@ -85,12 +84,12 @@
                                                     @if (in_array($application->applicationStatus->code,
                                                     $negativeFeedback))
                                                     <button class="btn btn-warning col-md"
-                                                        onclick="window.location.href='{{ route('lesenBaharu.sokonganUlasan-1-01.create', $application->id) }}'">
+                                                        onclick="window.location.href='{{ route('lesenBaharu.sokonganUlasan-1-01.tidakLengkap', $application->id) }}'">
                                                         <i class="far fa-edit pr-1"></i>
                                                     </button>
                                                     @elseif (in_array($application->applicationStatus->code,
                                                     $positiveFeedback))
-                                                    <button class="btn btn-primary col-md"
+                                                    <button class="btn btn-success col-md"
                                                         onclick="window.location.href='{{ route('lesenBaharu.sokonganUlasan-1-01.create', $application->id) }}'">
                                                         <i class="fa fa-search pr-1"></i>
                                                     </button>
@@ -100,12 +99,11 @@
                                             @endforeach
                                             @else
                                             <tr>
-                                                <td class="text-center" colspan="7">TIADA PERMOHONAN DITEMUI.</td>
+                                                <td class="text-center" colspan="6">Tiada permohonan ditemui.</td>
                                             </tr>
-                                           @endif
+                                            @endif
                                         </tbody>
                                     </table>
-                                </div>
 
                                 </div>
 

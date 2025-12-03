@@ -95,32 +95,12 @@ class AppointmentController extends Controller
         $level = CodeMaster::where('type','level')
         ->get();
 
-        $apptQuery = Appointment::where('status_id', 3)->orderBy('name');
-
-            if (!empty($filter)) {
-                $apptQuery->where('name', 'like', '%' . $filter . '%');
-            }
-
-            // Add more filters if needed here...
-
-        $paginatedAppointments = $apptQuery->paginate(10);
-
-        $inactiveAppointmentsQuery = User::join('appointments', 'icno', '=', 'users.username')
-            ->where('users.is_active', '0')
-            ->where('users.watikah_status', '3')
-            ->orderBy('users.name');
-
-        $paginatedInactiveAppointments = $inactiveAppointmentsQuery->paginate(10);
-
-
         return view('app.appointment.index', [
             //'role' => $role,
             'role' => $request->has('sort') ? $role->paginate(10) : $role->orderBy('name')->paginate(10),
             //'appt' => $appt,
             //'appt' => $request->has('sort') ? $appt : $appt,
             'apptInactive' => $apptInactive,
-            'paginatedAppointments' => $paginatedAppointments, // ? For table display
-            'paginatedInactiveAppointments' => $paginatedInactiveAppointments,
             'state' => $state,
             'district' => $district,
             'department' => $department,
@@ -174,19 +154,13 @@ class AppointmentController extends Controller
         // Get the selected value (it's a string with multiple values)
         $selectedLevel = $request->input('selLevel');
 
-	
-
         // Split the string into an array using the delimiter
         $levelData = explode('|', $selectedLevel);
 
-	//dd($levelData);
-
         // array for peringkat
-        /*$stateCode = $levelData[0];
-        $levelName = $levelData[1] ?? null;
-        $levelId   = $levelData[2];*/
-
-	 $ent = Entity::find($request->selEntity);
+        $stateCode = $levelData[0];
+        $levelName = $levelData[1];
+        $levelId   = $levelData[2];
 
         //Validation
         $this->validate($request, [
@@ -231,27 +205,8 @@ class AppointmentController extends Controller
                 $appt->role = $request->selRole;
                 $appt->email = $request->txtEmail;
                 $appt->icno = $request->txtICNO;
-                //$appt->level = $levelName;
-
-		if($ent->entity_level == '1'){
-			$appt->level = "IBU PEJABAT (HQ)";
-		}
-		elseif($ent->entity_level == '2'){
-			$appt->level = "NEGERI";
-
-		}
-		elseif($ent->entity_level == '3'){
-			$appt->level = "WILAYAH";
-
-		}
-		elseif($ent->entity_level == '4'){
-			$appt->level = "DAERAH";
-
-		}
-
-
-                //$appt->state = $stateCode;
-		$appt->state = $ent->state_code;
+                $appt->level = $levelName;
+                $appt->state = $stateCode;
                 $appt->department = $request->selUnit;
                 $appt->office_duty = $request->selEntity;
                 $appt->report_date = $request->txtReportDate;

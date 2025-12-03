@@ -14,17 +14,16 @@
         <!-- Container fluid -->
         <div class="app-content-area">
         <div class="container-fluid">
-            <div class="row">
-                <div class="col-md-6">
+            <div class="card mb-10 row">
+                <div class="col-md-9">
                     <!-- Page header -->
                     <div class="mb-5">
-                        <h3 class="">Input Maklumat Kakitangan</h3>
+                        <h3 class="mb-0">Input Maklumat Kakitangan</h3>
                     </div>
-                </div>
-            </div>
-            <div class="card row">
-                <div class="card-header bg-white border-bottom-0 pb-0">
-                    <h6 class="section-title" style="font-weight: bold; font-size: 0.9rem; color: #1070d5; border-bottom: 2px solid #1070d5; padding-bottom: 5px; margin-bottom: 0%;">Butiran Individu</h6>
+                    <div class="mb-5">
+                      <label style="font:#007bff;"> Butiran Am Individu</label>
+                        __________________________________________________________________________________________________
+                    </div>
                 </div>
             <!--    <div class="col-md-3">
                     <div class="text-right">
@@ -37,7 +36,7 @@
                     </div>
                 </div> 
             </div> -->
-            
+            <div>
                 
                 <div class="row">
                     <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
@@ -111,7 +110,7 @@
                                     </div>
                                     <div class="mb-3">
                                     <label class="form-label" for="selectOne">Pejabat Bertugas : <span style="color:red;">*</span></label>
-					<select class="form-select select2" id="selEntity" name="selEntity" autocomplete="off" height="100%">
+									<select class="form-select select2" id="selEntity" name="selEntity" autocomplete="off" height="100%">
                                         <option value="">Pilih Pejabat</option>
                                         {{--@foreach($entities as $entity)
                                             <option value="{{$entity->entity_name}}">{{$entity->entity_name}}</option>
@@ -173,10 +172,9 @@
                                 <a href="{{ route('appointment.search.index') }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
                                 <form action="{{ route('button.action') }}" method="POST">
                                 @csrf
-                                <button type="submit" name="action" value="save" class="btn btn-primary btn-sm" style="display: none;" onclick="return confirm('Simpan Kakitangan ?')">
+                                <button type="submit" name="action" value="save" class="btn btn-primary btn-sm" onclick="return confirm($('<span>Simpan Kakitangan ?</span>').text())">
                                     <i class="fas fa-save"></i> {{ __('app.save') }}
                                 </button>
-
                                 <button type="submit" name="action" value="submit" class="btn btn-primary btn-sm" onclick="return confirm($('<span>Hantar Permohonan ?</span>').text())">
                                     <i class="fas fa-paper-plane"></i> {{ __('app.submit') }}
                                 </button>
@@ -186,6 +184,7 @@
                         </form>
                       </div>
                     </div>
+                </div>
                 
             </div>
         </div>

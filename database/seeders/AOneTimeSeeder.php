@@ -362,7 +362,6 @@ class AOneTimeSeeder extends Seeder
         // CodeMaster::seed('confiscation_reason', null, 'SURAT PERINTAH MAHKAMAH', 'SURAT PERINTAH MAHKAMAH', 3);
         // CodeMaster::seed('confiscation_reason', null, 'SURAT TARIK DIRI', 'SURAT TARIK DIRI', 4);
         // CodeMaster::seed('confiscation_reason', null, 'SURAT HOSPITAL', 'SURAT HOSPITAL', 5);
-        // CodeMaster::seed('confiscation_reason', null, 'TIADA PENDARATAN 2 BULAN BERTURUT-TURUT', 'TIADA PENDARATAN 2 BULAN BERTURUT-TURUT', 6);
         // ===================  ESH-04 LUCUT HAK - IRFAN  ===============
         
         // Module::seedChild('Cetakan Surat', 'Cetakan Surat', 'cetakansurat', '/kebenaranpenggunaankrubukanwarganegara/cetakansurat', 4, 'Kebenaran Penggunaan Kru Asing');
@@ -383,27 +382,7 @@ class AOneTimeSeeder extends Seeder
         // CodeMaster::seed('payment_item', null, 'DENDA - LESEN', 'DENDA - PATIL KEKAL', 12);
         
         // CodeMaster::seed('kru_position', 3, 'TAIKONG', 'TAIKONG', 3);
-        // CodeMaster::seed('bumiputera_status', 3, 'TIADA', 'TIADA', 3);
-        
-        // Module::seed('Test Landing', 'Test Landing', 'testlanding', '/testlanding', 'fas fa-edit', 100, true);
-        //     Module::seedChild('Landing Data', 'Landing Data', 'landingdata', '/testlanding/data', 1, 'Test Landing');
-            // Module::seedChild('Pengesahan Daerah', 'Verification District', 'verificationdistrict', '/subsistenceallowancepayment/verificationdistrict', 2, 'Pembayaran ESHND');
-
-        // ===================  ESH-03 PEMBAYARAN ESHND - IRFAN  =================
-        // CodeMaster::seed('eshnd_payment_status', null, 'DIPROSES DAERAH', 'JANA NAMA DAERAH', 1);
-        // CodeMaster::seed('eshnd_payment_status', null, 'DIPROSES DAERAH', 'SOKONGAN DAERAH', 2);
-        // CodeMaster::seed('eshnd_payment_status', null, 'DIPROSES DAERAH', 'PENGESAHAN DAERAH', 3);
-        // CodeMaster::seed('eshnd_payment_status', null, 'DIPROSES NEGERI', 'JANA NAMA NEGERI', 4);
-        // CodeMaster::seed('eshnd_payment_status', null, 'DIPROSES NEGERI', 'KELULUSAN NEGERI', 5);
-        // CodeMaster::seed('eshnd_payment_status', null, 'DIPROSES HQ', 'JANA NAMA HQ', 6);
-        // CodeMaster::seed('eshnd_payment_status', null, 'DIPROSES HQ', 'JANA PERUNTUKAN', 7);
-        // CodeMaster::seed('eshnd_payment_status', null, 'DIPROSES HQ', 'KEPUTUSAN PEMBAYARAN', 8);
-        // CodeMaster::seed('eshnd_payment_status', null, 'PERLU KEMASKINI AKAUN', 'PERLU KEMASKINI AKAUN', 9);
-        // CodeMaster::seed('eshnd_payment_status', null, 'SELESAI DIBAYAR', 'SELESAI DIBAYAR', 10);
-        // CodeMaster::seed('eshnd_payment_status', null, 'AKAUN TIDAK SAH', 'AKAUN TIDAK SAH', 11);
-        // ===================  ESH-03 PEMBAYARAN ESHND - IRFAN  ===============
-        
-        Module::seedChild('Perubahan Akaun Bank', 'Account Bank Changes', 'accountbankchanges', '/subsistenceallowancepayment/accountbankchanges', 9, 'Pembayaran ESHND');
+        CodeMaster::seed('bumiputera_status', 3, 'TIADA', 'TIADA', 3);
     }
 
     // public function seedUser($username,$name){

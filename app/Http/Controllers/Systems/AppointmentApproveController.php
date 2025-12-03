@@ -204,67 +204,61 @@ class AppointmentApproveController extends Controller
                     $user->name = $request->hide_name;
                     $user->username = $request->hide_username;
                     $user->email = $request->hide_email;
-                    $user->password = '$2y$10$yTDOfD1VhG/i0.VOCa4W.eFL6uJChubkEaeovAHrM1B94y/x6t8vq'; // hashed password
+                    $user->password = '$2y$10$yTDOfD1VhG/i0.VOCa4W.eFL6uJChubkEaeovAHrM1B94y/x6t8vq'; //Hash::make($request->password);
                     $user->is_active = true;
                     $user->is_admin = false;
                     $user->watikah_status = 3;
-                    $user->email_verified_at = now();
 
-                    // ? SAVE user first
-                    $user->save();
-
-                     // ? Continue with appointment logic
                     $appt_id = $request->hide_appt;
 
                     $appt = Appointment::find($appt_id);
-                    $appt->user_id = $userid;
+                    $appt->user_id = $userid;                                            
                     $appt->status_id = 3;
                     $appt->updated_by = $userid;
-
-                    // Now get the role_id from appointment
-                    $role = Appointment::where('appointments.id', $appt_id)
-                        ->join('roles', 'appointments.role', '=', 'roles.name')
-                        ->select('roles.id')
-                        ->first();
-
-                    if ($role) {
-                        DB::table('user_role')->insert([
-                            'user_id' => $user->id,
-                            'role_id' => $role->id,
-                        ]);
-                    }
-
-
-                    // Handle uploaded file
+                    
                     $file = $request->file('fileDoc');
                     $file_replace = str_replace(' ', '', $file->getClientOriginalName());
-                    $filename = $file_replace;
-                    $path = $file->store('public/appointment');
+                    $filename = $file_replace;				
+                    $path = $request->file('fileDoc')->store('public/appointment');
 
-                    // Store approval
+                    //store your file into database
                     $apptApprove = new AppointmentApprove();
                     $apptApprove_id = Helper::uuid();
-                    $apptApprove->id = $apptApprove_id;
+                    $apptApprove->id = $apptApprove_id;        
                     $apptApprove->username = $request->hide_username;
                     $apptApprove->approval_date = $request->txtApproveDate;
                     $apptApprove->approval_status = $request->txtResult;
+                    
+                    //dd($request->txtResult);
+                    
+                    //File
                     $apptApprove->file_path = $path;
                     $apptApprove->file_name = $filename;
+
                     $apptApprove->created_by = $request->user()->id;
                     $apptApprove->updated_by = $request->user()->id;
 
-                    $audit_details = json_encode([
-                        'cert_no' => $request->txtFile,
+                    //$apptApprove->save();
+                    
+                    $audit_details = json_encode([ 
+                        'cert_no'=> $request->txtFile,
                         'approval_status' => $request->txtResult,
-                        'approval_notes' => $request->txtKPPNote,
+                        'approval_notes'=> $request->txtKPPNote,
                         'path' => $path,
                     ]);
 
-                    // ? Commit everything
-                    $appt->save();
-                    $apptApprove->save();
-
-
+                    /*if ($action == 'save') {
+                        //dd('save');
+                        $appt->save();
+                        $apptApprove->save();
+                        DB::commit();
+                        return redirect()->action('Systems\AppointmentApproveController@editApprove',$id)->with('alert', 'Maklumat telah berjaya disimpan !!');
+                     }else if ($action == 'submit'){*/
+                        //dd('hantar');
+                        $user->save();
+                        $appt->save();
+                        $apptApprove->save();
+                        DB::commit();
                         //dd('dah hantar');
 
                         //Send email to PPN,KC(N),KDP ================================

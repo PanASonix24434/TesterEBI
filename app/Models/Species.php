@@ -62,26 +62,14 @@ class Species extends Model
 
 	public static function seed($cname, $sname, $family_name = null, $order_name = null)
     {
-        $admin = \App\Models\User::getAdminUser();
-        $adminId = $admin?->id;
-
-        $species = static::firstOrNew([
-            'scientific_name' => $sname,
-        ]);
-
-        $species->common_name = $cname;
-        $species->family_name = $family_name;
-        $species->order_name = $order_name;
-        $species->is_active = true;
-
-        if ($adminId) {
-            if (!$species->exists && empty($species->created_by)) {
-                $species->created_by = $adminId;
-            }
-
-            $species->updated_by = $adminId;
-        }
-
-        $species->save();
+		$species = new Species();
+		// $species->species_type_id = $stid;
+		$species->common_name = $cname;
+		$species->scientific_name = $sname;
+		$species->family_name = $family_name;
+		$species->order_name = $order_name;
+		$species->created_by = \App\Models\User::getAdminUser()->id;
+		$species->updated_by = \App\Models\User::getAdminUser()->id;
+		$species->save();
     }
 }

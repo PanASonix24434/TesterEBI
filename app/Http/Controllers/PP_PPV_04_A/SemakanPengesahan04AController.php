@@ -35,17 +35,16 @@ use Illuminate\Http\Request;
 use Carbon\Carbon;
 
 
-class SemakanPengesahan04AController extends Controller
-{
+class SemakanPengesahan04AController extends Controller {
 
     public function index()
     {
-        // 1. Get the ID for the 'ppv04a-BDN' application type from CodeMaster
+        // 1. Get the ID for the 'ppv04a-TT' application type from CodeMaster
         $ppv04aTtCodeId = CodeMaster::where('code', 'ppv04a-BDN')->value('id');
 
-        // Handle case where 'ppv04a-BDN' code might not exist (important for robustness)
+        // Handle case where 'ppv04a-TT' code might not exist (important for robustness)
         if (is_null($ppv04aTtCodeId)) {
-            Log::error("Code 'ppv04a-BDN' not found in CodeMaster table. Cannot filter applications.");
+            Log::error("Code 'ppv04a-TT' not found in CodeMaster table. Cannot filter applications.");
             // Return an empty paginated collection to prevent errors on the view
             // return ppv04aVesselApplication::whereRaw('0 = 1')->paginate(10); // Return empty paginator
             $applications = ppv04aVesselApplication::whereRaw('0 = 1')->paginate(10);
@@ -68,16 +67,10 @@ class SemakanPengesahan04AController extends Controller
         try {
             // Decrypt the ID
             $id = decrypt($encrypted_id);
-
+            
             $application = ppv04aVesselApplication::with(['user', 'vessel', 'applicationStatus'])->findOrFail($id);
 
             $log = ppv04aVesselLog::where('application_id', $id)->where('application_status_id', $application->application_status_id)->where('is_active', 0)->orderBy('created_at', 'desc')->first();
-
-                $logs = ppv04aVesselLog::with(['applicationStatus', 'creator'])
-        ->where('application_id', $application->id)
-        ->orderBy('created_at', 'desc')
-        ->get();
-
 
             $payments = ppv04aVesselPayment::with(['creator', 'lineItems'])
                 ->where('application_id', $id)
@@ -92,7 +85,6 @@ class SemakanPengesahan04AController extends Controller
                 'receipts' => $payments,
                 'payment' => $primaryPayment,
                 'paymentInfo' => $primaryPaymentInfo,
-                'logs' => $logs,
             ]);
         } catch (\Exception $e) {
             Log::error('Error decrypting ID in semakanBayaranController: ' . $e->getMessage());
@@ -184,7 +176,7 @@ class SemakanPengesahan04AController extends Controller
             'sequence_no' => '125',
             'is_active' => 0,
         ])->first();
-
+        
         if ($log) {
             $log->update([
                 'application_status_id' => $application->application_status_id,
@@ -266,27 +258,27 @@ class SemakanPengesahan04AController extends Controller
 
 
 
-// m6s4_semakanbayaran
-// app.application.PP_PPV_04_A.m6s4_semakanbayaran.index
-// app.application.PP_PPV_04_A.m6s4_semakanbayaran.form
+    // m6s4_semakanbayaran
+    // app.application.PP_PPV_04_A.m6s4_semakanbayaran.index
+    // app.application.PP_PPV_04_A.m6s4_semakanbayaran.form
 
-// public function index() {
+    // public function index() {
 
-//     return view('app.application.PP_PPV_04_A.pengesahanbayaran.index', []);
-// }
+    //     return view('app.application.PP_PPV_04_A.pengesahanbayaran.index', []);
+    // }
 
-//  public function show() {
+    //  public function show() {
 
-//     return view('app.application.PP_PPV_04_A.pengesahanbayaran.show', []);
-// }
+    //     return view('app.application.PP_PPV_04_A.pengesahanbayaran.show', []);
+    // }
 
-/**
- * List applications for Step 4 (Semakan & Pengesahan)
- * Routes:
- * - GET no-pin-bayaran/semakan-pengesahan -> index
- * View expects: uuid, no_kelulusan_perolehan, no_pendaftaran_vesel, no_rujukan,
- *               status_permohonan, jenis_permohonan, tarikh_permohonan
- */
+    /**
+     * List applications for Step 4 (Semakan & Pengesahan)
+     * Routes:
+     * - GET no-pin-bayaran/semakan-pengesahan -> index
+     * View expects: uuid, no_kelulusan_perolehan, no_pendaftaran_vesel, no_rujukan,
+     *               status_permohonan, jenis_permohonan, tarikh_permohonan
+     */
 //     public function index() {
 //         try {
 //             $applications = permohonan_04a::latest()->get();
@@ -296,7 +288,7 @@ class SemakanPengesahan04AController extends Controller
 //         }
 //         return view('app.application.PP_PPV_04_A.m6s4_semakanbayaran.index', compact('applications'));
 //     }
-
+    
 
 //     /**
 //      * Show Step 4 form by UUID.

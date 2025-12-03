@@ -17,12 +17,12 @@
                 <div class="col-md-6">
                     <!-- Page header -->
                     <div class="mb-5">
-                        <h3 class="mb-0">Permohonan Pembaharuan Kad Pendaftaran Nelayan (Tempatan / Pemastautin Tetap)</h3>
+                        <h3 class="mb-0">Senarai Permohonan Pembaharuan Kad Pendaftaran Nelayan (Tempatan / Pemastautin Tetap)</h3>
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="mb-5 text-right">
-                        <a href="{{ route('pembaharuankadpendaftarannelayan.permohonan.create') }}" class="btn btn-secondary btn-sm" title="Mohon"><i class="fas fa-plus"></i> <span class="hidden-xs"> Mohon</span></a>
+                        <a href="{{ route('pembaharuankadpendaftarannelayan.permohonan.create') }}" class="btn btn-secondary btn-sm"><i class="fas fa-plus"></i> <span class="hidden-xs"> Tambah</span></a>
                     </div>
                 </div>
             </div>
@@ -39,16 +39,10 @@
                                     <table class="table mb-0 table-centered table-hover">
                                         <thead class="table-light">
                                             <tr>
-                                                <th>
-                                                    <div><b>Tarikh</b></div>
-                                                    <div><b>Permohonan</b></div>
-                                                </th>
+                                                <th><b>Tarikh Permohonan</b></th>
                                                 <th><b>No. Rujukan</b></th>
                                                 <th><b>Vesel</b></th>
-                                                <th>
-                                                    <div><b>Pejabat</b></div>
-                                                    <div><b>Perikanan Daerah</b></div>
-                                                </th>
+                                                <th><b>Pejabat Perikanan Daerah</b></th>
                                                 <th><b>Status</b></th>
                                                 <th></th>
                                             </tr>
@@ -64,11 +58,11 @@
                                                     <td>{{ Helper::getCodeMasterNameById($a->kru_application_status_id) }}</td>
                                                     <td>
                                                         @if ( $a->kru_application_status_id == $statusDisimpanId)
-                                                            <a class="btn btn-sm btn-warning" title="kemaskini" href="{{ route('pembaharuankadpendaftarannelayan.permohonan.edit', $a->id) }}">
+                                                            <a class="btn btn-sm btn-warning" href="{{ route('pembaharuankadpendaftarannelayan.permohonan.edit', $a->id) }}">
                                                                 <i class="fas fa-edit"></i>
                                                             </a>
                                                         @else
-                                                            <a class="btn btn-sm btn-primary" title="lihat" href="{{ route('pembaharuankadpendaftarannelayan.permohonan.show', $a->id) }}">
+                                                            <a class="btn btn-sm btn-primary" href="{{ route('pembaharuankadpendaftarannelayan.permohonan.show', $a->id) }}">
                                                                 <i class="fas fa-search"></i>
                                                             </a>
                                                         @endif

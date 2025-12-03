@@ -10,11 +10,15 @@
 @endpush
 
 @section('content')
+
+    <!-- Page Content -->
     <div id="app-content">
+        <!-- Container fluid -->
         <div class="app-content-area">
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-md-8">
+                        <!-- Page header -->
                         <div class="mb-8">
                             <h3 class="mb-0">Pengisytiharan Pendaratan Perikanan Darat</h3>
                         </div>
@@ -34,103 +38,111 @@
                     </li>
                 </ul>
                 <br />
-                <div class="row">
-                    <div class="col-12">
-                        <div class="card mb-4">
-                            <div class="card-header bg-primary">
-                                <h4 class="mb-0" style="color:white;">Tambah Maklumat</h4>
-                            </div>
-                            <div class="card-body">
-                                <form id="form" method="POST" action="{{ route('landingdeclaration.application.updateWeekAdd',$landingInfo->id) }}">
-                                    @csrf
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label class="form-label" for="selActivity">Aktiviti : <span style="color:red;">*</span></label>
-                                                <select class="form-select select2" id="selActivity" name="selActivity" autocomplete="off" width="100%" required>
-                                                    <option value="">{{ __('app.please_select')}}</option>
-                                                    @foreach($activityTypes as $at)
-                                                        <option value="{{$at->id}}">{{$at->name}}</option>
-                                                    @endforeach
-                                                </select>
+                <div>
+                    <!-- row -->
+                    <div class="row">
+                        <div class="col-12">
+                            <!-- card -->
+                            <div class="card mb-4">
+                                <div class="card-header bg-primary">
+                                    <h4 class="mb-0" style="color:white;">Tambah Maklumat</h4>
+                                </div>
+                                <div class="card-body">
+                                    <form id="form" method="POST" action="{{ route('landingdeclaration.application.updateWeekAdd',$landingInfo->id) }}">
+                                        @csrf
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="form-label" for="selActivity">Aktiviti : <span style="color:red;">*</span></label>
+                                                    <select class="form-select select2" id="selActivity" name="selActivity" autocomplete="off" width="100%" required>
+                                                        <option value="">{{ __('app.please_select')}}</option>
+                                                        @foreach($activityTypes as $at)
+                                                            <option value="{{$at->id}}">{{$at->name}}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label class="form-label" for="time">Masa : <span style="color:red;">*</span></label>
-                                                <input class="form-control" type="time" id="time" name="time" required>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="form-label" for="time">Masa : <span style="color:red;">*</span></label>
+                                                    <input class="form-control" type="time" id="time" name="time" required>
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label class="form-label" for="selEquipment">Peralatan : <span style="color:red;">*</span></label>
-                                                <select class="form-select select2" id="selEquipment" name="selEquipment" autocomplete="off" width="100%" required>
-                                                    @if ($equipments != null)
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="form-label" for="selEquipment">Peralatan : <span style="color:red;">*</span></label>
+                                                    <select class="form-select select2" id="selEquipment" name="selEquipment" autocomplete="off" width="100%" required>
                                                         <option value="">{{ __('app.please_select')}}</option>
                                                         @foreach($equipments as $eq)
                                                             <option value="{{$eq->name}}">{{ strtoupper($eq->name) }}</option>
                                                         @endforeach
-                                                    @else
-                                                        <option value="">Tiada Peralatan Yang Didaftarkan</option>
-                                                    @endif
-                                                </select>
+                                                    </select>
+                                                </div>
                                             </div>
-                                        </div>
-                                    </div>
-                                    <hr />
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label class="form-label" for="selState">Negeri : <span style="color:red;">*</span></label>
-                                                <select class="form-select select2" id="selState" name="selState" autocomplete="off" width="100%" required>
-                                                    <option value="">{{ __('app.please_select')}}</option>
-                                                    @foreach($states as $s)
-                                                        <option value="{{$s->id}}" @if ($s->id == $baseStateId) selected @endif>{{ strtoupper($s->name) }}</option>
-                                                    @endforeach
-                                                </select>
+                                            {{--
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="form-label" for="selEquipment">Peralatan : <span style="color:red;">*</span></label>
+                                                    <input class="form-control" type="text" id="selEquipment" name="selEquipment" required>
+                                                </div>
                                             </div>
+                                            --}}
                                         </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label class="form-label" for="selDistrict">Daerah : <span style="color:red;">*</span></label>
-                                                <select class="form-select select2" id="selDistrict" name="selDistrict" autocomplete="off" width="100%" required>
-                                                    <option value="">{{ __('app.please_select')}}</option>
-                                                    @if (!$districts->isEmpty())
-                                                        @foreach($districts as $d)
-                                                            <option value="{{$d->id}}" @if ($d->id == $baseDistrictId) selected @endif>{{$d->name}}</option>
+                                        <hr />
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="form-label" for="selState">Negeri : <span style="color:red;">*</span></label>
+                                                    <select class="form-select select2" id="selState" name="selState" autocomplete="off" width="100%" required>
+                                                        <option value="">{{ __('app.please_select')}}</option>
+                                                        @foreach($states as $s)
+                                                            <option value="{{$s->id}}">{{ strtoupper($s->name) }}</option>
                                                         @endforeach
-                                                    @endif
-                                                </select>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="form-label" for="selDistrict">Daerah : <span style="color:red;">*</span></label>
+                                                    <select class="form-select select2" id="selDistrict" name="selDistrict" autocomplete="off" width="100%" required>
+                                                        <option value="">{{ __('app.please_select')}}</option>
+                                                        {{--
+                                                        @foreach($districts as $d)
+                                                            <option value="{{$d->id}}">{{$d->name}}</option>
+                                                        @endforeach
+                                                        --}}
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="form-label" for="selWaterType">Jenis Perairan : <span style="color:red;">*</span></label>
+                                                    <select class="form-select select2" id="selWaterType" name="selWaterType" autocomplete="off" width="100%" required>
+                                                        <option value="">{{ __('app.please_select')}}</option>
+                                                        @foreach($waterTypes as $wt)
+                                                            <option value="{{$wt->id}}">{{$wt->name}}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="form-label" for="location">Nama Tempat (Kg./Kawasan) : <span style="color:red;">*</span></label>
+                                                    <input class="form-control" type="text" id="location" name="location" required>
+                                                </div>
                                             </div>
                                         </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label class="form-label" for="selWaterType">Jenis Perairan : <span style="color:red;">*</span></label>
-                                                <select class="form-select select2" id="selWaterType" name="selWaterType" autocomplete="off" width="100%" required>
-                                                    <option value="">{{ __('app.please_select')}}</option>
-                                                    @foreach($waterTypes as $wt)
-                                                        <option value="{{$wt->id}}">{{$wt->name}}</option>
-                                                    @endforeach
-                                                </select>
+                                        <br />
+                                        <div class="row">
+                                            <div class="col-lg-12 text-lg-center mt-3 mt-lg-0" style="margin-top:-10px;">
+                                                <a href="{{ route('landingdeclaration.application.editWeek', $landingInfo->landing_declaration_id) }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                                <button type="submit" class="btn btn-primary btn-sm" onclick="return confirm($('<span>Simpan Maklumat?</span>').text())">
+                                                    <i class="fas fa-save"></i> Simpan
+                                                </button>
                                             </div>
                                         </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label class="form-label" for="location">Nama Tempat (Kg./Kawasan) : <span style="color:red;">*</span></label>
-                                                <input class="form-control" type="text" id="location" name="location" required>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <br />
-                                    <div class="row">
-                                        <div class="col-12 text-center">
-                                            <a href="{{ route('landingdeclaration.application.editWeek', $landingInfo->landing_declaration_id) }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
-                                            <button type="submit" class="btn btn-primary btn-sm" onclick="return confirm($('<span>Simpan Maklumat?</span>').text())">
-                                                <i class="fas fa-save"></i> Simpan
-                                            </button>
-                                        </div>
-                                    </div>
-                                </form>
+                                    </form>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -236,12 +248,6 @@
             $(this).valid();
         });
     });
-
-    var msg = '{{Session::get('alert')}}';
-    var exist = '{{Session::has('alert')}}';
-    if(exist){
-        alert(msg);
-    }
 
 </script>   
 @endpush

@@ -1,13 +1,5 @@
 @extends('layouts.app')
 
-@push('styles')
-    <style type="text/css">
-        /* Error styling for Select2 */
-        .select2-container--default .select2-selection--single.error {
-            border-color: #ef4444; /* red-500 */
-        }
-    </style>
-@endpush
 
 @section('content')
 
@@ -43,7 +35,7 @@
                             <div class="row">
                                 <div class="col-sm-6">
                                     <div class="form-group">
-                                        <label>Pemilik</label>
+                                        <label>Pemohon</label>
                                         <input type="text" class="form-control" value="{{ $applicant->name }}" disabled>
                                     </div>
                                 </div>
@@ -84,27 +76,6 @@
                                     </div>
                                 </div>
                             </div>
-                            <hr/>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Dipohon Oleh: @if ($app->submitted_by != null)
-                                            @if ($app->submitted_by == $app->user_id)
-                                                Pemilik
-                                            @else
-                                                Pengurus
-                                            @endif
-                                        @endif</label>
-                                        <input type="text" class="form-control" value="{{  $app->submitted_by!=null ? App\Models\User::find($app->submitted_by)->name : '' }}" disabled>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>No Kad Pengenalan</label>
-                                        <input type="text" class="form-control" value="{{  $app->submitted_by!=null ? App\Models\User::find($app->submitted_by)->username : '' }}" disabled>
-                                    </div>
-                                </div>
-                            </div>
                             <br/>
                             <ul class="nav nav-tabs" id="myTab" role="tablist">
                                 <li class="nav-item">
@@ -134,21 +105,6 @@
                             </ul>
                             <div class="tab-content p-4" id="tabContent">
                                 <div class="tab-pane fade show active" id="application" role="tabpanel" aria-labelledby="application-tab">
-                                    <div class="row">
-                                        <div class="col-12">
-                                            <div class="mb-3">
-                                                <label class="form-label">Status Kewarganegaraan : </label>
-                                                @if ($kru->kewarganegaraan_status_id == $warganegaraId)
-                                                    <input class="form-control" style="background-color: lightblue;" value="{{ $kru->kewarganegaraan_status_id != null ? App\Models\Codemaster::withTrashed()->find($kru->kewarganegaraan_status_id)->name_ms : ''}}" disabled/>
-                                                @elseif ($kru->kewarganegaraan_status_id == $pemastautinTetapId)
-                                                    <input class="form-control" style="background-color: salmon;" value="{{ $kru->kewarganegaraan_status_id != null ? App\Models\Codemaster::withTrashed()->find($kru->kewarganegaraan_status_id)->name_ms : ''}}" disabled/>
-                                                @else
-                                                    <input class="form-control" value="{{ $kru->kewarganegaraan_status_id != null ? App\Models\Codemaster::withTrashed()->find($kru->kewarganegaraan_status_id)->name_ms : ''}}" disabled/>
-                                                @endif
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <hr/>
                                     <div class="row">
                                         <!-- AppType -->
                                         <div class="mb-6">
@@ -181,6 +137,10 @@
                                                 <label class="form-label">Bangsa : </label>
                                                 <input class="form-control" value="{{ $kru->race_id != null ? App\Models\Codemaster::withTrashed()->find($kru->race_id)->name_ms : ''}}" disabled/>
                                             </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Status Kewarganegaraan : </label>
+                                                <input class="form-control" value="{{ $kru->kewarganegaraan_status_id != null ? App\Models\Codemaster::withTrashed()->find($kru->kewarganegaraan_status_id)->name_ms : ''}}" disabled/>
+                                            </div>
                                         </div>
                                         <div class="col-6">
                                             <div class="mb-3">
@@ -192,12 +152,9 @@
                                                 <input class="form-control" value="{{ $kru->bumiputera_status_id != null ? App\Models\Codemaster::withTrashed()->find($kru->bumiputera_status_id)->name_ms : ''}}" disabled/>
                                             </div>
                                         </div>
-                                    </div>
-                                    <br/>
-                                    <div class="row">
-                                        <div class="col-12 text-center">
-                                            <a href="{{ route('kadpendaftarannelayan.sokongandaerah.index') }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
-                                            <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="address-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
+                                        <div class="col-lg-12 text-lg-center mt-3">
+                                            <a href="{{ route('kadpendaftarannelayan.sokongandaerah.index') }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="address-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
                                         </div>
                                     </div>
                                 </div>
@@ -250,8 +207,8 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-lg-12 text-lg-center mt-3">
-                                            <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="application-tab"><i class="fas fa-arrow-left"></i> Kembali</button>
-                                            <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="contact-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="application-tab"><i class="fas fa-arrow-left"></i> Kembali</button>
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="contact-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
                                         </div>
                                     </div>
                                 </div>
@@ -284,12 +241,9 @@
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <br/>
-                                    <div class="row">
-                                        <div class="col-12 text-center">
-                                            <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="address-tab"><i class="fas fa-arrow-left"></i> Kembali</button>
-                                            <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="document-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
+                                        <div class="col-lg-12 text-lg-center mt-3 mt-lg-0">
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="address-tab"><i class="fas fa-arrow-left"></i> Kembali</button>
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="document-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
                                         </div>
                                     </div>
                                 </div>
@@ -331,12 +285,9 @@
                                                 </tbody>
                                             </table>
                                         </div>
-                                    </div>
-                                    <br/>
-                                    <div class="row">
-                                        <div class="col-12 text-center">
-                                            <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="contact-tab"><i class="fas fa-arrow-left"></i> Kembali</button>
-                                            <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="log-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
+                                        <div class="col-lg-12 text-lg-center mt-3 mt-lg-0">
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="contact-tab"><i class="fas fa-arrow-left"></i> Kembali</button>
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="log-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
                                         </div>
                                     </div>
                                 </div>
@@ -432,9 +383,8 @@
                                     <br\>
                                     <div class="row">
                                         <div class="col-lg-12 text-lg-center mt-3">
-                                            <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="document-tab"><i class="fas fa-arrow-left"></i> Kembali</button>
-                                            <a href="{{ route('kruhelper.printStatusList', $id) }}" class="btn btn-secondary btn-sm" title="Muat Turun" target="_blank"><i class="fas fa-print"></i> Cetak</a>
-                                            <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="action-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="document-tab"><i class="fas fa-arrow-left"></i> Kembali</button>
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="action-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
                                         </div>
                                     </div>
                                 </div>
@@ -468,7 +418,7 @@
                                             <div id="lengkap" class="{{$savedLog!=null ? ($savedLog->completed ? '' : 'hidden') : 'hidden'}}" >
                                                 <div class="form-group">
                                                     <label>Kesihatan Kru: @if ($pkndoc != null) <a href="{{ route('kruhelper.previewKruDoc', $pkndoc->id) }}" target="_blank">{{$pkndoc->description}}</a> @else '-Tiada Dokumen-' @endif</label>
-                                                    <select class="form-control select2" id="kruHealth" name="kruHealth" style="width: 100%;">
+                                                    <select class="form-control select2" id="kruHealth" name="kruHealth" style="width: 100%;" required>
                                                         <option selected="selected" value="">-Sila Pilih-</option>
                                                         @foreach ($kruHealths as $kruHealth)
                                                             <option value="{{$kruHealth->id}}" {{$kru->kru_health_id==$kruHealth->id ? 'selected' : ''}}>{{$kruHealth->name}}</option>
@@ -483,11 +433,11 @@
                                         </div>
                                         <div class="row">
                                             <div class="col-lg-12 text-lg-center mt-3">
-                                                <a class="btn btn-dark btn-sm next-tab-btn" data-next-tab="log-tab"><i class="fas fa-arrow-left"></i> Kembali</a>
-                                                <button type="submit" name="action" value="save" class="btn btn-primary btn-sm" onclick="return confirm($('<span>Simpan Maklumat?</span>').text())">
+                                                <a class="btn btn-info btn-sm next-tab-btn" data-next-tab="log-tab"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                                <button type="submit" name="action" value="save" class="btn btn-secondary btn-sm" onclick="return confirm($('<span>Simpan Maklumat?</span>').text())">
                                                     <i class="fas fa-save"></i> Simpan
                                                 </button>
-                                                <button id="btnSubmit" type="submit" name="action" value="submit" @if ($savedLog==null) disabled @endif class="btn btn-success btn-sm" onclick="return confirm($('<span>Hantar Permohonan?</span>').text())">
+                                                <button id="btnSubmit" type="submit" name="action" value="submit" disabled class="btn btn-primary btn-sm" onclick="return confirm($('<span>Hantar Permohonan?</span>').text())">
                                                     <i class="fas fa-paper-plane"></i> Hantar
                                                 </button>
                                             </div>
@@ -505,14 +455,7 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('template/plugins/jquery-validation/jquery.validate.min.js') }}"></script>
     <script type="text/javascript">
-        $.extend($.validator.messages, {
-            required: "Medan ini diperlukan", // New default required message
-            // minlength: $.validator.format("No. Kad Pengenalan mestilah {0} digit.")
-            // email: "Sila masukkan alamat emel yang betul",
-        });
-
         const nextTabButtons = document.querySelectorAll('.next-tab-btn');
         const tabList = document.getElementById('myTab');
 
@@ -529,33 +472,8 @@
         });
 
         $(document).ready(function () {
-        
-            $('#form').validate({
-                errorElement: 'span',
-                errorPlacement: function (error, element) {
-                    error.addClass('text-danger');
-                    element.closest('.form-group').append(error);
-                },
-                highlight: function (element, errorClass, validClass) {
-                    $(element).addClass('is-invalid');
-                    if ($(element).attr("name") == "kruHealth") {
-                        $(element).next('.select2-container').find('.select2-selection--single').addClass('error');
-                    }
-                },
-                unhighlight: function (element, errorClass, validClass) {
-                    $(element).removeClass('is-invalid');
-                    if ($(element).attr("name") == "kruHealth") {
-                        $(element).next('.select2-container').find('.select2-selection--single').removeClass('error');
-                    }
-                }
-            });
-
-            // Trigger validation on Select2 change:
-            // The validation plugin doesn't automatically re-validate Select2 on change.
-            // We need to manually trigger validation when the Select2 value changes.
-            $('#kruHealth').on('change', function() {
-                $(this).valid();
-            });
+            
+            $('#btnSubmit').prop("disabled",true);
             
             $('input[type=radio][name=applicationStatus]').change(function() {
                 $('#btnSubmit').prop("disabled",false);
@@ -567,9 +485,7 @@
                 
                 if ($(this).val()=='supported' || $(this).val()=='notsupported') {
                     $('#lengkap').removeClass('hidden');
-                    $('#kruHealth').prop("required",true);
                 }else if ( $(this).val()=='incomplete'){
-                    $('#kruHealth').prop("required",false);
                     $('#lengkap').addClass('hidden');
                 }
             });
@@ -592,5 +508,13 @@
         if(exist){
             alert(msg);
         }
+
+        //Peranan tidak dipilih
+        var msg2 = '{{Session::get('alert2')}}';
+        var exist2 = '{{Session::has('alert2')}}';
+        if(exist2){
+            alert(msg2);
+        }
+
     </script>
 @endpush

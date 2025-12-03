@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class SsdLamaBaru extends Model
 {
-    protected $table = 'application_tpu_ssd';
+    protected $table = 'ssd_lama_baru';
 
     public $timestamps = false;
 

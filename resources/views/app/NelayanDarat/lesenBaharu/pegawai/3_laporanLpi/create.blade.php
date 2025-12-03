@@ -92,8 +92,7 @@
                                 <div class="border p-5" style="border-radius: 20px">
                                      <div class="row">
                                         <!-- Left Column -->
-                                       <div class="col-md-6">
-                                            <div class="table-responsive">
+                                        <div class="col-md-6">
                                             <table class="table-borderless table">
                                                 <tbody>
                                                     <tr>
@@ -101,7 +100,7 @@
                                                         <td class="col-md-1">:</td>
                                                         <td>
                                                             <input type="text" class="form-control"
-                                                                value="{{ strtoupper($userDetail->name ?? 'TIDAK DIKETAHUI') }}"
+                                                                value="{{ $userDetail->name ?? 'TIDAK DIKETAHUI' }}"
                                                                 readonly>
                                                         </td>
                                                     </tr>
@@ -135,11 +134,9 @@
                                                 </tbody>
                                             </table>
                                         </div>
-                                        </div>
 
                                         <!-- Right Column -->
-                                       <div class="col-md-6">
-                                            <div class="table-responsive">
+                                        <div class="col-md-6">
                                             <table class="table-borderless table">
                                                 <tbody>
                                                     <tr>
@@ -329,7 +326,7 @@
                                                             <div class="custom-file w-100">
                                                                 <input type="file" class="custom-file-input"
                                                                     id="overall_image_path" name="overall_image_path"
-                                                                    accept=".jpg,.jpeg,.png,.pdf,.doc,.docx">
+                                                                    accept=".jpg,.jpeg,.png">
                                                                 <label class="custom-file-label"
                                                                     for="overall_image_path">
                                                                     {{ !empty($inspection?->overall_image_path) ?
@@ -343,14 +340,16 @@
    onclick="window.open('{{ route('lesenBaharu.laporanLpi-01.viewInspection', [
        'id' => $inspection->id,
        'field' => 'overall_image_path'
-   ]) }}', 'inspectionDocWindow{{ $inspection->id }}', 'width=800,height=800,scrollbars=yes,resizable=yes'); return false;">
+   ]) }}', 'inspectionDocWindow{{ $inspection->id }}', 'width=1200,height=800,scrollbars=yes,resizable=yes'); return false;">
     <i class="fa fa-search"></i>
 </a>
 
                                                             @endif
                                                         </div>
 
-                                                        <small class="form-text text-muted">Format dibenarkan: PDF,JPG, JPEG, PNG, DOC, DOCX. Saiz maksimum: 5MB.</small>
+                                                        <small class="form-text text-muted">
+                                                            Muat naik fail dalam format JPG atau PNG (maksimum 2MB).
+                                                        </small>
                                                     </div>
 
                                                     @push('scripts')
@@ -436,7 +435,7 @@
                                                                 <div class="custom-file w-100">
                                                                     <input type="file" class="custom-file-input"
                                                                         id="engine_image_path" name="engine_image_path"
-                                                                        accept=".jpg,.jpeg,.png,.pdf,.doc,.docx">
+                                                                        accept=".jpg,.jpeg,.png">
 
                                                                     <label class="custom-file-label"
                                                                         for="engine_image_path">
@@ -451,7 +450,7 @@
    onclick="window.open('{{ route('lesenBaharu.laporanLpi-01.viewInspection', [
        'id' => $inspection->id,
        'field' => 'engine_image_path'
-   ]) }}', 'engineDocWindow{{ $inspection->id }}', 'width=800,height=800,scrollbars=yes,resizable=yes'); return false;">
+   ]) }}', 'engineDocWindow{{ $inspection->id }}', 'width=1200,height=800,scrollbars=yes,resizable=yes'); return false;">
     <i class="fa fa-search"></i>
 </a>
 
@@ -459,7 +458,7 @@
                                                             </div>
 
                                                             <small class="form-text text-muted">
-                                                                Format dibenarkan: PDF,JPG, JPEG, PNG, DOC, DOCX. Saiz maksimum: 5MB.
+                                                                Muat naik fail dalam format JPG atau PNG (maksimum 2MB).
                                                             </small>
                                                         </div>
 
@@ -486,7 +485,7 @@
                                                                     <input type="file" class="custom-file-input"
                                                                         id="engine_number_image_path"
                                                                         name="engine_number_image_path"
-                                                                        accept=".jpg,.jpeg,.png,.pdf,.doc,.docx">
+                                                                        accept=".jpg,.jpeg,.png">
                                                                     <label class="custom-file-label"
                                                                         for="engine_number_image_path">
                                                                         {{
@@ -501,7 +500,7 @@
    onclick="window.open('{{ route('lesenBaharu.laporanLpi-01.viewInspection', [
        'id' => $inspection->id,
        'field' => 'engine_number_image_path'
-   ]) }}', 'engineNumberWindow{{ $inspection->id }}', 'width=800,height=800,scrollbars=yes,resizable=yes'); return false;">
+   ]) }}', 'engineNumberWindow{{ $inspection->id }}', 'width=1200,height=800,scrollbars=yes,resizable=yes'); return false;">
     <i class="fa fa-search"></i>
 </a>
 
@@ -509,7 +508,7 @@
                                                             </div>
 
                                                             <small class="form-text text-muted">
-                                                                Format dibenarkan: PDF,JPG, JPEG, PNG, DOC, DOCX. Saiz maksimum: 5MB.
+                                                                Muat naik fail dalam format JPG atau PNG (maksimum 2MB).
                                                             </small>
                                                         </div>
 
@@ -599,7 +598,7 @@
                                                                 <input type="file" class="custom-file-input"
                                                                     id="safety_jacket_image_path"
                                                                     name="safety_jacket_image_path"
-                                                                    accept=".jpg,.jpeg,.png,.pdf,.doc,.docx">
+                                                                    accept=".jpg,.jpeg,.png">
                                                                 <label class="custom-file-label"
                                                                     for="safety_jacket_image_path">
                                                                     {{ !empty($inspection?->safety_jacket_image_path) ?
@@ -613,14 +612,15 @@
    onclick="window.open('{{ route('lesenBaharu.laporanLpi-01.viewInspection', [
        'id' => $inspection->id,
        'field' => 'safety_jacket_image_path'
-   ]) }}', 'safetyJacketWindow{{ $inspection->id }}', 'width=800,height=800,scrollbars=yes,resizable=yes'); return false;">
+   ]) }}', 'safetyJacketWindow{{ $inspection->id }}', 'width=1200,height=800,scrollbars=yes,resizable=yes'); return false;">
     <i class="fa fa-search"></i>
 </a>
 
                                                             @endif
                                                         </div>
 
-                                                        <small class="form-text text-muted">Format dibenarkan: PDF,JPG, JPEG, PNG, DOC, DOCX. Saiz maksimum: 5MB.</small>
+                                                        <small class="form-text text-muted">Muat naik fail dalam format
+                                                            JPG atau PNG (maksimum 2MB).</small>
 
                                                     </div>
 
@@ -690,14 +690,14 @@
 
                 <div class="custom-file">
                     <input type="file" class="custom-file-input" id="main_file" name="main[file]"
-                        accept=".jpg,.jpeg,.png,.pdf,.doc,.docx"
+                        accept=".jpg,.jpeg,.png,.pdf"
                         @if (empty($mainInspectionEquipment->file_path)) required @endif>
                     <label class="custom-file-label" for="main_file">
                         {{ basename($mainInspectionEquipment->file_path ?? '') ?: 'Pilih Fail' }}
                     </label>
                 </div>
                 <small class="text-muted">
-                    Format dibenarkan: PDF,JPG, JPEG, PNG, DOC, DOCX. Saiz maksimum: 5MB.
+                    Format dibenarkan: JPG, JPEG, PNG, PDF. Saiz maksimum: 5MB.
 
                     {{ basename($mainInspectionEquipment->file_path ?? '') ?: 'Pilih Fail' }}
                 </small>
@@ -711,7 +711,7 @@
         onclick="window.open(`{{ route('lesenBaharu.laporanLpi-01.viewEquipment', [
             'id' => $mainInspectionEquipment->id,
             'type' => 'UTAMA'
-        ]) }}`, 'utamaEquipmentWindow{{ $mainInspectionEquipment->id }}', 'width=800,height=800,scrollbars=yes,resizable=yes'); return false;">
+        ]) }}`, 'utamaEquipmentWindow{{ $mainInspectionEquipment->id }}', 'width=1200,height=800,scrollbars=yes,resizable=yes'); return false;">
         <i class="fa fa-search p-1"></i>
     </button>
 </div>
@@ -781,13 +781,13 @@
                         <input type="file" class="custom-file-input"
                             id="additional_{{ $i }}_file"
                             name="additional[{{ $i }}][file]"
-                            accept=".jpg,.jpeg,.png,.pdf,.doc,.docx">
+                            accept=".jpg,.jpeg,.png,.pdf">
                         <label class="custom-file-label" for="additional_{{ $i }}_file">
                             {{ basename($item->file_path ?? '') ?: 'Pilih Fail' }}
                         </label>
                     </div>
                     <small class="text-muted">
-                        Format dibenarkan: PDF,JPG, JPEG, PNG, DOC, DOCX. Saiz maksimum: 5MB.
+                        Format dibenarkan: JPG, JPEG, PNG, PDF. Saiz maksimum: 5MB.
                     </small>
                 </div>
 
@@ -797,7 +797,7 @@
     <div class="col-md-auto text-center">
         <label class="form-label d-none d-md-block">&nbsp;</label>
         <button type="button" class="btn btn-primary"
-    onclick="window.open('{{ route('lesenBaharu.laporanLpi-01.viewTempEquipment', ['id' => $item->id, 'type' => 'TAMBAHAN']) }}', 'tambahEquipmentWindow{{ $item->id }}', 'width=800,height=800,scrollbars=yes,resizable=yes'); return false;">
+    onclick="window.open('{{ route('lesenBaharu.laporanLpi-01.viewEquipment', ['id' => $item->id, 'type' => 'TAMBAHAN']) }}', 'tambahEquipmentWindow{{ $item->id }}', 'width=1200,height=800,scrollbars=yes,resizable=yes'); return false;">
     <i class="fa fa-search p-1"></i>
 </button>
 
@@ -899,7 +899,10 @@
                                                             </div>
 
                                                             <div class="mb-4">
-                                                                <button type="button" class="btn btn-secondary" id="addItemRowBtn"> <i class="fa fa-plus"></i> Tambah </button>
+                                                                <button type="button" class="btn btn-primary"
+                                                                    id="addItemRowBtn">
+                                                                    <i class="fa fa-plus"></i> Tambah Peralatan
+                                                                </button>
                                                             </div>
 
                                                             @push('scripts')
@@ -1034,7 +1037,7 @@
 
                                                 <div class="mb-4">
                                                     <button type="button" class="btn btn-primary" id="addItemRowBtn">
-                                                        <i class="fa fa-plus"></i> Tambah
+                                                        <i class="fa fa-plus"></i> Tambah Peralatan
                                                     </button>
                                                 </div>
 
@@ -1141,7 +1144,7 @@
                                                         <div class="custom-file w-100">
                                                             <input type="file" class="custom-file-input"
                                                                 id="attendance_form_path" name="attendance_form_path"
-                                                                accept=".jpg,.jpeg,.png,.pdf,.doc,.docx"  >
+                                                                accept=".jpg,.jpeg,.png,.pdf"  >
                                                             <label class="custom-file-label" for="attendance_form_path">
                                                                 {{ !empty($inspection?->attendance_form_path) ?
                                                                 basename($inspection->attendance_form_path) : 'Pilih
@@ -1151,14 +1154,15 @@
 
                                                         @if (!empty($inspection?->attendance_form_path))
                                                       <button type="button" class="btn btn-primary"
-    onclick="window.open('{{ route('lesenBaharu.laporanLpi-01.viewInspection', ['id' => $inspection->id, 'field' => 'attendance_form_path']) }}', 'attendanceFormWindow{{ $inspection->id }}', 'width=800,height=800,scrollbars=yes,resizable=yes'); return false;">
+    onclick="window.open('{{ route('lesenBaharu.laporanLpi-01.viewInspection', ['id' => $inspection->id, 'field' => 'attendance_form_path']) }}', 'attendanceFormWindow{{ $inspection->id }}', 'width=1200,height=800,scrollbars=yes,resizable=yes'); return false;">
     <i class="fa fa-search"></i>
 </button>
 
                                                         @endif
                                                     </div>
 
-                                                    <small class="form-text text-muted">Format dibenarkan: PDF,JPG, JPEG, PNG, DOC, DOCX. Saiz maksimum: 5MB.</small>
+                                                    <small class="form-text text-muted">Muat naik fail dalam format JPG,
+                                                        PNG, atau PDF (maksimum 2MB).</small>
 
                                                 </div>
 
@@ -1176,7 +1180,7 @@
                                                 </script>
                                                 @endpush
 
-                                                {{-- <!-- Gambar Vesel / Peralatan -->
+                                                <!-- Gambar Vesel / Peralatan -->
                                                 <div class="mb-4">
                                                     <div class="card-header mb-3 pl-0">
                                                         <h4 class="fw-bold mb-0">Gambar Vesel / Peralatan <span
@@ -1189,7 +1193,7 @@
                                                         <div class="custom-file w-100">
                                                             <input type="file" class="custom-file-input"
                                                                 id="vessel_image_path" name="vessel_image_path"
-                                                                accept=".jpg,.jpeg,.png,.pdf,.doc,.docx"  >
+                                                                accept=".jpg,.jpeg,.png,.pdf"  >
                                                             <label class="custom-file-label" for="vessel_image_path">
                                                                 {{ !empty($inspection?->vessel_image_path) ?
                                                                 basename($inspection->vessel_image_path) : 'Pilih Fail'
@@ -1199,7 +1203,7 @@
 
                                                         @if (!empty($inspection?->vessel_image_path))
                                                        <button type="button" class="btn btn-primary"
-    onclick="window.open('{{ route('lesenBaharu.laporanLpi-01.viewInspection', ['id' => $inspection->id, 'field' => 'vessel_image_path']) }}', 'vesselImageWindow{{ $inspection->id }}', 'width=800,height=800,scrollbars=yes,resizable=yes'); return false;">
+    onclick="window.open('{{ route('lesenBaharu.laporanLpi-01.viewInspection', ['id' => $inspection->id, 'field' => 'vessel_image_path']) }}', 'vesselImageWindow{{ $inspection->id }}', 'width=1200,height=800,scrollbars=yes,resizable=yes'); return false;">
     <i class="fa fa-search"></i>
 </button>
 
@@ -1208,12 +1212,12 @@
                                                     </div>
 
                                                     <small class="form-text text-muted">
-                                                       Format dibenarkan: PDF,JPG, JPEG, PNG, DOC, DOCX. Saiz maksimum: 5MB.
+                                                        Muat naik fail dalam format JPG, PNG, atau PDF (maksimum 2MB).
                                                     </small>
 
-                                                </div> --}}
+                                                </div>
 
-                                               {{-- @push('scripts')
+                                                @push('scripts')
                                                 <script>
                                                     document.addEventListener('DOMContentLoaded', function () {
         const input = document.getElementById('vessel_image_path');
@@ -1225,7 +1229,7 @@
         });
     });
                                                 </script>
-                                                @endpush --}}
+                                                @endpush
 
                                                 <div class="mb-4">
                                                     <div class="card-header mb-3 pl-0">
@@ -1240,7 +1244,7 @@
                                                             <input type="file" class="custom-file-input"
                                                                 id="inspector_owner_image_path"
                                                                 name="inspector_owner_image_path"
-                                                                accept=".jpg,.jpeg,.png,.pdf,.doc,.docx"  >
+                                                                accept=".jpg,.jpeg,.png,.pdf"  >
                                                             <label class="custom-file-label"
                                                                 for="inspector_owner_image_path">
                                                                 {{ !empty($inspection?->inspector_owner_image_path) ?
@@ -1251,7 +1255,7 @@
 
                                                         @if (!empty($inspection?->inspector_owner_image_path))
                                                         <button type="button" class="btn btn-primary"
-    onclick="window.open('{{ route('lesenBaharu.laporanLpi-01.viewInspection', ['id' => $inspection->id, 'field' => 'inspector_owner_image_path']) }}', 'ownerInspectorWindow{{ $inspection->id }}', 'width=800,height=800,scrollbars=yes,resizable=yes'); return false;">
+    onclick="window.open('{{ route('lesenBaharu.laporanLpi-01.viewInspection', ['id' => $inspection->id, 'field' => 'inspector_owner_image_path']) }}', 'ownerInspectorWindow{{ $inspection->id }}', 'width=1200,height=800,scrollbars=yes,resizable=yes'); return false;">
     <i class="fa fa-search"></i>
 </button>
 
@@ -1259,7 +1263,7 @@
                                                     </div>
 
                                                     <small class="form-text text-muted">
-                                                       Format dibenarkan: PDF,JPG, JPEG, PNG, DOC, DOCX. Saiz maksimum: 5MB.
+                                                        Muat naik fail dalam format JPG, PNG, atau PDF (maksimum 2MB).
                                                     </small>
 
                                                 </div>
@@ -1328,16 +1332,23 @@
                             <div class="d-flex justify-content-end gap-3">
                                 <!-- Back and Next Buttons -->
                                 <div class="d-flex gap-3">
-                                    <button id="backTabBtn" type="button" class="btn btn-dark" style="width:120px"><i class="fa fa-arrow-left"></i> Kembali</button>
+                                    <button id="backTabBtn" type="button" class="btn btn-light"
+                                        style="width:120px">Kembali</button>
 
                                     <!-- Simpan Buttons for Each Tab -->
-                                    <button id="simpanBtn1" type="submit" class="btn btn-primary" form="form-tab1"style="width:120px; display:none"><i class="fa fa-save"></i> Simpan</button>
-                                    <button id="simpanBtn2" type="submit" class="btn btn-primary" form="form-tab2"style="width:120px; display:none"><i class="fa fa-save"></i> Simpan</button>
-                                    <button id="simpanBtn3" type="submit" class="btn btn-primary" form="form-tab3"style="width:120px; display:none"><i class="fa fa-save"></i> Simpan</button>
-                                    <button id="simpanBtn4" type="submit" class="btn btn-primary" form="form-tab4"style="width:120px; display:none"><i class="fa fa-save"></i> Simpan</button>
-                                    <button id="simpanBtn5" type="submit" class="btn btn-primary" form="form-tab5"style="width:120px; display:none"><i class="fa fa-save"></i> Simpan</button>
+                                    <button id="simpanBtn1" type="submit" class="btn btn-warning" form="form-tab1"
+                                        style="width:120px; display:none">Simpan</button>
+                                    <button id="simpanBtn2" type="submit" class="btn btn-warning" form="form-tab2"
+                                        style="width:120px; display:none">Simpan</button>
+                                    <button id="simpanBtn3" type="submit" class="btn btn-warning" form="form-tab3"
+                                        style="width:120px; display:none">Simpan</button>
+                                    <button id="simpanBtn4" type="submit" class="btn btn-warning" form="form-tab4"
+                                        style="width:120px; display:none">Simpan</button>
+                                    <button id="simpanBtn5" type="submit" class="btn btn-warning" form="form-tab5"
+                                        style="width:120px; display:none">Simpan</button>
 
-                                    <button id="nextTabBtn" type="button" class="btn btn-light" style="width:130px">Seterusnya <i class="fa fa-arrow-right"></i></button>
+                                    <button id="nextTabBtn" type="button" class="btn btn-light"
+                                        style="width:120px">Seterusnya</button>
                                 </div>
 
                                 <!-- Action Buttons -->
@@ -1351,7 +1362,7 @@
 
                                     <!-- Hantar Button -->
                                     <button id="hantarBtn" type="submit" class="btn btn-success"
-                                        form="form-submit-final" style="width:120px; display:none" ><i class="fa fa-paper-plane"></i> Hantar</button>
+                                        form="form-submit-final" style="width:120px; display:none">Hantar</button>
                                 </div>
                             </div>
 

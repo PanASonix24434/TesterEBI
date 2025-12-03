@@ -1,15 +1,7 @@
 @extends('layouts.app')
 
 @push('styles')
-    <style>
-        .custom-file-label::after {
-            content: "Pilih" !important; /* Change this to your desired text */
-        }
-        /* Error styling for Select2 */
-        .select2-container--default .select2-selection--single.error {
-            border-color: #ef4444; /* red-500 */
-        }
-    </style>
+    <link rel="stylesheet" href="{{ asset('plugins/jstree/dist/themes/default/style.min.css') }}">
 @endpush
 
 @section('content')
@@ -76,7 +68,7 @@
                                                 <div class="col-sm-6">
                                                     <div class="form-group">
                                                         <label>Salinan Kad Pengenalan <span style="color: red;">*</span></label>
-                                                        <div>
+                                                        <div class="input-group">
                                                             @if ( $icDoc != null)
                                                                 <a href="{{ route('kruhelper.previewKruDoc', $icDoc->id) }}" target="_blank">{{$icDoc->file_name}}</a>&nbsp;
                                                                 <button type="button" class="btn btn-danger btn-sm"
@@ -87,9 +79,8 @@
                                                                 </button>
                                                             @else
                                                                 <div class="custom-file">
-                                                                    <input type="file" class="custom-file-input" id="kadPengenalanDoc" name="kadPengenalanDoc" required>
+                                                                    <input type="file" class="custom-file-input" id="kadPengenalanDoc" name="kadPengenalanDoc">
                                                                     <label class="custom-file-label" for="kadPengenalanDoc">Pilih Fail</label>
-                                                                    <div><small>Format dibenarkan: *. Saiz maksimum: 5MB</small></div>
                                                                 </div>
                                                             @endif
                                                         </div>
@@ -98,7 +89,7 @@
                                                 <div class="col-sm-6">
                                                     <div class="form-group">
                                                         <label>Gambar Ukuran Pasport <span style="color: red;">*</span></label>
-                                                        <div>
+                                                        <div class="input-group">
                                                             @if ( $picDoc != null)
                                                                 <a href="{{ route('kruhelper.previewKruDoc', $picDoc->id) }}" target="_blank">{{$picDoc->file_name}}</a>&nbsp;
                                                                 <button type="button" class="btn btn-danger btn-sm"
@@ -109,9 +100,8 @@
                                                                 </button>
                                                             @else
                                                                 <div class="custom-file">
-                                                                    <input type="file" class="custom-file-input" id="kruPic" name="kruPic" accept=".jpg, .jpeg, .png" required>
+                                                                    <input type="file" class="custom-file-input" id="kruPic" name="kruPic">
                                                                     <label class="custom-file-label" for="kruPic">Pilih Fail</label>
-                                                                    <div><small>Format dibenarkan: JPG, JPEG, PNG. Saiz maksimum: 5MB</small></div>
                                                                 </div>
                                                             @endif
                                                         </div>
@@ -127,7 +117,7 @@
                                             <div class="row">
                                                 <div class="col-sm-6">
                                                     <div class="form-group">
-                                                        <label for="">Dokumen Tambahan :</label>
+                                                        <label for="">Dokumen Tambahan : <small>Maksimum Saiz : 5MB </small></label>
                                                         <div class="input-group">
                                                             @if ( $extraDoc != null)
                                                                 <a href="{{ route('kruhelper.previewKruDoc', $extraDoc->id) }}" target="_blank">{{$extraDoc->file_name}}</a>&nbsp;
@@ -141,7 +131,6 @@
                                                                 <div class="custom-file">
                                                                     <input type="file" class="custom-file-input" id="extraDoc" name="extraDoc">
                                                                     <label class="custom-file-label" for="extraDoc">Pilih Fail</label>
-                                                                    <div><small>Format dibenarkan: *. Saiz maksimum: 5MB</small></div>
                                                                 </div>
                                                             @endif
                                                         </div>
@@ -161,8 +150,8 @@
                                             </div>
                                             <div class="row">
                                                 <div class="col-lg-12 text-lg-center mt-3 mt-lg-0">
-                                                    <a href="{{ route('pembaharuankadpendaftarannelayan.permohonan.editD',$appKru->id) }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
-                                                    <button type="submit" class="btn btn-primary btn-sm" onclick="return confirm($('<span>Simpan Dokumen?</span>').text())">
+                                                    <a href="{{ route('pembaharuankadpendaftarannelayan.permohonan.editD',$appKru->id) }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                                    <button type="submit" class="btn btn-secondary btn-sm" onclick="return confirm($('<span>Simpan Dokumen?</span>').text())">
                                                         <i class="fas fa-save"></i> Simpan & Seterusnya
                                                     </button>
                                                 </div>
@@ -212,31 +201,11 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('template/plugins/jquery-validation/jquery.validate.min.js') }}"></script>
     <script src="{{ asset('template/plugins/bs-custom-file-input/bs-custom-file-input.min.js') }}"></script>
     <script type="text/javascript">
-        $.extend($.validator.messages, {
-            required: "Medan ini diperlukan", // New default required message
-            // minlength: $.validator.format("No. Kad Pengenalan mestilah {0} digit.")
-            // email: "Sila masukkan alamat emel yang betul",
-        });
 
+        bsCustomFileInput.init();  
         $(document).ready(function () {
-            bsCustomFileInput.init();
-        
-            $('#form').validate({
-                errorElement: 'span',
-                errorPlacement: function (error, element) {
-                    error.addClass('text-danger');
-                    element.closest('.form-group').append(error);
-                },
-                highlight: function (element, errorClass, validClass) {
-                    $(element).addClass('is-invalid');
-                },
-                unhighlight: function (element, errorClass, validClass) {
-                    $(element).removeClass('is-invalid');
-                }
-            }); 
         });
 
         var msg = '{{Session::get('alert')}}';

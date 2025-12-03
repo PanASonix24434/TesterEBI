@@ -99,12 +99,6 @@ class PengesahanTarikhMesyuarat10004AController extends Controller {
     {
         $application = ppv04aVesselApplication::findOrFail($id);
 
-            $logs = ppv04aVesselLog::with(['applicationStatus', 'creator'])
-        ->where('application_id', $application->id)
-        ->orderBy('created_at', 'desc')
-        ->get();
-
-
         $legacyApplication = $this->ensureLegacyPermohonan($application);
 
         $mesyuarat100 = mesyuarat_100_04a::firstOrCreate(
@@ -260,7 +254,7 @@ if (!Auth::check()) {
         ->where('id', $vesel->user_id)
         ->get();
 
-    return view('app.application.PP_PPV_04_A.pengesahantarikh_100', compact('application', 'kickoff', 'today', 'mesyuarat100', 'users', 'allUsers', 'kdp', 'kdpfa', 'pkkej', 'kcpkej', 'pemohon','logs')
+    return view('app.application.PP_PPV_04_A.pengesahantarikh_100', compact('application', 'kickoff', 'today', 'mesyuarat100', 'users', 'allUsers', 'kdp', 'kdpfa', 'pkkej', 'kcpkej', 'pemohon')
     );
 }
 

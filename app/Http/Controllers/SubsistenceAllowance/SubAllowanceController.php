@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\SubsistenceAllowance;
 use Illuminate\Http\Request;
 use App\Models\SerialNumber;
+use Illuminate\Support\Str;
 
 use App\Http\Controllers\Controller;
 
@@ -18,14 +19,12 @@ use Helper;
 use DB;
 use App\Models\CodeMaster;
 use App\Models\darat_user_fisherman_info;
-use App\Models\ElaunSaraHidupNelayanDarat\ElaunSaraHidupNd;
 use App\Models\LandingDeclaration\LandingDeclarationMonthly;
 use App\Models\ProfileUser;
+use App\Models\Systems\AuditLog;
 use App\Models\User;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Auth;
-use Symfony\Component\HttpFoundation\StreamedResponse;
-use Illuminate\Support\Str;
 
 class SubAllowanceController extends Controller
 {
@@ -38,66 +37,38 @@ class SubAllowanceController extends Controller
     {
         if(Auth::user()->name == 'Super Admin') {
 			$subApplication = SubApplication::whereNotIn('type_registration', ['Renew', 'Rayuan Pembaharuan'])->sortable();
-            $subApplicationLatest = SubApplication::first();
-            $hasNoEshndOrRevoked = true;
-            $hasLanding = false;
             $canApply = false;
+            $subApplicationList = SubApplication::first();
 
 		} else {
-            $curDate = Carbon::now();
-            $tempMonth = $curDate->month;
-            $tempYear = $curDate->year;
-
-            if(--$tempMonth > 0){ $prev1Month = $tempMonth; $prev1Year = $tempYear; }
-            else{ $prev1Month = $tempMonth = 12; $prev1Year = --$tempYear; }
-            
-            if(--$tempMonth > 0){ $prev2Month = $tempMonth; $prev2Year = $tempYear;}
-            else{ $prev2Month = $tempMonth = 12; $prev2Year = --$tempYear; }
-            
-            if(--$tempMonth > 0){ $prev3Month = $tempMonth; $prev3Year = $tempYear;}
-            else{ $prev3Month = $tempMonth = 12; $prev3Year = --$tempYear; }
-            
+            $curMonth = Carbon::now();
+            $prev1Month = $curMonth->copy()->subMonth();//use copy or it will substract at the original
+            $prev2Month = $prev1Month->copy()->subMonth();
+            $prev3Month = $prev2Month->copy()->subMonth();
             $verifiedPrev3MonthlyLandings = LandingDeclarationMonthly::where('user_id', Auth::id())
-            ->where(function ($query) use ($prev1Month,$prev2Month,$prev3Month,$prev1Year,$prev2Year,$prev3Year) {
-                $query->where(function ($query) use ($prev1Month,$prev1Year) {
-                    $query->where('year', $prev1Year)
-                        ->where('month', $prev1Month);
-                })->orWhere(function ($query) use ($prev2Month,$prev2Year) {
-                    $query->where('year', $prev2Year)
-                        ->where('month', $prev2Month);
-                })->orWhere(function ($query) use ($prev3Month,$prev3Year) {
-                    $query->where('year', $prev3Year)
-                        ->where('month', $prev3Month);
+            ->where(function ($query) use ($prev1Month,$prev2Month,$prev3Month) {
+                $query->where(function ($query) use ($prev1Month) {
+                    $query->where('year', $prev1Month->year)
+                        ->where('month', $prev1Month->month);
+                })->orWhere(function ($query) use ($prev2Month) {
+                    $query->where('year', $prev2Month->year)
+                        ->where('month', $prev2Month->month);
+                })->orWhere(function ($query) use ($prev3Month) {
+                    $query->where('year', $prev3Month->year)
+                        ->where('month', $prev3Month->month);
                 });
             })
             ->where('is_verified',true)->get();
-            
-            $subApplication = SubApplication::where('user_id', Auth::id())
-            ->whereIn('type_registration',  ['Baru', 'Rayuan'])
-            ->sortable();
+            $canApply = $verifiedPrev3MonthlyLandings->count() >= 3;
+            $subApplication = SubApplication::where('created_by', Auth::id())
+            ->whereNotIn('type_registration',  ['Renew', 'Rayuan Pembaharuan'])->sortable();
 
-            $subApplicationLatest = SubApplication::where('user_id', Auth::id())
-            ->whereIn('type_registration',['Baru','Rayuan'])
-            ->latest()->first();
-            
-            $hasLanding = $verifiedPrev3MonthlyLandings->count() >= 3;
-            $eshnd = ElaunSaraHidupNd::where('user_id',Auth::id())->first();
-            if($eshnd != null){
-                if($eshnd->status = 'Aktif') $hasNoEshndOrRevoked = false;
-                else $hasNoEshndOrRevoked = true;
-            }
-            else{
-                $hasNoEshndOrRevoked = true;
-            }
-
-            $canApply = $hasLanding && $hasNoEshndOrRevoked;
+            $subApplicationList = SubApplication::where('created_by', Auth::id())->first();
 		}
 
         return view('app.subsistence_allowance.index', [
-            'subApplication' => $request->has('sort') ? $subApplication->paginate(10) : $subApplication->orderBy('created_at','desc')->paginate(10),
-		    'subApplicationLatest' =>  $subApplicationLatest,
-            'hasNoEshndOrRevoked' => $hasNoEshndOrRevoked,
-            'hasLanding' => $hasLanding,
+            'subApplication' => $request->has('sort') ? $subApplication->paginate(10) : $subApplication->orderBy('created_at')->paginate(10),
+		    'subApplicationList' =>  $subApplicationList,
             'canApply' => $canApply
         ]);
     }
@@ -183,91 +154,140 @@ class SubAllowanceController extends Controller
             return redirect()->back()->with('alert', 'Permohonan gagal disimpan !!');
         }
     }
-    public function storeAppeal(Request $request)
+
+    public function store_appeal(Request $request)
     {
         // Retrieve all request data
         $data = $request->all();
-        $prevRejectedApp = SubApplication::where('user_id',Auth::id())->where('sub_application_status','Permohonan Tidak Diluluskan Peringkat HQ')->latest()->first();
-        $docs = SubsistenceDocuments::where('subsistence_application_id',$prevRejectedApp->id)->get();
-        
+
+
         DB::beginTransaction();
 
         try {
-            $subApplication = new SubApplication();
-
-            $subApplication->user_id = Auth::user()->id;
-            $subApplication->type_registration = 'Rayuan';
+            $subApplication = new SubApplication;
+            $subApplication->id = Helper::uuid();
             $subApplication->fullname = $data['fullname'];
             $subApplication->icno = $data['icno'];
-
-            $subApplication->address1 = $data['address1'];
-            $subApplication->address2 = $data['address2'];
-            $subApplication->address3 = $data['address3'];
-            $subApplication->postcode = $data['postcode'];
-            $subApplication->district_id = $data['districtId'];
-            $subApplication->state_id = $data['stateId'];
-            $subApplication->contact_number = $data['phoneNo'];
-
             $subApplication->bank_id = $data['bank_id'];
             $subApplication->no_account = $data['no_account'];
             $subApplication->state_bank_id = $data['state_bank_id'];
-
-            $subApplication->fisherman_type_id  = $prevRejectedApp->fisherman_type_id;
-            $subApplication->year_become_fisherman = $prevRejectedApp->year_become_fisherman;
-            $subApplication->becoming_fisherman_duration = $prevRejectedApp->becoming_fisherman_duration;
-            $subApplication->working_days_fishing_per_month = $prevRejectedApp->working_days_fishing_per_month;
-
-            $subApplication->tot_incomefish = $prevRejectedApp->tot_incomefish;
-            $subApplication->tot_incomeother = $prevRejectedApp->tot_incomeother;
-            $subApplication->tot_allincome = $prevRejectedApp->tot_allincome;
-
-            $subApplication->tot_child = $prevRejectedApp->tot_child;
-            $subApplication->tot_otherchild = $prevRejectedApp->tot_otherchild;
-            $subApplication->tot_allchild = $prevRejectedApp->tot_allchild;
-            
-            $subApplication->is_primary = $prevRejectedApp->is_primary;
-            $subApplication->is_secondary = $prevRejectedApp->is_secondary;
-            $subApplication->is_uni = $prevRejectedApp->is_uni;
-            $subApplication->is_notschool = $prevRejectedApp->is_notschool;
-
-            $subApplication->updated_by = Auth::user()->id;
             $subApplication->created_by = Auth::user()->id;
-            $subApplication->save();
+            $subApplication->type_registration = 'Rayuan';
 
-            if(!$docs->isEmpty()){
-                foreach($docs as $doc){
-                    $subDocument = new SubsistenceDocuments();
+           // Running Number Registeration
+            // $runningNumberInt = (SerialNumber::max('running_number') ?? 0) + 1;
+            $runningNumberInt = (SerialNumber::lockForUpdate()->max('running_number') ?? 0) + 1;
+            $runningNumber = str_pad($runningNumberInt, 7, '0', STR_PAD_LEFT);
+            $subApplication->registration_no = $runningNumber;
 
-                    $subDocument->subsistence_application_id =  $subApplication->id;
-                    $subDocument->title = $doc->title;
-                    $subDocument->file_path =  $doc->file_path;
-                    $subDocument->file_detail = $doc->file_detail;
-                    $subDocument->created_by = Auth::user()->id;
-                    $subDocument->updated_by = Auth::user()->id;
+            $subApplication->save(); // This will insert a new record
 
-                    $subDocument->save();
-                }
+
+
+            $appRunningNumber = new SerialNumber;
+            $appRunningNumber->id = Helper::uuid();
+            $appRunningNumber->application_id =  Auth::id();
+            $appRunningNumber->prefix = '';
+            $appRunningNumber->running_number = $runningNumberInt;
+            $appRunningNumber->suffix = '';
+            $appRunningNumber->created_by = Auth::id();
+            $appRunningNumber->updated_by = Auth::id();
+            $appRunningNumber->save();
+
+            //Save Dokumen
+            if($request->hasFile('fileResult')){
+
+                $file = $request->file('fileResult');
+                $file_replace = str_replace(' ', '', $file->getClientOriginalName());
+                $filename = $file_replace;
+                $path2 = $request->file('fileResult')->store('public/PermohonanElaunSara/KWSP');
+
+                $subDocument = new SubsistenceDocuments;
+
+                $subDocument->subsistence_application_id =  $subApplication->id;
+                $subDocument->title = 'Keputusan Surat KWSP';
+                $subDocument->file_path =  $path2;
+                $subDocument->file_detail = $filename;
+                $subDocument->created_by = Auth::user()->id;
+                $subDocument->updated_by = Auth::user()->id;
+
+                $subDocument->save();
+
+            }
+
+            //Save Dokumen
+            if($request->hasFile('fileAADK')){
+
+                $file = $request->file('fileAADK');
+                $file_replace = str_replace(' ', '', $file->getClientOriginalName());
+                $filename = $file_replace;
+                $path1 = $request->file('fileAADK')->store('public/PermohonanElaunSara/AADK');
+
+                $subDocument = new SubsistenceDocuments;
+
+                $subDocument->subsistence_application_id =  $subApplication->id;
+                $subDocument->title = 'Keputusan AADK';
+                $subDocument->file_path =  $path1;
+                $subDocument->file_detail = $filename;
+                $subDocument->created_by = Auth::user()->id;
+                $subDocument->updated_by = Auth::user()->id;
+
+                $subDocument->save();
+
             }
 
             $audit_details = json_encode([
                 'id' =>  $subApplication->id,
+                'fullname' => $data['fullname'],
+                'icno' => $data['icno'],
+                'bank_id' => $data['bank_id'],
+                'no_account' => $data['no_account'],
+                'state_bank_id' => $data['state_bank_id'],
+
+                // First Document Upload
+                'document1_name' => 'Keputusan AADK',
+                'document1_path' => 'public/PermohonanElaunSara/AADK',
+
+                // Second Document Upload
+                'document2_name' =>'Keputusan Surat KWSP',
+                'document2_path' => 'public/PermohonanElaunSara/KWSP',
+
+                'uploaded_at' => now()->toDateTimeString(),
             ]);
 
             Audit::log('Permohonan Elaun Sara Diri Nelayan', 'Simpan Maklumat Permohonan',  $audit_details);
 
             DB::commit();
-            return redirect()->route('subsistence-allowance.application.formwork', $subApplication->id)->with('alert', 'Permohonan berjaya disimpan !!');
         }
         catch (Exception $e) {
             DB::rollback();
 
             $audit_details = json_encode([
                 'id' =>  $subApplication->id,
+                'fullname' => $data['fullname'],
+                'icno' => $data['icno'],
+                'bank_id' => $data['bank_id'],
+                'no_account' => $data['no_account'], // Fixed issue here
+                'state_bank_id' => $data['state_bank_id'],
+
+                // First Document Upload
+                'document1_name' => 'Keputusan AADK',
+                'document1_path' =>'public/PermohonanElaunSara/AADK',
+
+                // Second Document Upload
+                'document2_name' =>'Keputusan Surat KWSP',
+                'document2_path' =>'public/PermohonanElaunSara/KWSP',
+
+                'uploaded_at' => now()->toDateTimeString(),
             ]);
 
             Audit::log('Permohonan Elaun Sara Diri Nelayan', 'Simpan Maklumat Permohonan', $audit_details, $e->getMessage());
-            return redirect()->back()->with('alert', 'Permohonan gagal disimpan !!');
-        }
+
+                return redirect()->back()->with('alert', 'Permohonan gagal disimpan !!');
+            }
+
+
+            return redirect()->action('SubsistenceAllowance\SubAllowanceController@formwork', $subApplication->id)->with('alert', 'Permohonan berjaya disimpan !!');
     }
 
     public function storeWork(Request $request)
@@ -283,11 +303,11 @@ class SubAllowanceController extends Controller
             // Find existing record by application_id
             $subApplication= SubApplication::find($request->application_id);
 
+
             $subApplication->fisherman_type_id  = $data['statusNelayanId'];
             $subApplication->year_become_fisherman = $data['startYear'];
             $subApplication->becoming_fisherman_duration = $data['duration'];
             $subApplication->working_days_fishing_per_month = $data['fishDays'];
-
             $subApplication->tot_incomefish = $data['fishing_income'];
             $subApplication->tot_incomeother = $data['other_income'];
             $subApplication->tot_allincome = $data['total_income'];
@@ -576,6 +596,7 @@ class SubAllowanceController extends Controller
                 if($subApplication->submitted_at == null){
                     $subApplication->submitted_at = Carbon::now()->toDateTimeString();
                 }
+
                 if($subApplication->reference_number == null){
                     $runningNumberInt = (SerialNumber::lockForUpdate()->max('running_number') ?? 0) + 1;
                     $runningNumber = str_pad($runningNumberInt, 7, '0', STR_PAD_LEFT);
@@ -597,7 +618,7 @@ class SubAllowanceController extends Controller
                 $subAuditLog = new SubsistenceAuditLogStatus;
                 $subAuditLog->subsistence_application_id =  $subApplication->id;
                 $subAuditLog->status = 'Permohonan Dihantar';
-                $subAuditLog->remark = '';
+                $subAuditLog->remark = '-';
                 $subAuditLog->created_by = Auth::user()->id;
                 $subAuditLog->save();
             }
@@ -608,38 +629,19 @@ class SubAllowanceController extends Controller
                 $subAuditLog = new SubsistenceAuditLogStatus;
                 $subAuditLog->subsistence_application_id =  $subApplication->id;
                 $subAuditLog->status = 'Permohonan Dihantar Semula';
-                $subAuditLog->remark = '';
+                $subAuditLog->remark = '-';
                 $subAuditLog->created_by = Auth::user()->id;
                 $subAuditLog->save();
             }
             else if ($request->input('action') === 'send_appeal'){
-                $user = User::find(Auth::user()->id);
-                $subApplication->entity_id = $user->entity_id;
-                if($subApplication->submitted_at == null){
-                    $subApplication->submitted_at = Carbon::now()->toDateTimeString();
-                }
-                if($subApplication->reference_number == null){
-                    $runningNumberInt = (SerialNumber::lockForUpdate()->max('running_number') ?? 0) + 1;
-                    $runningNumber = str_pad($runningNumberInt, 7, '0', STR_PAD_LEFT);
-                    $subApplication->registration_no = $runningNumber;
-                    // $refNum = new ReferenceNumber();
-                    // $subApplication->reference_number = $refNum->generateReferenceNumber($request->user()->id);
-                    $appRunningNumber = new SerialNumber;
-                    $appRunningNumber->application_id =  Auth::id();
-                    $appRunningNumber->prefix = '';
-                    $appRunningNumber->running_number = $runningNumberInt;
-                    $appRunningNumber->suffix = '';
-                    $appRunningNumber->created_by = Auth::id();
-                    $appRunningNumber->updated_by = Auth::id();
-                    $appRunningNumber->save();
-                }
-                $subApplication->sub_application_status = 'Permohonan Dihantar';
+                $subApplication->sub_application_status = 'Permohonan Rayuan Dihantar';
 
                 //save in log audit status
                 $subAuditLog = new SubsistenceAuditLogStatus;
+                $subAuditLog->id = Helper::uuid();
                 $subAuditLog->subsistence_application_id =  $subApplication->id;
-                $subAuditLog->status = 'Permohonan Dihantar';
-                $subAuditLog->remark = '';
+                $subAuditLog->status = 'Permohonan Rayuan Dihantar';
+                $subAuditLog->remark = '-';
                 $subAuditLog->created_by = Auth::user()->id;
                 $subAuditLog->save();
             }
@@ -655,7 +657,7 @@ class SubAllowanceController extends Controller
             Audit::log('Permohonan Elaun Sara Diri Nelayan', 'Simpan Maklumat Pengisytiharan',  $audit_details);
 
             DB::commit();
-            return redirect()->route('subsistence-allowance.application.index')->with('alert', 'Permohonan berjaya dihantar !!');
+            return redirect()->route('subsistence-allowance.application.index')->with('alert', 'Permohonan berjaya disimpan !!');
         }
         catch (Exception $e) {
             DB::rollback();
@@ -810,23 +812,16 @@ class SubAllowanceController extends Controller
 		]);
     }
 
-    public function createAppeal()
+    public function formdetails_appeal()
     {
-        $user = User::find(Auth::id());
-        $userProfile = ProfileUser::where('user_id',Auth::id())->where('is_active',true)->first();
-        //age from ic
-        $ic_first_6_digit = substr($user->username, 0, 6);
-        $date = Carbon::createFromFormat('ymd', $ic_first_6_digit);
-        $age = $date->age;
+        $kru_jawatan_kru = CodeMaster::where('type','kru_jawatan')
+        ->where('code','2')->get();
 
-        $prevRejectedApp = SubApplication::where('user_id',Auth::id())->where('sub_application_status','Permohonan Tidak Diluluskan Peringkat HQ')->latest()->first();
-
-        return view('app.subsistence_allowance.kru.createAppeal', [
+        return view('app.subsistence_allowance.kru.form_appeal', [
+            'kru_jawatan' => Helper::getCodeMastersByTypeOrder('kru_jawatan'),
+            'kru_jawatan_kru' => $kru_jawatan_kru,
             'states' => Helper::getCodeMastersByType('state'),
             'bank' => Helper::getCodeMastersByType('bank'),
-            'userProfile' => $userProfile,
-            'age' => $age,
-            'prevRejectedApp' => $prevRejectedApp,
 		]);
     }
 
@@ -896,11 +891,6 @@ class SubAllowanceController extends Controller
         $ic_first_6_digit = substr($subApplication->icno, 0, 6);
         $date = Carbon::createFromFormat('ymd', $ic_first_6_digit);
         $age = $date->age;
-        
-        $incompleteLog = null;
-        if($subApplication->sub_application_status == 'Permohonan Disemak (TIDAK LENGKAP)'){
-            $incompleteLog = $subApplication->checked_remarks;
-        }
 
         return view('app.subsistence_allowance.kru.editform', [
             'subApplication' => $subApplication,
@@ -908,40 +898,49 @@ class SubAllowanceController extends Controller
             'states' => Helper::getCodeMastersByType('state'),
             'userProfile' => $userProfile,
             'age' => $age,
-            'incompleteLog' => $incompleteLog,
 		]);
     }
 
     public function downloadDoc($id)
     {
-        $doc = SubsistenceDocuments::findOrFail($id); // Assuming you have a Document model
-    
-        // 1. Check if the file exists
-        if (!Storage::exists($doc->file_path)) {
-            abort(404, 'File not found.');
-        }
-    
-        // 2. Determine the MIME type (important for browser rendering)
-        $mimeType = Storage::mimeType($doc->file_path);
-        if (Str::contains($doc->file_detail, '.pdf')) {
-            $mimeType = 'application/pdf';
-        }
-    
-        // 3. Create a streamed response (more efficient for large files)
-        $response = new StreamedResponse(function () use ($doc) {
-            $stream = Storage::readStream($doc->file_path);
-            while ($chunk = fread($stream, 1024 * 1024)) { // Read in chunks
-                echo $chunk;
-                flush(); // Send data immediately
+        // $doc = MortgageDocuments::find($id);
+
+        $doc = SubsistenceDocuments::find($id);
+
+        if (Storage::exists($doc->file_path)) {
+
+            //Format - PDF
+            if (Str::contains($doc->file_path, '.pdf')) {
+                $headers = [
+                    'Content-Type' => 'application/pdf',
+                    'Content-Disposition' => 'inline',                 ];
             }
-            fclose($stream);
-        }, 200, [
-            'Content-Type' => $mimeType, // Set the correct MIME type
-            'Content-Disposition' => 'inline; filename="' . $doc->file_name . '"', // Crucial for preview
-        ]);
-    
-        ob_end_clean();
-        return $response;
+            // Format for JPG
+            elseif (Str::contains($doc->file_path, '.jpg')) {
+                $headers = [
+                    'Content-Type' => 'image/jpeg',
+                    'Content-Disposition' => 'inline',
+                ];
+            }
+            // Format for PNG
+            elseif (Str::contains($doc->file_path, '.png')) {
+                $headers = [
+                    'Content-Type' => 'image/png',
+                    'Content-Disposition' => 'inline',
+                ];
+            } else {
+                // Fallback format
+                $headers = [
+                    'Content-Type' => 'application/pdf',
+                    'Content-Disposition' => 'inline',
+                ];
+            }
+
+            // Display the file in the browser
+            return response()->file(storage_path('app/' . $doc->file_path), $headers);
+        }
+
+        return redirect('/404');
     }
 
     public function downloadDocApp(Request $request, string $id)
@@ -961,7 +960,7 @@ class SubAllowanceController extends Controller
         $pdf->getDomPDF()->set_option('enable_php', true);
 
         // View on page
-        return $pdf->stream('doc'.'_'.$data['app']->registration_no.'.pdf');
+        return $pdf->stream('kadpendaftarannelayan'.'_'.$data['app']->registration_no.'.pdf');
     }
 
     public function show($id)

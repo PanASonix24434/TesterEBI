@@ -41,7 +41,7 @@ class SubPayGenerateNameStateController extends Controller
         }
 
         return view('app.subsistence_allowance_payment.generatenamestate.index',  [
-            'lists' => $request->has('sort') ? $lists->paginate(10) : $lists->orderBy('created_at','desc')->paginate(10),
+            'lists' => $request->has('sort') ? $lists->paginate(10) : $lists->orderBy('created_at')->paginate(10),
             'entity_id' => $entity_id,
         ]);
     }
@@ -57,6 +57,7 @@ class SubPayGenerateNameStateController extends Controller
 
         $activeESH = SubPayment::leftJoin('entities','entities.id','subsistence_payments.entity_id')
         ->leftJoin('subsistence_payment_payees','subsistence_payment_payees.subsistence_payment_id','subsistence_payments.id')
+        ->where('subsistence_payment_states_id',null)
         ->where('year',$request->selYear)
         ->where('month',$request->selMonth)
         ->where('parent_id',$entity_id)
@@ -91,37 +92,33 @@ class SubPayGenerateNameStateController extends Controller
             $entity = Entity::find($request->entity_id);
 
             $activeESHs = SubPayment::leftJoin('entities','entities.id','subsistence_payments.entity_id')
+            ->where('subsistence_payment_states_id',null)
             ->where('year',$request->selYear)
             ->where('month',$request->selMonth)
             ->where('status','Disokong Daerah')
             ->whereNull('subsistence_payment_states_id')
             ->where('parent_id',$entity->id)->select('subsistence_payments.*')->get();
 
-            if($activeESHs->count()>0){
-                $stateGen = new SubPaymentState();
-                $stateGen->generated_date = Carbon::now();
-                $stateGen->status = 'Dijana';
-                $stateGen->year = $request->selYear;
-                $stateGen->month = $request->selMonth;
-                $stateGen->entity_id = $entity->id;
-                $stateGen->created_by = Auth::user()->id;
-                $stateGen->updated_by = Auth::user()->id;
-                $stateGen->save();
+            $stateGen = new SubPaymentState();
+            $stateGen->generated_date = Carbon::now();
+            $stateGen->status = 'Dijana';
+            $stateGen->year = $request->selYear;
+            $stateGen->month = $request->selMonth;
+            $stateGen->entity_id = $entity->id;
+            $stateGen->created_by = Auth::user()->id;
+            $stateGen->updated_by = Auth::user()->id;
+            $stateGen->save();
 
-                if(!$activeESHs->isEmpty()){
-                    foreach ($activeESHs as $esh){
-                        // $temp = SubPayment::find();
-                        $esh->subsistence_payment_states_id = $stateGen->id;
-                        $esh->updated_by = Auth::user()->id;
-                        $esh->save();
-                    }
+            if(!$activeESHs->isEmpty()){
+                foreach ($activeESHs as $esh){
+                    // $temp = SubPayment::find();
+                    $esh->subsistence_payment_states_id = $stateGen->id;
+                    $esh->updated_by = Auth::user()->id;
+                    $esh->save();
                 }
-                DB::commit();
-                return redirect()->route('subsistenceallowancepayment.generatenamestate.index')->with('alert', 'Senarai berjaya disimpan !!');
-            }else{
-                DB::commit();
-                return redirect()->back()->with('alert', 'Tiada Pendaratan Yang Belum Diproses!');
             }
+            DB::commit();
+            return redirect()->route('subsistenceallowancepayment.generatenamestate.index')->with('alert', 'Senarai berjaya disimpan !!');
         }
         catch(Exception $e){
             DB::rollback();

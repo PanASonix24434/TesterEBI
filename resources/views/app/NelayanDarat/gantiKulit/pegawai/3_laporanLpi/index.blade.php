@@ -42,12 +42,11 @@
                                 </div>
 
                                 <div class="card-body">
-                                    <div class="table-responsive">
                                     <table class="table table-borderless">
                                         <thead class="table-light">
                                             <tr>
                                                 <th style="width: 5%" scope="col">Bil.</th>
-                                                <th scope="col">Tarikh Permohonan</th>                                             <th scope="col">No. Kad Pengenalan</th>
+                                                <th scope="col">Tarikh Permohonan</th><th scope="col">No. Kad Pengenalan</th>                                                <th scope="col">No. Kad Pengenalan</th>
                                                 <th scope="col">Jenis Permohonan</th>
                                                 <th scope="col">Status Permohonan</th>
                                                 <th scope="col">No. Rujukan</th>
@@ -60,16 +59,16 @@
                                             <tr>
                                                 <th scope="row">{{ $loop->iteration }}</th>
                                                 <td>{{ $application->created_at->format('d/m/Y') }}</td>
-
-                                                <td>{{ $application->user->username ?? 'TIDAK DIKETAHUI' }}</td>
-                                                <td>{{ $application->applicationType->name ?? 'TIDAK DIKETAHUI' }}</td>
+<td>{{ $application->user->username }}</td>
+                                                <td>{{ $application->user->username ?? 'Tidak Diketahui' }}</td>
+                                                <td>{{ $application->applicationType->name ?? 'Tidak Diketahui' }}</td>
                                                 <td>
                                                     <span class="btn col-md
                                                         @if ($application->applicationStatus->code == 0) bg-danger
                                                         @elseif (in_array($application->applicationStatus->code, $negativeFeedback)) btn-warning
                                                         @else bg-success @endif
                                                         " style="pointer-events: none; cursor: default;">
-                                                        {{ $application->applicationStatus->name ?? 'TIDAK DIKETAHUI' }}
+                                                        {{ $application->applicationStatus->name ?? 'Tidak Diketahui' }}
                                                     </span>
                                                 </td>
                                                 <td>{{ $application->no_rujukan }}</td>
@@ -80,11 +79,11 @@
                                                     </button>
                                                     @else
                                                     @if ($application->owns_transportation == 0)
-                                                    <button class="btn btn-primary col-md" onclick="window.location.href='{{ route('gantiKulit.laporanLpi-06.create', $application->id) }}'">
+                                                    <button class="btn btn-success col-md" onclick="window.location.href='{{ route('gantiKulit.laporanLpi-06.create', $application->id) }}'">
                                                         <i class="fa fa-search"></i>
                                                     </button>
                                                     @else
-                                                    <button class="btn btn-primary col-md" onclick="window.location.href='{{ route('gantiKulit.laporanLpi-06.create', $application->id) }}'">
+                                                    <button class="btn btn-success col-md" onclick="window.location.href='{{ route('gantiKulit.laporanLpi-06.create', $application->id) }}'">
                                                         <i class="fa fa-search"></i>
                                                     </button>
                                                     @endif
@@ -96,13 +95,12 @@
                                             @endforeach
                                             @else
                                             <tr>
-                                                <td class="text-center" colspan="7">TIADA PERMOHONAN DITEMUI.</td>
+                                                <td class="text-center" colspan="6">Tiada permohonan ditemui.</td>
                                             </tr>
                                             <tr></tr>
-                                           @endif
+                                            @endif
                                         </tbody>
                                     </table>
-                                </div>
 
 
 

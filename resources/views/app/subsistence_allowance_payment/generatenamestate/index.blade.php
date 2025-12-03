@@ -107,6 +107,7 @@
                                                     </td>
                                                     <td>
                                                         @if ($data->status == 'Dijana')
+                                                            <!-- <a class="btn btn-sm btn-info" href="{{ route('subsistence-allowance.generate.pdf',  $data->id) }}"  target="_blank"><i class="fas fa-print"></i></a> -->
                                                             <a class="btn btn-sm btn-warning" href="{{ route('subsistenceallowancepayment.generatenamestate.edit', $data->id) }}">
                                                                 <i class="fas fa-edit"></i>
                                                             </a>
@@ -115,10 +116,6 @@
                                                                 @method('DELETE')
                                                                 <button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
                                                             </form>
-                                                        @else
-                                                            <a class="btn btn-sm btn-primary" href="{{ route('subsistenceallowancepayment.generatenamestate.edit', $data->id) }}">
-                                                                <i class="fas fa-search"></i>
-                                                            </a>
                                                         @endif
                                                     </td>
                                                 </tr>
@@ -126,7 +123,7 @@
                                         </tbody>
                                         @else
                                         <thead>
-                                            <tr>
+                                            <tr>                                             
                                                 <th>Tarikh Senarai Dijana</th>
                                                 <th>Tahun</th>
                                                 <th>Bulan</th>
@@ -166,5 +163,14 @@
 
 @push('scripts')
 <script type="text/javascript">
-</script>
+
+        $(document).on('input', "input[type=text]", function () {
+            $(this).val(function (_, val) {
+                return val.toUpperCase();
+            });
+        });
+
+       
+
+</script>   
 @endpush

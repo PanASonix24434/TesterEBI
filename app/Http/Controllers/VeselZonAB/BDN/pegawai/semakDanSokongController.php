@@ -8,7 +8,6 @@ use App\Models\VeselZonAB\ZonABVesselLog;
 use App\Models\VeselZonAB\ZonABVesselKickoff;
 use App\Models\VeselZonAB\ZonABVesselMeeting;
 use App\Models\VeselZonAB\ZonABVesselMeetingContent;
-use App\Models\VeselZonAB\ZonABVesselMeetingAttendee;
 use App\Models\VeselZonAB\ZonABVesselMinuteMessage;
 use App\Models\VeselZonAB\ZonABVesselPemantauan;
 use App\Models\VeselZonAB\ZonABVesselLaporan;
@@ -30,8 +29,8 @@ class semakDanSokongController extends Controller
 {
     public function index()
     {
-        // Get the ID for the 'PPV03A' application type from CodeMaster
-        $mppiBdnCodeId = CodeMaster::where('code', 'PPV03A')->value('id');
+        // Get the ID for the 'VeselZonAB-BDN' application type from CodeMaster
+        $mppiBdnCodeId = CodeMaster::where('code', 'VeselZonAB-BDN')->value('id');
 
         if (is_null($mppiBdnCodeId)) {
             return ZonABVesselApplication::whereRaw('0 = 1')->paginate(10);
@@ -40,9 +39,6 @@ class semakDanSokongController extends Controller
         $reviews = ZonABVesselApplication::with(['user', 'vessel', 'applicationStatus'])
             ->where('application_type_id', $mppiBdnCodeId)
             ->where('sequence_no', '115')
-            ->whereHas('applicationStatus', function($query) {
-                $query->where('type', 'PPV03A');
-            })
             ->orderBy('created_at', 'desc')
             ->paginate(10);
 
@@ -103,7 +99,7 @@ class semakDanSokongController extends Controller
             ]);
         }
 
-        return redirect()->route('ppv-ab.review-and-support.index')->with('success', 'Semakan Laporan berjaya disimpan.');
+        return redirect()->route('mppi-vessel-application-veselzonab.review-and-support.index')->with('success', 'Semakan Laporan berjaya disimpan.');
     }
 
     public function submit(Request $request, $id)
@@ -133,7 +129,7 @@ class semakDanSokongController extends Controller
         if ($request->support_status === '1') {
             // If Sokong (Support = 1), application is approved regardless of review status
             $application->update([
-                'application_status_id' => CodeMaster::where('code', '116')->where('type', 'PPV03A')->first()->id,
+                'application_status_id' => CodeMaster::where('code', '116')->where('type', 'VeselZonAB-BDN')->first()->id,
                 'sequence_no' => '116',
                 'status' => 'Diluluskan',
                 'updated_at' => now(),
@@ -141,14 +137,14 @@ class semakDanSokongController extends Controller
         } else {
             // If Tidak Sokong (Support = 0), application is rejected
             $application->update([
-                'application_status_id' => CodeMaster::where('code', '113')->where('type', 'PPV03A')->first()->id,
+                'application_status_id' => CodeMaster::where('code', '113')->where('type', 'VeselZonAB-BDN')->first()->id,
                 'sequence_no' => '100',
                 'status' => 'Permohonan Ditolak',
                 'updated_at' => now(),
             ]);
         }
 
-        return redirect()->route('ppv-ab.form.index')->with('success', 'Semakan Laporan berjaya dihantar.');
+        return redirect()->route('mppi-vessel-application-veselzonab.form.index')->with('success', 'Semakan Laporan berjaya dihantar.');
     }
 
     public function getKickoffMinuteFiles($id)
@@ -182,68 +178,6 @@ class semakDanSokongController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Error fetching minute meeting file'
-            ], 500);
-        }
-    }
-
-    public function getKickoffMinuteMeetingTemplate($id)
-    {
-        try {
-            $application = ZonABVesselApplication::findOrFail($id);
-            
-            // Get meeting for this application
-            $meeting = ZonABVesselMeeting::where('application_id', $id)->first();
-            
-            if (!$meeting) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Tiada minit mesyuarat ditemui untuk permohonan ini.'
-                ], 404);
-            }
-            
-            // Get attendees for this specific meeting
-            $fixedAttendees = ZonABVesselMeetingAttendee::where('meeting_id', $meeting->id)
-                ->where('type', 'fixed')
-                ->orderBy('display_order', 'asc')
-                ->get();
-                
-            $extraAttendees = ZonABVesselMeetingAttendee::where('meeting_id', $meeting->id)
-                ->where('type', 'extra')
-                ->orderBy('display_order', 'asc')
-                ->get();
-            
-            // Combine all attendees for the template
-            $allAttendees = $fixedAttendees->concat($extraAttendees)->sortBy('display_order');
-            
-            // Keep separate variables for backward compatibility
-            $attendees = $fixedAttendees;
-            
-            // Get meeting content
-            $contents = ZonABVesselMeetingContent::where('meeting_id', $meeting->id)
-                ->orderBy('section')
-                ->orderBy('display_order')
-                ->get();
-
-            // Render the minute meeting template view
-            $html = view('app.VeselZonAB.BDN.pegawai.5_minutemeetingKickoff.MinuteMeeting', compact(
-                'meeting', 
-                'application', 
-                'attendees', 
-                'extraAttendees', 
-                'allAttendees',
-                'contents'
-            ))->render();
-            
-            return response()->json([
-                'success' => true,
-                'html' => $html
-            ]);
-        } catch (\Exception $e) {
-            Log::error('Error fetching kickoff minute meeting template: ' . $e->getMessage());
-            
-            return response()->json([
-                'success' => false,
-                'message' => 'Ralat memuatkan minit mesyuarat: ' . $e->getMessage()
             ], 500);
         }
     }

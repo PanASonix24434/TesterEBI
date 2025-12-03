@@ -22,7 +22,7 @@
                 </div>
                 <div class="col-md-6">
                     <div class="mb-5 text-right">
-                        <a href="{{ route('pembatalankadpendaftarannelayan.permohonan.create') }}" class="btn btn-secondary btn-sm"><i class="fas fa-plus"></i> <span class="hidden-xs"> Mohon</span></a>
+                        <a href="{{ route('pembatalankadpendaftarannelayan.permohonan.create') }}" class="btn btn-secondary btn-sm"><i class="fas fa-plus"></i> <span class="hidden-xs"> Tambah</span></a>
                     </div>
                 </div>
             </div>
@@ -39,17 +39,11 @@
                                     <table class="table text-nowrap mb-0 table-centered table-hover">
                                         <thead class="table-light">
                                             <tr>
-                                                <th>
-                                                    <div><b>Tarikh</b></div>
-                                                    <div><b>Permohonan</b></div>
-                                                </th>
+                                                <th><b>Tarikh Permohonan</b></th>
                                                 <th><b>No. Rujukan</b></th>
                                                 <th><b>Vesel</b></th>
                                                 <!-- <th><b>Nama Kru</b></th> -->
-                                                <th>
-                                                    <div><b>Pejabat</b></div>
-                                                    <div><b>Perikanan Daerah</b></div>
-                                                </th>
+                                                <th><b>Pejabat Perikanan Daerah</b></th>
                                                 <th><b>Status</b></th>
                                                 <th></th>
                                             </tr>

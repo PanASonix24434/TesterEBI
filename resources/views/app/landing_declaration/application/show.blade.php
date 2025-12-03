@@ -57,8 +57,8 @@
                                     @if ($app->landing_status_id == $statusTidakLengkapId)
                                         <div class="col-sm-12">
                                             <div class="form-group">
-                                                <label>Sebab Tidak Lengkap</label>
-                                                <textarea class="form-control" rows="4" style="background-color: yellow;" disabled>{{ $incompleteLog->remark }}</textarea>
+                                                <label style="color: red;">Sebab Tidak Lengkap</label>
+                                                <textarea class="form-control" rows="4" style="background-color: whitesmoke; color: red;" disabled>{{ $incompleteLog->remark }}</textarea>
                                             </div>
                                         </div>
                                     @endif

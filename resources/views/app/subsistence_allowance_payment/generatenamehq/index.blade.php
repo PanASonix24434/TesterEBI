@@ -12,6 +12,7 @@
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-md-8">
+                        <!-- Page header -->
                         <div class="mb-8">
                             <h3 class="mb-0">Pembayaran Elaun Sara Hidup Nelayan Darat</h3>
                         </div>
@@ -65,6 +66,7 @@
                             </form>
                         </div>
                     </div>
+                    
                     <div class="col-12">
                         <div class="card mb-4">
                             <div class="card-header bg-primary">
@@ -103,14 +105,11 @@
                                                         </span>
                                                     </td>
                                                     <td>
-                                                        <a class="btn btn-sm btn-info" href="{{ route('subsistenceallowancepayment.generateallocation.exportExcelESHND', $data->id) }}" target="_blank">
-                                                            <i class="fas fa-print"></i> Excel
-                                                        </a>
-                                                        <a class="btn btn-sm btn-info" href="{{ route('subsistenceallowancepayment.generatenamehq.print', $data->id) }}" target="_blank">
-                                                            <i class="fas fa-print"></i> Memo
+                                                        <a class="btn btn-sm btn-warning" href="{{ route('subsistenceallowancepayment.generatenamehq.print', $data->id) }}" target="_blank">
+                                                            <i class="fas fa-print"></i>
                                                         </a>
                                                         @if ($data->status == 'Dijana')
-                                                            <a class="btn btn-sm btn-warning" href="{{ route('subsistenceallowancepayment.generatenamehq.edit', $data->id) }}">
+                                                            <a class="btn btn-sm btn-primary" href="{{ route('subsistenceallowancepayment.generatenamehq.edit', $data->id) }}">
                                                                 <i class="fas fa-edit"></i>
                                                             </a>
                                                             <form action="{{ route('subsistenceallowancepayment.generatenamehq.destroy', $data->id) }}" method="POST" style="display:inline;">
@@ -118,10 +117,6 @@
                                                                 @method('DELETE')
                                                                 <button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
                                                             </form>
-                                                        @else
-                                                            <a class="btn btn-sm btn-primary" href="{{ route('subsistenceallowancepayment.generatenamehq.edit', $data->id) }}">
-                                                                <i class="fas fa-search"></i>
-                                                            </a>
                                                         @endif
                                                     </td>
                                                 </tr>
@@ -158,5 +153,14 @@
 
 @push('scripts')
 <script type="text/javascript">
-</script>
+
+        $(document).on('input', "input[type=text]", function () {
+            $(this).val(function (_, val) {
+                return val.toUpperCase();
+            });
+        });
+
+       
+
+</script>   
 @endpush

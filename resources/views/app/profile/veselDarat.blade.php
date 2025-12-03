@@ -212,92 +212,106 @@
                             <!-- Maklumat Individu Content -->
                              <div class="tab-pane fade show active" id="vesel" role="tabpanel" aria-labelledby="vesel-tab">
                              <h6 class="section-title" style="font-weight: bold; font-size: 0.9rem; color: #1070d5; border-bottom: 2px solid #1070d5; padding-bottom: 5px; margin-bottom: 2%;">Butiran Vesel & Jeti Penyimpanan</h6>
-                             @if (!$hasVesselData)
+                             @if(!$profile || is_null($profile->verified_at))
+                                <!-- If verified_at is NULL, hide all input fields and show a message -->
                                 <p class="text-black">Tiada maklumat direkodkan.</p>
+                                <script>
+                                    document.addEventListener("DOMContentLoaded", function() {
+                                        document.querySelectorAll("input[type='radio'], input[type='text']").forEach(input => {
+                                            input.checked = false;
+                                            input.value = "";
+                                        });
+                                    });
+                                </script>
                             @else
-                                <div class="row">
-                                    <div class="col-sm-6">
-                                        <div class="form-group">
-                                            <label for="ada_vesel" style="margin-right: 10%;">Mempunyai Vesel?</label>
-                                            <div class="form-check form-check-inline">
-                                                <input class="form-check-input" type="radio" name="ada_vesel" id="ada" value="ada" {{ $vessel ? 'checked' : '' }} disabled>
-                                                <label class="form-check-label" for="ada">Ya</label>
-                                            </div>
-                                            <div class="form-check form-check-inline">
-                                                <input class="form-check-input" type="radio" name="ada_vesel" id="tiada" value="tiada" {{ !$vessel ? 'checked' : '' }} disabled>
-                                                <label class="form-check-label" for="tiada">Tidak</label>
-                                            </div>
-                                        </div>
-                                    </div>
+                          <div class="row">
+                            <div class="col-sm-6">
+                              <div class="form-group">
+                                <label for="ada_vesel" style="margin-right: 10%;">Mempunyai Vesel?</label>
+                                <div class="form-check form-check-inline">
+                                  <input class="form-check-input" type="radio" name="ada_vesel" id="ada" value="ada" checked disabled>
+                                  <label class="form-check-label" for="ada">Ya</label>
                                 </div>
-
-                                @if (!$vessel)
-                                    <div class="row">
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <label>Kenderaan/Pengangkutan</label>
-                                                <input type="text" class="form-control" value="{{ strtoupper($fishermanInfo->transportation ?? '-') }}" disabled>
-                                            </div>
-                                        </div>
-                                    </div>
-                                @endif
-
-                                @if ($vessel)
-                                    <div class="row">
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <label>No. Pendaftaran Vesel</label>
-                                                <input type="text" class="form-control" value="{{ strtoupper($vessel->registration_number ?? '-') }}" disabled>
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <label>Jenis Kulit</label>
-                                                <input type="text" class="form-control" value="{{ strtoupper($vesselHull->hull_type ?? '-') }}" disabled>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="row">
-                                        <div class="col-sm-12">
-                                            <div class="form-group">
-                                                <label>Butir-butir Vesel</label>
-                                                <table class="table" style="border: 1px solid #D3D3D3; border-collapse: collapse;">
-                                                    <tbody>
-                                                        <tr>
-                                                            <td style="border: 1px solid #D3D3D3;">Panjang (m) :</td>
-                                                            <td style="border: 1px solid #D3D3D3;">
-                                                                <input type="number" class="form-control" value="{{ $vesselHull->length ?? '-' }}" disabled style="color: black; background-color: white;">
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td style="border: 1px solid #D3D3D3;">Jenama Enjin :</td>
-                                                            <td style="border: 1px solid #D3D3D3;">
-                                                                <input type="text" class="form-control" value="{{ strtoupper($vesselEngine->brand ?? '-') }}" disabled style="color: black; background-color: white;">
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td style="border: 1px solid #D3D3D3;">Kuasa Kuda (KK) :</td>
-                                                            <td style="border: 1px solid #D3D3D3;">
-                                                                <input type="text" class="form-control" value="{{ $vesselEngine->horsepower ?? '-' }}" disabled style="color: black; background-color: white;">
-                                                            </td>
-                                                        </tr>
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="row">
-                                        <div class="col-sm-12">
-                                            <div class="form-group">
-                                                <label>Jeti Penyimpanan Vesel (Kg./Kawasan)</label>
-                                                <input type="text" class="form-control" value="{{ strtoupper($jettyOff->jetty->name ?? 'TIDAK DIKETAHUI') }}" disabled>
-                                            </div>
-                                        </div>
-                                    </div>
-                                @endif
-                            @endif
+                                <div class="form-check form-check-inline">
+                                  <input class="form-check-input" type="radio" name="ada_vesel" id="tiada" value="tiada" disabled>
+                                  <label class="form-check-label" for="tiada" >Tidak</label>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row">
+                            <div class="col-sm-6">
+                              <div class="form-group">
+                                <label>Kenderaan/Pengangkutan</label>
+                                <select id="pemilikan1" name="pemilikan[]" class="form-control" disabled>
+                                  <option value="" selected>Pilih Kenderaan/Pengangkutan</option>
+                                  <option value="nelayan_laut"selected>MOTORSIKAL</option>
+                                  <option value="nelayan_darat">Pemohon Lesen Vesel (Nelayan Darat)</option>
+                                  <option value="pengusaha_skl">Pengusaha SKL</option>
+                                  <option value="pemilik_vesel">Pemilik Vesel</option>
+                                  <option value="waris_pentadbir">Waris/Pentadbir Harta</option>
+                              </select>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row">
+                            <div class="col-sm-6">
+                              <div class="form-group">
+                                <label>No. Pendaftaran Vesel</label>
+                                <input type="text" name="nama_syarikat" class="form-control" id="ic" value="PAF 2011" disabled>
+                              </div>
+                            </div>
+                            <div class="col-sm-6">
+                              <div class="form-group">
+                                <label>Jenis Kulit</label>
+                                <select id="kulit" name="kulit" class="form-control" disabled>
+                                  <option value="" >Pilih Jenis Kulit</option>
+                                  <option value="nelayan_laut" selected>TERPAKAI TEMPATAN</option>
+                                  <option value="nelayan_darat">Pemohon Lesen Vesel (Nelayan Darat)</option>
+                                  <option value="pengusaha_skl">Pengusaha SKL</option>
+                                  <option value="pemilik_vesel">Pemilik Vesel</option>
+                                  <option value="waris_pentadbir">Waris/Pentadbir Harta</option>
+                              </select>
+                              </div>
+                            </div>
+                            <div class="col-sm-12">
+                              <div class="form-group">
+                                <label>Butir-butir Vesel</label>
+                                <table class="table" style="border: 1px solid 	#D3D3D3; border-collapse: collapse;">
+                                    <tbody>
+                                      <tr>
+                                        <td style="border: 1px solid #D3D3D3;">Panjang (m) :</td>
+                                        <td style="border: 1px solid #D3D3D3;">
+                                            <input type="number" name="ukuran1" class="form-control" placeholder="" value="12" disabled style="color: black; background-color: white;">
+                                        </td>
+                                    </tr>                      
+                                        <tr>
+                                            <td style="border: 1px solid 	#D3D3D3;">Jenama Enjin :</td>
+                                            <td style="border: 1px solid 	#D3D3D3;">
+                                              <input type="" name="ukuran1" class="form-control" placeholder="" value="YAMAHA" disabled style="color: black; background-color: white;">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="border: 1px solid 	#D3D3D3;">Kuasa Kuda (KK) :</td>
+                                            <td style="border: 1px solid 	#D3D3D3;">
+                                              <input type="number" name="ukuran1" class="form-control" placeholder="" value="25" disabled style="color: black; background-color: white;">
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            </div>
+                          </div>
+                          <div class="row">
+                            <div class="col-sm-12">
+                              <div class="form-group">
+                                <label>Jeti Penyimpanan Vesel (Kg./Kawasan)</label>
+                                <input type="text" name="nama_syarikat" class="form-control" id="ic" value="PENGKALAN NELAYAN BAGAN PASIR B" disabled>
+                              </div>
+                            </div>
+                          </div>
+                          @endif
                             
                           
                           

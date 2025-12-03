@@ -26,7 +26,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
-use Symfony\Component\HttpFoundation\StreamedResponse;
 use Illuminate\Support\Facades\Storage;
 
 class laporanLpiController extends Controller
@@ -40,7 +39,7 @@ class laporanLpiController extends Controller
         $roleName = $user->roles()->pluck('name')->first();
 
         $positiveFeedback = ['803'];
-        $negativeFeedback = ['804-3'];
+        $negativeFeedback = [''];
         $statusCodes      = array_merge($positiveFeedback, $negativeFeedback);
 
         $statusIds = CodeMaster::where('type', 'application_status')
@@ -102,7 +101,7 @@ class laporanLpiController extends Controller
         // ===== [5] Lookup Lists =====
         $equipmentList = darat_equipment_list::where('is_active', true)->pluck('name', 'name');
 
-        // ===== [8] Temp Saved Form Data (from darat_application_temp) =====
+        // ===== [6] Temp Saved Form Data (from darat_application_temp) =====
         $temp = darat_application_temp::where('user_id', $user->id)
             ->where('status', 'pending')
             ->latest()
@@ -121,22 +120,22 @@ class laporanLpiController extends Controller
             ->values()
             ->all();
         $vesselInfo = $formData['tab5_vessel_info'] ?? [];
-        $documents = $formData['tab8_document'] ?? [];
+        $documents = $formData['tab6_document'] ?? [];
 
         // ===== [7] Offline Backup Info (Live DB) =====
-        $userDetail = ProfileUsers::where('user_id', $user->id)->where('is_active', 1)->latest()->first();
-        $fishermanInfoOff = darat_user_fisherman_info::where('user_id', $user->id)->where('is_active', 1)->latest()->first();
+        $userDetail = ProfileUsers::where('user_id', $user->id)->where('is_active', 1)->first();
+        $fishermanInfoOff = darat_user_fisherman_info::where('user_id', $user->id)->where('is_active', 1)->first();
         $aidAgencyOff = $user->fishermanInfo?->aidAgencies ?? collect();
         // $jettyOff = darat_base_jetties::where('user_id', $user->id)->where('is_active', 1)->first();
         $equipmentOff = darat_user_equipment::where('user_id', $user->id)->where('is_active', 1)->get();
-        $vesselOff = darat_vessel::where('user_id', $user->id)->where('is_active', 1)->latest()->first();
+        $vesselOff = darat_vessel::where('user_id', $user->id)->where('is_active', 1)->first();
         $documentOff = darat_document::where('user_id', $user->id)
             ->where('application_type', $this->applicationTypeCode)
             ->where('is_active', 1)
             ->get();
 
         // $inspectionOff = darat_vessel_inspection::where('user_id', $user->id)->where('is_active', 1)->first();
-        $jetty = darat_base_jetties::with(['state', 'district', 'jetty', 'river'])->where('user_id', $user->id)->where('is_active', 1)->latest()->first();
+        $jetty = darat_base_jetties::with(['state', 'district', 'jetty', 'river'])->where('user_id', $user->id)->where('is_active', 1)->first();
 
         $vessel = darat_vessel::where('user_id', $user->id)->latest()->first();
 
@@ -145,6 +144,8 @@ class laporanLpiController extends Controller
         $mainInspectionEquipment = darat_inspection_equipment::where('application_id', $application->id)->where('type', 'UTAMA')->first();
 
         $additionalInspectionEquipment = darat_inspection_equipment::where('application_id', $application->id)->where('type', 'TAMBAHAN')->get();
+
+        //    dd($mainInspectionEquipment);
 
         // ===== [8] Return to View =====
         return view('app.NelayanDarat.kadPendaftaran.pegawai.3_laporanLpi.create', compact(
@@ -201,7 +202,7 @@ class laporanLpiController extends Controller
                 'panjang'                     => 'nullable|numeric',
                 'lebar'                       => 'nullable|numeric',
                 'dalam'                       => 'nullable|numeric',
-                'overall_image_path'          => 'nullable|file|max:5120',
+                'overall_image_path'          => 'nullable|image|mimes:jpg,jpeg,png|max:2047',
             ]);
 
             $application = darat_application::findOrFail($id);
@@ -242,6 +243,34 @@ class laporanLpiController extends Controller
                 ]);
             }
 
+            // $temp = darat_application_temp::where('application_id', $application->id)
+            //     ->where('status', 'pending')
+            //     ->latest()
+            //     ->first();
+
+            // if ($temp) {
+            //     $formData = json_decode($temp->form_data ?? '{}', true);
+
+            //     $existingVesselInfo = $formData['tab5_vessel_info'] ?? [];
+
+            //     $formData['tab5_vessel_info'] = array_merge($existingVesselInfo, [
+            //         'vessel_origin'               => $request->vessel_origin,
+            //         'hull_type'                   => $request->jenis_kulit,
+            //         'drilled'                     => $request->ditebuk,
+            //         'brightly_painted'            => $request->dicat_dengan_terang,
+            //         'vessel_registration_remarks' => $request->no_pendaftaran_vesel_ulasan,
+            //         'length'                      => $request->panjang,
+            //         'width'                       => $request->lebar,
+            //         'depth'                       => $request->dalam,
+            //         'overall_image_path'          => $inspection->overall_image_path ?? null,
+            //     ]);
+
+            //     $temp->update([
+            //         'form_data'  => json_encode($formData),
+            //         'updated_by' => auth()->id(),
+            //     ]);
+            // }
+
             DB::commit();
 
             return redirect()->back()->with('success', 'Berjaya disimpan.');
@@ -264,8 +293,8 @@ class laporanLpiController extends Controller
                 'engine_model'             => 'nullable|string|max:255',
                 'horsepower'               => 'nullable|string|max:255',
                 'engine_number'            => 'nullable|string|max:255',
-                'engine_image_path'        => 'nullable|file|max:5120',
-                'engine_number_image_path' => 'nullable|file|max:5120',
+                'engine_image_path'        => 'nullable|image|mimes:jpg,jpeg,png|max:2047',
+                'engine_number_image_path' => 'nullable|image|mimes:jpg,jpeg,png|max:2047',
             ]);
 
             $inspection = darat_vessel_inspection::where('application_id', $application->id)->first();
@@ -286,9 +315,8 @@ class laporanLpiController extends Controller
             }
 
             darat_vessel_inspection::updateOrCreate(
-                ['application_id' => $application->id],
+                ['application_id' => $application->id, 'user_id' => $user->id,],
                 [
-                    'user_id' => $user->id,
                     'engine_brand'             => $request->engine_brand,
                     'engine_model'             => $request->engine_model,
                     'horsepower'               => $request->horsepower,
@@ -346,7 +374,7 @@ class laporanLpiController extends Controller
                 'safety_jacket_status'     => 'required|in:0,1',
                 'safety_jacket_quantity'   => 'nullable|integer|min:0',
                 'safety_jacket_condition'  => 'nullable|string',
-                'safety_jacket_image_path' => 'nullable|file|max:5120',
+                'safety_jacket_image_path' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2047',
             ]);
 
             $inspection = darat_vessel_inspection::where('application_id', $application->id)->first();
@@ -382,42 +410,31 @@ class laporanLpiController extends Controller
         }
     }
 
-    public function storePeralatanMenangkapIkan(Request $request, $id)
+        public function storePeralatanMenangkapIkan(Request $request, $id)
     {
         DB::beginTransaction();
 
         try {
             $application = darat_application::findOrFail($id);
-            // $inspection = darat_vessel_inspection::where('application_id', $application->id)->firstOrFail();
+            $inspection = darat_vessel_inspection::where('application_id', $application->id)->firstOrFail();
             $userId = $application->user_id;
 
             // Validation
             $validated = $request->validate([
                 'main.name' => 'nullable|string|max:255',
                 'main.quantity' => 'nullable|integer|min:1',
-                'main.file' => 'nullable|file|max:5120',
+                'main.file' => 'nullable|file|mimes:jpg,jpeg,png,pdf,docx|max:5120',
 
                 'additional' => 'nullable|array|max:5',
                 'additional.*.name' => 'nullable|string|max:255',
                 'additional.*.quantity' => 'nullable|integer|min:1|required_if:additional.*.name,!=,',
-                'additional.*.file' => 'nullable|file|max:5120|required_if:additional.*.name,!=,',
+                'additional.*.file' => 'nullable|file|mimes:jpg,jpeg,png,pdf,docx|max:5120|required_if:additional.*.name,!=,',
 
                 'found_item_name' => 'nullable|array',
                 'found_item_name.*' => 'nullable|string|max:255',
                 'found_item_quantity' => 'nullable|array',
                 'found_item_quantity.*' => 'nullable|integer|min:1',
             ]);
-
-            $inspection = darat_vessel_inspection::updateOrCreate(
-                [
-                    'application_id' => $application->id,
-                ],
-                [
-                    'user_id' => $userId,
-                    'updated_by' => auth()->id(),
-                    'created_by' => auth()->id(),
-                ]
-            );
 
             // MAIN equipment - Only one item
             $main = $request->input('main');
@@ -511,26 +528,28 @@ class laporanLpiController extends Controller
         }
     }
 
+
     public function storePengesahanPemeriksaan(Request $request, $id)
     {
         DB::beginTransaction();
 
         $application = darat_application::findOrFail($id);
         $user = $application->user;
+        $inspection = darat_vessel_inspection::where('application_id', $application->id)->firstOrFail();
 
         try {
             $application = darat_application::findOrFail($id);
 
             $request->validate([
-                'keadaan_vesel'              => 'nullable|string|max:255',
+                'keadaan_vesel'              => 'nullable   |string|max:255',
                 'inspection_date'            => 'required|date',
                 'inspection_location'        => 'required|string|max:255',
                 'is_support'                 => 'required|in:1,0',
                 'inspection_summary'         => 'nullable|string',
 
-                'attendance_form_path'       => 'nullable|file|max:5120',
-                // 'vessel_image_path'          => 'nullable|file|max:5120',
-                'inspector_owner_image_path' => 'nullable|file|max:5120',
+                'attendance_form_path'       => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2047',
+                'vessel_image_path'          => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2047',
+                'inspector_owner_image_path' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2047',
             ]);
 
             $attendanceForm = $inspection->attendance_form_path ?? null;
@@ -544,12 +563,12 @@ class laporanLpiController extends Controller
                 $attendanceForm = $file->storeAs('inspection', $uniqueName, 'public');
             }
 
-            // if ($request->hasFile('vessel_image_path')) {
-            //     $file = $request->file('vessel_image_path');
-            //     $originalName = $file->getClientOriginalName();
-            //     $uniqueName = time() . '_' . $originalName;
-            //     $vesselImage = $file->storeAs('inspection', $uniqueName, 'public');
-            // }
+            if ($request->hasFile('vessel_image_path')) {
+                $file = $request->file('vessel_image_path');
+                $originalName = $file->getClientOriginalName();
+                $uniqueName = time() . '_' . $originalName;
+                $vesselImage = $file->storeAs('inspection', $uniqueName, 'public');
+            }
 
             if ($request->hasFile('inspector_owner_image_path')) {
                 $file = $request->file('inspector_owner_image_path');
@@ -559,7 +578,7 @@ class laporanLpiController extends Controller
             }
 
             // Set valid_date based on inspection_date
-            $validDate = Carbon::parse($request->inspection_date)->addMonths(8)->toDateString();
+            $validDate = Carbon::parse($request->inspection_date)->addMonths(6)->toDateString();
 
             darat_vessel_inspection::updateOrCreate(
                 ['application_id' => $application->id, 'user_id'                   => $user->id,],
@@ -577,7 +596,7 @@ class laporanLpiController extends Controller
                     'is_active' => false,
 
                     'updated_by'                 => auth()->id(),
-                    'created_by'                 => auth()->id(),
+                    'created_by'                 => $inspection?->created_by ?? auth()->id(),
                 ]
             );
 
@@ -600,7 +619,7 @@ class laporanLpiController extends Controller
             $user = $application->user;
 
             // Set the status code for the application
-            $statusCode = '804';
+            $statusCode = 804;
             $statusId = CodeMaster::where('type', 'application_status')
                 ->where('code', $statusCode)
                 ->value('id');
@@ -611,16 +630,11 @@ class laporanLpiController extends Controller
                 'updated_by' => auth()->id(),
             ]);
 
-            $inspection = darat_vessel_inspection::where('application_id', $application->id)
-            ->latest()
-            ->first();
-
             // Log the action
             darat_application_log::create([
                 'application_id' => $application->id,
                 'application_status_id' => $statusId,
                 'created_by' => auth()->id(),
-                'remarks' => $inspection->remarks,
                 'is_active' => true,
             ]);
 
@@ -651,68 +665,56 @@ class laporanLpiController extends Controller
 
     public function viewInspection(Request $request)
     {
-        $id    = $request->query('id');
+        $id = $request->query('id');
         $field = $request->query('field');
 
         if (empty($id) || empty($field)) {
-            abort(404, 'Fail atau Imej Tidak Dijumpai.');
+            abort(400, 'ID dan medan fail diperlukan.');
         }
 
         $inspection = darat_vessel_inspection::findOrFail($id);
-        $filePath   = $inspection->{$field};
+        $filePath = $inspection->{$field};
 
-        if (empty($filePath)) {
+        if (empty($filePath) || !Storage::disk('public')->exists($filePath)) {
             abort(404, 'Fail tidak dijumpai.');
         }
 
-        $fullPath = storage_path('app/public/' . ltrim($filePath, '/'));
+        $mimeType = Storage::disk('public')->mimeType($filePath);
+        $file = Storage::disk('public')->path($filePath);
 
-        if (!file_exists($fullPath)) {
-            abort(404, 'Fail tidak dijumpai.');
-        }
-
-        if (ob_get_level()) {
-            ob_end_clean();
-        }
-
-        return new StreamedResponse(function () use ($fullPath) {
-            readfile($fullPath);
-        }, 200, [
-            'Content-Type'        => mime_content_type($fullPath),
-            'Content-Disposition' => 'inline; filename="' . basename($fullPath) . '"',
-            'Content-Length'      => filesize($fullPath),
-            'Accept-Ranges'       => 'bytes',
+        return response()->file($file, [
+            'Content-Type' => $mimeType,
+            'Content-Disposition' => 'inline; filename="' . basename($filePath) . '"',
         ]);
     }
 
     public function viewEquipment(Request $request)
     {
-        $id   = $request->query('id');
+        $id = $request->query('id');
         $type = $request->query('type');
+
+        if (empty($id) || empty($type)) {
+            abort(400, 'Parameter ID dan jenis peralatan diperlukan.');
+        }
 
         $equipment = darat_inspection_equipment::findOrFail($id);
 
-        if ($equipment->type !== $type || empty($equipment->file_path)) {
+        if ($equipment->type !== $type) {
+            abort(403, 'Jenis peralatan tidak sah.');
+        }
+
+        $filePath = $equipment->file_path;
+
+        if (empty($filePath) || !Storage::disk('public')->exists($filePath)) {
             abort(404, 'Fail tidak dijumpai.');
         }
 
-        $fullPath = storage_path('app/public/' . ltrim($equipment->file_path, '/'));
+        $mimeType = Storage::disk('public')->mimeType($filePath);
+        $file = Storage::disk('public')->path($filePath);
 
-        if (!file_exists($fullPath)) {
-            abort(404, 'Fail tidak dijumpai.');
-        }
-
-        if (ob_get_level()) {
-            ob_end_clean();
-        }
-
-        return new StreamedResponse(function () use ($fullPath) {
-            readfile($fullPath);
-        }, 200, [
-            'Content-Type'        => mime_content_type($fullPath),
-            'Content-Disposition' => 'inline; filename="' . basename($fullPath) . '"',
-            'Content-Length'      => filesize($fullPath),
-            'Accept-Ranges'       => 'bytes',
+        return response()->file($file, [
+            'Content-Type' => $mimeType,
+            'Content-Disposition' => 'inline; filename="' . basename($filePath) . '"',
         ]);
     }
 

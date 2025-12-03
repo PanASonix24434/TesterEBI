@@ -28,8 +28,6 @@ use App\Models\PP_PPV_04_A\ppv04aVesselLog;
 use App\Models\PP_PPV_04_A\ppv04aVesselExtraFile;
 
 use App\Models\User;
-use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Arr;
 
 
 
@@ -38,12 +36,12 @@ class SemakanUlasan04AController extends Controller
     
     public function index()
     {
-        // 1. Get the ID for the 'ppv04a-BDN' application type from CodeMaster
+        // 1. Get the ID for the 'ppv04a-TT' application type from CodeMaster
         $ppv04aTtCodeId = CodeMaster::where('code', 'ppv04a-BDN')->value('id');
 
-        // Handle case where 'ppv04a-BDN' code might not exist (important for robustness)
+        // Handle case where 'ppv04a-TT' code might not exist (important for robustness)
         if (is_null($ppv04aTtCodeId)) {
-            Log::error("Code 'ppv04a-BDN' not found in CodeMaster table. Cannot filter applications.");
+            Log::error("Code 'ppv04a-TT' not found in CodeMaster table. Cannot filter applications.");
             // Return an empty paginated collection to prevent errors on the view
             return ppv04aVesselApplication::whereRaw('0 = 1')->paginate(10); // Return empty paginator
         }
@@ -81,62 +79,19 @@ class SemakanUlasan04AController extends Controller
         return view('app.application.PP_PPV_04_A.index2', compact('reviews'));
     }
 
-//     public function create($id)
-//     {
-//         $application = ppv04aVesselApplication::with(['user', 'vessel', 'applicationStatus'])->findOrFail($id);
+    public function create($id)
+    {
+        $application = ppv04aVesselApplication::with(['user', 'vessel', 'applicationStatus'])->findOrFail($id);
 
-//         // $log = ppv04aVesselLog::where('application_id', $id)->where('application_status_id', $application->application_status_id)->orderBy('created_at', 'desc')->first();
-//         //     $logs = ppv04aVesselLog::with(['applicationStatus', 'creator'])
-//         // ->where('application_id', $application->id)
-//         // ->orderBy('created_at', 'desc')
-//         // ->get();
+        $log = ppv04aVesselLog::where('application_id', $id)->where('application_status_id', $application->application_status_id)->orderBy('created_at', 'desc')->first();
 
-//         $logs = \App\Models\ppv04aVesselLog::where('application_id', $applicationId)
-//     ->orderBy('created_at', 'desc')
-//     ->get()
-//     ->toArray();
+        $vessels = Vessel::where('id', $application->vessel_id)->first();
 
-// dd($logs);
+        // Get existing extra files for this application
+        $extraFiles = ppv04aVesselExtraFile::where('application_id', $id)->get();
 
-//         $vessels = Vessel::where('id', $application->vessel_id)->first();
-
-//         // Get existing extra files for this application
-//         $extraFiles = ppv04aVesselExtraFile::where('application_id', $id)->get();
-
-//         return view('app.application.PP_PPV_04_A.semakanulasan', compact('application', 'vessels', 'logs', 'extraFiles'));
-//     }
-
-public function create($id)
-{
-    // $application = ppv04aVesselApplication::with(['user', 'vessel', 'applicationStatus'])
-    //     ->findOrFail($id);
-    $application = ppv04aVesselApplication::with([
-        'user',
-        'vessel',
-        'applicationStatus',
-        'extraFiles',      // ⬅️ eager load
-    ])->findOrFail($id);
-
-$extraFiles = $application->extraFiles;
-
-    $logs = ppv04aVesselLog::with(['applicationStatus', 'creator'])
-        ->where('application_id', $application->id)
-        ->orderBy('created_at', 'desc')
-        ->get();
-
-    $vessels = Vessel::where('id', $application->vessel_id)->first();
-
-    // $extraFiles = ppv04aVesselExtraFile::where('application_id', $id)->get();
-
-        // $extraFiles = ppv04aVesselExtraFile::where('application_id', $application->id)
-        // ->get();
-
-    return view(
-        'app.application.PP_PPV_04_A.semakanulasan',
-        compact('application', 'vessels', 'logs', 'extraFiles')
-    );
-}
-
+        return view('app.application.PP_PPV_04_A.semakanulasan', compact('application', 'vessels', 'log', 'extraFiles'));
+    }
 
     // Alias to support route name 'semakan.check'
     public function check($id)
@@ -179,22 +134,6 @@ $extraFiles = $application->extraFiles;
         return \Storage::disk('public')->download($path);
     }
 
-    public function viewExtraFile(Request $request)
-    {
-        $request->validate([
-            'path' => 'required|string',
-        ]);
-
-        $decodedPath = base64_decode($request->input('path'), true);
-        if ($decodedPath === false || !$decodedPath || !Storage::disk('public')->exists($decodedPath)) {
-            return abort(404, 'Dokumen tidak dijumpai.');
-        }
-
-        $mime = Storage::disk('public')->mimeType($decodedPath) ?: 'application/octet-stream';
-        $content = Storage::disk('public')->get($decodedPath);
-        return response($content, 200)->header('Content-Type', $mime);
-    }
-
     private function resolveDocumentPath(ppv04aVesselApplication $app, string $requestedField): ?string
     {
         // Support legacy aliases used in the Blade
@@ -205,276 +144,179 @@ $extraFiles = $application->extraFiles;
         $field = $map[$requestedField] ?? $requestedField;
         return $app->{$field} ?? null;
     }
-    // public function save(Request $request, $id)
-    // {
-    //     $appId = $id ?? $request->route('id') ?? $request->input('id');
-    //     $application = ppv04aVesselApplication::findOrFail($appId);
+    public function save(Request $request, $id)
+    {
+        $application = ppv04aVesselApplication::findOrFail($request->id);
 
-    //     $validated = $request->validate([
-    //         'review_status' => 'required|in:1,0',
-    //         'ulasan' => 'nullable|string|max:255',
-    //         'additional_files' => 'nullable|array',
-    //         'additional_files.*.file' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:16384',
-    //         'additional_files.*.name' => 'nullable|string|max:255',
-    //     ]);
+        $validated = $request->validate([
+            'review_status' => 'required|in:1,0',
+            'ulasan' => 'nullable|string|max:255',
+            'additional_files' => 'nullable|array',
+            'additional_files.*.file' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:16384',
+            'additional_files.*.name' => 'nullable|string|max:255',
+        ]);
 
-    //     DB::beginTransaction();
-    //     try {
-    //         $log = ppv04aVesselLog::updateOrCreate(
-    //             [
-    //                 'application_id' => $application->id,
-    //                 'created_by' => Auth::user()->id,
-    //                 'is_active' => 0, // Only one draft per user per application
-    //             ],
-    //             [
-    //                 'application_status_id' => $application->application_status_id,
-    //                 'review_flag' => $validated['review_status'],
-    //                 'sequence_no' => '101',
-    //                 'remarks' => $validated['ulasan'],
-    //                 'created_at' => now(),
-    //             ]
-    //         );
+        DB::beginTransaction();
+        try {
+            $log = ppv04aVesselLog::updateOrCreate(
+                [
+                    'application_id' => $application->id,
+                    'created_by' => Auth::user()->id,
+                    'is_active' => 0, // Only one draft per user per application
+                ],
+                [
+                    'application_status_id' => $application->application_status_id,
+                    'review_flag' => $validated['review_status'],
+                    'sequence_no' => '101',
+                    'remarks' => $validated['ulasan'],
+                    'created_at' => now(),
+                ]
+            );
 
-    //         $this->persistAdditionalFiles($application, $request);
-
-    //         DB::commit();
-    //         return redirect()->route('permohonan-vesel.semakan-dokumen.index2')->with('success', 'Draf berjaya disimpan!');
-
-    //     } catch (\Exception $e) {
-    //         DB::rollBack();
-    //         Log::error('Error saving draft: ' . $e->getMessage());
-    //         return redirect()->back()->with('error', 'Ralat berlaku semasa menyimpan draf. Sila cuba lagi.')->withInput();
-    //     }
-    // }
-    
-    // public function submit(Request $request, $id)
-    // {
-    //     // Route param is {id}; fall back to request->id if needed
-    //     $appId = $id ?? $request->route('id') ?? $request->input('id');
-    //     $application = ppv04aVesselApplication::findOrFail($appId);
-
-    // //         // DEBUG: what is coming from the form?
-    // // dd([
-    // //     'all'            => $request->all(),
-    // //     'review_status'  => $request->input('review_status'),
-    // // ]);
-
-    //     $validated = $request->validate([
-    //         'review_status' => 'required|in:1,0',
-    //         'ulasan' => 'nullable|string|max:255',
-    //         'additional_files' => 'nullable|array',
-    //         'additional_files.*.file' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:16384',
-    //         'additional_files.*.name' => 'nullable|string|max:255',
-    //     ]);
-
-    //     DB::beginTransaction();
-    //     try {
-            
-
-    //         $log = ppv04aVesselLog::where([
-    //             'application_id' => $application->id,
-    //             'is_active' => 0,
-    //         ])->first();
-            
-    //         if ($log) {
-    //             $log->update([
-    //                 'application_status_id' => $application->application_status_id,
-    //                 'review_flag' => $validated['review_status'],
-    //                 'remarks' => $validated['ulasan'],
-    //                 'sequence_no' => '101',
-    //                 'is_active' => 1,
-    //                 'created_at' => now(),
-    //             ]);
-    //         } else {
-    //             $log = ppv04aVesselLog::create([
-    //                 'application_id' => $application->id,
-    //                 'created_by' => Auth::user()->id,
-    //                 'is_active' => 1,
-    //                 'application_status_id' => $application->application_status_id,
-    //                 'review_flag' => $validated['review_status'],
-    //                 'remarks' => $validated['ulasan'],
-    //                 'sequence_no' => '101',
-    //                 'created_at' => now(),
-    //             ]);
-    //         }
-
-    //         $this->persistAdditionalFiles($application, $request);
-
-    //         if ($validated['review_status'] == '1') {
-    //             $nextStepStatus = $this->getCodeMasterStatus('102', 'Semakan Lengkap', 102);
-
-    //             if (!$nextStepStatus) {
-    //                 throw new \RuntimeException(
-    //                     "CodeMaster entry for code '102' and type 'ppv04a-BDN' not found."
-    //                 );
-    //             }
-
-    //             $application->update([
-    //                 'updated_at' => now(),
-    //                 'is_complete' => 1,
-    //                 'sequence_no' => '102',
-    //                 'status' => 'Semakan Lengkap',
-    //                 'application_status_id' => $nextStepStatus->id,
-    //             ]);
-
-    //             $log->update([
-    //                 'application_status_id' => $nextStepStatus->id,
-    //                 'sequence_no' => '102',
-    //                 'is_active' => 1,
-    //                 'updated_at' => now(),
-    //             ]);
-    //         } else {
-    //             $failStatus = $this->getCodeMasterStatus('132', 'Tidak Lengkap - Semakan Dokumen', 132);
-
-    //             if (!$failStatus) {
-    //                 throw new \RuntimeException(
-    //                     "CodeMaster entry for code '132' and type 'ppv04a-BDN' not found."
-    //                 );
-    //             }
-
-    //             $application->update([
-    //                 'updated_at' => now(),
-    //                 'is_complete' => 0,
-    //                 'sequence_no' => '132',
-    //                 'status' => 'Tidak Lengkap - Semakan Dokumen',
-    //                 'application_status_id' => $failStatus->id,
-    //             ]);
-
-    //             $log->update([
-    //                 'application_status_id' => $failStatus->id,
-    //                 'sequence_no' => '132',
-    //                 'is_active' => 1,
-    //                 'updated_at' => now(),
-    //             ]);
-    //         }
-
-    //         DB::commit();
-    //         return redirect()->route('permohonan-vesel.semakan-dokumen.index2')->with('success', 'Semakan berjaya disimpan!');
-
-    //     } catch (\Exception $e) {
-    //         DB::rollBack();
-    //         Log::error('Error submitting review: ' . $e->getMessage());
-    //         return redirect()->back()->with('error', 'Ralat berlaku semasa menghantar semakan. Sila cuba lagi.')->withInput();
-    //     }
-    // }
-
-public function submit(Request $request, $id)
-{
-    $appId = $id ?? $request->route('id') ?? $request->input('id');
-    $application = ppv04aVesselApplication::findOrFail($appId);
-
-    $validated = $request->validate([
-        'review_status' => 'required|in:1,0',
-        'ulasan' => 'nullable|string|max:255',
-        'additional_files' => 'nullable|array',
-        'additional_files.*.file' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:16384',
-        'additional_files.*.name' => 'nullable|string|max:255',
-    ]);
-
-    $reviewStatus = (int) $validated['review_status'];
-
-    DB::beginTransaction();
-    try {
-
-        // Find latest unactivated log (draft)
-        $log = ppv04aVesselLog::where([
-            'application_id' => $application->id,
-            'is_active' => 0,
-        ])->first();
-
-        // If exist → update, else create new
-        if ($log) {
-            $log->update([
-                'application_status_id' => $application->application_status_id,
-                'review_flag' => $reviewStatus,
-                'remarks' => $validated['ulasan'],
-                'sequence_no' => '101',
-                'is_active' => 1,
-                'updated_at' => now(),
-            ]);
-        } else {
-            $log = ppv04aVesselLog::create([
-                'application_id' => $application->id,
-                'created_by' => Auth::id(),
-                'is_active' => 1,
-                'application_status_id' => $application->application_status_id,
-                'review_flag' => $reviewStatus,
-                'remarks' => $validated['ulasan'],
-                'sequence_no' => '101',
-            ]);
-        }
-
-        // Save additional files
-        $this->persistAdditionalFiles($application, $request);
-
-        // ==========================
-        // BRANCH: LENGKAP (102)
-        // ==========================
-        if ($reviewStatus === 1) {
-
-            $next = $this->getCodeMasterStatus('102', 'Semakan Lengkap', 102);
-
-            if (!$next) {
-                throw new \RuntimeException("CodeMaster '102' missing.");
+            // Handle additional files for draft
+            if ($request->hasFile('additional_files')) {
+                foreach ($request->file('additional_files') as $index => $fileData) {
+                    if (isset($fileData['file']) && $fileData['file']->isValid()) {
+                        $filePath = $fileData['file']->store('additional_files', 'public');
+                        $fileName = $fileData['name'] ?? $fileData['file']->getClientOriginalName();
+                        
+                        ppv04aVesselExtraFile::create([
+                            'application_id' => $application->id,
+                            'file_path' => $filePath,
+                            'file_name' => $fileName,
+                        ]);
+                    }
+                }
             }
 
-            $application->update([
-                'is_complete' => 1,
-                'sequence_no' => '102',
-                'status' => 'Semakan Lengkap',
-                'application_status_id' => $next->id,
-                'updated_at' => now(),
-            ]);
+            DB::commit();
+            return redirect()->route('permohonan-vesel.semakan-dokumen.index2')->with('success', 'Draf berjaya disimpan!');
 
-            $log->update([
-                'application_status_id' => $next->id,
-                'sequence_no' => '102',
-                'updated_at' => now(),
-            ]);
-
-        // ==========================
-        // BRANCH: TIDAK LENGKAP (132)
-        // ==========================
-        } else {
-
-            $fail = $this->getCodeMasterStatus('132', 'Tidak Lengkap - Semakan Dokumen', 132);
-
-            if (!$fail) {
-                throw new \RuntimeException("CodeMaster '132' missing.");
-            }
-
-            $application->update([
-                'is_complete' => 0,
-                'sequence_no' => '132',
-                'status' => 'Tidak Lengkap - Semakan Dokumen',
-                'application_status_id' => $fail->id,
-                'updated_at' => now(),
-            ]);
-
-            $log->update([
-                'application_status_id' => $fail->id,
-                'sequence_no' => '132',
-                'updated_at' => now(),
-            ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error('Error saving draft: ' . $e->getMessage());
+            return redirect()->back()->with('error', 'Ralat berlaku semasa menyimpan draf. Sila cuba lagi.')->withInput();
         }
-
-        DB::commit();
-
-        return redirect()
-            ->route('permohonan-vesel.semakan-dokumen.index2')
-            ->with('success', 'Semakan berjaya disimpan!');
-
-    } catch (\Exception $e) {
-        DB::rollBack();
-        Log::error('Submit error: ' . $e->getMessage());
-        return redirect()->back()->with('error', 'Ralat berlaku.')->withInput();
     }
-}
+    
+    public function submit(Request $request, $id)
+    {
+        // Route param is {id}; fall back to request->id if needed
+        $appId = $id ?? $request->route('id') ?? $request->input('id');
+        $application = ppv04aVesselApplication::findOrFail($appId);
 
+        $validated = $request->validate([
+            'review_status' => 'required|in:1,0',
+            'ulasan' => 'nullable|string|max:255',
+            'additional_files' => 'nullable|array',
+            'additional_files.*.file' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:16384',
+            'additional_files.*.name' => 'nullable|string|max:255',
+        ]);
 
+        DB::beginTransaction();
+        try {
+            
 
+            $log = ppv04aVesselLog::where([
+                'application_id' => $application->id,
+                'is_active' => 0,
+            ])->first();
+            
+            if ($log) {
+                $log->update([
+                    'application_status_id' => $application->application_status_id,
+                    'review_flag' => $validated['review_status'],
+                    'remarks' => $validated['ulasan'],
+                    'sequence_no' => '101',
+                    'is_active' => 1,
+                    'created_at' => now(),
+                ]);
+            } else {
+                $log = ppv04aVesselLog::create([
+                    'application_id' => $application->id,
+                    'created_by' => Auth::user()->id,
+                    'is_active' => 1,
+                    'application_status_id' => $application->application_status_id,
+                    'review_flag' => $validated['review_status'],
+                    'remarks' => $validated['ulasan'],
+                    'sequence_no' => '101',
+                    'created_at' => now(),
+                ]);
+            }
 
+            // Handle additional files
+            if ($request->hasFile('additional_files')) {
+                foreach ($request->file('additional_files') as $index => $fileData) {
+                    if (isset($fileData['file']) && $fileData['file']->isValid()) {
+                        $filePath = $fileData['file']->store('additional_files', 'public');
+                        $fileName = $fileData['name'] ?? $fileData['file']->getClientOriginalName();
+                        
+                        ppv04aVesselExtraFile::create([
+                            'application_id' => $application->id,
+                            'file_path' => $filePath,
+                            'file_name' => $fileName,
+                        ]);
+                    }
+                }
+            }
 
+            if ($validated['review_status'] == '1') {
+                $nextStepStatus = $this->getCodeMasterStatus('102', 'Semakan Lengkap', 102);
+
+                if (!$nextStepStatus) {
+                    throw new \RuntimeException(
+                        "CodeMaster entry for code '102' and type 'ppv04a-BDN' not found."
+                    );
+                }
+
+                $application->update([
+                    'updated_at' => now(),
+                    'is_complete' => 1,
+                    'sequence_no' => '102',
+                    'status' => 'Semakan Lengkap',
+                    'application_status_id' => $nextStepStatus->id,
+                ]);
+
+                $log->update([
+                    'application_status_id' => $nextStepStatus->id,
+                    'sequence_no' => '102',
+                    'is_active' => 1,
+                    'updated_at' => now(),
+                ]);
+            } else {
+                $failStatus = $this->getCodeMasterStatus('132', 'Tidak Lengkap - Semakan Dokumen', 132);
+
+                if (!$failStatus) {
+                    throw new \RuntimeException(
+                        "CodeMaster entry for code '132' and type 'ppv04a-BDN' not found."
+                    );
+                }
+
+                $application->update([
+                    'updated_at' => now(),
+                    'is_complete' => 0,
+                    'sequence_no' => '132',
+                    'status' => 'Tidak Lengkap - Semakan Dokumen',
+                    'application_status_id' => $failStatus->id,
+                ]);
+
+                $log->update([
+                    'application_status_id' => $failStatus->id,
+                    'sequence_no' => '132',
+                    'is_active' => 1,
+                    'updated_at' => now(),
+                ]);
+            }
+
+            DB::commit();
+            return redirect()->route('permohonan-vesel.semakan-dokumen.index2')->with('success', 'Semakan berjaya disimpan!');
+
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error('Error submitting review: ' . $e->getMessage());
+            return redirect()->back()->with('error', 'Ralat berlaku semasa menghantar semakan. Sila cuba lagi.')->withInput();
+        }
+    }
     private function getCodeMasterStatus(string $code, string $name, ?int $order = null): ?CodeMaster
     {
         $status = CodeMaster::where('type', 'ppv04a-BDN')
@@ -489,32 +331,6 @@ public function submit(Request $request, $id)
         }
 
         return $status;
-    }
-
-    private function persistAdditionalFiles(ppv04aVesselApplication $application, Request $request): void
-    {
-        $fileInputs = $request->file('additional_files', []);
-        $dataGroups = $request->input('additional_files', []);
-
-        foreach ($dataGroups as $index => $inputGroup) {
-            /** @var UploadedFile|null $uploaded */
-            $uploaded = Arr::get($fileInputs, "$index.file");
-            if (!($uploaded instanceof UploadedFile) || !$uploaded->isValid()) {
-                continue;
-            }
-
-            $filePath = $uploaded->store('additional_files', 'public');
-            $fileName = trim((string) ($inputGroup['name'] ?? ''));
-            if ($fileName === '') {
-                $fileName = $uploaded->getClientOriginalName();
-            }
-
-            ppv04aVesselExtraFile::create([
-                'application_id' => $application->id,
-                'file_path' => $filePath,
-                'file_name' => $fileName,
-            ]);
-        }
     }
 }
     

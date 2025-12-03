@@ -18,27 +18,24 @@ class permohonanController extends Controller
 public function index()
     {
 
-        // 1. Get the ID of the 'PPV03B' code from CodeMaster
+        // 1. Get the ID of the 'VeselZonAB-TT' code from CodeMaster
         // Use value('id') to get just the ID, and first() for a single record.
-        // Handle case where 'PPV03B' code might not exist.
-        $mppiTtCodeId = CodeMaster::where('code', 'PPV03A')->value('id');
+        // Handle case where 'VeselZonAB-TT' code might not exist.
+        $mppiTtCodeId = CodeMaster::where('code', 'VeselZonAB-BDN')->value('id');
 
         // If the CodeMaster entry doesn't exist, return an empty paginated collection
         // or handle the error as appropriate for your application.
         if (is_null($mppiTtCodeId)) {
-            // Log::error("Code 'PPV03B' not found in CodeMaster table."); // Example for logging
+            // Log::error("Code 'VeselZonAB-TT' not found in CodeMaster table."); // Example for logging
             $applications = ZonABVesselApplication::whereRaw('0 = 1')->paginate(10); // Returns an empty paginated collection
             $statuses = collect(); // Returns an empty collection for statuses
             return view('app.mppiVessel.TT.pemohon.1_permohonan.index', compact('applications', 'statuses'));
         }
 
         // 2. Build the main query for applications
-        $applicationsQuery = ZonABVesselApplication::with(['user', 'vessel', 'applicationStatus'])
+        $applicationsQuery = ZonABVesselApplication::with(['user', 'vessel'])
             // Filter by the correct foreign key linking to CodeMaster (e.g., 'application_type_id')
             ->where('application_type_id', $mppiTtCodeId)
-            ->whereHas('applicationStatus', function($query) {
-                $query->where('type', 'PPV03A');
-            })
             ->orderBy('created_at', 'desc');
 
         // 3. Conditionally filter by authenticated user (if it's a "pemohon" view)
@@ -51,8 +48,8 @@ public function index()
         // 4. Apply pagination to the filtered and eager-loaded query
         $applications = $applicationsQuery->paginate(10);
 
-        // 5. Get distinct statuses (consider if you need statuses for only PPV03B applications or all)
-        // If statuses are relevant only to 'PPV03B' applications:
+        // 5. Get distinct statuses (consider if you need statuses for only VeselZonAB-TT applications or all)
+        // If statuses are relevant only to 'VeselZonAB-TT' applications:
         $statuses = ZonABVesselApplication::where('application_type_id', $mppiTtCodeId)
                                       ->select('status')
                                       ->distinct()
@@ -122,8 +119,8 @@ public function index()
         // 4. Store the application
         $application = ZonABVesselApplication::create([
             'user_id'                    => $authUserId,
-            'application_type_id'        => CodeMaster::where('code', 'PPV03A')->first()->id,
-            'application_status_id'      => CodeMaster::where('code', '101')->where('type', 'PPV03A')->first()->id,
+            'application_type_id'        => CodeMaster::where('code', 'VeselZonAB-BDN')->first()->id,
+            'application_status_id'      => CodeMaster::where('code', '101')->where('type', 'VeselZonAB-BDN')->first()->id,
             'ref_no'                     => "PRK.ML.{$vessel->no_pendaftaran}",
             'vessel_id'                  => $validated['vessel_id'], // Store vessel ID
             'approval_no'                => $validated['kelulusan_no'],
@@ -141,9 +138,11 @@ public function index()
             'is_active'                 => true,
         ]);
 
-       
+        // --- ADD THIS DD() LINE ---
+        // dd($application);
+        // --- END DD() LINE ---
 
         // This line will only be hit if dd($application) is commented out
-        return redirect()->route('ppv-ab.form.index')->with('success', 'Permohonan berjaya dihantar!');
+        return redirect()->route('mppi-vessel-application-veselzonab.form.index')->with('success', 'Permohonan berjaya dihantar!');
     }
 }

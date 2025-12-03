@@ -11,45 +11,50 @@ return new class extends Migration
      */
     public function up(): void
     {
-        if (Schema::hasTable('darat_vessel_engines')) {
-            return;
-        }
+        if (!Schema::hasTable('darat_vessel_engines')) {
+            Schema::create('darat_vessel_engines', function (Blueprint $table) {
+                $table->uuid('id')->primary();
+                $table->uuid('vessel_id'); // Make sure 'darat_vessels.id' is also UUID
 
-        Schema::create('darat_vessel_engines', function (Blueprint $table) {
-            $table->uuid('id')->primary();
-            $table->uuid('vessel_id')->unique();
+                // Engine specifications
+                $table->string('model')->nullable();
+                $table->string('brand')->nullable();
+                $table->integer('horsepower')->nullable();
+                $table->string('engine_number')->nullable();
+                $table->string('engine_image_path')->nullable();
+                $table->string('engine_number_image_path')->nullable();
 
-            $table->string('model')->nullable();
-            $table->string('brand')->nullable();
-            $table->integer('horsepower')->nullable();
-            $table->string('engine_number')->nullable();
-            $table->string('engine_image_path')->nullable();
-            $table->string('engine_number_image_path')->nullable();
+                // Status fields
+                $table->boolean('is_active')->default(true);
+                $table->boolean('is_approved')->default(false);
 
-            $table->boolean('is_active')->default(true);
-            $table->boolean('is_approved')->default(false);
+                // Audit fields
+                $table->uuid('created_by')->nullable();
+                $table->uuid('updated_by')->nullable();
+                $table->uuid('deleted_by')->nullable();
 
-            $table->uuid('created_by')->nullable();
-            $table->uuid('updated_by')->nullable();
-            $table->uuid('deleted_by')->nullable();
+                // Timestamps and soft deletes
+                $table->timestamps();
+                $table->softDeletes();
 
-            $table->timestamps();
-            $table->softDeletes();
-        });
+                // Foreign key constraints
+                $table->foreign('vessel_id')
+                    ->references('id')->on('darat_vessels')
+                    ->onDelete('cascade');
 
-        if (Schema::hasTable('darat_vessels')) {
-            Schema::table('darat_vessel_engines', function (Blueprint $table) {
-                $table->foreign('vessel_id')->references('id')->on('darat_vessels')->onDelete('cascade');
+                $table->foreign('created_by')
+                    ->references('id')->on('users')
+                    ->onDelete('set null');
+
+                $table->foreign('updated_by')
+                    ->references('id')->on('users')
+                    ->onDelete('set null');
+
+                $table->foreign('deleted_by')
+                    ->references('id')->on('users')
+                    ->onDelete('set null');
             });
         }
-
-        Schema::table('darat_vessel_engines', function (Blueprint $table) {
-            if (Schema::hasTable('users')) {
-                $table->foreign('created_by')->references('id')->on('users')->onDelete('set null');
-                $table->foreign('updated_by')->references('id')->on('users')->onDelete('set null');
-                $table->foreign('deleted_by')->references('id')->on('users')->onDelete('set null');
-            }
-        });
     }
 
     /**

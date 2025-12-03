@@ -17,10 +17,11 @@
                 <div class="col-md-6">
                     <!-- Page header -->
                     <div class="mb-5">
-                        <h3 class="mb-0">Senarai Pembaharuan Elaun Sara Hidup Nelayan Darat</h3>
+                        <h3 class="mb-0">Sokongan Pembaharuan ESH</h3>
                     </div>
                 </div>
                 <div class="col-md-6">
+                   
                 </div>
             </div>
             <div>
@@ -30,35 +31,64 @@
                         <!-- card -->
                         <div class="card mb-4">
                             <div class="card-header">
+                            <form method="GET" id="search-form" action="{{ route('subsistence-allowance-renewal.formlist') }}">
+                                <div class="row">
+                                    <div class="col-lg-6 col-md-6 align-items-center">
+                                        <div class="mb-6">
+                                            <label for="txtNoAccount" class="form-label">No Akaun : </label>
+                                            <input type="text" id="txtNoAccount" name="txtNoAccount" value="{{ $filterNoAccount }}" class="form-control" />
+                                        </div>
+                                        <div class="mb-6">
+                                            <label for="txtName" class="form-label" for="selectOne">Nama : </label>
+                                            <input type="text" id="txtName" name="txtName" value="{{ $filterName }}" class="form-control" />
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 col-md-6 align-items-center">
+                                        <div class="mb-6">
+                                            <label for="txtNoFail" class="form-label">No Fail : </label>
+                                            <input type="text" id="txtNoFail" name="txtNoFail" value="{{ $filterNoFail }}" class="form-control" />
+                                        </div>
+                                        <div class="mb-6">
+                                            <label for="txtNoKP" class="form-label" for="selectOne">No KP: </label>
+                                            <input type="text" id="txtNoKP" name="txtNoKP" value="{{ $filterNoKP }}" class="form-control" />
+                                        </div>                             
+                                    </div>
+
+                                    <div class="col-lg-12 text-lg-center mt-3 mt-lg-0">
+                                        <br/>
+                                        <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-search"></i> Cari</button>
+                                        <button type="button" class="btn btn-secondary btn-sm" onclick="resetForm()"> Reset</button>
+                                        <!--<a href="#!" class="btn btn-success btn-sm"><i class="fas fa-file-export"></i> Eksport</a>-->
+                                    </div>
+                                </div>
+                                </form>
                             </div>
-                            <div class="card-body" style="padding: 0%;">
-                                <div class="table-responsive">
-                                    <table class="table text-centered mb-0 table-centered table-hover">
-                                        <thead class="table-light">
-                                            <tr>
-                                                <th>
-                                                    <div><b>Tarikh</b></div>
-                                                    <div><b>Permohonan</b></div>
-                                                </th>
-                                                <th><b>No Rujukan</b></th>
-                                                <th><b>Nama</b></th>
-                                                <th>
-                                                    <div><b>Jenis</b></div>
-                                                    <div><b>Permohonan</b></div>
-                                                </th>
-                                                <!-- <th><b>No KP</b></th> -->
-                                                <th><b>Pejabat Perikanan Daerah</b></th>
-                                                <th><b>Status</b></th>
-                                                <th style="width: 0%;"></th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
+                            <div class="card-body">
+                                <div class="table-responsive table-card">
+                                    <table class="table text-nowrap mb-0 table-centered table-hover">
+
                                             @if (!$subApplication->isEmpty())
+                                            <thead class="table-light">
+                                                <tr> 
+                                                    <th><b>Tindakan</b></th>
+                                                    <th><b>Tarikh Permohonan</b></th>
+                                                    <th><b>No Fail</b></th>
+                                                    <th><b>Jenis Permohonan</b></th>
+                                                    <th><b>Nama</b></th>
+                                                    <th><b>No KP</b></th>
+                                                    <!-- <th><b>Tarikh Diluluskan</b></th>
+                                                    <th><b>Tarikh Luput</b></th> -->
+                                                    <th><b>Status</b></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
                                                 @foreach ($subApplication as $a)
                                                     <tr>
+                                                    <td>    
+                                                        <a href="{{ route('subsistence-allowance-renewal.kdpdetails',  $a->id ) }}" class="btn btn-primary btn-sm audit-view" ><i class="fa fa-search"></i></a>
+                                                    </td>
                                                         <td>{{ $a->created_at }}</td>
                                                         <td>{{ $a->registration_no }}</td>
-                                                        {{--
                                                         @if($a->type_registration == 'Renew')
                                                             <td><span class="badge bg-success">Pembaharuan</span></td>
                                                         @elseif($a->type_registration == 'Rayuan Pembaharuan')
@@ -66,23 +96,37 @@
                                                         @else
                                                             <td>{{ $a->type_registration }}</td>
                                                         @endif
-                                                        --}}
                                                         <td>{{ strtoupper($a->fullname) }}</td>
-                                                        <td>{{ $a->type_registration }}</td>
-                                                        <!-- <td>{{ $a->icno }}</td> -->
-                                                        <td>{{ $a->entity_id != null ? strtoupper(Helper::getEntityNameById($a->entity_id)) : '' }}</td>
+                                                        <td>{{ $a->icno }}</td>
+                                                        <!-- <td>{{ $a->application_approved_date ? Carbon\Carbon::parse($a->application_approved_date)->format('d/m/Y') : '-' }}</td>
+                                                        <td>{{ $a->application_expired_date ? Carbon\Carbon::parse($a->application_expired_date)->format('d/m/Y') : '-' }}</td> -->
                                                         <td>{{ strtoupper($a->sub_application_status) }}</td>
-                                                        <td>
-                                                            <a href="{{ route('subsistence-allowance-renewal.supported-renewal.show' , $a->id ) }}" class="btn btn-primary btn-sm audit-view" ><i class="fa fa-search"></i></a>
-                                                        </td>
                                                     </tr>
                                                 @endforeach
-                                            @else
+                                            </tbody>
+                                        @else
+                                            <thead class="table-light">
+                                                <tr>                                             
+                                                    <th><b>Tindakan</b></th>
+                                                    <th><b>Tarikh Permohonan</b></th>
+                                                    <th><b>No Fail</b></th>
+                                                    <th><b>Jenis Permohonan</b></th>
+                                                    <th><b>Nama</b></th>
+                                                    <th><b>No KP</b></th>
+                                                    <!-- <th><b>Tarikh Diluluskan</b></th>
+                                                    <th><b>Tarikh Luput</b></th> -->
+                                                    <th><b>Status</b></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
                                                 <tr class="text-center">
                                                     <td colspan="7">{{ __('app.no_record_found') }}</td>
                                                 </tr>
-                                            @endif
+                                            </tbody>
+                                        @endif
+                                          
                                         </tbody>
+                                    
                                     </table>
                                 </div>
                             </div>
@@ -101,8 +145,10 @@
                                     </div>
                                 @endif
                             </div>
+
                         </div>
                     </div>
+
                 </div>
             </div>
         </div>
@@ -113,10 +159,25 @@
 
 @push('scripts')
 <script type="text/javascript">
-    var msg = '{{Session::get('alert')}}';
-    var exist = '{{Session::has('alert')}}';
-    if(exist){
-        alert(msg);
-    }
-</script>
+
+        $(document).on('input', "input[type=text]", function () {
+            $(this).val(function (_, val) {
+                return val.toUpperCase();
+            });
+        });
+
+        function resetForm() {
+                // Reset all input fields
+                document.querySelector('input[name="txtNoAccount"]').value = '';
+                document.querySelector('input[name="txtName"]').value = '';
+                document.querySelector('input[name="txtNoFail"]').value = '';
+                document.querySelector('input[name="txtNoKP"]').value = '';
+
+                
+
+                // Submit the form to retrieve all list data
+                document.getElementById('search-form').submit();
+            }
+
+</script>   
 @endpush

@@ -198,10 +198,8 @@ class SemakanDaerahController extends Controller
                     // 'remark' => $request->remark,
                 ]);
                 $auditLog = new AuditLog();
-                $auditLog->log('kru05SemakanDaerah', 'update', $audit_details);
+                $auditLog->log('kru04SemakanDaerah', 'update', $audit_details);
                 DB::commit();
-                
-                return redirect()->back()->with('prevtab','action-tab')->with('alert', 'Maklumat berjaya disimpan !!');
             }
             catch (Exception $e) {
                 DB::rollback();
@@ -212,10 +210,11 @@ class SemakanDaerahController extends Controller
                 ]);
     
                 $auditLog = new AuditLog();
-                $auditLog->log('kru05SemakanDaerah', 'update', $audit_details, $e->getMessage());
+                $auditLog->log('kru04SemakanDaerah', 'update', $audit_details, $e->getMessage());
     
-                return redirect()->back()->with('prevtab','action-tab')->with('alert', 'Maklumat gagal disimpan !!');
+                return redirect()->back()->with('alert', 'Maklumat gagal disimpan !!');
             }
+            return redirect()->back()->with('alert', 'Maklumat berjaya disimpan !!');
         }
         else if ($request->action=='submit'){
             DB::beginTransaction();
@@ -225,25 +224,6 @@ class SemakanDaerahController extends Controller
                 $status_id='';
                 if($request->isComplete == 'yes'){
                     $status_id = $helper->getCodeMasterIdByTypeName('kru_application_status','DISEMAK DAERAH');
-
-                    //reset all kru
-                    $appKrus = KruApplicationForeignKru::where('kru_application_id',$id)->get();
-                    foreach ($appKrus as $appKru) {
-                        $appKru->supported = false;
-                        $appKru->updated_by = Auth::id();
-                        $appKru->save();
-                    }
-
-                    //check plks selected kru
-                    $selKrus = $request->selSupportedKrus;
-                    if($selKrus != null){
-                        foreach ($selKrus as $selKru) {
-                            $appKru = KruApplicationForeignKru::find($selKru);
-                            $appKru->supported = true;
-                            $appKru->updated_by = Auth::id();
-                            $appKru->save();
-                        }
-                    }
                 }
                 else if($request->isComplete == 'no'){
                     $status_id = $helper->getCodeMasterIdByTypeName('kru_application_status','TIDAK LENGKAP');
@@ -297,8 +277,6 @@ class SemakanDaerahController extends Controller
                 $auditLog = new AuditLog();
                 $auditLog->log('kru05SemakanDaerah', 'update', $audit_details);
                 DB::commit();
-                
-                return redirect()->route('kebenaranpenggunaankrubukanwarganegara.semakandaerah.index')->with('alert', 'Maklumat berjaya dihantar !!');
             }
             catch (Exception $e) {
                 DB::rollback();
@@ -311,8 +289,9 @@ class SemakanDaerahController extends Controller
                 $auditLog = new AuditLog();
                 $auditLog->log('kru05SemakanDaerah', 'update', $audit_details, $e->getMessage());
     
-                return redirect()->with('prevtab','action-tab')->back()->with('alert', 'Maklumat gagal dihantar !!');
+                return redirect()->back()->with('alert', 'Maklumat gagal dihantar !!');
             }
+            return redirect()->route('kebenaranpenggunaankrubukanwarganegara.semakandaerah.index')->with('alert', 'Maklumat berjaya dihantar !!');
         }
         
     }

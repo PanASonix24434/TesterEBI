@@ -6,11 +6,14 @@
 @endpush
 
 @section('content')
+    <!-- Page Content -->
     <div id="app-content">
+        <!-- Container fluid -->
         <div class="app-content-area">
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-md-8">
+                        <!-- Page header -->
                         <div class="mb-8">
                             <h3 class="mb-0">Pengisytiharan Pendaratan Perikanan Darat</h3>
                         </div>
@@ -33,8 +36,10 @@
                 <div>
                     <form method="POST" action="{{ route('landingdeclaration.application.updateF',$app->id) }}">
                         @csrf
+                        <!-- row -->
                         <div class="row">
                             <div class="col-12">
+                                <!-- card -->
                                 <div class="card mb-4">
                                     <div class="card-header bg-primary">
                                         <h4 class="mb-0" style="color:white;">Perakuan Pemohon</h4>

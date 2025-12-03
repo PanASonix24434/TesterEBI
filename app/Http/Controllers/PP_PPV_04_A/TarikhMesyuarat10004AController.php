@@ -60,14 +60,9 @@ class TarikhMesyuarat10004AController extends Controller
     {
         $application = ppv04aVesselApplication::findOrFail($id);
 
-            $logs = ppv04aVesselLog::with(['applicationStatus', 'creator'])
-        ->where('application_id', $application->id)
-        ->orderBy('created_at', 'desc')
-        ->get();
-
         $today = date('Y-m-d');
 
-        return view('app.application.PP_PPV_04_A.tarikhmesyuarat_100', compact('application', 'today','logs'));
+        return view('app.application.PP_PPV_04_A.tarikhmesyuarat_100', compact('application', 'today'));
     }
 
     public function submit(Request $request, $id)

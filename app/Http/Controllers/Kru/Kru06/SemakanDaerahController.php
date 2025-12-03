@@ -209,8 +209,6 @@ class SemakanDaerahController extends Controller
                 $auditLog = new AuditLog();
                 $auditLog->log('kru06SemakanDaerah', 'update', $audit_details);
                 DB::commit();
-                
-                return redirect()->back()->with('prevtab','action-tab')->with('alert', 'Maklumat berjaya disimpan !!');
             }
             catch (Exception $e) {
                 DB::rollback();
@@ -223,8 +221,9 @@ class SemakanDaerahController extends Controller
                 $auditLog = new AuditLog();
                 $auditLog->log('kru06SemakanDaerah', 'update', $audit_details, $e->getMessage());
     
-                return redirect()->back()->with('prevtab','action-tab')->with('alert', 'Maklumat gagal disimpan !!');
+                return redirect()->back()->with('alert', 'Maklumat gagal disimpan !!');
             }
+            return redirect()->back()->with('alert', 'Maklumat berjaya disimpan !!');
         }
         else if ($request->action=='submit'){
             DB::beginTransaction();
@@ -306,8 +305,6 @@ class SemakanDaerahController extends Controller
                 $auditLog = new AuditLog();
                 $auditLog->log('kru06SemakanDaerah', 'update', $audit_details);
                 DB::commit();
-
-                return redirect()->route('kelulusanpenggunaankrubukanwarganegara.semakandaerah.index')->with('alert', 'Maklumat berjaya dihantar !!');
             }
             catch (Exception $e) {
                 DB::rollback();
@@ -320,8 +317,9 @@ class SemakanDaerahController extends Controller
                 $auditLog = new AuditLog();
                 $auditLog->log('kru06SemakanDaerah', 'update', $audit_details, $e->getMessage());
     
-                return redirect()->back()->with('prevtab','action-tab')->with('alert', 'Maklumat gagal dihantar !!');
+                return redirect()->back()->with('alert', 'Maklumat gagal dihantar !!');
             }
+            return redirect()->route('kelulusanpenggunaankrubukanwarganegara.semakandaerah.index')->with('alert', 'Maklumat berjaya dihantar !!');
         }
     }
 

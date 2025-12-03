@@ -9,24 +9,16 @@ use App\Exports\UserExport;
 use App\Models\Entity;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
- 
+use Auth;
 use Audit;
 use Hash;
 use DB;
 use Exception;
 use Carbon\Carbon;
 use PDF;
-
+use Storage;
+use Image;
 use Helper;
-
- 
-
- use Intervention\Image\Facades\Image;
- use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
-use Intervention\Image\ImageManager;
-use Intervention\Image\Drivers\Gd\Driver;
-
 
 //Mail
 use Mail;
@@ -63,12 +55,11 @@ class UserController extends Controller
             // Audit::log('users', 'search', json_encode(['filter' => $filter]));
 
             $users->whereHas('roles', function ($query) use ($filterSelRole) {
-                $query->where('id', $filterSelRole); 
-                // $query->where('name', 'like', '%'.$filterSelRole.'%'); 
-            });
-            // ->orWhere('name', 'like', '%'.$filter.'%')
-            // ->orWhere('username', 'like', '%'.$filter.'%')
-            // ->orWhere('email', 'like', '%'.$filter.'%');
+                    $query->where('name', 'like', '%'.$filterSelRole.'%'); 
+                });
+                // ->orWhere('name', 'like', '%'.$filter.'%')
+                // ->orWhere('username', 'like', '%'.$filter.'%')
+                // ->orWhere('email', 'like', '%'.$filter.'%');
         }
 
         if (!empty($filterName)) {
@@ -584,329 +575,119 @@ class UserController extends Controller
      *
      * @param  \Illuminate\Http\Request  $request
      */
-    // public function updateProfilePicture(Request $request)
-    // {
-
-       
-
-    //     $this->validate($request, [
-    //         'profile-picture' => 'image|mimes:jpeg,jpg,png,gif|max:65536'
-    //     ]);
-
-    //     $user = Auth::user();
-
-    //     if ($request->hasFile('profile-picture')) {
-    //         if (Storage::exists('public/profile-picture/'.$user->profile_picture)) {
-    //             Storage::delete('public/profile-picture/'.$user->profile_picture);
-    //             if (Storage::exists('public/profile-picture/.original/'.$user->profile_picture)) {
-    //                 Storage::delete('public/profile-picture/.original/'.$user->profile_picture);                
-    //             }
-    //         }
-
-    //         $profilePictureExt = request()->file('profile-picture')->getClientOriginalExtension();
-    //         $profilePictureName = Auth::id().'.'.$profilePictureExt;
-
-    //         if (strcasecmp($profilePictureExt, 'jpeg') === 0 || strcasecmp($profilePictureExt, 'jpg') === 0 || strcasecmp($profilePictureExt, 'png') === 0 || strcasecmp($profilePictureExt, 'gif') === 0) {
-    //             // Upload File
-    //             $request->file('profile-picture')->storeAs('public/profile-picture/.original/', $profilePictureName);
-
-    //             // Crop image
-    //             $img = Image::make(public_path('storage/profile-picture/.original/'.$profilePictureName));
-    //             $width = Image::make(public_path('storage/profile-picture/.original/'.$profilePictureName))->width();
-    //             $height = Image::make(public_path('storage/profile-picture/.original/'.$profilePictureName))->height();
-    //             $path = public_path('storage/profile-picture/'.$profilePictureName);
-
-    //             //$img->crop($request->input('w'), $request->input('h'), $request->input('x1'), $request->input('y1'));
-    //             if ($width > 800 && $height > 800) {
-    //                 $img->fit(800);
-    //             }
-    //             else {
-    //                 if ($width > $height) {
-    //                     $img->fit($height);
-    //                 }
-    //                 else {
-    //                     $img->fit($width);
-    //                 }
-    //             }
-    //             $img->save($path);
-    //         }
-    //         else {
-    //             $request->file('profile-picture')->storeAs('public/profile-picture/', $profilePictureName);
-    //             $request->file('profile-picture')->storeAs('public/profile-picture/.original/', $profilePictureName);
-    //         }
-
-    //         $user->profile_picture = $profilePictureName;
-    //         $user->updated_by = Auth::id();
-    //         $user->save();
-
-    //         Audit::log('profile_picture', 'update');
-
-    //         return redirect()->back()->with('t_info', __('auth.profile_picture_updated'));
-    //     }
-    // }
- 
- 
-
-public function updateProfilePicture(Request $request)
-{
-    // Validate (64MB)
-    $request->validate([
-        'profile-picture' => 'required|image|mimes:jpeg,jpg,png,gif,webp|max:65536',
-    ]);
-
-    $user = Auth::user();
-    $file = $request->file('profile-picture');
-    if (!$file) {
-        return back()->withErrors(['profile-picture' => 'No file uploaded']);
-    }
-
-    $disk = Storage::disk('public');
-
-    // Safer server-inspected extension and unique name (cache-busting)
-    $ext  = strtolower($file->extension() ?: 'jpg');
-    $name = Auth::id() . '_' . now()->format('YmdHis') . '.' . $ext;
-
-    $origPath  = "profile-picture/original/{$name}";
-    $finalPath = "profile-picture/{$name}";
-
-    // Keep old names for cleanup after success
-    $oldFiles = [];
-    if (!empty($user->profile_picture)) {
-        $oldFiles = [
-            "profile-picture/{$user->profile_picture}",
-            "profile-picture/original/{$user->profile_picture}",
-        ];
-    }
-
-    try {
-        // 1) Store ORIGINAL file to public disk
-        $file->storeAs('profile-picture/original', $name, 'public');
-
-        // 2) Process with Intervention Image v3
-        $manager = new ImageManager(new Driver());
-
-        $processed = $manager->read(storage_path("app/public/{$origPath}"))
-            ->orient()                 // v3 replacement for orientate()
-            ->cover(800, 800, 'center'); // like v2 fit(800, 800)
-
-        // 3) Encode per target format (NO named param "quality" on encode())
-        //    Use the specific encoder for formats that support quality.
-        switch ($ext) {
-            case 'jpg':
-            case 'jpeg':
-                $encoded = $processed->toJpeg(90);
-                break;
-            case 'webp':
-                $encoded = $processed->toWebp(85);
-                break;
-            case 'png':
-                // PNG doesn't use "quality" in the same way; defaults are fine.
-                $encoded = $processed->toPng();
-                break;
-            case 'gif':
-                $encoded = $processed->toGif();
-                break;
-            default:
-                // Fallback: force JPEG and adjust filename/paths accordingly
-                $ext      = 'jpg';
-                $name     = preg_replace('/\.[^.]+$/', '.jpg', $name);
-                $origPath = "profile-picture/original/{$name}";
-                $finalPath= "profile-picture/{$name}";
-                $encoded  = $processed->toJpeg(90);
-                break;
-        }
-
-        // 4) Save optimized image to public disk
-        $encoded->save(storage_path("app/public/{$finalPath}"));
-
-        // 5) Update user
-        $user->profile_picture = $name;
-        $user->updated_by      = Auth::id();
-        $user->save();
-
-        // 6) Cleanup old files AFTER successful update
-        foreach ($oldFiles as $path) {
-            $disk->delete($path);
-        }
-
-        Audit::log('profile_picture', 'update');
-
-        return back()->with('t_info', __('auth.profile_picture_updated'));
-    } catch (\Throwable $e) {
-        // Roll back new files on failure
-        $disk->delete($finalPath);
-        $disk->delete($origPath);
-
-        return back()->withErrors([
-            'profile-picture' => app()->hasDebugModeEnabled()
-                ? $e->getMessage()
-                : 'Failed to update profile picture. Please try again.',
+    public function updateProfilePicture(Request $request)
+    {
+        $this->validate($request, [
+            'profile-picture' => 'image|mimes:jpeg,jpg,png,gif|max:65536'
         ]);
-    }
-}
 
+        $user = Auth::user();
+
+        if ($request->hasFile('profile-picture')) {
+            if (Storage::exists('public/profile-picture/'.$user->profile_picture)) {
+                Storage::delete('public/profile-picture/'.$user->profile_picture);
+                if (Storage::exists('public/profile-picture/.original/'.$user->profile_picture)) {
+                    Storage::delete('public/profile-picture/.original/'.$user->profile_picture);                
+                }
+            }
+
+            $profilePictureExt = request()->file('profile-picture')->getClientOriginalExtension();
+            $profilePictureName = Auth::id().'.'.$profilePictureExt;
+
+            if (strcasecmp($profilePictureExt, 'jpeg') === 0 || strcasecmp($profilePictureExt, 'jpg') === 0 || strcasecmp($profilePictureExt, 'png') === 0 || strcasecmp($profilePictureExt, 'gif') === 0) {
+                // Upload File
+                $request->file('profile-picture')->storeAs('public/profile-picture/.original/', $profilePictureName);
+
+                // Crop image
+                $img = Image::make(public_path('storage/profile-picture/.original/'.$profilePictureName));
+                $width = Image::make(public_path('storage/profile-picture/.original/'.$profilePictureName))->width();
+                $height = Image::make(public_path('storage/profile-picture/.original/'.$profilePictureName))->height();
+                $path = public_path('storage/profile-picture/'.$profilePictureName);
+
+                //$img->crop($request->input('w'), $request->input('h'), $request->input('x1'), $request->input('y1'));
+                if ($width > 800 && $height > 800) {
+                    $img->fit(800);
+                }
+                else {
+                    if ($width > $height) {
+                        $img->fit($height);
+                    }
+                    else {
+                        $img->fit($width);
+                    }
+                }
+                $img->save($path);
+            }
+            else {
+                $request->file('profile-picture')->storeAs('public/profile-picture/', $profilePictureName);
+                $request->file('profile-picture')->storeAs('public/profile-picture/.original/', $profilePictureName);
+            }
+
+            $user->profile_picture = $profilePictureName;
+            $user->updated_by = Auth::id();
+            $user->save();
+
+            Audit::log('profile_picture', 'update');
+
+            return redirect()->back()->with('t_info', __('auth.profile_picture_updated'));
+        }
+    }
 
     /**
      * Rotate profile picture.
      *
      * @param  \Illuminate\Http\Request  $request
      */
-    // public function rotateProfilePicture(Request $request)
-    // {
-    //           $info = pathinfo(public_path('profile-picture/' . Auth::user()->profile_picture));
-    //     $ext = $info['extension'];
+    public function rotateProfilePicture(Request $request)
+    {
+        $info = pathinfo(storage_path().'/profile-picture/'.Auth::user()->profile_picture);
+        $ext = $info['extension'];
 
-    //     if (
-    //         strcasecmp($ext, 'jpeg') === 0 ||
-    //         strcasecmp($ext, 'jpg') === 0 ||
-    //         strcasecmp($ext, 'png') === 0 ||
-    //         strcasecmp($ext, 'gif') === 0
-    //     ) {
-    //         // profile picture
-    //         $path1 = public_path('profile-picture/' . Auth::user()->profile_picture);
-    //         if (file_exists($path1)) {
-    //             $img = Image::make($path1);
-    //             $img->rotate(-90);
+        if (strcasecmp($ext, 'jpeg') === 0 || strcasecmp($ext, 'jpg') === 0 || strcasecmp($ext, 'png') === 0 || strcasecmp($ext, 'gif') === 0) {
+            $img = Image::make(public_path('storage/profile-picture/'.Auth::user()->profile_picture));
+            $img->rotate(-90);
+            Storage::delete('public/profile-picture/'.Auth::user()->profile_picture);
+            $img->save(public_path('storage/profile-picture/'.Auth::user()->profile_picture));
 
-    //             unlink($path1); // delete old file
-    //             $img->save($path1);
-    //         }
+            // original
+            $img2 = Image::make(public_path('storage/profile-picture/.original/'.Auth::user()->profile_picture));
+            $img2->rotate(-90);
+            Storage::delete('public/profile-picture/.original/'.Auth::user()->profile_picture);
+            $img2->save(public_path('storage/profile-picture/.original/'.Auth::user()->profile_picture));
 
-    //         // original
-    //         $path2 = public_path('profile-picture/original/' . Auth::user()->profile_picture);
-    //         if (file_exists($path2)) {
-    //             $img2 = Image::make($path2);
-    //             $img2->rotate(-90);
-
-    //             unlink($path2); // delete old file
-    //             $img2->save($path2);
-    //         }
-
-    //         $request->session()->flash('t_info', __('auth.profile_picture_rotated'));
-    //     } else {
-    //         return redirect()->back()->with('t_error', __('app.error_occured'));
-    //     }
-
-    //     return redirect()->back();
-
-    //     // $info = pathinfo(storage_path().'/profile-picture/'.Auth::user()->profile_picture);
-    //     // $ext = $info['extension'];
-
-    //     // if (strcasecmp($ext, 'jpeg') === 0 || strcasecmp($ext, 'jpg') === 0 || strcasecmp($ext, 'png') === 0 || strcasecmp($ext, 'gif') === 0) {
-    //     //     $img = Image::make(public_path('storage/profile-picture/'.Auth::user()->profile_picture));
-    //     //     $img->rotate(-90);
-    //     //     Storage::delete('public/profile-picture/'.Auth::user()->profile_picture);
-    //     //     $img->save(public_path('storage/profile-picture/'.Auth::user()->profile_picture));
-
-    //     //     // original
-    //     //     $img2 = Image::make(public_path('storage/profile-picture/.original/'.Auth::user()->profile_picture));
-    //     //     $img2->rotate(-90);
-    //     //     Storage::delete('public/profile-picture/.original/'.Auth::user()->profile_picture);
-    //     //     $img2->save(public_path('storage/profile-picture/.original/'.Auth::user()->profile_picture));
-
-    //     //     $request->session()->flash('t_info', __('auth.profile_picture_rotated'));
-    //     // }
-    //     // else {
-    //     //     return redirect()->back()->with('t_error', __('app.error_occured'));
-    //     // }
-
-    //     // return redirect()->back();
-    // }
-
-    // /**
-    //  * Delete profile picture.
-    //  *
-    //  * @param  \Illuminate\Http\Request  $request
-    //  */
-   public function deleteProfilePicture()
-{
-    $user = Auth::user();
-
-    if (!empty($user->profile_picture)) {
-        // Delete optimized version
-        Storage::disk('public')->delete('profile-picture/' . $user->profile_picture);
-
-        // Delete original version
-        Storage::disk('public')->delete('profile-picture/original/' . $user->profile_picture);
-    }
-
-    // Reset DB fields
-    $user->profile_picture = null;
-    $user->updated_by      = Auth::id();
-    $user->save();
-
-    Audit::log('profile_picture', 'delete');
-
-    return back()->with('t_info', __('auth.profile_picture_deleted'));
-}
-
-    
-public function rotateProfilePicture(Request $request)
-{
-    $user = Auth::user();
-    $name = $user->profile_picture;
-
-    if (empty($name)) {
-        return back()->with('t_error', __('app.error_occured'));
-    }
-
-    $disk = Storage::disk('public');
-    $ext  = strtolower(pathinfo($name, PATHINFO_EXTENSION));
-
-    // Only process known image formats
-    if (!in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp'], true)) {
-        return back()->with('t_error', __('app.error_occured'));
-    }
-
-    $paths = [
-        "profile-picture/{$name}",             // processed avatar
-        "profile-picture/original/{$name}",    // original upload
-    ];
-
-    $manager = new ImageManager(new Driver());
-
-    try {
-        foreach ($paths as $relPath) {
-            if (!$disk->exists($relPath)) {
-                continue;
-            }
-
-            $absPath = storage_path("app/public/{$relPath}");
-
-            // Read -> rotate -> (optionally) keep orientation metadata as-is
-            $img = $manager->read($absPath)
-                ->rotate(-90); // same direction as your original code
-
-            // Encode back with proper encoder (v3: no generic "quality" named arg)
-            switch ($ext) {
-                case 'jpg':
-                case 'jpeg':
-                    $encoded = $img->toJpeg(90);
-                    break;
-                case 'webp':
-                    $encoded = $img->toWebp(85);
-                    break;
-                case 'png':
-                    $encoded = $img->toPng(); // compression handled internally
-                    break;
-                case 'gif':
-                    $encoded = $img->toGif();
-                    break;
-                default:
-                    // Fallback to JPEG
-                    $encoded = $img->toJpeg(90);
-                    break;
-            }
-
-            // Overwrite the same file (no unlink needed)
-            $encoded->save($absPath);
+            $request->session()->flash('t_info', __('auth.profile_picture_rotated'));
+        }
+        else {
+            return redirect()->back()->with('t_error', __('app.error_occured'));
         }
 
-        return back()->with('t_info', __('auth.profile_picture_rotated'));
-    } catch (\Throwable $e) {
-        return back()->with('t_error', __('app.error_occured'));
+        return redirect()->back();
     }
-}
+
+    /**
+     * Delete profile picture.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     */
+    public function deleteProfilePicture()
+    {
+        $user = Auth::user();
+
+        if (Storage::exists('public/profile-picture/'.$user->profile_picture)) {
+            Storage::delete('public/profile-picture/'.$user->profile_picture);
+            if (Storage::exists('public/profile-picture/.original/'.$user->profile_picture)) {
+                Storage::delete('public/profile-picture/.original/'.$user->profile_picture);                
+            }
+        }
+            
+        $user->profile_picture = null;
+        $user->updated_by = Auth::id();
+        $user->save();
+
+        Audit::log('profile_picture', 'delete');
+
+        return redirect()->back()->with('t_info', __('auth.profile_picture_deleted'));
+    }
 
     /**
      * Change password.
@@ -948,13 +729,11 @@ public function rotateProfilePicture(Request $request)
         $user = Auth::user();
         $user->password = Hash::make($request->new_password);
         $user->updated_by = Auth::id();
-        $user->is_first_login = false;
         $user->save();
 
         Audit::log('profile', 'change_password', json_encode(['new_password' => 'yes']));
 
-        return redirect()->route('dashboard')->with('password_changed', true);
-
+        return redirect()->back()->with('success', __('auth.password_changed'));
     }
 
     public function getIcno(Request $request)

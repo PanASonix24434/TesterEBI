@@ -67,19 +67,6 @@ class PeralatanTambahanRoles
         ],
     ];
 
-    /**
-     * Known role name variations mapped to workflow codes.
-     *
-     * @var array<string, array<int, string>>
-     */
-    private const ROLE_VARIANTS = [
-        'FAD' => ['FAD', 'FA(D)', 'FA (D)', 'FAD(D)', 'FA Daerah'],
-        'KDP' => ['KDP', 'Ketua Daerah Perikanan', 'KDP(D)', 'KD(P)'],
-        'FAN' => ['FAN', 'Fisheries Advisory Network', 'FA(N)', 'FA (N)'],
-        'KCSPTN' => ['KCSPTN', 'Ketua Cawangan Sistem Perikanan Tangkap Negara', 'KCSPT(N)'],
-        'PPN' => ['PPN', 'PENGARAH PERIKANAN NEGERI'],
-    ];
-
     public static function getRoleConfig($roleCode)
     {
         return self::ROLES[$roleCode] ?? null;
@@ -87,73 +74,49 @@ class PeralatanTambahanRoles
 
     public static function getUserRoleCode($user)
     {
-        $codes = self::getUserRoleCodes($user);
+        // Map user roles to workflow role codes with flexible name matching
+        // Check for all possible variations of role names in database
 
-        return $codes[0] ?? null;
-    }
-
-    /**
-     * Return all workflow role codes matched to the given user.
-     *
-     * @param  \App\Models\User|\Illuminate\Contracts\Auth\Authenticatable|null  $user
-     * @return array<int, string>
-     */
-    public static function getUserRoleCodes($user): array
-    {
-        if (! $user) {
-            return [];
-        }
-
-        $matchedCodes = [];
-
-        foreach (self::ROLE_VARIANTS as $code => $variants) {
-            foreach ($variants as $roleName) {
-                if ($user->hasRole($roleName)) {
-                    $matchedCodes[] = $code;
-                    break;
-                }
+        // FAD role variations
+        $fadRoles = ['FAD', 'FA(D)', 'FA (D)', 'FAD(D)', 'FA Daerah'];
+        foreach ($fadRoles as $role) {
+            if ($user->hasRole($role)) {
+                return 'FAD';
             }
         }
 
-        return array_values(array_unique($matchedCodes));
-    }
-
-    /**
-     * Check if a user possesses a specific workflow role code.
-     */
-    public static function userHasRoleCode($user, string $roleCode): bool
-    {
-        return in_array($roleCode, self::getUserRoleCodes($user), true);
-    }
-
-    /**
-     * Map workflow role codes to their configured display names.
-     *
-     * @param  array<int, string>  $codes
-     * @return array<int, string>
-     */
-    public static function mapCodesToNames(array $codes): array
-    {
-        $names = [];
-
-        foreach ($codes as $code) {
-            $name = self::ROLES[$code]['name'] ?? null;
-            if ($name) {
-                $names[] = $name;
+        // KDP role variations
+        $kdpRoles = ['KDP', 'Ketua Daerah Perikanan', 'KDP(D)', 'KD(P)'];
+        foreach ($kdpRoles as $role) {
+            if ($user->hasRole($role)) {
+                return 'KDP';
             }
         }
 
-        return $names;
-    }
+        // FAN role variations
+        $fanRoles = ['FAN', 'Fisheries Advisory Network', 'FA(N)', 'FA (N)'];
+        foreach ($fanRoles as $role) {
+            if ($user->hasRole($role)) {
+                return 'FAN';
+            }
+        }
 
-    /**
-     * Get all known role name variants keyed by workflow code.
-     *
-     * @return array<string, array<int, string>>
-     */
-    public static function getRoleNameVariants(): array
-    {
-        return self::ROLE_VARIANTS;
+        // KCSPTN role variations
+        $kcsptnRoles = ['KCSPTN', 'Ketua Cawangan Sistem Perikanan Tangkap Negara', 'KCSPT(N)'];
+        foreach ($kcsptnRoles as $role) {
+            if ($user->hasRole($role)) {
+                return 'KCSPTN';
+            }
+        }
+
+        // PPN role variations
+        $ppnRoles = ['PPN', 'PENGARAH PERIKANAN NEGERI'];
+        foreach ($ppnRoles as $role) {
+            if ($user->hasRole($role)) {
+                return 'PPN';
+            }
+        }
+
+        return null;
     }
 }
-

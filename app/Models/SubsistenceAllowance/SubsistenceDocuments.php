@@ -30,14 +30,6 @@ class SubsistenceDocuments extends Model
      */
     protected $fillable = [
         'file_path', 'file_detail', 'updated_by'
+       
     ];
-	
-    /**
-    * The attributes that should be cast to native types.
-    *
-    * @var array
-    */
-   protected $casts = [
-        'created_at' => 'datetime',
-   ];
 }
