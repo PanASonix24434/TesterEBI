@@ -2,7 +2,7 @@
 <script src="{{ asset('assets/libs/jquery/dist/jquery.min.js') }}"></script>
 <script src="{{ asset('template/plugins/jquery-ui/jquery-ui.min.js') }}"></script>
 <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
-{{-- <script>$.widget.bridge('uibutton', $.ui.button)</script> --}}
+<script>$.widget.bridge('uibutton', $.ui.button)</script>
 <!-- Bootstrap 4 -->
 <script src="{{ asset('template/plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
 <!-- overlayScrollbars -->
@@ -13,10 +13,15 @@
 <!-- jQuery -->
 <script src="{{ asset('assets/libs/jquery/dist/jquery.min.js') }}"></script>
 <!-- Select2 -->
-<script src="{{ asset('assets/libs/select2/js/select2.full.min.js') }}"></script>
 
+<<<<<<< HEAD
 <!--<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/locale/ms-my.min.js"></script>-->
+=======
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/locale/ms-my.min.js"></script>
+>>>>>>> testerebi/pali_MS04&MS05_2
 
 <!-- =============================================================================================== -->
 
@@ -36,3 +41,12 @@
 <script src="{{ asset('assets/libs/apexcharts/dist/apexcharts.min.js') }}"></script>
 <script src="{{ asset('assets/js/vendors/chart.js') }}"></script>
 
+<!-- Bootstrap 4 JS CDN -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.6.2/js/bootstrap.bundle.min.js"></script>
+
+<!-- Bootstrap 4 JS CDN -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.6.2/js/bootstrap.bundle.min.js"></script>
+
+<script src="{{ asset('assets/libs/select2/js/select2.full.min.js') }}"></script>

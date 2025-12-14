@@ -58,11 +58,14 @@ function loadPermitsForKvp08(kelulusanId) {
                         <td>${permit.no_permit}</td>
                         <td>${permit.jenis_peralatan}</td>
                         <td>
+<<<<<<< HEAD
                             <span class="badge bg-info text-white">
                                 ${permit.application_count_text || 'Kali Pertama'}
                             </span>
                         </td>
                         <td>
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
                             <span class="badge bg-${permit.status === 'ada_kemajuan' ? 'success' : 'warning'}">
                                 ${permit.status === 'ada_kemajuan' ? 'Ada kemajuan' : 'Tiada kemajuan'}
                             </span>
@@ -75,12 +78,20 @@ function loadPermitsForKvp08(kelulusanId) {
                     permitTableBody.appendChild(row);
                 });
             } else {
+<<<<<<< HEAD
                 permitTableBody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">Tiada permit dijumpai untuk kelulusan ini.</td></tr>';
+=======
+                permitTableBody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">Tiada permit dijumpai untuk kelulusan ini.</td></tr>';
+>>>>>>> testerebi/pali_MS04&MS05_2
             }
         })
         .catch(error => {
             console.error('Error loading permits:', error);
+<<<<<<< HEAD
             document.getElementById('permit-table-body').innerHTML = '<tr><td colspan="6" class="text-center text-danger">Ralat memuatkan permit.</td></tr>';
+=======
+            document.getElementById('permit-table-body').innerHTML = '<tr><td colspan="5" class="text-center text-danger">Ralat memuatkan permit.</td></tr>';
+>>>>>>> testerebi/pali_MS04&MS05_2
         });
 }
 
@@ -200,6 +211,7 @@ function goToPerakuanTab() {
     
     console.log('Successfully navigated to perakuan tab');
 }
+<<<<<<< HEAD
 
 // Function to save dokumen
 function saveDokumen() {
@@ -250,4 +262,6 @@ function saveDokumen() {
         saveButton.disabled = false;
     });
 }
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
 </script>

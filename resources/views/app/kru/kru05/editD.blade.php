@@ -1,11 +1,7 @@
 @extends('layouts.app')
 
 @push('styles')
-    <style>
-        .custom-file-label::after {
-            content: "Pilih" !important; /* Change this to your desired text */
-        }
-    </style>
+    <link rel="stylesheet" href="{{ asset('plugins/jstree/dist/themes/default/style.min.css') }}">
 @endpush
 
 @section('content')
@@ -67,7 +63,7 @@
                                                     <div class="row">
                                                         <div class="col-sm-6">
                                                             <div class="form-group">
-                                                                <label>Salinan Kad Pengenalan Majikan (individu) <span style="color: red;">*</span></label>
+                                                                <label>Salinan Kad Pengenalan Majikan (individu)</label>
                                                                 <div class="input-group">
                                                                     @if ( $docIc != null)
                                                                         <a href="{{ route('kruhelper.previewDoc', $docIc->id) }}" target="_blank">{{$docIc->file_name}}</a>&nbsp;
@@ -80,8 +76,7 @@
                                                                     @else
                                                                         <div class="custom-file">
                                                                             <input type="file" class="custom-file-input" id="kadPengenalanDoc" name="kadPengenalanDoc">
-                                                                            <label class="custom-file-label" for="kadPengenalanDoc">Pilih Fail</label>
-                                                                            <div><small>Format dibenarkan: *. Saiz maksimum: 5MB</small></div>
+                                                                            <label class="custom-file-label" for="exampleInputFile">Pilih Fail</label>
                                                                         </div>
                                                                     @endif
                                                                 </div>
@@ -94,7 +89,7 @@
                                                         </div>
                                                         <div class="col-sm-6">
                                                             <div class="form-group">
-                                                                <label>Salinan Pendaftaran Syarikat (Sdn Bhd/ Enterprise/ Koperasi/ Persatuan) <span style="color: red;">*</span></label>
+                                                                <label>Salinan Pendaftaran Syarikat (Sdn Bhd/ Enterprise/ Koperasi/ Persatuan)</label>
                                                                 <div class="input-group">
                                                                     @if ( $docSsm != null)
                                                                         <a href="{{ route('kruhelper.previewDoc', $docSsm->id) }}" target="_blank">{{$docSsm->file_name}}</a>&nbsp;
@@ -108,7 +103,6 @@
                                                                         <div class="custom-file">
                                                                             <input type="file" class="custom-file-input" id="ssmDoc" name="ssmDoc">
                                                                             <label class="custom-file-label" for="ssmDoc">Pilih Fail</label>
-                                                                            <div><small>Format dibenarkan: *. Saiz maksimum: 5MB</small></div>
                                                                         </div>
                                                                     @endif
                                                                 </div>
@@ -122,7 +116,7 @@
                                                         <div class="col-sm-6">
                                                             <div class="form-group">
                                                                 <label>Salinan Kelulusan Penggajian Pekerja Asing (Jabatan Tenaga Kerja Semenanjung Malaysia) <span style="color: red;">*</span></label>
-                                                                <div>
+                                                                <div class="input-group">
                                                                     @if ( $docPenggajian != null)
                                                                         <a href="{{ route('kruhelper.previewDoc', $docPenggajian->id) }}" target="_blank">{{$docPenggajian->file_name}}</a>&nbsp;
                                                                         <button type="button" class="btn btn-danger btn-sm"
@@ -135,7 +129,6 @@
                                                                         <div class="custom-file">
                                                                             <input type="file" class="custom-file-input" id="penggajianDoc" name="penggajianDoc" required>
                                                                             <label class="custom-file-label" for="penggajianDoc">Pilih Fail</label>
-                                                                            <div><small>Format dibenarkan: *. Saiz maksimum: 5MB</small></div>
                                                                         </div>
                                                                     @endif
                                                                 </div>
@@ -151,13 +144,12 @@
                                                     <div class="row">
                                                         <div class="col-sm-6">
                                                             <div class="form-group">
-                                                                <label for="extraDoc">Dokumen Tambahan :</label>
-                                                                <div>
+                                                                <label for="extraDoc">Dokumen Tambahan : <small>Maksimum Saiz : 5MB </small></label>
+                                                                <div class="input-group">
                                                                     <div class="custom-file">
                                                                         <input type="file" class="custom-file-input" id="extraDoc" name="extraDoc">
                                                                         <label class="custom-file-label" for="extraDoc">Pilih Fail</label>
                                                                     </div>
-                                                                    <div><small>Format dibenarkan: *. Saiz maksimum: 5MB</small></div>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -217,9 +209,9 @@
                                                 </div>
                                                 <br\>
                                                 <div class="row">
-                                                    <div class="col-12 text-center">
-                                                        <a href="{{ route('kebenaranpenggunaankrubukanwarganegara.permohonan.editC',$id) }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
-                                                        <button id="submitButton" type="submit" class="btn btn-primary btn-sm">
+                                                    <div class="col-lg-12 text-lg-center mt-3">
+                                                        <a href="{{ route('kebenaranpenggunaankrubukanwarganegara.permohonan.editC',$id) }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                                        <button id="submitButton" type="submit" class="btn btn-secondary btn-sm">
                                                             <i class="fas fa-save"></i> Simpan & Seterusnya
                                                         </button>
                                                     </div>
@@ -269,15 +261,9 @@
     <script src="{{ asset('template/plugins/jquery-validation/jquery.validate.min.js') }}"></script>
     <script src="{{ asset('template/plugins/bs-custom-file-input/bs-custom-file-input.min.js') }}"></script>
     <script type="text/javascript">
-        $.extend($.validator.messages, {
-            required: "Medan ini diperlukan", // New default required message
-            // minlength: $.validator.format("No. Kad Pengenalan mestilah {0} digit.")
-            // email: "Sila masukkan alamat emel yang betul",
-        });
 
+        bsCustomFileInput.init();  
         $(document).ready(function () {
-            bsCustomFileInput.init(); 
-
             $('#submitButton').on('click', function() {
 				// e.preventDefault();
                 if (confirm('Simpan Dokumen?')) {
@@ -309,6 +295,13 @@
         var exist = '{{Session::has('alert')}}';
         if(exist){
             alert(msg);
+        }
+
+        //Peranan tidak dipilih
+        var msg2 = '{{Session::get('alert2')}}';
+        var exist2 = '{{Session::has('alert2')}}';
+        if(exist2){
+            alert(msg2);
         }
 
     </script>

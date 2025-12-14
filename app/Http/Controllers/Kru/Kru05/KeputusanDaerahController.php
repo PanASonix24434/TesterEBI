@@ -206,8 +206,6 @@ class KeputusanDaerahController extends Controller
                 $auditLog = new AuditLog();
                 $auditLog->log('kru05KeputusanDaerah', 'update', $audit_details);
                 DB::commit();
-                
-                return redirect()->back()->with('prevtab','action-tab')->with('alert', 'Maklumat berjaya disimpan !!');
             }
             catch (Exception $e) {
                 DB::rollback();
@@ -220,14 +218,11 @@ class KeputusanDaerahController extends Controller
                 $auditLog = new AuditLog();
                 $auditLog->log('kru05KeputusanDaerah', 'update', $audit_details, $e->getMessage());
     
-                return redirect()->back()->with('prevtab','action-tab')->with('alert', 'Maklumat gagal disimpan !!');
+                return redirect()->back()->with('alert', 'Maklumat gagal disimpan !!');
             }
+            return redirect()->back()->with('alert', 'Maklumat berjaya disimpan !!');
         }
         else if ($request->action=='submit'){
-            if($request->applicationStatus == 'approved' && $request->selApprovedKrus == null){
-                return redirect()->back()->with('prevtab','action-tab')->with('alert', 'Perlu ada minimum satu kru dipilih untuk dilulus !!');
-            }
-            
             DB::beginTransaction();
     
             try {
@@ -235,36 +230,10 @@ class KeputusanDaerahController extends Controller
                 $status_id='';//for application
                 $status_id2='';//for log
                 if($request->applicationStatus == 'approved'){
-                    //reset all kru
-                    $appKrus = KruApplicationForeignKru::where('kru_application_id',$id)->get();
-                    foreach ($appKrus as $appKru) {
-                        $appKru->approved = false;
-                        $appKru->updated_by = Auth::id();
-                        $appKru->save();
-                    }
-
-                    //check approved selected kru
-                    $selKrus = $request->selApprovedKrus;
-                    if($selKrus != null){
-                        foreach ($selKrus as $selKru) {
-                            $appKru = KruApplicationForeignKru::find($selKru);
-                            $appKru->approved = true;
-                            $appKru->updated_by = Auth::id();
-                            $appKru->save();
-                        }
-                    }
                     $status_id = $helper->getCodeMasterIdByTypeName('kru_application_status','DILULUS');
                     $status_id2 = $status_id;
                 }
                 else if($request->applicationStatus == 'rejected'){
-                    //reset all kru
-                    $appKrus = KruApplicationForeignKru::where('kru_application_id',$id)->get();
-                    foreach ($appKrus as $appKru) {
-                        $appKru->approved = false;
-                        $appKru->updated_by = Auth::id();
-                        $appKru->save();
-                    }
-
                     $status_id = $helper->getCodeMasterIdByTypeName('kru_application_status','DITOLAK');
                     $status_id2 = $status_id;
                 }
@@ -351,9 +320,8 @@ class KeputusanDaerahController extends Controller
 
                     //Send email to penerima hebahan
                     Mail::to($pemilikVesel->email)->queue(new Kru05Approved($mailDataArr));
-                }
 
-                return redirect()->route('kebenaranpenggunaankrubukanwarganegara.keputusandaerah.index')->with('alert', 'Maklumat berjaya dihantar !!');
+                }
             }
             catch (Exception $e) {
                 DB::rollback();
@@ -366,8 +334,9 @@ class KeputusanDaerahController extends Controller
                 $auditLog = new AuditLog();
                 $auditLog->log('kru05KeputusanDaerah', 'update', $audit_details, $e->getMessage());
     
-                return redirect()->back()->with('prevtab','action-tab')->with('alert', 'Maklumat gagal dihantar !!');
+                return redirect()->back()->with('alert', 'Maklumat gagal dihantar !!');
             }
+            return redirect()->route('kebenaranpenggunaankrubukanwarganegara.keputusandaerah.index')->with('alert', 'Maklumat berjaya dihantar !!');
         }
     }
 

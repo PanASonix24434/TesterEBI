@@ -6,7 +6,11 @@
         <div class="container-fluid py-4 px-3 px-md-4">
             <div class="card border-0 shadow-sm rounded-3">
                 {{-- Modern Header --}}
+<<<<<<< HEAD
                 <div class="card-header text-white fw-semibold rounded-top" style="background-color: #3C2387;">
+=======
+                <div class="card-header text-white fw-semibold rounded-top" style="background-color: #007bff;">
+>>>>>>> testerebi/pali_MS04&MS05_2
                     Lain-lain Permohonan
                 </div>
 

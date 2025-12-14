@@ -18,7 +18,6 @@ class darat_vessel_hull extends Model
 
     protected $fillable = [
         'vessel_id',
-'user_id',
         'hull_type',
         'drilled',
         'brightly_painted',

@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @push('styles')
+    <link rel="stylesheet" href="{{ asset('plugins/jstree/dist/themes/default/style.min.css') }}">
 @endpush
 
 @section('content')
@@ -90,10 +91,7 @@
                                                                     <!-- <th>Tarikh Lahir</th>
                                                                     <th>Jantina</th> -->
                                                                     <th>Nombor Pasport</th>
-                                                                    <th>
-                                                                        <div>Tarikh Tamat</div>
-                                                                        <div>Pasport</div>
-                                                                    </th>
+                                                                    <th>Tarikh Tamat Pasport</th>
                                                                     <th>Jawatan</th>
                                                                     <!-- <th>Status Keberadaan Kru</th> -->
                                                                     <th>Kru Lulus PLKS</th>
@@ -122,7 +120,7 @@
                                                                                 <label class="custom-control-label" for="{{'kru'.$count}}"></label>
                                                                             </div>
                                                                             @if ($foreignKru->has_plks)
-                                                                                <a href="{{ route('kelulusanpenggunaankrubukanwarganegara.permohonan.editCAddKru', $foreignKru->id) }}" class="btn btn-warning btn-sm"><i class="fas fa-edit"></i></a>
+                                                                                <a href="{{ route('kelulusanpenggunaankrubukanwarganegara.permohonan.editCAddKru', $foreignKru->id) }}" class="btn btn-secondary btn-sm"><i class="fas fa-edit"></i></a>
                                                                             @endif
                                                                         </td>
                                                                         <!-- <td style="text-align: center; vertical-align: middle;">
@@ -138,16 +136,13 @@
                                                             </table>
                                                         </div>
                                                     </div>
-                                                    <br/>
                                                     <div class="row">
-                                                        <div class="col-12 text-center">
-                                                            <a href="{{ route('kelulusanpenggunaankrubukanwarganegara.permohonan.editB',$id) }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
-                                                            <button type="submit" name="action" value="save" class="btn btn-primary btn-sm" onclick="return confirm($('<span>Simpan Maklumat Permohonan?</span>').text())">
+                                                        <div class="col-lg-12 text-lg-center mt-3 mt-lg-0">
+                                                            <a href="{{ route('kelulusanpenggunaankrubukanwarganegara.permohonan.editB',$id) }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                                            <button type="submit" class="btn btn-secondary btn-sm" onclick="return confirm($('<span>Simpan Maklumat Permohonan?</span>').text())">
                                                                 <i class="fas fa-save"></i> Simpan
                                                             </button>
-                                                            <button type="submit" name="action" value="submit" class="btn btn-dark btn-sm" onclick="return confirm($('<span>Simpan & Seterusnya?</span>').text())">
-                                                                <i class="fas fa-arrow-right"></i> Seterusnya
-                                                            </button>
+                                                            <a href="{{ route('kelulusanpenggunaankrubukanwarganegara.permohonan.editD',$id) }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-right"></i> Seterusnya</a>
                                                         </div>
                                                     </div>
                                                 </form>
@@ -176,6 +171,13 @@
         var exist = '{{Session::has('alert')}}';
         if(exist){
             alert(msg);
+        }
+
+        //Peranan tidak dipilih
+        var msg2 = '{{Session::get('alert2')}}';
+        var exist2 = '{{Session::has('alert2')}}';
+        if(exist2){
+            alert(msg2);
         }
 
     </script>

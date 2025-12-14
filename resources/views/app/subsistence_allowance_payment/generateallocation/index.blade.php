@@ -12,7 +12,7 @@
                 <div class="row">
                     <div class="col-md-8">
                         <div class="mb-8">
-                            <h3 class="mb-0">Jana Peruntukan</h3>
+                            <h3 class="mb-0">Pembayaran Elaun Sara Hidup Nelayan Darat</h3>
                         </div>
                     </div>
                     <div class="col-md-4">
@@ -58,18 +58,9 @@
                                                             </span>
                                                         </td>
                                                         <td>
-                                                            {{--
-                                                            <a class="btn btn-sm btn-info" href="{{ route('subsistenceallowancepayment.generateallocation.exportExcelESHND', $data->id) }}" target="_blank">
-                                                                <i class="fas fa-print"></i>
-                                                            </a>
-                                                            --}}
                                                             @if ($data->status == 'Dihantar')
                                                                 <a class="btn btn-sm btn-warning" href="{{ route('subsistenceallowancepayment.generateallocation.edit', $data->id) }}">
                                                                     <i class="fas fa-edit"></i>
-                                                                </a>
-                                                            @elseif ($data->status == 'Dilulus PBKP')
-                                                                <a class="btn btn-sm btn-primary" href="{{ route('subsistenceallowancepayment.generateallocation.edit', $data->id) }}">
-                                                                    <i class="fas fa-search"></i>
                                                                 </a>
                                                             @endif
                                                         </td>

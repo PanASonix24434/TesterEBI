@@ -106,7 +106,11 @@
         <div class="pt-12 pb-21 "></div>
         <div class="container-fluid mt-n22 ">
 
+<<<<<<< HEAD
             <div class="row">
+=======
+            <div class="row" style="margin-top: 5%;">
+>>>>>>> testerebi/pali_MS04&MS05_2
                 {{-- <div class="col-12 col-md-8 col-lg-6 col-xxl-4 py-8 py-xl-0"> --}}
                 <div class="col-5">
                 <!-- Card -->

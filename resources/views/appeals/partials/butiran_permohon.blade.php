@@ -2,7 +2,11 @@
 <h6 class="text-primary font-weight-bold mb-3" style="border-bottom:1px solid #007bff;">Kelulusan Perolehan</h6>
 <div class="form-group">
     <label class="font-weight-bold" for="kelulusan_perolehan_id">Pilih No. Rujukan Permohonan <span class="text-danger">*</span></label>
+<<<<<<< HEAD
     <select class="form-control" id="kelulusan_perolehan_id" name="kelulusan_perolehan_id" required onchange="handleKelulusanChange(this.value)">
+=======
+    <select class="form-control" id="kelulusan_perolehan_id" name="kelulusan_perolehan_id" required>
+>>>>>>> testerebi/pali_MS04&MS05_2
         <option value="" selected disabled>Pilih Kelulusan Perolehan</option>
         @foreach(\App\Models\KelulusanPerolehan::where('status', 'active')->get() as $kelulusan)
             <option value="{{ $kelulusan->id }}" data-type="{{ $kelulusan->jenis_permohonan }}">
@@ -23,7 +27,11 @@
 <h6 class="text-primary font-weight-bold mb-3" style="border-bottom:1px solid #007bff;">Pindaan Syarat</h6>
 <div class="form-group">
     <label class="font-weight-bold" for="jenis_pindaan_syarat">Jenis Pindaan Syarat <span class="text-danger">*</span></label>
+<<<<<<< HEAD
     <select class="form-control" id="jenis_pindaan_syarat" name="jenis_pindaan_syarat" onchange="handleJenisPindaanChange(this.value)">
+=======
+    <select class="form-control" id="jenis_pindaan_syarat" name="jenis_pindaan_syarat">
+>>>>>>> testerebi/pali_MS04&MS05_2
         <option value="" selected disabled>Pilih Jenis Pindaan Syarat</option>
         <option value="Jenis bahan binaan vesel">Jenis Bahan Binaan Vesel</option>
         <option value="Jenis perolehan">Jenis Perolehan</option>
@@ -105,6 +113,7 @@
                 <label class="form-check-label" for="berdaftar_tidak">Tidak</label>
             </div>
         </div>
+<<<<<<< HEAD
         <div id="vessel-registration-fields" style="display:none;">
             <div class="form-group">
                 <label class="font-weight-bold" for="no_pendaftaran_vesel">No Tetap Vesel/No. Pendaftaran Vesel <span class="text-danger">*</span></label>
@@ -119,6 +128,20 @@
                     <label class="font-weight-bold" for="pelabuhan_pangkalan">Pelabuhan/Pangkalan <span class="text-danger">*</span></label>
                     <input type="text" class="form-control" id="pelabuhan_pangkalan" name="pelabuhan_pangkalan">
                 </div>
+=======
+        <div class="form-group">
+            <label class="font-weight-bold" for="no_pendaftaran_vesel">No Tetap Vesel/No. Pendaftaran Vesel <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" id="no_pendaftaran_vesel" name="no_pendaftaran_vesel">
+        </div>
+        <div class="form-row">
+            <div class="form-group col-md-6">
+                <label class="font-weight-bold" for="negeri_asal_vesel">Negeri Asal Vesel Didafarkan <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="negeri_asal_vesel" name="negeri_asal_vesel">
+            </div>
+            <div class="form-group col-md-6">
+                <label class="font-weight-bold" for="pelabuhan_pangkalan">Pelabuhan/Pangkalan <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="pelabuhan_pangkalan" name="pelabuhan_pangkalan">
+>>>>>>> testerebi/pali_MS04&MS05_2
             </div>
         </div>
     </div>
@@ -253,6 +276,7 @@
 
 <!-- Navigation Button -->
 <div class="text-center mt-4">
+<<<<<<< HEAD
     <button type="button" class="btn btn-sm" style="background-color: #F0F4F5; color: #000; border: 1px solid #F0F4F5; border-radius: 8px;" onclick="nextTab('dokumen-tab')">
         Seterusnya <i class="fas fa-arrow-right ms-2" style="color: #000;"></i>
     </button>
@@ -396,6 +420,16 @@ function handleKelulusanChange(kelulusanId) {
 document.addEventListener('DOMContentLoaded', function() {
     console.log('=== BUTIRAN PERMOHON SCRIPT STARTED ===');
     
+=======
+    <button type="button" class="btn btn-primary" onclick="nextTab('dokumen-tab')">
+        Seterusnya <i class="fas fa-arrow-right ms-2"></i>
+    </button>
+</div>
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+>>>>>>> testerebi/pali_MS04&MS05_2
     var selectJenisPindaan = document.getElementById('jenis_pindaan_syarat');
     var sectionBahan = document.getElementById('section-bahan');
     var sectionPerolehan = document.getElementById('section-perolehan');
@@ -404,6 +438,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var sectionTukarNamaSyarikat = document.getElementById('section-tukar-nama-syarikat');
 
     function showSection() {
+<<<<<<< HEAD
         if (!selectJenisPindaan) return;
         
         var value = selectJenisPindaan.value;
@@ -440,6 +475,18 @@ document.addEventListener('DOMContentLoaded', function() {
         // Call showSection after a short delay to ensure DOM is ready
         setTimeout(showSection, 100);
     }
+=======
+        var value = selectJenisPindaan.value;
+        sectionBahan.style.display = (value === 'Jenis bahan binaan vesel') ? '' : 'none';
+        sectionPerolehan.style.display = (value === 'Jenis perolehan') ? '' : 'none';
+        sectionPangkalan.style.display = (value === 'Pangkalan') ? '' : 'none';
+        sectionTukarPeralatan.style.display = (value === 'Tukar Jenis Peralatan') ? '' : 'none';
+        sectionTukarNamaSyarikat.style.display = (value === 'Tukar Nama Pendaftaran Syarikat') ? '' : 'none';
+    }
+
+    selectJenisPindaan.addEventListener('change', showSection);
+    showSection();
+>>>>>>> testerebi/pali_MS04&MS05_2
 
     var selectJenisPerolehan = document.getElementById('jenis_perolehan');
     var binaBaruDiv = document.getElementById('perolehan-bina-baru');
@@ -450,6 +497,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function showPerolehanSubSection() {
         if (!selectJenisPerolehan) return;
         var value = selectJenisPerolehan.value;
+<<<<<<< HEAD
         if (binaBaruDiv) {
             binaBaruDiv.style.display = (value === 'bina_baru_dalam_negara') ? 'block' : 'none';
         }
@@ -459,6 +507,11 @@ document.addEventListener('DOMContentLoaded', function() {
         if (binaBaruLuarNegaraDiv) {
             binaBaruLuarNegaraDiv.style.display = (value === 'bina_baru_luar_negara') ? 'block' : 'none';
         }
+=======
+        binaBaruDiv.style.display = (value === 'bina_baru_dalam_negara') ? '' : 'none';
+        terpakaiDiv.style.display = (value === 'terpakai_tempatan' || value === 'terpakai_luar_negara') ? '' : 'none';
+        binaBaruLuarNegaraDiv.style.display = (value === 'bina_baru_luar_negara') ? '' : 'none';
+>>>>>>> testerebi/pali_MS04&MS05_2
     }
 
     if (selectJenisPerolehan) {
@@ -466,6 +519,7 @@ document.addEventListener('DOMContentLoaded', function() {
         showPerolehanSubSection();
     }
 
+<<<<<<< HEAD
     // Handle "Pernah Berdaftar" radio button changes
     var berdaftarYa = document.getElementById('berdaftar_ya');
     var berdaftarTidak = document.getElementById('berdaftar_tidak');
@@ -608,6 +662,8 @@ document.addEventListener('DOMContentLoaded', function() {
     
     console.log('=== PERMIT LOADING SETUP COMPLETE ===');
 
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
     // Handle permit number selection for equipment change
     var selectNoPermit = document.getElementById('no_permit_peralatan');
     if (selectNoPermit) {
@@ -670,6 +726,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Load existing draft data if available
     @if(isset($existingDraft) && $existingDraft)
+<<<<<<< HEAD
         console.log('Loading existing draft data...');
         
         // Populate form fields with draft data - only if values exist and are not empty
@@ -794,10 +851,59 @@ document.addEventListener('DOMContentLoaded', function() {
             selectNoPermit.dispatchEvent(new Event('change'));
         }
         if (selectLimbungan && selectLimbungan.value) {
+=======
+        // Populate form fields with draft data
+        document.getElementById('jenis_pindaan_syarat').value = '{{ $existingDraft->jenis_pindaan_syarat }}';
+        document.getElementById('jenis_bahan_binaan_vesel').value = '{{ $existingDraft->jenis_bahan_binaan_vesel }}';
+        document.getElementById('nyatakan').value = '{{ $existingDraft->nyatakan }}';
+        document.getElementById('jenis_perolehan').value = '{{ $existingDraft->jenis_perolehan }}';
+        document.getElementById('nama_limbungan_baru').value = '{{ $existingDraft->nama_limbungan_baru }}';
+        document.getElementById('negeri_limbungan_baru').value = '{{ $existingDraft->negeri_limbungan_baru }}';
+        document.getElementById('daerah_baru').value = '{{ $existingDraft->daerah_baru }}';
+        document.getElementById('alamat_baru').value = '{{ $existingDraft->alamat_baru }}';
+        document.getElementById('poskod_baru').value = '{{ $existingDraft->poskod_baru }}';
+        document.getElementById('pernah_berdaftar').value = '{{ $existingDraft->pernah_berdaftar }}';
+        document.getElementById('no_pendaftaran_vesel').value = '{{ $existingDraft->no_pendaftaran_vesel }}';
+        document.getElementById('negeri_asal_vesel').value = '{{ $existingDraft->negeri_asal_vesel }}';
+        document.getElementById('pelabuhan_pangkalan').value = '{{ $existingDraft->pelabuhan_pangkalan }}';
+        document.getElementById('pangkalan_asal').value = '{{ $existingDraft->pangkalan_asal }}';
+        document.getElementById('pangkalan_baru').value = '{{ $existingDraft->pangkalan_baru }}';
+        document.getElementById('justifikasi_pindaan').value = '{{ $existingDraft->justifikasi_pindaan }}';
+        document.getElementById('justifikasi_perolehan').value = '{{ $existingDraft->justifikasi_perolehan }}';
+        
+        // New fields for Vesel Bina Baru Luar Negara
+        document.getElementById('alamat_limbungan_luar_negara').value = '{{ $existingDraft->alamat_limbungan_luar_negara }}';
+        document.getElementById('negara_limbungan').value = '{{ $existingDraft->negara_limbungan }}';
+        
+        // New fields for equipment change
+        document.getElementById('no_permit_peralatan').value = '{{ $existingDraft->no_permit_peralatan }}';
+        document.getElementById('jenis_peralatan_asal').value = '{{ $existingDraft->jenis_peralatan_asal }}';
+        document.getElementById('jenis_peralatan_baru').value = '{{ $existingDraft->jenis_peralatan_baru }}';
+        document.getElementById('justifikasi_tukar_peralatan').value = '{{ $existingDraft->justifikasi_tukar_peralatan }}';
+        
+        // New fields for company name change
+        document.getElementById('no_pendaftaran_perniagaan').value = '{{ $existingDraft->no_pendaftaran_perniagaan }}';
+        document.getElementById('tarikh_pendaftaran_syarikat').value = '{{ $existingDraft->tarikh_pendaftaran_syarikat }}';
+        document.getElementById('tarikh_luput_pendaftaran').value = '{{ $existingDraft->tarikh_luput_pendaftaran }}';
+        document.getElementById('status_perniagaan').value = '{{ $existingDraft->status_perniagaan }}';
+        document.getElementById('nama_syarikat_baru').value = '{{ $existingDraft->nama_syarikat_baru }}';
+        document.getElementById('justifikasi_tukar_nama').value = '{{ $existingDraft->justifikasi_tukar_nama }}';
+        
+        // Trigger change events to show appropriate sections
+        selectJenisPindaan.dispatchEvent(new Event('change'));
+        if (selectJenisPerolehan) {
+            selectJenisPerolehan.dispatchEvent(new Event('change'));
+        }
+        if (selectNoPermit) {
+            selectNoPermit.dispatchEvent(new Event('change'));
+        }
+        if (selectLimbungan) {
+>>>>>>> testerebi/pali_MS04&MS05_2
             selectLimbungan.dispatchEvent(new Event('change'));
         }
         
         // Trigger document section update
+<<<<<<< HEAD
         if (typeof updateDocumentSectionVisibility === 'function' && selectJenisPindaan && selectJenisPindaan.value) {
             updateDocumentSectionVisibility(selectJenisPindaan.value);
             console.log('Updated document section visibility');
@@ -837,7 +943,16 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         
         console.log('Draft data loading completed');
+=======
+        if (typeof updateDocumentSectionVisibility === 'function') {
+            updateDocumentSectionVisibility(selectJenisPindaan.value);
+        }
+>>>>>>> testerebi/pali_MS04&MS05_2
     @endif
 });
 </script>
 @endpush
+<<<<<<< HEAD
+=======
+ 
+>>>>>>> testerebi/pali_MS04&MS05_2

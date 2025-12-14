@@ -30,6 +30,7 @@ class SubsistenceList extends Model
      * @var array
      */
     protected $fillable = [
-       'generated_date', 'total_applicants', 'status', 'entities_id','year','subsistence_list_hq_id'
+       'generated_date', 'total_applicants', 'status', 'entities_id'
+       
     ];
 }

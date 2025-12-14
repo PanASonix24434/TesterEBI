@@ -77,7 +77,7 @@
                                                                 <form method="GET" action="{{ route('kadpendaftarannelayan.cetakankad.createSSD',$kru->id) }}">
                                                                     <!-- @csrf -->
                                                                     <!-- <input type="hidden" name="" value=""> -->
-                                                                    <button type="submit" class="btn btn-warning btn-sm" ><i class="fas fa-edit"></i> Input No. SSD</button>
+                                                                    <button type="submit" class="btn btn-secondary btn-sm" ><i class="fas fa-edit"></i> Input No. SSD</button>
                                                                 </form>
                                                             @else
                                                                 {{ $kru->ssd_number }}
@@ -90,7 +90,7 @@
                                                         </td>
                                                         <td style="text-align: center;">
                                                             @if ( $kru->ssd_number != null && $kru->has_sucessfully_printed === null)
-                                                                <a data-target-good="goodButton-{{$kru->id}}" data-target-broken="brokenButton-{{$kru->id}}" class="btn btn-info btn-sm" href="{{route('kadpendaftarannelayan.cetakankad.print',$kru->id)}}" target="_blank"><i class="fas fa-print"></i> Cetak</a>
+                                                                <a class="btn btn-secondary btn-sm" href="{{route('kadpendaftarannelayan.cetakankad.print',$kru->id)}}" target="_blank"><i class="fas fa-print"></i> Cetak</a>
                                                             @else
                                                                 <!-- <button class="btn btn-secondary btn-sm" disabled><i class="fas fa-print"></i> Cetak</button> -->
                                                             @endif
@@ -99,8 +99,8 @@
                                                             @if ( $kru->ssd_number != null && $kru->has_sucessfully_printed === null)
                                                                 <form method="POST" action="{{ route('kadpendaftarannelayan.cetakankad.updatePrinted',$kru->id) }}">
                                                                     @csrf
-                                                                    <button id="goodButton-{{$kru->id}}" type="submit" name="printCondition" value="good" class="btn btn-primary btn-sm disabled"><i class="fas fa-check"></i> Cetakan Sempurna</button>
-                                                                    <button id="brokenButton-{{$kru->id}}" type="submit" name="printCondition" value="broken" class="btn btn-danger btn-sm disabled"><i class="fas fa-times"></i> Cetakan Rosak</button>
+                                                                    <button type="submit" name="printCondition" value="good" class="btn btn-primary btn-sm"><i class="fas fa-check"></i> Cetakan Sempurna</button>
+                                                                    <button type="submit" name="printCondition" value="broken" class="btn btn-danger btn-sm"><i class="fas fa-times"></i> Cetakan Rosak</button>
                                                                 </form>
                                                             @elseif ($kru->has_sucessfully_printed === false)
                                                                 Cetakan Rosak
@@ -126,9 +126,9 @@
                                 <div class="col-lg-12 text-lg-center mt-3">
                                     <form method="POST" action="{{ route('kadpendaftarannelayan.cetakankad.updateCompleted',$kru->kru_application_id) }}">
                                         @csrf
-                                        <a href="{{ route('kadpendaftarannelayan.cetakankad.show',$id) }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                        <a href="{{ route('kadpendaftarannelayan.cetakankad.show',$id) }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
                                         @if ($allHasPrintedSucessfully)
-                                            <button type="submit" class="btn btn-success btn-sm" onclick="return confirm($('<span>Permohonan Selesai Dicetak?</span>').text())"><i class="fas fa-paper-plane"></i> Selesai Permohonan</button>
+                                            <button type="submit" class="btn btn-primary btn-sm" onclick="return confirm($('<span>Permohonan Selesai Dicetak?</span>').text())"><i class="fas fa-paper-plane"></i> Selesai Permohonan</button>
                                         @endif
                                     </form>
                                 </div>
@@ -146,15 +146,7 @@
     <script src="{{ asset('template/plugins/jquery-validation/jquery.validate.min.js') }}"></script>
     <script type="text/javascript">
         $(document).ready(function () {
-            // Listen for clicks on any button that has a 'data-target-button' attribute
-            $('a[data-target-good]').on('click', function() {
-                // Get the value of the 'data-target-button' attribute from the clicked button
-                var targetGoodButtonId = $(this).data('targetGood');
-                var targetBrokenButtonId = $(this).data('targetBroken'); 
-                // Use the obtained ID to select and remove the 'disabled' class from the target button
-                $('#' + targetGoodButtonId).removeClass('disabled');
-                $('#' + targetBrokenButtonId).removeClass('disabled');
-            });
+
         });
 
         var msg = '{{Session::get('alert')}}';

@@ -42,7 +42,7 @@
                     <div class="card-header bg-primary pb-0">
                         <ul class="nav nav-tabs" id="pengesahanKickoffTab" role="tablist">
                             <li class="nav-item">
-                                <a class="nav-link" id="pemohon-tab" data-bs-toggle="tab" href="#pemohon" role="tab" aria-controls="pemohon" aria-selected="false">Pemohon</a>
+                                <a class="nav-link active" id="pemohon-tab" data-bs-toggle="tab" href="#pemohon" role="tab" aria-controls="pemohon" aria-selected="false">Pemohon</a>
                             </li>
 
                             <li class="nav-item">
@@ -54,7 +54,7 @@
                             </li>
 
                             <li class="nav-item">
-                                <a class="nav-link active" id="dokumen-tab" data-bs-toggle="tab" href="#dokumen" role="tab" aria-controls="dokumen" aria-selected="true">Dokumen</a>
+                                <a class="nav-link " id="dokumen-tab" data-bs-toggle="tab" href="#dokumen" role="tab" aria-controls="dokumen" aria-selected="true">Dokumen</a>
                             </li>
 
                             <li class="nav-item">
@@ -80,7 +80,7 @@
                     </div>
 
                     <div class="tab-content mt-3" id="pengesahanKickoffTabContent">
-                        <div class="tab-pane fade" id="pemohon" role="tabpanel" aria-labelledby="pemohon-tab">
+                        <div class="tab-pane fade show active" id="pemohon" role="tabpanel" aria-labelledby="pemohon-tab">
                             <div class="card-body">
                                 @include('app.application.PP_PPV_04_A.partials.tab.pemilik.skrin_1')
                                 <div class="d-flex justify-content-between mt-4 tab-navigation">
@@ -110,7 +110,7 @@
                             </div>
                         </div>
 
-                        <div class="tab-pane fade show active" id="dokumen" role="tabpanel" aria-labelledby="dokumen-tab">
+                        <div class="tab-pane fade " id="dokumen" role="tabpanel" aria-labelledby="dokumen-tab">
                             <div class="card-body">
                                 @include('app.application.PP_PPV_04_A.partials.tab.dokumen.skrin_1')
                                 <div class="d-flex justify-content-between mt-4 tab-navigation">
@@ -247,16 +247,17 @@
                     return;
                 }
 
-                if (statusTidakLengkap && statusTidakLengkap.checked) {
+                const anyStatusSelected = (statusSah && statusSah.checked) || (statusTidakLengkap && statusTidakLengkap.checked);
+                const requiresRemark = statusTidakLengkap && statusTidakLengkap.checked;
+
+                if (anyStatusSelected) {
                     ulasanGroup.style.display = 'block';
-                    if (ulasanField) {
-                        ulasanField.required = true;
-                    }
                 } else {
                     ulasanGroup.style.display = 'none';
-                    if (ulasanField) {
-                        ulasanField.required = false;
-                    }
+                }
+
+                if (ulasanField) {
+                    ulasanField.required = Boolean(requiresRemark);
                 }
             }
 

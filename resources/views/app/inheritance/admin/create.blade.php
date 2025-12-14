@@ -85,7 +85,11 @@
                                                 <div class="col-lg-6">
                                                     <div class="mb-5">
                                                         <label for="email" class="form-label">Alamat Emel</label>
+<<<<<<< HEAD
                                                         <input id="email" type="email" class="form-control" name="email" placeholder="Alamat Emel"  value="{{ old('email') }}" required>
+=======
+                                                        <input id="email" type="email" class="form-control" name="email" placeholder="Alamat Emel"  value="{{ Auth::user()->email }}">
+>>>>>>> testerebi/pali_MS04&MS05_2
                                                         @error('email')
                                                             <div class="invalid-feedback">
                                                                 {{ $message }}
@@ -162,7 +166,11 @@
                                             </div>
                                             <div class="row mb-4">
                                                 <div class="col-lg-4">
+<<<<<<< HEAD
                                                     <label for="doc1" class="form-label">Surat Amanahraya (Pelantikan Pentadbir Pusaka / Keputusan Waris Pemilik)</label>
+=======
+                                                    <label id="doc1-label" for="doc1" class="form-label">Surat Amanahraya (Pelantikan Pentadbir Pusaka / Keputusan Waris Pemilik)</label>
+>>>>>>> testerebi/pali_MS04&MS05_2
                                                 </div>
                                                 <div class="col-lg-8">
                                                     <input id="doc1" type="file" class="form-control" name="doc1" required>
@@ -232,4 +240,47 @@
 @push('scripts')
     @include('inc.form_script')
     @include('inc.sweetalert')
+<<<<<<< HEAD
+=======
+    <script>
+        
+        $(document).ready(function () {
+            $('#vessel_owner').on('change', function () {
+                const ownerId = $(this).val();
+                const $vesselSelect = $('#vessel');
+
+                // Clear and reset options
+                $vesselSelect.empty().append('<option value="">Pilih Vesel</option>');
+
+                // Populate relevant vessels
+                if (vesselsByOwner[ownerId]) {
+                    vesselsByOwner[ownerId].forEach(vessel => {
+                        $vesselSelect.append(`<option value="${vessel.id}">${vessel.no}</option>`);
+                    });
+                }
+
+                $vesselSelect.trigger('change'); // refresh select2
+                
+            });
+
+            userStatusChange('#user_status');
+            $('#user_status').on('change', function () {
+                userStatusChange(this);
+            });
+        });
+
+        function userStatusChange(ddl_user_status_id) {
+            var user_status = $(ddl_user_status_id).find('option:selected').val();
+            if (user_status == 'waris') {
+                $('#doc1-label').text('Sijil Faraid (Mahkamah Syariah)');
+                $('#doc2-label').text('Salinan Kad Pengenalan');
+                $('#doc3-label').text('Dokumen Sokongan');
+            } else if (user_status == 'pentadbir_harta') {
+                $('#doc1-label').text('Surat Pelantikan Pentadbir Harta (Mahkamah Majistret/Jabatan Ketua Pengarah Tanah & Galian Persekutuan/Amanahraya)');
+                $('#doc2-label').text('Salinan Kad Pengenalan');
+                $('#doc3-label').text('Dokumen Sokongan');
+            }
+        }
+    </script>
+>>>>>>> testerebi/pali_MS04&MS05_2
 @endpush

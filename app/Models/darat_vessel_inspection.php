@@ -1,7 +1,6 @@
 <?php
 
 namespace App\Models;
-
 use App\Models\NelayanDarat\darat_inspection_equipment;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -88,7 +87,7 @@ class darat_vessel_inspection extends Model
 
     public function creator()
     {
-        return $this->belongsTo(darat_user_detail::class, 'created_by', 'user_id');
+        return $this->belongsTo(darat_user_detail::class, 'created_by','user_id');
     }
 
     public function updater()
@@ -101,23 +100,12 @@ class darat_vessel_inspection extends Model
         return $this->belongsTo(User::class, 'deleted_by');
     }
 
-    //        public function inspection_equipments()
-    // {
-    //     return $this->hasMany(darat_inspection_equipment::class, 'inspection_id', 'id');
-    // }
+       public function inspection_equipments()
+{
+    return $this->hasMany(darat_inspection_equipment::class, 'inspection_id', 'id');
+}
 
-    //     public function foundItem()
-    //         {
-    //             return $this->hasMany(darat_item_found::class, 'inspection_id', 'id');
-    //         }
-
-
-    public function inspection_equipments()
-    {
-        return $this->hasMany(darat_inspection_equipment::class, 'inspection_id', 'id');
-    }
-
-    public function foundItem()
+   public function foundItem()
     {
         return $this->hasMany(darat_item_found::class, 'inspection_id', 'id');
     }

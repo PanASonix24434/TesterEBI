@@ -10,11 +10,15 @@
 @endpush
 
 @section('content')
+
+    <!-- Page Content -->
     <div id="app-content">
+        <!-- Container fluid -->
         <div class="app-content-area">
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-md-8">
+                        <!-- Page header -->
                         <div class="mb-8">
                             <h3 class="mb-0">Pengisytiharan Pendaratan Perikanan Darat</h3>
                         </div>

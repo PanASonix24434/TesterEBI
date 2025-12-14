@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+<<<<<<< HEAD
 use App\Models\Application;
 use App\Models\ApplicationV2;
 use App\Models\CodeMaster;
@@ -15,6 +16,16 @@ use App\Traits\UuidKey;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+=======
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+use App\Traits\UuidKey;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Kyslik\ColumnSortable\Sortable;
+use App\Models\Kru\ForeignCrew;
+use App\Models\Kru\NelayanMarin;
+>>>>>>> testerebi/pali_MS04&MS05_2
 
 class Vessel extends Model
 {
@@ -40,18 +51,9 @@ class Vessel extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        'user_id',
-        'fishery_type',
-        'registration_no',
-        'state_id',
-        'base_id',
-        'zone',
-        'is_active',
-        'created_by',
-        'updated_by',
-        'deleted_by',
     ];
 
+<<<<<<< HEAD
     protected $casts = [
         'start_date' => 'datetime',
         'end_date' => 'datetime',
@@ -66,6 +68,10 @@ class Vessel extends Model
      * Determine the maximum number of crews allowed (Buku Dasar pg.180).
      */
     public function maximumKru(): ?int
+=======
+    //calculation based on buku dasar page 180
+    public function maximumKru()
+>>>>>>> testerebi/pali_MS04&MS05_2
     {
         $peralatan = CodeMaster::withTrashed()->find($this->peralatan_utama);
         $grt = $this->grt;
@@ -202,6 +208,7 @@ class Vessel extends Model
         return $this->belongsToMany(ProfilePentadbirHarta::class, 'profile_pentadbir_harta_vessel');
     }
 
+<<<<<<< HEAD
     public function causeLetter()
     {
         return $this->hasMany(CauseLetter::class);
@@ -241,4 +248,6 @@ class Vessel extends Model
     {
         return $this->hasOne(Inspection::class, 'vessel_id', 'id')->latestOfMany('created_at');
     }
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
 }

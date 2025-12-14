@@ -2,7 +2,19 @@
 
 namespace App\Models;
 
+<<<<<<< HEAD
 use App\Models\Entity;
+=======
+use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use App\Traits\UuidKey;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Kyslik\ColumnSortable\Sortable;
+use DB;
+use Cache;
+>>>>>>> testerebi/pali_MS04&MS05_2
 use App\Models\LandingDeclaration\LandingDeclarationMonthly;
 use App\Models\MaklumatSyarikat;
 use App\Models\ProfilePentadbirHarta;
@@ -67,6 +79,10 @@ class User extends Authenticatable implements MustVerifyEmail
         'start_date',
         'end_date',
         'watikah_status',
+<<<<<<< HEAD
+=======
+        'entity_id',
+>>>>>>> testerebi/pali_MS04&MS05_2
     ];
 
     /**
@@ -358,6 +374,7 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->hasOne(darat_vessel_engine::class, 'user_id', 'id');
     }
+<<<<<<< HEAD
 
     public function profile_user()
     {
@@ -397,4 +414,6 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->hasMany(CauseLetterAttachment::class);
     }
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
 }

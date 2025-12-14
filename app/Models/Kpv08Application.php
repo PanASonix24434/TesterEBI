@@ -20,7 +20,10 @@ class Kpv08Application extends Model
         'status',
         'pk_remarks',
         'is_approved_by_pk',
+<<<<<<< HEAD
         'application_count',
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
     ];
 
     protected $casts = [
@@ -54,11 +57,19 @@ class Kpv08Application extends Model
             'is_approved_by_pk' => true,
         ]);
 
+<<<<<<< HEAD
         // Update permit expiry date and increment application count
         $this->permit->update([
             'expiry_date' => $this->new_expiry_date,
         ]);
         
+=======
+        // Update permit expiry date
+        $this->permit->update([
+            'expiry_date' => $this->new_expiry_date,
+        ]);
+
+>>>>>>> testerebi/pali_MS04&MS05_2
         // Increment application count
         $this->permit->incrementApplicationCount();
     }

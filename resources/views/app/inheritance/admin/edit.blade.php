@@ -100,9 +100,22 @@
                                                 <div class="col-lg-6">
                                                     <div class="mb-5">
                                                         <label for="vessel_owner" class="form-label">Nama Pemilik Vesel yang Terlibat</label>
+<<<<<<< HEAD
                                                         <select id="vessel_owner" class="form-control select2bs4" name="vessel_owner">
                                                             <option value="">Pilih Pemilik Vesel</option>
                                                         </select>
+=======
+                                                        @if ($profile->isVerified())
+                                                            <input id="vessel_owner" type="text" class="form-control" name="pemilik_vesel" placeholder="Nama Pemilik Vesel" value="{{ old('pemilik_vesel', $profile->pemilik_vesel) }}" readonly>
+                                                        @else
+                                                            <select id="vessel_owner" class="form-control select2bs4" name="vessel_owner">
+                                                                <option value="">Pilih Pemilik Vesel</option>
+                                                                @foreach ($vessel_owners as $owner)
+                                                                    <option value="{{ $owner->id }}"{{ old('vessel_owner', $profile->vessel_owner_id) == $owner->id ? ' selected' : '' }}>{{ $owner->name }}</option>
+                                                                @endforeach
+                                                            </select>
+                                                        @endif
+>>>>>>> testerebi/pali_MS04&MS05_2
                                                     </div>
                                                 </div>
                                             </div>
@@ -130,12 +143,23 @@
                                                 <div class="col-lg-6">
                                                     <div class="mb-5">
                                                         <label for="vessel" class="form-label">Vesel Yang Terlibat</label>
+<<<<<<< HEAD
                                                         <select id="vessel" class="form-control select2bs4" name="vessel" required>
                                                             <option value="">Pilih Vesel</option>
                                                             @foreach ($vessels as $vessel)
                                                                 <option value="{{ $vessel->id }}"{{ old('vessel', $profile->vessel_id) == $vessel->id ? ' selected' : '' }}>{{ $vessel->vessel_no }}</option>
                                                             @endforeach
                                                         </select>
+=======
+                                                        @if ($profile->isVerified())
+                                                            <input id="vessel" type="text" class="form-control" name="vessel" value="{{ old('vessel', $profile->no_vesel) }}" readonly>
+                                                        @else
+                                                            <div class="form-text mb-2" style="margin-top: 0px; color: red;">Sila pilih satu atau lebih vesel yang terlibat.</div>
+                                                            <select id="vessel" class="form-control select2bs4" name="vessel[]" multiple required>
+                                                                <option value="">Pilih Vesel</option>
+                                                            </select>
+                                                        @endif
+>>>>>>> testerebi/pali_MS04&MS05_2
                                                         @error('vessel')
                                                             <div class="invalid-feedback">
                                                                 {{ $message }}
@@ -166,6 +190,7 @@
                                             </div>
                                             <div class="row mb-4">
                                                 <div class="col-lg-4">
+<<<<<<< HEAD
                                                     <label for="doc1" class="form-label">Surat Amanahraya (Pelantikan Pentadbir Pusaka / Keputusan Waris Pemilik)</label>
                                                 </div>
                                                 <div class="col-lg-8">
@@ -174,6 +199,17 @@
                                                     </a>
                                                     <a href="javascript:void(0);" class="{{ $profile->dokumen_sokongan_1 ? '' : 'd-none' }}"><i class="fas fa-times text-danger"></i></a>
                                                     <input id="doc1" type="file" class="form-control{{ $profile->dokumen_sokongan_1 ? ' d-none' : '' }}" name="doc1">
+=======
+                                                    <label id="doc1-label" for="doc1" class="form-label">Surat Amanahraya (Pelantikan Pentadbir Pusaka / Keputusan Waris Pemilik)</label>
+                                                </div>
+                                                <div class="col-lg-8">
+                                                    @if (!$profile->isSubmitted() && !$profile->isVerified())
+                                                        <input id="doc1" type="file" class="form-control" name="doc1">
+                                                    @endif
+                                                    <a href="{{ asset('storage/'.$profile->dokumen_sokongan_1) }}" class="{{ $profile->dokumen_sokongan_1 ? '' : 'd-none' }}" target="_blank">
+                                                        {{ basename($profile->dokumen_sokongan_1) }}&nbsp;&nbsp;
+                                                    </a>
+>>>>>>> testerebi/pali_MS04&MS05_2
                                                     @error('doc1')
                                                         <div class="invalid-feedback">
                                                             {{ $message }}
@@ -181,16 +217,29 @@
                                                     @enderror
                                                 </div>
                                             </div>
+<<<<<<< HEAD
                                             <div class="row mb-4">
+=======
+                                            <div class="row mb-5">
+>>>>>>> testerebi/pali_MS04&MS05_2
                                                 <div class="col-lg-4">
                                                     <label for="doc2" class="form-label">Surat Majistret</label>
                                                 </div>
                                                 <div class="col-lg-8">
+<<<<<<< HEAD
                                                     <a href="{{ asset('storage/'.$profile->dokumen_sokongan_2) }}" class="{{ $profile->dokumen_sokongan_2 ? '' : 'd-none' }}" target="_blank">
                                                         {{ basename($profile->dokumen_sokongan_2) }}&nbsp;&nbsp;
                                                     </a>
                                                     <a href="javascript:void(0);" class="{{ $profile->dokumen_sokongan_2 ? '' : 'd-none' }}"><i class="fas fa-times text-danger"></i></a>
                                                     <input id="doc2" type="file" class="form-control{{ $profile->dokumen_sokongan_2 ? ' d-none' : '' }}" name="doc2">
+=======
+                                                    @if (!$profile->isSubmitted() && !$profile->isVerified())
+                                                        <input id="doc2" type="file" class="form-control" name="doc2">
+                                                    @endif
+                                                    <a href="{{ asset('storage/'.$profile->dokumen_sokongan_2) }}" class="{{ $profile->dokumen_sokongan_2 ? '' : 'd-none' }}" target="_blank">
+                                                        {{ basename($profile->dokumen_sokongan_2) }}&nbsp;&nbsp;
+                                                    </a>
+>>>>>>> testerebi/pali_MS04&MS05_2
                                                     @error('doc2')
                                                         <div class="invalid-feedback">
                                                             {{ $message }}
@@ -198,6 +247,7 @@
                                                     @enderror
                                                 </div>
                                             </div>
+<<<<<<< HEAD
                                             <div class="row mb-4">
                                                 <div class="col-lg-4">
                                                     <label for="doc3" class="form-label">Surat (Jabatan Ketua Pengarah Tanah & Galian Persekutuan)</label>
@@ -208,6 +258,19 @@
                                                     </a>
                                                     <a href="javascript:void(0);" class="{{ $profile->dokumen_sokongan_3 ? '' : 'd-none' }}"><i class="fas fa-times text-danger"></i></a>
                                                     <input id="doc3" type="file" class="form-control{{ $profile->dokumen_sokongan_3 ? ' d-none' : '' }}" name="doc3">
+=======
+                                            <div class="row mb-5">
+                                                <div class="col-lg-4">
+                                                    <label id="doc3-label" for="doc3" class="form-label">Surat (Jabatan Ketua Pengarah Tanah & Galian Persekutuan)</label>
+                                                </div>
+                                                <div class="col-lg-8">
+                                                    @if (!$profile->isSubmitted() && !$profile->isVerified())
+                                                        <input id="doc3" type="file" class="form-control" name="doc3">
+                                                    @endif
+                                                    <a href="{{ asset('storage/'.$profile->dokumen_sokongan_3) }}" class="{{ $profile->dokumen_sokongan_3 ? '' : 'd-none' }}" target="_blank">
+                                                        {{ basename($profile->dokumen_sokongan_3) }}&nbsp;&nbsp;
+                                                    </a>
+>>>>>>> testerebi/pali_MS04&MS05_2
                                                     @error('doc3')
                                                         <div class="invalid-feedback">
                                                             {{ $message }}
@@ -215,7 +278,11 @@
                                                     @enderror
                                                 </div>
                                             </div>
+<<<<<<< HEAD
                                             <div class="row mb-4">
+=======
+                                            {{-- <div class="row mb-4">
+>>>>>>> testerebi/pali_MS04&MS05_2
                                                 <div class="col-lg-4">
                                                     <label for="doc4" class="form-label">Dokumen Sokongan</label>
                                                 </div>
@@ -233,7 +300,11 @@
                                                         </div>
                                                     @enderror
                                                 </div>
+<<<<<<< HEAD
                                             </div>
+=======
+                                            </div> --}}
+>>>>>>> testerebi/pali_MS04&MS05_2
                                         </div>
                                     </div>
                                     <div class="card-footer">
@@ -258,4 +329,71 @@
 @push('scripts')
     @include('inc.form_script')
     @include('inc.sweetalert')
+<<<<<<< HEAD
+=======
+    
+    <script type="text/javascript">
+    const vesselsByOwner = @json(
+        $vessels->groupBy('user_id')->map(function ($group) {
+            return $group->map(function ($v) {
+                return ['id' => $v->id, 'no' => $v->vessel_no];
+            });
+        })
+    );
+
+    const selectedVessels = @json(explode(',', $profile->vessel_id));
+
+    $(document).ready(function () {
+        const ownerId = $('#vessel_owner').val();
+        const $vesselSelect = $('#vessel');
+
+        // Reset dropdown
+        $vesselSelect.empty().append('<option value="">Pilih Vesel</option>');
+
+       if (vesselsByOwner[ownerId]) {
+            vesselsByOwner[ownerId].forEach(vessel => {
+                const isSelected = selectedVessels.map(String).includes(String(vessel.id)) ? 'selected' : '';
+                $vesselSelect.append(`<option value="${vessel.id}" ${isSelected}>${vessel.no}</option>`);
+            });
+        }
+
+
+        $vesselSelect.trigger('change');
+
+        $('#vessel_owner').on('change', function () {
+            const newOwnerId = $(this).val();
+            $vesselSelect.empty().append('<option value="">Pilih Vesel</option>');
+
+            if (vesselsByOwner[newOwnerId]) {
+                vesselsByOwner[newOwnerId].forEach(vessel => {
+                    $vesselSelect.append(`<option value="${vessel.id}">${vessel.no}</option>`);
+                });
+            }
+
+            $vesselSelect.val(null).trigger('change');
+        });
+
+        userStatusChange('#user_status');
+            $('#user_status').on('change', function () {
+                userStatusChange(this);
+            });
+    });
+
+
+        function userStatusChange(user_status_id) {
+            var user_status = $(user_status_id).find('option:selected').val() ?? '{{ $profile->status_pengguna }}';
+            if (user_status == 'waris') {
+                $('#div_relationship').removeClass('d-none');
+                $('#doc1-label').text('Sijil Faraid (Mahkamah Syariah)');
+                $('#doc2-label').text('Salinan Kad Pengenalan');
+                $('#doc3-label').text('Dokumen Sokongan');
+            } else if (user_status == 'pentadbir_harta') {
+                $('#div_relationship').addClass('d-none');
+                $('#doc1-label').text('Surat Pelantikan Pentadbir Harta (Mahkamah Majistret/Jabatan Ketua Pengarah Tanah & Galian Persekutuan/Amanahraya)');
+                $('#doc2-label').text('Salinan Kad Pengenalan');
+                $('#doc3-label').text('Dokumen Sokongan');
+            }
+        }
+    </script>
+>>>>>>> testerebi/pali_MS04&MS05_2
 @endpush

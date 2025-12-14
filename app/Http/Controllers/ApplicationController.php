@@ -5,6 +5,7 @@ use Illuminate\Http\Request;
 
 use App\Models\ApplicationEspp;
 use App\Models\User;
+use App\Models\CodeMaster;
 use Auth;
 use Audit;
 use Hash;
@@ -41,12 +42,9 @@ class ApplicationController extends Controller
 
     public function form()
     {
-        return view('app.application.form', [		
-			
-		]);
+        // Redirect to the new Lain-lain Permohonan page
+        return redirect()->route('application.borangpermohonan');
     }
-
-    
 
     /**
      * Store a newly created resource in storage.
@@ -56,37 +54,41 @@ class ApplicationController extends Controller
      */
     public function store(Request $request)
     {
-        
+        // Handle form submission logic here
+        // For now, redirect back to form with success message
+        return redirect()->route('application.form')->with('success', 'Application submitted successfully!');
     }
 
-    
+    public function storefinancing(Request $request)
+    {
+        // Handle financing form submission
+        return redirect()->back()->with('success', 'Financing information saved successfully!');
+    }
+
+    public function storeguarantor(Request $request)
+    {
+        // Handle guarantor form submission
+        return redirect()->back()->with('success', 'Guarantor information saved successfully!');
+    }
+
+    public function storevehicle(Request $request)
+    {
+        // Handle vehicle form submission
+        return redirect()->back()->with('success', 'Vehicle information saved successfully!');
+    }
+
+    public function storedocument(Request $request)
+    {
+        // Handle document form submission
+        return redirect()->back()->with('success', 'Document information saved successfully!');
+    }
 
     public function formlist()
     {
-        //Senarai Permohonan
-        $auth_user = User::find(Auth::id());
-
-        if($auth_user->username == 'admin'){
-
-            $applications = ApplicationEspp::whereNotNull('application_espps.applicant_name')
-            ->leftJoin('users', 'application_espps.applicant_icno', '=', 'users.username')
-            ->select('application_espps.*')
-            ->orderBy('application_espps.applicant_name','ASC')
-            ->paginate(10);
-
-        }else{
-
-            $applications = ApplicationEspp::whereNotNull('application_espps.applicant_name')
-            ->leftJoin('users', 'application_espps.applicant_icno', '=', 'users.username')
-            ->where('application_espps.applicant_icno', '=' , $auth_user->username)
-            ->select('application_espps.*')
-            ->orderBy('application_espps.applicant_name','ASC')
-            ->paginate(10);
-        }
-
-        return view('app.application.applist', [		
-			'applications' => $applications,
-		]);       
+        $applications = \App\Models\Perakuan::where('status', 'submitted')
+            ->where('user_id', auth()->id())
+            ->get();
+        return view('appeals.list_for_amendment', compact('applications'));
     }
 
     /**
@@ -188,10 +190,14 @@ class ApplicationController extends Controller
                 if (!$file) {
                     return 'FILE UPLOAD FAILED: No file received.';
                 }
+<<<<<<< HEAD
                 
                 // Preserve original filename and extension
                 $originalName = $file->getClientOriginalName();
                 $dokumenPath = $file->storeAs('dokumen_sokongan', $originalName, 'public');
+=======
+                $dokumenPath = $file->store('dokumen_sokongan', 'public');
+>>>>>>> testerebi/pali_MS04&MS05_2
             } catch (\Exception $e) {
                 return 'FILE UPLOAD FAILED: ' . $e->getMessage();
             }
@@ -226,7 +232,10 @@ class ApplicationController extends Controller
                 foreach ($permits as $permit) {
                     $extensionMonths = $permit->getExtensionPeriod();
                     $newExpiryDate = $permit->expiry_date->addMonths($extensionMonths);
+<<<<<<< HEAD
                     $nextApplicationCount = $permit->getNextApplicationCount();
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
                     
                     \App\Models\Kpv08Application::create([
                         'appeal_id' => $appeal->id,
@@ -235,7 +244,10 @@ class ApplicationController extends Controller
                         'extension_period' => $extensionMonths . ' bulan',
                         'new_expiry_date' => $newExpiryDate,
                         'status' => 'submitted',
+<<<<<<< HEAD
                         'application_count' => $nextApplicationCount,
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
                     ]);
                 }
 

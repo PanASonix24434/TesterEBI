@@ -134,8 +134,9 @@
                                     </select>
 								</div>
 
-								<!-- Username -->
+								<!-- No. Kad Pengenalan -->
 								<div class="mb-3">
+<<<<<<< HEAD
 									<label for="username" class="form-label">No. Kad Pengenalan ( Tanpa '-' ) : <span style="color:red;">*</span></label>
 									<input type="username" id="username" class="form-control" name="username" required="" maxlength="12" />
                                     <label id="errUsername" class="form-label" style="color:red; display:none;">Sila masukkan 12 digit No. Kad Pengenalan.</label>
@@ -145,11 +146,26 @@
                                         <strong>{{ $message }}</strong>
                                     </span>
                                 @enderror
+=======
+    									<label for="username" class="form-label">No. Kad Pengenalan ( Tanpa '-' ) : <span style="color:red;">*</span></label>
+    									<input type="text" id="username" class="form-control @error('username') is-invalid @enderror" value="{{ old('username') }}" name="username" required="" maxlength="12" />
+    									<label id="errUsername" class="form-label" style="color:red; display:none;"></label>
+									</div>
+								@error('username')
+    									<span id="username_error" class="text-danger" role="alert">
+       									 <strong>{{ $message }}</strong>
+    									</span>
+								@enderror                              
+>>>>>>> testerebi/pali_MS04&MS05_2
 
-                                <!-- Username -->
-								<div class="mb-3">
+								 <!-- Username -->
+								<div class="mb-3 mt-3">
 									<label for="name" class="form-label">Nama Penuh ( Mengikut Kad Pengenalan ) : <span style="color:red;">*</span></label>
+<<<<<<< HEAD
 									<input type="text" id="name" class="form-control" name="name" required="" />
+=======
+									<input type="text" id="name" class="form-control" value="{{ old('name') }}" name="name" required="" />
+>>>>>>> testerebi/pali_MS04&MS05_2
                                     <label id="errName" class="form-label" style="color:red; display:none;">Sila masukkan Nama Penuh.</label>
 								</div>
 
@@ -330,6 +346,124 @@
     });
 
   </script>
+<<<<<<< HEAD
+=======
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const form = document.querySelector("form");
+        const icInput = document.getElementById("username");
+        const errorLabel = document.getElementById("errUsername");
+
+        form.addEventListener("submit", function (e) {
+            const ic = icInput.value.trim();
+
+            // Check if IC is exactly 12 digits
+            if (!/^\d{12}$/.test(ic)) {
+                errorLabel.textContent = "Sila masukkan 12 digit No. Kad Pengenalan.";
+                errorLabel.style.display = "block";
+                e.preventDefault();
+                return;
+            }
+
+            // Extract birthdate from IC
+            const yy = parseInt(ic.substring(0, 2), 10);
+            const mm = parseInt(ic.substring(2, 4), 10);
+            const dd = parseInt(ic.substring(4, 6), 10);
+
+            // Basic date validation
+            if (mm < 1 || mm > 12 || dd < 1 || dd > 31) {
+                errorLabel.textContent = "Format tarikh dalam IC tidak sah.";
+                errorLabel.style.display = "block";
+                e.preventDefault();
+                return;
+            }
+
+            const today = new Date();
+            const currentYear = today.getFullYear();
+            const currentYY = currentYear % 100;
+
+            const fullYear = yy <= currentYY ? 2000 + yy : 1900 + yy;
+            const birthDate = new Date(fullYear, mm - 1, dd);
+
+            // Calculate age
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const m = today.getMonth() - birthDate.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+
+            if (age < 18) {
+                errorLabel.textContent = "Anda mesti berumur sekurang-kurangnya 18 tahun.";
+                errorLabel.style.display = "block";
+                e.preventDefault();
+                return;
+            }
+
+            // If everything is valid
+            errorLabel.style.display = "none";
+        });
+    });
+    </script>
+<script>
+$('#password').on('input', function () {
+    const password = $(this).val();
+    let errors = [];
+
+    // Semak panjang
+    if (password.length < 12) {
+        errors.push("<strong>• Kata laluan mesti ada sekurang-kurangnya 12 aksara.</strong>");
+    }
+
+    // Semak huruf besar
+    if (!/[A-Z]/.test(password)) {
+        errors.push("<strong>• Kata laluan mesti mengandungi sekurang-kurangnya satu huruf besar.</strong>");
+    }
+
+    // Semak huruf kecil
+    if (!/[a-z]/.test(password)) {
+        errors.push("<strong>• Kata laluan mesti mengandungi sekurang-kurangnya satu huruf kecil.</strong>");
+    }
+
+    // Semak nombor
+    if (!/\d/.test(password)) {
+        errors.push("<strong>• Kata laluan mesti mengandungi sekurang-kurangnya satu nombor.</strong>");
+    }
+
+    // Semak simbol
+    if (!/[\W_]/.test(password)) {
+        errors.push("<strong>• Kata laluan mesti mengandungi sekurang-kurangnya satu simbol.</strong>");
+    }
+
+    if (errors.length > 0) {
+        $('#passwordError').html(errors.join('<br>')).show();
+        $('#password').addClass('is-invalid').removeClass('is-valid');
+    } else {
+        $('#passwordError').hide();
+        $('#password').removeClass('is-invalid').addClass('is-valid');
+    }
+
+    // Trigger validation of confirmation field too in case user already typed it
+    $('#password_confirmation').trigger('input');
+});
+
+  // Listener for password confirmation
+    $('#password_confirmation').on('input', function () {
+        const password = $('#password').val();
+        const passwordConfirmation = $(this).val();
+
+        if (passwordConfirmation === '') {
+            $('#passwordConfirmationError').html("<strong>• Sila isi pengesahan kata laluan.</strong>").show();
+            $('#password_confirmation').addClass('is-invalid').removeClass('is-valid');
+        } else if (passwordConfirmation !== password) {
+            $('#passwordConfirmationError').html("<strong>• Kata laluan pengesahan mesti sama dengan kata laluan asal.</strong>").show();
+            $('#password_confirmation').addClass('is-invalid').removeClass('is-valid');
+        } else {
+            $('#passwordConfirmationError').hide();
+            $('#password_confirmation').removeClass('is-invalid').addClass('is-valid');
+        }
+    });
+</script>
+>>>>>>> testerebi/pali_MS04&MS05_2
 
 </body>
 </html>

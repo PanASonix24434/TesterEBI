@@ -17,10 +17,16 @@ class darat_vessel extends Model
     protected $fillable = [
         'id',
         'user_id',
-        'registration_number',
-
+        'vessel_condition',
+        'vessel_registration_number',
+        'transportation',
+        'is_approved',
         'is_active',
         'own_vessel',
+        'safety_jacket_status',
+        'safety_jacket_quantity',
+        'safety_jacket_condition',
+        'safety_jacket_image_path',
         'created_by',
         'updated_by',
         'deleted_by',

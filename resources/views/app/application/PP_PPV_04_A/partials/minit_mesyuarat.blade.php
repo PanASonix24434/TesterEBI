@@ -1,9 +1,15 @@
 @php
     use App\Models\PP_PPV_04_A\ppv04aVesselMinuteMeeting;
+    use App\Models\PP_PPV_04_A\ppv04aVesselKickoff;
     use Illuminate\Support\Collection;
 
     $existingMeeting = $existingMeeting ?? ((isset($application) && isset($application->id))
         ? ppv04aVesselMinuteMeeting::where('application_id', $application->id)->latest()->first()
+        : null);
+    $kickoff = $kickoff ?? ((isset($application) && isset($application->id))
+        ? ppv04aVesselKickoff::where('application_id', $application->id)
+            ->where('type_meeting', 'Kick-off Pembinaan')
+            ->first()
         : null);
 
     $fixedAttendees = [];
@@ -112,7 +118,8 @@
                         <label for="meeting_location" class="form-label">Tempat / Lokasi <span class="text-danger">*</span></label>
                         <input type="text" id="meeting_location" name="meeting_location" class="form-control"
                                placeholder="Contoh: Bilik Mesyuarat Utama, Tingkat 3"
-                               value="{{ old('meeting_location', $existingMeeting->meeting_location ?? '') }}" required>
+                               value="{{ old('meeting_location', $existingMeeting->meeting_location ?? optional($kickoff)->new_shipyard_suggestion ?? optional($kickoff)->meeting_place ?? '') }}"
+                               required>
                     </div>
                     <div class="col-md-6">
                         <label for="chairperson_name" class="form-label">Pengerusi <span class="text-danger">*</span></label>
@@ -691,10 +698,19 @@
                 }
 
                 const previewForm = $('<form>', {
-                    method: 'GET',
-                    action: '{{ route('permohonan-vesel.keputusan-minit-mesyuarat.preview') }}',
+                    method: 'POST',
+                    action: '{{ route('permohonan-vesel.keputusan-minit-mesyuarat.preview.post', $application->id) }}',
                     target: '_blank'
                 });
+
+                const tokenInput = $form.find('input[name="_token"]').first();
+                if (tokenInput.length) {
+                    previewForm.append($('<input>', {
+                        type: 'hidden',
+                        name: '_token',
+                        value: tokenInput.val()
+                    }));
+                }
 
                 const fields = ['meeting_title', 'meeting_date', 'meeting_time', 'meeting_location', 'chairperson_name', 'secretary_name', 'reference_number'];
                 fields.forEach(function(name) {
@@ -704,10 +720,11 @@
                     }
                 });
 
-                previewForm.append($('<input>', { type: 'hidden', name: 'uuid', value: '{{ $application->uuid ?? ($kickoff->uuid ?? '') }}' }));
-
                 $form.find('input[name^="attendees"], input[name^="new_attendees"], input[name^="perutusan"], input[name^="discussion"], input[name^="other_matters"], input[name^="meeting_postponement"]').each(function() {
                     const $input = $(this);
+                    if ($input.is(':disabled')) {
+                        return;
+                    }
                     if ($input.is(':radio') && !$input.is(':checked')) {
                         return;
                     }

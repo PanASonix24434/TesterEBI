@@ -31,7 +31,6 @@ class darat_user_fisherman_info extends Model
         'epf_contributor',
         'epf_type',
         'fisherman_type_id',
-        'receive_approval',
         'created_by',
         'updated_by',
         'deleted_by',

@@ -10,10 +10,15 @@ use Helper;
 
 use App\Models\Complaint;
 use App\Models\ComplaintLog;
+<<<<<<< HEAD
 use App\Models\Entity;
 use App\Models\Kru\KruApplication;
 use App\Models\ProfileUsers;
 use App\Models\User;
+=======
+use App\Models\User;
+use App\Models\ProfileUsers; 
+>>>>>>> testerebi/pali_MS04&MS05_2
 
 class HomeController extends Controller
 {
@@ -34,6 +39,7 @@ class HomeController extends Controller
      */
     public function index()
     {
+<<<<<<< HEAD
         $user = Auth::user();
         $user->loadMissing('roles');
         $isPemohon = $this->isPemohonUser($user);
@@ -42,11 +48,15 @@ class HomeController extends Controller
             return redirect()->route('pelesenan2.index');
         }
         if ($user->hasAccess('dashboard')) {
+=======
+        if (Auth::user()->hasAccess('dashboard')) {
+>>>>>>> testerebi/pali_MS04&MS05_2
             $this->checkVerificationModal(); // Only flashes 'show_success_modal' if eligible
 
             if (session()->has('success')) {
-                return redirect()->route('dashboard2')->with('success', session()->get('success'));
+                return redirect()->route('dashboard')->with('success', session()->get('success'));
             }
+<<<<<<< HEAD
 
             return redirect()->route('dashboard2');
         }
@@ -65,6 +75,10 @@ class HomeController extends Controller
             return redirect()->route('pelesenan2.index');
         }
 
+=======
+            return redirect()->route('dashboard');
+        }
+>>>>>>> testerebi/pali_MS04&MS05_2
         return view('home', ['page_title' => __('module.home')]);
     }
 
@@ -153,6 +167,7 @@ class HomeController extends Controller
 		]);
 
     }
+<<<<<<< HEAD
 	public function dashboard2()
     {
         $user = User::find(Auth::id());
@@ -449,4 +464,6 @@ class HomeController extends Controller
 	]);
     }
     //NAZRAN C2/C3/ANGKUT END
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
 }

@@ -30,7 +30,11 @@ class VerificationController extends Controller
                 ->join('application_v2_vessel', 'applications_v2.id', '=', 'application_v2_vessel.application_id')
                 ->join('vessels', 'vessels.id', '=', 'application_v2_vessel.vessel_id')
                 ->where('applications_v2.status', ApplicationV2::STATUS_SUBMITTED)
+<<<<<<< HEAD
                 ->where('profile_users.type_id', $type_vessel_manager)
+=======
+                ->where('profile_users.user_type', $type_vessel_manager)
+>>>>>>> testerebi/pali_MS04&MS05_2
                 ->groupBy([
                     'applications_v2.id',
                     'profile_users.ref',

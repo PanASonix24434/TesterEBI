@@ -5,7 +5,10 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Appeal;
 use App\Models\Perakuan;
+<<<<<<< HEAD
 use App\Models\KelulusanPerolehan;
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use App\Events\AppealUpdated;
@@ -15,6 +18,7 @@ use Illuminate\Support\Facades\File;
 class AppealController extends Controller
 {
     // Applicant: Show form
+<<<<<<< HEAD
     public function create(Request $request) {
         $user = auth()->user();
         
@@ -47,6 +51,10 @@ class AppealController extends Controller
             'existingDraft',
             'applicationType'
         ));
+=======
+    public function create() {
+        return view('appeals.create');
+>>>>>>> testerebi/pali_MS04&MS05_2
     }
     // Applicant: Store application
     public function store(Request $request) {
@@ -54,11 +62,17 @@ class AppealController extends Controller
             
             'applicant_id' => auth()->id(),
             'status' => 'submitted',
+<<<<<<< HEAD
             'pemohon_status' => 'Permohonan Dihantar',
             'pegawai_status' => 'Permohonan Diterima',
         ]);
         event(new AppealUpdated($appeal));
         return redirect()->route('pelesenan2.index');
+=======
+        ]);
+        event(new AppealUpdated($appeal));
+        return redirect()->route('appeals.status', $appeal->id);
+>>>>>>> testerebi/pali_MS04&MS05_2
     }
     // Applicant: Show status
     public function status($id)
@@ -67,6 +81,7 @@ class AppealController extends Controller
         $appeal = Appeal::where('id', $id)->firstOrFail();
         // Fetch the applicant user
         $applicant = \App\Models\User::find($appeal->applicant_id);
+<<<<<<< HEAD
         // Fetch the perakuan data to get the surat kelulusan KPP file
         $perakuan = \App\Models\Perakuan::where('appeal_id', $id)->first();
         
@@ -100,6 +115,24 @@ class AppealController extends Controller
         }
         // Return the status view with the appeal, applicant, perakuan, and reviewer data
         return view('appeals.status', compact('appeal', 'applicant', 'perakuan', 'reviewerName'));
+=======
+        // Determine reviewer name for the current stage
+        $status = $appeal->status;
+        if (in_array($status, ['submitted', 'ppl_review', 'ppl_incomplete'])) {
+            $reviewerUser = \App\Models\User::whereRaw('LOWER(TRIM(peranan)) = ?', [strtolower(trim('PEGAWAI PERIKANAN NEGERI'))])->first();
+            $reviewerName = $reviewerUser->name ?? '-';
+        } elseif (in_array($status, ['kcl_review', 'kcl_incomplete'])) {
+            $reviewerUser = \App\Models\User::whereRaw('LOWER(TRIM(peranan)) = ?', [strtolower(trim('KETUA CAWANGAN'))])->first();
+            $reviewerName = $reviewerUser->name ?? '-';
+        } elseif (in_array($status, ['pk_review', 'pk_incomplete', 'approved', 'rejected'])) {
+            $reviewerUser = \App\Models\User::whereRaw('LOWER(TRIM(peranan)) = ?', [strtolower(trim('PENGARAH KANAN'))])->first();
+            $reviewerName = $reviewerUser->name ?? '-';
+        } else {
+            $reviewerName = $applicant->name ?? '-';
+        }
+        // Return the status view with the appeal and applicant data
+        return view('appeals.status', compact('appeal', 'applicant', 'reviewerName'));
+>>>>>>> testerebi/pali_MS04&MS05_2
     }
     // Applicant: Edit application after incomplete or rejected
     public function edit($id)
@@ -116,6 +149,7 @@ class AppealController extends Controller
     // Applicant: Update/resubmit application
     public function update(Request $request, $id)
     {
+<<<<<<< HEAD
         try {
         $appeal = \App\Models\Appeal::findOrFail($id);
         $perakuan = \App\Models\Perakuan::where('appeal_id', $appeal->id)->latest()->first();
@@ -459,6 +493,27 @@ class AppealController extends Controller
             \Log::error('Error updating appeal: ' . $e->getMessage());
             return redirect()->back()->with('error', 'Ralat mengemaskini permohonan: ' . $e->getMessage());
         }
+=======
+        $appeal = \App\Models\Appeal::findOrFail($id);
+        $perakuan = \App\Models\Perakuan::where('appeal_id', $appeal->id)->latest()->first();
+        $user = auth()->user();
+        if ($appeal->applicant_id !== $user->id) {
+            abort(403, 'Anda tidak dibenarkan mengedit permohonan ini.');
+        }
+        // Validate and update fields as needed (simplified example)
+        $request->validate([
+            'justifikasi_pindaan' => 'required|string',
+            // Add other fields and file validation as needed
+        ]);
+        $perakuan->justifikasi_pindaan = $request->input('justifikasi_pindaan');
+        // Add other fields as needed
+        $perakuan->status = 'submitted';
+        $perakuan->save();
+        $appeal->status = 'submitted';
+        $appeal->save();
+        event(new \App\Events\AppealUpdated($appeal));
+        return redirect()->route('appeals.status', $appeal->id)->with('success', 'Permohonan berjaya dikemaskini dan dihantar semula.');
+>>>>>>> testerebi/pali_MS04&MS05_2
     }
     // PPL: Review
     public function pplReview($id) {
@@ -474,6 +529,7 @@ class AppealController extends Controller
         $applicant = \App\Models\User::find($appeal->applicant_id);
         
         // Fetch dokumen sokongan from the new table
+<<<<<<< HEAD
         $dokumenSokongan = \App\Models\DokumenSokongan::where('appeal_id', $appeal->id)->get();
         
         $canEdit = true;
@@ -483,6 +539,13 @@ class AppealController extends Controller
         $canSubmit = empty($appeal->ppl_submitted_at);
         
         return view('appeals.ppl_review', compact('appeal', 'perakuan', 'applicant', 'dokumenSokongan', 'canEdit', 'canSubmit'));
+=======
+        $dokumenSokongan = \App\Models\DokumenSokongan::where('appeals_id', $appeal->id)->get();
+        
+        $canEdit = true;
+        
+        return view('appeals.ppl_review', compact('appeal', 'perakuan', 'applicant', 'dokumenSokongan', 'canEdit'));
+>>>>>>> testerebi/pali_MS04&MS05_2
     }
     public function pplSubmit(Request $request, $id)
     {
@@ -498,6 +561,7 @@ class AppealController extends Controller
         $validated = $request->validate($rules, $messages);
 
         $appeal = Appeal::findOrFail($id);
+<<<<<<< HEAD
         
         // Only update comments if provided, otherwise keep existing
         $updateData = [
@@ -525,6 +589,16 @@ class AppealController extends Controller
         ]);
         
         $appeal->update($updateData);
+=======
+        $appeal->ppl_comments = $request->input('comments');
+        $appeal->ppl_status = $status; // Save the status (e.g., 'Lengkap', 'Tidak Lengkap')
+        if ($status === 'Lengkap') {
+            $appeal->status = 'kcl_review';
+        } else {
+            $appeal->status = 'ppl_incomplete';
+        }
+        $appeal->save();
+>>>>>>> testerebi/pali_MS04&MS05_2
         event(new AppealUpdated($appeal));
         // Update perakuan status using appeal_id for direct linkage
         $perakuan = \App\Models\Perakuan::where('appeal_id', $appeal->id)->latest()->first();
@@ -532,6 +606,7 @@ class AppealController extends Controller
             $perakuan->status = $appeal->status;
             $perakuan->save();
         }
+<<<<<<< HEAD
         
         // Check if request is AJAX
         if ($request->ajax() || $request->wantsJson()) {
@@ -553,6 +628,9 @@ class AppealController extends Controller
         }
 
         return redirect()->route('appeals.kvp08', ['review' => 'ppl'])->with('success', 'Semakan PPL berjaya dihantar!');
+=======
+        return redirect()->route('appeals.amendment');
+>>>>>>> testerebi/pali_MS04&MS05_2
     }
     
     // KCL: Review
@@ -563,6 +641,7 @@ class AppealController extends Controller
         $applicant = \App\Models\User::find($appeal->applicant_id);
         
         // Fetch dokumen sokongan from the new table
+<<<<<<< HEAD
         $dokumenSokongan = \App\Models\DokumenSokongan::where('appeal_id', $appeal->id)->get();
         
         $canEdit = true;
@@ -627,6 +706,25 @@ class AppealController extends Controller
         ]);
         
         $appeal->update($updateData);
+=======
+        $dokumenSokongan = \App\Models\DokumenSokongan::where('appeals_id', $appeal->id)->get();
+        
+        $canEdit = true;
+        return view('appeals.kcl_review', compact('appeal', 'perakuan', 'applicant', 'dokumenSokongan', 'canEdit'));
+    }
+    public function kclSubmit(Request $request, $id)
+    {
+        $appeal = Appeal::findOrFail($id);
+        $appeal->kcl_comments = $request->input('comments');
+        $status = $request->input('status');
+        $appeal->kcl_status = $status; // Save the status (e.g., 'Disokong', 'Tidak Disokong')
+        if ($status === 'Disokong') {
+            $appeal->status = 'pk_review';
+        } else {
+            $appeal->status = 'kcl_incomplete';
+        }
+        $appeal->save();
+>>>>>>> testerebi/pali_MS04&MS05_2
         event(new AppealUpdated($appeal));
         // Update perakuan status as well using appeal_id
         $perakuan = \App\Models\Perakuan::where('appeal_id', $appeal->id)->latest()->first();
@@ -634,6 +732,7 @@ class AppealController extends Controller
             $perakuan->status = $appeal->status;
             $perakuan->save();
         }
+<<<<<<< HEAD
         
         // Check if request is AJAX
         if ($request->ajax() || $request->wantsJson()) {
@@ -653,6 +752,9 @@ class AppealController extends Controller
         }
 
         return redirect()->route('appeals.kvp08', ['review' => 'kcl'])->with('success', 'Semakan KCL berjaya dihantar!');
+=======
+        return redirect()->route('appeals.amendment');
+>>>>>>> testerebi/pali_MS04&MS05_2
     }
     // PK(SPT): Review
     public function pkReview($id) {
@@ -662,17 +764,27 @@ class AppealController extends Controller
         $applicant = \App\Models\User::find($appeal->applicant_id);
         
         // Fetch dokumen sokongan from the new table
+<<<<<<< HEAD
         $dokumenSokongan = \App\Models\DokumenSokongan::where('appeal_id', $appeal->id)->get();
         
         $canEdit = true; // For backward compatibility
         $canSubmit = empty($appeal->pk_submitted_at); // PK can only save/submit if not yet submitted
         return view('appeals.pk_review', compact('appeal', 'perakuan', 'applicant', 'dokumenSokongan', 'canEdit', 'canSubmit'));
+=======
+        $dokumenSokongan = \App\Models\DokumenSokongan::where('appeals_id', $appeal->id)->get();
+        
+        $canEdit = true;
+        return view('appeals.pk_review', compact('appeal', 'perakuan', 'applicant', 'dokumenSokongan', 'canEdit'));
+>>>>>>> testerebi/pali_MS04&MS05_2
     }
     
     public function redirectToRoleReview($id)
     {
+<<<<<<< HEAD
         \Log::info("=== redirectToRoleReview called for appeal ID: $id ===");
         
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
         if (!auth()->check()) {
             \Log::info('User not logged in, redirecting to login.');
             return redirect()->route('login');
@@ -682,8 +794,11 @@ class AppealController extends Controller
         $userRole = strtolower(trim($user->peranan ?? ''));
         $userId = $user->id ?? 'unknown';
 
+<<<<<<< HEAD
         \Log::info("User ID: $userId, Role: '$userRole'");
 
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
         if (empty($userRole)) {
             \Log::warning('User has empty role. User ID: ' . $userId);
             abort(403, 'Role is not set. Please contact the administrator.');
@@ -692,6 +807,7 @@ class AppealController extends Controller
         \Log::info("User role: $userRole, redirecting to appropriate review page for appeal ID: $id");
 
         if (stripos($userRole, 'pegawai perikanan') !== false) {
+<<<<<<< HEAD
             \Log::info("Redirecting to PPL review for appeal: $id");
             return redirect()->route('appeals.ppl_review', ['id' => $id]);
         } elseif (stripos($userRole, 'ketua cawangan') !== false) {
@@ -702,6 +818,14 @@ class AppealController extends Controller
             return redirect()->route('appeals.pk_review', ['id' => $id]);
         } elseif (stripos($userRole, 'pelesen') !== false) {
             \Log::info("Redirecting to status page for appeal: $id");
+=======
+            return redirect()->route('appeals.ppl_review', ['id' => $id]);
+        } elseif (stripos($userRole, 'ketua cawangan') !== false) {
+            return redirect()->route('appeals.kcl_review', ['id' => $id]);
+        } elseif (stripos($userRole, 'pengarah kanan') !== false) {
+            return redirect()->route('appeals.pk_review', ['id' => $id]);
+        } elseif (stripos($userRole, 'pelesen') !== false) {
+>>>>>>> testerebi/pali_MS04&MS05_2
             return redirect()->route('appeals.status', ['id' => $id]);
         }
 
@@ -720,6 +844,7 @@ class AppealController extends Controller
                 return redirect()->back()->with('error', 'Perakuan tidak ditemui.');
             }
 
+<<<<<<< HEAD
             $action = $request->input('action', 'submit');
             $pkStatus = $request->input('decision');
             $semakanStatus = $request->input('semakan_status');
@@ -750,17 +875,25 @@ class AppealController extends Controller
                     }
                 }
             }
+=======
+            $pkStatus = $request->input('status');
+>>>>>>> testerebi/pali_MS04&MS05_2
             
             // Determine final status based on PK decision
             $finalStatus = '';
             if ($pkStatus === 'Diluluskan') {
                 $finalStatus = 'approved';
+<<<<<<< HEAD
             } elseif ($pkStatus === 'Tidak Diluluskan') {
+=======
+            } elseif ($pkStatus === 'Ditolak') {
+>>>>>>> testerebi/pali_MS04&MS05_2
                 $finalStatus = 'rejected';
             } else {
                 $finalStatus = 'pk_incomplete';
             }
             
+<<<<<<< HEAD
             // Update appeal data
             $updateData = [
                 'pk_status' => $pkStatus,
@@ -809,10 +942,20 @@ class AppealController extends Controller
             ]);
             
             $appeal->update($updateData);
+=======
+            // Update appeal status
+            $appeal->update([
+                'status' => $finalStatus,
+                'pk_status' => $pkStatus,
+                'pk_comments' => $request->input('comments'),
+                'pk_no_rujukan_surat' => $request->input('no_rujukan_surat'),
+            ]);
+>>>>>>> testerebi/pali_MS04&MS05_2
 
             // Handle file upload for surat kelulusan KPP
             if ($request->hasFile('surat_kelulusan_kpp')) {
                 $file = $request->file('surat_kelulusan_kpp');
+<<<<<<< HEAD
                 // Preserve original filename and extension
                 $originalName = $file->getClientOriginalName();
                 $path = $file->storeAs('surat_kelulusan_kpp/' . auth()->id(), $originalName, 'public');
@@ -900,10 +1043,24 @@ class AppealController extends Controller
                 ], 500);
             }
             
+=======
+                $path = $file->store('surat_kelulusan_kpp/' . auth()->id(), 'public');
+                $perakuan->update(['surat_kelulusan_kpp_path' => $path]);
+            }
+
+            // Update perakuan status
+            $perakuan->update(['status' => $finalStatus]);
+
+            event(new AppealUpdated($appeal));
+            return redirect()->route('appeals.amendment')->with('success', 'Keputusan PK berjaya disimpan!');
+        } catch (\Exception $e) {
+            \Log::error('Error in pkSubmit: ' . $e->getMessage());
+>>>>>>> testerebi/pali_MS04&MS05_2
             return redirect()->back()->with('error', 'Ralat menyimpan keputusan PK: ' . $e->getMessage());
         }
     }
 
+<<<<<<< HEAD
     /**
      * Generate PDF content for the decision letter
      */
@@ -1046,17 +1203,27 @@ startxref
         }
     }
 
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
     public function approvePermit(Request $request, $id)
     {
         try {
             $kvp08Application = \App\Models\Kpv08Application::findOrFail($id);
             
+<<<<<<< HEAD
             // Check if user has permission to approve (PK role)
             $userRole = strtolower(trim(auth()->user()->peranan ?? ''));
             if (stripos($userRole, 'pengarah kanan') === false) {
                 return response()->json([
                     'success' => false,
                     'message' => 'Anda tidak mempunyai kebenaran untuk meluluskan permit. Hanya Pengarah Kanan boleh meluluskan permit.'
+=======
+            // Check if user has permission to approve (PK/SPT role)
+            if (!auth()->user()->hasRole(['pk', 'spt', 'pk_spt'])) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Anda tidak mempunyai kebenaran untuk meluluskan permit.'
+>>>>>>> testerebi/pali_MS04&MS05_2
                 ], 403);
             }
 
@@ -1080,12 +1247,20 @@ startxref
         try {
             $kvp08Application = \App\Models\Kpv08Application::findOrFail($id);
             
+<<<<<<< HEAD
             // Check if user has permission to reject (PK role)
             $userRole = strtolower(trim(auth()->user()->peranan ?? ''));
             if (stripos($userRole, 'pengarah kanan') === false) {
                 return response()->json([
                     'success' => false,
                     'message' => 'Anda tidak mempunyai kebenaran untuk menolak permit. Hanya Pengarah Kanan boleh menolak permit.'
+=======
+            // Check if user has permission to reject (PK/SPT role)
+            if (!auth()->user()->hasRole(['pk', 'spt', 'pk_spt'])) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Anda tidak mempunyai kebenaran untuk menolak permit.'
+>>>>>>> testerebi/pali_MS04&MS05_2
                 ], 403);
             }
 
@@ -1112,13 +1287,17 @@ startxref
         $appeal->kpp_comments = $request->input('comments');
         $appeal->kpp_ref_no = $request->input('ref_no');
         $appeal->status = $request->input('decision') === 'Lulus' ? 'approved' : 'rejected';
+<<<<<<< HEAD
         $appeal->kpp_reviewer_id = auth()->id(); // Set reviewer ID
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
         $appeal->save();
         event(new AppealUpdated($appeal));
         return redirect()->route('appeals.amendment');
     }
     // Print letter (stub)
     public function printLetter($id) {
+<<<<<<< HEAD
         $appeal = Appeal::with('perakuan')->findOrFail($id);
         
         // Get the current user (the one who is approving)
@@ -1218,6 +1397,10 @@ startxref
             'message' => 'Reference number updated successfully',
             'reference_number' => $request->reference_number
         ]);
+=======
+        $appeal = Appeal::findOrFail($id);
+        return view('appeals.print_letter', compact('appeal'));
+>>>>>>> testerebi/pali_MS04&MS05_2
     }
     // Senarai Permohonan Landing Page
     public function senaraiPermohonanIndex()
@@ -1248,7 +1431,10 @@ startxref
         $userRole = strtolower($user->peranan ?? '');
         $applicationType = $request->query('type'); // kvp07 or kvp08
         $role = $request->query('role'); // officer or applicant
+<<<<<<< HEAD
         $reviewType = $request->query('review'); // ppl, kcl, or pk
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
         
         // Determine if user is an officer
         $isOfficer = in_array($userRole, [
@@ -1257,6 +1443,7 @@ startxref
             'pengarah kanan'
         ]);
         
+<<<<<<< HEAD
         // If officer landed without ?review, default to the correct queue
         if ($isOfficer && empty($reviewType)) {
             if (strpos($userRole, 'pegawai perikanan') !== false) {
@@ -1301,6 +1488,25 @@ startxref
             } else {
                 $query->where('applicant_id', $user->id);
             }
+=======
+        $query = \App\Models\Appeal::with(['perakuan', 'applicant']);
+
+        // Filter by user role
+        if (strpos($userRole, 'pelesen') !== false) {
+            // Only show their own appeals
+            $query->where('applicant_id', $user->id);
+        } elseif (strpos($userRole, 'pegawai perikanan') !== false) {
+            // PPL can see: submitted, ppl_review, ppl_incomplete, and kcl_review (to track progress)
+            $query->whereIn('status', ['submitted', 'ppl_review', 'ppl_incomplete', 'kcl_review']);
+        } elseif (strpos($userRole, 'ketua cawangan') !== false) {
+            // KCL can see: kcl_review, kcl_incomplete, and pk_review (to track progress)
+            $query->whereIn('status', ['kcl_review', 'kcl_incomplete', 'pk_review']);
+        } elseif (strpos($userRole, 'pengarah kanan') !== false) {
+            // PK can see: pk_review, pk_incomplete, approved, rejected
+            $query->whereIn('status', ['pk_review', 'pk_incomplete', 'approved', 'rejected']);
+        } else {
+            $query->where('applicant_id', $user->id);
+>>>>>>> testerebi/pali_MS04&MS05_2
         }
 
         // Filter by application type if specified
@@ -1322,7 +1528,11 @@ startxref
             \Log::info('Tiada permohonan dijumpai untuk peranan: ' . $userRole . ' dan jenis: ' . $applicationType);
         }
 
+<<<<<<< HEAD
         return view('appeals.list_for_amendment', compact('applications', 'applicationType', 'role', 'userRole', 'isOfficer', 'reviewType'));
+=======
+        return view('appeals.list_for_amendment', compact('applications', 'applicationType', 'role', 'userRole', 'isOfficer'));
+>>>>>>> testerebi/pali_MS04&MS05_2
     }
 
     // List KPV-07 applications only (Rayuan Pindaan Syarat)
@@ -1335,11 +1545,17 @@ startxref
 
         $userRole = strtolower($user->peranan ?? '');
         $role = $request->query('role', 'applicant'); // officer or applicant
+<<<<<<< HEAD
         $reviewType = $request->query('review'); // ppl, kcl, or pk for review filtering
         
         // Debug: Log the actual role value
         \Log::info('User role detected: ' . $userRole);
         \Log::info('Review type: ' . ($reviewType ?? 'none'));
+=======
+        
+        // Debug: Log the actual role value
+        \Log::info('User role detected: ' . $userRole);
+>>>>>>> testerebi/pali_MS04&MS05_2
         
         // Determine if user is an officer - fix the role detection
         $isOfficer = false;
@@ -1353,6 +1569,7 @@ startxref
         
         $query = \App\Models\Appeal::with(['perakuan', 'applicant']);
 
+<<<<<<< HEAD
         // If review parameter is set, filter for specific review type
         if ($reviewType) {
             if ($reviewType === 'ppl') {
@@ -1387,6 +1604,23 @@ startxref
             } else {
                 $query->where('applicant_id', $user->id);
             }
+=======
+        // Filter by user role
+        if (strpos($userRole, 'pelesen') !== false) {
+            // Only show their own appeals
+            $query->where('applicant_id', $user->id);
+        } elseif (strpos($userRole, 'pegawai perikanan') !== false) {
+            // PPL can see: submitted, ppl_review, ppl_incomplete, and kcl_review (to track progress)
+            $query->whereIn('status', ['submitted', 'ppl_review', 'ppl_incomplete', 'kcl_review']);
+        } elseif (strpos($userRole, 'ketua cawangan') !== false) {
+            // KCL can see: kcl_review, kcl_incomplete, and pk_review (to track progress)
+            $query->whereIn('status', ['kcl_review', 'kcl_incomplete', 'pk_review']);
+        } elseif (strpos($userRole, 'pengarah kanan') !== false) {
+            // PK can see: pk_review, pk_incomplete, approved, rejected
+            $query->whereIn('status', ['pk_review', 'pk_incomplete', 'approved', 'rejected']);
+        } else {
+            $query->where('applicant_id', $user->id);
+>>>>>>> testerebi/pali_MS04&MS05_2
         }
 
         // Filter ONLY for KPV-07 applications
@@ -1400,7 +1634,11 @@ startxref
             \Log::info('Tiada permohonan KPV-07 dijumpai untuk peranan: ' . $userRole);
         }
 
+<<<<<<< HEAD
         return view('appeals.list_for_amendment', compact('applications', 'role', 'userRole', 'isOfficer', 'reviewType'))->with('applicationType', 'kvp07');
+=======
+        return view('appeals.list_for_amendment', compact('applications', 'role', 'userRole', 'isOfficer'))->with('applicationType', 'kvp07');
+>>>>>>> testerebi/pali_MS04&MS05_2
     }
 
     // List KPV-08 applications only (Rayuan Lanjut Tempoh)
@@ -1413,11 +1651,17 @@ startxref
 
         $userRole = strtolower($user->peranan ?? '');
         $role = $request->query('role', 'applicant'); // officer or applicant
+<<<<<<< HEAD
         $reviewType = $request->query('review'); // ppl, kcl, or pk for review filtering
         
         // Debug: Log the actual role value
         \Log::info('User role detected: ' . $userRole);
         \Log::info('Review type: ' . ($reviewType ?? 'none'));
+=======
+        
+        // Debug: Log the actual role value
+        \Log::info('User role detected: ' . $userRole);
+>>>>>>> testerebi/pali_MS04&MS05_2
         
         // Determine if user is an officer - fix the role detection
         $isOfficer = false;
@@ -1431,6 +1675,7 @@ startxref
         
         $query = \App\Models\Appeal::with(['perakuan', 'applicant']);
 
+<<<<<<< HEAD
         // If review parameter is set, filter for specific review type
         if ($reviewType) {
             if ($reviewType === 'ppl') {
@@ -1465,6 +1710,23 @@ startxref
             } else {
                 $query->where('applicant_id', $user->id);
             }
+=======
+        // Filter by user role
+        if (strpos($userRole, 'pelesen') !== false) {
+            // Only show their own appeals
+            $query->where('applicant_id', $user->id);
+        } elseif (strpos($userRole, 'pegawai perikanan') !== false) {
+            // PPL can see: submitted, ppl_review, ppl_incomplete, and kcl_review (to track progress)
+            $query->whereIn('status', ['submitted', 'ppl_review', 'ppl_incomplete', 'kcl_review']);
+        } elseif (strpos($userRole, 'ketua cawangan') !== false) {
+            // KCL can see: kcl_review, kcl_incomplete, and pk_review (to track progress)
+            $query->whereIn('status', ['kcl_review', 'kcl_incomplete', 'pk_review']);
+        } elseif (strpos($userRole, 'pengarah kanan') !== false) {
+            // PK can see: pk_review, pk_incomplete, approved, rejected
+            $query->whereIn('status', ['pk_review', 'pk_incomplete', 'approved', 'rejected']);
+        } else {
+            $query->where('applicant_id', $user->id);
+>>>>>>> testerebi/pali_MS04&MS05_2
         }
 
         // Filter ONLY for KPV-08 applications
@@ -1478,7 +1740,11 @@ startxref
             \Log::info('Tiada permohonan KPV-08 dijumpai untuk peranan: ' . $userRole);
         }
 
+<<<<<<< HEAD
         return view('appeals.list_for_amendment', compact('applications', 'role', 'userRole', 'isOfficer', 'reviewType'))->with('applicationType', 'kvp08');
+=======
+        return view('appeals.list_for_amendment', compact('applications', 'role', 'userRole', 'isOfficer'))->with('applicationType', 'kvp08');
+>>>>>>> testerebi/pali_MS04&MS05_2
     }
 
     public function showBorangPermohonanButiran()
@@ -1512,6 +1778,7 @@ startxref
 
         // Strict file validation for dokumen_sokongan uploads
         $validationRules = [
+<<<<<<< HEAD
             'dokumen_sokongan_terpakai' => 'nullable|file|mimes:pdf,png,jpg,jpeg|max:10240',
             'dokumen_sokongan_bina_baru' => 'nullable|file|mimes:pdf,png,jpg,jpeg|max:10240',
             'dokumen_sokongan_pangkalan' => 'nullable|file|mimes:pdf,png,jpg,jpeg|max:10240',
@@ -1520,6 +1787,16 @@ startxref
         $messages = [
             'mimes' => 'Dokumen Sokongan mesti dalam format PDF, PNG, JPG, atau JPEG.',
             'max' => 'Dokumen Sokongan tidak boleh melebihi 10MB.',
+=======
+            'dokumen_sokongan_terpakai' => 'nullable|file|mimes:pdf,png,jpg,jpeg|max:5120',
+            'dokumen_sokongan_bina_baru' => 'nullable|file|mimes:pdf,png,jpg,jpeg|max:5120',
+            'dokumen_sokongan_pangkalan' => 'nullable|file|mimes:pdf,png,jpg,jpeg|max:5120',
+            'dokumen_sokongan_bahan_binaan' => 'nullable|file|mimes:pdf,png,jpg,jpeg|max:5120',
+        ];
+        $messages = [
+            'mimes' => 'Dokumen Sokongan mesti dalam format PDF, PNG, JPG, atau JPEG.',
+            'max' => 'Dokumen Sokongan tidak boleh melebihi 5MB.',
+>>>>>>> testerebi/pali_MS04&MS05_2
         ];
         $this->validate($request, $validationRules, $messages);
 
@@ -1539,9 +1816,13 @@ startxref
         foreach ($dokumenTypes as $type) {
             if ($request->hasFile($type)) {
                 $file = $request->file($type);
+<<<<<<< HEAD
                 // Preserve original filename and extension
                 $originalName = $file->getClientOriginalName();
                 $path = $file->storeAs('dokumen_permohonan/' . $user->id, $originalName, 'public');
+=======
+                $path = $file->store('dokumen_permohonan/' . $user->id, 'public');
+>>>>>>> testerebi/pali_MS04&MS05_2
                 \App\Models\DokumenPermohonan::create([
                     'user_id' => $user->id,
                     'file_path' => $path,
@@ -1550,8 +1831,13 @@ startxref
             }
         }
     
+<<<<<<< HEAD
         // After saving documents, redirect back to the form (Perakuan tab handled client-side)
         return redirect()->route('appeals.create')->with('success', 'Dokumen berjaya disimpan. Sila teruskan ke bahagian Perakuan.');
+=======
+        // After saving documents, redirect to the next step (Perakuan)
+        return redirect()->route('appeals.savePerakuan');
+>>>>>>> testerebi/pali_MS04&MS05_2
     }
     
     public function savePerakuan(Request $request)
@@ -1559,7 +1845,10 @@ startxref
         \Log::info('=== savePerakuan METHOD CALLED ===');
         \Log::info('Request data: ' . json_encode($request->all()));
         \Log::info('Files: ' . json_encode($request->allFiles()));
+<<<<<<< HEAD
         \Log::info('Application Type: ' . ($request->input('application_type') ?? $request->query('type') ?? 'NOT SET'));
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
         
         try {
             $user = auth()->user();
@@ -1590,6 +1879,7 @@ startxref
                     ->with('error', 'Kertas Kerja adalah wajib untuk ' . $jenisPerolehan . '. Sila upload dokumen tersebut.');
             }
 
+<<<<<<< HEAD
             // ✅ Determine application type (kvp07 / kvp08)
             $applicationType = strtolower($request->input('application_type', $request->query('type', 'kvp07')));
             if (!in_array($applicationType, ['kvp07', 'kvp08'])) {
@@ -1616,12 +1906,20 @@ startxref
                     \Log::info('Updating existing appeal with ID: ' . $appeal->id);
                 }
             }
+=======
+            // ✅ Get or create the correct Appeal (status = submitted)
+            $appeal = Appeal::where('applicant_id', $user->id)
+                            ->where('status', 'submitted')
+                            ->latest()
+                            ->first();
+>>>>>>> testerebi/pali_MS04&MS05_2
 
             if (!$appeal) {
                 \Log::info('Creating new appeal for user: ' . $user->id);
                 $appeal = Appeal::create([
                     'applicant_id' => $user->id,
                     'status' => 'submitted',
+<<<<<<< HEAD
                     'pemohon_status' => 'Permohonan Dihantar',
                     'pegawai_status' => 'Permohonan Diterima',
                 ]);
@@ -1645,11 +1943,24 @@ startxref
                 'final_type' => $applicationType
             ]);
             
+=======
+                ]);
+                \Log::info('New appeal created with ID: ' . $appeal->id);
+            } else {
+                \Log::info('Using existing appeal with ID: ' . $appeal->id);
+            }
+
+            // ✅ Prepare the Perakuan data
+>>>>>>> testerebi/pali_MS04&MS05_2
             $data = [
                 'user_id' => (string) $user->id,
                 'appeal_id' => $appeal->id, // 💡 always valid UUID
                 'perakuan' => $request->has('perakuan') ? 1 : 0,
+<<<<<<< HEAD
                 'type' => $applicationType, // Set type dynamically (kvp07 or kvp08)
+=======
+                'type' => 'kvp07', // Set type for KPV-07 form
+>>>>>>> testerebi/pali_MS04&MS05_2
                 'jenis_pindaan_syarat' => $request->input('jenis_pindaan_syarat'),
                 'jenis_bahan_binaan_vesel' => $request->input('jenis_bahan_binaan_vesel'),
                 'nyatakan' => $request->input('nyatakan'),
@@ -1684,9 +1995,12 @@ startxref
                 'status_perniagaan' => $request->input('status_perniagaan'),
                 'nama_syarikat_baru' => $request->input('nama_syarikat_baru'),
                 'justifikasi_tukar_nama' => $request->input('justifikasi_tukar_nama'),
+<<<<<<< HEAD
                 // Kelulusan Perolehan fields
                 'kelulusan_perolehan_id' => $request->input('kelulusan_perolehan_id'),
                 'selected_permits' => json_encode($request->input('selected_permits', [])),
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
                 'status' => 'submitted',
             ];
 
@@ -1715,9 +2029,13 @@ startxref
                 try {
                     $file = $request->file($inputName);
                     if ($file && $file->isValid()) {
+<<<<<<< HEAD
                         // Preserve original filename and extension
                         $originalName = $file->getClientOriginalName();
                         $path = $file->storeAs('dokumen_permohonan/' . $user->id, $originalName, 'public');
+=======
+                        $path = $file->store('dokumen_permohonan/' . $user->id, 'public');
+>>>>>>> testerebi/pali_MS04&MS05_2
                         $data[$dbField] = $path;
                     }
                 } catch (\Exception $e) {
@@ -1767,19 +2085,31 @@ startxref
                     
                     if ($file && $file->isValid()) {
                         try {
+<<<<<<< HEAD
                             // Preserve original filename and extension
                             $originalName = $file->getClientOriginalName();
                             $path = $file->storeAs('dokumen_permohonan/' . $user->id, $originalName, 'public');
+=======
+                            $path = $file->store('dokumen_permohonan/' . $user->id, 'public');
+>>>>>>> testerebi/pali_MS04&MS05_2
                             \Log::info('File stored at: ' . $path);
                             
                             // Create individual dokumen_sokongan record
                             $dokumenSokongan = \App\Models\DokumenSokongan::create([
                                 'id' => (string) \Str::uuid(),
+<<<<<<< HEAD
                                 'appeal_id' => $appeal->id,
                                 'ref_number' => $appeal->ref_number,
                                 'user_id' => $user->id,
                                 'file_path' => $path,
                                 'file_name' => $originalName,
+=======
+                                'appeals_id' => $appeal->id,
+                                'ref_number' => $appeal->ref_number,
+                                'user_id' => $user->id,
+                                'file_path' => $path,
+                                'file_name' => $file->getClientOriginalName(),
+>>>>>>> testerebi/pali_MS04&MS05_2
                                 'file_type' => $fileType,
                                 'file_size' => $file->getSize(),
                                 'mime_type' => $file->getMimeType(),
@@ -1806,7 +2136,10 @@ startxref
         
         $existingDraft = Perakuan::where('user_id', $user->id)
                                  ->where('status', 'draft')
+<<<<<<< HEAD
                                  ->where('type', $applicationType)
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
                                  ->first();
 
         if ($existingDraft) {
@@ -1826,6 +2159,7 @@ startxref
 
         \Log::info('All operations completed successfully');
         event(new AppealUpdated($appeal));
+<<<<<<< HEAD
         
         // Return JSON for AJAX requests, redirect for regular form submissions
         if ($request->ajax() || $request->wantsJson()) {
@@ -1848,6 +2182,11 @@ startxref
             ], 500);
         }
         
+=======
+        return redirect()->route('appeals.amendment')->with('success', 'Permohonan anda telah berjaya dihantar!');
+    } catch (\Exception $e) {
+        \Log::error('Error saving perakuan: ' . $e->getMessage());
+>>>>>>> testerebi/pali_MS04&MS05_2
         return redirect()->back()->with('error', 'Ralat menyimpan permohonan: ' . $e->getMessage());
     }
 }
@@ -1892,7 +2231,11 @@ startxref
         // Get dokumen sokongan for this appeal
         $dokumenSokongan = collect();
         if ($appeal) {
+<<<<<<< HEAD
             $dokumenSokongan = \App\Models\DokumenSokongan::where('appeal_id', $appeal->id)->get();
+=======
+            $dokumenSokongan = \App\Models\DokumenSokongan::where('appeals_id', $appeal->id)->get();
+>>>>>>> testerebi/pali_MS04&MS05_2
         }
         
         return view('appeals.summary', compact('perakuan', 'dokumenSokongan'));
@@ -1920,6 +2263,7 @@ startxref
                 ]);
             }
         
+<<<<<<< HEAD
             // Determine application type for draft
             $applicationType = strtolower($request->input('application_type', $request->query('type', 'kvp07')));
             if (!in_array($applicationType, ['kvp07', 'kvp08'])) {
@@ -1933,11 +2277,17 @@ startxref
                 }
             }
 
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
             // Prepare the data to be saved for draft - only include fields that are present
             $data = [
                 'user_id' => (string) $user->id,
                 'appeal_id' => $appeal->id, // Always set appeal_id
+<<<<<<< HEAD
                 'type' => $applicationType, // Track specific application type
+=======
+                'type' => 'kvp07', // Set type for KPV-07 form
+>>>>>>> testerebi/pali_MS04&MS05_2
                 'status' => 'draft', // Mark as draft
             ];
             
@@ -1978,19 +2328,26 @@ startxref
                 'status_perniagaan',
                 'nama_syarikat_baru',
                 'justifikasi_tukar_nama',
+<<<<<<< HEAD
                 // Kelulusan Perolehan fields
                 'kelulusan_perolehan_id',
                 'selected_permits',
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
             ];
             
             foreach ($fields as $field) {
                 if ($request->has($field)) {
+<<<<<<< HEAD
                     if ($field === 'selected_permits') {
                         // Handle array input for selected_permits
                         $data[$field] = json_encode($request->input($field, []));
                     } else {
                         $data[$field] = $request->input($field);
                     }
+=======
+                    $data[$field] = $request->input($field);
+>>>>>>> testerebi/pali_MS04&MS05_2
                 }
             }
             
@@ -2029,16 +2386,24 @@ startxref
             foreach ($dokumenTypes as $inputName => $dbField) {
                 if ($request->hasFile($inputName)) {
                     $file = $request->file($inputName);
+<<<<<<< HEAD
                     // Preserve original filename and extension
                     $originalName = $file->getClientOriginalName();
                     $path = $file->storeAs('dokumen_permohonan/' . $user->id, $originalName, 'public');
+=======
+                    $path = $file->store('dokumen_permohonan/' . $user->id, 'public');
+>>>>>>> testerebi/pali_MS04&MS05_2
                     $data[$dbField] = $path;
                 }
             }
             
             // Save or update the draft data
             \App\Models\Perakuan::updateOrCreate(
+<<<<<<< HEAD
                 ['user_id' => (string) $user->id, 'status' => 'draft', 'type' => $applicationType],
+=======
+                ['user_id' => (string) $user->id, 'status' => 'draft'],
+>>>>>>> testerebi/pali_MS04&MS05_2
                 $data
             );
         
@@ -2129,11 +2494,17 @@ startxref
     public function viewSuratKelulusanKpp($id)
     {
         $appeal = \App\Models\Appeal::findOrFail($id);
+<<<<<<< HEAD
         
         if (!$appeal->surat_kelulusan_kpp) {
             abort(404);
         }
         
+=======
+        if (!$appeal->surat_kelulusan_kpp) {
+            abort(404);
+        }
+>>>>>>> testerebi/pali_MS04&MS05_2
         $path = storage_path('app/public/' . $appeal->surat_kelulusan_kpp);
         if (!file_exists($path)) {
             abort(404);
@@ -2157,6 +2528,7 @@ startxref
         return response()->file($path, $headers);
     }
 
+<<<<<<< HEAD
     // Status content for AJAX loading
     public function statusContent($id)
     {
@@ -2199,6 +2571,8 @@ startxref
 
 
 
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
     /**
      * Get permits for a specific kelulusan perolehan
      */
@@ -2233,6 +2607,7 @@ startxref
             return response()->json(['error' => 'Failed to load permits'], 500);
         }
     }
+<<<<<<< HEAD
 
     /**
      * Show error page for corrupted documents
@@ -2451,4 +2826,6 @@ startxref
         $request->merge(['type' => 'kvp08']);
         return $this->listApplicationsForAmendment($request);
     }
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
 }   

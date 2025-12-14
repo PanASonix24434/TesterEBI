@@ -33,7 +33,12 @@ class RegistrationController extends Controller
                 ->join('profile_users', 'profile_users.id', '=', 'application_v2_profile_user.profile_user_id')
                 ->join('application_v2_vessel', 'applications_v2.id', '=', 'application_v2_vessel.application_id')
                 ->join('vessels', 'vessels.id', '=', 'application_v2_vessel.vessel_id')
+<<<<<<< HEAD
                 ->where('profile_users.type_id', $type_vessel_manager)
+=======
+                ->where('profile_users.created_by', auth()->id()) 
+                ->where('profile_users.user_type', $type_vessel_manager)
+>>>>>>> testerebi/pali_MS04&MS05_2
                 ->groupBy([
                     'applications_v2.id',
                     'profile_users.ref',
@@ -121,15 +126,23 @@ class RegistrationController extends Controller
     public function create()
     {
         $type_vessel_manager = Helper::getCodeMasterIdByTypeName('user_type', 'PENGURUS VESEL');
+        
 
         return view('app.vessel.manager.create', [
             'managers' => ProfileUser::where('type_id', $type_vessel_manager)
                 ->where('is_active', true)
                 ->orderBy('name')
                 ->get(),
+<<<<<<< HEAD
             'vessels' => Vessel::orderBy('vessel_no')->get(),
+=======
+            'vessels' => Vessel::where('user_id', auth()->id())
+            ->orderBy('vessel_no')
+            ->get(),
+>>>>>>> testerebi/pali_MS04&MS05_2
         ]);
     }
+
 
     /**
      * Store a newly created resource in storage.
@@ -144,6 +157,7 @@ class RegistrationController extends Controller
         }
 
         $this->validate($request, [
+<<<<<<< HEAD
             'name' => 'required|string|max:255',
             'icno' => 'required|string|max:12',
             'phone' => 'required|string',
@@ -158,6 +172,59 @@ class RegistrationController extends Controller
             'email' => 'Emel',
             'bumiputera_status' => 'Status Bumiputera',
         ]);
+=======
+        'name' => 'required|string|max:255',
+        'icno' => [
+            'required',
+            'string',
+            'max:12',
+            function ($attribute, $value, $fail) {
+                $currentUser = auth()->user();
+
+                // 1. Match current user
+                if ($currentUser->username === $value) {
+                    return $fail('Pemilik vesel tidak dibenarkan berdaftar sebagai pengurus vesel untuk vesel sendiri');
+                }
+
+                // 2. Check if IC belongs to DOF staff
+                $user = \App\Models\User::where('username', $value)->first();
+                if ($user && $user->entity_id !== null) {
+                    return $fail('Kakitangan DOF tidak dibenarkan berdaftar sebagai pengurus vesel');
+                }
+            },
+        ],
+        'phone' => 'required|string',
+        'vessel.*' => 'required',
+        'email' => [
+            'required',
+            'email',
+            'max:255',
+            $email_rule, // your existing rule (e.g., unique check)
+            function ($attribute, $value, $fail) {
+                $currentUser = auth()->user();
+
+                // 4. Email is same as current user
+                if ($currentUser->email === $value) {
+                    return $fail('Emel pemilik vesel tidak boleh didaftarkan dibawah pengurus vesel');
+                }
+
+                // 5. Email belongs to DOF staff
+                $user = \App\Models\User::where('email', $value)->first();
+                if ($user && $user->entity_id !== null) {
+                    return $fail('Emel kakitangan DOF tidak boleh didaftarkan dibawah pengurus vesel');
+                }
+            },
+        ],
+        'bumiputera_status' => 'required',
+    ], [], [
+        'name' => 'Nama Pengurus Vesel',
+        'icno' => 'No. Kad Pengenalan',
+        'phone' => 'No. Telefon Bimbit',
+        'vessel.*' => 'No. Pendaftaran Vesel',
+        'email' => 'Emel',
+        'bumiputera_status' => 'Status Bumiputera',
+    ]);
+>>>>>>> testerebi/pali_MS04&MS05_2
 
         $new_manager = false;
         $is_quota_full = true;
@@ -282,6 +349,10 @@ class RegistrationController extends Controller
             $require_verification = $new_manager ? true : $require_verification;
 
             $vessel_array = $request->input('vessel');
+<<<<<<< HEAD
+=======
+
+>>>>>>> testerebi/pali_MS04&MS05_2
             if ($vessel_array && is_array($vessel_array)) {
                 $vessels = Vessel::whereIn('id', $vessel_array)->get();
 
@@ -294,6 +365,7 @@ class RegistrationController extends Controller
                 }
 
                 foreach ($vessels as $vessel) {
+<<<<<<< HEAD
                     // checking vessel quota
                     if (!$vessel->isQuotaFull()) {
                         $is_quota_full = false;
@@ -301,18 +373,40 @@ class RegistrationController extends Controller
                             // assign profile as manager if quota not full and not require verification
                             $vessel->addManager($profile->id);
                         }
+=======
+                    if (!$vessel->isQuotaFull()) {
+                        $is_quota_full = false;
+                    }
+
+                    if (!$vessel->isQuotaFull() && !$require_verification) {
+                        $vessel->addManager($profile->id);
+>>>>>>> testerebi/pali_MS04&MS05_2
                     }
                 }
             }
 
             if ($is_quota_full) {
                 $application->status = ApplicationV2::STATUS_INACTIVE;
+<<<<<<< HEAD
             } else if ($require_verification) {
+=======
+            } elseif ($require_verification) {
+>>>>>>> testerebi/pali_MS04&MS05_2
                 $application->status = ApplicationV2::STATUS_SUBMITTED;
             } else {
                 $application->status = ApplicationV2::STATUS_VERIFIED;
             }
             $application->save();
+<<<<<<< HEAD
+=======
+
+            //Asyraf
+            $audit_details = json_encode([ 
+                'icno' => $request->icno, 
+                'name' => $request->name,
+            ]);
+            Audit::log('profile_vessel', 'create', $audit_details);
+>>>>>>> testerebi/pali_MS04&MS05_2
 
             DB::commit();
 

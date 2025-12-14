@@ -5,23 +5,19 @@ namespace App\Http\Controllers\LandingDeclaration;
 use App\Http\Controllers\Controller;
 use App\Models\CodeMaster;
 use App\Models\darat_application;
-use App\Models\darat_base_jetties;
 use App\Models\darat_user_equipment;
-use App\Models\ElaunSaraHidupNelayanDarat\ElaunSaraHidupNd;
-use App\Models\ElaunSaraHidupNelayanDarat\EshndBankAccChange;
-use App\Models\ElaunSaraHidupNelayanDarat\EshndBankChangeDoc;
 use App\Models\Helper;
 use App\Models\LandingDeclaration\LandingActivitySpecies;
 use App\Models\LandingDeclaration\LandingActivityType;
 use App\Models\LandingDeclaration\LandingDeclaration;
 use App\Models\LandingDeclaration\LandingDeclarationMonthly;
 use App\Models\LandingDeclaration\LandingDeclareMonthlyLog;
+use App\Models\LandingDeclaration\LandingDocument;
 use App\Models\LandingDeclaration\LandingInfo;
 use App\Models\LandingDeclaration\LandingInfoActivity;
 use App\Models\LandingDeclaration\LandingMonthlyDocument;
 use App\Models\LandingDeclaration\LandingWaterType;
 use App\Models\Species;
-use App\Models\SubsistenceAllowance\SubApplication;
 use App\Models\Systems\AuditLog;
 use App\Models\User;
 use Carbon\Carbon;
@@ -43,9 +39,7 @@ class ApplicationController extends Controller
         ->orderBy('month','desc');
 
         $permohonanPendaftaranKadNelayanDaratId = $helper->getCodeMasterIdByTypeName('application_type','PERMOHONAN PENDAFTARAN KAD NELAYAN DARAT');
-        $hasApprovedKadPendaftaranNelayan = darat_application::where('user_id',Auth::id())
-        ->where('application_type_id',$permohonanPendaftaranKadNelayanDaratId)
-        ->where('is_approved',true)->exists();
+        $hasApprovedKadPendaftaranNelayan = darat_application::where('user_id',Auth::id())->where('application_type_id',$permohonanPendaftaranKadNelayanDaratId)->where('application_type_id',$permohonanPendaftaranKadNelayanDaratId)->where('is_approved',true)->exists();
         
         return view('app.landing_declaration.application.index', [
             'app' => $app->paginate(10),
@@ -64,8 +58,6 @@ class ApplicationController extends Controller
         $months = collect(); //empty collection
 
         $carbon = Carbon::now();
-        // $temp = $carbon->subMonth();
-        // dd(Carbon::today());
         for($i=0 ; $i<=$backdatedAmount ; $i++){
             $monthTxt = Carbon::create($carbon->year, $carbon->month, 1)->isoFormat('MMMM');
             //check if not exist
@@ -75,7 +67,7 @@ class ApplicationController extends Controller
             else{
                 $months->push((object)['year'=>$carbon->year,'month'=>$carbon->month,'monthTxt'=>$monthTxt,'available'=>false]);
             }
-            $carbon = $carbon->subMonth();
+            $carbon->subMonth();
         }
 
         return view('app.landing_declaration.application.create', [
@@ -171,21 +163,14 @@ class ApplicationController extends Controller
      */
     public function edit($id)
     {
-        $helper = new Helper();
         $app = LandingDeclarationMonthly::leftJoin('users','user_id','users.id')
         ->select('landing_declaration_monthlies.*','users.name','users.username')->find($id);
 
         $weeks = LandingDeclaration::where('landing_declare_monthly_id',$id)->orderBy('week','asc')->get();
-        
-        $statusIncompleteId = $helper->getCodeMasterIdByTypeName('landing_status','TIDAK LENGKAP');
-        $incompleteLog = LandingDeclareMonthlyLog::where('landing_declare_monthly_id',$id)
-        ->where('is_editing',false)->where('landing_status_id',$statusIncompleteId)->latest('updated_at')->first();
 
         return view('app.landing_declaration.application.edit', [
             'app' => $app,
             'weeks' => $weeks,
-            'statusIncompleteId' => $statusIncompleteId,
-            'incompleteLog' => $incompleteLog,
         ]);
     }
 
@@ -196,28 +181,12 @@ class ApplicationController extends Controller
     {
         $helper = new Helper();
         $app = LandingDeclarationMonthly::find($id);
-        $docSalesReceipt = LandingMonthlyDocument::where('landing_declare_monthly_id',$id)->where('description',LandingMonthlyDocument::DOC_SALES_RECEIPT)->first();
-        $docReason = LandingMonthlyDocument::where('landing_declare_monthly_id',$id)->where('description',LandingMonthlyDocument::DOC_REASON)->first();
-
-        $requireDocReason = false;
-        $now = Carbon::now();
-        $year = $now->year;
-        $month = $now->month;
-        $day = $now->day;
-        if($app->year < $year ){
-            $requireDocReason = true;
-        }
-        elseif ($month > $app->month+1) {
-            $requireDocReason = true;
-        }
-        elseif($month == $app->month+1 && $day>=10){
-            $requireDocReason = true;
-        }
+        $docSalesReceipt = LandingMonthlyDocument::where('landing_declare_monthly_id',$id)->where('description',LandingDocument::DOC_SALES_RECEIPT)->first();
+        $docReason = LandingMonthlyDocument::where('landing_declare_monthly_id',$id)->where('description',LandingDocument::DOC_REASON)->first();
         return view('app.landing_declaration.application.editD', [
             'app' => $app,
             'docSalesReceipt' => $docSalesReceipt,
             'docReason' => $docReason,
-            'requireDocReason' => $requireDocReason,
         ]);
     }
 
@@ -262,12 +231,12 @@ class ApplicationController extends Controller
                 $doc->updated_by = $request->user()->id;
                 $doc->save();
             }
-            if ($request->file('docReason')) {
+            if ($request->file('kruPic')) {
 
-                $file = $request->file('docReason');
+                $file = $request->file('kruPic');
                 $file_replace = str_replace(' ', '', $file->getClientOriginalName());
                 $filename = $file_replace;
-                $path = $request->file('docReason')->store('public/landing/landingdoc');
+                $path = $request->file('kruPic')->store('public/landing/landingdoc');
 
                 $doc = new LandingMonthlyDocument();
                 $doc->landing_declare_monthly_id = $app->id;
@@ -339,7 +308,7 @@ class ApplicationController extends Controller
             $appLog = new LandingDeclareMonthlyLog();
             $appLog->landing_declare_monthly_id =  $id;
             $appLog->landing_status_id = $statusDihantarId;
-            $appLog->remark	= '';
+            $appLog->remark	= 'Pemohon';
             $appLog->created_by = Auth::id();
             $appLog->updated_by = Auth::id();
             $appLog->save();
@@ -349,7 +318,7 @@ class ApplicationController extends Controller
             ]);	
         
             $auditLog = new AuditLog();
-            $auditLog->log('PengisytiharanPendaratan', 'updateF',  $audit_details);
+            $auditLog->log('PengisytiharanPendaratan', 'updateE',  $audit_details);
         
             DB::commit();
             return redirect()->route('landingdeclaration.application.index')->with('alert', 'Permohonan berjaya dihantar !!');
@@ -362,7 +331,7 @@ class ApplicationController extends Controller
             ]);	
         
             $auditLog = new AuditLog();
-            $auditLog->log('PengisytiharanPendaratan', 'updateF', $audit_details, $e->getMessage());
+            $auditLog->log('PengisytiharanPendaratan', 'updateE', $audit_details, $e->getMessage());
     
             return redirect()->back()->with('alert', 'Permohonan gagal disimpan !!');
         }
@@ -386,41 +355,18 @@ class ApplicationController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function editWeekAddActivity(Request $request, $id)
+    public function editWeekAddActivity($id)
     {
         $helper = new Helper();
         $landingInfo = LandingInfo::find($id);
-        
-        $base = darat_base_jetties::where('user_id',Auth::user()->id)->latest()->first();
-        $baseStateId = null;
-        $baseDistrictId = null;
-        $districts = collect();
-        if($base != null){
-            $baseStateId = $base->state;
-            $baseDistrictId = $base->district;
-            if($baseStateId!=null){
-                $districts = CodeMaster::where('parent_id',$baseStateId)->get();
-            }
-        }
-
-        $equipments = darat_user_equipment::where('user_id', Auth::id())
-            ->where('is_active', 1)
-            ->orderBy('created_at', 'desc') // get newest records first
-            ->get()
-            ->groupBy('application_id')
-            ->first(); // take only the latest application_id group
-
+        // $landingInfo = LandingInfo::find($id);
         return view('app.landing_declaration.application.editWeekAddActivity', [
             'landingInfo' => $landingInfo,
             'activityTypes' => LandingActivityType::orderBy('order')->get(),
-            // 'equipments' => darat_user_equipment::where('user_id',Auth::id())->where('is_active',true)->get()->unique('name'),
-            'equipments' => $equipments,
+            'equipments' => darat_user_equipment::where('user_id',Auth::id())->where('is_active',true)->get(),
             'states' => $helper->getCodeMastersByType('state'),
+            'districts' => $helper->getCodeMastersByType('district'),
             'waterTypes' => LandingWaterType::orderBy('order')->get(),
-
-            'districts' => $districts,
-            'baseStateId' => $baseStateId,
-            'baseDistrictId' => $baseDistrictId,
         ]);
     }
 
@@ -432,21 +378,12 @@ class ApplicationController extends Controller
         $helper = new Helper();
         $landingInfoActivity = LandingInfoActivity::find($id);
         $landingInfo = LandingInfo::find($landingInfoActivity->landing_info_id);
-
-        $equipments = darat_user_equipment::where('user_id', Auth::id())
-            ->where('is_active', 1)
-            ->orderBy('created_at', 'desc') // get newest records first
-            ->get()
-            ->groupBy('application_id')
-            ->first(); // take only the latest application_id group
-
         return view('app.landing_declaration.application.editWeekEditActivity', [
             'landingInfoActivity' => $landingInfoActivity,
             'landingInfo' => $landingInfo,
             
             'activityTypes' => LandingActivityType::orderBy('order')->get(),
-            // 'equipments' => darat_user_equipment::where('user_id',Auth::id())->where('is_active',true)->get()->unique('name'),
-            'equipments' => $equipments,
+            'equipments' => darat_user_equipment::where('user_id',Auth::id())->where('is_active',true)->get(),
             'states' => $helper->getCodeMastersByType('state'),
             'districts' => CodeMaster::where('parent_id',$landingInfoActivity->state_id)->orderBy('name')->get(),
             'waterTypes' => LandingWaterType::orderBy('order')->get(),
@@ -575,11 +512,11 @@ class ApplicationController extends Controller
             $landingActivity = LandingInfoActivity::find($id);
             $landingActivity->landing_activity_type_id = $request->selActivity;
             $landingActivity->time = $request->time;
-            $landingActivity->equipment = strtoupper($request->selEquipment);
+            $landingActivity->equipment = $request->selEquipment;
             $landingActivity->state_id = $request->selState;
             $landingActivity->district_id  = $request->selDistrict;
             $landingActivity->landing_water_type_id  = $request->selWaterType;
-            $landingActivity->location_name  = strtoupper( trim($request->location) );
+            $landingActivity->location_name  = $request->location;
             $landingActivity->updated_by = Auth::user()->id;
             $landingActivity->save();
             
@@ -758,16 +695,24 @@ class ApplicationController extends Controller
             $app->landing_status_id = $statusDihantarId;
             $app->updated_by = Auth::user()->id;
             $app->save();
+            
+            // $appLog = new LandingDeclarationLog();
+            // $appLog->landing_declaration_id =  $id;
+            // $appLog->landing_status_id = $statusDihantarId;
+            // $appLog->remark	= 'Pemohon';
+            // $appLog->created_by = Auth::id();
+            // $appLog->updated_by = Auth::id();
+            // $appLog->save();
         
             $audit_details = json_encode([ 
                 'id' =>  $id,
             ]);	
         
             $auditLog = new AuditLog();
-            $auditLog->log('PengisytiharanPendaratan', 'updateWeekC',  $audit_details);
+            $auditLog->log('PengisytiharanPendaratan', 'updateE',  $audit_details);
         
             DB::commit();
-            return redirect()->route('landingdeclaration.application.edit',$app->landing_declare_monthly_id)->with('alert', 'Permohonan berjaya disimpan !!');
+            return redirect()->route('landingdeclaration.application.edit',$app->landing_declare_monthly_id)->with('alert', 'Permohonan berjaya dihantar !!');
         } 
         catch (Exception $e) {
             DB::rollback();
@@ -777,7 +722,7 @@ class ApplicationController extends Controller
             ]);	
         
             $auditLog = new AuditLog();
-            $auditLog->log('PengisytiharanPendaratan', 'updateWeekC', $audit_details, $e->getMessage());
+            $auditLog->log('PengisytiharanPendaratan', 'updateE', $audit_details, $e->getMessage());
     
             return redirect()->back()->with('alert', 'Permohonan gagal disimpan !!');
         }
@@ -817,7 +762,10 @@ class ApplicationController extends Controller
         $helper = new Helper();
         $app = LandingDeclaration::leftJoin('users','landing_declarations.created_by','users.id')
         ->select('landing_declarations.*','users.name','users.username')->find($id);
+        // $monthly = LandingDeclarationMonthly::find($app->landing_declare_monthly_id);
+        // $weeklyIds = LandingDeclaration::where('landing_declare_monthly_id',$monthly->id)->select('id')->get()->pluck('id')->toArray();
         $landingInfos = LandingInfo::where('landing_declaration_id',$id)->orderBy('landing_date')->get();
+        // $landingInfos = LandingInfo::whereIn('landing_declaration_id',$weeklyIds)->orderBy('landing_date')->get();
 
         return view('app.landing_declaration.application.showWeek', [
             'app' => $app,
@@ -832,364 +780,5 @@ class ApplicationController extends Controller
     public function destroy(string $id)
     {
         //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function editAccount($id)
-    {
-        $helper = new Helper();
-        $app = LandingDeclarationMonthly::leftJoin('users','user_id','users.id')
-        ->select('landing_declaration_monthlies.*','users.name','users.username')->find($id);
-        $eshnd = ElaunSaraHidupNd::where('user_id',$app->user_id)->first();
-
-        $bankAccChange = null;
-        if($app->eshnd_bank_acc_change_id != null){
-            $bankAccChange = EshndBankAccChange::find($app->eshnd_bank_acc_change_id);
-        }
-
-        return view('app.landing_declaration.eshbank.editaccount', [
-            'id' => $id,
-            'app' => $app,
-            'eshnd' => $eshnd,
-            'bankAccChange' => $bankAccChange,
-            'bank' => $helper->getCodeMastersByType('bank'),
-            'states' => $helper->getCodeMastersByType('state'),
-        ]);
-    }
-    
-    public function editAccountB($id)
-    {
-        $helper = new Helper();
-        $app = LandingDeclarationMonthly::leftJoin('users','user_id','users.id')
-        ->select('landing_declaration_monthlies.*','users.name','users.username')->find($id);
-
-        $bankAccChange = null;
-        if($app->eshnd_bank_acc_change_id != null){
-            $bankAccChange = EshndBankAccChange::find($app->eshnd_bank_acc_change_id);
-        }
-
-        return view('app.landing_declaration.eshbank.editaccountB', [
-            'id' => $id,
-            'app' => $app,
-            'bankAccChange' => $bankAccChange,
-            'bank' => $helper->getCodeMastersByType('bank'),
-            'states' => $helper->getCodeMastersByType('state'),
-        ]);
-    }
-    
-    public function editAccountC($id)
-    {
-        $helper = new Helper();
-        $app = LandingDeclarationMonthly::leftJoin('users','user_id','users.id')
-        ->select('landing_declaration_monthlies.*','users.name','users.username')->find($id);
-
-        $bankAccChange = null;
-        if($app->eshnd_bank_acc_change_id != null){
-            $bankAccChange = EshndBankAccChange::find($app->eshnd_bank_acc_change_id);
-        }
-
-        $docExtra = EshndBankChangeDoc::where('eshnd_bank_acc_changes_id',$bankAccChange->id)->whereNotIn('description',EshndBankChangeDoc::DOC_ALL)->latest()->get();
-
-        return view('app.landing_declaration.eshbank.editaccountC', [
-            'id' => $id,
-            'app' => $app,
-            'bankAccChange' => $bankAccChange,
-            'docExtra' => $docExtra,
-        ]);
-    }
-    
-    public function editAccountD($id)
-    {
-        $helper = new Helper();
-        $app = LandingDeclarationMonthly::leftJoin('users','user_id','users.id')
-        ->select('landing_declaration_monthlies.*','users.name','users.username')->find($id);
-
-        $bankAccChange = null;
-        if($app->eshnd_bank_acc_change_id != null){
-            $bankAccChange = EshndBankAccChange::find($app->eshnd_bank_acc_change_id);
-        }
-
-        return view('app.landing_declaration.eshbank.editaccountD', [
-            'id' => $id,
-            'app' => $app,
-            'bankAccChange' => $bankAccChange,
-        ]);
-    }
-
-    public function updateAccount(Request $request,$id)
-    {
-        DB::beginTransaction();
-
-        try {
-            $helper = new Helper();
-            $app = LandingDeclarationMonthly::find($id);
-            $eshnd = ElaunSaraHidupNd::where('user_id',$app->user_id)->first();
-
-            if($app->eshnd_bank_acc_change_id == null){
-                $eshndBankChange = new EshndBankAccChange();
-                $eshndBankChange->user_id = $app->user_id;
-                $eshndBankChange->created_by = Auth::id();
-
-                $eshndBankChange->prev_bank_id = $request->selPrevBank1;
-                $eshndBankChange->prev_no_account = $request->prevNoAkaun1;
-                $eshndBankChange->prev_bank_state_id = $request->selPrevBank1State;
-
-                $eshndBankChange->new_bank_id = $request->selCurBank1;
-                $eshndBankChange->new_no_account = $request->curNoAkaun1;
-                $eshndBankChange->new_bank_state_id = $request->selCurBank1State;
-                
-                $eshndBankChange->prev_bank2_id = $eshnd->bank2_id;
-                $eshndBankChange->prev_no_account2 = $eshnd->bank2_no;
-                $eshndBankChange->prev_bank2_state_id = $eshnd->bank2_state_id;
-                $eshndBankChange->prev_bank2_owner_ic = $eshnd->bank2_owner_ic;
-                $eshndBankChange->prev_bank2_owner_name = $eshnd->bank2_owner_name;
-                $eshndBankChange->prev_bank2_owner_relation = $eshnd->bank2_owner_relation;
-                
-                $eshndBankChange->updated_by = Auth::id();
-                $eshndBankChange->save();
-
-                $app->eshnd_bank_acc_change_id = $eshndBankChange->id;
-                $app->save();
-            }
-            else{
-                $eshndBankChange = EshndBankAccChange::find($app->eshnd_bank_acc_change_id);
-                
-                $eshndBankChange->prev_bank_id = $request->selPrevBank1;
-                $eshndBankChange->prev_no_account = $request->prevNoAkaun1;
-                $eshndBankChange->prev_bank_state_id = $request->selPrevBank1State;
-
-                $eshndBankChange->new_bank_id = $request->selCurBank1;
-                $eshndBankChange->new_no_account = $request->curNoAkaun1;
-                $eshndBankChange->new_bank_state_id = $request->selCurBank1State;
-                
-                $eshndBankChange->updated_by = Auth::id();
-                $eshndBankChange->save();
-            }
-
-            // Logging Audit
-            $audit_details = json_encode([
-                'id' => $id,
-
-                'prev_bank_id' => $request->selPrevBank1,
-                'prev_no_account' => $request->prevNoAkaun1,
-                'prev_bank_state_id' => $request->selPrevBank1State,
-
-                'new_bank_id' => $request->selCurBank1,
-                'new_no_account' => $request->curNoAkaun1,
-                'new_bank_state_id' => $request->selCurBank1State,
-            ]);
-        
-            $auditLog = new AuditLog();
-            $auditLog->log('PengisytiharanPendaratan', 'updateAccount',  $audit_details);
-            
-            DB::commit();
-            return redirect()->route('landingdeclaration.application.editAccountB',$id)->with('alert', 'Maklumat berjaya dikemaskini !!');
-        } catch (Exception $e) {
-            DB::rollback();
-
-            // Logging Audit
-            $audit_details = json_encode([
-                'id' => $id,
-
-                'prev_bank_id' => $request->selPrevBank1,
-                'prev_no_account' => $request->prevNoAkaun1,
-                'prev_bank_state_id' => $request->selPrevBank1State,
-
-                'new_bank_id' => $request->selCurBank1,
-                'new_no_account' => $request->curNoAkaun1,
-                'new_bank_state_id' => $request->selCurBank1State,
-            ]);
-        
-            $auditLog = new AuditLog();
-            $auditLog->log('PengisytiharanPendaratan', 'updateAccount',  $audit_details, $e->getMessage());
-
-            return redirect()->back()->with('alert', 'Maklumat gagal dikemaskini !!');
-        }
-    }
-
-    public function updateAccountB(Request $request,$id)
-    {
-        DB::beginTransaction();
-
-        try {
-            $helper = new Helper();
-            $app = LandingDeclarationMonthly::find($id);
-            $eshndBankChange = EshndBankAccChange::find($app->eshnd_bank_acc_change_id);
-            
-            $eshndBankChange->prev_bank2_id = $request->selPrevBank2;
-            $eshndBankChange->prev_no_account2 = $request->prevNoAkaun2;
-            $eshndBankChange->prev_bank2_state_id = $request->selPrevBank2State;
-            $eshndBankChange->prev_bank2_owner_ic = $request->prevBank2OwnerIc;
-            $eshndBankChange->prev_bank2_owner_name = $request->prevBank2OwnerName;
-            $eshndBankChange->prev_bank2_owner_relation = $request->prevBank2OwnerRelation;
-            
-            $eshndBankChange->new_bank2_id = $request->selCurBank2;
-            $eshndBankChange->new_no_account2 = $request->curNoAkaun2;
-            $eshndBankChange->new_bank2_state_id = $request->selCurBank2State;
-            $eshndBankChange->new_bank2_owner_ic = $request->curBank2OwnerIc;
-            $eshndBankChange->new_bank2_owner_name = strtoupper($request->curBank2OwnerName);
-            $eshndBankChange->new_bank2_owner_relation = strtoupper($request->curBank2OwnerRelation);
-            $eshndBankChange->updated_by = Auth::id();
-            $eshndBankChange->save();
-
-            // Logging Audit
-            $audit_details = json_encode([
-                'id' => $id,
-
-                'prev_bank2_id' => $request->selPrevBank2,
-                'prev_no_account2' => $request->prevNoAkaun2,
-                'prev_bank2_state_id' => $request->selPrevBank2State,
-                'prev_bank2_owner_ic' => $request->prevBank2OwnerIc,
-                'prev_bank2_owner_name' => $request->prevBank2OwnerName,
-                'prev_bank2_owner_relation' => $request->prevBank2OwnerRelation,
-
-                'new_bank2_id' => $request->selCurBank2,
-                'new_no_account2' => $request->curNoAkaun2,
-                'new_bank2_state_id' => $request->selCurBank2State,
-                'new_bank2_owner_ic' => $request->curBank2OwnerIc,
-                'new_bank2_owner_name' => $request->curBank2OwnerName,
-                'new_bank2_owner_relation' => $request->curBank2OwnerRelation,
-            ]);
-        
-            $auditLog = new AuditLog();
-            $auditLog->log('PengisytiharanPendaratan', 'updateAccountB',  $audit_details);
-                
-            DB::commit();
-            return redirect()->route('landingdeclaration.application.editAccountC',$id)->with('alert', 'Maklumat berjaya dikemaskini !!');
-        } catch (Exception $e) {
-            DB::rollback();
-
-            // Logging Audit
-            $audit_details = json_encode([
-                'id' => $id,
-
-                'prev_bank2_id' => $request->selPrevBank2,
-                'prev_no_account2' => $request->prevNoAkaun2,
-                'prev_bank2_state_id' => $request->selPrevBank2State,
-                'prev_bank2_owner_ic' => $request->prevBank2OwnerIc,
-                'prev_bank2_owner_name' => $request->prevBank2OwnerName,
-                'prev_bank2_owner_relation' => $request->prevBank2OwnerRelation,
-
-                'new_bank2_id' => $request->selCurBank2,
-                'new_no_account2' => $request->curNoAkaun2,
-                'new_bank2_state_id' => $request->selCurBank2State,
-                'new_bank2_owner_ic' => $request->curBank2OwnerIc,
-                'new_bank2_owner_name' => $request->curBank2OwnerName,
-                'new_bank2_owner_relation' => $request->curBank2OwnerRelation,
-            ]);
-        
-            $auditLog = new AuditLog();
-            $auditLog->log('PengisytiharanPendaratan', 'updateAccountB',  $audit_details, $e->getMessage());
-
-            return redirect()->back()->with('alert', 'Maklumat gagal dikemaskini !!');
-        }
-    }
-
-    public function updateAccountC(Request $request,$id)
-    {
-        DB::beginTransaction();
-
-        try {
-            $helper = new Helper();
-            $app = LandingDeclarationMonthly::find($id);
-            $eshndBankChange = EshndBankAccChange::find($app->eshnd_bank_acc_change_id);
-
-            if ($request->file('extraDoc')) {
-                if($request->description == null){
-                    return redirect()->back()->with('alert', 'Dokumen Tambahan Perlu Keterangan !!');
-                }
-
-                $file = $request->file('extraDoc');
-                $file_replace = str_replace(' ', '', $file->getClientOriginalName());
-                $filename = $file_replace;
-                $path = $request->file('extraDoc')->store('public/eshndbankchange');
-
-                $doc = new EshndBankChangeDoc();
-                $doc->eshnd_bank_acc_changes_id = $eshndBankChange->id;
-                $doc->file_name = $filename;
-                $doc->file_path = $path;
-                $doc->description = strtoupper($request->description);
-				$doc->created_by = $request->user()->id;
-                $doc->updated_by = $request->user()->id;
-                $doc->save();
-            }
-
-            // Logging Audit
-            $audit_details = json_encode([
-                'id' => $id,
-            ]);
-        
-            $auditLog = new AuditLog();
-            $auditLog->log('PengisytiharanPendaratan', 'updateAccountC',  $audit_details);
-                
-            DB::commit();
-
-            if($request->action=='save'){
-                return redirect()->back()->with('alert', 'Dokumen berjaya disimpan !!');
-            }elseif($request->action=='submit'){
-                return redirect()->route('landingdeclaration.application.editAccountD', $app->id)->with('alert', 'Dokumen berjaya disimpan !!');
-            }
-        } catch (Exception $e) {
-            DB::rollback();
-
-            // Logging Audit
-            $audit_details = json_encode([
-                'id' => $id,
-            ]);
-        
-            $auditLog = new AuditLog();
-            $auditLog->log('PengisytiharanPendaratan', 'updateAccountC',  $audit_details, $e->getMessage());
-
-            return redirect()->back()->with('alert', 'Maklumat gagal dikemaskini !!');
-        }
-    }
-
-    public function updateAccountD(Request $request,$id)
-    {
-        DB::beginTransaction();
-
-        try {
-            $helper = new Helper();
-            $app = LandingDeclarationMonthly::find($id);
-            $app->payment_status = 'Akaun Telah Dikemaskini';
-            $app->save();
-
-            $eshndBankChange = EshndBankAccChange::find($app->eshnd_bank_acc_change_id);
-            $eshndBankChange->bank_will_be_used = null;
-            if($request->selBankWillBeUsed == 'primary')
-                $eshndBankChange->bank_will_be_used = 'Primary';
-            elseif($request->selBankWillBeUsed == 'secondary')
-                $eshndBankChange->bank_will_be_used = 'Secondary';
-            $eshndBankChange->submitted_by  = Auth::id();
-            $eshndBankChange->submitted_at = Carbon::now()->toDateTimeString();
-            $eshndBankChange->status = 'Dihantar';
-            $eshndBankChange->save();
-
-            // Logging Audit
-            $audit_details = json_encode([
-                'id' => $id,
-            ]);
-        
-            $auditLog = new AuditLog();
-            $auditLog->log('PengisytiharanPendaratan', 'updateAccountD',  $audit_details);
-                
-            DB::commit();
-
-            return redirect()->route('landingdeclaration.application.index')->with('alert', 'Maklumat berjaya dihantar !!');
-        } catch (Exception $e) {
-            DB::rollback();
-
-            // Logging Audit
-            $audit_details = json_encode([
-                'id' => $id,
-            ]);
-        
-            $auditLog = new AuditLog();
-            $auditLog->log('PengisytiharanPendaratan', 'updateAccountD',  $audit_details, $e->getMessage());
-
-            return redirect()->back()->with('alert', 'Maklumat gagal dikemaskini !!');
-        }
     }
 }

@@ -12,6 +12,7 @@
             <tr>
                 <th class="text-center" style="width: 50px;">Bil</th>
                 @if($isOfficer)
+<<<<<<< HEAD
                     <th style="width: 120px;">No. Rujukan</th>
                     <th style="width: 100px;">No. Vesel</th>
                     <th style="width: 80px;">Zon</th>
@@ -27,6 +28,22 @@
                     <th>Nama Permohonan</th>
                     <th style="width: 120px;">Tarikh Permohonan</th>
                     <th style="width: 150px;">Status</th>
+=======
+                    <th style="width: 140px;">No. Rujukan</th>
+                    <th>Nama Permohonan</th>
+                    <th style="width: 150px;">Nama Pemohon</th>
+                    <th style="width: 100px;">Negeri</th>
+                    <th style="width: 100px;">Daerah</th>
+                    <th style="width: 140px;">Tarikh Kemaskini</th>
+                    <th style="width: 120px;">Status Permohonan</th>
+                    <th class="text-center" style="width: 80px;">Tindakan</th>
+                @else
+                    {{-- Applicant view columns --}}
+                    <th>No. Rujukan</th>
+                    <th>Nama Permohonan</th>
+                    <th>Tarikh Kemaskini</th>
+                    <th>Status Permohonan</th>
+>>>>>>> testerebi/pali_MS04&MS05_2
                     <th class="text-center" style="width: 80px;">Tindakan</th>
                 @endif
             </tr>
@@ -48,6 +65,7 @@
                     }
                     
                     // Status configuration for different user roles
+<<<<<<< HEAD
                     // Updated to use only green (positive) and red (negative) colors
                     $statusConfig = [
                         'submitted' => [
@@ -67,10 +85,31 @@
                             'kcl' => ['text' => 'Menunggu sokongan', 'class' => 'success'],
                             'pk' => ['text' => 'Menunggu keputusan', 'class' => 'success'],
                             'applicant' => ['text' => 'Menunggu sokongan', 'class' => 'success']
+=======
+                    $statusConfig = [
+                        'submitted' => [
+                            'ppl' => ['text' => 'Menunggu semakan', 'class' => 'warning'],
+                            'kcl' => ['text' => 'Menunggu sokongan', 'class' => 'warning'], 
+                            'pk' => ['text' => 'Menunggu keputusan', 'class' => 'warning'],
+                            'applicant' => ['text' => 'Dihantar', 'class' => 'primary']
+                        ],
+                        'ppl_review' => [
+                            'ppl' => ['text' => 'Dalam semakan', 'class' => 'info'],
+                            'kcl' => ['text' => 'Menunggu sokongan', 'class' => 'warning'],
+                            'pk' => ['text' => 'Menunggu keputusan', 'class' => 'warning'],
+                            'applicant' => ['text' => 'Menunggu semakan', 'class' => 'primary']
+                        ],
+                        'kcl_review' => [
+                            'ppl' => ['text' => 'Selesai disemak', 'class' => 'success'],
+                            'kcl' => ['text' => 'Menunggu sokongan', 'class' => 'warning'],
+                            'pk' => ['text' => 'Menunggu keputusan', 'class' => 'warning'],
+                            'applicant' => ['text' => 'Menunggu sokongan', 'class' => 'primary']
+>>>>>>> testerebi/pali_MS04&MS05_2
                         ],
                         'pk_review' => [
                             'ppl' => ['text' => 'Selesai disemak', 'class' => 'success'],
                             'kcl' => ['text' => 'Selesai disokong', 'class' => 'success'],
+<<<<<<< HEAD
                             'pk' => ['text' => 'Menunggu keputusan', 'class' => 'success'],
                             'applicant' => ['text' => 'Menunggu keputusan', 'class' => 'success']
                         ],
@@ -82,6 +121,19 @@
                         ],
                         'pk_incomplete' => [
                             'all' => ['text' => 'Perlu dikemaskini', 'class' => 'danger']
+=======
+                            'pk' => ['text' => 'Menunggu keputusan', 'class' => 'warning'],
+                            'applicant' => ['text' => 'Menunggu keputusan', 'class' => 'primary']
+                        ],
+                        'ppl_incomplete' => [
+                            'all' => ['text' => 'Perlu dikemaskini', 'class' => 'warning']
+                        ],
+                        'kcl_incomplete' => [
+                            'all' => ['text' => 'Perlu dikemaskini', 'class' => 'warning']
+                        ],
+                        'pk_incomplete' => [
+                            'all' => ['text' => 'Perlu dikemaskini', 'class' => 'warning']
+>>>>>>> testerebi/pali_MS04&MS05_2
                         ],
                         'approved' => [
                             'all' => ['text' => 'Diluluskan', 'class' => 'success']
@@ -101,6 +153,7 @@
                         $roleType = 'pk';
                     }
                     
+<<<<<<< HEAD
                     // Use new dual status system
                     // Show pegawai_status for officers, workflow-based status for applicants
                     if ($isOfficer) {
@@ -243,6 +296,82 @@
                     </td>
                 </tr>
                 @endif
+=======
+                    // Get status display
+                    $statusDisplay = $statusConfig[$app->status][$roleType] ?? 
+                                   $statusConfig[$app->status]['all'] ?? 
+                                   ['text' => ucfirst(str_replace('_', ' ', $app->status)), 'class' => 'secondary'];
+                @endphp
+                
+                <tr class="align-middle hover-row">
+                    <td class="text-center text-muted">{{ $i + 1 }}</td>
+                    
+                    @if($isOfficer)
+                        {{-- Officer View Columns --}}
+                        <td class="fw-medium">{{ $refNumber }}</td>
+                        <td>{{ $namaPermohonan }}</td>
+                        <td>{{ $app->applicant->name ?? $app->applicant->username ?? '-' }}</td>
+                        <td>{{ $app->perakuan->negeri_limbungan_baru ?? auth()->user()->state_id ?? '-' }}</td>
+                        <td>{{ $app->perakuan->daerah_baru ?? auth()->user()->district ?? '-' }}</td>
+                        <td>{{ $app->updated_at ? $app->updated_at->format('d/m/Y H:i') : '-' }}</td>
+                        <td>
+                            <span class="badge bg-{{ $statusDisplay['class'] }} text-white">
+                                {{ $statusDisplay['text'] }}
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            <a href="{{ route('appeals.role_review', ['id' => $app->id]) }}" 
+                               class="btn btn-sm btn-light border shadow-sm" title="Lihat Permohonan">
+                                <i class="fas fa-eye text-primary"></i>
+                            </a>
+                        </td>
+                    @else
+                        {{-- Applicant View Columns for KPV-07/KPV-08 --}}
+                        <td class="fw-medium">{{ $refNumber }}</td>
+                        <td>{{ $namaPermohonan }}</td>
+                        <td>{{ $app->updated_at ? $app->updated_at->format('d/m/Y H:i') : '-' }}</td>
+                        <td>
+                            @php
+                                // Applicant-specific status configuration for KPV-07/KPV-08
+                                $applicantStatusConfig = [
+                                    'submitted' => ['text' => 'Dihantar', 'class' => 'primary'],
+                                    'ppl_review' => ['text' => 'Menunggu semakan', 'class' => 'primary'],
+                                    'kcl_review' => ['text' => 'Menunggu sokongan', 'class' => 'primary'],
+                                    'pk_review' => ['text' => 'Menunggu keputusan', 'class' => 'primary'],
+                                    'ppl_incomplete' => ['text' => 'Perlu dikemaskini', 'class' => 'warning'],
+                                    'kcl_incomplete' => ['text' => 'Perlu dikemaskini', 'class' => 'warning'],
+                                    'pk_incomplete' => ['text' => 'Perlu dikemaskini', 'class' => 'warning'],
+                                    'approved' => ['text' => 'Diluluskan', 'class' => 'success'],
+                                    'rejected' => ['text' => 'Tidak Diluluskan', 'class' => 'danger'],
+                                    'draft' => ['text' => 'Draft', 'class' => 'secondary']
+                                ];
+                                
+                                $applicantStatus = $applicantStatusConfig[$app->status] ?? 
+                                                 ['text' => ucfirst(str_replace('_', ' ', $app->status)), 'class' => 'secondary'];
+                            @endphp
+                            <span class="badge bg-{{ $applicantStatus['class'] }} text-white">
+                                {{ $applicantStatus['text'] }}
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            @php
+                                $incompleteStatuses = ['ppl_incomplete', 'kcl_incomplete', 'pk_incomplete'];
+                            @endphp
+                            @if(in_array($app->status, $incompleteStatuses))
+                                <a href="{{ route('appeals.edit', ['id' => $app->id]) }}" 
+                                   class="btn btn-sm btn-warning border shadow-sm" title="Edit/Kemaskini">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                            @else
+                                <a href="{{ route('appeals.role_review', ['id' => $app->id]) }}" 
+                                   class="btn btn-sm btn-light border shadow-sm" title="Lihat">
+                                    <i class="fas fa-pencil text-primary"></i>
+                                </a>
+                            @endif
+                        </td>
+                    @endif
+                </tr>
+>>>>>>> testerebi/pali_MS04&MS05_2
             @empty
                 <tr>
                     <td colspan="{{ $isOfficer ? '9' : '6' }}" class="text-center text-muted py-4">
@@ -254,6 +383,7 @@
         </tbody>
     </table>
 </div>
+<<<<<<< HEAD
 
 <script>
 // Handle Tindakan button click - redirect to appropriate review page based on review type or role
@@ -299,3 +429,5 @@ function handleTindakanClick(appealId) {
     }
 }
 </script>
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2

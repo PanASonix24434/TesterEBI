@@ -1,12 +1,7 @@
 @extends('layouts.app')
 
 @push('styles')
-    <style type="text/css">
-        /* Error styling for Select2 */
-        .select2-container--default .select2-selection--single.error {
-            border-color: #ef4444; /* red-500 */
-        }
-    </style>
+    <link rel="stylesheet" href="{{ asset('plugins/jstree/dist/themes/default/style.min.css') }}">
 @endpush
 
 @section('content')
@@ -144,8 +139,8 @@
                                                         @enderror
                                                     </div>
                                                     <div class="col-lg-12 text-lg-center mt-3 mt-lg-0">
-                                                        <a href="{{ route('pembaharuankadpendaftarannelayan.permohonan.edit',$id) }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
-                                                        <button type="submit" class="btn btn-primary btn-sm" onclick="return confirm($('<span>Simpan Alamat Kru?</span>').text())">
+                                                        <a href="{{ route('pembaharuankadpendaftarannelayan.permohonan.edit',$id) }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                                        <button type="submit" class="btn btn-secondary btn-sm" onclick="return confirm($('<span>Simpan Alamat Kru?</span>').text())">
                                                             <i class="fas fa-save"></i> Simpan & Seterusnya
                                                         </button>
                                                     </div>
@@ -167,86 +162,50 @@
 @endsection
 
 @push('scripts')
-<script src="{{ asset('template/plugins/jquery-validation/jquery.validate.min.js') }}"></script>
-<script type="text/javascript">
-    $.extend($.validator.messages, {
-        required: "Medan ini diperlukan", // New default required message
-        minlength: $.validator.format("Poskod mestilah {0} digit.")
-        // email: "Please enter a valid email address.",
-    });
+    <script type="text/javascript">
 
-    $(document).ready(function () {
-        $("#form").validate({
-            errorPlacement: function (error, element) {
-                error.addClass('text-danger');
-                element.closest('.mb-3').append(error);
-            },
-            highlight: function (element, errorClass, validClass) {
-                $(element).addClass('is-invalid');
-                if ($(element).attr("name") == "selState" ||
-                    $(element).attr("name") == "selDistrict") {
-                    $(element).next('.select2-container').find('.select2-selection--single').addClass('error');
+        $(document).ready(function () {
+
+            //No Kad Pengenalan - Validation
+            $('#postcode').keypress(function (e) {
+                var charCode = (e.which) ? e.which : event.keyCode
+                if (String.fromCharCode(charCode).match(/[^0-9]/g)|| $(this).val().length >= 5)
+                    return false;
+            });
+            
+            $('#selState').on('change', function() {
+                var stateId = $(this).val();
+                if (stateId) {
+                    $.ajax({
+                        url: '{{ route('helper.getDistricts') }}',
+                        type: 'GET',
+                        data: { state_id: stateId },
+                        dataType: 'json',
+                        success: function(data) {
+                            $('#selDistrict').empty();
+                            $('#selDistrict').append('<option value="">- Sila Pilih -</option>');
+                            $.each(data, function(key, value) {
+                                $('#selDistrict').append('<option value="' + key + '">' + value + '</option>');
+                            });
+                            $('#selDistrict').trigger('change'); // Enable and update Select2
+
+                        },
+                        error: function(xhr, status, error) {
+                            console.error("AJAX error:", error);
+                        }
+                    });
+                } else {
+                    $('#selDistrict').empty();
+                    $('#selDistrict').append('<option value="">- Sila Pilih -</option>');
                 }
-            },
-            unhighlight: function (element, errorClass, validClass) {
-                $(element).removeClass('is-invalid');
-                if ($(element).attr("name") == "selState" ||
-                    $(element).attr("name") == "selDistrict") {
-                    $(element).next('.select2-container').find('.select2-selection--single').removeClass('error');
-                }
-            },
+            });
+
         });
 
-        // Trigger validation on Select2 change:
-        // The validation plugin doesn't automatically re-validate Select2 on change.
-        // We need to manually trigger validation when the Select2 value changes.
-        $('#selState').on('change', function() {
-            $(this).valid();
-        });
-        $('#selDistrict').on('change', function() {
-            $(this).valid();
-        });
-
-        //No Kad Pengenalan - Validation
-        $('#postcode').keypress(function (e) {
-            var charCode = (e.which) ? e.which : event.keyCode
-            if (String.fromCharCode(charCode).match(/[^0-9]/g)|| $(this).val().length >= 5)
-                return false;
-        });
-        
-        $('#selState').on('change', function() {
-            var stateId = $(this).val();
-            if (stateId) {
-                $.ajax({
-                    url: '{{ route('helper.getDistricts') }}',
-                    type: 'GET',
-                    data: { state_id: stateId },
-                    dataType: 'json',
-                    success: function(data) {
-                        $('#selDistrict').empty();
-                        $('#selDistrict').append('<option value="">- Sila Pilih -</option>');
-                        $.each(data, function(key, value) {
-                            $('#selDistrict').append('<option value="' + key + '">' + value + '</option>');
-                        });
-                        $('#selDistrict').trigger('change'); // Enable and update Select2
-
-                    },
-                    error: function(xhr, status, error) {
-                        console.error("AJAX error:", error);
-                    }
-                });
-            } else {
-                $('#selDistrict').empty();
-                $('#selDistrict').append('<option value="">- Sila Pilih -</option>');
-            }
-        });
-
-    });
-
-    var msg = '{{Session::get('alert')}}';
-    var exist = '{{Session::has('alert')}}';
-    if(exist){
-        alert(msg);
-    }
-</script>
+        var msg = '{{Session::get('alert')}}';
+        var exist = '{{Session::has('alert')}}';
+        if(exist){
+            alert(msg);
+        }
+    </script>
 @endpush

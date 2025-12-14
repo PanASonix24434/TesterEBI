@@ -33,7 +33,11 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Log;
 
 // use App\Mail\PemeriksaanLpiNotification;
+<<<<<<< HEAD
 use App\Helpers\PinNotificationHelper;
+=======
+use App\Mail\ApplicationResultNotification;
+>>>>>>> testerebi/pali_MS04&MS05_2
 use App\Models\LandingDeclaration\LandingDeclaration;
 use App\Models\LandingDeclaration\LandingInfo;
 use App\Models\NelayanDarat\darat_inspection_equipment;
@@ -380,7 +384,11 @@ class keputusanController extends Controller
                 ];
 
                 try {
+<<<<<<< HEAD
                     PinNotificationHelper::sendPinNotification($resultDetails, $user);
+=======
+                    Mail::to($user->email)->send(new ApplicationResultNotification($resultDetails));
+>>>>>>> testerebi/pali_MS04&MS05_2
                 } catch (\Exception $e) {
                     Log::error('Email sending failed: ' . $e->getMessage());
                 }

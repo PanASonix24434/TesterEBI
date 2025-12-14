@@ -11,13 +11,13 @@ use App\Models\LandingDeclaration\LandingActivityType;
 use App\Models\LandingDeclaration\LandingDeclaration;
 use App\Models\LandingDeclaration\LandingDeclarationMonthly;
 use App\Models\LandingDeclaration\LandingDeclareMonthlyLog;
+use App\Models\LandingDeclaration\LandingDocument;
 use App\Models\LandingDeclaration\LandingInfo;
 use App\Models\LandingDeclaration\LandingInfoActivity;
 use App\Models\LandingDeclaration\LandingMonthlyDocument;
 use App\Models\Species;
 use App\Models\Systems\AuditLog;
 use App\Models\User;
-use Carbon\Carbon;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -30,14 +30,13 @@ class ApplicationConfirmationController extends Controller
      */
     public function index(Request $request)
     {
+        //
         $helper = new Helper();
-        $user = User::find(Auth::user()->id);
         $statusSahId = $helper->getCodeMasterIdByTypeName('landing_status','DISOKONG DAERAH');
         $statusTidakSahId = $helper->getCodeMasterIdByTypeName('landing_status','TIDAK DISOKONG DAERAH');
 
         $app = LandingDeclarationMonthly::leftJoin('users','user_id','users.id')
             ->whereIn('landing_status_id',[$statusSahId,$statusTidakSahId])
-            ->where('landing_declaration_monthlies.entity_id',$user->entity_id)
             ->select('landing_declaration_monthlies.id','user_id','users.name','users.username','year','month','landing_declaration_monthlies.landing_status_id');
 
         return view('app.landing_declaration.confirmation.index', [
@@ -167,6 +166,22 @@ class ApplicationConfirmationController extends Controller
     }
 
     /**
+     * Show the form for editing the specified resource.
+     */
+    // public function showWeeks($id)
+    // {
+    //     $helper = new Helper();
+    //     $app = LandingDeclaration::leftJoin('users','landing_declarations.created_by','users.id')
+    //     ->select('landing_declarations.*','users.name','users.username')->find($id);
+    //     $landingInfos = LandingInfo::where('landing_declaration_id',$id)->orderBy('landing_date')->get();
+    //     return view('app.landing_declaration.confirmation.show', [
+    //         'app' => $app,
+    //         'landingInfos' => $landingInfos,
+    //         'landingActivityIds' => LandingActivityType::where('has_landing',true)->select('id')->get()->pluck('id')->toArray(),
+    //     ]);
+    // }
+
+    /**
      * Update the specified resource in storage.
      */
     public function update(Request $request, string $id)
@@ -186,7 +201,6 @@ class ApplicationConfirmationController extends Controller
             if($request->applicationStatus == 'sah'){
                 $app->is_verified = true;
                 $app->landing_status_id = $statusSahId;
-                $app->decision_at = Carbon::now()->toDateTimeString();
                 $app->decision_by = Auth::user()->id;
 
                 foreach($apps as $a){
@@ -199,7 +213,6 @@ class ApplicationConfirmationController extends Controller
             elseif($request->applicationStatus == 'tidak_sah'){
                 $app->is_verified = false;
                 $app->landing_status_id = $statusTidakSahId;
-                $app->decision_at = Carbon::now()->toDateTimeString();
                 $app->decision_by = Auth::user()->id;
 
                 foreach($apps as $a){
@@ -211,6 +224,14 @@ class ApplicationConfirmationController extends Controller
             }
             elseif($request->applicationStatus == 'tidak_lengkap'){
                 $app->landing_status_id = $statusDihantarId;
+
+                // foreach($apps as $a){
+                //     $a->is_verified = null;
+                //     $a->used_in_monthly = null;
+                //     $a->landing_status_id = $statusDihantarId;
+                //     // $a->decision_by = Auth::user()->id;
+                //     $a->save();
+                // }
             }
             $app->updated_by = Auth::user()->id;
             $app->save();

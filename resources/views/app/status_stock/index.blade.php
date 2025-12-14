@@ -88,6 +88,7 @@
                                         const tambahItemBtn = document.getElementById('tambahItemBtn');
                                         
                                         if (tambahItemBtn) {
+<<<<<<< HEAD
                                         tambahItemBtn.addEventListener('click', function() {
                                             const tahunSelect = document.getElementById('tahun');
                                             if (!tahunSelect.value) {
@@ -103,6 +104,18 @@
                                                 initializeVeselZon();
                                             }, 500);
                                         });
+=======
+                                            tambahItemBtn.addEventListener('click', function() {
+                                                const tahunSelect = document.getElementById('tahun');
+                                                if (!tahunSelect.value) {
+                                                    alert('Sila pilih tahun terlebih dahulu sebelum menambah item.');
+                                                    tahunSelect.focus();
+                                                    return;
+                                                }
+                                                var tambahItemModal = new bootstrap.Modal(document.getElementById('tambahItemModal'));
+                                                tambahItemModal.show();
+                                            });
+>>>>>>> testerebi/pali_MS04&MS05_2
                                         }
                                     });
                                 </script>
@@ -118,6 +131,7 @@
                                         text-align: center;
                                         padding: 12px 8px;
                                         font-weight: bold;
+<<<<<<< HEAD
                                         border: 1.5px solid #e3e6f0;
                                     }
                                     .grouped-table td {
@@ -128,11 +142,24 @@
                                     }
                                     .fish-type-header {
                                         background-color: #f8f9fa;
+=======
+                                    }
+                                    .grouped-table td {
+                                        padding: 10px 8px;
+                                        vertical-align: middle;
+                                    }
+                                    .fish-type-header {
+                                        background-color: #f5f5f5;
+>>>>>>> testerebi/pali_MS04&MS05_2
                                         font-weight: bold;
                                         color: #1976d2;
                                     }
                                     .fma-cell {
+<<<<<<< HEAD
                                         background-color: #f8f9fa;
+=======
+                                        background-color: #f5f5f5;
+>>>>>>> testerebi/pali_MS04&MS05_2
                                         text-align: center;
                                         font-weight: bold;
                                         color: #424242;
@@ -140,24 +167,34 @@
                                     .stock-cell {
                                         text-align: center;
                                         font-weight: 500;
+<<<<<<< HEAD
                                         background-color: #f8f9fa;
                                     }
                                     .row-number {
                                         background-color: #e9ecef;
+=======
+                                    }
+                                    .row-number {
+                                        background-color: #f8f9fa;
+>>>>>>> testerebi/pali_MS04&MS05_2
                                         text-align: center;
                                         font-weight: bold;
                                         color: #495057;
                                     }
+<<<<<<< HEAD
                                     .grouped-table tbody tr:hover {
                                         background-color: #f5f5f5;
                                     }
                                     .grouped-table tbody tr:hover td {
                                         background-color: #f5f5f5;
                                     }
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
                                 </style>
                                 <table class="table table-bordered grouped-table">
                                     <thead>
                                         <tr>
+<<<<<<< HEAD
                                             <th style="width: 60px;">Bil</th>
                                             <th style="min-width: 180px;">Kumpulan Ikan</th>
                                             <th style="min-width: 100px;">FMA</th>
@@ -166,6 +203,12 @@
                                             <th style="min-width: 120px;">Jenis Sumber</th>
                                             <th style="min-width: 120px;">Bilangan Stok</th>
                                             <th style="min-width: 100px;">Status</th>
+=======
+                                            <th>Bil</th>
+                                            <th>Kumpulan Ikan</th>
+                                            <th>FMA</th>
+                                            <th>Bilangan Stok</th>
+>>>>>>> testerebi/pali_MS04&MS05_2
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -187,12 +230,17 @@
                                                                 {{ $rowNumber }}
                                                             </td>
                                                             <td rowspan="{{ $stockCount }}" class="fish-type-header">
+<<<<<<< HEAD
                                                                 <strong>{{ $stock->fishType->name ?? '-' }}</strong>
+=======
+                                                                {{ $stock->fishType->name ?? '-' }}
+>>>>>>> testerebi/pali_MS04&MS05_2
                                                             </td>
                                                         @endif
                                                         <td class="fma-cell">
                                                             {{ $stock->fma }}
                                                         </td>
+<<<<<<< HEAD
                                                         <td class="text-center">
                                                             @if($stock->selection_type === 'vesel')
                                                                 Vesel
@@ -234,16 +282,26 @@
                                                             @endif
                                                         </td>
                                                     </tr>
+=======
+                                                        <td class="stock-cell">
+                                                            {{ number_format($stock->bilangan_stok) }}
+                                                        </td>
+                                            </tr>
+>>>>>>> testerebi/pali_MS04&MS05_2
                                                 @endforeach
                                                 @php $rowNumber++; @endphp
                                             @endif
                                         @empty
                                             <tr>
+<<<<<<< HEAD
                                                 <td colspan="8" class="text-center py-4">
                                                     <i class="fas fa-inbox fa-2x text-muted mb-2"></i>
                                                     <br>
                                                     <span class="text-muted">Tiada data untuk tahun ini.</span>
                                                 </td>
+=======
+                                                <td colspan="4" class="text-center">Tiada data</td>
+>>>>>>> testerebi/pali_MS04&MS05_2
                                             </tr>
                                         @endforelse
                                     </tbody>
@@ -285,7 +343,11 @@
             <input type="hidden" name="uploadedDokumenKppPath" id="uploadedDokumenKppPath">
             <!-- Dokumen Kelulusan KPP input removed from modal -->
             <div class="mb-3">
+<<<<<<< HEAD
                 <label for="kumpulanIkan" class="form-label">Kumpulan Ikan <span class="text-danger">*</span></label>
+=======
+                <label for="kumpulanIkan" class="form-label">Kumpulan Ikan</label>
+>>>>>>> testerebi/pali_MS04&MS05_2
                 <select class="form-select" id="kumpulanIkan" name="kumpulanIkan" required>
                     <option value="">-- Pilih Kumpulan Ikan --</option>
                     @foreach($fishTypes as $fishType)
@@ -294,7 +356,11 @@
                 </select>
             </div>
             <div class="mb-3">
+<<<<<<< HEAD
                 <label for="fma" class="form-label">FMA <span class="text-danger">*</span></label>
+=======
+                <label for="fma" class="form-label">FMA</label>
+>>>>>>> testerebi/pali_MS04&MS05_2
                 <select class="form-select" id="fma" name="fma" required>
                     <option value="">-- Pilih FMA --</option>
                     <option value="FMA01">FMA01 - Perlis, Kedah, Pulau Pinang, Perak & Selangor</option>
@@ -306,6 +372,7 @@
                     <option value="FMA07">FMA07 - Labuan</option>
                 </select>
             </div>
+<<<<<<< HEAD
             
             <!-- Vesel/Zon Selection Section (Hidden initially) -->
             <div id="veselZonSection" class="mb-3" style="display: none;">
@@ -363,14 +430,24 @@
             
             <div class="mb-3">
                 <label for="bilanganStok" class="form-label">Bilangan Stok <span class="text-danger">*</span></label>
+=======
+            <div class="mb-3">
+                <label for="bilanganStok" class="form-label">Bilangan Stok</label>
+>>>>>>> testerebi/pali_MS04&MS05_2
                 <input type="number" class="form-control" id="bilanganStok" name="bilanganStok" required min="0" step="1" oninput="this.value = this.value.replace(/[^0-9]/g, '')" placeholder="Masukkan nombor sahaja">
             </div>
             <div class="mb-2 fw-bold" style="color: #007bff;">Muat Naik Borang Excel</div>
             <hr style="border-top: 2px solid #007bff; margin-bottom: 1rem;">
             <div class="mb-3">
+<<<<<<< HEAD
                 <label for="dokumenSenaraiStok" class="form-label">Dokumen Senarai Stok Semasa <span class="text-danger">*</span></label>
                 <div class="input-group">
                     <input type="file" class="form-control" id="dokumenSenaraiStok" name="dokumenSenaraiStok" accept=".jpg,.jpeg,.png,.pdf" required>
+=======
+                <label for="dokumenSenaraiStok" class="form-label">Dokumen Senarai Stok Semasa</label>
+                <div class="input-group">
+                    <input type="file" class="form-control" id="dokumenSenaraiStok" name="dokumenSenaraiStok" accept=".jpg,.jpeg,.png,.pdf">
+>>>>>>> testerebi/pali_MS04&MS05_2
                     <button class="btn btn-outline-secondary" type="button">Pilih Fail</button>
                 </div>
             </div>
@@ -877,6 +954,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 });
+<<<<<<< HEAD
 
 // Vesel/Zon Dynamic Functionality
 function initializeVeselZon() {
@@ -972,5 +1050,7 @@ function handleZonChange() {
 document.addEventListener('DOMContentLoaded', function() {
     initializeVeselZon();
 });
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
 </script>
 @endsection 

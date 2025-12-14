@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @push('styles')
+    <link rel="stylesheet" href="{{ asset('plugins/jstree/dist/themes/default/style.min.css') }}">
 @endpush
 
 @section('content')
@@ -70,7 +71,6 @@
                                                                 <tr>
                                                                     <th>Bil</th>
                                                                     <th>Vesel</th>
-                                                                    <th>Zon</th>
                                                                     <th>Bilangan Kuota Kru Maksimum</th>
                                                                     <th>Baki Kuota Kru Boleh Dipohon</th>
                                                                 </tr>
@@ -84,14 +84,13 @@
                                                                         <tr>
                                                                             <td>{{++$vesselCount}}</td>
                                                                             <td>{{$vessel->no_pendaftaran}}</td>
-                                                                            <td>{{$vessel->zon}}</td>
                                                                             <td>{{$vessel->maximumForeignKru()}}</td>
                                                                             <td>{{$vessel->totalForeignKruQuotaLeft()}}</td>
                                                                         </tr>
                                                                     @endforeach
                                                                 @else
                                                                     <tr>
-                                                                        <td colspan="5">- Tiada Vesel Berkaitan -</td>
+                                                                        <td colspan="4">- Tiada Vesel Berkaitan -</td>
                                                                     </tr>
                                                                 @endif
                                                             </tbody>
@@ -106,9 +105,9 @@
                                                 </div>
                                                 <br/>
                                                 <div class="row">
-                                                    <div class="col-12 text-center">
-                                                        <a href="{{ route('kebenaranpenggunaankrubukanwarganegara.permohonan.index') }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
-                                                        <a href="{{ route('kebenaranpenggunaankrubukanwarganegara.permohonan.editB', $id) }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-right"></i> Seterusnya</a>
+                                                    <div class="col-lg-12 text-lg-center mt-3 mt-lg-0">
+                                                        <a href="{{ route('kebenaranpenggunaankrubukanwarganegara.permohonan.index') }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                                        <a href="{{ route('kebenaranpenggunaankrubukanwarganegara.permohonan.editB', $id) }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-right"></i> Seterusnya</a>
                                                     </div>
                                                 </div>
                                             </div>
@@ -136,6 +135,13 @@
         var exist = '{{Session::has('alert')}}';
         if(exist){
             alert(msg);
+        }
+
+        //Peranan tidak dipilih
+        var msg2 = '{{Session::get('alert2')}}';
+        var exist2 = '{{Session::has('alert2')}}';
+        if(exist2){
+            alert(msg2);
         }
 
     </script>

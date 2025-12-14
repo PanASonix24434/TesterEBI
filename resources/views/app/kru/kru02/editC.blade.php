@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @push('styles')
+    <link rel="stylesheet" href="{{ asset('plugins/jstree/dist/themes/default/style.min.css') }}">
 @endpush
 
 @section('content')
@@ -94,8 +95,8 @@
                                                             </div>
                                                         </div>
                                                         <div class="col-lg-12 text-lg-center mt-3 mt-lg-0">
-                                                            <a href="{{ route('pembaharuankadpendaftarannelayan.permohonan.editB',$appKru->id) }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
-                                                            <button type="submit" class="btn btn-primary btn-sm" onclick="return confirm($('<span>Simpan Maklumat Perhubungan?</span>').text())">
+                                                            <a href="{{ route('pembaharuankadpendaftarannelayan.permohonan.editB',$appKru->id) }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                                            <button type="submit" class="btn btn-secondary btn-sm" onclick="return confirm($('<span>Simpan Maklumat Perhubungan?</span>').text())">
                                                                 <i class="fas fa-save"></i> Simpan & Seterusnya
                                                             </button>
                                                         </div>
@@ -116,56 +117,38 @@
 @endsection
 
 @push('scripts')
-<script src="{{ asset('template/plugins/jquery-validation/jquery.validate.min.js') }}"></script>
-<script type="text/javascript">
-    $.extend($.validator.messages, {
-        required: "Medan ini diperlukan", // New default required message
-        minlength: $.validator.format("Poskod mestilah {0} digit.")
-        // email: "Please enter a valid email address.",
-    });
+    <script type="text/javascript">
 
-    $(document).ready(function () {
-        $("#form").validate({
-            errorPlacement: function (error, element) {
-                error.addClass('text-danger');
-                element.closest('.mb-3').append(error);
-            },
-            highlight: function (element, errorClass, validClass) {
-                $(element).addClass('is-invalid');
-            },
-            unhighlight: function (element, errorClass, validClass) {
-                $(element).removeClass('is-invalid');
-            },
+        $(document).ready(function () {
+
+            //No Telefon Bimbit - Validation
+            $('#mobilePhoneNumber').keypress(function (e) {
+                var charCode = (e.which) ? e.which : event.keyCode
+                if (String.fromCharCode(charCode).match(/[^0-9]/g)|| $(this).val().length >= 10)
+                    return false;
+            });
+
+            //No Telefon Rumah - Validation
+            $('#homePhoneNumber').keypress(function (e) {
+                var charCode = (e.which) ? e.which : event.keyCode
+                if (String.fromCharCode(charCode).match(/[^0-9]/g)|| $(this).val().length >= 10)
+                    return false;
+            });
+
         });
 
-        //No Telefon Bimbit - Validation
-        $('#mobilePhoneNumber').keypress(function (e) {
-            var charCode = (e.which) ? e.which : event.keyCode
-            if (String.fromCharCode(charCode).match(/[^0-9]/g)|| $(this).val().length >= 10)
-                return false;
-        });
+        var msg = '{{Session::get('alert')}}';
+        var exist = '{{Session::has('alert')}}';
+        if(exist){
+            alert(msg);
+        }
 
-        //No Telefon Rumah - Validation
-        $('#homePhoneNumber').keypress(function (e) {
-            var charCode = (e.which) ? e.which : event.keyCode
-            if (String.fromCharCode(charCode).match(/[^0-9]/g)|| $(this).val().length >= 10)
-                return false;
-        });
+        //Peranan tidak dipilih
+        var msg2 = '{{Session::get('alert2')}}';
+        var exist2 = '{{Session::has('alert2')}}';
+        if(exist2){
+            alert(msg2);
+        }
 
-    });
-
-    var msg = '{{Session::get('alert')}}';
-    var exist = '{{Session::has('alert')}}';
-    if(exist){
-        alert(msg);
-    }
-
-    //Peranan tidak dipilih
-    var msg2 = '{{Session::get('alert2')}}';
-    var exist2 = '{{Session::has('alert2')}}';
-    if(exist2){
-        alert(msg2);
-    }
-
-</script>
+    </script>
 @endpush

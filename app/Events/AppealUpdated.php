@@ -1,9 +1,13 @@
 <?php
+<<<<<<< HEAD
 
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
 namespace App\Events;
 
 use App\Models\Appeal;
 use Illuminate\Broadcasting\Channel;
+<<<<<<< HEAD
 use Illuminate\Broadcasting\InteractsWithSockets;
 use Illuminate\Broadcasting\PresenceChannel;
 use Illuminate\Broadcasting\PrivateChannel;
@@ -20,11 +24,24 @@ class AppealUpdated
     /**
      * Create a new event instance.
      */
+=======
+use Illuminate\Queue\SerializesModels;
+use Illuminate\Broadcasting\InteractsWithSockets;
+use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
+
+class AppealUpdated implements ShouldBroadcast
+{
+    use InteractsWithSockets, SerializesModels;
+
+    public $appeal;
+
+>>>>>>> testerebi/pali_MS04&MS05_2
     public function __construct(Appeal $appeal)
     {
         $this->appeal = $appeal;
     }
 
+<<<<<<< HEAD
     /**
      * Get the channels the event should broadcast on.
      *
@@ -37,3 +54,10 @@ class AppealUpdated
         ];
     }
 }
+=======
+    public function broadcastOn()
+    {
+        return new Channel('amendments');
+    }
+}
+>>>>>>> testerebi/pali_MS04&MS05_2

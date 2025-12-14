@@ -3,7 +3,7 @@
 @push('styles')
     <style type="text/css">
         #app-content {
-            background-color: #D3D3D3!important;
+            background-color: #3c2387!important;
         }
         .corporate-navbar {
             margin-bottom: 0 !important;

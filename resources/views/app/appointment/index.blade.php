@@ -74,71 +74,60 @@
                     <div class="col-12">
                         <!-- card -->
                         <div class="card mb-4">
-                                <div class="card-body">
-                                    <form method="GET" action="{{ route('appointment.search.index') }}">
-                                        <div class="row">
-                                            <div class="col-md-3">
-                                                <label>Nama Kakitangan :</label>
-                                                <input type="text" name="txtName" class="form-control" value="{{ $txtName }}">
-                                            </div>
-                                            <div class="col-md-3">
-                                                <label>No. Kad Pengenalan :</label>
-                                                <input type="text" name="txtName" class="form-control" value="{{ $txtName }}">
-                                            </div>
-                                            <div class="col-md-3">
-                                                <label>Bahagian :</label>
-                                                <select name="selDepartType" class="form-control">
-                                                    <option value="">Pilih Bahagian</option>
-                                                    @foreach($department as $a)
-                                                        @if ($department == $a->selDepartType)
-                                                            <option value="{{ $a->name }}" selected>{{ $a->name }}</option>
-                                                        @else
-                                                            <option value="{{ $a->name }}">{{ $a->name }}</option>
-                                                        @endif
-                                                    @endforeach
-                                                </select>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <label>Negeri :</label>
-                                                <select name="selStateType" class="form-control">
-                                                    <option value="">Pilih Negeri</option>
-                                                    @foreach($state as $a)
-                                                        @if ($state == $a->selStateType)
-                                                            <option value="{{ $a->selStateType }}" selected>{{ $a->name }}</option>
-                                                        @else
-                                                            <option value="{{ $a->name }}">{{ $a->name }}</option>
-                                                        @endif
-                                                    @endforeach
-                                                </select>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <label>Daerah :</label>
-                                                <select name="selDistrictType" class="form-control">
-                                                    <option value="">Pilih Daerah</option>
-                                                    @foreach($district as $a)
-                                                        @if ($district == $a->selDistrictType)
-                                                            <option value="{{ $a->name }}" selected>{{ strtoupper($a->name) }}</option>
-                                                        @else
-                                                            <option value="{{ $a->name }}">{{ strtoupper($a->name) }}</option>
-                                                        @endif
-                                                    @endforeach
-                                                </select>
-                                            </div>
-                                            <br>
-                                            <div class="col-md-12 mt-10">
-                                                <button type="submit" class="btn btn-primary">
-                                                    <i class="fas fa-search"></i> Cari
-                                                </button>
-                                                <a href="{{ route('appointment.search.index') }}" class="btn btn-secondary">
-                                                    <i class="fas fa-sync-alt"></i> Reset
-                                                </a>
-                                            </div>
+                            <div class="card-header">
+                                <form method="GET" action="{{ route('appointment.search.index') }}">
+                                <div class="col-lg-12 align-items-center">
+                                        <div class="mb-6">
+                                            <label for="txtName" class="form-label">Maklumat Carian : </label>
+                                            <input type="text" id="txtName" name="txtName" value="{{ $txtName }}" class="form-control" />
                                         </div>
-                                    </form>
                                 </div>
-                        </div>
-                        </div>
-                        </div>
+                                    <br />
+                                    <div class="form-container">
+                                        <label class="form-label" for="selectOne">Bahagian : </label>
+                                        <select style="width: 200px;" id="selDepartType" name="selDepartType" value= "{{ $filterDepartment }}" autocomplete="off">
+                                            <option value="">Pilih Bahagian</option>
+                                            @foreach($department as $a)
+                                                    @if ($department == $a->selDepartType)
+                                                    <option value="{{ $a->name }}" selected>{{ $a->name }}</option>
+                                                    @else
+                                                    <option value="{{ $a->name }}">{{ $a->name }}</option>
+                                                    @endif                                                    
+                                                @endforeach	
+                                        </select>
+                                        
+                                        <label for="selStateType">  Negeri : </label>
+                                        <select style="width: 200px;" id="selStateType" name="selStateType" autocomplete="off">
+                                            <option value="">Pilih Negeri</option>          
+                                                @foreach($state as $a)
+                                                    @if ($state == $a->selStateType)
+                                                    <option value="{{ $a->selStateType }}" selected>{{ $a->name }}</option>
+                                                    @else
+                                                    <option value="{{ $a->name }}">{{ $a->name }}</option>
+                                                    @endif
+                                                    
+                                                @endforeach	
+                                        </select>
+
+                                        <label for="selDistrictType">  Daerah : </label>
+                                        <select style="width: 200px;" id="selDistrictType" name="selDistrictType" autocomplete="off">
+                                            <option value="">Pilih Daerah</option>
+                                            @foreach($district as $a)
+                                                    @if ($district == $a->selDistrictType)
+                                                    <option value="{{ $a->name }}" selected>{{ strtoupper($a->name) }}</option>
+                                                    @else
+                                                    <option value="{{ $a->name }}">{{ strtoupper($a->name) }}</option>
+                                                    @endif
+                                                    
+                                                @endforeach	
+                                        </select>
+                                        <div class="col-lg-12 text-lg-center mt-3 mt-lg-0">
+                                         <br>
+                                            <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-search"></i> Cari</button>
+                                        </div>
+                                    </div>
+                                    <br />
+                                    </form>
                                  <!--   <div class="row">
                                         <div class="mb-5">
                                             <label style="font:#007bff;"> Peranan & Bilangan Kouta</label>
@@ -185,16 +174,20 @@
                             </div>                
                         </div>
                     </div> -->
+                    <div class="row">
+                        <div class="mb-5">
+                            <label style="font:#007bff;">Senarai Kakitangan Berdaftar</label>
+                            <u>_____________________________________________________________________________________________________________________________________________</u>
+                        </div>
+                   </div>
                     <br/>
                     <div class="col-12">
-                        <!-- Card -->
-                        <div class="card mb-4 shadow-sm border-0">
-                            <div class="card-header bg-white border-bottom-0 pb-0">
-                                <h6 class="section-title" style="font-weight: bold; font-size: 0.9rem; color: #1070d5; border-bottom: 2px solid #1070d5; padding-bottom: 5px; margin-bottom: 2%;">Senarai Kakitangan Berdaftar</h6>
-                            </div>
+                        <!-- card -->
+                        <div class="card mb-4">
                             <div class="card-body">
-                                <div class="table-responsive">
-                                    <table class="table table-hover align-middle mb-0">
+                                <div class="table-responsive table-card">
+                                    <table class="table text-nowrap mb-0 table-centered table-hover">
+                                    @if (!$appt->isEmpty())
                                         <thead class="table-light">
                                             <tr>
                                                 <th><b>Nama Pegawai</b></th>
@@ -206,80 +199,100 @@
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            @if (!$appt->isEmpty())
-                                                @foreach ($appt as $a)
-                                                    <tr>
-                                                        <td>{{ $a->name }}</td>
-                                                        <td>{{ $a->icno }}</td>
-                                                        <td>{{ $a->department }}</td>
-                                                        <td>{{ $a->level }}</td>
-                                                        <td>{{ $a->role }}</td>
-                                                        <td>
-                                                            <a href="{{ route('appointment.search.edit3', $a->id) }}" class="btn btn-sm btn-outline-primary" title="Lihat Maklumat">
-                                                                <i class="fas fa-search"></i>
-                                                            </a>
-                                                        </td>
-                                                    </tr>
-                                                @endforeach
-                                            @else
-                                                <tr>
-                                                    <td colspan="6" class="text-center text-muted">
-                                                        {{ __('app.no_record_found') }}
-                                                    </td>
+                                        @foreach ($appt as $a)
+                                                <tr>            
+                                                    <td>{{ $a->name }}</td>
+                                                    <td>{{ $a->icno }}</td>
+                                                    <td>{{ $a->department }}</td>
+                                                    <td>{{ $a->level }}</td>
+                                                    <td>{{ $a->role }}</td>
+                                                    <td><a href="{{ route('appointment.search.edit3',$a->id) }}"><i class="fas fa-search"></i></a></td>
                                                 </tr>
-                                            @endif
+                                        @endforeach
                                         </tbody>
+                                    @else
+                                        <thead class="table-light">
+                                            <tr>
+                                            <th><b>Nama Pegawai</b></th>
+                                            <th><b>No. Kad Pengenalan</b></th>
+                                            <th><b>Bahagian</b></th>
+                                            <th><b>Peringkat</b></th>
+                                            <th><b>Peranan</b></th>
+                                            <th><b>Tindakan</b></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="8">{{ __('app.no_record_found') }}</td>
+                                            </tr>
+                                        </tbody>
+                                    @endif
                                     </table>
                                 </div>
-
-                    <br />
-
-                    <h6 class="section-title" style="font-weight: bold; font-size: 0.9rem; color: #1070d5; border-bottom: 2px solid #1070d5; padding-bottom: 5px; margin-bottom: 2%;">Senarai Kakitangan Terdahulu</h6>
-                         
-
-                        <div class="table-responsive">
-                            <table class="table table-hover align-middle mb-0">
-                                <thead class="table-light">
-                                    <tr>
-                                        <th><b>Nama Pegawai</b></th>
-                                        <th><b>No. Kad Pengenalan</b></th>
-                                        <th><b>Bahagian</b></th>
-                                        <th><b>Peringkat</b></th>
-                                        <th><b>Peranan</b></th>
-                                        <th><b>Tarikh Nyahaktif</b></th>
-                                        <th><b>Tindakan</b></th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @if (!$apptInactive->isEmpty())
-                                        @foreach ($apptInactive as $a)
-                                            <tr>
-                                                <td>{{ $a->name }}</td>
-                                                <td>{{ $a->icno }}</td>
-                                                <td>{{ $a->department }}</td>
-                                                <td>{{ $a->level }}</td>
-                                                <td>{{ $a->role }}</td>
-                                                <td>{{ $a->inactive_date }}</td>
-                                                <td>
-                                                    <a href="{{ route('appointment.search.view', $a->id) }}" class="btn btn-sm btn-outline-secondary" title="Lihat Maklumat">
-                                                        <i class="fas fa-search"></i>
-                                                    </a>
-                                                </td>
-                                            </tr>
-                                        @endforeach
-                                    @else
-                                        <tr>
-                                            <td colspan="7" class="text-center text-muted">
-                                                {{ __('app.no_record_found') }}
-                                            </td>
-                                        </tr>
-                                    @endif
-                                </tbody>
-                            </table>
+                            </div>                
                         </div>
-                                            
+                    </div>
+                    <br />
+                    <div class="row">
+                        <div class="mb-5">
+                            <label style="font:#007bff;">Senarai Kakitangan Terdahulu</label>
+                            <u>_____________________________________________________________________________________________________________________________________________</u>
+                        </div>
+                   </div>
+                   <div class="col-12">
+                        <!-- card -->
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <div class="table-responsive table-card">
+                                    <table class="table text-nowrap mb-0 table-centered table-hover">
+                                    @if (!$apptInactive->isEmpty())
+                                        <thead class="table-light">
+                                            <tr>
+                                            <th><b>Nama Pegawai</b></th>
+                                            <th><b>No. Kad Pengenalan</b></th>
+                                            <th><b>Bahagian</b></th>
+                                            <th><b>Peringkat</b></th>
+                                            <th><b>Peranan</b></th>
+                                            <th><b>Tarikh Nyahaktif</b></th>
+                                            <th><b>Tindakan</b></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                        @foreach ($apptInactive as $a)
+                                                <tr>            
+                                                    <td>{{ $a->name }}</td>
+                                                    <td>{{ $a->icno }}</td>
+                                                    <td>{{ $a->department }}</td>
+                                                    <td>{{ $a->level }}</td>
+                                                    <td>{{ $a->role }}</td>
+                                                    <td>{{ $a->inactive_date }}</td>
+                                                    <td><a href="{{ route('appointment.search.view',$a->id) }}"><i class="fas fa-search"></i></a></td>
+                                                </tr>
+                                        @endforeach
+                                        </tbody>
+                                    @else
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th><b>Nama Pegawai</b></th>
+                                                <th><b>No. Kad Pengenalan</b></th>
+                                                <th><b>Bahagian</b></th>
+                                                <th><b>Peringkat</b></th>
+                                                <th><b>Peranan</b></th>
+                                                <th><b>Tarikh Nyahaktif</b></th>
+                                                <th><b>Tindakan</b></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="8">{{ __('app.no_record_found') }}</td>
+                                            </tr>
+                                        </tbody>
+                                    @endif
+                                    </table>
                                 </div>
-                                </div>           
+                            </div>                
+                        </div>
+                    </div>
                 </div>
             </div>
     </div>

@@ -106,6 +106,12 @@
                                             <th scope="col">Jenis Permohonan</th>
                                             <th scope="col">Status</th>
                                             <th scope="col">No. Rujukan</th>
+<<<<<<< HEAD
+=======
+                                            <th scope="col">No. Pin</th>
+
+
+>>>>>>> testerebi/pali_MS04&MS05_2
                                             <th scope="col">Tindakan</th>
                                         </tr>
                                     </thead>
@@ -130,6 +136,7 @@
                                             </td>
 
                                             <td>{{ $application->no_rujukan }}</td>
+<<<<<<< HEAD
 
                                             <td>
                                                 @if (!empty($application->fetchPin) && !empty($application->fetchPin->pin_number))
@@ -140,6 +147,15 @@
                                                     </div>
                                                 @endif
                                                 
+=======
+                                                    <td>
+    @if (!empty($application->fetchPin) && !empty($application->fetchPin->pin_number))
+        {{ $application->fetchPin->pin_number }}
+    @endif
+</td>
+
+                                            <td>
+>>>>>>> testerebi/pali_MS04&MS05_2
                                                 <!-- Only show the button if the status code matches one of the feedback arrays -->
                                                 @if (in_array($application->applicationStatus->code, $negativeFeedback))
                                                 <button class="btn btn-warning col-md"
@@ -165,7 +181,11 @@
                                         @endforeach
                                         @else
                                         <tr>
+<<<<<<< HEAD
                                             <td class="text-center" colspan="7">Tiada permohonan ditemui.</td>
+=======
+                                            <td class="text-center" colspan="6">Tiada permohonan ditemui.</td>
+>>>>>>> testerebi/pali_MS04&MS05_2
                                         </tr>
                                         @endif
                                     </tbody>

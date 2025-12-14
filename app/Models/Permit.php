@@ -9,7 +9,11 @@ class Permit extends Model
 {
     use HasFactory;
     
+<<<<<<< HEAD
     protected $table = 'permits';
+=======
+    protected $table = 'permits_new';
+>>>>>>> testerebi/pali_MS04&MS05_2
 
     protected $fillable = [
         'no_permit',
@@ -17,15 +21,21 @@ class Permit extends Model
         'jenis_peralatan',
         'status',
         'is_active',
+<<<<<<< HEAD
         'application_count',
         'last_extension_date',
         'expiry_date',
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
     ];
 
     protected $casts = [
         'is_active' => 'boolean',
+<<<<<<< HEAD
         'last_extension_date' => 'datetime',
         'expiry_date' => 'datetime',
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
     ];
 
     public function kelulusanPerolehan()
@@ -33,6 +43,7 @@ class Permit extends Model
         return $this->belongsTo(KelulusanPerolehan::class, 'kelulusan_perolehan_id');
     }
 
+<<<<<<< HEAD
     /**
      * Get the applicant (user) associated with this permit via kelulusan perolehan.
      */
@@ -41,6 +52,8 @@ class Permit extends Model
         return optional($this->kelulusanPerolehan)->user;
     }
 
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
     public function kvp08Applications()
     {
         return $this->hasMany(Kpv08Application::class, 'permit_id');
@@ -97,6 +110,7 @@ class Permit extends Model
         // For now, returning a default date
         return now()->addMonths(6);
     }
+<<<<<<< HEAD
 
     /**
      * Get the next application count for this permit
@@ -162,4 +176,6 @@ class Permit extends Model
         }
     }
 
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
 }

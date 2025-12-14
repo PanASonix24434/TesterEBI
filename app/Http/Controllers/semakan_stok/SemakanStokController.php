@@ -6,6 +6,10 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\StatusStock;
 use App\Models\FishType;
+<<<<<<< HEAD
+=======
+use App\Models\LicensingQuota;
+>>>>>>> testerebi/pali_MS04&MS05_2
 
 class SemakanStokController extends Controller
 {
@@ -13,8 +17,16 @@ class SemakanStokController extends Controller
     {
         $user = auth()->user();
         \Log::info('SemakanStokController user peranan: ' . ($user->peranan ?? 'NULL'));
+<<<<<<< HEAD
         if (!$user || stripos($user->peranan ?? '', 'KETUA CAWANGAN') === false) {
             abort(403, 'Unauthorized');
+=======
+        \Log::info('User is_admin: ' . ($user->is_admin ?? 'false'));
+        
+        // Allow super admin or KETUA CAWANGAN
+        if (!$user->is_admin && stripos($user->peranan ?? '', 'KETUA CAWANGAN') === false) {
+            abort(403, 'Anda tidak mempunyai kebenaran untuk mengakses halaman ini. Peranan anda: ' . ($user->peranan ?? 'Tiada'));
+>>>>>>> testerebi/pali_MS04&MS05_2
         }
 
         // Get all available years from status_stocks
@@ -25,7 +37,11 @@ class SemakanStokController extends Controller
         $statusStocks = collect();
         $fmas = collect();
         if ($selectedYear) {
+<<<<<<< HEAD
             $statusStocks = \App\Models\StatusStock::with('fishType')->where('tahun', $selectedYear)->orderBy('fish_type_id')->get();
+=======
+            $statusStocks = \App\Models\StatusStock::with('fishType')->where('tahun', $selectedYear)->get();
+>>>>>>> testerebi/pali_MS04&MS05_2
             $fmas = \App\Models\StatusStock::where('tahun', $selectedYear)->distinct()->orderBy('fma')->pluck('fma');
         }
 
@@ -44,17 +60,44 @@ class SemakanStokController extends Controller
     public function senaraiStatus()
     {
         $user = auth()->user();
+<<<<<<< HEAD
         if (!$user || stripos($user->peranan ?? '', 'KETUA CAWANGAN') === false) {
             abort(403, 'Unauthorized');
+=======
+        
+        // Allow super admin or KETUA CAWANGAN
+        if (!$user->is_admin && stripos($user->peranan ?? '', 'KETUA CAWANGAN') === false) {
+            abort(403, 'Anda tidak mempunyai kebenaran untuk mengakses halaman ini. Peranan anda: ' . ($user->peranan ?? 'Tiada'));
+>>>>>>> testerebi/pali_MS04&MS05_2
         }
 
         $years = \App\Models\StatusStock::whereNotNull('tahun')->distinct()->orderBy('tahun', 'desc')->pluck('tahun');
         $selectedYear = request('tahun');
         $statusStocks = collect();
         $fmas = collect();
+<<<<<<< HEAD
         if ($selectedYear) {
             $statusStocks = \App\Models\StatusStock::with('fishType')->where('tahun', $selectedYear)->orderBy('fish_type_id')->get();
             $fmas = \App\Models\StatusStock::where('tahun', $selectedYear)->distinct()->orderBy('fma')->pluck('fma');
+=======
+        $licensingQuotas = collect();
+        
+        if ($selectedYear) {
+            $statusStocks = \App\Models\StatusStock::with('fishType')->where('tahun', $selectedYear)->get();
+            $fmas = \App\Models\StatusStock::where('tahun', $selectedYear)->distinct()->orderBy('fma')->pluck('fma');
+            
+            // Get licensing quotas for the selected year
+            try {
+                $licensingQuotas = LicensingQuota::where('tahun', $selectedYear)
+                    ->where('is_active', true)
+                    ->orderBy('category')
+                    ->orderBy('sub_category')
+                    ->get();
+            } catch (\Exception $e) {
+                \Log::error('Error fetching licensing quotas: ' . $e->getMessage());
+                $licensingQuotas = collect();
+            }
+>>>>>>> testerebi/pali_MS04&MS05_2
         }
 
         // Get all fish types from database
@@ -66,6 +109,10 @@ class SemakanStokController extends Controller
             'statusStocks' => $statusStocks,
             'fmas' => $fmas,
             'fishTypes' => $fishTypes,
+<<<<<<< HEAD
+=======
+            'licensingQuotas' => $licensingQuotas,
+>>>>>>> testerebi/pali_MS04&MS05_2
         ]);
     }
 

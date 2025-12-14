@@ -27,7 +27,10 @@
                     <th style="width: 50px;">Bil</th>
                     <th>No. Permit</th>
                     <th>Jenis Peralatan</th>
+<<<<<<< HEAD
                     <th>Kali Permohonan</th>
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
                     <th>Status</th>
                     <th style="width: 100px;">Pilih</th>
                 </tr>
@@ -76,7 +79,12 @@
 
 <!-- Navigation Button -->
 <div class="text-center mt-4">
+<<<<<<< HEAD
     <button type="button" class="btn btn-sm" style="background-color: #F0F4F5; color: #000; border: 1px solid #F0F4F5; border-radius: 8px;" onclick="goToDokumenTab()" id="next-btn">
         Seterusnya <i class="fas fa-arrow-right ms-2" style="color: #000;"></i>
+=======
+    <button type="button" class="btn btn-primary" onclick="goToDokumenTab()" id="next-btn">
+        Seterusnya <i class="fas fa-arrow-right ms-2"></i>
+>>>>>>> testerebi/pali_MS04&MS05_2
     </button>
 </div>

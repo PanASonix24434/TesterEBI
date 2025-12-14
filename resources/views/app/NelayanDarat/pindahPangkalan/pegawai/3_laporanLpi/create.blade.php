@@ -41,9 +41,9 @@
 
     /* Optional: Change hover effect */
     .btn-primary:hover {
-        background-color: #0036b3 !important;
+        background-color: #0056b3 !important;
         /* Darker blue on hover */
-        border-color: #0036b3 !important;
+        border-color: #0056b3 !important;
         /* Darker border on hover */
     }
 </style>
@@ -60,7 +60,7 @@
                 <div class="col-md">
                     <!-- Page header -->
                     <div class="mb-5">
-                        <h3 class="mb-0">{{ $applicationType->name }}</h3>
+                        <h3 class="mb-0">{{ $applicationType->name_ms }}</h3>
                         <small>{{ $moduleName->name }} - {{ $roleName }}</small>
                     </div>
                 </div>
@@ -68,11 +68,12 @@
                     <!-- Breadcrumb -->
                     <nav aria-label="breadcrumb" class="d-flex justify-content-end">
                         <ol class="breadcrumb text-center">
-                            <li class="breadcrumb-item"><a href="http://127.0.0.1:8000/pindahPangkalan/laporanLpi-03">{{
+                            <li class="breadcrumb-item"><a
+                                    href="http://127.0.0.1:8000/pindahPangkalan/laporanLpi-03">{{
                                     \Illuminate\Support\Str::ucfirst(strtolower($applicationType->name)) }}</a>
                             </li>
                             <li class="breadcrumb-item active" aria-current="page">{{ $moduleName->name }}</a></li>
-                            {{-- <li class="breadcrumb-item active" aria-current="page">laporanLpii</a></li> --}}
+                            {{-- <li class="breadcrumb-item active" aria-current="page">Permohonan</a></li> --}}
 
                         </ol>
                     </nav>
@@ -90,10 +91,9 @@
                             <div class="card-body">
 
                                 <div class="border p-5" style="border-radius: 20px">
-                                     <div class="row">
+                                    <div class="row table-responsive">
                                         <!-- Left Column -->
-                                       <div class="col-md-6">
-                                            <div class="table-responsive">
+                                        <div class="col-md-6">
                                             <table class="table-borderless table">
                                                 <tbody>
                                                     <tr>
@@ -101,7 +101,7 @@
                                                         <td class="col-md-1">:</td>
                                                         <td>
                                                             <input type="text" class="form-control"
-                                                                value="{{ strtoupper($userDetail->name ?? 'TIDAK DIKETAHUI') }}"
+                                                                value="{{ $userDetail->name ?? 'Tidak Diketahui' }}"
                                                                 readonly>
                                                         </td>
                                                     </tr>
@@ -110,7 +110,7 @@
                                                         <td>:</td>
                                                         <td>
                                                             <input type="text" class="form-control"
-                                                                value="{{ $userDetail->icno ?? 'TIDAK DIKETAHUI' }}"
+                                                                value="{{ $userDetail->identity_card_number ?? 'Tidak Diketahui' }}"
                                                                 readonly>
                                                         </td>
                                                     </tr>
@@ -119,7 +119,7 @@
                                                         <td>:</td>
                                                         <td>
                                                             <input type="text" class="form-control"
-                                                                value="{{ $jetty->jetty_name ?? 'TIDAK DIKETAHUI' }}"
+                                                                value="{{ $jettyOff->jetty_name ?? 'Tidak Diketahui' }}"
                                                                 readonly>
                                                         </td>
                                                     </tr>
@@ -128,26 +128,24 @@
                                                         <td>:</td>
                                                         <td>
                                                             <input type="text" class="form-control"
-                                                                value="{{ $vessel->registration_number ?? 'TIADA NO. PENDAFTARAN' }}"
+                                                                value="{{ $vesselOff->vessel_registration_number ?? 'Tiada Vesel' }}"
                                                                 readonly>
                                                         </td>
                                                     </tr>
                                                 </tbody>
                                             </table>
                                         </div>
-                                        </div>
 
                                         <!-- Right Column -->
-                                       <div class="col-md-6">
-                                            <div class="table-responsive">
+                                        <div class="col-md-6">
                                             <table class="table-borderless table">
                                                 <tbody>
                                                     <tr>
-                                                        <td class="col-md-3">Jenis Permohonan</td>
+                                                        <td class="col-md-3">Jenis semakanDokumen</td>
                                                         <td class="col-md-1">:</td>
                                                         <td>
                                                             <input type="text" class="form-control"
-                                                                value="{{ $application->applicationType->name ?? 'TIDAK DIKETAHUI' }}"
+                                                                value="{{ $application->applicationType->name_ms ?? 'Tidak Diketahui' }}"
                                                                 readonly>
                                                         </td>
                                                     </tr>
@@ -156,16 +154,16 @@
                                                         <td>:</td>
                                                         <td>
                                                             <input type="text" class="form-control"
-                                                                value="{{ $application->no_rujukan ?? 'TIDAK DIKETAHUI' }}"
+                                                                value="{{ $application->no_rujukan ?? 'Tidak Diketahui' }}"
                                                                 readonly>
                                                         </td>
                                                     </tr>
                                                     <tr>
-                                                        <td>Tarikh Permohonan</td>
+                                                        <td>Tarikh semakanDokumen</td>
                                                         <td>:</td>
                                                         <td>
                                                             <input type="text" class="form-control"
-                                                                value="{{ $application->created_at?->format('d-m-Y') ?? 'TIDAK DIKETAHUI' }}"
+                                                                value="{{ $application->created_at?->format('d-m-Y') ?? 'Tidak Diketahui' }}"
                                                                 readonly>
                                                         </td>
                                                     </tr>
@@ -183,7 +181,7 @@
 
                                         <ul class="nav nav-tabs" id="pills-tab" role="tablist">
                                             <li class="nav-item">
-                                                <a class="nav-link custom-nav-link  " id="tab1-link"
+                                                <a class="nav-link custom-nav-link active" id="tab1-link"
                                                     aria-disabled="true"> Vesel</a>
                                             </li>
                                             <li class="nav-item">
@@ -209,7 +207,7 @@
 
                                         <div class="tab-content" id="pills-tabContent">
 
-                                            <div class="tab-pane fade    " id="content-tab1" role="tabpanel"
+                                            <div class="tab-pane fade show active" id="content-tab1" role="tabpanel"
                                                 aria-labelledby="tab1-link">
                                                 <form id="form-tab1"
                                                     action="{{ route('pindahPangkalan.laporanLpi-03.storeMaklumatVesel', $application->id) }}"
@@ -324,48 +322,77 @@
 
                                                     <div class="mb-4">
                                                         <label class="form-label">Gambar Keseluruhan</label>
+                                                        <div
+                                                            class="d-flex justify-content-between align-items-center gap-3">
+                                                            <input class="form-control" name="overall_image_path"
+                                                                type="file">
 
-                                                        <div class="d-flex align-items-center gap-3">
-                                                            <div class="custom-file w-100">
-                                                                <input type="file" class="custom-file-input"
-                                                                    id="overall_image_path" name="overall_image_path"
-                                                                    accept=".jpg,.jpeg,.png,.pdf,.doc,.docx">
-                                                                <label class="custom-file-label"
-                                                                    for="overall_image_path">
-                                                                    {{ !empty($inspection?->overall_image_path) ?
-                                                                    basename($inspection->overall_image_path) : 'Pilih
-                                                                    Fail' }}
-                                                                </label>
-                                                            </div>
+                                                            @if (!empty($inspection->overall_image_path))
 
-                                                            @if (!empty($inspection?->overall_image_path))
-                                                            <a href="#" class="btn btn-primary"
-   onclick="window.open('{{ route('pindahPangkalan.laporanLpi-03.viewInspection', [
-       'id' => $inspection->id,
-       'field' => 'overall_image_path'
-   ]) }}', 'inspectionDocWindow{{ $inspection->id }}', 'width=800,height=800,scrollbars=yes,resizable=yes'); return false;">
-    <i class="fa fa-search"></i>
-</a>
-
+                                                            <button type="button" class="btn btn-primary"
+                                                                data-bs-toggle="modal"
+                                                                data-bs-target="#overallImageModal_{{ $inspection->id }}">
+                                                                <i class="fa fa-search"></i>
+                                                            </button>
                                                             @endif
                                                         </div>
+                                                        <small class="form-text text-muted">Muat naik fail dalam format
+                                                            JPG atau PNG (maksimum
+                                                            2MB).</small>
 
-                                                        <small class="form-text text-muted">Format dibenarkan: PDF,JPG, JPEG, PNG, DOC, DOCX. Saiz maksimum: 5MB.</small>
+       @if (!empty($inspection->overall_image_path))
+            <div class="text-success small">
+                Fail telah dimuat naik
+            </div>
+        @endif
                                                     </div>
 
-                                                    @push('scripts')
-                                                    <script>
-                                                        document.addEventListener('DOMContentLoaded', function () {
-        const input = document.getElementById('overall_image_path');
-        const label = input?.nextElementSibling;
+                                                    @if (!empty($inspection->overall_image_path))
+                                                    <!-- Modal -->
+                                                    <div class="modal fade" id="overallImageModal_{{ $inspection->id }}"
+                                                        tabindex="-1"
+                                                        aria-labelledby="overallImageModalLabel_{{ $inspection->id }}"
+                                                        aria-hidden="true">
+                                                        <div
+                                                            class="modal-dialog modal-dialog-centered modal-xl modal-fullscreen-md-down">
+                                                            <div class="modal-content p-3">
+                                                                <div class="modal-header">
+                                                                    <h5 class="modal-title"
+                                                                        id="overallImageModalLabel_{{ $inspection->id }}">
+                                                                        Gambar
+                                                                        Keseluruhan Vesel</h5>
+                                                                    <button type="button" class="btn-close"
+                                                                        data-bs-dismiss="modal"
+                                                                        aria-label="Tutup"></button>
+                                                                </div>
+                                                                <div class="modal-body text-center">
+                                                                    @php
+                                                                    $extension = pathinfo(
+                                                                    $inspection->overall_image_path,
+                                                                    PATHINFO_EXTENSION,
+                                                                    );
+                                                                    @endphp
 
-        input?.addEventListener('change', function () {
-            const fileName = this.files.length > 0 ? this.files[0].name : 'Pilih Fail';
-            if (label) label.textContent = fileName;
-        });
-    });
-                                                    </script>
-                                                    @endpush
+                                                                    @if (in_array(strtolower($extension), ['jpg',
+                                                                    'jpeg', 'png']))
+                                                                    <img src="{{ route('pindahPangkalan.laporanLpi-03.viewInspectionDocument', ['id' => $inspection->id, 'field' => 'overall_image_path']) }}"
+                                                                        class="img-fluid rounded"
+                                                                        style="max-height: 85vh;">
+                                                                    @elseif(strtolower($extension) === 'pdf')
+                                                                    <iframe
+                                                                        src="{{ route('pindahPangkalan.laporanLpi-03.viewInspectionDocument', ['id' => $inspection->id, 'field' => 'overall_image_path']) }}"
+                                                                        width="100%" height="700px"
+                                                                        frameborder="0"></iframe>
+                                                                    @else
+                                                                    <a href="{{ route('pindahPangkalan.laporanLpi-03.viewInspectionDocument', ['id' => $inspection->id, 'field' => 'overall_image_path']) }}"
+                                                                        target="_blank"
+                                                                        class="btn btn-outline-primary">Buka Dokumen</a>
+                                                                    @endif
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    @endif
 
                                                 </form>
                                             </div>
@@ -386,19 +413,11 @@
 
                                                     <!-- Fields -->
                                                     <div class="row">
-
                                                         <div class="col-md-6 mb-3">
                                                             <label class="form-label">Jenama</label>
-                                                            <select class="form-select" name="engine_brand">
-                                                                <option value="">Pilih Jenama</option>
-                                                                @foreach ($engineBrandList as $value => $label)
-                                                                <option value="{{ $value }}" {{ old('engine_brand',
-                                                                    $inspection->engine_brand ?? '') == $value ?
-                                                                    'selected' : '' }}>
-                                                                    {{ $label }}
-                                                                </option>
-                                                                @endforeach
-                                                            </select>
+                                                            <input class="form-control" name="engine_brand" type="text"
+                                                                value="{{ old('engine_brand', $inspection->engine_brand ?? '') }}"
+                                                                placeholder="Masukkan Jenama">
                                                         </div>
                                                         <div class="col-md-6 mb-3">
                                                             <label class="form-label">Model</label>
@@ -408,7 +427,7 @@
                                                         </div>
                                                         <div class="col-md-6 mb-3">
                                                             <label class="form-label">Kuasa Kuda (kk)</label>
-                                                            <input class="form-control" name="horsepower" type="text"
+                                                            <input class="form-control" name="horsepower" type="number"
                                                                 value="{{ old('horsepower', $inspection->horsepower ?? '') }}"
                                                                 placeholder="Masukkan Kuasa Kuda">
                                                         </div>
@@ -428,105 +447,139 @@
                                                     </div>
 
                                                     <!-- Gambar Enjin -->
+                                                    <!-- Gambar Enjin -->
                                                     <div class="mb-4">
-                                                        <div class="mb-4">
-                                                            <label class="form-label">Gambar Enjin</label>
-
-                                                            <div class="d-flex align-items-center gap-3">
-                                                                <div class="custom-file w-100">
-                                                                    <input type="file" class="custom-file-input"
-                                                                        id="engine_image_path" name="engine_image_path"
-                                                                        accept=".jpg,.jpeg,.png,.pdf,.doc,.docx">
-
-                                                                    <label class="custom-file-label"
-                                                                        for="engine_image_path">
-                                                                        {{ !empty($inspection?->engine_image_path) ?
-                                                                        basename($inspection->engine_image_path) :
-                                                                        'Pilih Fail' }}
-                                                                    </label>
-                                                                </div>
-
-                                                                @if (!empty($inspection?->engine_image_path))
-                                                                <a href="#" class="btn btn-primary"
-   onclick="window.open('{{ route('pindahPangkalan.laporanLpi-03.viewInspection', [
-       'id' => $inspection->id,
-       'field' => 'engine_image_path'
-   ]) }}', 'engineDocWindow{{ $inspection->id }}', 'width=800,height=800,scrollbars=yes,resizable=yes'); return false;">
-    <i class="fa fa-search"></i>
-</a>
-
-                                                                @endif
-                                                            </div>
-
-                                                            <small class="form-text text-muted">
-                                                                Format dibenarkan: PDF,JPG, JPEG, PNG, DOC, DOCX. Saiz maksimum: 5MB.
-                                                            </small>
+                                                        <label class="form-label">Gambar</label>
+                                                        <div
+                                                            class="d-flex justify-content-between align-items-center gap-3">
+                                                            <input class="form-control" name="engine_image_path"
+                                                                type="file">
+                                                            @if (!empty($inspection->engine_image_path))
+                                                            <button type="button" class="btn btn-primary"
+                                                                data-bs-toggle="modal"
+                                                                data-bs-target="#engineImageModal_{{ $inspection->id }}">
+                                                                <i class="fa fa-search"></i>
+                                                            </button>
+                                                            @endif
                                                         </div>
+                                                        <small class="form-text text-muted">Muat naik fail dalam format
+                                                            JPG atau PNG (maksimum
+                                                            2MB).</small>
 
-                                                        @push('scripts')
-                                                        <script>
-                                                            document.addEventListener('DOMContentLoaded', function () {
-                                                            const input = document.getElementById('engine_image_path');
-                                                            const label = input?.nextElementSibling;
-
-                                                            input?.addEventListener('change', function () {
-                                                                const fileName = this.files.length > 0 ? this.files[0].name : 'Pilih Fail';
-                                                                if (label) label.textContent = fileName;
-                                                            });
-                                                        });
-                                                        </script>
-                                                        @endpush
-
-                                                        <!-- Gambar No. Enjin -->
-                                                        <div class="mb-4">
-                                                            <label class="form-label">Gambar No. Enjin</label>
-
-                                                            <div class="d-flex align-items-center gap-3">
-                                                                <div class="custom-file w-100">
-                                                                    <input type="file" class="custom-file-input"
-                                                                        id="engine_number_image_path"
-                                                                        name="engine_number_image_path"
-                                                                        accept=".jpg,.jpeg,.png,.pdf,.doc,.docx">
-                                                                    <label class="custom-file-label"
-                                                                        for="engine_number_image_path">
-                                                                        {{
-                                                                        !empty($inspection?->engine_number_image_path) ?
-                                                                        basename($inspection->engine_number_image_path)
-                                                                        : 'Pilih Fail' }}
-                                                                    </label>
-                                                                </div>
-
-                                                                @if (!empty($inspection?->engine_number_image_path))
-                                                             <a href="#" class="btn btn-primary"
-   onclick="window.open('{{ route('pindahPangkalan.laporanLpi-03.viewInspection', [
-       'id' => $inspection->id,
-       'field' => 'engine_number_image_path'
-   ]) }}', 'engineNumberWindow{{ $inspection->id }}', 'width=800,height=800,scrollbars=yes,resizable=yes'); return false;">
-    <i class="fa fa-search"></i>
-</a>
-
-                                                                @endif
-                                                            </div>
-
-                                                            <small class="form-text text-muted">
-                                                                Format dibenarkan: PDF,JPG, JPEG, PNG, DOC, DOCX. Saiz maksimum: 5MB.
-                                                            </small>
-                                                        </div>
-
-                                                        @push('scripts')
-                                                        <script>
-                                                            document.addEventListener('DOMContentLoaded', function () {
-                                                                const fileInput = document.getElementById('engine_number_image_path');
-                                                                const fileLabel = fileInput?.nextElementSibling;
-
-                                                                fileInput?.addEventListener('change', function () {
-                                                                    const fileName = this.files.length > 0 ? this.files[0].name : 'Pilih Fail';
-                                                                    if (fileLabel) fileLabel.textContent = fileName;
-                                                                });
-                                                            });
-                                                        </script>
-                                                        @endpush
+                                                              @if (!empty($inspection->engine_image_path))
+            <div class="text-success small">
+                Fail telah dimuat naik
+            </div>
+        @endif
                                                     </div>
+
+                                                    @if (!empty($inspection->engine_image_path))
+                                                    <!-- Modal Preview Gambar Enjin -->
+                                                    <div class="modal fade" id="engineImageModal_{{ $inspection->id }}"
+                                                        tabindex="-1"
+                                                        aria-labelledby="engineImageModalLabel_{{ $inspection->id }}"
+                                                        aria-hidden="true">
+                                                        <div
+                                                            class="modal-dialog modal-dialog-centered modal-xl modal-fullscreen-md-down">
+                                                            <div class="modal-content p-3">
+                                                                <div class="modal-header">
+                                                                    <h5 class="modal-title">Gambar Enjin</h5>
+                                                                    <button type="button" class="btn-close"
+                                                                        data-bs-dismiss="modal"
+                                                                        aria-label="Tutup"></button>
+                                                                </div>
+                                                                <div class="modal-body text-center">
+                                                                    @php $ext = pathinfo($inspection->engine_image_path,
+                                                                    PATHINFO_EXTENSION); @endphp
+
+                                                                    @if (in_array(strtolower($ext), ['jpg', 'jpeg',
+                                                                    'png']))
+                                                                    <img src="{{ route('pindahPangkalan.laporanLpi-03.viewInspectionDocument', ['id' => $inspection->id, 'field' => 'engine_image_path']) }}"
+                                                                        class="img-fluid rounded"
+                                                                        style="max-height: 85vh;">
+                                                                    @elseif(strtolower($ext) === 'pdf')
+                                                                    <iframe
+                                                                        src="{{ route('pindahPangkalan.laporanLpi-03.viewInspectionDocument', ['id' => $inspection->id, 'field' => 'engine_image_path']) }}"
+                                                                        width="100%" height="700px"
+                                                                        frameborder="0"></iframe>
+                                                                    @else
+                                                                    <a href="{{ route('pindahPangkalan.laporanLpi-03.viewInspectionDocument', ['id' => $inspection->id, 'field' => 'engine_image_path']) }}"
+                                                                        target="_blank"
+                                                                        class="btn btn-outline-primary">Buka Fail</a>
+                                                                    @endif
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    @endif
+
+                                                    <!-- Gambar No. Enjin -->
+                                                    <div class="mb-4">
+                                                        <label class="form-label">Gambar No. Enjin</label>
+                                                        <div
+                                                            class="d-flex justify-content-between align-items-center gap-3">
+                                                            <input class="form-control" name="engine_number_image_path"
+                                                                type="file">
+                                                            @if (!empty($inspection->engine_number_image_path))
+                                                            <button type="button" class="btn btn-primary"
+                                                                data-bs-toggle="modal"
+                                                                data-bs-target="#engineNumberImageModal_{{ $inspection->id }}">
+                                                                <i class="fa fa-search"></i>
+                                                            </button>
+                                                            @endif
+                                                        </div>
+                                                        <small class="form-text text-muted">Muat naik fail dalam format
+                                                            JPG atau PNG (maksimum
+                                                            2MB).</small>
+
+                                                              @if (!empty($inspection->engine_number_image_path))
+            <div class="text-success small">
+                Fail telah dimuat naik
+            </div>
+        @endif
+                                                    </div>
+
+                                                    @if (!empty($inspection->engine_number_image_path))
+                                                    <!-- Modal Preview Gambar No. Enjin -->
+                                                    <div class="modal fade"
+                                                        id="engineNumberImageModal_{{ $inspection->id }}" tabindex="-1"
+                                                        aria-labelledby="engineNumberImageModalLabel_{{ $inspection->id }}"
+                                                        aria-hidden="true">
+                                                        <div
+                                                            class="modal-dialog modal-dialog-centered modal-xl modal-fullscreen-md-down">
+                                                            <div class="modal-content p-3">
+                                                                <div class="modal-header">
+                                                                    <h5 class="modal-title">Gambar No. Enjin</h5>
+                                                                    <button type="button" class="btn-close"
+                                                                        data-bs-dismiss="modal"
+                                                                        aria-label="Tutup"></button>
+                                                                </div>
+                                                                <div class="modal-body text-center">
+                                                                    @php $ext =
+                                                                    pathinfo($inspection->engine_number_image_path,
+                                                                    PATHINFO_EXTENSION); @endphp
+
+                                                                    @if (in_array(strtolower($ext), ['jpg', 'jpeg',
+                                                                    'png']))
+                                                                    <img src="{{ route('pindahPangkalan.laporanLpi-03.viewInspectionDocument', ['id' => $inspection->id, 'field' => 'engine_number_image_path']) }}"
+                                                                        class="img-fluid rounded"
+                                                                        style="max-height: 85vh;">
+                                                                    @elseif(strtolower($ext) === 'pdf')
+                                                                    <iframe
+                                                                        src="{{ route('pindahPangkalan.laporanLpi-03.viewInspectionDocument', ['id' => $inspection->id, 'field' => 'engine_number_image_path']) }}"
+                                                                        width="100%" height="700px"
+                                                                        frameborder="0"></iframe>
+                                                                    @else
+                                                                    <a href="{{ route('pindahPangkalan.laporanLpi-03.viewInspectionDocument', ['id' => $inspection->id, 'field' => 'engine_number_image_path']) }}"
+                                                                        target="_blank"
+                                                                        class="btn btn-outline-primary">Buka Fail</a>
+                                                                    @endif
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    @endif
+
                                                 </form>
                                             </div>
 
@@ -574,17 +627,15 @@
                                                             <select class="form-select" id="safety_jacket_condition"
                                                                 name="safety_jacket_condition">
                                                                 <option selected disabled>Pilih Keadaan</option>
-                                                                @foreach ($jenisKeadaan as $name)
+                                                                @foreach ($jenisKeadaan as $id => $name)
                                                                 <option value="{{ $name }}" {{
                                                                     old('safety_jacket_condition', $inspection->
-                                                                    safety_jacket_condition ?? '') == $name ? 'selected'
-                                                                    : '' }}>
-                                                                    {{ $name }}
-                                                                </option>
+                                                                    safety_jacket_condition ?? '') == $name ? 'selected' :
+                                                                    '' }}>
+                                                                    {{ $name }}</option>
                                                                 @endforeach
                                                             </select>
                                                         </div>
-
                                                     </div>
 
                                                     <div class="mb-4">
@@ -594,357 +645,69 @@
                                                                 dijumpai</small>
                                                         </div>
 
-                                                        <div class="d-flex align-items-center gap-3">
-                                                            <div class="custom-file w-100">
-                                                                <input type="file" class="custom-file-input"
-                                                                    id="safety_jacket_image_path"
-                                                                    name="safety_jacket_image_path"
-                                                                    accept=".jpg,.jpeg,.png,.pdf,.doc,.docx">
-                                                                <label class="custom-file-label"
-                                                                    for="safety_jacket_image_path">
-                                                                    {{ !empty($inspection?->safety_jacket_image_path) ?
-                                                                    basename($inspection->safety_jacket_image_path) :
-                                                                    'Pilih Fail' }}
-                                                                </label>
-                                                            </div>
+                                                        <div
+                                                            class="d-flex justify-content-between align-items-center gap-3">
+                                                            <input class="form-control" name="safety_jacket_image_path"
+                                                                type="file">
+                                                            @if (!empty($inspection->safety_jacket_image_path))
+                                                            <button type="button" class="btn btn-primary"
+                                                                data-bs-toggle="modal"
+                                                                data-bs-target="#modalJaketPreview">
+                                                                <i class="fa fa-search"></i>
+                                                            </button>
+                                                            @if (!empty($inspection->safety_jacket_image_path))
+                                                            <div class="modal fade" id="modalJaketPreview" tabindex="-1"
+                                                                aria-labelledby="modalJaketPreviewLabel"
+                                                                aria-hidden="true">
+                                                                <div
+                                                                    class="modal-dialog modal-xl modal-dialog-centered">
+                                                                    <div class="modal-content">
+                                                                        <div class="modal-header">
+                                                                            <h5 class="modal-title">Gambar Jaket
+                                                                                Keselamatan</h5>
+                                                                            <button type="button" class="btn-close"
+                                                                                data-bs-dismiss="modal"
+                                                                                aria-label="Tutup"></button>
+                                                                        </div>
+                                                                        <div class="modal-body text-center">
+                                                                            @php $ext =
+                                                                            pathinfo($inspection->safety_jacket_image_path,
+                                                                            PATHINFO_EXTENSION); @endphp
 
-                                                            @if (!empty($inspection?->safety_jacket_image_path))
-                                                         <a href="#" class="btn btn-primary"
-   onclick="window.open('{{ route('pindahPangkalan.laporanLpi-03.viewInspection', [
-       'id' => $inspection->id,
-       'field' => 'safety_jacket_image_path'
-   ]) }}', 'safetyJacketWindow{{ $inspection->id }}', 'width=800,height=800,scrollbars=yes,resizable=yes'); return false;">
-    <i class="fa fa-search"></i>
-</a>
+                                                                            @if (in_array(strtolower($ext), ['jpg',
+                                                                            'jpeg', 'png']))
+                                                                            <img src="{{ route('pindahPangkalan.laporanLpi-03.viewInspectionDocument', ['id' => $inspection->id, 'field' => 'safety_jacket_image_path']) }}"
+                                                                                class="img-fluid rounded"
+                                                                                style="max-height: 600px;">
+                                                                            @elseif(strtolower($ext) === 'pdf')
+                                                                            <iframe
+                                                                                src="{{ route('pindahPangkalan.laporanLpi-03.viewInspectionDocument', ['id' => $inspection->id, 'field' => 'safety_jacket_image_path']) }}"
+                                                                                width="100%" height="600px"
+                                                                                frameborder="0"></iframe>
+                                                                            @else
+                                                                            <a href="{{ route('pindahPangkalan.laporanLpi-03.viewInspectionDocument', ['id' => $inspection->id, 'field' => 'safety_jacket_image_path']) }}"
+                                                                                target="_blank"
+                                                                                class="btn btn-outline-primary">Buka
+                                                                                Fail</a>
+                                                                            @endif
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            @endif
 
                                                             @endif
                                                         </div>
+                                                        <small class="form-text text-muted">Muat naik fail dalam format
+                                                            JPG atau PNG (maksimum
+                                                            2MB).</small>
 
-                                                        <small class="form-text text-muted">Format dibenarkan: PDF,JPG, JPEG, PNG, DOC, DOCX. Saiz maksimum: 5MB.</small>
-
+                                                              @if (!empty($inspection->safety_jacket_image_path ))
+            <div class="text-success small">
+                Fail telah dimuat naik
+            </div>
+        @endif
                                                     </div>
-
-                                                    @push('scripts')
-                                                    <script>
-                                                        document.addEventListener('DOMContentLoaded', function () {
-        const input = document.getElementById('safety_jacket_image_path');
-        const label = input?.nextElementSibling;
-
-        input?.addEventListener('change', function () {
-            const fileName = this.files.length > 0 ? this.files[0].name : 'Pilih Fail';
-            if (label) label.textContent = fileName;
-        });
-    });
-                                                    </script>
-                                                    @endpush
-
-                                                </form>
-                                            </div>
-
-                                            <div class="tab-pane fade" id="content-tab4" role="tabpanel"
-                                                aria-labelledby="tab4-link">
-                                                <form id="form-tab4"
-                                                    action="{{ route('pindahPangkalan.laporanLpi-03.storePeralatanMenangkapIkan', $application->id) }}"
-                                                    method="POST" enctype="multipart/form-data">
-                                                    @csrf
-
-                                                   <!-- Peralatan Utama -->
-<section>
-    <div class="mb-3">
-        <h4 class="fw-bold mb-0">Peralatan Utama</h4>
-        <small class="text-muted">Maklumat peralatan utama yang digunakan</small>
-        <hr>
-    </div>
-
-    <div class="form-group">
-        <div class="row mb-3 align-items-start">
-            <!-- Equipment Dropdown -->
-            <div class="col-md-4">
-                <label for="main_name" class="form-label">Peralatan <span class="text-danger">*</span></label>
-                <select class="form-select" id="main_name" name="main[name]" required>
-                    <option value="">Sila Pilih</option>
-                    @foreach ($equipmentList as $id => $name)
-                        <option value="{{ $name }}"
-                            {{ old('main.name', $mainInspectionEquipment->name ?? '') == $name ? 'selected' : '' }}>
-                            {{ $name }}
-                        </option>
-                    @endforeach
-                </select>
-            </div>
-
-            <!-- Quantity Input -->
-            <div class="col-md-1">
-                <label for="main_quantity" class="form-label">Kuantiti <span class="text-danger">*</span></label>
-                <input type="number" name="main[quantity]" id="main_quantity" class="form-control"
-                    min="1"
-                    value="{{ old('main.quantity', $mainInspectionEquipment->quantity ?? '') }}"
-                    required>
-            </div>
-
-            <!-- File Upload -->
-            <div class="col-md">
-                <label for="main_file" class="form-label">
-                    Gambar Peralatan
-                    @if (empty($mainInspectionEquipment->file_path)) <span class="text-danger">*</span> @endif
-                </label>
-
-                <div class="custom-file">
-                    <input type="file" class="custom-file-input" id="main_file" name="main[file]"
-                        accept=".jpg,.jpeg,.png,.pdf,.doc,.docx"
-                        @if (empty($mainInspectionEquipment->file_path)) required @endif>
-                    <label class="custom-file-label" for="main_file">
-                        {{ basename($mainInspectionEquipment->file_path ?? '') ?: 'Pilih Fail' }}
-                    </label>
-                </div>
-                <small class="text-muted">
-                    Format dibenarkan: PDF,JPG, JPEG, PNG, DOC, DOCX. Saiz maksimum: 5MB.
-
-                    {{ basename($mainInspectionEquipment->file_path ?? '') ?: 'Pilih Fail' }}
-                </small>
-            </div>
-
-            <!-- View File Button -->
-            @if (!empty($mainInspectionEquipment->file_path))
-                <div class="col-md-auto text-center">
-    <label class="form-label d-none d-md-block">&nbsp;</label>
-    <button type="button" class="btn btn-primary"
-        onclick="window.open(`{{ route('pindahPangkalan.laporanLpi-03.viewEquipment', [
-            'id' => $mainInspectionEquipment->id,
-            'type' => 'UTAMA'
-        ]) }}`, 'utamaEquipmentWindow{{ $mainInspectionEquipment->id }}', 'width=800,height=800,scrollbars=yes,resizable=yes'); return false;">
-        <i class="fa fa-search p-1"></i>
-    </button>
-</div>
-
-            @endif
-        </div>
-    </div>
-</section>
-
-
-@push('scripts')
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const fileInput = document.getElementById('main_file');
-        const fileLabel = fileInput.nextElementSibling;
-
-        fileInput.addEventListener('change', function () {
-            fileLabel.textContent = this.files.length > 0 ? this.files[0].name : 'Pilih Fail';
-        });
-    });
-</script>
-@endpush
-
-
-                                                  <!-- Peralatan Tambahan -->
-<section>
-    <div class="mb-3">
-        <h4 class="fw-bold mb-0">Peralatan Tambahan</h4>
-        <small class="text-muted">Maklumat peralatan tambahan yang digunakan (pilihan)</small>
-        <hr>
-    </div>
-
-    <div class="form-group">
-        @for ($i = 0; $i < 5; $i++)
-            <div class="row mb-3 align-items-start">
-                @php
-                    $item = $additionalInspectionEquipment[$i] ?? null;
-                @endphp
-
-                <!-- Equipment Dropdown -->
-                <div class="col-md-4">
-                    <label for="additional_{{ $i }}_name" class="form-label">Peralatan</label>
-                    <select class="form-select" id="additional_{{ $i }}_name" name="additional[{{ $i }}][name]">
-                        <option value="">Sila Pilih</option>
-                        @foreach ($equipmentList as $id => $name)
-                            <option value="{{ $name }}"
-                                {{ old("additional.$i.name", $item->name ?? '') == $name ? 'selected' : '' }}>
-                                {{ $name }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
-
-                <!-- Quantity Input -->
-                <div class="col-md-1">
-                    <label for="additional_{{ $i }}_quantity" class="form-label">Kuantiti</label>
-                    <input type="number" name="additional[{{ $i }}][quantity]"
-                        id="additional_{{ $i }}_quantity"
-                        class="form-control" min="1"
-                        value="{{ old("additional.$i.quantity", $item->quantity ?? '') }}">
-                </div>
-
-                <!-- File Upload Input -->
-                <div class="col-md">
-                    <label for="additional_{{ $i }}_file" class="form-label">Gambar Peralatan</label>
-                    <div class="custom-file">
-                        <input type="file" class="custom-file-input"
-                            id="additional_{{ $i }}_file"
-                            name="additional[{{ $i }}][file]"
-                            accept=".jpg,.jpeg,.png,.pdf,.doc,.docx">
-                        <label class="custom-file-label" for="additional_{{ $i }}_file">
-                            {{ basename($item->file_path ?? '') ?: 'Pilih Fail' }}
-                        </label>
-                    </div>
-                    <small class="text-muted">
-                        Format dibenarkan: PDF,JPG, JPEG, PNG, DOC, DOCX. Saiz maksimum: 5MB.
-                    </small>
-                </div>
-
-                <!-- View File Button (if file exists) -->
-                <!-- View File Button (if file exists) -->
-@if (!empty($item->file_path ?? null))
-    <div class="col-md-auto text-center">
-        <label class="form-label d-none d-md-block">&nbsp;</label>
-        <button type="button" class="btn btn-primary"
-    onclick="window.open('{{ route('pindahPangkalan.laporanLpi-03.viewEquipment', ['id' => $item->id, 'type' => 'TAMBAHAN']) }}', 'tambahEquipmentWindow{{ $item->id }}', 'width=800,height=800,scrollbars=yes,resizable=yes'); return false;">
-    <i class="fa fa-search p-1"></i>
-</button>
-
-    </div>
-@endif
-
-            </div>
-        @endfor
-    </div>
-</section>
-
-@push('scripts')
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        for (let i = 0; i < 5; i++) {
-            const fileInput = document.getElementById(`additional_${i}_file`);
-            const fileLabel = fileInput?.nextElementSibling;
-
-            if (fileInput && fileLabel) {
-                fileInput.addEventListener('change', function () {
-                    fileLabel.textContent = this.files.length > 0 ? this.files[0].name : 'Pilih Fail';
-                });
-            }
-        }
-    });
-</script>
-@endpush
-
-                                                    <section>
-                                                        <div class="mb-5">
-                                                            <div class="card-header mb-3 pl-0 mt-5">
-                                                                <h4 class="fw-bold mb-0">Peralatan Ditemui Semasa
-                                                                    Pemeriksaan</h4>
-                                                                <small class="text-muted">Masukkan peralatan tambahan
-                                                                    yang ditemui semasa pemeriksaan.</small>
-                                                            </div>
-
-                                                            <div id="foundItemsContainer">
-                                                                @forelse($foundEquipments as $index => $found)
-                                                                <div class="row mb-3" id="foundItemRow{{ $index }}">
-                                                                    <div class="col-md-10 mb-2">
-                                                                        <select name="found_item_name[]"
-                                                                            class="form-select" required>
-                                                                            <option disabled {{
-                                                                                empty(old("found_item_name.$index",
-                                                                                $found->item)) ? 'selected' : '' }}>
-                                                                                Pilih Peralatan
-                                                                            </option>
-                                                                            @foreach ($equipmentList as $id => $name)
-                                                                            <option value="{{ $name }}" {{
-                                                                                old("found_item_name.$index", $found->
-                                                                                item) == $name ? 'selected' : '' }}>
-                                                                                {{ $name }}
-                                                                            </option>
-                                                                            @endforeach
-                                                                        </select>
-                                                                    </div>
-                                                                    <div class="col-md-1 mb-2">
-                                                                        <input type="number"
-                                                                            name="found_item_quantity[]"
-                                                                            class="form-control" min="1" value="{{ old("
-                                                                            found_item_quantity.$index",
-                                                                            $found->quantity ?? 1) }}" required>
-                                                                    </div>
-                                                                    <div class="col-md-1 text-center">
-                                                                        <button type="button"
-                                                                            class="btn btn-danger remove-item-btn">
-                                                                            <i class="fa fa-trash"></i>
-                                                                        </button>
-                                                                    </div>
-                                                                </div>
-                                                                @empty
-                                                                <div class="row mb-3" id="foundItemRow0">
-                                                                    <div class="col-md-10 mb-2">
-                                                                        <select name="found_item_name[]"
-                                                                            class="form-select" required>
-                                                                            <option disabled selected>Pilih Peralatan
-                                                                            </option>
-                                                                            @foreach ($equipmentList as $id => $name)
-                                                                            <option value="{{ $name }}">{{ $name }}
-                                                                            </option>
-                                                                            @endforeach
-                                                                        </select>
-                                                                    </div>
-                                                                    <div class="col-md-1 mb-2">
-                                                                        <input type="number"
-                                                                            name="found_item_quantity[]"
-                                                                            class="form-control" min="1"
-                                                                            placeholder="0">
-                                                                    </div>
-                                                                    <div class="col-md-1 text-center">
-                                                                        <button type="button"
-                                                                            class="btn btn-danger remove-item-btn d-none">
-                                                                            <i class="fa fa-trash"></i>
-                                                                        </button>
-                                                                    </div>
-                                                                </div>
-                                                                @endforelse
-                                                            </div>
-
-                                                            <div class="mb-4">
-                                                                <button type="button" class="btn btn-secondary" id="addItemRowBtn"> <i class="fa fa-plus"></i> Tambah </button>
-                                                            </div>
-
-                                                            @push('scripts')
-                                                            <script>
-                                                                const equipmentOptions = @json(array_values($equipmentList->toArray()));
-
-            document.getElementById('addItemRowBtn').addEventListener('click', function () {
-                const container = document.getElementById('foundItemsContainer');
-                const rowCount = container.querySelectorAll('.row').length;
-
-                const row = document.createElement('div');
-                row.className = 'row mb-3';
-                row.id = `foundItemRow${rowCount}`;
-
-                let options = '<option disabled selected>Pilih Peralatan</option>';
-                equipmentOptions.forEach(name => {
-                    options += `<option value="${name}">${name}</option>`;
-                });
-
-                row.innerHTML = `
-                    <div class="col-md-10 mb-2">
-                        <select name="found_item_name[]" class="form-select" required>${options}</select>
-                    </div>
-                    <div class="col-md-1 mb-2">
-                        <input type="number" name="found_item_quantity[]" class="form-control" min="1" placeholder="0" required>
-                    </div>
-                    <div class="col-md-1 text-center">
-                        <button type="button" class="btn btn-danger remove-item-btn">
-                            <i class="fa fa-trash"></i>
-                        </button>
-                    </div>
-                `;
-                container.appendChild(row);
-            });
-
-            document.getElementById('foundItemsContainer').addEventListener('click', function (e) {
-                if (e.target.closest('.remove-item-btn')) {
-                    e.target.closest('.row').remove();
-                }
-            });
-                                                            </script>
-                                                            @endpush
-                                                        </div>
-                                                    </section>
-
                                                 </form>
                                             </div>
 
@@ -952,19 +715,215 @@
                                                 aria-labelledby="tab4-link">
                                                 <form id="form-tab4"
                                                     action="{{ route('pindahPangkalan.laporanLpi-03.storePeralatanMenangkapIkan', $application->id) }}"
-                                                    method="POST" enctype="multipart/form-data">
+                                                    method="POST">
                                                     @csrf
 
+                                                    <div class="mb-3">
+                                                        <h4 class="fw-bold mb-0">Peralatan Utama</h4>
+                                                        <small class="text-muted">Maklumat peralatan utama yang
+                                                            digunakan</small>
+                                                    </div>
+
+                                                    @foreach ($mainEquipment as $index => $equipment)
+                                                    <div class="row mb-2">
+                                                        <div class="col-md-4 mb-2">
+                                                            <label for="main_name_{{ $index }}" class="form-label">
+                                                                Nama Peralatan <span class="text-danger">*</span>
+                                                            </label>
+                                                            <input type="text" name="main[{{ $index }}][name]"
+                                                                id="main_name_{{ $index }}" class="form-control"
+                                                                placeholder="Masukkan Peralatan"
+                                                                value="{{ old('main.' . $index . '.name', $equipment['name'] ?? '') }}"
+                                                                required>
+                                                        </div>
+
+                                                        <div class="col-md-1 mb-2">
+                                                            <label for="main_quantity_{{ $index }}" class="form-label">
+                                                                Kuantiti <span class="text-danger">*</span>
+                                                            </label>
+                                                            <input type="number" name="main[{{ $index }}][quantity]"
+                                                                id="main_quantity_{{ $index }}" class="form-control"
+                                                                placeholder="Kuantiti" min="1"
+                                                                value="{{ old('main.' . $index . '.quantity', $equipment['quantity'] ?? '') }}"
+                                                                required>
+                                                        </div>
+
+                                                        <div class="col-md-2 mb-2">
+                                                            <label for="main_condition_{{ $index }}" class="form-label">
+                                                                Keadaan <span class="text-danger">*</span>
+                                                            </label>
+                                                            <select name="main[{{ $index }}][condition]"
+                                                                class="form-select mb-2" required>
+                                                                <option value="" disabled selected>Pilih Keadaan
+                                                                    Peralatan</option>
+                                                                @foreach ($jenisKeadaan as $id => $name)
+                                                                <option value="{{ $name }}" {{ old('main.' . $index
+                                                                    . '.condition' , $equipment['condition'] ?? ''
+                                                                    )==$name ? 'selected' : '' }}>
+                                                                    {{ $name }}
+                                                                </option>
+                                                                @endforeach
+                                                            </select>
+                                                        </div>
+
+                                                        <div class="col-md-4 mb-2">
+                                                            <label for="main_file_{{ $index }}" class="form-label">
+                                                                Fail <span class="text-danger">*</span>
+                                                            </label>
+                                                            <input type="file" name="main[{{ $index }}][file]"
+                                                                id="main_file_{{ $index }}" class="form-control mb-2"
+                                                                accept=".jpg,.jpeg,.png,.pdf,.docx">
+                                                            <small class="text-muted d-block mb-2">
+                                                                Format dibenarkan: JPG, JPEG, PNG, PDF, DOCX. Saiz
+                                                                maksimum: 2MB.
+                                                            </small>
+                                                        </div>
+
+                                                        <div class="col-md mb-2 mt-7 text-center">
+                                                            @if (!empty($equipment['file_path']))
+                                                            <button type="button" class="btn btn-primary "
+                                                                data-bs-toggle="modal"
+                                                                data-bs-target="#fileModalMain{{ $index }}">
+                                                                <i class="fa fa-search p-1"></i>
+                                                            </button>
+                                                            @endif
+                                                        </div>
+                                                    </div>
+
+                                                    @if (!empty($equipment['file_path']))
+                                                    <div class="modal fade" id="fileModalMain{{ $index }}" tabindex="-1"
+                                                        aria-labelledby="fileModalMainLabel{{ $index }}"
+                                                        aria-hidden="true">
+                                                        <div class="modal-dialog modal-xl modal-dialog-centered">
+                                                            <div class="modal-content">
+                                                                <div class="modal-header">
+                                                                    <h5 class="modal-title"
+                                                                        id="fileModalMainLabel{{ $index }}">
+                                                                        Paparan Fail Peralatan Utama
+                                                                    </h5>
+                                                                    <button type="button" class="btn-close"
+                                                                        data-bs-dismiss="modal"
+                                                                        aria-label="Tutup"></button>
+                                                                </div>
+                                                                <div class="modal-body" style="height: 80vh;">
+                                                                    <iframe
+                                                                        src="{{ route('pindahPangkalan.laporanLpi-03.viewEquipmentPhoto', ['application_id' => $application->id, 'type' => 'main', 'index' => $index]) }}"
+                                                                        style="width: 100%; height: 100%;"
+                                                                        frameborder="0">
+                                                                    </iframe>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    @endif
+                                                    @endforeach
+
+                                                    <hr>
+
+                                                    <div class="mb-5">
+                                                        <div class="mb-3">
+                                                            <h4 class="fw-bold mb-0">Peralatan Tambahan</h4>
+                                                            <small class="text-muted">Senaraikan peralatan tambahan
+                                                                (maksimum 5)</small>
+                                                        </div>
+
+                                                        @for ($i = 0; $i < 5; $i++) @php
+                                                            $additional=$additionalEquipments[$i] ?? []; @endphp <div
+                                                            class="row mb-3">
+                                                            <div class="col-md-4 mb-2">
+                                                                <label class="form-label">Peralatan {{ $i + 1 }}</label>
+                                                                <input type="text" name="additional[{{ $i }}][name]"
+                                                                    class="form-control"
+                                                                    placeholder="Masukkan Peralatan"
+                                                                    value="{{ old('additional.' . $i . '.name', $additional['name'] ?? '') }}">
+                                                            </div>
+
+                                                            <div class="col-md-1 mb-2">
+                                                                <label class="form-label">Kuantiti</label>
+                                                                <input type="number"
+                                                                    name="additional[{{ $i }}][quantity]"
+                                                                    class="form-control" placeholder="Kuantiti" min="1"
+                                                                    value="{{ old('additional.' . $i . '.quantity', $additional['quantity'] ?? '') }}">
+                                                            </div>
+
+                                                            <div class="col-md-2 mb-2">
+                                                                <label class="form-label">Keadaan Peralatan</label>
+                                                                <select name="additional[{{ $i }}][condition]"
+                                                                    class="form-select mb-2" required>
+                                                                    <option value="" disabled selected>Pilih Keadaan
+                                                                        Peralatan</option>
+                                                                    @foreach ($jenisKeadaan as $id => $name)
+                                                                    <option value="{{ $name }}" {{ old('additional.' .
+                                                                        $i . '.condition' , $additional['condition']
+                                                                        ?? '' )==$name ? 'selected' : '' }}>
+                                                                        {{ $name }}
+                                                                    </option>
+                                                                    @endforeach
+                                                                </select>
+                                                            </div>
+
+                                                            <div class="col-md-4 mb-2">
+                                                                <label class="form-label">Fail</label>
+                                                                <input type="file" name="additional[{{ $i }}][file]"
+                                                                    class="form-control mb-2"
+                                                                    accept=".jpg,.jpeg,.png,.pdf,.docx">
+                                                                <small class="text-muted d-block">Format dibenarkan:
+                                                                    JPG, JPEG, PNG, PDF, DOCX. Saiz maksimum:
+                                                                    2MB.</small>
+                                                            </div>
+
+                                                            <div class="col-md-1 mb-2 mt-7 text-center">
+                                                                @if (!empty($additional['file_path']))
+                                                                <button type="button" class="btn btn-primary"
+                                                                    data-bs-toggle="modal"
+                                                                    data-bs-target="#fileModalAdditional{{ $i }}">
+                                                                    <i class="fa fa-search p-1"></i>
+                                                                </button>
+                                                                @endif
+                                                            </div>
+                                                    </div>
+
+                                                    @if (!empty($additional['file_path']))
+                                                    <div class="modal fade" id="fileModalAdditional{{ $i }}"
+                                                        tabindex="-1" aria-labelledby="fileModalAdditionalLabel{{ $i }}"
+                                                        aria-hidden="true">
+                                                        <div class="modal-dialog modal-xl modal-dialog-centered">
+                                                            <div class="modal-content">
+                                                                <div class="modal-header">
+                                                                    <h5 class="modal-title"
+                                                                        id="fileModalAdditionalLabel{{ $i }}">Paparan
+                                                                        Fail Peralatan Tambahan {{ $i + 1 }}</h5>
+                                                                    <button type="button" class="btn-close"
+                                                                        data-bs-dismiss="modal"
+                                                                        aria-label="Tutup"></button>
+                                                                </div>
+                                                                <div class="modal-body" style="height: 80vh;">
+                                                                    <iframe
+                                                                        src="{{ route('pindahPangkalan.laporanLpi-03.viewEquipmentPhoto', ['application_id' => $application->id, 'type' => 'additional', 'index' => $i]) }}"
+                                                                        style="width: 100%; height: 100%;"
+                                                                        frameborder="0"></iframe>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    @endif
+                                                    @endfor
                                             </div>
 
                                             <hr>
 
+                                            @php
+                                            $equipmentList = $equipmentList ?? collect();
+                                            $jenisKeadaan = $jenisKeadaan ?? [];
+                                            $itemFoundList = $itemFoundList ?? collect();
+                                            $options = ['JARING UDANG', 'PUKAT', 'BUBU', 'RAWAI', 'JALA', 'BESEN IKAN',
+                                            'BAKUL PLASTIK', 'TONG SIMPANAN IKAN'];
+                                            @endphp
+
                                             <div class="mb-5">
                                                 <div class="card-header mb-3 pl-0 mt-5">
-                                                    <h4 class="fw-bold mb-0">Peralatan Ditemui Semasa
-                                                        Pemeriksaan</h4>
-                                                    <small class="text-muted">Masukkan peralatan tambahan yang
-                                                        ditemui
+                                                    <h4 class="fw-bold mb-0">Peralatan Ditemui Semasa Pemeriksaan</h4>
+                                                    <small class="text-muted">Masukkan peralatan tambahan yang ditemui
                                                         semasa pemeriksaan.</small>
                                                 </div>
 
@@ -974,29 +933,17 @@
                                                         <div class="col-md-10 mb-2">
                                                             <select name="found_item_name[]" class="form-select"
                                                                 required>
-                                                                <option disabled {{ empty(old("found_item_name.$loop->
-                                                                    index", $found->item ?? '')) ? 'selected' :
-                                                                    '' }}>
-                                                                    Pilih Peralatan
-                                                                </option>
-                                                                @foreach ($jenisPeralatan as $name)
-                                                                <option value="{{ $name }}" {{
-                                                                    old("found_item_name.$loop->
-                                                                    index", $found->item ?? '') == $name ?
-                                                                    'selected' : ''
-                                                                    }}>
-                                                                    {{ $name }}
-                                                                </option>
+                                                                <option disabled>Pilih Peralatan</option>
+                                                                @foreach($options as $option)
+                                                                <option value="{{ $option }}" {{ $found->name == $option
+                                                                    ? 'selected' : '' }}>{{ $option }}</option>
                                                                 @endforeach
                                                             </select>
-
                                                         </div>
                                                         <div class="col-md-1 mb-2">
                                                             <input type="number" name="found_item_quantity[]"
-                                                                class="form-control" min="1" value="{{ old("
-                                                                found_item_quantity.$loop->index",
-                                                            $found->quantity ?? 1)
-                                                            }}" required>
+                                                                class="form-control" min="1"
+                                                                value="{{ $found->quantity ?? 1 }}" required>
                                                         </div>
                                                         <div class="col-md-1 text-center">
                                                             <button type="button"
@@ -1010,17 +957,15 @@
                                                         <div class="col-md-10 mb-2">
                                                             <select name="found_item_name[]" class="form-select"
                                                                 required>
-                                                                <option disabled selected>Pilih Peralatan
-                                                                </option>
-                                                                @foreach ($jenisPeralatan as $name => $id)
-                                                                <option value="{{ $id }}">{{ $name }}</option>
+                                                                <option disabled selected>Pilih Peralatan</option>
+                                                                @foreach($options as $option)
+                                                                <option value="{{ $option }}">{{ $option }}</option>
                                                                 @endforeach
                                                             </select>
-
                                                         </div>
                                                         <div class="col-md-1 mb-2">
                                                             <input type="number" name="found_item_quantity[]"
-                                                                class="form-control" min="1" placeholder="0">
+                                                                class="form-control" min="1" placeholder="0" required>
                                                         </div>
                                                         <div class="col-md-1 text-center">
                                                             <button type="button"
@@ -1034,13 +979,360 @@
 
                                                 <div class="mb-4">
                                                     <button type="button" class="btn btn-primary" id="addItemRowBtn">
-                                                        <i class="fa fa-plus"></i> Tambah
+                                                        <i class="fa fa-plus"></i> Tambah Peralatan
                                                     </button>
                                                 </div>
 
                                                 @push('scripts')
                                                 <script>
-                                                    document.getElementById('addItemRowBtn').addEventListener('click', function () {
+                                                    const options = ['JARING UDANG', 'PUKAT', 'BUBU', 'RAWAI', 'JALA', 'BESEN IKAN', 'BAKUL PLASTIK', 'TONG SIMPANAN IKAN'];
+
+                                                 document.getElementById('addItemRowBtn').addEventListener('click', function() {
+                                                    const container = document.querySelector('#foundItemsContainer');
+                                                    const row = document.createElement('div');
+                                                    row.classList.add('row', 'mb-3');
+                                                    row.innerHTML = `
+                                                        <div class="col-md-10 mb-2">
+                                                            <select name="found_item_name[]" class="form-select" required>
+                                                                <option disabled selected>Pilih Peralatan</option>
+                                                                ${options.map(option => `<option value="${option}">${option}</option>`).join('')}
+                                                            </select>
+                                                        </div>
+                                                        <div class="col-md-1 mb-2">
+                                                            <input type="number" name="found_item_quantity[]" class="form-control" min="1" placeholder="0" required>
+                                                        </div>
+                                                        <div class="col-md-1 text-center">
+                                                            <button type="button" class="btn btn-danger remove-item-btn">
+                                                                <i class="fa fa-trash p-1"></i>
+                                                            </button>
+                                                        </div>
+                                                    `;
+                                                    container.appendChild(row);
+                                                });
+
+                                                 document.querySelector('#foundItemsContainer').addEventListener('click', function(e) {
+                                                    if (e.target.closest('.remove-item-btn')) {
+                                                        e.target.closest('.row').remove();
+                                                    }
+                                                });
+                                                </script>
+                                                @endpush
+                                            </div>
+
+                                            </form>
+                                        </div> --}}
+
+                                        <div class="tab-pane fade" id="content-tab4" role="tabpanel"
+                                            aria-labelledby="tab4-link">
+                                            <form id="form-tab4"
+                                                action="{{ route('pindahPangkalan.laporanLpi-03.storePeralatanMenangkapIkan', $application->id) }}"
+                                                method="POST" enctype="multipart/form-data">
+                                                @csrf
+
+                                                {{-- Peralatan Utama --}}
+                                                <div class="mb-3">
+                                                    <h4 class="fw-bold mb-0">Peralatan Utama</h4>
+                                                    <small class="text-muted">Maklumat peralatan utama yang
+                                                        digunakan</small>
+                                                </div>
+
+                                                @php
+                                                $mainEquipment = !empty($mainEquipment) ? $mainEquipment : [['name' =>
+                                                '', 'quantity' => '', 'condition' => '', 'file_path' => '']];
+                                                @endphp
+
+                                                @foreach ($mainEquipment as $index => $equipment)
+                                                <div class="row mb-2">
+                                                    {{-- Nama Peralatan --}}
+                                                    <div class="col-md-4 mb-2">
+                                                        <label for="main_name_{{ $index }}" class="form-label">Nama
+                                                            Peralatan <span class="text-danger">*</span></label>
+     <select name="main[{{ $index }}][name]" id="main_name_{{ $index }}" class="form-select" required>
+    <option disabled {{ empty($equipment['name']) ? 'selected' : '' }}>Pilih Peralatan</option>
+    @foreach ($jenisPeralatan as $name)
+        <option value="{{ $name }}"
+            {{ old("main.$index.name", $equipment['name'] ?? '') == $name ? 'selected' : '' }}>
+            {{ $name }}
+        </option>
+    @endforeach
+</select>
+
+          @if (!empty($equipment['file_path']))
+                <div class="text-success small mt-1">
+                    Fail telah dimuat naik
+                </div>
+            @endif
+
+                                                    </div>
+
+                                                    {{-- Kuantiti --}}
+                                                    <div class="col-md-1 mb-2">
+                                                        <label for="main_quantity_{{ $index }}"
+                                                            class="form-label">Kuantiti <span
+                                                                class="text-danger">*</span></label>
+                                                        <input type="number" name="main[{{ $index }}][quantity]"
+                                                            id="main_quantity_{{ $index }}" class="form-control"
+                                                            placeholder="Kuantiti" min="1"
+                                                            value="{{ old('main.' . $index . '.quantity', $equipment['quantity'] ?? '') }}"
+                                                            required>
+                                                    </div>
+
+                                                    {{-- Condition --}}
+                                                    <div class="col-md-2 mb-2">
+                                                        <label for="main_condition_{{ $index }}"
+                                                            class="form-label">Keadaan <span
+                                                                class="text-danger">*</span></label>
+                                                        <select name="main[{{ $index }}][condition]"
+                                                            class="form-select mb-2" required>
+                                                            <option value="" disabled {{ empty($equipment['condition'])
+                                                                ? 'selected' : '' }}>Pilih Keadaan Peralatan</option>
+                                                            @foreach ($jenisKeadaan as $id => $name)
+                                                            <option value="{{ $name }}" {{ old('main.' . $index
+                                                                . '.condition' , $equipment['condition'] ?? '' )==$name
+                                                                ? 'selected' : '' }}>
+                                                                {{ $name }}
+                                                            </option>
+                                                            @endforeach
+                                                        </select>
+                                                    </div>
+
+                                                    {{-- Fail --}}
+                                                    <div class="col-md-4 mb-2">
+                                                        <label for="main_file_{{ $index }}" class="form-label">Fail
+                                                            <span class="text-danger">*</span></label>
+                                                        <input type="file" name="main[{{ $index }}][file]"
+                                                            id="main_file_{{ $index }}" class="form-control mb-2"
+                                                            accept=".jpg,.jpeg,.png,.pdf,.docx">
+                                                        <small class="text-muted d-block mb-2">
+                                                            Format dibenarkan: JPG, JPEG, PNG, PDF, DOCX. Saiz maksimum:
+                                                            2MB.aaa
+                                                        </small>
+
+                                                    </div>
+
+                                                    {{-- Preview --}}
+                                                    <div class="col-md mb-2 mt-7 text-center">
+                                                        @if (!empty($equipment['file_path']))
+                                                        <button type="button" class="btn btn-primary"
+                                                            data-bs-toggle="modal"
+                                                            data-bs-target="#fileModalMain{{ $index }}">
+                                                            <i class="fa fa-search p-1"></i>
+                                                        </button>
+                                                        @endif
+                                                    </div>
+                                                </div>
+
+                                                {{-- Modal --}}
+                                                @if (!empty($equipment['file_path']))
+                                                <div class="modal fade" id="fileModalMain{{ $index }}" tabindex="-1"
+                                                    aria-labelledby="fileModalMainLabel{{ $index }}" aria-hidden="true">
+                                                    <div class="modal-dialog modal-xl modal-dialog-centered">
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h5 class="modal-title"
+                                                                    id="fileModalMainLabel{{ $index }}">Paparan Faildd
+                                                                    Peralatan Utama</h5>
+                                                                <button type="button" class="btn-close"
+                                                                    data-bs-dismiss="modal" aria-label="Tutup"></button>
+                                                            </div>
+                                                            <div class="modal-body" style="height: 80vh;">
+                                                                <iframe
+                                                                    src="{{ route('pindahPangkalan.laporanLpi-03.viewEquipmentFile', ['application_id' => $application->id, 'type' => 'main', 'index' => $index]) }}"
+                                                                    style="width: 100%; height: 100%;"
+                                                                    frameborder="0"></iframe>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                @endif
+                                                @endforeach
+
+                                                <hr>
+
+                                                {{-- Peralatan Tambahan --}}
+                                                <div class="mb-5">
+                                                    <div class="mb-3">
+                                                        <h4 class="fw-bold mb-0">Peralatan Tambahan</h4>
+                                                        <small class="text-muted">Senaraikan peralatan tambahan
+                                                            (maksimum 5)</small>
+                                                    </div>
+
+                                                    @for ($i = 0; $i < 5; $i++) @php
+                                                        $additional=$additionalEquipments[$i] ?? []; @endphp <div
+                                                        class="row mb-3">
+                                                        {{-- Nama Peralatan --}}
+                                                        <div class="col-md-4 mb-2">
+                                                            <label class="form-label">Peralatan {{ $i + 1 }}</label>
+                                                          <select name="additional[{{ $i }}][name]" class="form-select" required>
+    <option disabled {{ empty(old('additional.' . $i . '.name', $additional['name'] ?? '')) ? 'selected' : '' }}>
+        Pilih Peralatan
+    </option>
+    @foreach ($jenisPeralatan as $name)
+        <option value="{{ $name }}"
+            {{ old("additional.$i.name", $additional['name'] ?? '') == $name ? 'selected' : '' }}>
+            {{ $name }}
+        </option>
+    @endforeach
+</select>
+
+  {{-- File uploaded notice --}}
+            @if (!empty($additional['file_path']))
+                <div class="text-success small mt-1">
+                    Fail telah dimuat naik
+                </div>
+            @endif
+
+                                                        </div>
+
+                                                        {{-- Kuantiti --}}
+                                                        <div class="col-md-1 mb-2">
+                                                            <label class="form-label">Kuantiti</label>
+                                                            <input type="number" name="additional[{{ $i }}][quantity]"
+                                                                class="form-control" placeholder="Kuantiti" min="1"
+                                                                value="{{ old('additional.' . $i . '.quantity', $additional['quantity'] ?? '') }}">
+                                                        </div>
+
+                                                        {{-- Condition --}}
+                                                        <div class="col-md-2 mb-2">
+                                                            <label class="form-label">Keadaan Peralatan</label>
+                                                            <select name="additional[{{ $i }}][condition]"
+                                                                class="form-select mb-2">
+                                                                <option value="" disabled selected>Pilih Keadaan
+                                                                    Peralatan</option>
+                                                                @foreach ($jenisKeadaan as $id => $name)
+                                                                <option value="{{ $name }}" {{ old('additional.' . $i
+                                                                    . '.condition' , $additional['condition'] ?? ''
+                                                                    )==$name ? 'selected' : '' }}>
+                                                                    {{ $name }}
+                                                                </option>
+                                                                @endforeach
+                                                            </select>
+                                                        </div>
+
+                                                        {{-- Fail --}}
+                                                        <div class="col-md-4 mb-2">
+                                                            <label class="form-label">Fail</label>
+                                                            <input type="file" name="additional[{{ $i }}][file]"
+                                                                class="form-control mb-2"
+                                                                accept=".jpg,.jpeg,.png,.pdf,.docx">
+                                                            <small class="text-muted d-block">Format dibenarkan: JPG,
+                                                                JPEG, PNG, PDF, DOCX. Saiz maksimum: 2MB.</small>
+                                                        </div>
+
+                                                        {{-- Preview Button --}}
+                                                        <div class="col-md-1 mb-2 mt-7 text-center">
+                                                            @if (!empty($additional['file_path']))
+                                                            <button type="button" class="btn btn-primary"
+                                                                data-bs-toggle="modal"
+                                                                data-bs-target="#fileModalAdditional{{ $i }}">
+                                                                <i class="fa fa-search p-1"></i>
+                                                            </button>
+                                                            @endif
+                                                        </div>
+                                                </div>
+
+                                                {{-- Modal for Additional Equipment --}}
+                                                @if (!empty($additional['file_path']))
+                                                <div class="modal fade" id="fileModalAdditional{{ $i }}" tabindex="-1"
+                                                    aria-labelledby="fileModalAdditionalLabel{{ $i }}"
+                                                    aria-hidden="true">
+                                                    <div class="modal-dialog modal-xl modal-dialog-centered">
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h5 class="modal-title"
+                                                                    id="fileModalAdditionalLabel{{ $i }}">Paparan Fail
+                                                                    Peralatan Tambahan {{ $i + 1 }}</h5>
+                                                                <button type="button" class="btn-close"
+                                                                    data-bs-dismiss="modal" aria-label="Tutup"></button>
+                                                            </div>
+                                                            <div class="modal-body" style="height: 80vh;">
+                                                                <iframe
+                                                                    src="{{ route('pindahPangkalan.laporanLpi-03.viewEquipmentFile', ['application_id' => $application->id, 'type' => 'additional', 'index' => $i]) }}"
+                                                                    style="width: 100%; height: 100%;"
+                                                                    frameborder="0"></iframe>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                @endif
+                                                @endfor
+                                        </div>
+
+                                        <hr>
+
+                                        {{-- Peralatan Ditemui Semasa Pemeriksaan --}}
+                                        <div class="mb-5">
+                                            <div class="card-header mb-3 pl-0 mt-5">
+                                                <h4 class="fw-bold mb-0">Peralatan Ditemui Semasa Pemeriksaan</h4>
+                                                <small class="text-muted">Masukkan peralatan tambahan yang ditemui
+                                                    semasa pemeriksaan.</small>
+                                            </div>
+
+                                            <div id="foundItemsContainer">
+                                                @forelse($foundEquipments as $found)
+                                                <div class="row mb-3" id="foundItemRow{{ $loop->index }}">
+                                                    <div class="col-md-10 mb-2">
+                                                   <select name="found_item_name[]" class="form-select" required>
+    <option disabled {{ empty(old("found_item_name.$loop->index", $found->item ?? '')) ? 'selected' : '' }}>
+        Pilih Peralatan
+    </option>
+    @foreach ($jenisPeralatan as $name)
+        <option value="{{ $name }}"
+            {{ old("found_item_name.$loop->index", $found->item ?? '') == $name ? 'selected' : '' }}>
+            {{ $name }}
+        </option>
+    @endforeach
+</select>
+
+ {{-- Show file notice if uploaded --}}
+
+                                                    </div>
+                                                    <div class="col-md-1 mb-2">
+                                                        <input type="number" name="found_item_quantity[]"
+                                                            class="form-control" min="1" value="{{ old("
+                                                            found_item_quantity.$loop->index", $found->quantity ?? 1)
+                                                        }}" required>
+                                                    </div>
+                                                    <div class="col-md-1 text-center">
+                                                        <button type="button" class="btn btn-danger remove-item-btn">
+                                                            <i class="fa fa-trash"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                @empty
+                                                <div class="row mb-3" id="foundItemRow0">
+                                                    <div class="col-md-10 mb-2">
+                                                        <select name="found_item_name[]" class="form-select" required>
+    <option disabled selected>Pilih Peralatan</option>
+    @foreach ($jenisPeralatan as $name)
+        <option value="{{ $name }}">{{ $name }}</option>
+    @endforeach
+</select>
+
+                                                    </div>
+                                                    <div class="col-md-1 mb-2">
+                                                        <input type="number" name="found_item_quantity[]"
+                                                            class="form-control" min="1" placeholder="0">
+                                                    </div>
+                                                    <div class="col-md-1 text-center">
+                                                        <button type="button"
+                                                            class="btn btn-danger remove-item-btn d-none">
+                                                            <i class="fa fa-trash"></i> Buang
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                @endforelse
+                                            </div>
+
+                                            <div class="mb-4">
+                                                <button type="button" class="btn btn-primary" id="addItemRowBtn">
+                                                    <i class="fa fa-plus"></i> Tambah Peralatan
+                                                </button>
+                                            </div>
+
+                                            @push('scripts')
+                                            <script>
+                                                document.getElementById('addItemRowBtn').addEventListener('click', function () {
                                                     const container = document.querySelector('#foundItemsContainer');
                                                     const rowCount = container.querySelectorAll('.row').length;
                                                     const row = document.createElement('div');
@@ -1049,11 +1341,11 @@
                                                     row.innerHTML = `
                                                         <div class="col-md-10 mb-2">
                                                            <select name="found_item_name[]" class="form-select" required>
-                                                            <option disabled selected>Pilih Peralatan</option>
-                                                            @foreach ($jenisPeralatan as $name => $id)
-                                                                <option value="{{ $id }}">{{ $name }}</option>
-                                                            @endforeach
-                                                        </select>
+    <option disabled selected>Pilih Peralatan</option>
+    @foreach ($jenisPeralatan as $name)
+        <option value="{{ $name }}">{{ $name }}</option>
+    @endforeach
+</select>
 
                                                         </div>
                                                         <div class="col-md-1 mb-2">
@@ -1073,293 +1365,306 @@
                                                         e.target.closest('.row').remove();
                                                     }
                                                 });
-                                                </script>
-                                                @endpush
-                                            </div>
-
-                                            </form>
-                                        </div> --}}
-
-                                        <div class="tab-pane fade" id="content-tab5" role="tabpanel"
-                                            aria-labelledby="tab5-link">
-                                            <form id="form-tab5"
-                                                action="{{ route('pindahPangkalan.laporanLpi-03.storePengesahanPemeriksaan', $application->id) }}"
-                                                method="POST" enctype="multipart/form-data">
-                                                @csrf
-
-                                                <!-- Keadaan Vesel, Tarikh, Lokasi -->
-                                                <div class="card-header mb-3 pl-0">
-                                                    <h4 class="fw-bold mb-0">Maklumat Pemeriksaan</h4>
-                                                    <small class="text-muted">Isikan maklumat keadaan vesel, tarikh
-                                                        dan lokasi
-                                                        pemeriksaan</small>
-                                                </div>
-                                                <div class="row mb-4">
-                                                    <div class="col-md-4">
-                                                        <label class="form-label">Keadaan Vesel </label>
-                                                        <select required class="form-select" name="keadaan_vesel">
-                                                            <option selected disabled>Pilih Keadaan Vesel</option>
-                                                            @foreach ($jenisKeadaan as $id => $name)
-                                                            <option value="{{ $name }}" {{ old('keadaan_vesel',
-                                                                $inspection->vessel_condition ?? null) == $name ?
-                                                                'selected' : '' }}>
-                                                                {{ $name }}
-                                                            </option>
-                                                            @endforeach
-                                                        </select>
-                                                    </div>
-                                                    <div class="col-md-4">
-                                                        <label class="form-label">Tarikh Pemeriksaan <span
-                                                                class="text-danger">*</span></label>
-                                                        <input class="form-control" name="inspection_date" type="date"
-                                                            value="{{ old('inspection_date', $inspection->inspection_date ?? '') }}"
-                                                            max="{{ \Carbon\Carbon::today()->toDateString() }}"
-                                                            required>
-
-                                                    </div>
-                                                    <div class="col-md-4">
-                                                        <label class="form-label">Lokasi Pemeriksaan</label>
-                                                        <input class="form-control" name="inspection_location"
-                                                            type="text"
-                                                            value="{{ old('inspection_location', $inspection->inspection_location ?? '') }}"
-                                                            placeholder="Masukkan Lokasi Pemeriksaan">
-
-                                                    </div>
-                                                </div>
-
-                                                <!-- Borang Kehadiran -->
-                                                <div class="mb-4">
-                                                    <div class="card-header mb-3 pl-0">
-                                                        <h4 class="fw-bold mb-0">Borang Kehadiran <span
-                                                                class="text-danger">*</span></h4>
-                                                        <small class="text-muted">Muat naik borang kehadiran semasa
-                                                            pemeriksaan dijalankan</small>
-                                                    </div>
-
-                                                    <div class="d-flex align-items-center gap-3">
-                                                        <div class="custom-file w-100">
-                                                            <input type="file" class="custom-file-input"
-                                                                id="attendance_form_path" name="attendance_form_path"
-                                                                accept=".jpg,.jpeg,.png,.pdf,.doc,.docx"  >
-                                                            <label class="custom-file-label" for="attendance_form_path">
-                                                                {{ !empty($inspection?->attendance_form_path) ?
-                                                                basename($inspection->attendance_form_path) : 'Pilih
-                                                                Fail' }}
-                                                            </label>
-                                                        </div>
-
-                                                        @if (!empty($inspection?->attendance_form_path))
-                                                      <button type="button" class="btn btn-primary"
-    onclick="window.open('{{ route('pindahPangkalan.laporanLpi-03.viewInspection', ['id' => $inspection->id, 'field' => 'attendance_form_path']) }}', 'attendanceFormWindow{{ $inspection->id }}', 'width=800,height=800,scrollbars=yes,resizable=yes'); return false;">
-    <i class="fa fa-search"></i>
-</button>
-
-                                                        @endif
-                                                    </div>
-
-                                                    <small class="form-text text-muted">Format dibenarkan: PDF,JPG, JPEG, PNG, DOC, DOCX. Saiz maksimum: 5MB.</small>
-
-                                                </div>
-
-                                                @push('scripts')
-                                                <script>
-                                                    document.addEventListener('DOMContentLoaded', function () {
-        const input = document.getElementById('attendance_form_path');
-        const label = input?.nextElementSibling;
-
-        input?.addEventListener('change', function () {
-            const fileName = this.files.length > 0 ? this.files[0].name : 'Pilih Fail';
-            if (label) label.textContent = fileName;
-        });
-    });
-                                                </script>
-                                                @endpush
-
-                                                {{-- <!-- Gambar Vesel / Peralatan -->
-                                                <div class="mb-4">
-                                                    <div class="card-header mb-3 pl-0">
-                                                        <h4 class="fw-bold mb-0">Gambar Vesel / Peralatan <span
-                                                                class="text-danger">*</span></h4>
-                                                        <small class="text-muted">Muat naik gambar vesel atau peralatan
-                                                            berkaitan</small>
-                                                    </div>
-
-                                                    <div class="d-flex align-items-center gap-3">
-                                                        <div class="custom-file w-100">
-                                                            <input type="file" class="custom-file-input"
-                                                                id="vessel_image_path" name="vessel_image_path"
-                                                                accept=".jpg,.jpeg,.png,.pdf,.doc,.docx"  >
-                                                            <label class="custom-file-label" for="vessel_image_path">
-                                                                {{ !empty($inspection?->vessel_image_path) ?
-                                                                basename($inspection->vessel_image_path) : 'Pilih Fail'
-                                                                }}
-                                                            </label>
-                                                        </div>
-
-                                                        @if (!empty($inspection?->vessel_image_path))
-                                                       <button type="button" class="btn btn-primary"
-    onclick="window.open('{{ route('pindahPangkalan.laporanLpi-03.viewInspection', ['id' => $inspection->id, 'field' => 'vessel_image_path']) }}', 'vesselImageWindow{{ $inspection->id }}', 'width=800,height=800,scrollbars=yes,resizable=yes'); return false;">
-    <i class="fa fa-search"></i>
-</button>
-
-
-                                                        @endif
-                                                    </div>
-
-                                                    <small class="form-text text-muted">
-                                                       Format dibenarkan: PDF,JPG, JPEG, PNG, DOC, DOCX. Saiz maksimum: 5MB.
-                                                    </small>
-
-                                                </div> --}}
-
-                                               {{-- @push('scripts')
-                                                <script>
-                                                    document.addEventListener('DOMContentLoaded', function () {
-        const input = document.getElementById('vessel_image_path');
-        const label = input?.nextElementSibling;
-
-        input?.addEventListener('change', function () {
-            const fileName = this.files.length > 0 ? this.files[0].name : 'Pilih Fail';
-            if (label) label.textContent = fileName;
-        });
-    });
-                                                </script>
-                                                @endpush --}}
-
-                                                <div class="mb-4">
-                                                    <div class="card-header mb-3 pl-0">
-                                                        <h4 class="fw-bold mb-0">Gambar Pemeriksa Bersama Pemilik <span
-                                                                class="text-danger">*</span></h4>
-                                                        <small class="text-muted">Muat naik gambar pemeriksa bersama
-                                                            pemilik vesel</small>
-                                                    </div>
-
-                                                    <div class="d-flex align-items-center gap-3">
-                                                        <div class="custom-file w-100">
-                                                            <input type="file" class="custom-file-input"
-                                                                id="inspector_owner_image_path"
-                                                                name="inspector_owner_image_path"
-                                                                accept=".jpg,.jpeg,.png,.pdf,.doc,.docx"  >
-                                                            <label class="custom-file-label"
-                                                                for="inspector_owner_image_path">
-                                                                {{ !empty($inspection?->inspector_owner_image_path) ?
-                                                                basename($inspection->inspector_owner_image_path) :
-                                                                'Pilih Fail' }}
-                                                            </label>
-                                                        </div>
-
-                                                        @if (!empty($inspection?->inspector_owner_image_path))
-                                                        <button type="button" class="btn btn-primary"
-    onclick="window.open('{{ route('pindahPangkalan.laporanLpi-03.viewInspection', ['id' => $inspection->id, 'field' => 'inspector_owner_image_path']) }}', 'ownerInspectorWindow{{ $inspection->id }}', 'width=800,height=800,scrollbars=yes,resizable=yes'); return false;">
-    <i class="fa fa-search"></i>
-</button>
-
-                                                        @endif
-                                                    </div>
-
-                                                    <small class="form-text text-muted">
-                                                       Format dibenarkan: PDF,JPG, JPEG, PNG, DOC, DOCX. Saiz maksimum: 5MB.
-                                                    </small>
-
-                                                </div>
-
-                                                @push('scripts')
-                                                <script>
-                                                    document.addEventListener('DOMContentLoaded', function () {
-        const input = document.getElementById('inspector_owner_image_path');
-        const label = input?.nextElementSibling;
-
-        input?.addEventListener('change', function () {
-            const fileName = this.files.length > 0 ? this.files[0].name : 'Pilih Fail';
-            if (label) label.textContent = fileName;
-        });
-    });
-                                                </script>
-                                                @endpush
-
-                                                <!-- Sokongan -->
-                                                <div class="card-header mb-3 pl-0">
-                                                    <h4 class="fw-bold mb-0">Sokongan</h4>
-                                                    <small class="text-muted">Sila pilih sama ada anda menyokong
-                                                        laporan lpi ini</small>
-                                                </div>
-
-                                                <div class="d-flex mb-4 gap-4">
-    <div class="form-check">
-        <input class="form-check-input" type="radio" name="is_support"
-            id="supportYes" value="1"
-            {{ (old('is_support', $inspection ->is_support ?? null) == '1') ? 'checked' : '' }}>
-        <label class="form-check-label" for="supportYes">Sokong</label>
-    </div>
-
-    <div class="form-check">
-        <input class="form-check-input" type="radio" name="is_support"
-            id="supportNo" value="0"
-            {{ (old('is_support', $inspection ->is_support ?? null) == '0') ? 'checked' : '' }}>
-        <label class="form-check-label" for="supportNo">Tidak Sokong</label>
-    </div>
-</div>
-
-                                                <!-- Ulasan -->
-                                                <div class="card-header mb-3 pl-0">
-                                                    <h4 class="fw-bold mb-0">Ulasan</h4>
-                                                    <small class="text-muted">Sila berikan ulasan berkaitan
-                                                        pemeriksaan</small>
-                                                </div>
-                                                <div class="mb-4">
-                                                    <textarea class="form-control" name="inspection_summary" rows="4"
-                                                        placeholder="Masukkan ulasan...">{{ old('inspection_summary', $inspection->inspection_summary ?? '') }}</textarea>
-                                                </div>
-
-                                            </form>
+                                            </script>
+                                            @endpush
                                         </div>
 
+                                        </form>
                                     </div>
 
-                                    {{-- card --}}
+                                    <div class="tab-pane fade" id="content-tab5" role="tabpanel"
+                                        aria-labelledby="tab5-link">
+                                        <form id="form-tab5"
+                                            action="{{ route('pindahPangkalan.laporanLpi-03.storePengesahanPemeriksaan', $application->id) }}"
+                                            method="POST" enctype="multipart/form-data">
+                                            @csrf
+
+                                            <!-- Keadaan Vesel, Tarikh, Lokasi -->
+                                            <div class="card-header mb-3 pl-0">
+                                                <h4 class="fw-bold mb-0">Maklumat Pemeriksaan</h4>
+                                                <small class="text-muted">Isikan maklumat keadaan vesel, tarikh
+                                                    dan lokasi
+                                                    pemeriksaan</small>
+                                            </div>
+                                            <div class="row mb-4">
+                                                <div class="col-md-4">
+                                                    <label class="form-label">Keadaan Vesel</label>
+                                                    <select required class="form-select" name="keadaan_vesel">
+                                                        <option selected disabled>Pilih Keadaan Vesel</option>
+                                                        @foreach ($jenisKeadaan as $id => $name)
+                                                        <option value="{{ $name }}" {{ old('keadaan_vesel',
+                                                            $inspection->vessel_condition ?? null) == $name ?
+                                                            'selected' : '' }}>
+                                                            {{ $name }}
+                                                        </option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="form-label">Tarikh Pemeriksaan</label>
+                                                    <input class="form-control" name="inspection_date" type="date"
+                                                        value="{{ old('inspection_date', $inspection->inspection_date ?? '') }}">
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="form-label">Lokasi Pemeriksaan</label>
+                                                    <input class="form-control" name="inspection_location" type="text"
+                                                        value="{{ old('inspection_location', $inspection->inspection_location ?? '') }}"
+                                                        placeholder="Masukkan Lokasi Pemeriksaan">
+
+                                                </div>
+                                            </div>
+
+                                            <!-- Borang Kehadiran -->
+                                            <div class="mb-4">
+                                                <div class="card-header mb-3 pl-0">
+                                                    <h4 class="fw-bold mb-0">Borang Kehadiran</h4>
+                                                    <small class="text-muted">Muat naik borang kehadiran semasa
+                                                        pemeriksaan
+                                                        dijalankan</small>
+                                                </div>
+
+                                                <div class="d-flex justify-content-between align-items-center gap-3">
+                                                    <input class="form-control" name="attendance_form_path" type="file">
+
+                                                    @if (!empty($inspection->attendance_form_path))
+                                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                                        data-bs-target="#modalAttendancePreview">
+                                                        <i class="fa fa-search"></i>
+                                                    </button>
+
+                                                    <div class="modal fade" id="modalAttendancePreview" tabindex="-1"
+                                                        aria-labelledby="modalAttendancePreviewLabel"
+                                                        aria-hidden="true">
+                                                        <div class="modal-dialog modal-xl modal-dialog-centered">
+                                                            <div class="modal-content">
+                                                                <div class="modal-header">
+                                                                    <h5 class="modal-title">Pratonton Borang Kehadiran
+                                                                    </h5>
+                                                                    <button type="button" class="btn-close"
+                                                                        data-bs-dismiss="modal"
+                                                                        aria-label="Tutup"></button>
+                                                                </div>
+                                                                <div class="modal-body text-center">
+                                                                    <iframe
+                                                                        src="{{ route('pindahPangkalan.laporanLpi-03.viewInspectionDocument', ['id' => $inspection->id, 'field' => 'attendance_form_path']) }}"
+                                                                        width="100%" height="600px"
+                                                                        frameborder="0"></iframe>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    @endif
+                                                </div>
+
+                                                <small class="form-text text-muted">Muat naik fail dalam format
+                                                    JPG, PNG, atau PDF (maksimum
+                                                    2MB).</small>
+                                                      <!-- File Uploaded Notice -->
+@if (!empty($inspection?->attendance_form_path))
+    <div class="text-success small mt-2">
+        Fail telah dimuat naik
+    </div>
+@endif
+
+                                            </div>
+
+                                            <div class="mb-4">
+                                                <div class="card-header mb-3 pl-0">
+                                                    <h4 class="fw-bold mb-0">Gambar Vesel / Peralatan</h4>
+                                                    <small class="text-muted">Muat naik gambar vesel atau
+                                                        peralatan berkaitan</small>
+                                                </div>
+
+                                                <div class="d-flex justify-content-between align-items-center gap-3">
+                                                    <input class="form-control" name="vessel_image_path" type="file">
+
+                                                    @if (!empty($inspection->vessel_image_path))
+                                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                                        data-bs-target="#modalVesselImage">
+                                                        <i class="fa fa-search"></i>
+                                                    </button>
+
+                                                    <div class="modal fade" id="modalVesselImage" tabindex="-1"
+                                                        aria-labelledby="modalVesselImageLabel" aria-hidden="true">
+                                                        <div class="modal-dialog modal-xl modal-dialog-centered">
+                                                            <div class="modal-content">
+                                                                <div class="modal-header">
+                                                                    <h5 class="modal-title">Gambar Vesel / Peralatan
+                                                                    </h5>
+                                                                    <button type="button" class="btn-close"
+                                                                        data-bs-dismiss="modal"
+                                                                        aria-label="Tutup"></button>
+                                                                </div>
+                                                                <div class="modal-body text-center">
+                                                                    <iframe
+                                                                        src="{{ route('pindahPangkalan.laporanLpi-03.viewInspectionDocument', ['id' => $inspection->id, 'field' => 'vessel_image_path']) }}"
+                                                                        width="100%" height="600px"
+                                                                        frameborder="0"></iframe>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    @endif
+                                                </div>
+
+                                                <small class="form-text text-muted">Muat naik fail dalam format
+                                                    JPG, PNG, atau PDF (maksimum
+                                                    2MB).</small>
+                                                      <!-- File Uploaded Notice -->
+
+        @if (!empty($inspection?->vessel_image_path))
+    <div class="text-success small mt-2">
+        Fail telah dimuat naik
+    </div>
+@endif
+                                            </div>
+
+                                            <div class="mb-4">
+                                                <div class="card-header mb-3 pl-0">
+                                                    <h4 class="fw-bold mb-0">Gambar Pemeriksa Bersama Pemilik
+                                                    </h4>
+                                                    <small class="text-muted">Muat naik gambar pemeriksa bersama
+                                                        pemilik vesel</small>
+                                                </div>
+
+                                                <div class="d-flex justify-content-between align-items-center gap-3">
+                                                    <input class="form-control" name="inspector_owner_image_path"
+                                                        type="file">
+
+                                                    @if (!empty($inspection->inspector_owner_image_path))
+                                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                                        data-bs-target="#modalInspectorOwner">
+                                                        <i class="fa fa-search"></i>
+                                                    </button>
+
+                                                    <div class="modal fade" id="modalInspectorOwner" tabindex="-1"
+                                                        aria-labelledby="modalInspectorOwnerLabel" aria-hidden="true">
+                                                        <div class="modal-dialog modal-xl modal-dialog-centered">
+                                                            <div class="modal-content">
+                                                                <div class="modal-header">
+                                                                    <h5 class="modal-title">Gambar Pemeriksa Bersama
+                                                                        Pemilik</h5>
+                                                                    <button type="button" class="btn-close"
+                                                                        data-bs-dismiss="modal"
+                                                                        aria-label="Tutup"></button>
+                                                                </div>
+                                                                <div class="modal-body text-center">
+                                                                    <iframe
+                                                                        src="{{ route('pindahPangkalan.laporanLpi-03.viewInspectionDocument', ['id' => $inspection->id, 'field' => 'inspector_owner_image_path']) }}"
+                                                                        width="100%" height="600px"
+                                                                        frameborder="0"></iframe>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    @endif
+                                                </div>
+
+                                                <small class="form-text text-muted">Muat naik fail dalam format
+                                                    JPG, PNG, atau PDF (maksimum
+                                                    2MB).</small>
+
+                                                      @if (!empty($inspection->inspector_owner_image_path))
+            <div class="text-success small">
+                Fail telah dimuat naik
+            </div>
+        @endif
+
+
+
+                                            </div>
+
+                                            <!-- Sokongan -->
+                                            <div class="card-header mb-3 pl-0">
+                                                <h4 class="fw-bold mb-0">Sokongan</h4>
+                                                <small class="text-muted">Sila pilih sama ada anda menyokong
+                                                    permohonan ini</small>
+                                            </div>
+                                            <div class="d-flex mb-4 gap-4">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="is_support"
+                                                        id="supportYes" value="1" {{ old('is_support',
+                                                        $inspection->is_support ?? '') == '1'
+                                                    ? 'checked' : '' }}>
+                                                    <label class="form-check-label" for="supportYes">Sokong</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="is_support"
+                                                        id="supportNo" value="0" {{ old('is_support',
+                                                        $inspection->is_support ?? '') == '0'
+                                                    ? 'checked' : '' }}>
+                                                    <label class="form-check-label" for="supportNo">Tidak
+                                                        Sokong</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Ulasan -->
+                                            <div class="card-header mb-3 pl-0">
+                                                <h4 class="fw-bold mb-0">Ulasan</h4>
+                                                <small class="text-muted">Sila berikan ulasan berkaitan
+                                                    pemeriksaan</small>
+                                            </div>
+                                            <div class="mb-4">
+                                                <textarea class="form-control" name="inspection_summary" rows="4"
+                                                    placeholder="Masukkan ulasan...">{{ old('inspection_summary', $inspection->inspection_summary ?? '') }}</textarea>
+                                            </div>
+
+                                        </form>
+                                    </div>
 
                                 </div>
 
+                                {{-- card --}}
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="card-footer">
+                        <div class="d-flex justify-content-end gap-3">
+                            <!-- Back and Next Buttons -->
+                            <div class="d-flex gap-3">
+                                <button id="backTabBtn" type="button" class="btn btn-light"
+                                    style="width:120px">Kembali</button>
+
+                                <!-- Simpan Buttons for Each Tab -->
+                                <button id="simpanBtn1" type="submit" class="btn btn-warning" form="form-tab1"
+                                    style="width:120px; display:none">Simpan</button>
+                                <button id="simpanBtn2" type="submit" class="btn btn-warning" form="form-tab2"
+                                    style="width:120px; display:none">Simpan</button>
+                                <button id="simpanBtn3" type="submit" class="btn btn-warning" form="form-tab3"
+                                    style="width:120px; display:none">Simpan</button>
+                                <button id="simpanBtn4" type="submit" class="btn btn-warning" form="form-tab4"
+                                    style="width:120px; display:none">Simpan</button>
+                                <button id="simpanBtn5" type="submit" class="btn btn-warning" form="form-tab5"
+                                    style="width:120px; display:none">Simpan</button>
+
+                                <button id="nextTabBtn" type="button" class="btn btn-light"
+                                    style="width:120px">Seterusnya</button>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="d-flex gap-3">
+                                <!-- Final Submission Form -->
+                                <form id="form-submit-final"
+                                    action="{{ route('pindahPangkalan.laporanLpi-03.store', $application->id) }}"
+                                    method="POST">
+                                    @csrf
+                                </form>
+
+                                <!-- Hantar Button -->
+                                <button id="hantarBtn" type="submit" class="btn btn-success" form="form-submit-final"
+                                    style="width:120px; display:none">Hantar</button>
                             </div>
                         </div>
 
-                        <div class="card-footer">
-                            <div class="d-flex justify-content-end gap-3">
-                                <!-- Back and Next Buttons -->
-                                <div class="d-flex gap-3">
-                                    <button id="backTabBtn" type="button" class="btn btn-dark" style="width:120px"><i class="fa fa-arrow-left"></i> Kembali</button>
-
-                                    <!-- Simpan Buttons for Each Tab -->
-                                    <button id="simpanBtn1" type="submit" class="btn btn-primary" form="form-tab1"style="width:120px; display:none"><i class="fa fa-save"></i> Simpan</button>
-                                    <button id="simpanBtn2" type="submit" class="btn btn-primary" form="form-tab2"style="width:120px; display:none"><i class="fa fa-save"></i> Simpan</button>
-                                    <button id="simpanBtn3" type="submit" class="btn btn-primary" form="form-tab3"style="width:120px; display:none"><i class="fa fa-save"></i> Simpan</button>
-                                    <button id="simpanBtn4" type="submit" class="btn btn-primary" form="form-tab4"style="width:120px; display:none"><i class="fa fa-save"></i> Simpan</button>
-                                    <button id="simpanBtn5" type="submit" class="btn btn-primary" form="form-tab5"style="width:120px; display:none"><i class="fa fa-save"></i> Simpan</button>
-
-                                    <button id="nextTabBtn" type="button" class="btn btn-light" style="width:130px">Seterusnya <i class="fa fa-arrow-right"></i></button>
-                                </div>
-
-                                <!-- Action Buttons -->
-                                <div class="d-flex gap-3">
-                                    <!-- Final Submission Form -->
-                                    <form id="form-submit-final" onsubmit="sessionStorage.removeItem('lastSavedTab')"
-                                        action="{{ route('pindahPangkalan.laporanLpi-03.store', $application->id) }}"
-                                        method="POST">
-                                        @csrf
-                                    </form>
-
-                                    <!-- Hantar Button -->
-                                    <button id="hantarBtn" type="submit" class="btn btn-success"
-                                        form="form-submit-final" style="width:120px; display:none" ><i class="fa fa-paper-plane"></i> Hantar</button>
-                                </div>
-                            </div>
-
-                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+</div>
 </div>
 </div>
 
@@ -1404,65 +1709,96 @@
         }
 </script>
 
+{{-- Tab --}}
 <script>
     let currentTab = 1;
-    const totalTabs = 5;
+        const totalTabs = 5;
 
-    // Restore last saved tab from sessionStorage
-    document.addEventListener("DOMContentLoaded", () => {
-        const lastTab = sessionStorage.getItem("lastSavedTab");
-        if (lastTab) {
-            currentTab = parseInt(lastTab);
+        function toggleButtons() {
+            // Toggle Simpan buttons
+            for (let i = 1; i <= totalTabs; i++) {
+                document.getElementById(`simpanBtn${i}`).style.display = (currentTab === i) ? "inline-block" : "none";
+            }
+
+            // Toggle Hantar button
+            document.getElementById("hantarBtn").style.display = (currentTab === totalTabs) ? "inline-block" : "none";
         }
 
-        showTab(currentTab);
-        toggleButtons();
-    });
+        document.getElementById("nextTabBtn").addEventListener("click", () => {
+            if (currentTab === totalTabs) return alert("Ini adalah tab terakhir.");
 
-    function showTab(tabIndex) {
-        for (let i = 1; i <= totalTabs; i++) {
-            document.getElementById(`tab${i}-link`)?.classList.remove("active");
-            document.getElementById(`content-tab${i}`)?.classList.remove("show", "active");
-        }
+            document.getElementById(`tab${currentTab}-link`).classList.remove("active");
+            document.getElementById(`content-tab${currentTab}`).classList.remove("show", "active");
 
-        document.getElementById(`tab${tabIndex}-link`)?.classList.add("active");
-        document.getElementById(`content-tab${tabIndex}`)?.classList.add("show", "active");
+            currentTab++;
 
-        sessionStorage.setItem("lastSavedTab", tabIndex);
-    }
+            document.getElementById(`tab${currentTab}-link`).classList.add("active");
+            document.getElementById(`content-tab${currentTab}`).classList.add("show", "active");
 
-    function toggleButtons() {
-        for (let i = 1; i <= totalTabs; i++) {
-            const btn = document.getElementById(`simpanBtn${i}`);
-            if (btn) btn.style.display = (currentTab === i) ? "inline-block" : "none";
-        }
+            toggleButtons();
+        });
 
-        const hantarBtn = document.getElementById("hantarBtn");
-        if (hantarBtn) hantarBtn.style.display = (currentTab === totalTabs) ? "inline-block" : "none";
+        document.getElementById("backTabBtn").addEventListener("click", () => {
+            if (currentTab === 1) return alert("Ini adalah tab pertama.");
 
-        const backBtn = document.getElementById("backTabBtn");
-        if (backBtn) backBtn.style.display = (currentTab === 1) ? "none" : "inline-block";
+            document.getElementById(`tab${currentTab}-link`).classList.remove("active");
+            document.getElementById(`content-tab${currentTab}`).classList.remove("show", "active");
 
-        const nextBtn = document.getElementById("nextTabBtn");
-        if (nextBtn) nextBtn.style.display = (currentTab === totalTabs) ? "none" : "inline-block";
-    }
+            currentTab--;
 
-    document.getElementById("nextTabBtn")?.addEventListener("click", () => {
-        if (currentTab === totalTabs) return alert("Ini adalah tab terakhir.");
+            document.getElementById(`tab${currentTab}-link`).classList.add("active");
+            document.getElementById(`content-tab${currentTab}`).classList.add("show", "active");
 
-        currentTab++;
-        showTab(currentTab);
-        toggleButtons();
-    });
+            toggleButtons();
+        });
 
-    document.getElementById("backTabBtn")?.addEventListener("click", () => {
-        if (currentTab === 1) return alert("Ini adalah tab pertama.");
-
-        currentTab--;
-        showTab(currentTab);
-        toggleButtons();
-    });
+        toggleButtons(); // Init
 </script>
+{{--
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const dynamicTable = document.getElementById('dynamicTable');
+        const addRowButton = document.getElementById('addRowButton');
+        // Add Row Functionality
+        addRowButton.addEventListener('click', function() {
+            const newRow = document.createElement('tr');
+            newRow.innerHTML = `
+<td></td>
+<td>
+    <select required class="form-select" name="new_peralatan[]">
+        <option selected disabled>Pilih Peralatan</option>
+        @foreach ($equipmentFound2 as $equip)
+        <option value="{{ $equip->id }}">{{ $equip->name }}</option>
+@endforeach
+</select>
+</td>
+<td><input class="form-control" name="new_kuantiti[]" type="number" placeholder="Kuantiti"></td>
+<td><button class="btn btn-danger btn-remove col-md" type="button">Padam</button></td>
+`;
+
+dynamicTable.tBodies[0].appendChild(newRow);
+updateRowNumbers(); // Update row numbers after adding a new row
+});
+
+// Remove Row Functionality
+dynamicTable.addEventListener('click', function(e) {
+if (e.target.classList.contains('btn-remove')) {
+e.target.closest('tr').remove();
+updateRowNumbers(); // Update row numbers after removing a row
+}
+});
+// Function to Update Row Numbers
+function updateRowNumbers() {
+const rows = dynamicTable.tBodies[0].rows;
+Array.from(rows).forEach((row, index) => {
+row.cells[0].textContent = `${index + 1}.`;
+});
+}
+// Initialize row numbers on page load
+updateRowNumbers();
+});
+
+</script> --}}
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {

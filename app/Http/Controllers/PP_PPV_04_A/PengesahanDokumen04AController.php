@@ -65,9 +65,7 @@ class PengesahanDokumen04AController extends Controller
         // then fall back to any latest log for this application.
         $log = ppv04aVesselLog::where('application_id', $id)
             ->where('is_active', 1)
-            ->where(function ($q) {
-                $q->where('sequence_no', '101')->orWhereNull('sequence_no');
-            })
+            ->where(function($q){ $q->where('sequence_no', '101')->orWhereNull('sequence_no'); })
             ->orderBy('created_at', 'desc')
             ->first();
 
@@ -234,14 +232,7 @@ class PengesahanDokumen04AController extends Controller
                     'updated_at' => now(),
                 ]);
                 $finalSequenceNo = '102';
-                // $this->generateAndSendSuratGA($application, $request->input('nombor_pengesahan_dokumen'), 'LULUS');
-                $this->generateAndSendSuratGA(
-                    $application,
-                    $request->input('nombor_pengesahan_dokumen'),
-                    'LULUS',
-                    $validated['ulasan_pkej'] ?? null
-                );
-
+                $this->generateAndSendSuratGA($application, $request->input('nombor_pengesahan_dokumen'), 'LULUS');
                 $successMsg = 'Pengesahan berjaya dihantar! Emel surat GA telah dihantar.';
             } elseif ($flag === -1) { // Tidak Sah
                 $status100Id = DB::table('code_masters')->where('type', 'ppv04a-BDN')->where('code', '100')->value('id');
@@ -314,7 +305,7 @@ class PengesahanDokumen04AController extends Controller
     public function viewDocument(Request $request)
     {
         $request->validate([
-            'uuid' => 'required|string',
+            'uuid'  => 'required|string',
             'field' => 'required|string',
         ]);
 
@@ -332,7 +323,7 @@ class PengesahanDokumen04AController extends Controller
     public function downloadDocument(Request $request)
     {
         $request->validate([
-            'uuid' => 'required|string',
+            'uuid'  => 'required|string',
             'field' => 'required|string',
         ]);
 
@@ -348,20 +339,15 @@ class PengesahanDokumen04AController extends Controller
     {
         $map = [
             'general_arrangement_file' => 'general_arrangement_path',
-            'surat_tempahan_file' => 'appointment_shipyard_letter_path',
+            'surat_tempahan_file'      => 'appointment_shipyard_letter_path',
         ];
         $field = $map[$requestedField] ?? $requestedField;
         return $app->{$field} ?? null;
     }
 
-    private function generateAndSendSuratGA($application, $approvalNo, $status, $ulasan)
+    private function generateAndSendSuratGA($application, $approvalNo, $status = 'LULUS', $ulasan = null)
     {
         try {
-
-            if (!$ulasan) {
-                $ulasan = "Tiada Ulasan";
-            }
-
             // Prepare data for the email template
             $data = [
                 'application' => $application,
@@ -382,77 +368,34 @@ class PengesahanDokumen04AController extends Controller
             $filePath = 'surat_ga/' . $fileName;
             Storage::disk('public')->put($filePath, $pdfContent);
 
-            // Save to archive table (PPV04A version)
+            // Save to archive table
             ppv04aVesselArchive::create([
                 'application_id' => $application->id,
                 'file_path' => $filePath,
                 'file_name' => $fileName,
             ]);
 
-            // Send email (PPV04A mailable)
+            // Send email
             Mail::to($application->user->email)->send(new JanaSuratGAppv04a($data));
 
             Log::info('Surat GA generated and sent successfully for application: ' . $application->id . ' with status: ' . $status);
 
         } catch (\Exception $e) {
-
             Log::error('Error generating/sending Surat GA: ' . $e->getMessage());
             throw $e;
         }
     }
 }
 
-//     private function generateAndSendSuratGA($application, $approvalNo, $status = 'LULUS', $ulasan = null)
-//     {
-//         try {
-//             // Prepare data for the email template
-//             $data = [
-//                 'application' => $application,
-//                 'date' => Carbon::now()->format('d/m/Y'),
-//                 'staff_name' => Auth::user()->name,
-//                 'meeting_title' => 'KEPUTUSAN PELAN LAKARAN VESEL (SGA)',
-//                 'ga_no' => $approvalNo,
-//                 'status' => $status,
-//                 'ulasan' => $ulasan,
-//             ];
-
-//             // Generate PDF using existing template
-//             $pdf = Pdf::loadView('mail.JanaSuratGAppv04a', $data);
-//             $pdfContent = $pdf->output();
-
-//             // Save PDF to storage
-//             $fileName = 'Surat_GA_' . $application->vessel->no_pendaftaran . '_' . date('Y-m-d_H-i-s') . '.pdf';
-//             $filePath = 'surat_ga/' . $fileName;
-//             Storage::disk('public')->put($filePath, $pdfContent);
-
-//             // Save to archive table
-//             ppv04aVesselArchive::create([
-//                 'application_id' => $application->id,
-//                 'file_path' => $filePath,
-//                 'file_name' => $fileName,
-//             ]);
-
-//             // Send email
-//             Mail::to($application->user->email)->send(new JanaSuratGAppv04a($data));
-
-//             Log::info('Surat GA generated and sent successfully for application: ' . $application->id . ' with status: ' . $status);
-
-//         } catch (\Exception $e) {
-//             Log::error('Error generating/sending Surat GA: ' . $e->getMessage());
-//             throw $e;
-//         }
-//     }
-// }
 
 
-
-/**
- * Miza-style index:
- * - Filters: application_type_id = codeId('ZONC-BDN','APPLICATION_TYPE'), sequence_no = '102'
- * - Eager loads user, vessel
- * - Paginate(10)
- * - Passes $reviews to blade (like Miza)
- */
+    /**
+     * Miza-style index:
+     * - Filters: application_type_id = codeId('ZONC-BDN','APPLICATION_TYPE'), sequence_no = '102'
+     * - Eager loads user, vessel
+     * - Paginate(10)
+     * - Passes $reviews to blade (like Miza)
+     */
 //     public function index()
 //     {
 //         $typeId = $this->codeId('ZONC-BDN', 'APPLICATION_TYPE');
@@ -716,7 +659,7 @@ class PengesahanDokumen04AController extends Controller
 
 // class PengesahanDokumen04AController extends Controller
 // {
-
+ 
 //     public function index()
 //     {
 //         $applications = permohonan_04a::orderByDesc('created_at')->paginate(10);

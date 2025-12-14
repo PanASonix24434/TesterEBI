@@ -54,6 +54,7 @@ class PermohonanController extends Controller
      */
     public function create()
     {
+<<<<<<< HEAD
         $user = Auth::user();
         
         // Check if user is a vessel manager (ProfileUser) or regular user
@@ -70,6 +71,10 @@ class PermohonanController extends Controller
             $vessels = Vessel::where('user_id', $user->id)->orderBy('no_pendaftaran')->get();
         }
         
+=======
+        $user = User::find(Auth::id());
+        $vessels = Vessel::where('user_id',$user->id)->orderBy('no_pendaftaran')->get();
+>>>>>>> testerebi/pali_MS04&MS05_2
         return view('app.kru.kru01.create', [
             'vessels' => $vessels,
             'isVesselManager' => $isVesselManager,
@@ -94,6 +99,7 @@ class PermohonanController extends Controller
             'icNum.max' => 'No. Kad Pengenalan mestilah 12 digit.',
         ]);
 
+<<<<<<< HEAD
         //age validation (run before transaction to avoid leaking DB::beginTransaction)
         $ic_first_6_digit = substr($request->icNum, 0, 6);
         $date = Carbon::createFromFormat('ymd', $ic_first_6_digit);
@@ -108,6 +114,8 @@ class PermohonanController extends Controller
             return redirect()->back()->withInput()->with('alert', 'Kru telah berada di atas vesel berkenaan !!');
         }
 
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
         DB::beginTransaction();
 
         try {
@@ -115,11 +123,23 @@ class PermohonanController extends Controller
             $appType = KruApplicationType::where('code','KRU01')->first();
             $status_id = $helper->getCodeMasterIdByTypeName('kru_application_status','DISIMPAN');
 
+<<<<<<< HEAD
+=======
+            //age validation
+            $ic_first_6_digit = substr($request->icNum, 0, 6);
+            $date = Carbon::createFromFormat('ymd', $ic_first_6_digit);
+            $age = $date->age;
+            if($age<18){
+                return redirect()->back()->withInput()->with('alert', 'Kru yang berumur 18 tahun dan keatas sahaja boleh memohon untuk menjadi nelayan !!');
+            }
+            
+>>>>>>> testerebi/pali_MS04&MS05_2
             $app = new KruApplication();
             $app->kru_application_type_id = $appType->id;
             $app->user_id = $request->user()->id;
             $app->kru_application_status_id = $status_id;
             $app->vessel_id = $request->selVessel;
+<<<<<<< HEAD
             
             // Add user type information for marine applications
             $user = $request->user();
@@ -130,6 +150,8 @@ class PermohonanController extends Controller
                 $app->applicant_type = 'regular_user';
                 $app->profile_user_id = null;
             }
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
 
             //set application type based on existing nelayan data
             if($appliedNelayan == null){
@@ -137,6 +159,12 @@ class PermohonanController extends Controller
             }
             else{
                 $app->application_type = 'GANTI KRU';
+<<<<<<< HEAD
+=======
+                if($appliedNelayan->vessel_id == $request->selVessel){
+                    return redirect()->back()->withInput()->with('alert', 'Kru telah berada di atas vesel berkenaan !!');
+                }
+>>>>>>> testerebi/pali_MS04&MS05_2
             }
             // $vessel_entity = Vessel::find($request->selVessel)->entity_id;
             $app->created_by = Auth::id();

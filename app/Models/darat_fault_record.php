@@ -23,14 +23,11 @@ class darat_fault_record extends Model
         'method_section',
         'decision',
         'method',
-        'case_number',            
-        'document_path',    
         'is_active',
         'created_by',
         'updated_by',
         'deleted_by',
     ];
-    
 
     protected $casts = [
         'is_active'  => 'boolean',

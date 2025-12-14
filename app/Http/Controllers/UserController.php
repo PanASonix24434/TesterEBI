@@ -54,6 +54,7 @@ class UserController extends Controller
         /*if (!empty($filter)) {
             Audit::log('users', 'search', json_encode(['filter' => $filter]));
 
+<<<<<<< HEAD
             $users->whereHas('roles', function ($query) use ($filter) {
                     $query->where('name', 'like', '%'.$filter.'%'); 
                 })
@@ -61,6 +62,15 @@ class UserController extends Controller
                 ->orWhere('username', 'like', '%'.$filter.'%')
                 ->orWhere('email', 'like', '%'.$filter.'%');
         }*/
+=======
+            $users->whereHas('roles', function ($query) use ($filterSelRole) {
+                    $query->where('name', 'like', '%'.$filterSelRole.'%'); 
+                });
+                // ->orWhere('name', 'like', '%'.$filter.'%')
+                // ->orWhere('username', 'like', '%'.$filter.'%')
+                // ->orWhere('email', 'like', '%'.$filter.'%');
+        }
+>>>>>>> testerebi/pali_MS04&MS05_2
 
         if (!empty($filterName)) {
             $users->where('name', 'like', '%'.$filterName.'%');

@@ -76,6 +76,40 @@
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-6">
+<<<<<<< HEAD
+=======
+                                                    <div class="mb-5">
+                                                        <label for="vessel" class="form-label">No. Pendaftaran Vesel Yang Diuruskan</label>
+                                                        <select id="vessel" class="form-control select2bs4" name="vessel[]" required multiple>
+                                                            @foreach ($vessels as $vessel)
+                                                                <option value="{{ $vessel->id }}"{{ in_array($vessel->id, old('vessel', $application->vessels()->pluck('id')->toArray())) ? ' selected' : '' }}>{{ $vessel->vessel_no.' (Zon '.$vessel->zone.')' }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                        @error('vessel')
+                                                            <div class="invalid-feedback">
+                                                                {{ $message }}
+                                                            </div>
+                                                        @enderror
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="mb-5">
+                                                        <label for="email" class="form-label">Alamat Emel</label>
+                                                        <input id="email" type="email" class="form-control" name="email" placeholder="Alamat Emel"  value="{{ old('email', $profile->email) }}" required>
+                                                        @error('email')
+                                                            <div class="invalid-feedback">
+                                                                {{ $message }}
+                                                            </div>
+                                                        @enderror
+                                                    </div>
+                                                    <div class="mb-5 mt-5">
+                                                        <label class="form-label text-danger">
+                                                            Emel ini akan digunakan untuk semua urusan pelesenan. Sila pastikan emel ini sentiasa aktif. Sebarang perubahan emel perlu dikemaskini di bahagian profil.
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+>>>>>>> testerebi/pali_MS04&MS05_2
                                                     <div class="mb-5">
                                                         <label for="vessel" class="form-label">No. Pendaftaran Vesel Yang Diuruskan</label>
                                                         <select id="vessel" class="form-control select2bs4" name="vessel[]" required multiple>
@@ -90,6 +124,7 @@
                                                         @enderror
                                                     </div>
                                                 </div>
+<<<<<<< HEAD
                                                 <div class="col-lg-6">
                                                     <div class="mb-5">
                                                         <label for="email" class="form-label">Alamat Emel</label>
@@ -124,6 +159,8 @@
                                                         @enderror
                                                     </div>
                                                 </div>
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
                                             </div>
                                             <div class="row">
                                                 <div class="col-12 mb-4">
@@ -146,7 +183,33 @@
                                                             <i class="fas fa-times text-danger"></i>
                                                         </a>
                                                     @endif
+<<<<<<< HEAD
                                                     <input id="surat_wakil_kuasa" type="file" class="form-control upload-file{{ $profile->document ? ' d-none' : '' }}" name="surat_wakil_kuasa"{{ $profile->document ? '' : ' required' }}>
+=======
+                                                    @error('ic_copy')
+                                                        <div class="invalid-feedback">
+                                                            {{ $message }}
+                                                        </div>
+                                                    @enderror
+                                                </div>
+                                            </div>
+                                            <div class="row mb-5">
+                                                <div class="col-lg-4">
+                                                    <label for="surat_wakil_kuasa" class="form-label">Surat Wakil Kuasa daripada Pemilik kepada Pengurus Vesel<br />(bagi vesel A/B)</label>
+                                                </div>
+                                                <div class="col-lg-8">
+                                                    <a href="{{ $application->surat_wakil_kuasa_daripada_pemilik_kepada_pengurus_vesel_url }}" class="uploaded-file{{ $application->surat_wakil_kuasa_daripada_pemilik_kepada_pengurus_vesel_url ? '' : ' d-none' }}" target="_blank">
+                                                        {{ basename($application->surat_wakil_kuasa_daripada_pemilik_kepada_pengurus_vesel_url) }}&nbsp;&nbsp;
+                                                    </a>
+                                                    @if (!$application->isSubmitted())
+                                                        <a href="javascript:void(0);" class="uploaded-file{{ $application->surat_wakil_kuasa_daripada_pemilik_kepada_pengurus_vesel_url ? '' : ' d-none' }}" onclick="deleteDocument(this);"
+                                                            data-url="{{ route('attachment.destroy', $application->surat_wakil_kuasa_daripada_pemilik_kepada_pengurus_vesel_id) }}"
+                                                            data-text="Surat wakil kuasa ini akan dipadam.">
+                                                            <i class="fas fa-times text-danger"></i>
+                                                        </a>
+                                                    @endif
+                                                    <input id="surat_wakil_kuasa" type="file" class="form-control upload-file{{ $application->surat_wakil_kuasa_daripada_pemilik_kepada_pengurus_vesel_url ? ' d-none' : '' }}" name="surat_wakil_kuasa">
+>>>>>>> testerebi/pali_MS04&MS05_2
                                                     @error('surat_wakil_kuasa')
                                                         <div class="invalid-feedback">
                                                             {{ $message }}

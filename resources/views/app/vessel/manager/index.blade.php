@@ -14,7 +14,11 @@
                     <div class="col-lg-12 col-md-12 col-12">
                         <!-- Page header -->
                         <div class="mb-5">
+<<<<<<< HEAD
                             <h3 class="mb-0">Senarai Pengurus Vesel</h3>
+=======
+                            <h3 class="mb-0"> Senarai Pengurus Vesel</h3>
+>>>>>>> testerebi/pali_MS04&MS05_2
                         </div>
                     </div>
                 </div>

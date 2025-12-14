@@ -48,10 +48,7 @@
 					<table style="width: 100%;">
 						<tr>
 							<td style="text-align: center;">
-								<img src="{{ public_path('images/kru/jata_logo_with_text.png') }}" alt="Jata Logo" style="height: 130px;">
-								<!-- <img src="{{ public_path('images/kru/jata_negara.png') }}" alt="Jata Logo" style="height: 130px;"> -->
-								<!-- <img src="{{ public_path('images/kru/dof_logo.png') }}" alt="Dof Logo" style="height: 130px;"> -->
-								<!-- <img src="{{ public_path('images/kru/logo_dof.png') }}" alt="DOF Logo" height="100"> -->
+								<img src="{{ public_path('images/kru/logo_dof.png') }}" alt="DOF Logo" height="100">
 							</td>
 						</tr>
 					</table>
@@ -84,7 +81,7 @@
 					</div>
 					<br/>
 					<div class="row">
-						<div style="text-align: justify;">3.&nbsp;&nbsp;&nbsp;&nbsp;Surat kelulusan ini tertakluk kepada tempoh <b>SAH PLKS JANGKA PENDEK BAGI SETIAP KRU</b>.</div>
+						<div style="text-align: justify;">3.&nbsp;&nbsp;&nbsp;&nbsp;Surat kelulusan ini tertakluk kepada tempoh sah PLKS Jangka Pendek bagi setiap kru.</div>
 					</div>
 					<br/>
 					<div class="row">

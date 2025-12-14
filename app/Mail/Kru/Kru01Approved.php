@@ -28,7 +28,7 @@ class Kru01Approved extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Permohonan Kad Pendaftaran Nelayan (Tempatan / Pemastautin Tetap) dalam Sistem eLesen Perikanan Telah Diluluskan',
+            subject: 'Permohonan Kad Pendaftaran Nelayan dalam Sistem eLesen Perikanan Telah Diluluskan',
         );
     }
 

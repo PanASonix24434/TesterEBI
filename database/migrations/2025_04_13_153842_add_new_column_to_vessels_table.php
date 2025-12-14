@@ -12,6 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('vessels', function (Blueprint $table) {
+<<<<<<< HEAD
             if (!Schema::hasColumn('vessels', 'vessel_no')) {
                 $table->string('vessel_no');
             }
@@ -24,6 +25,12 @@ return new class extends Migration
             if (!Schema::hasColumn('vessels', 'end_date')) {
                 $table->dateTime('end_date')->nullable();
             }
+=======
+            // $table->string('vessel_no'); // Commented out to avoid duplicate column error
+            // $table->string('zone')->nullable(); // Commented out to avoid duplicate column error
+            // $table->dateTime('start_date')->nullable(); // Commented out to avoid duplicate column error
+            // $table->dateTime('end_date')->nullable(); // Commented out to avoid duplicate column error
+>>>>>>> testerebi/pali_MS04&MS05_2
         });
     }
 
@@ -33,6 +40,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('vessels', function (Blueprint $table) {
+<<<<<<< HEAD
             if (Schema::hasColumn('vessels', 'vessel_no')) {
                 $table->dropColumn('vessel_no');
             }
@@ -45,6 +53,9 @@ return new class extends Migration
             if (Schema::hasColumn('vessels', 'end_date')) {
                 $table->dropColumn('end_date');
             }
+=======
+            //
+>>>>>>> testerebi/pali_MS04&MS05_2
         });
     }
 };

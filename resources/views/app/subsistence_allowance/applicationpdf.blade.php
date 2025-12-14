@@ -44,26 +44,11 @@
 			<div class="card card-info">
 				<div class="card-body">
 					<!-- Page 1 -->
-					<table style="width: 100%; border: none; margin-bottom: 10px;">
-						<tr>
-							<!-- Left Logo -->
-							<td style="width: 20%; text-align: left; border: none;">
-								<img src="{{ public_path('images/jata - Copy.png') }}" alt="Left Logo" style="height: 50px;">
-							</td>
-
-							<!-- Center Title -->
-							<td style="width: 60%; text-align: center; border: none;">
-								<div style="font-size:14px; font-weight: bold;">Jabatan Perikanan Malaysia</div>
-								<div style="font-size:12px; font-weight: bold;">Kementerian Pertanian dan Keterjaminan Makanan</div>
-							</td>
-
-							<!-- Right Logo -->
-							<td style="width: 20%; text-align: right; border: none;">
-								<img src="{{ public_path('images/dof-logo.png') }}" alt="Right Logo" style="height: 50px;">
-							</td>
-						</tr>
-					</table>
-					<br>
+					<div style="text-align: center;">
+						<img src="{{ public_path('images/esh/dof_logo.png') }}" alt="DOF Logo" height="50">
+						<img src="{{ public_path('images/esh/jata_negara.png') }}" alt="Jata Negara" height="50">
+						<img src="{{ public_path('images/esh/moa_logo.png') }}" alt="MOA Logo" height="50">
+					</div>
 					<div style="text-align: center;">
 						<b>BORANG PERMOHONAN</b>
 					</div>
@@ -168,19 +153,19 @@
 						<tr>
 							<td style="vertical-align: text-top;">a.</td>
 							<td>
-								<div>Jumlah Tanggungan: {{$app->tot_allchild}} ORANG</div>
+								<div>Jumlah Tanggungan: {{$app->tot_allchild}} orang</div>
 								<table>
 									<tr>
 										<td>i.</td>
 										<td>Bil Anak</td>
 										<td>:</td>
-										<td>{{$app->tot_child}} ORANG</td>
+										<td>{{$app->tot_child}} orang</td>
 									</tr>
 									<tr>
 										<td>i.</td>
 										<td>Lain-lain</td>
 										<td>:</td>
-										<td>{{$app->tot_otherchild}} ORANG</td>
+										<td>{{$app->tot_otherchild}} orang</td>
 									</tr>
 								</table>
 							</td>
@@ -257,39 +242,29 @@
 							<td style="border: 1px solid black;"></td>
 						</tr>
 						<tr>
-							<td style="border: 1px solid black;"><b>Nama:</b></td>
-							<td style="border: 1px solid black;">)</td>
-							<td style="border: 1px solid black;"><b>Nama:</b></td>
-						</tr>
-						<tr>
-							<td style="border: 1px solid black;">{{$app->fullname}}</td>
-							<td style="border: 1px solid black;">)</td>
-							<td style="border: 1px solid black;"></td>
-						</tr>
-						<tr>
-							<td style="border: 1px solid black;"><b>Alamat:</b></td>
-							<td style="border: 1px solid black;">)</td>
-							<td style="border: 1px solid black;"><b>No.K/P:</b></td>
-						</tr>
-						<tr>
-							<td style="border: 1px solid black;">
-								<div>{{$app->address1}}</div>
-								@if (!empty($app->address2))
-									<div>{{$app->address2}}</div>
-								@endif
-								@if (!empty($app->address3))
-									<div>{{$app->address3}}</div>
-								@endif
-								<div>{{$app->postcode}} {{$app->city}}</div>
-								<div>{{$app->state_id != null ? strtoupper(Helper::getCodeMasterNameById($app->state_id)) : ''}}</div>
-							</td>
+							<td style="border: 1px solid black;">Nama:</td>
 							<td style="border: 1px solid black;">)</td>
 							<td style="border: 1px solid black;"></td>
 						</tr>
 						<tr>
 							<td style="border: 1px solid black;"></td>
 							<td style="border: 1px solid black;">)</td>
-							<td style="border: 1px solid black;"><b>Tarikh:</b></td>
+							<td style="border: 1px solid black;">Nama:</td>
+						</tr>
+						<tr>
+							<td style="border: 1px solid black;">Alamat:</td>
+							<td style="border: 1px solid black;">)</td>
+							<td style="border: 1px solid black;">No.K/P:</td>
+						</tr>
+						<tr>
+							<td style="border: 1px solid black;"></td>
+							<td style="border: 1px solid black;">)</td>
+							<td style="border: 1px solid black;">Tarikh:</td>
+						</tr>
+						<tr>
+							<td style="border: 1px solid black;"></td>
+							<td style="border: 1px solid black;">)</td>
+							<td style="border: 1px solid black;"></td>
 						</tr>
 						<tr>
 							<td style="border: 1px solid black;"></td>

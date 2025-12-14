@@ -26,7 +26,7 @@
                      <nav aria-label="breadcrumb" class="d-flex   justify-content-end">
                         <ol class="breadcrumb text-center">
                             {{-- <li class="breadcrumb-item">
-                                <a href="http://127.0.0.1:8000/baharuKadNelayan/sokonganUlasanR-09">{{ \Illuminate\Support\Str::ucfirst(strtolower($applicationType->name)) }}</a>
+                                <a href="http://127.0.0.1:8000/lesenTahunan/sokonganUlasanR-02">{{ \Illuminate\Support\Str::ucfirst(strtolower($applicationType->name)) }}</a>
                             </li> --}}
                             <li class="breadcrumb-item active">
                                 {{ \Illuminate\Support\Str::ucfirst(strtolower($applicationType->name)) }}
@@ -48,7 +48,6 @@
                                 </div>
 
                                 <div class="card-body">
-                                    <div class="table-responsive">
                                     <table class="table table-borderless">
                                         <thead class="table-light">
                                             <tr>
@@ -66,25 +65,25 @@
                                             <tr>
                                                 <th scope="row">{{ $loop->iteration }}</th>
                                                 <td>{{ $application->created_at->format('d/m/Y') }}</td> <!-- Updated Date Format -->
-                                                <td>{{ $application->applicationType->name_ms ?? 'TIDAK DIKETAHUI' }}</td>
+                                                <td>{{ $application->applicationType->name ?? 'Tidak Diketahui' }}</td>
                                                 <td>
                                                     <span class="btn col-md
                                                             @if (in_array($application->applicationStatus->code, $positiveFeedback)) bg-success
                                                             @elseif (in_array($application->applicationStatus->code, $negativeFeedback)) btn-warning
                                                             @else bg-secondary @endif
                                                         " style="pointer-events: none; cursor: default;">
-                                                        {{ $application->applicationStatus->name_ms ?? 'TIDAK DIKETAHUI' }}
+                                                        {{ $application->applicationStatus->name ?? 'Tidak Diketahui' }}
                                                     </span>
                                                 </td>
                                                 <td>{{ $application->no_rujukan }}</td>
                                                 <td>
                                                     <!-- Only show the button if the status code matches one of the feedback arrays -->
                                                     @if (in_array($application->applicationStatus->code, $negativeFeedback))
-                                                    <button class="btn btn-warning col-md" onclick="window.location.href='{{ route('baharuKadNelayan.sokonganUlasanR-09.create', $application->id) }}'">
+                                                    <button class="btn btn-warning col-md" onclick="window.location.href='{{ route('lesenTahunan.sokonganUlasanR-02.tidakLengkap', $application->id) }}'">
                                                         <i class="far fa-edit pr-1"></i>
                                                     </button>
                                                     @elseif (in_array($application->applicationStatus->code, $positiveFeedback))
-                                                    <button class="btn btn-primary col-md" onclick="window.location.href='{{ route('baharuKadNelayan.sokonganUlasanR-09.create', $application->id) }}'">
+                                                    <button class="btn btn-success col-md" onclick="window.location.href='{{ route('lesenTahunan.sokonganUlasanR-02.create', $application->id) }}'">
                                                         <i class="fa fa-search pr-1"></i>
                                                     </button>
                                                     @endif
@@ -93,12 +92,11 @@
                                             @endforeach
                                             @else
                                             <tr>
-                                                <td class="text-center" colspan="7">TIADA PERMOHONAN DITEMUI.</td>
+                                                <td class="text-center" colspan="6">Tiada permohonan ditemui.</td>
                                             </tr>
-                                           @endif
+                                            @endif
                                         </tbody>
                                     </table>
-                                </div>
 
                                 </div>
 

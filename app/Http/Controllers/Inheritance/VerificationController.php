@@ -20,12 +20,18 @@ class VerificationController extends Controller
     public function index()
     {
         if (request()->ajax()) {
+<<<<<<< HEAD
             $query = ProfilePentadbirHarta::join('vessels', 'vessels.id', '=', 'profile_pentadbir_hartas.vessel_id')
                 ->where('profile_pentadbir_hartas.status', ProfilePentadbirHarta::STATUS_SUBMITTED)
                 ->select([
                     'profile_pentadbir_hartas.*',
                     'vessels.vessel_no as vessel_no',
                 ]);
+=======
+
+            $query = ProfilePentadbirHarta::select('*'); // remove where() for now
+
+>>>>>>> testerebi/pali_MS04&MS05_2
 
             return datatables()->of($query)
                 ->addIndexColumn()

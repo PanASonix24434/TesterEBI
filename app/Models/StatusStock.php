@@ -15,11 +15,20 @@ class StatusStock extends Model
         'dokumen_kelulusan_kpp',
         'fish_type_id',
         'fma',
+<<<<<<< HEAD
         'vesel_type',
         'zon_type',
         'selection_type',
         'jenis_sumber',
         'bilangan_stok',
+=======
+        'bilangan_stok',
+        'keputusan_kpp',
+        'surat_kelulusan',
+        'keputusan_kpp_by',
+        'kcl_review',
+        'pk_spt_decision',
+>>>>>>> testerebi/pali_MS04&MS05_2
         'dokumen_senarai_stok',
         'status',
         'pengesahan_status',

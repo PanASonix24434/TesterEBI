@@ -34,7 +34,7 @@ class SubPaySupportDistrictController extends Controller
         $lists = SubPayment::where('entity_id', $entity_id)->whereIn('status',['Dihantar','Disokong Daerah'])->sortable();
 
         return view('app.subsistence_allowance_payment.supportdistrict.index',  [
-            'lists' => $request->has('sort') ? $lists->paginate(10) : $lists->orderBy('created_at','desc')->paginate(10),
+            'lists' => $request->has('sort') ? $lists->paginate(10) : $lists->orderBy('created_at')->paginate(10),
             'entity_id' => $entity_id,
         ]);
     }

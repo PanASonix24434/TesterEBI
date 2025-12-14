@@ -5,29 +5,10 @@
     <meta charset="UTF-8">
     <title>Borang Permohonan Pendaftaran Nelayan Darat</title>
     <style>
-        @page {
-            margin-top: 80px;
-            margin-bottom: 80px;
-        }
-
-
         body {
             font-family: DejaVu Sans, sans-serif;
             font-size: 11px;
-            margin: 0;
-            padding: 0;
-        }
-
-        .page-footer {
-            position: fixed;
-            bottom: -60px;
-            /* Pull inside the printable area */
-            right: 0;
-            left: 0;
-            height: 50px;
-            text-align: right;
-            font-size: 9px;
-            color: #555;
+            margin: 20px;
         }
 
         h1,
@@ -47,6 +28,7 @@
             padding: 5px;
             vertical-align: top;
             border: 1px solid #000;
+            /* <-- This makes full border */
         }
 
         .section-title {
@@ -69,72 +51,15 @@
             margin: 0;
             padding-left: 20px;
         }
-
-        .watermark-image {
-            position: fixed;
-            top: 35%;
-            left: 20%;
-            opacity: 0.08;
-            z-index: -1;
-            width: 60%;
-            text-align: center;
-            /* transform: rotate(-30deg); */
-            pointer-events: none;
-        }
-
-        .watermark-image img {
-            width: 150%;
-        }
-
-        .keep-together {
-            page-break-inside: avoid;
-        }
-
-        .page-header {
-            position: fixed;
-            top: -60px;
-            left: 0;
-            right: 0;
-            height: 50px;
-            text-align: left;
-            font-size: 10px;
-        }
-
-        .page-header .document-number {
-            margin-right: 20px;
-        }
-
-       
     </style>
-
-
 </head>
 
 <body>
     <x-watermark />
 
-    <div class="watermark-image">
-        <img src="{{ public_path('images/doflogoonly.png') }}" alt="Watermark">
-    </div>
-
     <!-- HEADER SECTION - SEPARATE TABLE -->
-
-    <div class="page-header">
-        <div class="document-number">
-            No. Dokumen: {{ $documentPrintNumber }}
-        </div>
-    </div>
-    
-
-    <div class="page-footer">
-        <div>Dokumen ini adalah untuk kegunaan pihak Jabatan Perikanan Malaysia sahaja. Sebarang salinan atau penyalahgunaan adalah dilarang.</div>
-    </div>
-    
-
     <table style="width: 100%; border: none; margin-bottom: 10px;">
-
         <tr>
-
             <!-- Left Logo -->
             <td style="width: 20%; text-align: left; border: none;">
                 <img src="{{ public_path('images/jata - Copy.png') }}" alt="Left Logo" style="height: 50px;">
@@ -143,7 +68,7 @@
             <!-- Center Title -->
             <td style="width: 60%; text-align: center; border: none;">
                 <div style="font-size:14px; font-weight: bold;">Jabatan Perikanan Malaysia</div>
-                <div style="font-size:12px; font-weight: bold;">Kementerian Pertanian dan Keterjaminan Makanan</div>
+                <div style="font-size:12px; font-weight: bold;">Kementerian Keterjaminan Makanan Dan Asas Tani</div>
                 <div style="font-size:10x;">Borang Permohonan Pendaftaran Nelayan Darat</div>
             </td>
 
@@ -244,6 +169,7 @@
             <td class="no-border">: {{ isset($personalInfo['state']) ? strtoupper($personalInfo['state']) : '-' }}</td>
         </tr>
 
+
         <tr>
             <td colspan="2" class="section-title">MAKLUMAT JETI</td>
         </tr>
@@ -288,39 +214,39 @@
 
         {{-- Maklumat Peralatan --}}
         @if (!empty($mainEquipments) || !empty($additionalEquipments))
-            <tr>
-                <td colspan="2" class="section-title">MAKLUMAT PERALATAN</td>
-            </tr>
+        <tr>
+            <td colspan="2" class="section-title">MAKLUMAT PERALATAN</td>
+        </tr>
         @endif
 
         {{-- Peralatan Utama --}}
         @if (!empty($mainEquipments))
-            <tr class="no-border">
-                <td class="no-border" style="width: 35%;">Peralatan Utama</td>
-                <td class="no-border">
-                    :
-                    <ul style="margin: 0; padding-left: 15px;">
-                        @foreach ($mainEquipments as $equipment)
-                            <li>{{ $equipment['name'] ?? '-' }} ({{ $equipment['quantity'] ?? 0 }} unit)</li>
-                        @endforeach
-                    </ul>
-                </td>
-            </tr>
+        <tr class="no-border">
+            <td class="no-border" style="width: 35%;">Peralatan Utama</td>
+            <td class="no-border">
+                :
+                <ul style="margin: 0; padding-left: 15px;">
+                    @foreach ($mainEquipments as $equipment)
+                    <li>{{ $equipment['name'] ?? '-' }} ({{ $equipment['quantity'] ?? 0 }} unit)</li>
+                    @endforeach
+                </ul>
+            </td>
+        </tr>
         @endif
 
         {{-- Peralatan Tambahan --}}
         @if (!empty($additionalEquipments))
-            <tr class="no-border">
-                <td class="no-border">Peralatan Tambahan</td>
-                <td class="no-border">
-                    :
-                    <ul style="margin: 0; padding-left: 15px;">
-                        @foreach ($additionalEquipments as $equipment)
-                            <li>{{ $equipment['name'] ?? '-' }} ({{ $equipment['quantity'] ?? 0 }} unit)</li>
-                        @endforeach
-                    </ul>
-                </td>
-            </tr>
+        <tr class="no-border">
+            <td class="no-border">Peralatan Tambahan</td>
+            <td class="no-border">
+                :
+                <ul style="margin: 0; padding-left: 15px;">
+                    @foreach ($additionalEquipments as $equipment)
+                    <li>{{ $equipment['name'] ?? '-' }} ({{ $equipment['quantity'] ?? 0 }} unit)</li>
+                    @endforeach
+                </ul>
+            </td>
+        </tr>
         @endif
 
         {{-- Maklumat Vesel --}}
@@ -330,111 +256,98 @@
 
         {{-- <tr class="no-border">
             <td class="no-border" style="width: 35%;">Ada Vesel</td>
-            <td class="no-border">: {{ ($vesselData['has_vessel'] ?? '-') == 'yes' ? '' : 'TIDAK' }}</td>
+            <td class="no-border">: {{ ($vesselData['has_vessel'] ?? '-') == 'yes' ? '' : 'Tidak' }}</td>
         </tr> --}}
 
         @if(($vesselData['has_vessel'] ?? '') === 'yes')
-            <tr class="no-border">
-                <td class="no-border">No Pendaftaran</td>
-                <td class="no-border">: {{ $vesselData['vessel_registration_number'] ?? '-' }}</td>
-            </tr>
-            <tr class="no-border">
-                <td class="no-border">Jenis Kulit</td>
-                <td class="no-border">: {{ $vesselData['hull_type'] ?? '-' }}</td>
-            </tr>
-            <tr class="no-border">
-                <td class="no-border">Panjang</td>
-                <td class="no-border">: {{ $vesselData['length'] ?? '-' }} m</td>
-            </tr>
-            <tr class="no-border">
-                <td class="no-border">Lebar</td>
-                <td class="no-border">: {{ $vesselData['width'] ?? '-' }} m</td>
-            </tr>
-            <tr class="no-border">
-                <td class="no-border">Kedalaman</td>
-                <td class="no-border">: {{ $vesselData['depth'] ?? '-' }} m</td>
-            </tr>
-            <tr class="no-border">
-                <td class="no-border">Ada Enjin</td>
-                <td class="no-border">: {{ ($vesselData['has_engine'] ?? '-') == 'yes' ? 'YA' : 'TIDAK' }}</td>
-            </tr>
+        <tr class="no-border">
+            <td class="no-border">No Pendaftaran</td>
+            <td class="no-border">: {{ $vesselData['vessel_registration_number'] ?? '-' }}</td>
+        </tr>
+        <tr class="no-border">
+            <td class="no-border">Jenis Kulit</td>
+            <td class="no-border">: {{ $vesselData['hull_type'] ?? '-' }}</td>
+        </tr>
+        <tr class="no-border">
+            <td class="no-border">Panjang</td>
+            <td class="no-border">: {{ $vesselData['length'] ?? '-' }} m</td>
+        </tr>
+        <tr class="no-border">
+            <td class="no-border">Lebar</td>
+            <td class="no-border">: {{ $vesselData['width'] ?? '-' }} m</td>
+        </tr>
+        <tr class="no-border">
+            <td class="no-border">Kedalaman</td>
+            <td class="no-border">: {{ $vesselData['depth'] ?? '-' }} m</td>
+        </tr>
+        <tr class="no-border">
+            <td class="no-border">Ada Enjin</td>
+            <td class="no-border">: {{ ($vesselData['has_engine'] ?? '-') == 'yes' ? 'Ya' : 'Tidak' }}</td>
+        </tr>
 
-            @if(($vesselData['has_engine'] ?? '') === 'yes')
-                <tr class="no-border">
-                    <td class="no-border">Jenama Enjin</td>
-                    <td class="no-border">: {{ $vesselData['engine_brand'] ?? '-' }}</td>
-                </tr>
-                <tr class="no-border">
-                    <td class="no-border">Model Enjin</td>
-                    <td class="no-border">: {{ $vesselData['engine_model'] ?? '-' }}</td>
-                </tr>
-                <tr class="no-border">
-                    <td class="no-border">Kapasiti Enjin</td>
-                    <td class="no-border">: {{ $vesselData['horsepower'] ?? '-' }}</td>
-                </tr>
-            @endif
+        @if(($vesselData['has_engine'] ?? '') === 'yes')
+        <tr class="no-border">
+            <td class="no-border">Jenama Enjin</td>
+            <td class="no-border">: {{ $vesselData['engine_brand'] ?? '-' }}</td>
+        </tr>
+        <tr class="no-border">
+            <td class="no-border">Model Enjin</td>
+            <td class="no-border">: {{ $vesselData['engine_model'] ?? '-' }}</td>
+        </tr>
+        <tr class="no-border">
+            <td class="no-border">Kapasiti Enjin</td>
+            <td class="no-border">: {{ $vesselData['horsepower'] ?? '-' }}</td>
+        </tr>
+        @endif
         @else
-            <tr class="no-border">
-                <td class="no-border">Jenis Pengangkutan</td>
-                <td class="no-border">: {{ $vesselData['transport_type'] ?? '-' }}</td>
-            </tr>
+        <tr class="no-border">
+            <td class="no-border">Jenis Pengangkutan</td>
+            <td class="no-border">: {{ $vesselData['transport_type'] ?? '-' }}</td>
+        </tr>
         @endif
 
+        <tr>
+            <td colspan="2" class="section-title">PERAKUAN PEMOHON</td>
+        </tr>
 
-        <tr class="keep-together">
-            <td colspan="2" style="padding: 0; border: none;">
-                <table style="width: 100%; border-collapse: collapse;">
-                    <tr>
-                        <td colspan="2" class="section-title">PERAKUAN PEMOHON</td>
-                    </tr>
-                    <tr>
-                        <td colspan="2" class="no-border" style="padding: 10px;">
-                            <p>
-                                Saya mengaku bahawa maklumat yang diberikan di atas adalah benar. Jika didapati maklumat
-                                yang
-                                diberikan ini palsu. Jabatan Perikanan Malaysia berhak menolak permohonan ini.
-                            </p>
+        <tr>
+            <td colspan="2" class="no-border">
 
+                <p>
+                    Saya mengaku bahawa maklumat yagn diberikan di atas adalah bena. Jika didapati maklumat yang
+                    diberikan ini palsu. Jabatan Perikanan Malaysia berhak menolak menolak permohonan ini.
+                </p>
+                <br>
+
+                <br>
+                <table style="width: 100%; border: none;">
+                    <tr>
+                        <td style="width: 50%; text-align: left; border: none;">
+                            <strong>Tandatangan :</strong> ________________________
                             <br>
-
-                            <table style="width: 100%; border: none;">
-                                <tr>
-                                    <td style="width: 50%; text-align: left; border: none;">
-                                        <strong>Tandatangan :</strong> ________________________
-                                        <br>
-                                        <small>Nama :
-                                        </small>{{ isset($personalInfo['name']) ? strtoupper($personalInfo['name']) : '-' }}
-                                    </td>
-                                    <td style="width: 50%; text-align: right; border: none;">
-                                        <strong>Tarikh :</strong>
-                                        <span
-                                            style="display: inline-block; border-bottom: 1px solid #000; min-width: 150px; text-align: center;">
-                                            {{ \Carbon\Carbon::now()->format('d/m/Y') }}
-                                        </span>
-                                    </td>
-                                </tr>
-                            </table>
+                            <small>Nama : </small>
+                        </td>
+                        <td style="width: 50%; text-align: right; border: none;">
+                            <strong>Tarikh :</strong> ________________________
                         </td>
                     </tr>
                 </table>
+                <br>
             </td>
         </tr>
 
-
-
         <tr>
-            <td colspan="2" class="section-title">PERAKUAN PENGESAHAN</td>
+            <td colspan="2" class="section-title">PERAKUAN PENGESAH</td>
         </tr>
 
         <tr>
             <td colspan="2" class="no-border">
                 <p>
-                    Saya <strong> Pengerusi Jawatankuasa Kemajuan dan Keselamatan Kampung / Pengerusi Jawatankuasa
-                        Pembangunan
-                        dan Keselamatan Kampung (JPKK) /
-                        Pengerusi Jawatankuasa Pembangunan dan Keselamatan Kampung Persekutuan (JPKKP) /
-                        Pengerusi Majlis Pengurusan Komuniti Kampung (MPKK) / Pegawai Jabatan Kemajuan Orang Asli /
-                        Ketua Komuniti</strong> nelayan kawasan, dengan ini mengesahkan bahawa pemohon adalah merupakan
+                    Saya *Pengerusi Jawatankuasa Kemajuan dan Keselamatan Kampung / Pengerusi Jawatankuasa Pembangunan
+                    dan Keselamatan Kampung (JPKK) /
+                    Pengerusi Jawatankuasa Pembangunan dan Keselamatan Kampung Persekutuan (JPKKP) /
+                    Pengerusi Majlis Pengurusan Komuniti Kampung (MPKK) / Pegawai Jabatan Kemajuan Orang Asli /
+                    Ketua komuniti nelayan kawasan, dengan ini mengesahkan bahawa pemohon adalah merupakan
                     penduduk tetap kampung/kawasan seperti yang dinyatakan di ruangan Butiran Permohonan; dan
                 </p>
                 <br>
@@ -485,8 +398,6 @@
         </tr>
 
     </table>
-
-
 
 </body>
 

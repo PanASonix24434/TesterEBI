@@ -69,6 +69,10 @@
 
                                         <input type="hidden" name="uuid" value="{{ $application->id ?? '' }}">
 
+                                        @php
+                                            $suggestedDate = $kickoff?->suggested_date;
+                                            $suggestedTime = $kickoff?->meeting_time;
+                                        @endphp
                                         <div class="mb-4">
                                             <div class="mb-2">
                                                 <span class="form-section-title d-block">Cadangan Tarikh &amp; Masa Mesyuarat</span>
@@ -78,12 +82,12 @@
                                                 <div class="col-md-6">
                                                     <label for="meeting_date" class="fw-bold mb-1">Cadangan Tarikh<span class="text-danger">*</span></label>
                                                     <input type="date" class="form-control" id="meeting_date" name="meeting_date"
-                                                        min="{{ $today }}" value="{{ old('meeting_date') }}" required>
+                                                        min="{{ $today }}" value="{{ old('meeting_date', $suggestedDate ? $suggestedDate->format('Y-m-d') : '') }}" required>
                                                 </div>
                                                 <div class="col-md-6">
                                                     <label for="meeting_time" class="fw-bold mb-1">Cadangan Masa<span class="text-danger">*</span></label>
                                                     <input type="time" class="form-control" id="meeting_time" name="meeting_time"
-                                                        value="{{ old('meeting_time') }}" required>
+                                                        value="{{ old('meeting_time', $suggestedTime ? $suggestedTime->format('H:i') : '') }}" required>
                                                 </div>
                                             </div>
                                         </div>
@@ -91,7 +95,7 @@
                                         <div class="mb-4">
                                             <label for="shipyard_suggestion" class="fw-bold mb-1">Nama Limbungan<span class="text-danger">*</span></label>
                                             <input type="text" class="form-control" id="shipyard_suggestion" name="shipyard_suggestion"
-                                                value="{{ old('shipyard_suggestion') }}" required>
+                                                value="{{ old('shipyard_suggestion', $kickoff->shipyard_suggestion ?? '') }}" required>
                                         </div>
 
                                         <hr>

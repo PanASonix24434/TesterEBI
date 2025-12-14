@@ -56,7 +56,16 @@
                                             <div class="col-lg-6">
                                                 <div class="mb-5">
                                                     <label for="vessel" class="form-label">No. Pendaftaran Vesel Yang Diuruskan</label>
+<<<<<<< HEAD
                                                     <div class="text-muted">{{ $profile->managedVessels()->pluck('vessel_no')->implode(', ') }}</div>
+=======
+                                                    {{-- <div class="text-muted">{{ $application->vessels()->pluck('vessel_no')->implode(', ') }}</div> --}}
+                                                    <div class="text-muted">
+                                                        {{ $application->vessels()->get()->map(function ($vessel) {
+                                                            return $vessel->vessel_no.' (Zon '.$vessel->zone.')';
+                                                        })->implode(', ') }}
+                                                    </div>
+>>>>>>> testerebi/pali_MS04&MS05_2
                                                 </div>
                                             </div>
                                             <div class="col-lg-6">
@@ -83,6 +92,7 @@
                                                 <hr class="mt-0 text-info" style="border-top: 2px solid;">
                                             </div>
                                         </div>
+<<<<<<< HEAD
                                         <div class="row mb-2">
                                             <div class="col-lg-4">
                                                 <label for="surat_wakil_kuasa" class="form-label">Surat Wakil Kuasa daripada Pemilik kepada Pengurus Vesel</label>
@@ -91,6 +101,34 @@
                                                 <a href="{{ asset('storage/'.$profile->document) }}" class="{{ $profile->document ? '' : 'd-none' }}" target="_blank">
                                                     {{ basename($profile->document) }}</a>
                                                 </a>
+=======
+                                        <div class="row mb-5">
+                                            <div class="col-lg-4">
+                                                <label for="ic_copy" class="form-label">Salinan Kad Pengenalan</label>
+                                            </div>
+                                            <div class="col-lg-8">
+                                                @if ($application->ic_copy_url)
+                                                    <a href="{{ $application->ic_copy_url }}" target="_blank">
+                                                        {{ basename($application->ic_copy_url) }}
+                                                    </a>
+                                                @else
+                                                    <span class="text-muted">- Tiada -</span>
+                                                @endif
+                                            </div>
+                                        </div>
+                                        <div class="row mb-5">
+                                            <div class="col-lg-4">
+                                                <label for="surat_wakil_kuasa" class="form-label">Surat Wakil Kuasa daripada Pemilik kepada Pengurus Vesel<br />(bagi vesel A/B)</label>
+                                            </div>
+                                            <div class="col-lg-8">
+                                                @if ($application->surat_wakil_kuasa_daripada_pemilik_kepada_pengurus_vesel_url)
+                                                    <a href="{{ $application->surat_wakil_kuasa_daripada_pemilik_kepada_pengurus_vesel_url }}" class="{{ $application->surat_wakil_kuasa_daripada_pemilik_kepada_pengurus_vesel_url ? '' : 'd-none' }}" target="_blank">
+                                                        {{ basename($application->surat_wakil_kuasa_daripada_pemilik_kepada_pengurus_vesel_url) }}</a>
+                                                    </a>
+                                                @else
+                                                    <span class="text-muted">- Tiada -</span>
+                                                @endif
+>>>>>>> testerebi/pali_MS04&MS05_2
                                             </div>
                                         </div>
                                     </div>

@@ -40,7 +40,6 @@ use App\Models\NelayanDarat\darat_inspection_equipment;
 use App\Models\NelayanDarat\Jetty;
 use App\Models\NelayanDarat\River;
 use Illuminate\Support\Facades\File;
-use Symfony\Component\HttpFoundation\StreamedResponse;
 use Illuminate\Support\Facades\Storage;
 
 class sokonganUlasanController extends Controller
@@ -66,11 +65,12 @@ class sokonganUlasanController extends Controller
             ->whereHas('applicationType', function ($query) {
                 $query->where('code', $this->applicationTypeCode);
             })
-            // ->whereHas('user', function ($query) {
-            //     $query->where('entity_id', auth()->user()->entity_id);
-            // })
+            ->whereHas('user', function ($query) {
+                $query->where('entity_id', auth()->user()->entity_id);
+            })
             ->orderBy('created_at', 'desc')
             ->get();
+
 
         $applicationType = CodeMaster::getApplicationTypeByCode($this->applicationTypeCode);
 
@@ -124,7 +124,7 @@ class sokonganUlasanController extends Controller
             ->get();
 
         // Get the user details
-        $userDetail = ProfileUsers::where('user_id', $user->id)->where('is_active', 1)->latest()->first();
+        $userDetail = ProfileUsers::where('user_id', $user->id)->where('is_active', 1)->first();
 
         //
         // Retrieve the temporary application data (form data)
@@ -163,12 +163,15 @@ class sokonganUlasanController extends Controller
 
         $documents = $formData['tab6_document'] ?? [];
 
+        $declarations = LandingDeclaration::with([
+            'landingInfo.landingInfoActivities.landingActivitySpecies.species'
+        ])->where('user_id', $user->id)->get();
 
-
+        $info = LandingInfo::first();
+        $activities = $info->landingInfoActivities;
 
         $inspection = darat_vessel_inspection::where('user_id', $user->id)
             ->where('is_active', 1)
-            ->orderBy('created_at', 'desc') // sort by created_at descending
             ->get();
 
         return view('app.NelayanDarat.kadPendaftaran.pegawai.5_sokonganUlasan.create', compact(
@@ -189,10 +192,202 @@ class sokonganUlasanController extends Controller
             'additionalEquipments',
             'vesselInfo',
             'documents',
-
+            'declarations',
             'inspection'
         ));
     }
+
+    public function fetchData(Request $request, $id)
+    {
+        $application = darat_application::findOrFail($id);
+
+        $user = $application->user;
+
+        $pangkalan = darat_base_jetties::with(['state', 'district', 'river', 'jetty'])->where('user_id', $user->id)->first();
+
+        $year  = $request->input('year', date('Y'));
+        $month = $request->input('month', date('m'));
+
+        $fishingLogs = FishingLog_nd::where('user_id', $user->id)
+            ->whereYear('date', $year)
+            ->whereMonth('date', $month)
+            ->get();
+
+        $catchingLocations = CatchingLocation_nd::whereIn('fishing_log_id', $fishingLogs->pluck('fishing_log_id'))
+            ->select('district_name', 'river_name', DB::raw('COUNT(*) as total'))
+            ->groupBy('district_name', 'river_name')
+            ->get();
+
+        $fishLandings = FishLanding_nd::whereIn('fishing_log_id', $fishingLogs->pluck('fishing_log_id'))
+            ->join('fish_species_nds', 'fish_landing_nds.fish_species_id', '=', 'fish_species_nds.fish_species_id')
+            ->select(
+                'fish_species_nds.species_name',
+                'fish_landing_nds.fish_landing_id',
+                DB::raw('SUM(fish_landing_nds.total_weight_kg) as total_weight')
+            )
+            ->groupBy('fish_species_nds.species_name', 'fish_landing_nds.fish_landing_id')
+            ->get();
+
+        $fishType = FishLanding_nd::whereIn('fishing_log_id', $fishingLogs->pluck('fishing_log_id'))
+            ->join('fish_species_nds', 'fish_landing_nds.fish_species_id', '=', 'fish_species_nds.fish_species_id')
+            ->select(
+                'fish_species_nds.species_name',
+                DB::raw('SUM(fish_landing_nds.total_weight_kg) as total_weight')
+            )
+            ->groupBy('fish_species_nds.species_name')
+            ->get();
+
+        $salesData = SalesRecord_nd::whereIn('fish_landing_id', $fishLandings->pluck('fish_landing_id'))
+            ->join('fish_species_nds', 'sales_record_nds.fish_species_id', '=', 'fish_species_nds.fish_species_id')
+            ->select(
+                'fish_species_nds.species_name',
+                DB::raw('SUM(sales_record_nds.sold_weight_kg) as total_sold_weight'),
+                DB::raw('AVG(sales_record_nds.price_per_kg) as avg_price_per_kg'),
+                DB::raw('SUM(sales_record_nds.total_sale_amount) as total_sales')
+            )
+            ->groupBy('fish_species_nds.species_name')
+            ->get();
+
+        $daysOfOperation = FishingLog_nd::where('user_id', $user->id)
+            ->whereYear('date', $year)
+            ->whereMonth('date', $month)
+            ->distinct('date')
+            ->count();
+
+        return response()->json([
+            'daysOfOperation'   => $daysOfOperation,
+            'catchingLocations' => $catchingLocations,
+            'fishLandings'      => $fishLandings,
+            'salesData'         => $salesData,
+            'year'              => $year,
+            'month'             => $month,
+            'fishType'          => $fishType,
+            'pangkalan'         => $pangkalan,
+        ]);
+    }
+
+    // public function store(Request $request, $id)
+    // {
+    //     DB::beginTransaction();
+
+    //     try {
+    //         $request->validate([
+    //             'review_flag'   => 'required|boolean',
+    //             'decision_flag' => 'nullable|string|required_if:review_flag,1',
+    //             'remarks'       => 'required|string',
+    //             'fisherman_type'      => 'nullable|string',
+    //         ]);
+
+    //         $application = darat_application::with(['applicationType', 'user'])->findOrFail($id);
+    //         $user = $application->user;
+
+    //         $userDetails = $user->userDetail;
+
+    //         $entity = $user->entityUser;
+
+    //         $entityName = $entity->entity_name ?? 'Pejabat';
+
+    //         $statusCode = match ([$request->input('review_flag'), $request->input('decision_flag')]) {
+    //             ['1', '1'] => '808',
+    //             ['1', '0'] => '807-2',
+    //             ['0', null] => '807-1',
+    //             default => throw new \Exception('Invalid semakan (review_flag) or keputusan (decision_flag)'),
+    //         };
+
+    //         $statusId = CodeMaster::where('type', 'application_status')
+    //             ->where('code', $statusCode)
+    //             ->value('id');
+
+    //         $application->update([
+    //             'application_status_id' => $statusId,
+    //             'updated_by'            => auth()->id(),
+    //             'updated_at'            => now(),
+    //         ]);
+
+    //         $temp = darat_application_temp::firstOrCreate(
+    //             [
+    //                 'user_id' => $user->id,
+    //                 'status'  => 'pending',
+
+    //             ],
+    //             [
+    //                 'form_data'  => json_encode([]),
+    //                 'created_by' => $user->id,
+    //                 'updated_by' => $user->id,
+    //             ]
+    //         );
+
+    //         $data = json_decode($temp->form_data, true) ?? [];
+
+    //         // Ensure the tab2_fisherman_info array exists
+    //         if (!isset($data['tab2_fisherman_info']) || !is_array($data['tab2_fisherman_info'])) {
+    //             $data['tab2_fisherman_info'] = [];
+    //         }
+
+    //         // Append or update a key within the array
+    //         $data['tab2_fisherman_info']['fisherman_type_id'] = $request->fisherman_type;
+
+    //         $temp->form_data = json_encode($data);
+    //         $temp->updated_by = $user->id;
+    //         $temp->save();
+
+    //         darat_application_log::create([
+    //             'application_id'        => $application->id,
+    //             'application_status_id' => $statusId,
+    //             'remarks'               => $request->remarks,
+    //             'review_flag'           => $request->review_flag,
+    //             'decision_flag'         => $request->decision_flag ?? null,
+    //             'created_by'            => auth()->id(),
+    //             'is_active'             => true,
+    //         ]);
+
+    //         $uniquePin = null;
+    //         if ($request->decision_flag == '1') {
+    //             $uniquePin = $this->generateUniquePin();
+    //             darat_temporary_pin::create([
+    //                 'application_id' => $application->id,
+    //                 'pin_number'     => $uniquePin,
+    //                 'expires_at'     => now()->addDays(7),
+    //                 'created_by'     => auth()->id(),
+    //             ]);
+    //         }
+
+    //         if ($request->review_flag == '1') {
+    //             $resultMessage = match ($statusCode) {
+    //                 '808' => 'PERMOHONAN ANDA TELAH DI LULUSKAN.',
+    //                 '807-2' => 'PERMOHONAN TIDAK LULUS, SILA LAKUKAN RAYUAN.',
+    //                 default => 'STATUS PERMOHONAN TIDAK DIKETAHUI.',
+    //             };
+
+    //             $resultDetails = [
+    //                 'no_rujukan'       => $application->no_rujukan,
+    //                 'applicant_icno'   => $userDetails->identity_card_number ?? $user->username,
+    //                 'application_type' => $application->applicationType->name ?? 'Tidak Diketahui',
+    //                 'generate_date'    => now()->format('d-m-Y'),
+    //                 'ulasan'           => $resultMessage,
+    //                 'pin_number'       => $uniquePin,
+    //                 'applicant_name'   => $userDetails->name ?? $user->name ?? 'Pemohon',
+    //                 'phone_number'     => $userDetails->phone_number ?? '-',
+    //                 'address'          => $userDetails->address ?? '-',
+    //                 'office_address'   => $entityName,
+    //             ];
+
+    //             try {
+    //                 Mail::to($user->email)->send(new ApplicationResultNotification($resultDetails));
+    //             } catch (\Exception $e) {
+    //                 Log::error('Email sending failed: ' . $e->getMessage());
+    //             }
+    //         }
+
+    //         DB::commit();
+
+    //         return redirect()->route('kadPendaftaran.keputusan-08.index')
+    //             ->with('success', 'Berjaya disimpan.');
+    //     } catch (\Exception $e) {
+    //         DB::rollBack();
+    //         return redirect()->back()->with('error', 'Ralat: ' . $e->getMessage());
+    //     }
+    // }
 
     public function store(Request $request, $id)
     {
@@ -205,17 +400,9 @@ class sokonganUlasanController extends Controller
                 'review_flag'   => 'required|in:0,1',
                 'support_flag'  => 'nullable|in:0,1',
                 'remarks'       => 'required|string',
-                'incomplete'    => 'nullable|string|required_if:review_flag,0',
             ]);
 
-            $incomplete = $request->input('incomplete');
-
-            if ($request->review_flag == '1') {
-                $statusCode = '805';
-            } else {
-                $statusCode = ($incomplete === 'document') ? '804-1' : '804-3';
-            }
-
+            $statusCode = $request->review_flag ? '805' : '804-1';
             $statusId = CodeMaster::where('type', 'application_status')
                 ->where('code', $statusCode)
                 ->value('id');
@@ -245,7 +432,17 @@ class sokonganUlasanController extends Controller
         }
     }
 
-    // new---------------------------------------------------------------------------------------------------
+    private function generateUniquePin()
+    {
+        do {
+            $pin = mt_rand(100000, 999999);
+            $exists = darat_temporary_pin::where('pin_number', $pin)->exists();
+        } while ($exists);
+
+        return $pin;
+    }
+
+      // new---------------------------------------------------------------------------------------------------
 
     public function createFaultRecord(Request $request)
     {
@@ -261,7 +458,7 @@ class sokonganUlasanController extends Controller
                 'method'           => 'nullable|string',
                 'method_section'   => 'nullable|string|max:255',
                 'decision'         => 'nullable|string',
-                'case_document'    => 'nullable|file|max:5120',
+                'case_document'    => 'nullable|file|mimes:pdf,jpg,jpeg,png,doc,docx|max:2048',
             ]);
 
             $applicationId = $request->query('application_id');
@@ -298,14 +495,11 @@ class sokonganUlasanController extends Controller
 
     public function viewFaultRecord(Request $request)
     {
-        $applicationId = $request->query('application_id');
+        $recordId = $request->query('id');
 
-        $application = darat_application::findOrFail($applicationId);
-        $userId = $application->user_id;
-
-        $record = darat_fault_record::where('user_id', $userId)
+        // Get the fault record where active and matches ID
+        $record = darat_fault_record::where('id', $recordId)
             ->where('is_active', true)
-            ->latest()
             ->first();
 
         if (!$record || empty($record->document_path)) {
@@ -314,30 +508,18 @@ class sokonganUlasanController extends Controller
 
         $filePath = ltrim($record->document_path, '/');
 
+        // Check if the file exists in the public disk
         if (!Storage::disk('public')->exists($filePath)) {
             abort(404, 'Fail tidak dijumpai dalam storan.');
         }
 
-        $mimeType = Storage::disk('public')->mimeType($filePath);
-        $fileName = basename($filePath);
+        // Get full file content path for display
+        $fullPath = Storage::disk('public')->path($filePath);
 
-        $response = new StreamedResponse(function () use ($filePath) {
-            $stream = Storage::disk('public')->readStream($filePath);
-            while ($chunk = fread($stream, 1024 * 1024)) {
-                echo $chunk;
-                flush();
-            }
-            fclose($stream);
-        }, 200, [
-            'Content-Type' => $mimeType,
-            'Content-Disposition' => 'inline; filename="' . $fileName . '"',
+        return response()->file($fullPath, [
+            'Content-Type' => mime_content_type($fullPath),
+            'Content-Disposition' => 'inline; filename="' . basename($fullPath) . '"',
         ]);
-
-        if (ob_get_level()) {
-            ob_end_clean();
-        }
-
-        return $response;
     }
 
     public function viewInspection(Request $request)
@@ -356,84 +538,32 @@ class sokonganUlasanController extends Controller
             abort(404, 'Fail tidak dijumpai dalam storan.');
         }
 
-        $mimeType = Storage::disk('public')->mimeType($filePath);
-        $fileName = basename($filePath);
-
-        $response = new StreamedResponse(function () use ($filePath) {
-            $stream = Storage::disk('public')->readStream($filePath);
-            while ($chunk = fread($stream, 1024 * 1024)) {
-                echo $chunk;
-                flush();
-            }
-            fclose($stream);
-        }, 200, [
-            'Content-Type' => $mimeType,
-            'Content-Disposition' => 'inline; filename="' . $fileName . '"',
-        ]);
-
-        if (ob_get_level()) {
-            ob_end_clean();
-        }
-
-        return $response;
+        return response()->file(
+            Storage::disk('public')->path($filePath),
+            [
+                'Content-Type' => Storage::disk('public')->mimeType($filePath),
+                'Content-Disposition' => 'inline; filename="' . basename($filePath) . '"',
+            ]
+        );
     }
 
-    public function viewTempEquipment(Request $request)
+    public function viewEquipment(Request $request)
     {
-        $applicationId = $request->query('application_id');
-        $index = (int) $request->query('index');
+        $equipmentId = $request->query('id');
 
-        if ($index < 0) {
-            abort(404, 'Index tidak sah.');
+        $equipment = darat_user_equipment::findOrFail($equipmentId);
+        $filePath = $equipment->file_path;
+
+        if (!$filePath || !Storage::disk('public')->exists($filePath)) {
+            abort(404, 'Fail tidak dijumpai.');
         }
 
-        $temp = darat_application_temp::where('application_id', $applicationId)
-            ->whereIn('status', ['pending', 'draft'])
-            ->latest()
-            ->first();
+        $fullPath = Storage::disk('public')->path($filePath);
 
-        if (!$temp) {
-            abort(404, 'Permohonan tidak dijumpai.');
-        }
-
-        $formData = json_decode($temp->form_data, true);
-        $equipmentList = collect($formData['tab4_equipment_info'] ?? [])
-            ->filter(fn($item) => is_array($item))
-            ->values();
-
-        $equipment = $equipmentList[$index] ?? null;
-        $filePath = $equipment['file_path'] ?? null;
-
-        if (!$filePath) {
-            abort(404, 'Tiada fail tersedia.');
-        }
-
-        $filePath = ltrim($filePath, '/');
-
-        if (!Storage::disk('public')->exists($filePath)) {
-            abort(404, 'Fail tidak dijumpai dalam storan.');
-        }
-
-        $mimeType = Storage::disk('public')->mimeType($filePath);
-        $fileName = basename($filePath);
-
-        $response = new StreamedResponse(function () use ($filePath) {
-            $stream = Storage::disk('public')->readStream($filePath);
-            while ($chunk = fread($stream, 1024 * 1024)) {
-                echo $chunk;
-                flush();
-            }
-            fclose($stream);
-        }, 200, [
-            'Content-Type' => $mimeType,
-            'Content-Disposition' => 'inline; filename="' . $fileName . '"',
+        return response()->file($fullPath, [
+            'Content-Type' => mime_content_type($fullPath),
+            'Content-Disposition' => 'inline; filename="' . basename($fullPath) . '"',
         ]);
-
-        if (ob_get_level()) {
-            ob_end_clean();
-        }
-
-        return $response;
     }
 
     public function viewTempDocument(Request $request)
@@ -445,7 +575,7 @@ class sokonganUlasanController extends Controller
             abort(400, 'Index tidak sah.');
         }
 
-        // Treat application_id as user_id if that's intended
+        // Retrieve the latest pending application temp data by user_id (application_id is user_id here)
         $temp = darat_application_temp::where('application_id', $applicationId)
             ->where('status', 'pending')
             ->latest()
@@ -464,30 +594,18 @@ class sokonganUlasanController extends Controller
 
         $filePath = ltrim($documents[$index]['file_path'], '/');
 
+        // Use Laravel's Storage facade
         if (!Storage::disk('public')->exists($filePath)) {
             abort(404, 'Fail tidak dijumpai dalam storan.');
         }
 
-        $mimeType = Storage::disk('public')->mimeType($filePath);
-        $fileName = basename($filePath);
-
-        $response = new StreamedResponse(function () use ($filePath) {
-            $stream = Storage::disk('public')->readStream($filePath);
-            while ($chunk = fread($stream, 1024 * 1024)) {
-                echo $chunk;
-                flush();
-            }
-            fclose($stream);
-        }, 200, [
-            'Content-Type' => $mimeType,
-            'Content-Disposition' => 'inline; filename="' . $fileName . '"',
-        ]);
-
-        if (ob_get_level()) {
-            ob_end_clean();
-        }
-
-        return $response;
+        return response()->file(
+            Storage::disk('public')->path($filePath),
+            [
+                'Content-Type' => Storage::disk('public')->mimeType($filePath),
+                'Content-Disposition' => 'inline; filename="' . basename($filePath) . '"',
+            ]
+        );
     }
 
     // new---------------------------------------------------------------------------------------------------

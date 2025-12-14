@@ -24,6 +24,12 @@ class DatabaseSeeder extends Seeder
         $this->call(ParliamentSeeder::class);
         $this->call(ParliamentSeatSeeder::class);
         $this->call(EntitySeeder::class);
+<<<<<<< HEAD
+=======
+        $this->call(LandingWaterTypeSeeder::class);
+        $this->call(LandingActivityTypeSeeder::class);
+        $this->call(SpeciesSeeder::class);
+>>>>>>> testerebi/pali_MS04&MS05_2
 
     }
 }

@@ -189,6 +189,7 @@
         this.classList.toggle('fa-eye-slash');
     });
 
+<<<<<<< HEAD
     const togglePassword1 = document.querySelector('#togglePassword1');
     const password_confirmation = document.querySelector('#password_confirmation');
 
@@ -200,6 +201,8 @@
         this.classList.toggle('fa-eye-slash');
     });
 
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
     //Display success message
     var msgSuccess = '{{Session::get('email_success')}}';
     var existSuccess = '{{Session::has('email_success')}}';

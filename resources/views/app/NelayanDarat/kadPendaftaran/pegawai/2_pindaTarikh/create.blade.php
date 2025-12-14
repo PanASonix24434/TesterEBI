@@ -88,11 +88,10 @@
                             <div class="card-header"></div>
                             <div class="card-body">
 
-                               <div>
+                                <div class="border p-5" style="border-radius: 20px">
                                     <div class="row">
                                         <!-- Left Column -->
-                                       <div class="col-md-6">
-                                            <div class="table-responsive">
+                                        <div class="col-md-6">
                                             <table class="table-borderless table">
                                                 <tbody>
                                                     <tr>
@@ -100,7 +99,7 @@
                                                         <td class="col-md-1">:</td>
                                                         <td>
                                                             <input type="text" class="form-control"
-                                                                value="{{ strtoupper($userDetail->name ?? 'TIDAK DIKETAHUI') }}"
+                                                                value="{{ $userDetail->name ?? 'TIDAK DIKETAHUI' }}"
                                                                 readonly>
                                                         </td>
                                                     </tr>
@@ -113,7 +112,7 @@
                                                                 readonly>
                                                         </td>
                                                     </tr>
-                                                   {{-- {{-- <tr>
+                                                    <tr>
                                                         <td>Pangkalan</td>
                                                         <td>:</td>
                                                         <td>
@@ -127,18 +126,16 @@
                                                         <td>:</td>
                                                         <td>
                                                             <input type="text" class="form-control"
-                                                                value="{{ $vessel->registration_number ?? 'TIADA NO. PENDAFTARAN' }}"
+                                                                value="{{ $vessel->registration_number ?? 'Tiada Vesel' }}"
                                                                 readonly>
                                                         </td>
-                                                    </tr> --}}
+                                                    </tr>
                                                 </tbody>
                                             </table>
                                         </div>
-                                        </div>
 
                                         <!-- Right Column -->
-                                       <div class="col-md-6">
-                                            <div class="table-responsive">
+                                        <div class="col-md-6">
                                             <table class="table-borderless table">
                                                 <tbody>
                                                     <tr>
@@ -246,7 +243,8 @@
                                                             <td class="text-center">:</td>
                                                             <td>
                                                                 {{ $userDetail->icno ??
-                                                                'TIDAK DIKETAHUI' }}
+                                                                'Tidak
+                                                                Diketahui' }}
                                                             </td>
                                                         </tr>
                                                         <tr>
@@ -287,13 +285,13 @@
                                                         <tr>
                                                             <td>Daerah</td>
                                                             <td class="text-center">:</td>
-                                                            <td>{{ strtoupper($userDetail->district_name ?? 'TIDAK DIKETAHUI')  }}
+                                                            <td>{{ $userDetail->district ?? 'TIDAK DIKETAHUI' }}
                                                             </td>
                                                         </tr>
                                                         <tr>
                                                             <td>Negeri</td>
                                                             <td class="text-center">:</td>
-                                                            <td>{{ strtoupper($userDetail->state_name ?? 'TIDAK DIKETAHUI') }}</td>
+                                                            <td>{{ $userDetail->state ?? 'TIDAK DIKETAHUI' }}</td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
@@ -333,13 +331,13 @@
                                                         <tr>
                                                             <td>Daerah</td>
                                                             <td class="text-center">:</td>
-                                                            <td>{{ strtoupper($userDetail->secondary_district_name   ?? 'TIDAK DIKETAHUI')  }}
+                                                            <td>{{ $userDetail->secondary_district ?? 'TIDAK DIKETAHUI' }}
                                                             </td>
                                                         </tr>
                                                         <tr>
                                                             <td>Negeri</td>
                                                             <td class="text-center">:</td>
-                                                            <td>{{ strtoupper($userDetail->secondary_state_name   ?? 'TIDAK DIKETAHUI')  }}
+                                                            <td>{{ $userDetail->secondary_state   ?? 'TIDAK DIKETAHUI' }}
                                                             </td>
                                                         </tr>
                                                     </tbody>
@@ -445,7 +443,7 @@
 
                                             </div>
 
-                                            <div class="tab-pane fade" id="content-tab2" role="tabpanel"
+                                            <div class="tab-pane fade p-4" id="content-tab2" role="tabpanel"
                                                 aria-labelledby="tab2-link">
                                                 <h5 class="fw-bold mb-0">Maklumat Pangkalan Pendaratan</h5>
                                                 <small class="text-muted">Sila semak maklumat pangkalan yang telah
@@ -482,13 +480,12 @@
 
                                             </div>
 
-                                         <div class="tab-pane fade" id="content-tab3" role="tabpanel" aria-labelledby="tab3-link">
+                                         <div class="tab-pane fade p-4" id="content-tab3" role="tabpanel" aria-labelledby="tab3-link">
                        <div class="mb-3">
     <h5 class="fw-bold">Maklumat Peralatan</h5>
     <small class="text-muted">Bahagian ini memaparkan maklumat peralatan menangkap ikan yang dimohon oleh pemohon.</small>
     <hr>
 </div>
-        <div class="table-responsive">
         <table class="table table-borderless">
             <thead class="table-light">
                 <tr>
@@ -521,26 +518,25 @@
        'type' => $equipment['type'],
        'index' => $index,
        'application_id' => $application->id
-   ]) }}', 'equipmentWindow', 'width=800,height=800,scrollbars=yes,resizable=yes'); return false;">
+   ]) }}', 'equipmentWindow', 'width=1200,height=800,scrollbars=yes,resizable=yes'); return false;">
     <i class="fa fa-search p-1"></i>
 </a>
 
                             @else
-                                <span class="text-muted">TIADA FAIL</span>
+                                <span class="text-muted">Tiada Fail</span>
                             @endif
                         </td>
                     </tr>
                 @empty
-                <tr>
+                    <tr>
                         <td colspan="5" class="text-muted text-center">Tiada peralatan direkodkan.</td>
                     </tr>
                 @endforelse
             </tbody>
         </table>
 </div>
-</div>
 
-                                            <div class="tab-pane fade" id="content-tab4" role="tabpanel" aria-labelledby="tab4-link">
+                                            <div class="tab-pane fade p-4" id="content-tab4" role="tabpanel" aria-labelledby="tab4-link">
                                             <div class="mb-4">
                                                 <h5 class="fw-bold mb-0">Maklumat Pemilikan Vesel</h5>
                                                 <small class="text-muted">Maklumat ini memaparkan butiran pemilikan vesel.</small>
@@ -559,7 +555,7 @@
 
                                                     @if (($vesselInfo['has_vessel'] ?? '') === 'yes')
                                                         <tr>
-                                                            <td class="col-md-4 fw-bold table-light" colspan="3">Maklumat Vesel</td>
+                                                            <td class="col-md-4 fw-bold " colspan="3">Maklumat Vesel</td>
                                                         </tr>
 
                                                         @if (!empty($vesselInfo['vessel_registration_number']))
@@ -604,7 +600,7 @@
 
                                                         @if (($vesselInfo['has_engine'] ?? '') === 'yes')
                                                             <tr>
-                                                                <td class="fw-bold table-light" colspan="3">Maklumat Enjin</td>
+                                                                <td class="fw-bold" colspan="3">Maklumat Enjin</td>
                                                             </tr>
 
                                                             @if (!empty($vesselInfo['engine_model']))
@@ -628,7 +624,7 @@
                                             </table>
                                         </div>
 
-                                            {{-- <div class="tab-pane fade" id="content-tab5" role="tabpanel"
+                                            <div class="tab-pane fade p-4" id="content-tab5" role="tabpanel"
                                                 aria-labelledby="tab5-link">
                                                 <h5 class="fw-bold mb-0">Dokumen Berkaitan</h5>
                                                 <small class="text-muted">Senarai dokumen berkaitan permohonan
@@ -636,7 +632,6 @@
                                                 <hr>
 
                                                 @if (!empty($documents))
-                                                <div class="table-responsive"></div>
                                                 <table class="table-borderless table">
                                                     <thead class="table-light">
                                                         <tr>
@@ -649,18 +644,18 @@
                                                         @foreach ($documents as $index => $doc)
                                                         <tr>
                                                             <td>{{ $loop->iteration }}</td>
-                                                            <td> {{ strtoupper($doc['title'] ?? 'TIDAK DIKETAHUI') }}</td>
+                                                            <td>{{ $doc['title'] ?? 'TIDAK DIKETAHUI' }}</td>
                                                          <td>
     @if (!empty($doc['file_path']))
         <a href="#" class="btn btn-primary"
            onclick="window.open('{{ route('kadPendaftaran.semakanDokumen-08.viewTempDocument', [
                'index' => $index,
                'application_id' => $application->id
-           ]) }}', 'docWindow{{ $index }}', 'width=800,height=800,scrollbars=yes,resizable=yes'); return false;">
+           ]) }}', 'docWindow{{ $index }}', 'width=1200,height=800,scrollbars=yes,resizable=yes'); return false;">
             <i class="fa fa-search p-1"></i>
         </a>
     @else
-        <span class="text-muted">TIADA FAIL</span>
+        <span class="text-muted">Tiada Fail</span>
     @endif
 </td>
 
@@ -670,381 +665,9 @@
                                                 </table>
                                                 @endif
 
-                                            </div> --}}
+                                            </div>
 
-                                            {{--  --}}
-  <div class="tab-pane fade" id="content-tab5" role="tabpanel"
-                                                aria-labelledby="tab5-link">
-                                                <h5 class="fw-bold mb-0">Dokumen Berkaitan</h5>
-                                                <small class="text-muted">Senarai dokumen berkaitan permohonan
-                                                    ini</small>
-                                                <hr>
-
-                                                @if (!empty($documents))
-                                                <div class="table-responsive"></div>
-                                                <table class="table-borderless table">
-                                                    <thead class="table-light">
-                                                        <tr>
-                                                            <th style="width: 5%">Bil</th>
-                                                            <th>Nama Dokumen</th>
-                                                            <th>Tindakan</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        @foreach ($documents as $index => $doc)
-                                                        <tr>
-                                                            <td>{{ $loop->iteration }}</td>
-                                                            <td> {{ strtoupper($doc['title'] ?? 'TIDAK DIKETAHUI') }}</td>
-                                                         <td>
-    @if (!empty($doc['file_path']))
-        <a href="#" class="btn btn-primary"
-           onclick="window.open('{{ route('kadPendaftaran.pindaLpi-08.viewTempDocument', [
-               'index' => $index,
-               'application_id' => $application->id
-           ]) }}', 'docWindow{{ $index }}', 'width=800,height=800,scrollbars=yes,resizable=yes'); return false;">
-            <i class="fa fa-search p-1"></i>
-        </a>
-    @else
-        <span class="text-muted">TIADA FAIL</span>
-    @endif
-</td>
-
-                                                        </tr>
-                                                        @endforeach
-                                                    </tbody>
-                                                </table>
-                                                @endif
-
-                                                 <h5 class="fw-bold mb-0">Rekod Laporan LPI</h5>
-                                            <small class="text-muted">
-                                                Senarai Laporan Pemeriksaan LPI (Lesen Perikanan Individu) yang telah
-                                                direkodkan bagi vesel ini.
-                                            </small>
-                                            <hr>
-
-                                            <div class="table-responsive">
-                                                <table class="table table-borderless">
-                                                <thead class="table-light">
-                                                    <tr>
-                                                        <th>Bil</th>
-                                                        <th>Tarikh Pemeriksaan</th>
-                                                        <th>Tarikh Sah Laku</th>
-                                                        <th>Tarikh Cipta</th>
-                                                        <th>Tindakan</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    @forelse ($inspection as $index => $item)
-                                                    <tr>
-                                                        <td>{{ $index + 1 }}</td>
-                                                        <td>{{
-                                                            \Carbon\Carbon::parse($item->inspection_date)->format('d-m-Y')
-                                                            ?? '-' }}</td>
-                                                        <td>{{
-                                                            \Carbon\Carbon::parse($item->valid_date)->format('d-m-Y')
-                                                            ?? '-' }}</td>
-                                                        <td>{{
-                                                            \Carbon\Carbon::parse($item->created_at)->format('d-m-Y
-                                                            H:i') ?? '-' }}</td>
-                                                        <td>
-                                                            <button type="button" class="btn btn-primary"
-                                                                data-bs-toggle="modal"
-                                                                data-bs-target="#modalInspectionDetail{{ $index }}">
-                                                                <i class="fa fa-search"></i>
-                                                            </button>
-
-                                                            @foreach ($inspection as $index => $ins)
-                                                            <div class="modal fade"
-                                                                id="modalInspectionDetail{{ $index }}" tabindex="-1"
-                                                                aria-labelledby="inspectionModalLabel{{ $index }}"
-                                                                aria-hidden="true">
-                                                                <div
-                                                                    class="modal-dialog modal-xl modal-dialog-scrollable">
-                                                                    <div class="modal-content">
-                                                                        <div class="modal-header">
-                                                                            <h5 class="modal-title">Butiran
-                                                                                Pemeriksaan #{{ $loop->iteration }}
-                                                                            </h5>
-                                                                            <button type="button" class="btn-close"
-                                                                                data-bs-dismiss="modal"
-                                                                                aria-label="Tutup"></button>
-                                                                        </div>
-                                                                        <div class="modal-body">
-                                                                            <h5 class="fw-bold">Maklumat Umum</h5>
-                                                                            <table class="table table-borderless">
-                                                                                <tr>
-                                                                                    <td class="col-md-4 ">Tarikh
-                                                                                        Pemeriksaan</td>
-                                                                                    <td class="col-md-2">:</td>
-                                                                                    <td>{{
-                                                                                        \Carbon\Carbon::parse($ins->inspection_date)->format('d-m-Y')
-                                                                                        }}</td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td class="col-md-4 ">Tarikh Sah
-                                                                                    </td>
-                                                                                    <td class="col-md-2">:</td>
-                                                                                    <td>{{
-                                                                                        \Carbon\Carbon::parse($ins->valid_date)->format('d-m-Y')
-                                                                                        }}</td>
-                                                                                </tr>
-
-                                                                                <tr>
-                                                                                    <td class="col-md-4 ">Ringkasan
-                                                                                    </td>
-                                                                                    <td class="col-md-2">:</td>
-                                                                                    <td>{{ $ins->inspection_summary
-                                                                                        ?? '-' }}</td>
-                                                                                </tr>
-                                                                            </table>
-
-                                                                            <hr>
-                                                                            <h5 class="fw-bold">Maklumat Vesel</h5>
-                                                                            <table class="table table-borderless">
-                                                                                <tr>
-                                                                                    <td class="col-md-4 ">Keadaan Vesel</td>
-                                                                                    <td class="col-md-2">:</td>
-                                                                                    <td>{{ $ins->vessel_condition ??
-                                                                                        '-' }}</td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td class="col-md-4 ">Status Vesel</td>
-                                                                                    <td class="col-md-2">:</td>
-                                                                                    <td>{{ $ins->vessel_origin ??
-                                                                                        '-' }}</td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td class="col-md-4 ">Jenis
-                                                                                        Kulit</td>
-                                                                                    <td class="col-md-2">:</td>
-                                                                                    <td>{{ $ins->hull_type ?? '-' }}
-                                                                                    </td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td class="col-md-4 ">No. Pendaftaran Ditebuk?
-                                                                                    </td>
-                                                                                    <td class="col-md-2">:</td>
-                                                                                    <td>{{ $ins->drilled ? 'YA' :
-                                                                                        'TIDAK' }}</td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td class="col-md-4 ">No. Pendaftaran Dicat Terang?</td>
-                                                                                    <td class="col-md-2">:</td>
-                                                                                    <td>{{ $ins->brightly_painted ?
-                                                                                        'YA' : 'TIDAK' }}</td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td class="col-md-4 ">Ulasan Pegawai</td>
-                                                                                    <td class="col-md-2">:</td>
-                                                                                    <td>{{
-                                                                                        $ins->vessel_registration_remarks
-                                                                                        ?? '-' }}</td>
-                                                                                </tr>
-                                                                            </table>
-
-                                                                            <hr>
-                                                                            <h5 class="fw-bold">Dimensi Vesel</h5>
-                                                                            <table class="table table-borderless">
-                                                                                <tr>
-                                                                                    <td class="col-md-4">Panjang
-                                                                                    </td>
-                                                                                    <td class="col-md-2">:</td>
-                                                                                    <td>{{ $ins->length }} m</td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td class="col-md-4">Lebar</td>
-                                                                                    <td class="col-md-2">:</td>
-                                                                                    <td>{{ $ins->width }} m</td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td class="col-md-4">Kedalaman
-                                                                                    </td>
-                                                                                    <td class="col-md-2">:</td>
-                                                                                    <td>{{ $ins->depth }} m</td>
-                                                                                </tr>
-                                                                            </table>
-
-                                                                            <hr>
-                                                                            <h5 class="fw-bold">Maklumat Enjin</h5>
-                                                                            <table class="table table-borderless">
-                                                                                <tr>
-                                                                                    <td class="col-md-4">Model</td>
-                                                                                    <td class="col-md-2">:</td>
-                                                                                    <td>{{ $ins->engine_model ?? '-'
-                                                                                        }}</td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td class="col-md-4">Jenama</td>
-                                                                                    <td class="col-md-2">:</td>
-                                                                                    <td>{{ $ins->engine_brand ?? '-'
-                                                                                        }}</td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td class="col-md-4">Kuasa Kuda
-                                                                                    </td>
-                                                                                    <td class="col-md-2">:</td>
-                                                                                    <td>{{ $ins->horsepower ?? '-'
-                                                                                        }}</td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td class="col-md-4">No. Enjin
-                                                                                    </td>
-                                                                                    <td class="col-md-2">:</td>
-                                                                                    <td>{{ $ins->engine_number ??
-                                                                                        '-' }}</td>
-                                                                                </tr>
-                                                                            </table>
-
-                                                                            <hr>
-                                                                            <h5 class="fw-bold">Maklumat Jaket
-                                                                                Keselamatan</h5>
-                                                                            <table class="table table-borderless">
-                                                                                <tr>
-                                                                                    <td class="col-md-4">Status</td>
-                                                                                    <td class="col-md-2">:</td>
-                                                                                    <td>{{
-                                                                                        $ins->safety_jacket_status
-                                                                                        ?? '-' }}</td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td class="col-md-4">Kuantiti
-                                                                                    </td>
-                                                                                    <td class="col-md-2">:</td>
-                                                                                    <td>{{
-                                                                                        $ins->safety_jacket_quantity
-                                                                                        ?? '-' }}</td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td class="col-md-4">Keadaan
-                                                                                    </td>
-                                                                                    <td class="col-md-2">:</td>
-                                                                                    <td>{{
-                                                                                        $ins->safety_jacket_condition
-                                                                                        ?? '-' }}</td>
-                                                                                </tr>
-                                                                            </table>
-
-                                                                 <hr>
-<h5 class="fw-bold">Peralatan Diperiksa</h5>
-
-<table class="table table-borderless">
-    <thead class="table-light">
-        <tr>
-            <th style="width: 5%">Bil</th>
-            <th>Nama Peralatan</th>
-            <th>Jenis</th>
-            <th>Kuantiti</th>
-
-        </tr>
-    </thead>
-    <tbody>
-        @php
-            $equipmentList = $item->inspection_equipments ?? collect();
-        @endphp
-
-        @forelse ($equipmentList as $eqIndex => $equipment)
-            <tr>
-                <td>{{ $eqIndex + 1 }}</td>
-                <td>{{ e($equipment->name ?? '-') }}</td>
-                <td>{{ e($equipment->type ?? '-') }}</td>
-                <td>{{ $equipment->quantity ?? '-' }}</td>
-
-            </tr>
-        @empty
-            <tr>
-                <td colspan="5" class="text-center text-muted">Tiada peralatan direkodkan.</td>
-            </tr>
-        @endforelse
-    </tbody>
-</table>
-<hr>
-<h5 class="fw-bold">Peralatan Dijumpai</h5>
-
-<table class="table table-borderless">
-    <thead class="table-light">
-        <tr>
-            <th style="width: 5%">Bil</th>
-            <th>Nama Barang</th>
-            <th>Kuantiti</th>
-
-        </tr>
-    </thead>
-    <tbody>
-        @php
-            $foundItems = $item->foundItem ?? collect();
-        @endphp
-
-        @forelse ($foundItems as $fiIndex => $found)
-            <tr>
-                <td>{{ $fiIndex + 1 }}</td>
-                <td>{{ e($found->item ?? '-') }}</td>
-                <td>{{ $found->quantity ?? '-' }}</td>
-
-            </tr>
-        @empty
-            <tr>
-                <td colspan="4" class="text-center text-muted">Tiada barang dijumpai direkodkan.</td>
-            </tr>
-        @endforelse
-    </tbody>
-</table>
-
-                                                                            <hr>
-                                                                            <h5 class="fw-bold">Lampiran Gambar</h5>
-                                                                            <div class="row g-3">
-                                                                                @foreach([
-                                                                                'attendance_form_path' => 'Borang
-                                                                                Kehadiran',
-                                                                                'vessel_image_path' => 'Vesel',
-                                                                                'inspector_owner_image_path' =>
-                                                                                'Pemeriksa & Pemilik',
-                                                                                'overall_image_path' => 'Gambar
-                                                                                Menyeluruh',
-                                                                                'safety_jacket_image_path' => 'Jaket
-                                                                                Keselamatan',
-                                                                                'engine_image_path' => 'Enjin',
-                                                                                'engine_number_image_path' => 'No
-                                                                                Enjin',
-                                                                                ] as $field => $label)
-                                                                                @if (!empty($ins->$field))
-                                                                                <div class="col-12">
-                                                                                    <label
-                                                                                        class="form-label d-block fw-bold">{{
-                                                                                        $label }}</label>
-
-                                                                                    <div
-                                                                                        class="border p-2 bg-light text-center">
-                                                                                        <img src="{{ route('kadPendaftaran.pindaLpi-08.viewInspection', ['id' => $ins->id, 'field' => $field]) }}"
-                                                                                            alt="{{ $label }}"
-                                                                                            class="img-fluid"
-                                                                                            style="max-height: 500px; object-fit: contain; display: block; margin: auto;">
-                                                                                    </div>
-                                                                                </div>
-                                                                                @endif
-                                                                                @endforeach
-                                                                            </div>
-
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            @endforeach
-
-                                                        </td>
-                                                    </tr>
-                                                    @empty
-                                                    <tr>
-                                                        <td colspan="5" class="text-center text-muted">Tiada rekod
-                                                            pemeriksaan tersedia.</td>
-                                                    </tr>
-                                                    @endforelse
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                        </div>
-                                            {{--  --}}
-
-                                            <div class="tab-pane fade" id="content-tab6" role="tabpanel"
+                                            <div class="tab-pane fade p-4" id="content-tab6" role="tabpanel"
                                                 aria-labelledby="tab6-link">
                                                 <div class="w-100 d-flex justify-content-between align-items-start">
                                                     <div>
@@ -1132,14 +755,12 @@
                                                                     <input type="date" name="fault_date" id="fault_date"
                                                                         class="form-control" required>
                                                                 </div>
-                                                                <label for="method" class="form-label">Kaedah</label>
-                                                            <select name="method" id="method" class="form-select">
-                                                                <option value="" disabled>Sila Pilih Kaedah</option>
-                                                                @foreach($kaedahSungai as $name)
-                                                                    <option value="{{ $name }}">{{ $name }}</option>
-                                                                @endforeach
-                                                            </select>
-                                                        </div>
+                                                                <div class="mb-3">
+                                                                    <label for="method"
+                                                                        class="form-label">Kaedah</label>
+                                                                    <input type="text" name="method" id="method"
+                                                                        class="form-control">
+                                                                </div>
                                                                 <div class="mb-3">
                                                                     <label for="method_section"
                                                                         class="form-label">Seksyen Kaedah</label>
@@ -1160,7 +781,7 @@
                                                                         accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
                                                                     <small class="text-muted">Format dibenarkan: PDF,
                                                                         JPG, JPEG, PNG, DOC, DOCX. Saiz maksimum:
-                                                                        5MB.</small>
+                                                                        2MB.</small>
                                                                 </div>
                                                             </div>
 
@@ -1168,7 +789,7 @@
                                                                 <button type="button" class="btn btn-default"
                                                                     data-bs-dismiss="modal">Batal</button>
                                                                 <button type="submit"
-                                                                    class="btn btn-success"><i class="fa fa-save"></i> Simpan</button>
+                                                                    class="btn btn-success">Simpan</button>
                                                             </div>
                                                         </form>
                                                     </div>
@@ -1193,25 +814,25 @@
                                                             <tr>
                                                                 <td>{{ $index + 1 }}</td>
                                                                 <td>{{ $rekod->case_number ?? '-' }}</td>
-                                                                <td>{{ strtoupper($rekod->fault_type ?? '-') }}</td>
+                                                                <td>{{ $rekod->fault_type ?? '-' }}</td>
                                                                 <td>{{ $rekod->fault_date ?
                                                                     \Carbon\Carbon::parse($rekod->fault_date)->format('d/m/Y')
                                                                     : '-' }}
                                                                 </td>
                                                                 <td>{{ $rekod->method ?? '-' }}</td>
-                                                                <td>{{ strtoupper($rekod->method_section ?? '-') }}</td>
-                                                                <td>{{ strtoupper($rekod->decision ?? '-') }}</td>
+                                                                <td>{{ $rekod->method_section ?? '-' }}</td>
+                                                                <td>{{ $rekod->decision ?? '-' }}</td>
                                                                <td>
     @if (!empty($rekod->document_path))
         <a href="#" class="btn btn-primary"
            onclick="window.open('{{ route('kadPendaftaran.semakanDokumen-08.viewFaultRecord', [
                'application_id' => $application->id,
                'record_id' => $rekod->id
-           ]) }}', 'faultDocWindow{{ $rekod->id }}', 'width=800,height=800,scrollbars=yes,resizable=yes'); return false;">
+           ]) }}', 'faultDocWindow{{ $rekod->id }}', 'width=1200,height=800,scrollbars=yes,resizable=yes'); return false;">
             <i class="fa fa-search p-1"></i>
         </a>
     @else
-        <span class="text-muted">TIADA FAIL</span>
+        <span class="text-muted">Tiada Fail</span>
     @endif
 </td>
 
@@ -1264,160 +885,200 @@
 
                                             </div>
 
-                                           <div class="tab-pane fade" id="content-tab8" role="tabpanel" aria-labelledby="tab8-link">
-  <h5>Status Permohonan</h5>
-  <small class="text-muted">
-    Status semasa permohonan , termasuk tarikh penghantaran, semakan, dan kelulusan.
-  </small>
+                                            <div class="tab-pane fade" id="content-tab8" role="tabpanel"
+                                                aria-labelledby="tab8-link">
+                                                <h5>Status Permohonan</h5>
+                                                <hr>
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <div class="timeline">
+                                                            @if ($applicationLogs->isEmpty())
+                                                            <div class="text-muted text-center">
+                                                                <p class="mt-4">Tiada Rekod</p>
+                                                            </div>
+                                                            @else
+                                                            @php
+                                                            $prevDate = null;
+                                                            $count = 0;
+                                                            @endphp
+                                                            @foreach ($applicationLogs as $log)
+                                                            @php $count++; @endphp
 
-  <hr>
-  <div class="row">
-    <div class="col-md-12">
-      <div class="timeline">
-        @if ($applicationLogs->isEmpty())
-          <div class="text-muted text-center">
-            <p class="mt-4">Tiada Rekod</p>
-          </div>
-        @else
-          @php $prevDate = null; @endphp
+                                                            {{-- Group by date --}}
+                                                            @if ($log->created_at->format('d/m/Y') !== $prevDate)
+                                                            @php
+                                                            $prevDate = $log->created_at->format('d/m/Y');
+                                                            @endphp
+                                                            <div class="time-label">
+                                                                <span class="bg-white">{{ $prevDate }}</span>
+                                                            </div>
+                                                            @endif
 
-          @foreach ($applicationLogs as $log)
-            {{-- Group by date --}}
-            @if ($log->created_at->format('d/m/Y') !== $prevDate)
-              @php $prevDate = $log->created_at->format('d/m/Y'); @endphp
-              <div class="time-label">
-                <span class="bg-white">{{ $prevDate }}</span>
-              </div>
-            @endif
+                                                            <div>
+                                                                <div class="timeline-item">
+                                                                    <span class="time"><i class="fas fa-clock"></i>
+                                                                        {{ $log->created_at->format('h:i:s A') }}</span>
 
-            @php
-              // Unique key for this row group (for toggling details rows)
-              $rowKey = 'details_' . ($log->id ?? $loop->iteration);
+                                                                    <!-- Status -->
+                                                                    <h3 class="timeline-header"
+                                                                        style="color: black; font-weight: bold; border-bottom: 1px solid #D3D3D3; font-size: 100%; padding-top: 1%; padding-bottom: 1%;">
+                                                                        Status&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                                                        : &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                                                        {{ $log->applicationStatus->name ?? 'Tidak
+                                                                        Diketahui' }}
+                                                                    </h3>
 
-              // Build badges for STATUS (hide row if none)
-              $badgeMap = [
-                'review_flag'       => ['LENGKAP', 'TIDAK LENGKAP'],
-                'support_flag'      => ['DISOKONG', 'TIDAK DISOKONG'],
-                'decision_flag'     => ['LULUS', 'TIDAK LULUS'],
-                'confirmation_flag' => ['DISAHKAN', 'TIDAK DISAHKAN'],
-              ];
+                                                                    @php
+                                                                    $flagBadges = [];
 
-              $statusBadges = collect($badgeMap)->map(function($labels, $flag) use ($log) {
-                if (!isset($log->$flag) || is_null($log->$flag)) return null;
-                $ok = (bool) $log->$flag;
-                return '<span class="badge '.($ok ? 'bg-success' : 'bg-danger').'">'
-                        .($ok ? $labels[0] : $labels[1]).'</span>';
-              })->filter()->values();
+                                                                    if (!is_null($log->review_flag)) {
+                                                                    $flagBadges[] =
+                                                                    '<span class="badge ' .
+                                                                                            ($log->review_flag ? 'bg-success' : 'bg-danger') .
+                                                                                            '">' .
+                                                                        ($log->review_flag
+                                                                        ? 'LENGKAP'
+                                                                        : 'TIDAK
+                                                                        LENGKAP') .
+                                                                        '</span>';
+                                                                    }
 
-              $hasRemarks = !empty($log->remarks);
-            @endphp
+                                                                    if (!is_null($log->support_flag)) {
+                                                                    $flagBadges[] =
+                                                                    '<span class="badge ' .
+                                                                                            ($log->support_flag ? 'bg-success' : 'bg-danger') .
+                                                                                            '">' .
+                                                                        ($log->support_flag
+                                                                        ? 'DISOKONG'
+                                                                        : 'TIDAK
+                                                                        DISOKONG') .
+                                                                        '</span>';
+                                                                    }
 
-            <div>
-              <div class="timeline-item">
-                <table class="table mb-0 w-100" style="border:1px solid #dee2e6;">
-                  <thead>
-                    <tr>
-                      <th colspan="3">
-                        <div class="d-flex justify-content-between align-items-center">
-                          <span>{{ $log->applicationStatus->name_ms ?? 'Tidak Diketahui' }}</span>
+                                                                    if (!is_null($log->decision_flag)) {
+                                                                    $flagBadges[] =
+                                                                    '<span class="badge ' .
+                                                                                            ($log->decision_flag ? 'bg-success' : 'bg-danger') .
+                                                                                            '">' .
+                                                                        ($log->decision_flag
+                                                                        ? 'LULUS'
+                                                                        : 'TIDAK
+                                                                        LULUS') .
+                                                                        '</span>';
+                                                                    }
 
-                          <div class="d-flex align-items-center gap-3">
-                            {{-- Toggle details (Pelaku & Peranan) --}}
-                            <button type="button"
-                                    class="btn btn-link p-0"
-                                    onclick="toggleDetailsRows('{{ $rowKey }}', this)"
-                                    aria-controls="{{ $rowKey }}"
-                                    aria-expanded="false"
-                                    title="Tunjuk/Sembunyi butiran">
-                              <i class="fas fa-angle-down"></i>
-                            </button>
+                                                                    if (!is_null($log->confirmation_flag)) {
+                                                                    $flagBadges[] =
+                                                                    '<span class="badge ' .
+                                                                                            ($log->confirmation_flag ? 'bg-success' : 'bg-danger') .
+                                                                                            '">' .
+                                                                        ($log->confirmation_flag
+                                                                        ? 'DISAHKAN'
+                                                                        : 'TIDAK DISAHKAN') .
+                                                                        '</span>';
+                                                                    }
+                                                                    @endphp
 
-                            <span class="text-muted">
-                              <i class="fas fa-clock"></i>
-                              {{ $log->created_at->format('h:i:s A') }}
-                            </span>
-                          </div>
-                        </div>
-                      </th>
-                    </tr>
-                  </thead>
+                                                                    @if (count($flagBadges))
+                                                                    <h3 class="timeline-header d-flex align-items-center flex-wrap gap-2"
+                                                                        style="color: black; font-weight: bold; border-bottom: 1px solid #D3D3D3;
+                                                                               font-size: 100%; padding-top: 1%; padding-bottom: 1%;">
+                                                                        Label&nbsp;&nbsp;&nbsp;:
+                                                                        <div class="d-flex flex-wrap gap-2">
+                                                                            {!! implode(' <span>/</span> ', $flagBadges)
+                                                                            !!}
+                                                                        </div>
+                                                                    </h3>
+                                                                    @endif
 
-                  <tbody>
-                    {{-- STATUS (only if badges exist) --}}
-                    @if ($statusBadges->isNotEmpty())
-                      <tr>
-                        <td style="width: 150px;" class="fw-bold text-uppercase">STATUS</td>
-                        <td style="width: 30px;">:</td>
-                        <td>{!! $statusBadges->implode(' <span>/</span> ') !!}</td>
-                      </tr>
-                    @endif
+                                                                    <!-- Ulasan -->
+                                                                    @if (!empty($log->remarks))
+                                                                    <h3 class="timeline-header"
+                                                                        style="color: black; font-weight: bold; border-bottom: 1px solid #D3D3D3; font-size: 100%; padding-top: 1%; padding-bottom: 1%;">
+                                                                        Ulasan&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                                                        :
+                                                                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                                                        <br><br>
+                                                                        <span
+                                                                            style="color: black; font-weight: normal; text-align: justify; line-height: 1.6; font-size: 105%;">
+                                                                            {{ $log->remarks }}
+                                                                        </span>
+                                                                    </h3>
+                                                                    @endif
 
-                    {{-- ULASAN (only if remarks not empty) --}}
-                    @if ($hasRemarks)
-                      <tr>
-                        <td style="width: 150px;" class="fw-bold text-uppercase">ULASAN</td>
-                        <td style="width: 30px;">:</td>
-                        <td>{{ $log->remarks }}</td>
-                      </tr>
-                    @endif
+                                                                    <!-- Hidden Detail Section -->
+                                                                    <div id="details{{ $count }}"
+                                                                        style="display: none;">
+                                                                        <!-- Pelaku -->
+                                                                        <h3 class="timeline-header"
+                                                                            style="color: black; font-weight: bold; border-bottom: 1px solid #D3D3D3; font-size: 100%; padding-top: 1%; padding-bottom: 1%;">
+                                                                            &nbsp;&nbsp;&nbsp;Pelaku&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                                                            :
+                                                                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                                                            <a href="#"
+                                                                                style="color: black; font-weight: normal;"
+                                                                                onmouseover="this.style.color='blue';"
+                                                                                onmouseout="this.style.color='black';">
+                                                                                {{ strtoupper($log->creator->name ??
+                                                                                'TIDAK DIKETAHUI') }}
+                                                                            </a>
+                                                                        </h3>
 
-                    {{-- PELAKU (hidden by default) --}}
-                    <tr class="{{ $rowKey }}" style="display:none;">
-                      <td style="width: 150px;" class="fw-bold text-uppercase">PELAKU</td>
-                      <td style="width: 30px;">:</td>
-                      <td>{{ strtoupper($log->creator->name ?? 'TIDAK DIKETAHUI') }}</td>
-                    </tr>
+                                                                        <!-- Jawatan -->
+                                                                        <h3 class="timeline-header"
+                                                                            style="color: black; font-weight: bold; border-bottom: 1px solid #D3D3D3; font-size: 100%; padding-top: 1%; padding-bottom: 1%;">
+                                                                            &nbsp;&nbsp;&nbsp;Jawatan&nbsp;&nbsp;&nbsp;
+                                                                            : &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                                                            <a href="#"
+                                                                                style="color: black; font-weight: normal;">
+                                                                                @if ($log->creator &&
+                                                                                $log->creator->userRoles->isNotEmpty())
+                                                                                {{
+                                                                                $log->creator->userRoles->pluck('name')->join(',
+                                                                                ') }}
+                                                                                @else
+                                                                                Tidak Diketahui
+                                                                                @endif
+                                                                            </a>
+                                                                        </h3>
+                                                                    </div>
 
-                    {{-- PERANAN (hidden by default) --}}
-                    <tr class="{{ $rowKey }}" style="display:none;">
-                      <td style="width: 150px;" class="fw-bold text-uppercase">PERANAN</td>
-                      <td style="width: 30px;">:</td>
-                      <td>
-                        @if ($log->creator && $log->creator->userRoles->isNotEmpty())
-                          {{ $log->creator->userRoles->pluck('name')->join(', ') }}
-                        @else
-                          Tidak Diketahui
-                        @endif
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          @endforeach
-        @endif
+                                                                    <!-- Toggle Button -->
+                                                                    <div style="text-align: right;">
+                                                                        <button type="button"
+                                                                            onclick="toggleDetails('details{{ $count }}', this)"
+                                                                            class="btn btn-link"
+                                                                            style="text-decoration: none;">
+                                                                            <i class="fas fa-angle-down"></i>
+                                                                        </button>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            @endforeach
+                                                            @endif
 
-        {{-- End Icon --}}
-        <div>
-          <i class="fas fa-clock bg-gray"></i>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+                                                            <!-- Timeline End Icon -->
+                                                            <div>
 
-<script>
-  function toggleDetailsRows(groupClass, btn) {
-    const rows = document.querySelectorAll('tr.' + groupClass);
-    if (!rows.length) return;
+                                                                <i class="fas fa-clock bg-gray"></i>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
 
-    // detect if currently visible (by checking computed style)
-    const isVisible = window.getComputedStyle(rows[0]).display !== 'none';
-
-    rows.forEach(r => {
-      r.style.display = isVisible ? 'none' : 'table-row';
-    });
-
-    // toggle arrow
-    const icon = btn.querySelector('i');
-    if (icon) {
-      icon.classList.toggle('fa-angle-down', isVisible);
-      icon.classList.toggle('fa-angle-up', !isVisible);
-    }
-
-    btn.setAttribute('aria-expanded', String(!isVisible));
-  }
-</script>
+                                            <script>
+                                                function toggleDetails(detailsId, button) {
+                                                        const details = document.getElementById(detailsId);
+                                                        if (details.style.display === "none") {
+                                                            details.style.display = "block";
+                                                            button.innerHTML = '<i class="fas fa-angle-up"></i>';
+                                                        } else {
+                                                            details.style.display = "none";
+                                                            button.innerHTML = '<i class="fas fa-angle-down"></i>';
+                                                        }
+                                                    }
+                                            </script>
                                             <!---->
 
                                                 <div class="tab-pane fade" id="content-tab9" role="tabpanel"
@@ -1428,6 +1089,7 @@
                                                     action="{{ route('kadPendaftaran.pindaLpi-08.store', $application->id) }}">
                                                     @csrf
 
+
                                                         <!-- Cadangan Tarikh Pemeriksaan Vesel (readonly) -->
                                                         <div class="card-header mb-3 pl-0">
                                                         <h5 class="fw-bold mb-0">Tindakan</h5>
@@ -1436,7 +1098,7 @@
                                                         </small>
                                                     </div>
 
-                                                    <label for="">Cadangan Tarikh Pemeriksaan Vesel & Peralatan  <span class="text-danger">*</span> </label><br>
+                                                    <label for="">Cadangan Tarikh Pemeriksaan Vesel</label><br>
                                                     <small>Tarikh cadangan semasa</small>
                                                         <input type="date" class="form-control mb-4"
                                                             value="{{ $application->inspection_date ? \Carbon\Carbon::parse($application->inspection_date)->format('Y-m-d') : '' }}"
@@ -1478,7 +1140,7 @@
 
                                                         <!-- Ulasan -->
                                                         <div class="mb-3 pl-0">
-                                                            <label class="fw-bold mb-0">Ulasan <span class="text-danger">*</span></label><br>
+                                                            <label class="fw-bold mb-0">Ulasan</label><br>
                                                             <small class="text-muted">Sila nyatakan ulasan terhadap
                                                                 pengesahan atau pindaan ini</small>
                                                         </div>
@@ -1510,12 +1172,10 @@
                                             <div class="d-flex justify-content-end gap-3">
                                                 <!-- Back and Next Buttons -->
                                                 <div class="d-flex gap-3">
-                                                    <button id="backTabBtn" type="button" class="btn btn-dark" style="width:120px"><i class="fa fa-arrow-left"></i> Kembali</button>
-
-                                                    <button id="nextTabBtn" type="button" class="btn btn-light" style="width:130px">Seterusnya <i class="fa fa-arrow-right"></i></button>
-
-
-
+                                                    <button id="backTabBtn" type="button" class="btn btn-light"
+                                                        style="width:120px">Kembali</button>
+                                                    <button id="nextTabBtn" type="button" class="btn btn-light"
+                                                        style="width:120px">Seterusnya</button>
                                                 </div>
 
                                                 <!-- Submit Buttons -->
@@ -1523,11 +1183,9 @@
 
                                                     <!-- Hantar Button -->
                                                     <button id="submitBtn" type="submit" form="submitSemakan"
-                                                        class="btn btn-success" style="width:120px; display:none;"><i class="fa fa-paper-plane"></i>
+                                                        class="btn btn-success" style="width:120px; display:none;">
                                                         Hantar
                                                     </button>
-
-
                                                 </div>
                                             </div>
                                         </div>
@@ -1584,7 +1242,7 @@
             }
     </script>
 
-   {{-- <script>
+   <script>
     let currentTab = 1;
     const totalTabs = 9;
 
@@ -1644,141 +1302,6 @@
             });
         }
     });
-</script> --}}
-
-<script>
-  let currentTab = 1;
-  const totalTabs = 9;
-
-  const NAV_SCOPE = '#pills-tab .nav-link';
-  const LOCK_CLASS = 'tabs-locked'; // visual cue
-
-  function getLink(n) {
-    return document.getElementById(`tab${n}-link`);
-  }
-  function getPane(n) {
-    return document.getElementById(`content-tab${n}`);
-  }
-  function setActive(n) {
-    // deactivate all
-    document.querySelectorAll(NAV_SCOPE).forEach(el => el.classList.remove('active'));
-    document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('show', 'active'));
-
-    // activate n
-    const link = getLink(n);
-    const pane = getPane(n);
-    if (link && pane) {
-      link.classList.add('active');
-      pane.classList.add('show', 'active');
-      currentTab = n;
-      sessionStorage.setItem('lastTab', String(n));
-      toggleButtons();
-    }
-  }
-
-  function toggleButtons() {
-    const backBtn   = document.getElementById('backTabBtn');
-    const nextBtn   = document.getElementById('nextTabBtn');
-    const submitBtn = document.getElementById('submitBtn');
-
-    if (backBtn)   backBtn.style.display   = currentTab === 1 ? 'none' : 'inline-block';
-    if (nextBtn)   nextBtn.style.display   = currentTab === totalTabs ? 'none' : 'inline-block';
-    if (submitBtn) submitBtn.style.display = currentTab === totalTabs ? 'inline-block' : 'none';
-  }
-
-  function switchTab(dir) {
-    const n = currentTab + dir;
-    if (n < 1 || n > totalTabs) return;
-    setActive(n);
-    if (n === totalTabs) unlockHeaders(); // unlock once reached last tab
-  }
-
-  function initHeaders() {
-    const links = Array.from(document.querySelectorAll(NAV_SCOPE));
-
-    // ensure all have href + data-bs-toggle and a click handler
-    links.forEach((link, idx) => {
-      const n = idx + 1;
-      link.setAttribute('href', `#content-tab${n}`);
-      link.setAttribute('role', 'tab');
-      link.setAttribute('data-bs-toggle', 'tab');
-
-      // Remove any previous handler to avoid duplicates (in SPA reloads)
-      link.onclick = null;
-
-      link.addEventListener('click', (e) => {
-        const unlocked = sessionStorage.getItem('tabsUnlocked') === '1';
-        if (!unlocked) {
-          // If not unlocked yet, block manual jumps
-          e.preventDefault();
-          return false;
-        }
-        // If unlocked, allow manual navigation via our state
-        e.preventDefault();
-        setActive(n);
-      });
-    });
-
-    // Visual lock state
-    updateLockVisual();
-  }
-
-  function unlockHeaders() {
-    if (sessionStorage.getItem('tabsUnlocked') === '1') return;
-    sessionStorage.setItem('tabsUnlocked', '1');
-    updateLockVisual();
-  }
-
-  function updateLockVisual() {
-    const unlocked = sessionStorage.getItem('tabsUnlocked') === '1';
-    const links = document.querySelectorAll(NAV_SCOPE);
-    links.forEach(link => {
-      if (unlocked) {
-        link.classList.remove(LOCK_CLASS);
-        link.removeAttribute('aria-disabled');
-        link.style.pointerEvents = 'auto';
-        link.style.cursor = '';
-        link.style.opacity = '';
-      } else {
-        link.classList.add(LOCK_CLASS);
-        link.setAttribute('aria-disabled', 'true');
-        link.style.pointerEvents = 'none';
-        link.style.cursor = 'not-allowed';
-        link.style.opacity = '0.65';
-      }
-    });
-  }
-
-  document.addEventListener('DOMContentLoaded', () => {
-    initHeaders();
-
-    // restore last visited tab
-    const last = parseInt(sessionStorage.getItem('lastTab'), 10);
-    if (!isNaN(last) && last >= 1 && last <= totalTabs) {
-      setActive(last);
-    } else {
-      setActive(1);
-    }
-
-    // if previously unlocked, keep them usable after refresh
-    if (sessionStorage.getItem('tabsUnlocked') === '1') {
-      updateLockVisual();
-    }
-
-    const nextBtn = document.getElementById('nextTabBtn');
-    const backBtn = document.getElementById('backTabBtn');
-    if (nextBtn) nextBtn.onclick = () => switchTab(1);
-    if (backBtn) backBtn.onclick = () => switchTab(-1);
-
-    // Clear memory on submit if needed
-    const form = document.getElementById('submitSemakan');
-    if (form) {
-      form.addEventListener('submit', () => {
-        sessionStorage.removeItem('lastTab');
-        sessionStorage.removeItem('tabsUnlocked');
-      });
-    }
-  });
 </script>
 
     <script>
@@ -1803,6 +1326,8 @@
                 toggleCadangTarikh();
             });
     </script>
+
+
 
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>

@@ -227,8 +227,6 @@ class KeputusanDaerahController extends Controller
                 $auditLog = new AuditLog();
                 $auditLog->log('kru06KeputusanDaerah', 'update', $audit_details);
                 DB::commit();
-
-                return redirect()->back()->with('prevtab','action-tab')->with('alert', 'Maklumat berjaya disimpan !!');
             }
             catch (Exception $e) {
                 DB::rollback();
@@ -241,13 +239,14 @@ class KeputusanDaerahController extends Controller
                 $auditLog = new AuditLog();
                 $auditLog->log('kru06KeputusanDaerah', 'update', $audit_details, $e->getMessage());
     
-                return redirect()->back()->with('prevtab','action-tab')->with('alert', 'Maklumat gagal disimpan !!');
+                return redirect()->back()->with('alert', 'Maklumat gagal disimpan !!');
             }
+            return redirect()->back()->with('alert', 'Maklumat berjaya disimpan !!');
         }
         else if ($request->action=='submit'){
-            if($request->applicationStatus == 'approved' && $request->selApprovedKrus == null){
-                return redirect()->back()->with('prevtab','action-tab')->with('alert', 'Perlu ada minimum satu kru dipilih untuk dilulus !!');
-            }
+            // if($request->applicationStatus == 'approved' && $request->selKrus == null){
+            //     return redirect()->back()->with('alert', 'Perlu ada minimum satu kru dipilih untuk dilulus !!');
+            // }
 
             DB::beginTransaction();
     
@@ -365,7 +364,7 @@ class KeputusanDaerahController extends Controller
                         $foreignCrew->source_country_id = $appKru->source_country_id;
                         $foreignCrew->crew_whereabout = $appKru->crew_whereabout;
                         $foreignCrew->foreign_kru_position_id = $appKru->foreign_kru_position_id;
-                        $foreignCrew->plks_end_date = $appKru->plks_end_date;
+                        $foreignCrew->plks_end_date = $appForeign->plks_end_date;
                         $foreignCrew->plks_number = $appKru->plks_number;
                         
                         $foreignCrew->vessel_id = $vessel->id;
@@ -414,8 +413,8 @@ class KeputusanDaerahController extends Controller
 
                     //Send email to penerima hebahan
                     Mail::to($pemilikVesel->email)->queue(new Kru06Approved($mailDataArr));
+
                 }
-                return redirect()->route('kelulusanpenggunaankrubukanwarganegara.keputusandaerah.index')->with('alert', 'Maklumat berjaya dihantar !!');
             }
             catch (Exception $e) {
                 DB::rollback();
@@ -428,8 +427,9 @@ class KeputusanDaerahController extends Controller
                 $auditLog = new AuditLog();
                 $auditLog->log('kru06KeputusanDaerah', 'update', $audit_details, $e->getMessage());
     
-                return redirect()->back()->with('prevtab','action-tab')->with('alert', 'Maklumat gagal dihantar !!');
+                return redirect()->back()->with('alert', 'Maklumat gagal dihantar !!');
             }
+            return redirect()->route('kelulusanpenggunaankrubukanwarganegara.keputusandaerah.index')->with('alert', 'Maklumat berjaya dihantar !!');
         }
     }
 

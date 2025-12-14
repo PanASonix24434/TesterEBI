@@ -55,7 +55,10 @@
 </head>
 
 <body>
+<<<<<<< HEAD
     <x-watermark />
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
 
     <!-- HEADER SECTION - SEPARATE TABLE -->
     <table style="width: 100%; border: none; margin-bottom: 10px;">

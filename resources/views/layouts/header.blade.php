@@ -58,13 +58,24 @@
         <li class="dropdown ms-2">
             <a class="rounded-circle" href="#!" role="button" id="dropdownUser" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <div class="avatar avatar-md avatar-indicators avatar-online">
-                <img alt="avatar" src="{{ empty(Auth::user()->profile_picture) ? asset('/images/avatar.png') : asset('/storage/profile-picture/'.Auth::user()->profile_picture) }}" class="rounded-circle" />
+                <img alt="avatar" src="{{ empty(Auth::user()?->profile_picture) ? asset('/images/avatar.png') : asset('/storage/profile-picture/'.Auth::user()->profile_picture) }}" class="rounded-circle" />
             </div>
             </a>
             <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownUser">
             <div class="px-4 pb-0 pt-2">
                 <div class="lh-1">
+<<<<<<< HEAD
                 <h5 class="mb-1">{{ Auth::user()->name }}</h5>
+=======
+                <h5 class="mb-1">{{ Auth::user()?->name ?? '' }}</h5>
+                <h5 class="mb-1">
+                    <span style="font-weight: normal;">
+                        @if(Auth::user() && Auth::user()->roles && Auth::user()->roles->isNotEmpty())
+                            {{ Auth::user()->roles->map(fn($role) => $role->name)->join(', ') }}
+                        @endif
+                    </span>
+                </h5>
+>>>>>>> testerebi/pali_MS04&MS05_2
 
                 </div>
                 <div class="dropdown-divider mt-3 mb-2"></div>
@@ -72,7 +83,11 @@
 
             <ul class="list-unstyled">
                 <li>
+<<<<<<< HEAD
                 <a class="dropdown-item d-flex align-items-center" href="{{ route('profile') }}">
+=======
+                <a class="dropdown-item d-flex align-items-center" href="{{ route('profile.handleProfile') }}">
+>>>>>>> testerebi/pali_MS04&MS05_2
                     <i class="me-2 icon-xxs dropdown-item-icon" data-feather="user"></i>
                     Kemaskini Profil
                 </a>

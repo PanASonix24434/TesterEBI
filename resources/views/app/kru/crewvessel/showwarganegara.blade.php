@@ -1,32 +1,5 @@
 @extends('layouts.app')
 
-@push('styles')
-    <style type="text/css">
-        .row.align-items-stretch { /* A class to apply to your .row */
-            display: flex;
-            align-items: stretch; /* This ensures child columns stretch to equal height */
-        }
-
-        .profile-image-wrapper {
-            width: 100%; /* Or a fixed width if desired */
-            aspect-ratio: 7 / 9; /* Or 7 / 9 */
-            overflow: hidden; /* Crucial: Hides parts of the image that go outside the box */
-            display: flex; /* For centering the image if needed */
-            justify-content: center;
-            align-items: center;
-            /* Optional: Add a border or background to see the box clearly */
-            border: 1px solid #ddd;
-            background-color: #f0f0f0;
-        }
-
-        .profile-image-wrapper img {
-            width: 100%; /* Make image fill the width of its container */
-            height: 100%; /* Make image fill the height of its container */
-            object-fit: cover; /* This is KEY: it scales and crops the image to fill the container while preserving aspect ratio */
-            /* object-position: center top; *//* Optional: adjust where the "crop" happens (default is center center) */
-        }
-    </style>
-@endpush
 
 @section('content')
 
@@ -59,19 +32,10 @@
                             <h4 style="color:white;">Profil Kru </h4>
                         </div>
                         <div class="card-body">
-                            <div class="row  align-items-stretch">
+                            <div class="row">
                                 <div class="col-sm-4">
                                     <div class="text-center">
-                                        <div class="profile-image-wrapper">
-                                            @if($profilePic != null)
-                                                <img src="{{ asset('storage/' . str_replace('public/', '', $profilePic->file_path)) }}" alt="Gambar Profil">
-                                            @else
-                                                <img src="{{ asset('images/default_profile.png') }}" alt="Gambar Profil">
-                                            @endif
-                                        </div>
-                                        <div>
-                                            <label class="form-label">{{ $nelayan->name }}</label>
-                                        </div>
+                                        <label class="form-label">{{ $nelayan->name }}</label>
                                     </div>
                                 </div>
                                 <div class="col-sm-8">
@@ -81,7 +45,7 @@
                                     </div>
                                     <div class="form-group">
                                         <label class="form-label">Jawatan : </label>
-                                        <input class="form-control" value="{{ $nelayan->kru_position_id != null ? App\Models\CodeMaster::withTrashed()->find($nelayan->kru_position_id)->name_ms : '' }}" disabled/>
+                                        <input class="form-control" value="{{ $nelayan->kru_position_id != null ? App\Models\Codemaster::withTrashed()->find($nelayan->kru_position_id)->name_ms : '' }}" disabled/>
                                     </div>
                                     <div class="form-group">
                                         <label class="form-label">No. Kad Pengenalan : </label>

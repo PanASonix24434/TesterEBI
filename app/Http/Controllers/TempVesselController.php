@@ -54,7 +54,6 @@ class TempVesselController extends Controller
             $data = new Vessel();
             $data->user_id = $request->selOwner;
             $data->zon = $request->selZon;
-            $data->zone = $request->selZon;
             $data->grt = $request->grt;
             $data->peralatan_utama = $request->selEquipment;
             $data->no_pendaftaran = $request->vesselNumber;

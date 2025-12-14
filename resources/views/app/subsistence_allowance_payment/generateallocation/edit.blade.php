@@ -44,7 +44,7 @@
                                                     @foreach($payees as $data)
                                                         @php
                                                             $user = App\Models\User::find($data->user_id);
-                                                            $subApplication = App\Models\SubsistenceAllowance\SubApplication::where('user_id',$data->user_id)->select('id','entity_id')->latest('application_expired_date')->first();
+                                                            $subApplication = App\Models\SubsistenceAllowance\SubApplication::where('icno',$user->username)->select('id','entity_id')->latest('application_expired_date')->first();
                                                         @endphp
                                                         <tr>
                                                             <td>{{ $user != null ? $user->name : '' }}</td>
@@ -59,7 +59,7 @@
                                                             <td>{{ $subApplication->entity_id != null ? strtoupper(Helper::getEntityNameById($subApplication->entity_id)) : '' }}</td>
                                                             <td>
                                                                 <div class="btn-group" role="group">
-                                                                    <a href="{{ route('subsistenceallowancehelper.showApplicant', $subApplication->id) }}" class="btn btn-sm btn-primary" target="_blank"><i class="fas fa-search"></i></a>
+                                                                    <a href="{{ route('subsistence-allowance.showformdetails', $subApplication->id) }}" class="btn btn-sm btn-primary" target="_blank"><i class="fas fa-search"></i></a>
                                                                 </div>
                                                             </td>
                                                         </tr>
@@ -86,13 +86,11 @@
                                             </div>
                                         @endif
                                     </div>
-                                    @if ($application->status == 'Dihantar')
-                                        <div class="row">
-                                            <div class="col-md-12 text-lg-center">
-                                                Senarai Diluluskan untuk Pembayaran
-                                            </div>
+                                    <div class="row">
+                                        <div class="col-md-12 text-lg-center">
+                                            Senarai Diluluskan untuk Pembayaran
                                         </div>
-                                    @endif
+                                    </div>
                                 </div>
                                 <form method="POST" action="{{ route('subsistenceallowancepayment.generateallocation.storeListName') }}">
                                     @csrf
@@ -101,12 +99,10 @@
                                         <div class="row">
                                             <br />
                                             <div class="col-lg-12 text-lg-center mt-3 mt-lg-0" style="margin-top:-10px;">
-                                                <a href="{{ route('subsistenceallowancepayment.generateallocation.index') }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
-                                                @if ($application->status == 'Dihantar')
-                                                    <button type="submit" class="btn btn-success btn-sm"  onclick="return confirm($('<span>Lulus Senarai?</span>').text())">
-                                                        <i class="fas fa-paper-plane"></i>  {{ __('app.submit') }}
-                                                    </button>
-                                                @endif
+                                                <a href="{{ route('subsistenceallowancepayment.generateallocation.index') }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                                <button type="submit" class="btn btn-success btn-sm"  onclick="return confirm($('<span>Lulus Senarai?</span>').text())">
+                                                    <i class="fas fa-paper-plane"></i>  {{ __('app.submit') }}
+                                                </button>
                                             </div>
                                         </div>
                                     </div>

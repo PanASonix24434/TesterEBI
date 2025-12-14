@@ -44,10 +44,17 @@
         <tr>
             <td>
                 <!-- Email content here -->
+<<<<<<< HEAD
                 <p style="margin-left:30px; margin-right:30px; margin-top:20px;">Assalamualaikum & Salam Sejahtera YBhg. Dato/Dr./Tuan/Puan,</p>
                 <p style="margin-left:30px; margin-right:30px;">Dengan segala hormatnya perkara di atas adalah dirujuk.</p>
                 @if (strcasecmp($type, 'new') === 0)
                 <p style="margin-left:30px; margin-right:30px;">Adalah dimaklumkan bahawa anda telah didaftarkan menjadi pengurus bagi vesel bernombor {{ $vessel_no }}. Sila log masuk menggunakan No. Kad Pengenalan dan Kata Laluan berikut:</p>
+=======
+                <p style="margin-left:30px; margin-right:30px; margin-top:20px;">Assalamualaikum & Salam Sejahtera YBhg. Dato/Dr./Tuan/Puan,</p><br>
+                <p style="margin-left:30px; margin-right:30px;">Dengan segala hormatnya perkara di atas adalah dirujuk.</p>
+                @if (strcasecmp($type, 'new') === 0)
+                <p style="margin-left:30px; margin-right:30px;">Adalah dimaklumkan bahawa anda telah didaftarkan menjadi pengurus bagi vesel bernombor {{ $vessel_no }}. Sila log masuk menggunakan No. Kad Pengenalan dan Kata Laluan berikut:</p><br>
+>>>>>>> testerebi/pali_MS04&MS05_2
                 <p style="margin-left:30px; margin-right:30px;">Kata Laluan : <b>{{ $password }}</b></p>
                 @else
                 <p style="margin-left:30px; margin-right:30px;">Adalah dimaklumkan bahawa anda telah didaftarkan menjadi pengurus bagi vesel bernombor {{ $vessel_no }}.</p>

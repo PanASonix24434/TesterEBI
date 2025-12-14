@@ -26,32 +26,32 @@ class SokonganDaerahController extends Controller
      */
     public function index(Request $request)
     {
-        // $request->user()->isAuthorize('sokongandaerah');
-        $helper = new Helper();
+        $request->user()->isAuthorize('sokongandaerah');
         $user = $request->user();
+
+        $helper = new Helper();
         $statusId = $helper->getCodeMasterIdByTypeName('kru_application_status','DISEMAK DAERAH');
         $sarawakEntityId = Entity::where('entity_name','Pejabat Perikanan Negeri Sarawak')->first()->id;
 
         $appTypeId = KruApplicationType::where('code','KRU01')->first()->id;
         $apps = KruApplication::leftJoin('users','users.id','kru_applications.user_id')
         ->leftJoin('entities', 'kru_applications.entity_id', '=', 'entities.id')
+        ->where('kru_application_type_id', $appTypeId)
         ->where(function ($query) use ($appTypeId,$statusId,$user) {
             $query->where('kru_applications.application_type','KRU BARU')
-                ->where('kru_application_type_id', $appTypeId)
                 ->where('kru_applications.kru_application_status_id',$statusId);
                 if($user->username != '111111111111'){
                     $query->where('kru_applications.entity_id',$user->entity_id);
                 }
         })->orWhere(function ($query) use ($appTypeId,$statusId,$user,$sarawakEntityId) {
             $query->where('kru_applications.application_type','GANTI KRU')
-                ->where('kru_application_type_id', $appTypeId)
                 ->where('entities.parent_id', $sarawakEntityId)
                 ->where('kru_applications.kru_application_status_id',$statusId);
                 if($user->username != '111111111111'){
                     $query->where('kru_applications.entity_id',$user->entity_id);
                 }
         })
-        ->select('kru_applications.id','reference_number','vessel_id','kru_application_type_id','kru_applications.submitted_at','kru_application_status_id')->sortable(); //'users.name','kru_applications.entity_id',
+        ->select('kru_applications.id','reference_number','users.name','vessel_id','kru_applications.entity_id','kru_application_status_id','kru_applications.submitted_at')->sortable();
 
         return view('app.kru.kru01.sokongandaerah.index', [
             'applications' => $request->has('sort') ? $apps->paginate(10) : $apps->orderBy('kru_applications.submitted_at','DESC')->paginate(10),
@@ -121,9 +121,6 @@ class SokonganDaerahController extends Controller
         ])->select('id')->get();
         //----------------end statusIds--------------------
 
-        $warganegaraId = $helper->getCodeMasterIdByTypeName('kewarganegaraan_status','WARGANEGARA');
-        $pemastautinTetapId = $helper->getCodeMasterIdByTypeName('kewarganegaraan_status','PEMASTAUTIN TETAP');
-
         return view('app.kru.kru01.sokongandaerah.show', [
             'id' => $id,
             'app' => $app,
@@ -135,9 +132,6 @@ class SokonganDaerahController extends Controller
             'redStatusIds' => $redStatusIds,
             'orangeStatusIds' => $orangeStatusIds,
             //-------------end logs----------------
-            'warganegaraId' => $warganegaraId,
-            'pemastautinTetapId' => $pemastautinTetapId,
-            //--------------------------------------
             'savedLog' => $savedLog,
             'kruHealths' => $helper->getCodeMastersByTypeOrder('kru_health'),
         ]);

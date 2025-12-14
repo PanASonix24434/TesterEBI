@@ -50,7 +50,7 @@ class darat_application extends Model
 
     public function applicationType()
     {
-        return $this->belongsTo(CodeMaster::class, 'application_type_id','id');
+        return $this->belongsTo(CodeMaster::class, 'application_type_id');
     }
 
     public function applicationStatus()
@@ -66,11 +66,5 @@ class darat_application extends Model
     public function fetchPin()
     {
         return $this->hasOne(darat_temporary_pin::class, 'application_id');
-    }
-
-
-    public function fetchApplicationLog()
-    {
-        return $this->hasMany(darat_application_log::class, 'application_id');
     }
 }

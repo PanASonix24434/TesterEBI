@@ -42,7 +42,7 @@
                     <div class="card-header bg-primary pb-0">
                         <ul class="nav nav-tabs" id="pengesahanKickoffTab" role="tablist">
                             <li class="nav-item">
-                                <a class="nav-link" id="pemohon-tab" data-bs-toggle="tab" href="#pemohon" role="tab" aria-controls="pemohon" aria-selected="false">Pemohon</a>
+                                <a class="nav-link active" id="pemohon-tab" data-bs-toggle="tab" href="#pemohon" role="tab" aria-controls="pemohon" aria-selected="false">Pemohon</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link" id="vesel-tab" data-bs-toggle="tab" href="#vesel" role="tab" aria-controls="vesel" aria-selected="false">Vesel</a>
@@ -66,13 +66,13 @@
                                 <a class="nav-link" id="status-tab" data-bs-toggle="tab" href="#status" role="tab" aria-controls="status" aria-selected="false">Status Permohonan</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link active" id="tindakan-tab" data-bs-toggle="tab" href="#tindakan" role="tab" aria-controls="tindakan" aria-selected="true">Tindakan</a>
+                                <a class="nav-link " id="tindakan-tab" data-bs-toggle="tab" href="#tindakan" role="tab" aria-controls="tindakan" aria-selected="true">Tindakan</a>
                             </li>
                         </ul>
                     </div>
 
                     <div class="tab-content mt-3" id="pengesahanKickoffTabContent">
-                        <div class="tab-pane fade" id="pemohon" role="tabpanel" aria-labelledby="pemohon-tab">
+                        <div class="tab-pane fade show active" id="pemohon" role="tabpanel" aria-labelledby="pemohon-tab">
                             <div class="card-body">
                                 @include('app.application.PP_PPV_04_A.partials.tab.pemilik.skrin_1')
                             </div>
@@ -120,7 +120,7 @@
                             </div>
                         </div>
 
-                        <div class="tab-pane fade show active" id="tindakan" role="tabpanel" aria-labelledby="tindakan-tab">
+                        <div class="tab-pane fade " id="tindakan" role="tabpanel" aria-labelledby="tindakan-tab">
                             {{-- <div class="card-body">
                                 <div class="card mb-4">
                                     <div class="card-header bg-primary text-white">
@@ -133,43 +133,62 @@
                                             @csrf
                                             <input type="hidden" name="application_id" value="{{ $application->id ?? '' }}">
                                             <input type="hidden" name="uuid" value="{{ $application->id ?? '' }}">
-                                            <input type="hidden" name="active_tab" id="active_tab" value="{{ old('active_tab', 'tindakan') }}">
+                                            <input type="hidden" name="active_tab" id="active_tab" value="{{ old('active_tab', 'Pemohon') }}">
 
                                             <div class="mb-3">
-                                                <label for="current_meeting_date" class="form-label fw-bold">Cadangan Tarikh</label>
-                                                <input type="text" class="form-control" id="current_meeting_date" name="current_meeting_date" value="{{ isset($kickoff->suggested_date) ? \Carbon\Carbon::parse($kickoff->suggested_date)->format('d/m/Y') : '-' }}" readonly>
-                                            </div>
-                                            <div class="mb-3">
-                                                <label for="meeting_time" class="form-label fw-bold">Cadangan Masa</label>
-                                                <input type="text" class="form-control" id="meeting_time" name="meeting_time" value="{{ isset($kickoff->meeting_time) ? \Carbon\Carbon::parse($kickoff->meeting_time)->format('h:i A') : '-' }}" readonly>
-                                            </div>
-                                            <div class="mb-3">
-                                                <label for="meeting_place" class="form-label fw-bold">Tempat Mesyuarat</label>
-                                                <input type="text" class="form-control" id="meeting_place" name="meeting_place" value="{{ old('meeting_place', $kickoff->meeting_place ?? '') }}" placeholder="Masukkan tempat mesyuarat">
-                                            </div>
+    <label for="current_meeting_date" class="form-label fw-bold">Cadangan Tarikh</label>
+    <input type="text" class="form-control" id="current_meeting_date" name="current_meeting_date"
+           value="{{ isset($kickoff->suggested_date) ? \Carbon\Carbon::parse($kickoff->suggested_date)->format('d/m/Y') : '-' }}"
+           readonly>
+</div>
 
-                                            <div class="form-group mb-3">
-                                                <label class="form-label fw-bold">Persetujuan</label><br>
-                                                <div class="form-check form-check-inline">
-                                                    <input class="form-check-input" type="radio" name="persetujuan" id="ya" value="ya" {{ old('persetujuan', $kickoff->persetujuan ?? '') == 'ya' ? 'checked' : '' }}>
-                                                    <label class="form-check-label" for="ya">Ya</label>
-                                                </div>
-                                                <div class="form-check form-check-inline">
-                                                    <input class="form-check-input" type="radio" name="persetujuan" id="tidak" value="tidak" {{ old('persetujuan', $kickoff->persetujuan ?? '') == 'tidak' ? 'checked' : '' }}>
-                                                    <label class="form-check-label" for="tidak">Tidak</label>
-                                                </div>
-                                            </div>
+<div class="mb-3">
+    <label for="meeting_time" class="form-label fw-bold">Cadangan Masa</label>
+    <input type="text" class="form-control" id="meeting_time" name="meeting_time"
+           value="{{ isset($kickoff->meeting_time) ? \Carbon\Carbon::parse($kickoff->meeting_time)->format('h:i A') : '-' }}"
+           readonly>
+</div>
 
-                                            <div id="newDateFields" style="display: none;">
-                                                <div class="mb-3">
-                                                    <label for="newdate" class="form-label fw-bold">Tarikh Baru</label>
-                                                    <input type="date" class="form-control" id="newdate" name="newdate" value="{{ old('newdate', $kickoff->new_date ?? '') }}">
-                                                </div>
-                                                <div class="mb-3">
-                                                    <label for="new_meeting_time" class="form-label fw-bold">Masa Baru</label>
-                                                    <input type="time" class="form-control" id="new_meeting_time" name="new_meeting_time" value="{{ old('new_meeting_time', $kickoff->new_meeting_time ?? '') }}">
-                                                </div>
-                                            </div>
+<div class="mb-3">
+    <label for="meeting_place" class="form-label fw-bold">Tempat Mesyuarat</label>
+    <input type="text" class="form-control" id="meeting_place" name="meeting_place"
+           value="{{ old('meeting_place', $kickoff->meeting_place ?? '-') }}"
+           readonly>
+</div>
+
+<div class="form-group mb-3">
+    <label class="form-label fw-bold">Persetujuan</label><br>
+    <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="persetujuan" id="ya" value="ya"
+               {{ old('persetujuan', $kickoff->persetujuan ?? '') == 'ya' ? 'checked' : '' }}>
+        <label class="form-check-label" for="ya">Ya</label>
+    </div>
+    <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="persetujuan" id="tidak" value="tidak"
+               {{ old('persetujuan', $kickoff->persetujuan ?? '') == 'tidak' ? 'checked' : '' }}>
+        <label class="form-check-label" for="tidak">Tidak</label>
+    </div>
+</div>
+
+<div id="newDateFields" style="display: none;">
+    <div class="mb-3">
+        <label for="newdate" class="form-label fw-bold">Tarikh Baru</label>
+        <input type="date" class="form-control" id="newdate" name="newdate"
+               value="{{ old('newdate', $kickoff->new_date ?? '') }}">
+    </div>
+    <div class="mb-3">
+        <label for="new_meeting_time" class="form-label fw-bold">Masa Baru</label>
+        <input type="time" class="form-control" id="new_meeting_time" name="new_meeting_time"
+               value="{{ old('new_meeting_time', $kickoff->new_meeting_time ?? '') }}">
+    </div>
+<div class="mb-3">
+    <label for="new_shipyard_suggestion" class="form-label fw-bold">Tempat Mesyuarat Baru</label>
+    <input type="text" class="form-control" id="new_shipyard_suggestion" name="new_shipyard_suggestion"
+           value="{{ old('new_shipyard_suggestion', $kickoff->new_shipyard_suggestion ?? '') }}"
+           placeholder="Masukkan tempat mesyuarat baru">
+</div>
+</div>
+
 
                                             <div class="mb-3">
                                                 <label for="shipyard" class="form-label fw-bold">Senarai Jemputan</label>
@@ -375,8 +394,9 @@
             const newDateFields = document.getElementById('newDateFields');
             const newdate = document.getElementById('newdate');
             const new_meeting_time = document.getElementById('new_meeting_time');
+            const new_shipyard_suggestion = document.getElementById('new_shipyard_suggestion');
 
-            if (!newDateFields || !newdate || !new_meeting_time) {
+            if (!newDateFields || !newdate || !new_meeting_time || !new_shipyard_suggestion) {
                 return;
             }
 
@@ -384,10 +404,12 @@
                 newDateFields.style.display = 'block';
                 newdate.required = true;
                 new_meeting_time.required = true;
+                new_shipyard_suggestion.required = true;
             } else {
                 newDateFields.style.display = 'none';
                 newdate.required = false;
                 new_meeting_time.required = false;
+                new_shipyard_suggestion.required = false;
             }
         }
 
@@ -478,4 +500,3 @@
         });
     </script>
 @endpush
-

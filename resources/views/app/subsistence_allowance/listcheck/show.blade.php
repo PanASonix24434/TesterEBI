@@ -28,7 +28,7 @@
                             <div class="card-body">
                                 <div class="row mb-3">
                                     <div class="col-md-6">
-                                        <label class="form-label">Nama Pemohon</label>
+                                        <label class="form-label">Nama Pemilik Vesel</label>
                                         <input type="text" class="form-control" value="{{$subApplication->fullname}}" readonly>
                                     </div>
                                     <div class="col-md-6">
@@ -196,7 +196,7 @@
                                         <div class="row">
                                             <div class="col-sm-6">
                                                 <div class="form-group">
-                                                    <label class="col-form-label">Purata Pendapatan Tahunan Terkini:</label>
+                                                    <label class="col-form-label">Purata Pendapatan Bulanan:</label>
                                                 </div>
                                             </div>
                                         </div>
@@ -581,7 +581,7 @@
                                                     </div>
                                                     <div class="form-group mt-3">
                                                         <label for="ulasan">Ulasan</label>
-                                                        <textarea id="ulasan" name="ulasan" class="form-control" rows="3"></textarea>
+                                                        <textarea id="ulasan" name="ulasan" class="form-control" rows="3">{{ $subApplication->supported_remarks ?? '' }}</textarea>
                                                     </div>
                                                 </div>
                                             </div>

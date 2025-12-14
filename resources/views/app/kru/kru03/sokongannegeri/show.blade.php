@@ -35,7 +35,7 @@
                             <div class="row">
                                 <div class="col-sm-6">
                                     <div class="form-group">
-                                        <label>Pemilik</label>
+                                        <label>Pemohon</label>
                                         <input type="text" class="form-control" value="{{ $applicant->name }}" disabled>
                                     </div>
                                 </div>
@@ -73,27 +73,6 @@
                                     <div class="form-group">
                                         <label>Tarikh Permohonan</label>
                                         <input type="text" class="form-control" value="{{  $app->submitted_at!=null ? $app->submitted_at->format('d/m/Y h:i:s A') : '' }}" disabled>
-                                    </div>
-                                </div>
-                            </div>
-                            <hr/>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Dipohon Oleh: @if ($app->submitted_by!=null)
-                                            @if ($app->submitted_by == $app->user_id)
-                                                Pemilik
-                                            @else
-                                                Pengurus
-                                            @endif
-                                        @endif</label>
-                                        <input type="text" class="form-control" value="{{  $app->submitted_by!=null ? App\Models\User::find($app->submitted_by)->name : '' }}" disabled>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>No Kad Pengenalan</label>
-                                        <input type="text" class="form-control" value="{{  $app->submitted_by!=null ? App\Models\User::find($app->submitted_by)->username : '' }}" disabled>
                                     </div>
                                 </div>
                             </div>

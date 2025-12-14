@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 @extends('layouts.app_new_ui')
+=======
+@extends('layouts.app')
+>>>>>>> testerebi/pali_MS04&MS05_2
 
 @section('content')
 <div id="app-content">
@@ -6,7 +10,11 @@
         <div class="container-fluid py-4 px-3 px-md-4">
             <div class="card border-0 shadow-sm rounded-3">
                 {{-- Modern Header --}}
+<<<<<<< HEAD
                 <div class="card-header text-white fw-semibold rounded-top" style="background-color: #3C2387;">
+=======
+                <div class="card-header text-white fw-semibold rounded-top" style="background-color: #007bff;">
+>>>>>>> testerebi/pali_MS04&MS05_2
                     Lain-lain Permohonan
                 </div>
 
@@ -61,7 +69,11 @@
                                     <td class="text-center text-muted">8</td>
                                     <td class="fw-medium text-dark">Permohonan Rayuan Pindaan Syarat</td>
                                     <td class="text-center">
+<<<<<<< HEAD
                                         <a href="/elesen2/public/appeals/kvp07" class="btn btn-sm btn-light border shadow-sm" title="Edit">
+=======
+                                        <a href="{{ route('appeals.kvp07.index') }}?role=applicant" class="btn btn-sm btn-light border shadow-sm" title="Edit">
+>>>>>>> testerebi/pali_MS04&MS05_2
                                             <i class="fas fa-edit text-dark"></i>
                                         </a>
                                     </td>
@@ -70,7 +82,11 @@
                                     <td class="text-center text-muted">9</td>
                                     <td class="fw-medium text-dark">Permohonan Lanjutan Tempoh Sah Kelulusan Perolehan</td>
                                     <td class="text-center">
+<<<<<<< HEAD
                                         <a href="/elesen2/public/appeals/kvp08" class="btn btn-sm btn-light border shadow-sm" title="Buka">
+=======
+                                        <a href="{{ route('appeals.kvp08.index') }}?role=applicant" class="btn btn-sm btn-light border shadow-sm" title="Buka">
+>>>>>>> testerebi/pali_MS04&MS05_2
                                             <i class="fas fa-edit text-dark"></i>
                                         </a>
                                     </td>

@@ -18,6 +18,7 @@ class Appeal extends Model
         'ref_number',
         'applicant_id',
         'status',
+<<<<<<< HEAD
         'pemohon_status',
         'pegawai_status',
         'ppl_status',
@@ -48,6 +49,17 @@ class Appeal extends Model
         'ppl_submitted_at' => 'datetime',
         'kcl_submitted_at' => 'datetime',
         'pk_submitted_at' => 'datetime',
+=======
+        'ppl_status',
+        'kcl_status',
+        'pk_status',
+        'ppl_comments',
+        'kcl_comments',
+        'pk_comments',
+        'kpp_decision',
+        'kpp_comments',
+        'kpp_ref_no',
+>>>>>>> testerebi/pali_MS04&MS05_2
     ];
 
     protected static function boot()
@@ -64,6 +76,7 @@ class Appeal extends Model
                 $count = static::count() + 1;
                 $model->ref_number = 'APP-' . str_pad($count, 6, '0', STR_PAD_LEFT);
             }
+<<<<<<< HEAD
             
             // Set default zone to C2 if not provided
             if (empty($model->zon)) {
@@ -83,6 +96,8 @@ class Appeal extends Model
             if (!empty($model->zon) && !in_array($model->zon, ['C1', 'C2'])) {
                 throw new \InvalidArgumentException('Zone must be either C1 or C2 only.');
             }
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
         });
     }
 
@@ -96,6 +111,7 @@ class Appeal extends Model
         return $this->belongsTo(\App\Models\User::class, 'applicant_id');
     }
 
+<<<<<<< HEAD
     public function pplReviewer()
     {
         return $this->belongsTo(\App\Models\User::class, 'ppl_reviewer_id');
@@ -119,6 +135,11 @@ class Appeal extends Model
     public function dokumenSokongan()
     {
         return $this->hasMany(DokumenSokongan::class, 'appeal_id');
+=======
+    public function dokumenSokongan()
+    {
+        return $this->hasMany(DokumenSokongan::class, 'appeals_id');
+>>>>>>> testerebi/pali_MS04&MS05_2
     }
 
     public function getDokumenSokonganByType($type)

@@ -31,9 +31,7 @@
                                                 <label class="form-label" for="selYear">Tahun : <span style="color:red;">*</span></label>
                                                 <select class="form-select select2" id="selYear" name="selYear" autocomplete="off" width="100%" required>
                                                     <option value="">{{ __('app.please_select')}}</option>
-                                                    @foreach ($years as $y)
-                                                        <option value="{{$y}}">{{$y}}</option>
-                                                    @endforeach
+                                                    <option value="2025">2025</option>
                                                 </select>
                                             </div>
                                         </div>
@@ -42,9 +40,18 @@
                                                 <label class="form-label" for="selMonth">Bulan : <span style="color:red;">*</span></label>
                                                 <select class="form-select select2" id="selMonth" name="selMonth" autocomplete="off" width="100%" required>
                                                     <option value="">{{ __('app.please_select')}}</option>
-                                                    @foreach ($months as $m)
-                                                        <option value="{{$m}}">{{$m}}</option>
-                                                    @endforeach
+                                                    <option value="1">1</option>
+                                                    <option value="2">2</option>
+                                                    <option value="3">3</option>
+                                                    <option value="4">4</option>
+                                                    <option value="5">5</option>
+                                                    <option value="6">6</option>
+                                                    <option value="7">7</option>
+                                                    <option value="8">8</option>
+                                                    <option value="9">9</option>
+                                                    <option value="10">10</option>
+                                                    <option value="11">11</option>
+                                                    <option value="12">12</option>
                                                 </select>
                                             </div>
                                         </div>
@@ -59,7 +66,7 @@
                             </div>
                         </div>
                     </div>
-
+                    
                     <div class="col-12">
                         <div class="card mb-4">
                             <div class="card-header bg-primary">
@@ -70,18 +77,18 @@
                                 <p class="fw-bold text-primary">Senarai Janaan Nama Elaun Sara Hidup Nelayan Darat</p>
 
                                 <table id="dataTable" class="table table-striped">
-                                    <thead>
-                                        <tr>
-                                            <th>Tarikh Senarai Dijana</th>
-                                            <th>Tahun</th>
-                                            <th>Bulan</th>
-                                            <th>Jumlah Dalam Senarai</th>
-                                            <th>Status</th>
-                                            <th>Tindakan</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @if (!$lists->isEmpty())
+                                    @if (!$lists->isEmpty())
+                                        <thead>
+                                            <tr>
+                                                <th>Tarikh Senarai Dijana</th>
+                                                <th>Tahun</th>
+                                                <th>Bulan</th>
+                                                <th>Jumlah Dalam Senarai</th>
+                                                <th>Status</th>
+                                                <th>Tindakan</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
                                             @foreach($lists as $data)
                                                 @php
                                                     $count = App\Models\SubsistencePayment\SubPaymentPayee::where('subsistence_payment_id',$data->id)->count();
@@ -100,7 +107,7 @@
                                                     </td>
                                                     <td>
                                                         @if ($data->status == 'Dijana')
-                                                            {{-- <a class="btn btn-sm btn-info" href="{{ route('subsistence-allowance.generate.pdf',  $data->id) }}"  target="_blank"><i class="fas fa-print"></i></a> --}}
+                                                            <!-- <a class="btn btn-sm btn-info" href="{{ route('subsistence-allowance.generate.pdf',  $data->id) }}"  target="_blank"><i class="fas fa-print"></i></a> -->
                                                             <a class="btn btn-sm btn-warning" href="{{ route('subsistenceallowancepayment.generatenamedistrict.edit', $data->id) }}">
                                                                 <i class="fas fa-edit"></i>
                                                             </a>
@@ -109,23 +116,34 @@
                                                                 @method('DELETE')
                                                                 <button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
                                                             </form>
-                                                        @else
-                                                            <a class="btn btn-sm btn-primary" href="{{ route('subsistenceallowancepayment.generatenamedistrict.edit', $data->id) }}">
-                                                                <i class="fas fa-search"></i>
-                                                            </a>
                                                         @endif
                                                     </td>
                                                 </tr>
                                             @endforeach
+                                        </tbody>
                                         @else
+                                        <thead>
+                                            <tr>                                             
+                                                <th>Tarikh Senarai Dijana</th>
+                                                <th>Tahun</th>
+                                                <th>Bulan</th>
+                                                <th>Jumlah Senarai</th>
+                                                <th>Status</th>
+                                                <th>Tindakan</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
                                             <tr class="text-center">
                                                 <td colspan="6">{{ __('app.no_record_found') }}</td>
                                             </tr>
-                                        @endif
-                                    </tbody>
+                                        </tbody>
+                                    @endif
                                 </table>
+
                             </div>
+    
                         </div>
+                        
                     </div>
                     <div class="col-md-8">
                         <div class="table-responsive">
@@ -143,16 +161,11 @@
             </div>
         </div>
     </div>
+
 @endsection
 
 @push('scripts')
 <script type="text/javascript">
-
-    var msg = '{{Session::get('alert')}}';
-    var exist = '{{Session::has('alert')}}';
-    if(exist){
-        alert(msg);
-    }
-
-</script>
+    
+</script>   
 @endpush

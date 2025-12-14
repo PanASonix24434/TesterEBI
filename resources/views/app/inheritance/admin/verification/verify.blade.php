@@ -1,4 +1,40 @@
 @extends('layouts.app_new')
+<<<<<<< HEAD
+=======
+@push('styles')
+    <style type="text/css">
+
+        body.modal-open {
+            overflow: auto !important;
+        }
+
+        .modal-content {
+            box-shadow: 0 .5rem 1rem rgba(0,0,0,.15);
+        }
+
+        .custom-close {
+            background: none;
+            border: none;
+            color: #6c757d;          /* dark grey */
+            font-size: 1.25rem;
+            font-weight: bold;       /* make it bold */
+            line-height: 1;
+            padding: 0;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .custom-close:hover,
+        .custom-close:focus {
+            color: #343a40;          /* darker grey on hover */
+            outline: none;
+            box-shadow: none;
+        }
+
+
+    </style>
+@endpush
+>>>>>>> testerebi/pali_MS04&MS05_2
 
 @section('content')
     <!-- Page Content -->
@@ -108,9 +144,15 @@
                                                     <hr class="mt-0 text-info" style="border-top: 2px solid;">
                                                 </div>
                                             </div>
+<<<<<<< HEAD
                                             <div class="row mb-4">
                                                 <div class="col-lg-4">
                                                     <label for="doc1" class="form-label">Surat Amanahraya (Pelantikan Pentadbir Pusaka / Keputusan Waris Pemilik)</label>
+=======
+                                            <div class="row mb-5">
+                                                <div class="col-lg-4">
+                                                    <label id="doc1-label" for="doc1" class="form-label">Surat Amanahraya (Pelantikan Pentadbir Pusaka / Keputusan Waris Pemilik)</label>
+>>>>>>> testerebi/pali_MS04&MS05_2
                                                 </div>
                                                 <div class="col-lg-8">
                                                     <a href="{{ asset('storage/'.$profile->dokumen_sokongan_1) }}" class="{{ $profile->dokumen_sokongan_1 ? '' : 'd-none' }}" target="_blank">
@@ -118,14 +160,21 @@
                                                     </a>
                                                 </div>
                                             </div>
+<<<<<<< HEAD
                                             <div class="row mb-4">
                                                 <div class="col-lg-4">
                                                     <label for="doc2" class="form-label">Surat Majistret</label>
+=======
+                                            <div class="row mb-5">
+                                                <div class="col-lg-4">
+                                                    <label id="doc2-label" for="doc2" class="form-label">Surat Majistret</label>
+>>>>>>> testerebi/pali_MS04&MS05_2
                                                 </div>
                                                 <div class="col-lg-8">
                                                     <a href="{{ asset('storage/'.$profile->dokumen_sokongan_2) }}" class="{{ $profile->dokumen_sokongan_2 ? '' : 'd-none' }}" target="_blank">
                                                         {{ basename($profile->dokumen_sokongan_2) }}&nbsp;&nbsp;
                                                     </a>
+<<<<<<< HEAD
                                                 </div>
                                             </div>
                                             <div class="row mb-4">
@@ -171,6 +220,54 @@
                                                         @error('approval_status')
                                                             <div class="invalid-feedback">
                                                                 {{ $message }}
+=======
+                                                </div>
+                                            </div>
+                                            <div class="row mb-5">
+                                                <div class="col-lg-4">
+                                                    <label id="doc3-label" for="doc3" class="form-label">Surat (Jabatan Ketua Pengarah Tanah & Galian Persekutuan)</label>
+                                                </div>
+                                                <div class="col-lg-8">
+                                                    <a href="{{ asset('storage/'.$profile->dokumen_sokongan_3) }}" class="{{ $profile->dokumen_sokongan_3 ? '' : 'd-none' }}" target="_blank">
+                                                        {{ basename($profile->dokumen_sokongan_3) }}&nbsp;&nbsp;
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            {{-- <div class="row mb-4">
+                                                <div class="col-lg-4">
+                                                    <label for="doc4" class="form-label">Dokumen Sokongan</label>
+                                                </div>
+                                                <div class="col-lg-8">
+                                                    <a href="{{ asset('storage/'.$profile->dokumen_sokongan_4) }}" class="{{ $profile->dokumen_sokongan_4 ? '' : 'd-none' }}" target="_blank">
+                                                        {{ basename($profile->dokumen_sokongan_4) }}&nbsp;&nbsp;
+                                                    </a>
+                                                </div>
+                                            </div> --}}
+                                        </div>
+                                        <div class="tab-pane" id="pills-card-verify" role="tabpanel" aria-labelledby="pills-card-verify-tab">
+                                            <form method="POST" action="{{ route('profile_verification.inheritance.admin.update', $profile->id) }}" autocomplete="off">
+                                                @csrf
+                                                @method('PUT')
+
+                                                <div class="row">
+                                                    <div class="col-12 mb-2">
+                                                        <label class="form-label text-info">Pengesahan Maklumat Pentadbir Harta / Pewaris</label>
+                                                        <hr class="mt-0 text-info" style="border-top: 2px solid;">
+                                                    </div>
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="col-12">
+                                                        <div class="mb-5">
+                                                            <label class="form-label">Maklumat yang diberikan berkenaan pentadbir harta / pewaris</label>
+                                                            <div class="form-check">
+                                                                <input id="approval_status1" class="form-check-input" type="radio" name="approval_status" value="verified" required {{ old('approval_status') == 'verified' ? ' checked' : '' }}>
+                                                                <label for="approval_status1" class="form-check-label">Disahkan</label>
+                                                            </div>
+                                                            <div class="form-check">
+                                                                <input id="approval_status2" class="form-check-input" type="radio" name="approval_status" value="unverified" required {{ old('approval_status') == 'unverified' ? ' checked' : '' }}>
+                                                                <label for="approval_status2" class="form-check-label">Tidak Disahkan</label>
+>>>>>>> testerebi/pali_MS04&MS05_2
                                                             </div>
                                                         @enderror
                                                     </div>
@@ -211,11 +308,27 @@
         $(document).ready(function () {
             $('a[data-bs-toggle="pill"]').on('show.bs.tab', function (e) {
                 localStorage.setItem('activeTab', $(e.target).attr('href'));
+<<<<<<< HEAD
+=======
             });
             var activeTab = localStorage.getItem('activeTab');
             if (activeTab) {
                 $('#pills-tab a[href="' + activeTab + '"]').tab('show');
             }
+
+            userStatusChange('#user_status');
+            $('#user_status').on('change', function () {
+                userStatusChange(this);
+>>>>>>> testerebi/pali_MS04&MS05_2
+            });
+            var activeTab = localStorage.getItem('activeTab');
+            if (activeTab) {
+                $('#pills-tab a[href="' + activeTab + '"]').tab('show');
+            }
+<<<<<<< HEAD
         });
+=======
+        }
+>>>>>>> testerebi/pali_MS04&MS05_2
     </script>
 @endpush

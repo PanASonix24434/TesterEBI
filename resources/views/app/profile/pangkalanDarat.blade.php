@@ -116,7 +116,7 @@
                                 <tr>
                                     <td style="width: 35%;"><b>No. Kad Pendaftaran Nelayan</b></td>
                                     <td style="width: 5%;">:</td>
-                                    <td style="width: 70%;"><a class="ml-2">{{ $approved->certificate_number ?? '-' }}</a></td>
+                                    <td style="width: 70%;"><a class="ml-2">-</a></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -204,86 +204,105 @@
                             <!-- Maklumat Individu Content -->
                              <div class="tab-pane fade show active" id="kewangan" role="tabpanel" aria-labelledby="kewangan-tab">
                              <h6 class="section-title" style="font-weight: bold; font-size: 0.9rem; color: #1070d5; border-bottom: 2px solid #1070d5; padding-bottom: 5px; margin-bottom: 2%;">Butiran Pangkalan Pendaratan/Peralatan</h6>
-                            @if (!$hasJettyInfo)
+                             @if(!$profile || is_null($profile->verified_at))
+                                <!-- If verified_at is NULL, hide all input fields and show a message -->
                                 <p class="text-black">Tiada maklumat direkodkan.</p>
+                                <script>
+                                    document.addEventListener("DOMContentLoaded", function() {
+                                        document.querySelectorAll("input[type='radio'], input[type='text']").forEach(input => {
+                                            input.checked = false;
+                                            input.value = "";
+                                        });
+                                    });
+                                </script>
                             @else
-                                <div class="row">
-                                    <div class="col-sm-6">
-                                        <div class="form-group">
-                                            <label>Nama Sungai/Tasik <span style="color: red;">*</span></label>
-                                            <input type="text" class="form-control" value="{{ strtoupper($jettyOff->river->name ?? 'TIDAK DIKETAHUI') }}" disabled>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-sm-6">
-                                        <div class="form-group">
-                                            <label>No. Lesen Peralatan Menangkap Ikan (Jika Ada)</label>
-                                            <!-- <input type="text" class="form-control" value="{{ $approved->certificate_number ?? '-' }}" disabled> -->
-                                            <input type="text" class="form-control" value="-" disabled>
-                                        </div>
-                                    </div>
+                          <div class="row">
+                            <div class="col-sm-6">
+                              <div class="form-group">
+                                <label>Nama Sungai/Tasik <span style="color: red;">*</span></label>
+                                <input type="text" name="nama_syarikat" class="form-control" id="ic" value="SUNGAI BERNAM" disabled>
+                              </div>
+                            </div>
+                            <div class="col-sm-6">
+                              <div class="form-group">
+                                <label>No. Lesen Menangkap Ikan (Jika Ada)</label>
+                                <input type="text" name="nama_syarikat" class="form-control" id="ic" value="-" disabled>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row">
+                            <div class="col-sm-6">
+                              <div class="form-group">
+                                <label>Daerah</label>
+                                <select id="pemilikan" name="pemilikan" class="form-control" disabled>
+                                  <option value="Syarikat Berhad" >Pilih Daerah</option>
+                                  <option value="Syarikat Berhad" selected>BAGAN DATOH</option>
+                                  <option value="Syarikat Berhad" >Pemohon Lesen Vesel (Nelayan Darat)</option>
+                                  <option value="Syarikat Berhad" >Pengusaha SKL</option>
+                                  <option value="Syarikat Berhad" >Pemilik Vesel</option>
+                                  <option value="Syarikat Berhad" >Waris/Pentadbir Harta</option>
+                                </select>
+                              </div>
+                            </div>
+                            <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Tempoh Sah Lesen</label>
+                                <div class="d-flex align-items-center">
+                                    <span style="margin-right: 10px;">Dari</span>
+                                    <input type="date" id="lesen_dari" name="tempoh_sah_lesen_dari" class="form-control" style="max-width: 200px;" value="2024-07-22" disabled>
+                                    <span style="margin: 0 10px;">sehingga</span>
+                                    <input type="date" id="lesen_sehingga" name="tempoh_sah_lesen_sehingga" class="form-control" style="max-width: 200px;" value="2025-12-31" disabled>
                                 </div>
-
-                                <div class="row">
-                                    <div class="col-sm-6">
-                                        <div class="form-group">
-                                            <label>Daerah</label>
-                                            <input type="text" class="form-control" value="{{ strtoupper($jettyOff->district->name ?? 'TIDAK DIKETAHUI') }}" disabled>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-sm-6">
-                                        <div class="form-group">
-                                            <label>Tempoh Sah Lesen</label>
-                                            <div class="d-flex align-items-center">
-                                                <span style="margin-right: 10px;">Dari</span>
-                                                <!-- <input type="date" class="form-control" style="max-width: 200px;" value="{{ $approved->approved_at ? \Carbon\Carbon::parse($approved->approved_at)->toDateString() : '' }}" disabled> -->
-                                                 <input type="date" class="form-control" style="max-width: 200px;" value="-" disabled>
-                                                <span style="margin: 0 10px;">sehingga</span>
-                                                <!-- <input type="date" class="form-control" style="max-width: 200px;" value="{{ $approved->expired_at ? \Carbon\Carbon::parse($approved->expired_at)->toDateString() : '' }}" disabled> -->
-                                                 <input type="date" class="form-control" style="max-width: 200px;" value="-" disabled>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="row">
-                                    <div class="col-sm-6">
-                                        <div class="form-group">
-                                            <label>Pangkalan Pendaratan Ikan (Kg./Kawasan) <span style="color: red;">*</span></label>
-                                            <input type="text" class="form-control" value="{{ strtoupper($jettyOff->jetty->name ?? 'TIDAK DIKETAHUI') }}" disabled>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-sm-6">
-                                        <div class="form-group">
-                                            <label>Peralatan Utama</label>
-                                            <select class="form-control" disabled>
-                                                <option selected>{{ $equipmentUtama->first() ?? '-' }}</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="row">
-                                    <div class="col-sm-6">
-                                        <div class="form-group">
-                                            <label>Peralatan Tambahan</label>
-                                            @foreach($equipmentTambahan as $eq)
-                                                <select class="form-control mb-2" disabled>
-                                                    <option selected>{{ $eq }}</option>
-                                                </select>
-                                            @endforeach
-                                            @if($equipmentTambahan->isEmpty())
-                                                <select class="form-control" disabled>
-                                                    <option selected>-</option>
-                                                </select>
-                                            @endif
-                                        </div>
-                                    </div>
-                                </div>
-                            @endif
-
+                            </div>
+                            </div>
+                          </div>
+                          <div class="row">
+                            <div class="col-sm-6">
+                              <div class="form-group">
+                                <label>Pangkalan Pendaratan Ikan (Kg./Kawasan) <span style="color: red;">*</span></label>
+                                <input type="text" name="nama_syarikat" class="form-control" id="ic" value="PENGKALAN NELAYAN BAGAN PASIR B" disabled>
+                              </div>
+                            </div>
+                            <div class="col-sm-6">
+                              <div class="form-group">
+                                <label>Peralatan Utama</label>
+                                <select id="pemilikan" name="pemilikan" class="form-control" disabled>
+                                  <option value="Syarikat Berhad" >Pilih Peralatan Utama</option>
+                                  <option value="Syarikat Berhad" selected>PUKAT RAWAI</option>
+                                  <option value="Syarikat Berhad" >Pemohon Lesen Vesel (Nelayan Darat)</option>
+                                  <option value="Syarikat Berhad" >Pengusaha SKL</option>
+                                  <option value="Syarikat Berhad" >Pemilik Vesel</option>
+                                  <option value="Syarikat Berhad" >Waris/Pentadbir Harta</option>
+                                </select>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row">
+                            <div class="col-sm-6">
+                              <div class="form-group">
+                                  <label>Peralatan Tambahan
+                                      <!-- <button class="btn btn-outline-primary btn-sm ml-2" type="button" value="" id="addInputBtn" onclick="addPeralatanTambahanInput()" style="padding: 2px 8px;">
+                                          <i class="fas fa-plus"></i>
+                                      </button> -->
+                                  </label>
+                                  
+                                  <div class="input-group mb-2">
+                                      <select id="pemilikan1" name="pemilikan[]" class="form-control" disabled>
+                                          <option value="" >Pilih Peralatan Tambahan</option>
+                                          <option value="nelayan_laut" selected>-</option>
+                                          <option value="nelayan_darat">Pemohon Lesen Vesel (Nelayan Darat)</option>
+                                          <option value="pengusaha_skl">Pengusaha SKL</option>
+                                          <option value="pemilik_vesel">Pemilik Vesel</option>
+                                          <option value="waris_pentadbir">Waris/Pentadbir Harta</option>
+                                      </select>
+                                  </div>
+                              </div>
+                          
+                              <!-- Container for additional inputs -->
+                              <div id="additionalInputsContainer"></div>
+                          </div>
+                          </div>
+                          @endif
                             
                           
                           

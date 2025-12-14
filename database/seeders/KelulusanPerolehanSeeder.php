@@ -69,6 +69,7 @@ class KelulusanPerolehanSeeder extends Seeder
             $permits = $data['permits'];
             unset($data['permits']);
             
+<<<<<<< HEAD
             // Check if kelulusan already exists, if so update it, otherwise create
             $kelulusan = KelulusanPerolehan::updateOrCreate(
                 ['no_rujukan' => $data['no_rujukan']],
@@ -94,6 +95,19 @@ class KelulusanPerolehanSeeder extends Seeder
                         'application_count' => 0,
                     ]
                 );
+=======
+            $kelulusan = KelulusanPerolehan::create($data);
+            
+            // Create permits for this kelulusan
+            foreach ($permits as $permitData) {
+                Permit::create([
+                    'no_permit' => $permitData['no_permit'],
+                    'kelulusan_perolehan_id' => $kelulusan->id,
+                    'jenis_peralatan' => $permitData['jenis_peralatan'],
+                    'status' => $permitData['status'],
+                    'is_active' => true,
+                ]);
+>>>>>>> testerebi/pali_MS04&MS05_2
             }
         }
 

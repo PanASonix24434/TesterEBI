@@ -57,6 +57,7 @@ return new class extends Migration
             $table->foreign('bank_id')->references('id')->on('code_masters');
             $table->string('bank_account_no')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

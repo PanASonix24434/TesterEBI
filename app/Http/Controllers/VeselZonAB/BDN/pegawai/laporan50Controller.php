@@ -24,12 +24,12 @@ class laporan50Controller extends Controller
 
     public function index()
     {
-        // 1. Get the ID for the 'PPV03B' application type from CodeMaster
-        $mppiTtCodeId = CodeMaster::where('code', 'PPV03A')->value('id');
+        // 1. Get the ID for the 'VeselZonAB-TT' application type from CodeMaster
+        $mppiTtCodeId = CodeMaster::where('code', 'VeselZonAB-BDN')->value('id');
 
-        // Handle case where 'PPV03B' code might not exist (important for robustness)
+        // Handle case where 'VeselZonAB-TT' code might not exist (important for robustness)
         if (is_null($mppiTtCodeId)) {
-            Log::error("Code 'PPV03B' not found in CodeMaster table. Cannot filter applications.");
+            Log::error("Code 'VeselZonAB-TT' not found in CodeMaster table. Cannot filter applications.");
             // Return an empty paginated collection to prevent errors on the view
             return ZonABVesselApplication::whereRaw('0 = 1')->paginate(10); // Return empty paginator
         }
@@ -39,9 +39,6 @@ class laporan50Controller extends Controller
         $reviews = ZonABVesselApplication::with(['user', 'vessel', 'applicationStatus']) // Include 'vessel' and 'applicationStatus' if used in the view
             ->where('application_type_id', $mppiTtCodeId)
             ->where('sequence_no', '110')
-            ->whereHas('applicationStatus', function($query) {
-                $query->where('type', 'PPV03A');
-            })
             ->orderBy('created_at', 'desc')
             ->paginate(10); // THIS IS THE ONLY PLACE YOU CALL A TERMINAL METHOD (get() or paginate())
 
@@ -194,7 +191,7 @@ class laporan50Controller extends Controller
             ]);
         }
 
-        return redirect()->route('ppv-ab.50-vessel-construction-report.index')->with('success', 'Laporan 50% berjaya disimpan.');
+        return redirect()->route('mppi-vessel-application-veselzonab.50-vessel-construction-report.index')->with('success', 'Laporan 50% berjaya disimpan.');
 
     }
 
@@ -336,7 +333,7 @@ class laporan50Controller extends Controller
         if ($request->confirmation_flag == 1) {
             // Sah
             $application->update([
-                'application_status_id' => CodeMaster::where('code', '111')->where('type', 'PPV03A')->first()->id,
+                'application_status_id' => CodeMaster::where('code', '111')->where('type', 'VeselZonAB-BDN')->first()->id,
                 'sequence_no' => '111',
                 'status' => 'Sila Isi Tarikh Mesyuarat 100%',
                 'updated_at' => now(),
@@ -344,7 +341,7 @@ class laporan50Controller extends Controller
         } elseif ($request->confirmation_flag == -1) {
             // Tidak Sah
             $application->update([
-                'application_status_id' => CodeMaster::where('code', '100')->where('type', 'PPV03A')->first()->id,
+                'application_status_id' => CodeMaster::where('code', '100')->where('type', 'VeselZonAB-BDN')->first()->id,
                 'sequence_no' => '100',
                 'status' => 'Tidak Sah',
                 'updated_at' => now(),
@@ -352,13 +349,13 @@ class laporan50Controller extends Controller
         } elseif ($request->confirmation_flag == 0) {
             // Tidak Lengkap
             $application->update([
-                'application_status_id' => CodeMaster::where('code', '111')->where('type', 'PPV03A')->first()->id,
+                'application_status_id' => CodeMaster::where('code', '111')->where('type', 'VeselZonAB-BDN')->first()->id,
                 'sequence_no' => '111',
                 'status' => 'Laporan 50% Tidak Lengkap',
                 'updated_at' => now(),
             ]);
         }
 
-        return redirect()->route('ppv-ab.50-vessel-construction-report.index')->with('success', 'Semakan berjaya disimpan!');
+        return redirect()->route('mppi-vessel-application-veselzonab.50-vessel-construction-report.index')->with('success', 'Semakan berjaya disimpan!');
     }
 }

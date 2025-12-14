@@ -48,14 +48,11 @@
                                 </div>
 
                                 <div class="card-body">
-                                    <div class="table-responsive">
                                     <table class="table table-borderless">
                                         <thead class="table-light">
                                             <tr>
                                                 <th style="width: 5%" scope="col">Bil.</th>
-                                                <th scope="col">Tarikh Permohonan</th>
-<th scope="col">No. Kad Pengenalan</th>
-                                                <th scope="col">Jenis Permohonan</th>
+                                                <th scope="col">Tarikh Permohonan</th><th scope="col">No. Kad Pengenalan</th>                                                <th scope="col">Jenis Permohonan</th>
                                                 <th scope="col">Status</th>
                                                 <th scope="col">No. Rujukan</th>
                                                 <th scope="col">Tindakan</th>
@@ -67,26 +64,26 @@
                                             <tr>
                                                 <th scope="row">{{ $loop->iteration }}</th>
                                                 <td>{{ $application->created_at->format('d/m/Y') }}</td>
-                                                <td>{{ $application->user->username }}</td>  <!-- Updated Date Format -->
-                                                <td>{{ $application->applicationType->name_ms ?? 'TIDAK DIKETAHUI' }}</td>
+<td>{{ $application->user->username }}</td> <!-- Updated Date Format -->
+                                                <td>{{ $application->applicationType->name ?? 'Tidak Diketahui' }}</td>
                                                 <td>
                                                     <span class="btn col-md
                                                             @if (in_array($application->applicationStatus->code, $positiveFeedback)) bg-success
                                                             @elseif (in_array($application->applicationStatus->code, $negativeFeedback)) btn-warning
                                                             @else bg-secondary @endif
                                                         " style="pointer-events: none; cursor: default;">
-                                                        {{ $application->applicationStatus->name_ms ?? 'TIDAK DIKETAHUI' }}
+                                                        {{ $application->applicationStatus->name ?? 'Tidak Diketahui' }}
                                                     </span>
                                                 </td>
                                                 <td>{{ $application->no_rujukan }}</td>
                                                 <td>
                                                     <!-- Only show the button if the status code matches one of the feedback arrays -->
                                                     @if (in_array($application->applicationStatus->code, $negativeFeedback))
-                                                    <button class="btn btn-warning col-md" onclick="window.location.href='{{ route('gantiKulit.cetakLesen-06.create', $application->id) }}'">
+                                                    <button class="btn btn-warning col-md" onclick="window.location.href='{{ route('gantiKulit.cetakLesen-06.tidakLengkap', $application->id) }}'">
                                                         <i class="far fa-edit pr-1"></i>
                                                     </button>
                                                     @elseif (in_array($application->applicationStatus->code, $positiveFeedback))
-                                                    <button class="btn btn-primary col-md" onclick="window.location.href='{{ route('gantiKulit.cetakLesen-06.create', $application->id) }}'">
+                                                    <button class="btn btn-success col-md" onclick="window.location.href='{{ route('gantiKulit.cetakLesen-06.create', $application->id) }}'">
                                                         <i class="fa fa-search pr-1"></i>
                                                     </button>
                                                     @endif
@@ -95,13 +92,12 @@
                                             @endforeach
                                             @else
                                             <tr>
-                                                <td class="text-center" colspan="7">TIADA PERMOHONAN DITEMUI.</td>
+                                                <td class="text-center" colspan="6">Tiada permohonan ditemui.</td>
                                             </tr>
-                                           @endif
+                                            @endif
                                         </tbody>
                                     </table>
-                                </div>
-</div>
+
                                 </div>
 
                             </div>

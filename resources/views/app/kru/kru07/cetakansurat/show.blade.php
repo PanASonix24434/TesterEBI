@@ -128,8 +128,8 @@
                                             </div>
                                         </div>
                                         <div class="col-lg-12 text-lg-center mt-3">
-                                            <a href="{{ route('pembaharuanpenggunaankrubukanwarganegara.keputusandaerah.index') }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
-                                            <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="kru-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
+                                            <a href="{{ route('pembaharuanpenggunaankrubukanwarganegara.keputusandaerah.index') }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="kru-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
                                         </div>
                                     </div>
                                 </div>
@@ -192,8 +192,8 @@
                                     <br\>
                                     <div class="row">
                                         <div class="col-lg-12 text-lg-center mt-3">
-                                            <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="application-tab"><i class="fas fa-arrow-left"></i> Kembali</button>
-                                            <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="document-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="application-tab"><i class="fas fa-arrow-left"></i> Kembali</button>
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="document-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
                                         </div>
                                     </div>
                                 </div>
@@ -239,8 +239,8 @@
                                     <br\>
                                     <div class="row">
                                         <div class="col-lg-12 text-lg-center mt-3">
-                                            <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="kru-tab"><i class="fas fa-arrow-left"></i> Kembali</button>
-                                            <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="log-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="kru-tab"><i class="fas fa-arrow-left"></i> Kembali</button>
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="log-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
                                         </div>
                                     </div>
                                 </div>
@@ -336,9 +336,8 @@
                                     <br\>
                                     <div class="row">
                                         <div class="col-lg-12 text-lg-center mt-3">
-                                            <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="document-tab"><i class="fas fa-arrow-left"></i> Kembali</button>
-                                            <a href="{{ route('kruhelper.printStatusList', $id) }}" class="btn btn-info btn-sm" title="Muat Turun" target="_blank"><i class="fas fa-print"></i> Cetak</a>
-                                            <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="action-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="document-tab"><i class="fas fa-arrow-left"></i> Kembali</button>
+                                            <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="action-tab"><i class="fas fa-arrow-right"></i> Seterusnya</button>
                                         </div>
                                     </div>
                                 </div>
@@ -378,13 +377,13 @@
                                                                         <td>{{$kru->name}}</td>
                                                                         <td style="text-align: center;">
                                                                             <div class="custom-control custom-checkbox">
-                                                                                <input type="checkbox" class="custom-control-input" id="{{'kruSupported'.$count}}" value="{{$kru->id}}" {{$kru->supported ? 'checked' : '' }} disabled>
+                                                                                <input type="checkbox" class="custom-control-input" id="{{'kruSupported'.$count}}" value="{{$foreignKru->id}}" {{$foreignKru->supported ? 'checked' : '' }} disabled>
                                                                                 <label class="custom-control-label" for="{{'kruSupported'.$count}}"></label>
                                                                             </div>
                                                                         </td>
                                                                         <td style="text-align: center;">
                                                                             <div class="custom-control custom-checkbox">
-                                                                                <input type="checkbox" name="selApprovedKrus[]" class="custom-control-input" id="{{'kruApproved'.$count}}" value="{{$kru->id}}" {{$kru->approved ? 'checked' : '' }} disabled>
+                                                                                <input type="checkbox" name="selApprovedKrus[]" class="custom-control-input" id="{{'kruApproved'.$count}}" value="{{$foreignKru->id}}" {{$foreignKru->approved ? 'checked' : '' }} disabled>
                                                                                 <label class="custom-control-label" for="{{'kruApproved'.$count}}"></label>
                                                                             </div>
                                                                         </td>
@@ -402,8 +401,8 @@
                                         </div>
                                         <div class="row">
                                             <div class="col-lg-12 text-lg-center mt-3">
-                                                <button class="btn btn-dark btn-sm next-tab-btn" data-next-tab="log-tab"><i class="fas fa-arrow-left"></i> Kembali</button>
-                                                <a href="{{ route('pembaharuanpenggunaankrubukanwarganegara.permohonan.exportPermissionLetter',$id) }}" target="_blank" class="btn btn-info btn-sm"><i class="fas fa-print"></i> Surat Kebenaran</a>
+                                                <button class="btn btn-info btn-sm next-tab-btn" data-next-tab="log-tab"><i class="fas fa-arrow-left"></i> Kembali</button>
+                                                <a href="{{ route('pembaharuanpenggunaankrubukanwarganegara.permohonan.exportPermissionLetter',$id) }}" target="_blank" class="btn btn-warning btn-sm"><i class="fas fa-print"></i> Surat Kebenaran</a>
                                             </div>
                                         </div>
                                     </form>

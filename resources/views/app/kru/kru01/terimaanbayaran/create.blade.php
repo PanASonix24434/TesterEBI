@@ -85,8 +85,8 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-lg-12 text-lg-center mt-3">
-                                            <a href="{{ route('kadpendaftarannelayan.terimaanbayaran.show',$id) }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
-                                            <button id="btnSubmit" type="submit" name="action" value="submit" class="btn btn-primary btn-sm" onclick="return confirm($('<span>Simpan Maklumat Bayaran?</span>').text())">
+                                            <a href="{{ route('kadpendaftarannelayan.terimaanbayaran.show',$id) }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                            <button id="btnSubmit" type="submit" name="action" value="submit" class="btn btn-secondary btn-sm" onclick="return confirm($('<span>Simpan Maklumat Bayaran?</span>').text())">
                                                 <i class="fas fa-save"></i> Simpan
                                             </button>
                                         </div>
@@ -126,8 +126,8 @@
                                                 </div>
                                             </div>
                                             <div class="modal-footer">
-                                                <a class="btn btn-dark btn-sm" data-bs-dismiss="modal">Kembali</a>
-                                                <a class="btn btn-primary btn-sm" id="btnAddItem">Simpan</a>
+                                                <a class="btn btn-info btn-sm" data-bs-dismiss="modal">Kembali</a>
+                                                <a class="btn btn-secondary btn-sm" id="btnAddItem" class="btn btn-primary">Tambah</a>
                                             </div>
                                         </form>
                                     </div>

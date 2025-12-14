@@ -81,8 +81,13 @@
                                                     <div class="row">
                                                         <div class="col-lg-12 text-lg-center mt-3">
                                                             <a href="{{ route('pembaharuanpenggunaankrubukanwarganegara.permohonan.editD',$id) }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+<<<<<<< HEAD
                                                             <button id="btnSubmit" type="submit" disabled class="btn btn-sm" style="background-color: #28a745; color: #fff; border: none; border-radius: 8px; padding: 8px 16px; font-weight: bold; box-shadow: 0 2px 8px rgba(40,167,69,0.3);" onclick="return confirm($('<span>Hantar Permohonan?</span>').text())">
                                                                 <i class="fas fa-paper-plane" style="color: #fff;"></i> Hantar
+=======
+                                                            <button id="btnSubmit" type="submit" disabled class="btn btn-primary btn-sm" onclick="return confirm($('<span>Hantar Permohonan?</span>').text())">
+                                                                <i class="fas fa-paper-plane"></i> Hantar
+>>>>>>> testerebi/pali_MS04&MS05_2
                                                             </button>
                                                         </div>
                                                     </div>

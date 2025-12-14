@@ -83,7 +83,7 @@
                                             </div>
                                         </div>
                                         <div class="col-lg-12 text-lg-center mt-3">
-                                            <a href="{{ route('kadpendaftarannelayan.cetakankad.show',$id) }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                            <a href="{{ route('kadpendaftarannelayan.cetakankad.show',$id) }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
                                         </div>
                                     </div>
                                 </div>
@@ -118,7 +118,7 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-lg-12 text-lg-center mt-3">
-                                            <a href="{{ route('kadpendaftarannelayan.cetakankad.show',$id) }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                            <a href="{{ route('kadpendaftarannelayan.cetakankad.show',$id) }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
                                         </div>
                                     </div>
                                 </div>
@@ -151,7 +151,7 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-lg-12 text-lg-center mt-3">
-                                            <a href="{{ route('kadpendaftarannelayan.cetakankad.show',$id) }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                            <a href="{{ route('kadpendaftarannelayan.cetakankad.show',$id) }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
                                         </div>
                                     </div>
                                 </div>
@@ -196,7 +196,7 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-lg-12 text-lg-center mt-3">
-                                            <a href="{{ route('kadpendaftarannelayan.cetakankad.show',$id) }}" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
+                                            <a href="{{ route('kadpendaftarannelayan.cetakankad.show',$id) }}" class="btn btn-info btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a>
                                         </div>
                                     </div>
                                 </div>
@@ -222,5 +222,13 @@
         if(exist){
             alert(msg);
         }
+
+        //Peranan tidak dipilih
+        var msg2 = '{{Session::get('alert2')}}';
+        var exist2 = '{{Session::has('alert2')}}';
+        if(exist2){
+            alert(msg2);
+        }
+
     </script>
 @endpush

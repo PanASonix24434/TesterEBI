@@ -1,38 +1,45 @@
 <?php
+
 namespace App\Http\Controllers\NelayanDarat\lesenBaharu;
 
 use App\Http\Controllers\Controller;
+use App\Models\CatchingLocation_nd;
 use App\Models\CodeMaster;
 use App\Models\darat_application;
 use App\Models\darat_application_approved;
 use App\Models\darat_application_log;
-use App\Models\darat_application_temp;
 use App\Models\darat_base_jetties;
+use App\Models\darat_base_jetty_history;
 use App\Models\darat_document;
-use App\Models\darat_equipment_list;
 use App\Models\darat_fault_record;
-use App\Models\darat_payment_receipt;
 use App\Models\darat_temporary_pin;
+use App\Models\darat_help_agency_fisherman;
+use App\Models\ProfileUsers;
 use App\Models\darat_user_equipment;
+use App\Models\darat_user_equipment_history;
 use App\Models\darat_user_fisherman_info;
 use App\Models\darat_vessel;
-use App\Models\darat_vessel_engine;
 use App\Models\darat_vessel_engine_history;
-use App\Models\darat_vessel_hull;
+use App\Models\darat_vessel_history;
 use App\Models\darat_vessel_hull_history;
 use App\Models\darat_vessel_inspection;
-use App\Models\Helper;
-use App\Models\LandingDeclaration\LandingDeclarationMonthly;
-use App\Models\NelayanDarat\darat_inspection_equipment;
-use App\Models\NelayanDarat\nelayan_darat_card;
-use App\Models\NelayanDarat\nelayan_darat_licenses;
-use App\Models\ProfileUsers;
+use App\Models\FishingLog_nd;
+use App\Models\FishLanding_nd;
+use App\Models\SalesRecord_nd;
+
+use App\Models\darat_vessel_engine;
+use App\Models\darat_application_temp;
+use App\Models\darat_equipment_list;
+use App\Models\darat_vessel_hull;
+use App\Models\darat_payment_receipt;
+use App\Models\LandingDeclaration\LandingDeclaration;
+use App\Models\LandingDeclaration\LandingInfo;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
-use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class cetakLesenController extends Controller
 {
@@ -81,20 +88,20 @@ class cetakLesenController extends Controller
         ));
     }
 
-    public function create($id)
+     public function create($id)
     {
         $application = darat_application::findOrFail($id);
-        $user        = $application->user->load('fishermanInfo.aidAgencies'); // Load related info here
+        $user = $application->user->load('fishermanInfo.aidAgencies'); // Load related info here
 
-        $roleName        = Auth::user()->roles()->pluck('name')->first();
+        $roleName = Auth::user()->roles()->pluck('name')->first();
         $applicationType = CodeMaster::getApplicationTypeByCode($this->applicationTypeCode);
 
-        $segment1       = request()->segment(1);
-        $segment2       = request()->segment(2);
+        $segment1 = request()->segment(1);
+        $segment2 = request()->segment(2);
         $currentUrlPath = '/' . $segment1 . '/' . $segment2;
-        $moduleName     = DB::table('modules')->where('url', $currentUrlPath)->first();
+        $moduleName = DB::table('modules')->where('url', $currentUrlPath)->first();
 
-        $jetty = darat_base_jetties::with(['state', 'district', 'jetty', 'river'])->where('user_id', $user->id)->where('is_active', 1)->latest()->first();
+        $jetty = darat_base_jetties::with(['state', 'district', 'jetty', 'river'])->where('user_id', $user->id)->where('is_active', 1)->first();
 
         $vessel = darat_vessel::where('user_id', $user->id)->where('is_active', true)->latest()->first();
 
@@ -105,7 +112,7 @@ class cetakLesenController extends Controller
             ->orderBy('created_at', 'asc')
             ->get();
 
-        $userDetail = ProfileUsers::where('user_id', $user->id)->where('is_active', 1)->latest()->first();
+        $userDetail = ProfileUsers::where('user_id', $user->id)->where('is_active', 1)->first();
 
         $equipmentList = darat_equipment_list::where('is_active', true)->pluck('name', 'id');
 
@@ -126,11 +133,17 @@ class cetakLesenController extends Controller
 
         $formData = json_decode($temp->form_data ?? '{}', true);
 
+        // $fishermanInfo = $formData['tab2_fisherman_info'] ?? [];
+        // $jettyInfo = $formData['tab3_jetty_info'] ?? null;
         $equipmentTemp = $formData['tab4_equipment_info'] ?? [];
 
         $vesselTemp = $formData['tab5_vessel_info'] ?? [];
 
         $documents = $formData['tab6_document'] ?? [];
+
+        // $vesselOff = darat_vessel::where('user_id', $user->id)
+        //     ->where('is_active', 1)
+        //     ->first();
 
         $mainTempt = collect($equipmentTemp)
             ->where('type', 'UTAMA')
@@ -147,21 +160,26 @@ class cetakLesenController extends Controller
             ->latest()
             ->first();
 
-        $fishermanInfoOff = darat_user_fisherman_info::where('user_id', $user->id)->where('is_active', 1)->latest()->first();
-        $aidAgencyOff     = $user->fishermanInfo?->aidAgencies ?? collect();
-        $jettyOff         = darat_base_jetties::with(['state', 'district', 'jetty', 'river'])->where('user_id', $user->id)->where('is_active', 1)->latest()->first();
+        $isStillValid = false;
 
-        $equipmentOff  = darat_user_equipment::where('user_id', $user->id)->where('is_active', 1)->get();
-        $vesselOff     = darat_vessel::where('user_id', $user->id)->where('is_active', 1)->latest()->first();
-        $documentOff   = darat_document::where('user_id', $user->id)->where('application_type', $this->applicationTypeCode)->where('is_active', 1)->get();
+        if ($inspectionOff && $inspectionOff->valid_date) {
+            $isStillValid = Carbon::parse($inspectionOff->valid_date)->gte(Carbon::now());
+        }
+
+        $fishermanInfoOff = darat_user_fisherman_info::where('user_id', $user->id)->where('is_active', 1)->first();
+        $aidAgencyOff = $user->fishermanInfo?->aidAgencies ?? collect();
+        $jettyOff = darat_base_jetties::with(['state', 'district', 'jetty', 'river'])->where('user_id', $user->id)->where('is_active', 1)->first();
+
+        $equipmentOff = darat_user_equipment::where('user_id', $user->id)->where('is_active', 1)->get();
+        $vesselOff = darat_vessel::where('user_id', $user->id)->where('is_active', 1)->first();
+        $documentOff = darat_document::where('user_id', $user->id)->where('application_type', $this->applicationTypeCode)->where('is_active', 1)->get();
         $vesselInfoOff = darat_vessel::with(['hull', 'engine'])
             ->where('user_id', $user->id)
             ->where('is_active', 1)
-            ->latest()
             ->first();
+
         $inspection = darat_vessel_inspection::where('user_id', $user->id)
             ->where('is_active', 1)
-            ->orderBy('created_at', 'desc') // sort by created_at descending
             ->get();
 
         $latestApplicationId = darat_user_equipment::where('user_id', $user->id)
@@ -182,6 +200,13 @@ class cetakLesenController extends Controller
             ->sortKeysDesc()
             ->slice(1);
 
+        $declarations = LandingDeclaration::with([
+            'landingInfo.landingInfoActivities.landingActivitySpecies.species'
+        ])->get();
+
+        $info = LandingInfo::first();
+        $activities = $info->landingInfoActivities;
+
         $receipt = darat_payment_receipt::where('application_id', $application->id)
             ->where('is_active', false)->first();
 
@@ -195,19 +220,6 @@ class cetakLesenController extends Controller
 
         $engine = $vesselHullEngine->engine ?? null;
 
-        $equipmentListed = $formData['tab4_equipment_info'] ?? [];
-
-        $helper = new Helper();
-
-        $approvedId = $helper->getCodeMasterIdByTypeName('landing_status', 'DISAHKAN DAERAH');
-
-        $landings = LandingDeclarationMonthly::where('user_id', $user->id)
-            ->where('landing_status_id', $approvedId)
-            ->orderByDesc('year')->orderByDesc('month')->get();
-
-        $kaedahSungai = CodeMaster::where('type', 'kaedah_sungai')
-            ->pluck('name');
-
         return view('app.NelayanDarat.lesenBaharu.pegawai.10_cetakLesen.create', compact(
             'application',
             'roleName',
@@ -217,11 +229,16 @@ class cetakLesenController extends Controller
             'applicationLogs',
             'faultRecord',
             'jetty',
+            'declarations',
 
+            // 'fishermanInfo',
+            // 'jettyInfo',
             'equipmentList',
             'mainEquipment',
             'additionalEquipments',
+            // 'vesselInfo',
 
+            'isStillValid',
             'inspection',
             'equipmentGrouped',
             'latestEquipmentGroup',
@@ -231,11 +248,12 @@ class cetakLesenController extends Controller
             'jettyOff',
             'equipmentOff',
             'vesselOff',
-
+            // 'vesselInfoOff',
             'documentOff',
             'receipt',
             'receiptItems',
 
+            //New
             'vesselHullEngine',
             'hull',
             'engine',
@@ -244,12 +262,78 @@ class cetakLesenController extends Controller
             'additionalTempt',
             'mainTempt',
             'equipmentTemp',
-            'vesselTemp',
-            'equipmentListed',
-            'landings',
-            'kaedahSungai'
+            'vesselTemp'
 
         ));
+    }
+
+    public function fetchData(Request $request, $id)
+    {
+        $application = darat_application::findOrFail($id);
+
+        $user = $application->user;
+
+        $pangkalan = darat_base_jetties::with(['state', 'district', 'river', 'jetty'])->where('user_id', $user->id)->first();
+
+        $year  = $request->input('year', date('Y'));
+        $month = $request->input('month', date('m'));
+
+        $fishingLogs = FishingLog_nd::where('user_id', $user->id)
+            ->whereYear('date', $year)
+            ->whereMonth('date', $month)
+            ->get();
+
+        $catchingLocations = CatchingLocation_nd::whereIn('fishing_log_id', $fishingLogs->pluck('fishing_log_id'))
+            ->select('district_name', 'river_name', DB::raw('COUNT(*) as total'))
+            ->groupBy('district_name', 'river_name')
+            ->get();
+
+        $fishLandings = FishLanding_nd::whereIn('fishing_log_id', $fishingLogs->pluck('fishing_log_id'))
+            ->join('fish_species_nds', 'fish_landing_nds.fish_species_id', '=', 'fish_species_nds.fish_species_id')
+            ->select(
+                'fish_species_nds.species_name',
+                'fish_landing_nds.fish_landing_id',
+                DB::raw('SUM(fish_landing_nds.total_weight_kg) as total_weight')
+            )
+            ->groupBy('fish_species_nds.species_name', 'fish_landing_nds.fish_landing_id')
+            ->get();
+
+        $fishType = FishLanding_nd::whereIn('fishing_log_id', $fishingLogs->pluck('fishing_log_id'))
+            ->join('fish_species_nds', 'fish_landing_nds.fish_species_id', '=', 'fish_species_nds.fish_species_id')
+            ->select(
+                'fish_species_nds.species_name',
+                DB::raw('SUM(fish_landing_nds.total_weight_kg) as total_weight')
+            )
+            ->groupBy('fish_species_nds.species_name')
+            ->get();
+
+        $salesData = SalesRecord_nd::whereIn('fish_landing_id', $fishLandings->pluck('fish_landing_id'))
+            ->join('fish_species_nds', 'sales_record_nds.fish_species_id', '=', 'fish_species_nds.fish_species_id')
+            ->select(
+                'fish_species_nds.species_name',
+                DB::raw('SUM(sales_record_nds.sold_weight_kg) as total_sold_weight'),
+                DB::raw('AVG(sales_record_nds.price_per_kg) as avg_price_per_kg'),
+                DB::raw('SUM(sales_record_nds.total_sale_amount) as total_sales')
+            )
+            ->groupBy('fish_species_nds.species_name')
+            ->get();
+
+        $daysOfOperation = FishingLog_nd::where('user_id', $user->id)
+            ->whereYear('date', $year)
+            ->whereMonth('date', $month)
+            ->distinct('date')
+            ->count();
+
+        return response()->json([
+            'daysOfOperation'   => $daysOfOperation,
+            'catchingLocations' => $catchingLocations,
+            'fishLandings'      => $fishLandings,
+            'salesData'         => $salesData,
+            'year'              => $year,
+            'month'             => $month,
+            'fishType'          => $fishType,
+            'pangkalan'         => $pangkalan,
+        ]);
     }
 
     public function store(Request $request, $id)
@@ -262,22 +346,8 @@ class cetakLesenController extends Controller
             $user = $application->user;
 
             $request->validate([
-                'pin_number' => [
-                    'required',
-                    'string',
-                    'max:255',
-                    'exists:darat_temporary_pins,pin_number,deleted_at,NULL',
-                ],
-                'no_ssd'     => [
-                    'required',
-                    'string',
-                    'max:255',
-                    'unique:darat_application_approveds,ssd_number',
-                ],
-            ], [
-                'no_ssd.unique'     => 'No. SSD telah digunakan.', // custom error message
-                'no_ssd.required'   => 'No. SSD diperlukan.',
-                'pin_number.exists' => 'No. Pin tidak sah atau sudah digunakan.',
+                'pin_number' => 'required|string|max:255',
+                'no_ssd'     => 'required|string|max:255',
             ]);
 
             $temp = darat_application_temp::where('application_id', $application->id)
@@ -287,27 +357,79 @@ class cetakLesenController extends Controller
 
             $formData = json_decode($temp->form_data ?? '{}', true);
 
-            $inspectionEquipment = darat_inspection_equipment::where('application_id', $application->id)->get();
+            $equipmentGroup = $formData['tab4_equipment_info'] ?? [];
 
-            foreach ($inspectionEquipment as $equipment) {
+            foreach ($equipmentGroup as $equipment) {
                 darat_user_equipment::create([
-                    'user_id'        => $equipment->user_id,
-                    'application_id' => $equipment->application_id,
-                    'name'           => $equipment->name,
-                    'quantity'       => $equipment->quantity,
-                    'type'           => $equipment->type,
-                    'condition'      => $equipment->condition,
-                    'file_path'      => $equipment->file_path,
-                    'is_approved'    => true, // You can change to false if review is needed
-                    'is_active'      => true,
-                    'created_by'     => auth()->id(),
-                    'updated_by'     => auth()->id(),
+                    'user_id'     => $user->id,
+                    'application_id' => $application->id,
+                    'name'        => $equipment['name'] ?? null,
+                    'quantity'    => $equipment['quantity'] ?? null,
+                    'type'        => $equipment['type'] ?? null,
+                    'condition'   => $equipment['condition'] ?? null,
+                    'file_path'   => $equipment['file_path'] ?? null,
+                    'is_approved' => true, // or false if pending
+                    'is_active'   => true,
+                    'created_by'  => auth()->id(),
+                    'updated_by'  => auth()->id(),
                 ]);
             }
 
+            $fishermanInfo = $formData['tab2_fisherman_info'] ?? [];
+
+            // // Create or update fisherman info and get the record
+            // $fishermanRecord = darat_user_fisherman_info::updateOrCreate(
+            //     ['user_id' => $user->id],
+            //     [
+            //         'year_become_fisherman'             => $fishermanInfo['year_become_fisherman'] ?? null,
+            //         'becoming_fisherman_duration'       => $fishermanInfo['becoming_fisherman_duration'] ?? null,
+            //         'working_days_fishing_per_month'    => $fishermanInfo['working_days_fishing_per_month'] ?? null,
+            //         'estimated_income_yearly_fishing'   => $fishermanInfo['estimated_income_yearly_fishing'] ?? null,
+            //         'estimated_income_other_job'        => $fishermanInfo['estimated_income_other_job'] ?? null,
+            //         'days_working_other_job_per_month'  => $fishermanInfo['days_working_other_job_per_month'] ?? null,
+            //         'receive_pension'                   => $fishermanInfo['receive_pension'] ?? null,
+            //         'receive_financial_aid'             => $fishermanInfo['receive_financial_aid'] ?? null,
+            //         'epf_contributor'                   => $fishermanInfo['epf_contributor'] ?? null,
+            //         'type'                              => 'approved',
+            //         'created_by'                        => auth()->id(),
+            //         'updated_by'                        => auth()->id(),
+            //         'is_active'                         => true,
+            //     ]
+            // );
+
+            // // Use the ID from the above result
+            // if (!empty($fishermanInfo['financial_aid_agency']) && is_array($fishermanInfo['financial_aid_agency'])) {
+            //     foreach ($fishermanInfo['financial_aid_agency'] as $agencyName) {
+            //         darat_help_agency_fisherman::create([
+            //             'fisherman_info_id' => $fishermanRecord->id,
+            //             'agency_name'       => $agencyName,
+            //             'created_by'        => auth()->id(),
+            //         ]);
+            //     }
+            // }
+
+            // $jettyInfo = $formData['tab3_jetty_info'] ?? null;
+
+            // if ($jettyInfo) {
+            //     darat_base_jetties::updateOrCreate(
+            //         [
+            //             'user_id' => $user->id,
+            //             'jetty_name' => $jettyInfo['jetty_name'] ?? null,
+            //         ],
+            //         [
+            //             'state'      => $jettyInfo['state'] ?? null,
+            //             'district'   => $jettyInfo['district'] ?? null,
+            //             'river'      => $jettyInfo['river'] ?? null,
+            //             'is_active'  => true,
+            //             'created_by' => auth()->id(),
+            //             'updated_by' => auth()->id(),
+            //         ]
+            //     );
+            // }
+
             $documents = $formData['tab6_document'] ?? [];
 
-            if (! empty($documents) && is_array($documents)) {
+            if (!empty($documents) && is_array($documents)) {
                 foreach ($documents as $doc) {
                     // Skip if file_path is empty
                     if (empty($doc['file_path'])) {
@@ -337,10 +459,10 @@ class cetakLesenController extends Controller
             // Retrieve vessel inspection data from darat_vessel_inspection table
             $inspection = darat_vessel_inspection::where('application_id', $application->id)->first();
 
-            if ($inspection && ! empty($inspection->hull_type)) {
+            if ($inspection && !empty($inspection->hull_type)) {
                 // Create or update the main hull record
                 $hull = darat_vessel_hull::updateOrCreate(
-                    ['user_id' => $user->id],
+                    [  'user_id' =>  $user->id],
                     [
                         'vessel_id'                   => $inspection->vessel_id,
                         'hull_type'                   => $inspection->hull_type,
@@ -360,55 +482,55 @@ class cetakLesenController extends Controller
 
                 // Create a hull history snapshot
                 darat_vessel_hull_history::create([
-                    'vessel_hull_id'              => $hull->id,
-                    'hull_type'                   => $hull->hull_type,
-                    'drilled'                     => $hull->drilled,
-                    'brightly_painted'            => $hull->brightly_painted,
+                    'vessel_hull_id'               => $hull->id,
+                    'hull_type'                    => $hull->hull_type,
+                    'drilled'                      => $hull->drilled,
+                    'brightly_painted'             => $hull->brightly_painted,
                     'vessel_registration_remarks' => $hull->vessel_registration_remarks,
-                    'length'                      => $hull->length,
-                    'width'                       => $hull->width,
-                    'depth'                       => $hull->depth,
-                    'overall_image_path'          => $hull->overall_image_path,
-                    'is_active'                   => $hull->is_active,
-                    'is_approved'                 => $hull->is_approved,
-                    'created_by'                  => auth()->id(),
-                    'updated_by'                  => auth()->id(),
+                    'length'                       => $hull->length,
+                    'width'                        => $hull->width,
+                    'depth'                        => $hull->depth,
+                    'overall_image_path'           => $hull->overall_image_path,
+                    'is_active'                    => $hull->is_active,
+                    'is_approved'                  => $hull->is_approved,
+                    'created_by'                   => auth()->id(),
+                    'updated_by'                   => auth()->id(),
                 ]);
             }
 
-            if ($inspection && ! empty($inspection->engine_number)) {
+            if ($inspection && !empty($inspection->engine_number)) {
                 // 1. Create or update the main engine record
                 $engine = darat_vessel_engine::updateOrCreate(
-                    ['user_id' => $user->id],
+                    ['user_id' =>  $user->id,],
                     [
 
-                        'vessel_id'                => $inspection->vessel_id,
-                        'model'                    => $inspection->engine_model,
-                        'brand'                    => $inspection->engine_brand,
-                        'horsepower'               => $inspection->horsepower,
-                        'engine_number'            => $inspection->engine_number,
-                        'engine_image_path'        => $inspection->engine_image_path,
-                        'engine_number_image_path' => $inspection->engine_number_image_path,
-                        'is_active'                => true,
-                        'is_approved'              => true,
-                        'created_by'               => auth()->id(),
-                        'updated_by'               => auth()->id(),
+                        'vessel_id'                  => $inspection->vessel_id,
+                        'model'                      => $inspection->engine_model,
+                        'brand'                      => $inspection->engine_brand,
+                        'horsepower'                 => $inspection->horsepower,
+                        'engine_number'              => $inspection->engine_number,
+                        'engine_image_path'          => $inspection->engine_image_path,
+                        'engine_number_image_path'   => $inspection->engine_number_image_path,
+                        'is_active'                  => true,
+                        'is_approved'                => true,
+                        'created_by'                 => auth()->id(),
+                        'updated_by'                 => auth()->id(),
                     ]
                 );
 
                 // 2. Create the history record (snapshot)
                 darat_vessel_engine_history::create([
-                    'vessel_engine_id'         => $engine->id,
-                    'model'                    => $engine->model,
-                    'brand'                    => $engine->brand,
-                    'engine_number'            => $engine->engine_number,
-                    'engine_image_path'        => $engine->engine_image_path,
-                    'engine_number_image_path' => $engine->engine_number_image_path,
-                    'horsepower'               => $engine->horsepower,
-                    'is_active'                => $engine->is_active,
-                    'is_approved'              => $engine->is_approved,
-                    'created_by'               => auth()->id(),
-                    'updated_by'               => auth()->id(),
+                    'vessel_engine_id'            => $engine->id,
+                    'model'                => $engine->model,
+                    'brand'                => $engine->brand,
+                    'engine_number'               => $engine->engine_number,
+                    'engine_image_path'           => $engine->engine_image_path,
+                    'engine_number_image_path'    => $engine->engine_number_image_path,
+                    'horsepower'                  => $engine->horsepower,
+                    'is_active'                   => $engine->is_active,
+                    'is_approved'                 => $engine->is_approved,
+                    'created_by'                  => auth()->id(),
+                    'updated_by'                  => auth()->id(),
                 ]);
             }
 
@@ -432,26 +554,20 @@ class cetakLesenController extends Controller
                 'is_active'             => true,
             ]);
 
-            // $validMonths = 6;
-            // $approvedAt  = now();
-            // $expiredAt   = $approvedAt->copy()->addMonths($validMonths);
+            $validMonths = 6;
+            $approvedAt  = now();
+            $expiredAt   = $approvedAt->copy()->addMonths($validMonths);
 
-            // darat_application_approved::create([
-            //     'application_id'        => $application->id,
-            //     'ssd_number'            => $request->no_ssd,
-            //     'approved_by'           => auth()->id(),
-            //     'approved_at'           => $approvedAt,
-            //     'valid_duration_months' => $validMonths,
-            //     'expired_at'            => $expiredAt,
-            //     'is_active'             => true,
-            //     'created_by'            => auth()->id(),
-            // ]);
-
-            darat_application_approved::where('application_id', $application->id)
-                ->update([
-                    'ssd_number' => $request->no_ssd,
-                    'updated_by' => auth()->id(),
-                ]);
+            darat_application_approved::create([
+                'application_id'        => $application->id,
+                'certificate_number'    => $request->no_ssd,
+                'approved_by'           => auth()->id(),
+                'approved_at'           => $approvedAt,
+                'valid_duration_months' => $validMonths,
+                'expired_at'            => $expiredAt,
+                'is_active'             => true,
+                'created_by'            => auth()->id(),
+            ]);
 
             darat_temporary_pin::where('pin_number', $request->pin_number)
                 ->whereNull('deleted_at')
@@ -497,238 +613,109 @@ class cetakLesenController extends Controller
         ], $temporaryPinExists ? 200 : 400);
     }
 
-    public function print(Request $request)
+     // new---------------------------------------------------------------------------------------------------
+
+    public function createFaultRecord(Request $request)
     {
-        // 1) Base application
-        $applicationId = $request->query('applicationId');
-        $application   = darat_application::findOrFail($applicationId);
 
-        $userId = $application->user_id;
+        DB::beginTransaction();
 
-        // 2) Applicant (user) and relations
-        $applicant = $application->user->load('fishermanInfo.aidAgencies');
+        try {
 
-        // 3) Latest active profile
-        $activeProfile = ProfileUsers::where('user_id', $applicant->id)
-            ->where('is_active', 1)
-            ->latest()
-            ->first();
+            $request->validate([
+                'case_number'      => 'nullable|string|max:255',
+                'fault_type'       => 'required|string|max:255',
+                'fault_date'       => 'required|date',
+                'method'           => 'nullable|string',
+                'method_section'   => 'nullable|string|max:255',
+                'decision'         => 'nullable|string',
+                'case_document'    => 'nullable|file|mimes:pdf,jpg,jpeg,png,doc,docx|max:2048',
+            ]);
 
-        // 4) Latest active jetty (we don't need its 'state' relation now)
-        $activeJetty = darat_base_jetties::with(['district', 'jetty', 'river'])
-            ->where('user_id', $applicant->id)
-            ->where('is_active', 1)
-            ->latest()
-            ->first();
+            $applicationId = $request->query('application_id');
 
-        // ---- Resolve state via codemaster (type = 'state') ----
-        $stateName = null;
-        if ($activeJetty && $activeJetty->state_id) {
-            $stateMaster = CodeMaster::where('type', 'state')
-                ->where('id', $activeJetty->state_id)
-                ->first();
+            $application = darat_application::findOrFail($applicationId);
+            $userId = $application->user_id;
 
-            // adjust field below (->name) to your codemaster column that holds the display name
-            $stateName = $stateMaster?->name;
-        }
-
-
-       $stateLogoMap = [
-    'Johor'                            => 'Jata_Johor.png',
-    'Kedah'                            => 'Jata_Kedah.png',
-    'Kelantan'                         => 'Jata_Kelantan.png',
-    'Melaka'                           => 'Jata_Melaka.png',
-    'Negeri Sembilan'                  => 'Jata_Negeri_Sembilan.png',
-    'Pahang'                           => 'Jata_Pahang.png',
-    'Perak'                            => 'Jata_Perak.png',
-    'Perlis'                           => 'Jata_Perlis.png',
-    'Pulau Pinang'                     => 'Jata_Pulau_Pinang.png',
-    'Sabah'                            => 'Jata_Sabah.png',
-    'Selangor'                         => 'Jata_Selangor.png',
-    'Sarawak'                          => 'Jata_Sarawak.png',
-    'Terengganu'                       => 'Jata_Terengganu.png',
-    'Wilayah Persekutuan Kuala Lumpur' => 'Jata_Wilayah.png',
-    'Wilayah Persekutuan Labuan'       => 'Jata_Wilayah.png',
-    'Wilayah Persekutuan Putrajaya'    => 'Jata_Wilayah.png',
-];
-
-$imagename = $stateName ? ($stateLogoMap[$stateName] ?? null) : null;
-
-        // 5) Equipments (latest group split by type)
-        $latestApplicationId = darat_user_equipment::where('user_id', $applicant->id)
-            ->where('is_active', 1)
-            ->orderByDesc('created_at')
-            ->value('application_id');
-
-        $latestEquipmentGroup = darat_user_equipment::where('user_id', $applicant->id)
-            ->where('is_active', 1)
-            ->where('application_id', $latestApplicationId)
-            ->get();
-
-        $mainEquipment        = $latestEquipmentGroup->where('type', 'UTAMA')->first();
-        $additionalEquipments = $latestEquipmentGroup->where('type', 'TAMBAHAN');
-
-        // 6) Vessel / Engine
-        $latestVessel   = darat_vessel::where('user_id', $applicant->id)->latest()->first();
-        $userVesselInfo = User::with(['hull', 'engine'])->find($applicant->id);
-        $vesselHull     = $userVesselInfo->hull ?? null;
-        $vesselEngine   = $userVesselInfo->engine ?? null;
-
-        // 7) Latest active inspection
-        $latestInspection = darat_vessel_inspection::where('user_id', $applicant->id)
-            ->where('is_active', 1)
-            ->latest()
-            ->first();
-
-        // 8) Idempotent creation (LICENSE ONLY) + read existing card (NO creation)
-        $latestCard    = null;
-        $latestLicense = null;
-
-        DB::transaction(function () use ($request, $application, &$latestCard, &$latestLicense) {
-
-            // LICENSE: reuse if already created for this application, else create
-            $license = nelayan_darat_licenses::where('application_id', $application->id)
-                ->lockForUpdate()
-                ->first();
-
-            if (! $license) {
-                $license = nelayan_darat_licenses::create([
-                    'application_id' => $application->id,
-                    'status'         => nelayan_darat_licenses::STATUS_ACTIVE,
-                    'status_reason'  => 'Approved and issued',
-                    'ssd_number'     => $request->input('ssd_number'), // SSD serial from form
-                    'created_by'     => auth()->id(),
-                    'updated_by'     => auth()->id(),
-                ]);
-            } else {
-                // Optional: update SSD number if user re-submits a different one
-                if ($request->filled('ssd_number') && $license->ssd_number !== $request->input('ssd_number')) {
-                    $license->update([
-                        'ssd_number' => $request->input('ssd_number'),
-                        'updated_by' => auth()->id(),
-                    ]);
-                }
+            $documentPath = null;
+            if ($request->hasFile('case_document')) {
+                $documentPath = $request->file('case_document')->store('documents/fault_cases', 'public');
             }
 
-            // CARD: READ ONLY (no creation)
-            $latestCard = nelayan_darat_card::where('application_id', $application->id)
-                ->lockForUpdate()
-                ->first();
+            darat_fault_record::create([
+                'user_id'         => $userId,
+                'case_number'     => $request->case_number,
+                'fault_type'      => $request->fault_type,
+                'fault_date'      => $request->fault_date,
+                'method'          => $request->method,
+                'method_section'  => $request->method_section,
+                'decision'        => $request->decision,
+                'document_path'   => $documentPath,
+                'is_active'       => true,
+                'created_by'      => auth()->id(),
+                'updated_by'      => auth()->id(),
+            ]);
 
-            // expose to outer scope for the view
-            $latestLicense = $license;
-        });
-
-        // 9) (Optional) Still okay to fetch latest explicitly (read-only)
-        $latestCard ??= nelayan_darat_card::where('user_id',  $userId)
-            ->where('is_active', true)
-            ->orderByDesc('issued_at')
-            ->latest()
-            ->first();
-
-        $latestLicense ??= nelayan_darat_licenses::where('application_id', $application->id)
-            ->where('is_active', true)
-            ->orderByDesc('issued_at')
-            ->first();
-
-        // 10) Render
-        return view('app.NelayanDarat.lesenNelayanDarat', compact(
-          'application',
-    'applicant',
-    'activeProfile',
-    'activeJetty',
-    'mainEquipment',
-    'additionalEquipments',
-    'latestVessel',
-    'vesselHull',
-    'vesselEngine',
-    'latestInspection',
-    'latestCard',
-    'latestLicense',
-    'stateName',
-    'imagename'
-        ));
+            DB::commit();
+            return redirect()->back()->with('success', 'Berjaya disimpan.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return redirect()->back()->with('error', 'Ralat: ' . $e->getMessage());
+        }
     }
-
-    // new---------------------------------------------------------------------------------------------------
 
     public function viewFaultRecord(Request $request)
     {
+        $recordId = $request->query('id');
 
-        $recordId = $request->query('record_id');
-
+        // Get the fault record where active and matches ID
         $record = darat_fault_record::where('id', $recordId)
-            ->latest()
+            ->where('is_active', true)
             ->first();
 
-        if (! $record || empty($record->document_path)) {
+        if (!$record || empty($record->document_path)) {
             abort(404, 'Dokumen kes tidak dijumpai.');
         }
 
         $filePath = ltrim($record->document_path, '/');
 
-        if (! Storage::disk('public')->exists($filePath)) {
+        // Check if the file exists in the public disk
+        if (!Storage::disk('public')->exists($filePath)) {
             abort(404, 'Fail tidak dijumpai dalam storan.');
         }
 
-        $mimeType = Storage::disk('public')->mimeType($filePath);
-        $fileName = basename($filePath);
+        // Get full file content path for display
+        $fullPath = Storage::disk('public')->path($filePath);
 
-        $response = new StreamedResponse(function () use ($filePath) {
-            $stream = Storage::disk('public')->readStream($filePath);
-            while ($chunk = fread($stream, 1024 * 1024)) {
-                echo $chunk;
-                flush();
-            }
-            fclose($stream);
-        }, 200, [
-            'Content-Type'        => $mimeType,
-            'Content-Disposition' => 'inline; filename="' . $fileName . '"',
+        return response()->file($fullPath, [
+            'Content-Type' => mime_content_type($fullPath),
+            'Content-Disposition' => 'inline; filename="' . basename($fullPath) . '"',
         ]);
-
-        if (ob_get_level()) {
-            ob_end_clean();
-        }
-
-        return $response;
     }
 
     public function viewInspection(Request $request)
     {
         $inspectionId = $request->query('id');
-        $field        = $request->query('field');
+        $field = $request->query('field');
 
-        if (! $inspectionId || ! $field) {
+        if (!$inspectionId || !$field) {
             abort(400, 'Parameter tidak lengkap.');
         }
 
         $inspection = darat_vessel_inspection::findOrFail($inspectionId);
-        $filePath   = ltrim($inspection->{$field}, '/');
+        $filePath = ltrim($inspection->{$field}, '/');
 
-        if (! $filePath || ! Storage::disk('public')->exists($filePath)) {
+        if (!$filePath || !Storage::disk('public')->exists($filePath)) {
             abort(404, 'Fail tidak dijumpai dalam storan.');
         }
 
-        $mimeType = Storage::disk('public')->mimeType($filePath);
-        $fileName = basename($filePath);
-
-        $response = new StreamedResponse(function () use ($filePath) {
-            $stream = Storage::disk('public')->readStream($filePath);
-            while ($chunk = fread($stream, 1024 * 1024)) {
-                echo $chunk;
-                flush();
-            }
-            fclose($stream);
-        }, 200, [
-            'Content-Type'        => $mimeType,
-            'Content-Disposition' => 'inline; filename="' . $fileName . '"',
-        ]);
-
-        if (ob_get_level()) {
-            ob_end_clean();
-        }
-
-        return $response;
+        return response()->file(
+            Storage::disk('public')->path($filePath),
+            [
+                'Content-Type' => Storage::disk('public')->mimeType($filePath),
+                'Content-Disposition' => 'inline; filename="' . basename($filePath) . '"',
+            ]
+        );
     }
 
     public function viewEquipment(Request $request)
@@ -736,91 +723,60 @@ $imagename = $stateName ? ($stateLogoMap[$stateName] ?? null) : null;
         $equipmentId = $request->query('id');
 
         $equipment = darat_user_equipment::findOrFail($equipmentId);
-        $filePath  = $equipment->file_path;
+        $filePath = $equipment->file_path;
 
-        if (empty($filePath)) {
+        if (!$filePath || !Storage::disk('public')->exists($filePath)) {
             abort(404, 'Fail tidak dijumpai.');
         }
 
-        $filePath = ltrim($filePath, '/');
+        $fullPath = Storage::disk('public')->path($filePath);
 
-        if (! Storage::disk('public')->exists($filePath)) {
-            abort(404, 'Fail tidak dijumpai dalam storan.');
-        }
-
-        $mimeType = Storage::disk('public')->mimeType($filePath);
-        $fileName = basename($filePath);
-
-        $response = new StreamedResponse(function () use ($filePath) {
-            $stream = Storage::disk('public')->readStream($filePath);
-            while (! feof($stream)) {
-                echo fread($stream, 1024 * 1024); // 1MB chunks
-                flush();
-            }
-            fclose($stream);
-        }, 200, [
-            'Content-Type'        => $mimeType,
-            'Content-Disposition' => 'inline; filename="' . $fileName . '"',
+        return response()->file($fullPath, [
+            'Content-Type' => mime_content_type($fullPath),
+            'Content-Disposition' => 'inline; filename="' . basename($fullPath) . '"',
         ]);
-
-        if (ob_get_level()) {
-            ob_end_clean();
-        }
-
-        return $response;
     }
 
     public function viewTempDocument(Request $request)
     {
         $applicationId = $request->query('application_id');
-        $index         = $request->query('index');
+        $index = $request->query('index');
 
-        if (! is_numeric($index) || (int) $index < 0) {
+        if (!is_numeric($index) || $index < 0) {
             abort(400, 'Index tidak sah.');
         }
 
+        // Retrieve the latest pending application temp data by user_id (application_id is user_id here)
         $temp = darat_application_temp::where('application_id', $applicationId)
             ->where('status', 'pending')
             ->latest()
             ->first();
 
-        if (! $temp) {
+        if (!$temp) {
             abort(404, 'Permohonan tidak dijumpai.');
         }
 
-        $formData  = json_decode($temp->form_data, true);
+        $formData = json_decode($temp->form_data, true);
         $documents = $formData['tab6_document'] ?? [];
 
-        if (! isset($documents[$index]) || empty($documents[$index]['file_path'])) {
+        if (!isset($documents[$index]) || empty($documents[$index]['file_path'])) {
             abort(404, 'Dokumen tidak dijumpai.');
         }
 
         $filePath = ltrim($documents[$index]['file_path'], '/');
 
-        if (! Storage::disk('public')->exists($filePath)) {
+        // Use Laravel's Storage facade
+        if (!Storage::disk('public')->exists($filePath)) {
             abort(404, 'Fail tidak dijumpai dalam storan.');
         }
 
-        $mimeType = Storage::disk('public')->mimeType($filePath);
-        $fileName = basename($filePath);
-
-        $response = new StreamedResponse(function () use ($filePath) {
-            $stream = Storage::disk('public')->readStream($filePath);
-            while ($chunk = fread($stream, 1024 * 1024)) {
-                echo $chunk;
-                flush();
-            }
-            fclose($stream);
-        }, 200, [
-            'Content-Type'        => $mimeType,
-            'Content-Disposition' => 'inline; filename="' . $fileName . '"',
-        ]);
-
-        if (ob_get_level()) {
-            ob_end_clean();
-        }
-
-        return $response;
+        return response()->file(
+            Storage::disk('public')->path($filePath),
+            [
+                'Content-Type' => Storage::disk('public')->mimeType($filePath),
+                'Content-Disposition' => 'inline; filename="' . basename($filePath) . '"',
+            ]
+        );
     }
 
     // new---------------------------------------------------------------------------------------------------

@@ -127,6 +127,7 @@ class CodeMaster extends Model
         }
     }
 
+<<<<<<< HEAD
     public static function seedExists($type, $name, $code = null, $parent_id = null)
     {
         $code_master = CodeMaster::where('type', $type);
@@ -147,6 +148,55 @@ class CodeMaster extends Model
 
         return $code_master->get()->count() >= 1 ? true : false;
     }
+=======
+   
+public static function seedExists($type, $name, $code = null, $parent_id = null)
+{
+    return false;
+}
+
+
+    // public static function seedExists($type, $name, $code = null, $parent_id = null)
+    // {
+    //     $code_master = CodeMaster::where('type', $type);
+
+    //     if (!empty($code)) {
+    //         $code_master->where(function ($query) use ($name, $code) {
+    //                 $query->where('name', $name)
+    //                     ->orWhere('code', $code);
+    //             });
+    //     }
+    //     else {
+    //         $code_master->where('name', $name);
+    //     }
+
+    //     if (!empty($parent_id)) {
+    //         $code_master->where('parent_id', $parent_id);
+    //     }
+
+    //     return $code_master->get()->count() >= 1 ? true : false;
+    // }
+
+//     public static function seedExists($type, $name, $code = null, $parent_id = null)
+// {
+//     $code_master = CodeMaster::where('type', $type);
+
+//     if (!empty($code)) {
+//         // Check for exact match: same type, same name, and same code
+//         $code_master->where('name', $name)->where('code', $code);
+//     } else {
+//         // Only check by name if code is not provided
+//         $code_master->where('name', $name);
+//     }
+
+//     if (!empty($parent_id)) {
+//         $code_master->where('parent_id', $parent_id);
+//     }
+
+//     return $code_master->exists();
+// }
+
+>>>>>>> testerebi/pali_MS04&MS05_2
 	
 	/**
 	* The application premises that belong to the premise details.
@@ -156,6 +206,7 @@ class CodeMaster extends Model
     {
         return $this->belongsToMany('App\Models\ApplicationPremise', 'application_premise_details');
     }
+<<<<<<< HEAD
     // public static function getApplicationTypeByCode($code)
     // {
     //     return self::where('type', 'application_type')
@@ -164,72 +215,32 @@ class CodeMaster extends Model
     // }
 
     public function districts()
-    {
-        return $this->hasMany(CodeMaster::class, 'parent_id')->where('type', 'district');
-    }
+=======
 
-    public function state()
+    public static function getApplicationTypeByCode($code)
+>>>>>>> testerebi/pali_MS04&MS05_2
     {
-        return $this->belongsTo(CodeMaster::class, 'parent_id')->where('type', 'state');
+        return self::where('type', 'application_type')
+                    ->where('code', $code)
+                    ->first(); 
     }
+    
+public function districts()
+{
+    return $this->hasMany(CodeMaster::class, 'parent_id')->where('type', 'district');
+}
 
-    public static function getApplicationStatusByCode($code)
+public function state()
+{
+    return $this->belongsTo(CodeMaster::class, 'parent_id')->where('type', 'state');
+}
+
+    
+
+        public static function getApplicationStatusByCode($code)
     {
         return self::where('type', 'application_status')
             ->where('code', $code)
             ->first();
     }
-
-    public static function getCodeMastersByType(string $type)
-    {
-        return self::where('type', $type)->get();
-    }
-
-
-
-    public static function getSingleCodeMasterId(string $type, string $code)
-    {
-        return self::where('type', $type)
-            ->where('code', $code)
-            ->value('id'); // ✅ Returns a single ID (scalar)
-    } 
-
-    public function jetties()
-    {
-        return $this->hasMany(\App\Models\NelayanDarat\Jetty::class, 'district_id');
-    }
-     public static function getApplicationTypeByCode(string|array $code)
-    {
-        $query = self::where('type', 'application_type');
-
-        if (is_array($code)) {
-            // returns a Collection of CodeMaster models
-            return $query->whereIn('code', $code)->get();
-        }
-
-        // returns a single CodeMaster model or null
-        return $query->where('code', $code)->first();
-    }
-
-
-    public static function getApplicationStatusFlowByCode(string|array $code, string $option = 'single'): CodeMaster|array|null
-    {
-        $q = self::query()->where('type', 'application_status_flow');
-
-        if ($option === 'single') {
-            if (!is_string($code) || $code === '') {
-                return null;
-            }
-            return $q->where('code', $code)->first();
-
-        } elseif ($option === 'array') {
-            if (!is_array($code) || empty($code)) {
-                return [];
-            }
-            return $q->whereIn('code', $code)->pluck('id')->all();
-        }
-
-        throw new \InvalidArgumentException('Option must be "single" or "array".');
-    }
-
 }

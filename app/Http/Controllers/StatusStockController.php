@@ -16,7 +16,19 @@ class StatusStockController extends Controller
         $user = auth()->user();
         $peranan = strtoupper($user->peranan ?? '');
         \Log::info('User peranan (index): ' . $peranan);
+<<<<<<< HEAD
         if (strpos($peranan, 'PEGAWAI PERIKANAN NEGERI') !== false) {
+=======
+        \Log::info('User ID: ' . $user->id);
+        \Log::info('User name: ' . $user->name);
+        \Log::info('User is_admin: ' . ($user->is_admin ?? 'false'));
+        
+        // Allow super admin access
+        if ($user->is_admin) {
+            \Log::info('Access granted to status-stock.kemaskini (Super Admin)');
+            // continue to show the page
+        } elseif (strpos($peranan, 'PEGAWAI PERIKANAN NEGERI') !== false) {
+>>>>>>> testerebi/pali_MS04&MS05_2
             \Log::info('Access granted to status-stock.kemaskini');
             // continue to show the page
         } elseif (strpos($peranan, 'KETUA CAWANGAN') !== false) {
@@ -26,9 +38,16 @@ class StatusStockController extends Controller
             \Log::info('Redirecting to keputusan-status.index from index');
             return redirect()->route('keputusan-status.index');
         } else {
+<<<<<<< HEAD
             abort(403, 'Unauthorized');
         }
         $fishTypes = FishType::orderBy('name')->get();
+=======
+            \Log::error('Access denied for user: ' . $user->name . ' with peranan: ' . $peranan);
+            abort(403, 'Anda tidak mempunyai kebenaran untuk mengakses halaman ini. Peranan anda: ' . ($user->peranan ?? 'Tiada'));
+        }
+        $fishTypes = FishType::all();
+>>>>>>> testerebi/pali_MS04&MS05_2
         $selectedYear = request('tahun');
         $statusStocks = $selectedYear
             ? StatusStock::with('fishType')->where('tahun', $selectedYear)->whereNotNull('fish_type_id')->get()
@@ -128,26 +147,49 @@ class StatusStockController extends Controller
                 \Log::warning('No valid dokumen KPP file found in request');
             }
 
+<<<<<<< HEAD
             // Update all items for the given year to set dokumen_kelulusan_kpp and status to submitted
             $updateData = [
                 'status' => 'submitted'
             ];
+=======
+            // Update all items for the given year to set dokumen_kelulusan_kpp
+            $updateData = [];
+>>>>>>> testerebi/pali_MS04&MS05_2
             if ($dokumenKppPath) {
                 $updateData['dokumen_kelulusan_kpp'] = $dokumenKppPath;
             }
             
+<<<<<<< HEAD
             $updated = StatusStock::where('tahun', $request->tahun)->update($updateData);
             \Log::info('Updated ' . $updated . ' records with status=submitted and dokumen_kelulusan_kpp for year ' . $request->tahun);
+=======
+            if (!empty($updateData)) {
+                $updated = StatusStock::where('tahun', $request->tahun)->update($updateData);
+                \Log::info('Updated ' . $updated . ' records with dokumen_kelulusan_kpp for year ' . $request->tahun);
+            } else {
+                $updated = 0;
+                \Log::warning('No dokumen_kelulusan_kpp path to update');
+            }
+>>>>>>> testerebi/pali_MS04&MS05_2
 
             // Return JSON response for AJAX requests
             if ($request->ajax() || $request->wantsJson()) {
                 return response()->json([
                     'success' => true,
+<<<<<<< HEAD
                     'message' => 'Status stok berjaya dihantar! ' . $updated . ' rekod telah dikemaskini dengan status "Dihantar".'
                 ]);
             }
 
             return back()->with('success', 'Status stok berjaya dihantar! ' . $updated . ' rekod telah dikemaskini dengan status "Dihantar".');
+=======
+                    'message' => 'Semua item telah dikemaskini! ' . $updated . ' rekod telah dikemaskini.'
+                ]);
+            }
+
+            return back()->with('success', 'Semua item telah dikemaskini! ' . $updated . ' rekod telah dikemaskini.');
+>>>>>>> testerebi/pali_MS04&MS05_2
             
         } catch (\Illuminate\Validation\ValidationException $e) {
             \Log::error('Validation error: ' . json_encode($e->errors()));
@@ -256,6 +298,7 @@ class StatusStockController extends Controller
         $validationRules = [
             'kumpulanIkan' => 'required|exists:fish_types,id',
             'fma' => 'required|in:FMA01,FMA02,FMA03,FMA04,FMA05,FMA06,FMA07',
+<<<<<<< HEAD
             'selection_type' => 'required|in:vesel,zon',
             'jenis_sumber' => 'required|in:Pelagik,Demersal',
             'bilanganStok' => 'required|integer|min:0',
@@ -268,6 +311,11 @@ class StatusStockController extends Controller
             $validationRules['zon_type'] = 'required|in:A,B,C,C2';
         }
         
+=======
+            'bilanganStok' => 'required|integer|min:0',
+        ];
+        
+>>>>>>> testerebi/pali_MS04&MS05_2
         // Only validate file if it's actually a valid uploaded file
         if ($hasDokumenSenaraiStok) {
             // Temporarily remove file validation to test
@@ -319,10 +367,13 @@ class StatusStockController extends Controller
                 'dokumen_kelulusan_kpp' => $request->dokumen_kelulusan_kpp,
                 'fish_type_id' => $request->kumpulanIkan,
                 'fma' => $request->fma,
+<<<<<<< HEAD
                 'selection_type' => $request->selection_type,
                 'vesel_type' => $request->selection_type === 'vesel' ? $request->vesel_type : null,
                 'zon_type' => $request->selection_type === 'zon' ? $request->zon_type : null,
                 'jenis_sumber' => $request->jenis_sumber,
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
                 'bilangan_stok' => $request->bilanganStok,
                 'dokumen_senarai_stok' => $dokumenPath,
                 'status' => 'draft',

@@ -551,4 +551,28 @@ class Helper extends Model
         return $date;
     }
 
+<<<<<<< HEAD
+=======
+    //Asyraf
+    public function getEntitiesByLevel($level)
+    {
+        $entities = Entity::where('entity_level', $level)
+        ->where('is_active', true);
+
+	//dd($level);
+        
+        return $entities->orderBy('entity_name')->get();
+    }
+
+    public function convertIcToAge($icNumber)
+    {
+        //age from ic
+        $ic_first_6_digit = substr($icNumber, 0, 6);
+        $date = Carbon::createFromFormat('ymd', $ic_first_6_digit);
+        $age = $date->age;
+
+        return $age;
+    }
+
+>>>>>>> testerebi/pali_MS04&MS05_2
 }

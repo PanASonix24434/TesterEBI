@@ -27,3 +27,6 @@
 <!-- Theme CSS -->
 <link rel="stylesheet" href="{{ asset('assets/css/theme.min.css') }}">
 
+<!-- Bootstrap 4 CSS from CDN -->
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.6.2/css/bootstrap.min.css">
+

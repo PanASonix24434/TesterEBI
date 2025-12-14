@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 @extends('layouts.app_new_ui')
+=======
+@extends('layouts.app')
+>>>>>>> testerebi/pali_MS04&MS05_2
 
 @section('styles')
 <style>
@@ -28,7 +32,11 @@
     <div class="app-content-area">
         <div class="container">
             <div class="card border-0 shadow-lg rounded-4 mt-5">
+<<<<<<< HEAD
                 <div class="card-header text-white fw-semibold rounded-top" style="background-color: #3C2387;">
+=======
+                <div class="card-header text-white fw-semibold rounded-top" style="background-color: #007bff;">
+>>>>>>> testerebi/pali_MS04&MS05_2
                     Permohonan
                 </div>
                 <div class="card-body">
@@ -37,6 +45,7 @@
                     @endif
                     <form method="POST" action="{{ route('appeals.savePerakuan') }}" enctype="multipart/form-data" id="butiran-form">
                         @csrf
+<<<<<<< HEAD
                         <input type="hidden" name="application_type" id="application_type_field" value="{{ $applicationType ?? 'kvp07' }}">
                         <script>
                             console.log('Application Type from PHP:', '{{ $applicationType ?? 'kvp07' }}');
@@ -46,6 +55,12 @@
                         <ul class="nav nav-tabs mb-4" id="permohonanTab" role="tablist">
                             <li class="nav-item" role="presentation">
                                 <button class="nav-link active" id="butiran-tab" data-bs-toggle="tab" data-bs-target="#butiran" type="button" role="tab" aria-controls="butiran" aria-selected="true">Maklumat Permohonan</button>
+=======
+                        <!-- Bootstrap Tab Navigation -->
+                        <ul class="nav nav-tabs mb-4" id="permohonanTab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="butiran-tab" data-bs-toggle="tab" data-bs-target="#butiran" type="button" role="tab" aria-controls="butiran" aria-selected="true">Butiran Permohonan</button>
+>>>>>>> testerebi/pali_MS04&MS05_2
                             </li>
                             <li class="nav-item" role="presentation">
                                 <button class="nav-link" id="dokumen-tab" data-bs-toggle="tab" data-bs-target="#dokumen" type="button" role="tab" aria-controls="dokumen" aria-selected="false">Dokumen Permohonan</button>
@@ -70,6 +85,12 @@
 
                             <div class="tab-pane fade" id="perakuan" role="tabpanel" aria-labelledby="perakuan-tab">
                                 @include('appeals.partials.perakuan')
+<<<<<<< HEAD
+=======
+                                <div class="text-center mt-4">
+                                    <button type="submit" class="btn btn-primary" id="hantar-btn" disabled>Hantar</button>
+                                </div>
+>>>>>>> testerebi/pali_MS04&MS05_2
                             </div>
                         </div>
                     </form>
@@ -103,9 +124,13 @@ document.addEventListener('DOMContentLoaded', function() {
         });
         
         // Initial call to set correct visibility
+<<<<<<< HEAD
         if (jenisPindaanSelect.value) {
             updateDocumentSectionVisibility(jenisPindaanSelect.value);
         }
+=======
+        updateDocumentSectionVisibility(this.value);
+>>>>>>> testerebi/pali_MS04&MS05_2
     }
 
     // Control document section visibility based on perolehan type
@@ -118,8 +143,19 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Initial check
     checkPerakuanForm();
+<<<<<<< HEAD
     
     // Note: kelulusan perolehan selection is handled in butiran_permohon.blade.php partial
+=======
+
+    // Handle kelulusan perolehan selection
+    const kelulusanSelect = document.getElementById('kelulusan_perolehan_id');
+    if (kelulusanSelect) {
+        kelulusanSelect.addEventListener('change', function() {
+            loadPermits(this.value);
+        });
+    }
+>>>>>>> testerebi/pali_MS04&MS05_2
     
     // Add real-time validation for required fields
     const requiredFields = document.querySelectorAll('input[required], select[required], textarea[required]');
@@ -314,6 +350,7 @@ function validateCurrentTab() {
         const emptyFields = [];
         
         requiredFields.forEach(field => {
+<<<<<<< HEAD
             // Check if field is visible (not in a hidden parent section)
             let isVisible = true;
             let parent = field.parentElement;
@@ -357,13 +394,31 @@ function validateCurrentTab() {
             const missingPerolehanFields = validateJenisPerolehanFields(jenisPerolehan.value);
             if (missingPerolehanFields.length > 0) {
                 console.log('❌ Missing Perolehan fields:', missingPerolehanFields);
+=======
+            if (!field.value.trim()) {
+                emptyFields.push(field.name || field.id || 'Field');
+                field.classList.add('is-invalid');
+            } else {
+                field.classList.remove('is-invalid');
+            }
+        });
+        
+        // Special validation for Jenis Perolehan section
+        const jenisPerolehan = document.getElementById('jenis_perolehan');
+        if (jenisPerolehan && jenisPerolehan.value) {
+            const missingPerolehanFields = validateJenisPerolehanFields(jenisPerolehan.value);
+            if (missingPerolehanFields.length > 0) {
+>>>>>>> testerebi/pali_MS04&MS05_2
                 emptyFields.push(...missingPerolehanFields);
             }
         }
         
+<<<<<<< HEAD
         console.log('Total empty fields:', emptyFields.length);
         console.log('Empty fields list:', emptyFields);
         
+=======
+>>>>>>> testerebi/pali_MS04&MS05_2
         if (emptyFields.length > 0) {
             isValid = false;
             errorMessage = 'Sila isikan semua medan yang wajib: ' + emptyFields.join(', ');
@@ -818,11 +873,19 @@ function addDokumenSokongan(containerId, fieldName) {
     newItem.innerHTML = `
         <div class="input-group">
             <input type="file" class="form-control dokumen-sokongan-input" name="${fieldName}" accept=".pdf,.png,.jpg,.jpeg">
+<<<<<<< HEAD
             <button type="button" class="btn btn-remove-dokumen" style="background-color: #dc3545; color: #fff; border: 1px solid #dc3545;" onclick="removeDokumenSokongan(this)" title="Padam">
                 <i class="fas fa-trash-alt" style="color: #fff;"></i>
             </button>
         </div>
         <small class="form-text text-muted">Hanya PDF, PNG, JPG, atau JPEG. Saiz maksimum 10MB.</small>
+=======
+            <button type="button" class="btn btn-outline-danger btn-remove-dokumen" onclick="removeDokumenSokongan(this)">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <small class="form-text text-muted">Hanya PDF, PNG, JPG, atau JPEG. Saiz maksimum 5MB.</small>
+>>>>>>> testerebi/pali_MS04&MS05_2
     `;
     container.appendChild(newItem);
 }
@@ -842,6 +905,7 @@ function updateRequirementsSummary(amendmentType, perolehanType) {
     console.log('Requirements updated:', { amendmentType, perolehanType });
 }
 
+<<<<<<< HEAD
 // Note: loadPermits function is defined in butiran_permohon.blade.php partial
 </script>
 
@@ -874,4 +938,56 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
+=======
+// Function to load permits for selected kelulusan perolehan
+function loadPermits(kelulusanId) {
+    if (!kelulusanId) {
+        document.getElementById('permit-selection-section').style.display = 'none';
+        return;
+    }
+
+    // Show the permit selection section
+    document.getElementById('permit-selection-section').style.display = 'block';
+
+    // Fetch permits via AJAX
+    console.log('Fetching permits for kelulusan ID:', kelulusanId);
+    fetch(`{{ url('/appeals/get-permits') }}/${kelulusanId}`)
+        .then(response => {
+            console.log('Response status:', response.status);
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(data => {
+            const permitCheckboxes = document.getElementById('permit-checkboxes');
+            permitCheckboxes.innerHTML = '';
+
+            if (data.permits && data.permits.length > 0) {
+                data.permits.forEach(permit => {
+                    const permitDiv = document.createElement('div');
+                    permitDiv.className = 'form-check mb-2';
+                    permitDiv.innerHTML = `
+                        <input class="form-check-input" type="checkbox" name="selected_permits[]" 
+                               value="${permit.id}" id="permit_${permit.id}">
+                        <label class="form-check-label" for="permit_${permit.id}">
+                            <strong>${permit.no_permit}</strong> - ${permit.jenis_peralatan} 
+                            <span class="badge bg-${permit.status === 'ada_kemajuan' ? 'success' : 'warning'}">
+                                ${permit.status === 'ada_kemajuan' ? 'Ada kemajuan' : 'Tiada kemajuan'}
+                            </span>
+                        </label>
+                    `;
+                    permitCheckboxes.appendChild(permitDiv);
+                });
+            } else {
+                permitCheckboxes.innerHTML = '<p class="text-muted">Tiada permit dijumpai untuk kelulusan ini.</p>';
+            }
+        })
+        .catch(error => {
+            console.error('Error loading permits:', error);
+            document.getElementById('permit-checkboxes').innerHTML = '<p class="text-danger">Ralat memuatkan permit.</p>';
+        });
+}
+</script>
+>>>>>>> testerebi/pali_MS04&MS05_2
 @endsection

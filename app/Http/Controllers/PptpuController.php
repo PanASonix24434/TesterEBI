@@ -374,15 +374,7 @@ class PptpuController extends Controller
                 ->get();  
         }
 
-        $document = DB::table('application_support_document')
-            ->where('id_application', $applications->id)
-            ->where('type', 1) // 1 = pptpu
-            ->get();
-
-        $document_pegawai = DB::table('application_support_document')
-            ->where('id_application', $applications->id)
-            ->where('type', 2) // 2 = dokumen sokongan pegawai
-            ->get();
+       
 
         $getVesselTools = CodeMaster::select('id', 'name')->where('is_active', 1)->where('type', 'peralatan')->get()->toArray();
 
@@ -484,9 +476,7 @@ class PptpuController extends Controller
             'approvalHistory' => $approvalHistory,
             'vesselSpec' => $vesselSpec,
             'role' => $role,
-            'rayuan' => $rayuan ?? null,
-            'document' => $document ?? null,
-            'document_pegawai' => $document_pegawai ?? null
+            'rayuan' => $rayuan ?? null
         ]);
     }
 
@@ -521,13 +511,13 @@ class PptpuController extends Controller
                 );
             })
             ->leftJoin('code_masters as cm', 'vessels.peralatan_utama', '=', 'cm.id')
-            ->where('application_change_vessel_tool.no_pendaftaran_vesel', DB::raw("CAST('" . $user_id . "' AS CHAR) collate utf8mb4_unicode_ci"))
+            ->where('application_change_vessel_tool.user_id', DB::raw("CAST('" . $user_id . "' AS CHAR) collate utf8mb4_unicode_ci"))
             ->where('application_change_vessel_tool.id', $id)
             ->first();
 
         $getVessel = Vessel::select('vessels.id','vessels.no_pendaftaran','vessels.peralatan_utama', 'code_masters.name as peralatan_utama_name')
             ->leftJoin('code_masters', 'vessels.peralatan_utama', '=', 'code_masters.id')
-            ->where('vessels.id', $user_id)
+            ->where('vessels.user_id', $user_id)
             ->where('vessels.is_active', 1)
             ->orderBy('peralatan_utama_name', 'asc')
             ->get()
@@ -563,7 +553,7 @@ class PptpuController extends Controller
             ->first();
 
         $atf = DB::table('application_atf')
-            ->where('vessel_id', $user_id)
+            ->where('id_application', $id)
             ->first();
 
         $approvalHistory = DB::table('application_change_vessel_tool_approval_log')
@@ -635,11 +625,6 @@ class PptpuController extends Controller
 
     function updateAtfReview($id,$status,$place,$spesis)
     {
-        dd($id,$status,$place,$spesis);
-        $vessel_id = DB::table('application_change_vessel_tool')
-            ->where('id', $validated['id_application'])
-            ->first();
-        
 
         if($status == 1){
             DB::table('application_atf')
@@ -666,22 +651,17 @@ class PptpuController extends Controller
 
     function updateAtfReceived(Request $request)
     {
-       
         // Validate input
         $rules = [
-            'id_application' => 'required|integer|min:1',
+            'id_application' => 'required|exists:application_atf,id_application',
             'no_pendaftaran_rfmo' => 'required|string|max:100',
             'tarikh_serahan_sijil_atf' => 'required|date|date_format:Y-m-d',
         ];
         $validated = $request->validate($rules);
-
-        $vessel_id = DB::table('application_change_vessel_tool')
-            ->where('id', $validated['id_application'])
-            ->first();
         
         // Update application_atf table
         DB::table('application_atf')
-            ->where('vessel_id', $vessel_id->no_pendaftaran_vesel)
+            ->where('id_application', $validated['id_application'])
             ->update([
             'rfmo_number' => $validated['no_pendaftaran_rfmo'],
             'date_return_old_atf' => $validated['tarikh_serahan_sijil_atf'],
@@ -701,7 +681,6 @@ class PptpuController extends Controller
     function addApplicationReview($request)
     {
         $id_log_pegawai = null;
-        $status_semakan_pegawai = null;
         $status_permohonan = null;
         $idPegawai = null;
         $no_pin = null;
@@ -727,6 +706,8 @@ class PptpuController extends Controller
                 $idPegawai = 2; // sent to KDP
             }
             $id_log_pegawai = 1;
+			
+			
         }
         if(auth()->user()->hasRole('KDP')) {
             if($request['status_semakan_pegawai'] == 1 && isset($request['ssd_ulasan'])) { 
@@ -804,6 +785,7 @@ class PptpuController extends Controller
 
         }
         if(auth()->user()->hasRole('PPN')) {
+
             if($request['status_semakan_pegawai'] == 2) {
                 $status_permohonan = 2; // status permohonan = 2 tidak lengkap
                 $idPegawai = 5;
@@ -814,16 +796,14 @@ class PptpuController extends Controller
                 $no_pin = $this->generatePinNo();
             }
             if($request['status_semakan_pegawai'] == 5 && $request['vesel_grt'] > 40 && $request['jenis_peralatan'] != 2) {
-                
-                $status_permohonan = 1; // status permohonan = 5 lulus
+                $status_permohonan = 5; // status permohonan = 5 lulus
                 $idPegawai = 0; // sent to pemohon 
-                $idPegawai = 8;
-                $request['status_semakan_pegawai'] == 1;
+                $no_pin = $this->generatePinNo();
             }
-            // if($request['status_semakan_pegawai'] == 1 && $request['vesel_grt'] > 40 && $request['jenis_peralatan'] != 2) {
-            //     $idPegawai = 8; // sent to PL/PPPLD/PT (HQ) 
-            //     $status_permohonan = 1;
-            // }
+            if($request['status_semakan_pegawai'] == 1 && $request['vesel_grt'] > 40 && $request['jenis_peralatan'] != 2) {
+                $idPegawai = 8; // sent to PL/PPPLD/PT (HQ) 
+                $status_permohonan = 1;
+            }
             if($request['status_semakan_pegawai'] == 1 && $request['jenis_peralatan'] == 2) {
                 $idPegawai = 8; // sent to PL/PPPLD/PT (HQ)
                 $status_permohonan = 1;
@@ -1058,12 +1038,7 @@ class PptpuController extends Controller
         if(!isset($validated['status_semakan_pegawai'])) {
             $status_semakan_pegawai = $validated['status_semakan_pegawai_atf'];
         } else {
-            if(isset($request['vesel_grt']) && (int)$request['vesel_grt'] > 40 && $request['jenis_peralatan'] == 1 && auth()->user()->hasRole('PPN') && $request['status_semakan_pegawai'] == 5) {
-                $status_semakan_pegawai = 1;
-            }
-            else {
-                $status_semakan_pegawai = $validated['status_semakan_pegawai'];
-            }
+            $status_semakan_pegawai = $validated['status_semakan_pegawai'];
         }
 
         $application->pegawai_semakan = $idPegawai;
@@ -1196,9 +1171,8 @@ class PptpuController extends Controller
         if ($request->hasFile('sijil_atf')) {
             $file = $request->file('sijil_atf');
             $filename = time() . '_' . $file->getClientOriginalName();
-            //$filePath = 'sijil_atf/' . $filename;
-			$filePath = $file->storeAs('sijil_atf', $fileName, 'public');
-            //$file->move(public_path('sijil_atf'), $filename);
+            $filePath = 'sijil_atf/' . $filename;
+            $file->move(public_path('sijil_atf'), $filename);
             
             // Update the application_atf table with the file path
             DB::table('application_atf')
@@ -1284,7 +1258,7 @@ class PptpuController extends Controller
                 'cm.name as peralatan_utama_name',
                 'atf.*',
             )
-            ->leftJoin('application_atf as atf', 'application_change_vessel_tool.no_pendaftaran_vesel', '=', 'atf.vessel_id')
+            ->leftJoin('application_atf as atf', 'application_change_vessel_tool.id', '=', 'atf.id_application')
             ->leftJoin('users', function($join) {
                 $join->on(
                     DB::raw('application_change_vessel_tool.user_id collate utf8mb4_unicode_ci'),
@@ -1323,7 +1297,7 @@ class PptpuController extends Controller
                 'cm.name as peralatan_utama_name',
                 'atf.*',
             )
-            ->leftJoin('application_atf as atf', 'application_change_vessel_tool.no_pendaftaran_vesel', '=', 'atf.vessel_id')
+            ->leftJoin('application_atf as atf', 'application_change_vessel_tool.id', '=', 'atf.id_application')
             ->leftJoin('users', function($join) {
                 $join->on(
                     DB::raw('application_change_vessel_tool.user_id collate utf8mb4_unicode_ci'),
@@ -1342,7 +1316,7 @@ class PptpuController extends Controller
             ->whereIn('application_change_vessel_tool.status_permohonan', [5,14])
             ->where('application_change_vessel_tool.jenis_peralatan', 2)
             ->where('application_change_vessel_tool.user_id', auth()->id())
-            ->where('atf.vessel_id', $id)
+            ->where('atf.id_application', $id)
             ->where('atf.status', 5)
             ->orderBy('application_change_vessel_tool.created_at', 'desc')
             ->first();
@@ -1363,7 +1337,7 @@ class PptpuController extends Controller
                 'cm.name as peralatan_utama_name',
                 'atf.*',
             )
-            ->leftJoin('application_atf as atf', 'application_change_vessel_tool.no_pendaftaran_vesel', '=', 'atf.vessel_id')
+            ->leftJoin('application_atf as atf', 'application_change_vessel_tool.id', '=', 'atf.id_application')
             ->leftJoin('users', function($join) {
                 $join->on(
                     DB::raw('application_change_vessel_tool.user_id collate utf8mb4_unicode_ci'),
@@ -1394,14 +1368,14 @@ class PptpuController extends Controller
     public function perakuanAtfTerima(Request $request)
     {
         $rules = [
-            'id_application' => 'required|exists:application_change_vessel_tool,no_pendaftaran_vesel',
+            'id_application' => 'required|exists:application_change_vessel_tool,id',
             'perakuan_atf' => 'accepted'
         ];
 
         $validated = $request->validate($rules);
 
         DB::table('application_atf')
-            ->where('vessel_id', $validated['id_application'])
+            ->where('id_application', $validated['id_application'])
             ->update(['perakuan_atf' => 1]);
 
         return response()->json([
@@ -1433,8 +1407,8 @@ class PptpuController extends Controller
 
             // Store file
             $fileName = time() . '_' . $file->getClientOriginalName();
-            $filePath = $file->storeAs('rayuan', $fileName, 'public');
-            //$filePath = $file->move(public_path('rayuan'), $fileName);
+            // $path = $file->storeAs('appeal_attachments', $fileName, 'public');
+            $filePath = $file->move(public_path('rayuan'), $fileName);
             $receiptId = DB::table('application_tpu_rayuan')->insertGetId([
                 'id_application'=> $request->id_application,
                 'rayuan_doc'  => $fileName ?? null,
@@ -1520,15 +1494,8 @@ class PptpuController extends Controller
 
     function vesselTools($vessel_id)
     {
-        $vessel = Vessel::select('vessels.id','vessels.no_pendaftaran','vessels.peralatan_utama', 'code_masters.name as peralatan_utama_name', 'pp_pt_01_applications.payload as peralatan_tambahan')
+        $vessel = Vessel::select('vessels.id','vessels.no_pendaftaran','vessels.peralatan_utama', 'code_masters.name as peralatan_utama_name')
             ->leftJoin('code_masters', 'vessels.peralatan_utama', '=', 'code_masters.id')
-            ->leftjoin('pp_pt_01_applications', function($join) {
-                $join->on(
-                    DB::raw('vessels.id collate utf8mb4_unicode_ci'),
-                    '=',
-                    DB::raw('pp_pt_01_applications.vessel_id collate utf8mb4_unicode_ci')
-                );
-            })
             ->where('vessels.user_id', auth()->user()->id)
             ->where('vessels.id', $vessel_id)
             ->where('vessels.is_active', 1)
@@ -1542,8 +1509,7 @@ class PptpuController extends Controller
                     'no_pendaftaran' => $vessel->no_pendaftaran,
                     'peralatan_utama' => $vessel->peralatan_utama,
                     'peralatan_utama_name' => $vessel->peralatan_utama_name,
-                    'id' => $vessel->id,
-                    'peralatan_tambahan' => $vessel->peralatan_tambahan
+                    'id' => $vessel->id
                 ]
             ]);
         } else {
@@ -1645,15 +1611,11 @@ class PptpuController extends Controller
             'peralatan_ditukar'  => 'required|string|max:255',
             'jenis_peralatan'    => 'required|string|max:255',
             'alasan_tukar'       => 'required|string|max:1000',
-            'dokumen_sokongan'     => 'required|array|min:1',
-            'dokumen_sokongan.*'   => 'file|mimes:pdf|max:10240',
             'perakuan_permohonan'=> 'required|integer|digits:1',
             'perakuan_bersyarat' => 'sometimes|integer|digits:1',
             'status_permohonan'  => 'required|integer|min:0|max:10',
             'pegawai_semakan'  => 'sometimes|integer|min:0|max:20',
         ];
-
-
 
         $validated = $request->validate($rules);
 
@@ -1671,11 +1633,12 @@ class PptpuController extends Controller
             ], 400);
         }
 
-        $fileName = null;
+        $tradisi = ['BUBU','RAWAI','PUKAT HANYUT'];
+        $moden = ['PUKAT TUNDA','PUKAT JERUT'];
 
         if($validated['jenis_peralatan'] == 'Tradisi'){
             $validated['jenis_peralatan'] = 1;
-        } else if($validated['jenis_peralatan'] == 'Komersil'){
+        } else if($validated['jenis_peralatan'] == 'Moden'){
             $validated['jenis_peralatan'] = 2;
         } else {
             $validated['jenis_peralatan'] = null;
@@ -1686,34 +1649,7 @@ class PptpuController extends Controller
             $validated['status_permohonan'] = 1; // status permohonan = 1 dihantar ke FA_D
         }
 
-        $validated['dokumen_sokongan'] = $fileName;
-        $validated['status_semakan_pegawai'] = 1;
-
-        if(isset($request['type_upload']) && $request['type_upload'] == 1) {
-            $type_upload = 2;
-        }
-        else {
-            $type_upload = 1;
-        }
-        
         $pptpu = Pptpu::create($validated);
-
-        if ($request->hasFile('dokumen_sokongan')) {
-            foreach ($request->file('dokumen_sokongan') as $file) {
-                if ($file && $file->isValid()) {
-                    $fileName = time() . '_' . str_replace(' ', '_', $file->getClientOriginalName());
-                    // $file->move(public_path('dokumen_sokongan'), $fileName);
-                    $file->storeAs('dokumen_sokongan', $fileName, 'public');
-
-                    DB::table('application_support_document')->insert([
-                        'id_application' => $pptpu->id,
-                        'filename' => $fileName,
-                        'type' => $type_upload,
-                    ]);
-
-                }
-            }
-        }
 
         //log 
         ApplicationChangeVesselToolApprovalLog::create([
@@ -1740,46 +1676,6 @@ class PptpuController extends Controller
         }
 
         
-    }
-
-    public function saveDokumen(Request $request)
-    {
-        $rules = [
-            'id_application' => 'required|exists:application_change_vessel_tool,id',
-            'dokumen_sokongan_pegawai' => 'required|array|min:1',
-            'dokumen_sokongan_pegawai.*' => 'file|mimes:pdf|max:10240',
-            'type_upload' => 'required|in:1,2',
-        ];
-
-        $validated = $request->validate($rules);
-
-        $fileName = null;
-
-        if(isset($request['type_upload']) && $request['type_upload'] == 1) {
-            $type = 2;
-        }
-        else {
-            $type = 1;
-        }
-
-        if ($request->hasFile('dokumen_sokongan_pegawai')) {
-            foreach ($request->file('dokumen_sokongan_pegawai') as $file) {
-                if ($file && $file->isValid()) {
-                    $fileName = time() . '_' . str_replace(' ', '_', $file->getClientOriginalName());
-                    // $file->move(public_path('dokumen_sokongan_pegawai'), $fileName);
-                    $file->storeAs('dokumen_sokongan_pegawai', $fileName, 'public');
-                    DB::table('application_support_document')->insert([
-                        'id_application' => $validated['id_application'],
-                        'filename' => $fileName,
-                        'type' => $type,
-                    ]);
-                }
-            }
-        } 
-        return response()->json([
-            'status' => 'success',
-            'message' => 'Dokumen sokongan telah berjaya dimuat naik.',
-        ]);
     }
 
     function suratKeputusan($id)
@@ -2091,6 +1987,72 @@ class PptpuController extends Controller
         $data = 'https://yourdomain.com';
         $logoPath = public_path('images/dof_logo.png'); // make sure this file exists
 
+        // 1️⃣ Generate QR code
+        // $tempFile = tempnam(sys_get_temp_dir(), 'qrcode_') . '.png';
+        // $matrixPointSize = 12;
+        // \QRcode::png($data, $tempFile, QR_ECLEVEL_H, $matrixPointSize);
+
+        // // 2️⃣ Load QR & logo
+        // $qrImage   = imagecreatefrompng($tempFile);
+        // $logoImage = imagecreatefrompng($logoPath);
+
+        // // Ensure both images preserve transparency
+        // imagealphablending($qrImage, true);
+        // imagesavealpha($qrImage, true);
+        // imagealphablending($logoImage, true);
+        // imagesavealpha($logoImage, true);
+
+        // $qrWidth  = imagesx($qrImage);
+        // $qrHeight = imagesy($qrImage);
+        // $logoWidth  = imagesx($logoImage);
+        // $logoHeight = imagesy($logoImage);
+
+        // // 3️⃣ Calculate logo size (about 25–35% of QR)
+        // $logoTargetWidth  = $qrWidth * 0.35;
+        // $logoTargetHeight = ($logoHeight / $logoWidth) * $logoTargetWidth;
+        // $logoX = ($qrWidth - $logoTargetWidth) / 2;
+        // $logoY = ($qrHeight - $logoTargetHeight) / 2;
+
+        // // 4️⃣ Create sharp, transparent logo
+        // $sharpLogo = imagecreatetruecolor($logoTargetWidth, $logoTargetHeight);
+        // imagealphablending($sharpLogo, false);
+        // imagesavealpha($sharpLogo, true);
+
+        // // Fill transparent background
+        // $transparent = imagecolorallocatealpha($sharpLogo, 0, 0, 0, 0);
+        // imagefill($sharpLogo, 0, 0, $transparent);
+
+        // // Resize logo preserving alpha
+        // imagecopyresampled(
+        //     $sharpLogo, $logoImage,
+        //     0, 0, 0, 0,
+        //     $logoTargetWidth, $logoTargetHeight,
+        //     $logoWidth, $logoHeight
+        // );
+
+        // // 5️⃣ Merge transparent logo directly (no white background)
+        // imagecopy(
+        //     $qrImage,
+        //     $sharpLogo,
+        //     $logoX,
+        //     $logoY,
+        //     0, 0,
+        //     $logoTargetWidth,
+        //     $logoTargetHeight
+        // );
+
+        // // 6️⃣ Output to base64
+        // ob_start();
+        // imagesavealpha($qrImage, true);
+        // imagepng($qrImage);
+        // $finalQr = base64_encode(ob_get_clean());
+
+        // // Cleanup
+        // imagedestroy($qrImage);
+        // imagedestroy($logoImage);
+        // imagedestroy($sharpLogo);
+        // unlink($tempFile);
+
         // === CONFIG ===
         $data = "https://example.com";
         $qrName = 'ssd.png';
@@ -2306,7 +2268,7 @@ class PptpuController extends Controller
 
         $applications = DB::table('application_change_vessel_tool')
                 ->where('deleted_at', null)
-                ->whereIn('status_permohonan', [5,14])
+                ->whereIn('status_permohonan', [1,2,5,14])
                 ->get();
        
         // 2. Get related users, vessels, and code_masters
@@ -2526,7 +2488,7 @@ class PptpuController extends Controller
             ->pluck('name', 'id');
 
         $atf = DB::table('application_atf')
-            ->whereIn('vessel_id', $applications->pluck('no_pendaftaran_vesel'))
+            ->whereIn('id_application', $applications->pluck('id'))
             ->first();
 
         // 3. Merge manually in PHP
@@ -2590,7 +2552,6 @@ class PptpuController extends Controller
             ->where('jenis_peralatan', 2) // jenis peralatan = moden
             ->where('pegawai_semakan', $id_pegawai)
             ->get();
-            
 
         // 2. Get related users, vessels, and code_masters
         $userIds   = $applications->pluck('user_id')->unique()->filter();
@@ -2611,7 +2572,7 @@ class PptpuController extends Controller
             ->pluck('name', 'id');
 
         $atf = DB::table('application_atf')
-            ->whereIn('vessel_id', $applications->pluck('no_pendaftaran_vesel'))
+            ->whereIn('id_application', $applications->pluck('id'))
             ->first();
 
         // 3. Merge manually in PHP
@@ -2681,7 +2642,7 @@ class PptpuController extends Controller
             })
             ->leftJoin('code_masters as cm', 'vessels.peralatan_utama', '=', 'cm.id')
             ->where('application_change_vessel_tool.user_id', DB::raw("CAST('" . $user_id . "' AS CHAR) collate utf8mb4_unicode_ci"))
-            ->where('application_change_vessel_tool.no_pendaftaran_vesel', $id)
+            ->where('application_change_vessel_tool.id', $id)
             ->where('jenis_peralatan', 2) // jenis peralatan = moden
             ->first();
 
@@ -2694,7 +2655,7 @@ class PptpuController extends Controller
             ->toArray();
 
         $getVesselTools = CodeMaster::select('id', 'name')->where('is_active', 1)->where('type', 'peralatan')->get()->toArray();
-        
+
         $no_pendaftaran_vesel = $applications ? $applications->no_pendaftaran_vesel : null;
 
         $historyApplication = DB::table('application_change_vessel_tool')
@@ -2711,7 +2672,7 @@ class PptpuController extends Controller
             ->get();
 
         $engine = DB::table('enjin')
-            ->where('no_pendaftaran', $applications->no_pendaftaran_vesel)
+            ->where('no_pendaftaran', $applications->vessel_no)
             ->first();
 
         $vesselSpec = DB::table('inspections')
@@ -2723,7 +2684,7 @@ class PptpuController extends Controller
             ->first();
 
         $atf = DB::table('application_atf')
-            ->where('vessel_id', $id)
+            ->where('id_application', $id)
             ->first();
 
         $approvalHistory = DB::table('application_change_vessel_tool_approval_log')
@@ -2752,7 +2713,7 @@ class PptpuController extends Controller
 
         // Group receipts with their items
         $appReceipts = DB::table('application_tpu_receipts')
-            ->where('app_id', $applications->id)
+            ->where('app_id', $id)
             ->get();
 
         $receiptIds = $appReceipts->pluck('id')->filter();
@@ -2867,8 +2828,8 @@ class PptpuController extends Controller
 
                 if ($file->isValid()) {
                     $fileName = time() . '_' . $file->getClientOriginalName();
-                    $filePath = $file->storeAs('receipts', $fileName, 'public');
-                    //$filePath = $file->move(public_path('receipts'), $fileName);
+                    // $filePath = $file->storeAs('receipts', $fileName, 'public');
+                    $filePath = $file->move(public_path('receipts'), $fileName);
             
                 }
             } else {
@@ -2955,8 +2916,8 @@ class PptpuController extends Controller
         if ($request->hasFile('bukti_bayaran')) {
             $file = $request->file('bukti_bayaran');
             $fileName = time() . '_' . $file->getClientOriginalName();
-            $filePath = $file->storeAs('receipts', $fileName, 'public');
-            //$filePath = $file->move(public_path('receipts'), $fileName);
+            // $filePath = $file->storeAs('receipts', $fileName, 'public');
+            $filePath = $file->move(public_path('receipts'), $fileName);
             // store data bayaran 
             $bayaran = new ApplicationChangeVesselToolPaymentAtf();
             $bayaran->id_application = $validated['id_application'];
