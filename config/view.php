@@ -15,8 +15,6 @@ return [
 
     'paths' => [
         resource_path('views'),
-        base_path('resources/partial'),
-        base_path('resources/PP_GE_01'),
     ],
 
     /*

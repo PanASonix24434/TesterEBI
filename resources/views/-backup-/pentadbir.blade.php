@@ -1,0 +1,97 @@
+@extends('layouts.app')
+
+@push('styles')
+    <style type="text/css">
+        .div-1 {
+            background-color: #40E0D0;
+        }
+
+        .div-red {
+            background-color: red;
+        }
+    </style>
+@endpush
+
+@section('content')
+
+<!-- Page content -->
+<div id="app-content">
+  <!-- Container fluid -->
+  <div class="app-content-area">
+
+    <div class="row align-items-center">
+      <div class="col-xl-12 col-lg-12 col-md-12 col-12">
+        <div class="card rounded-bottom rounded-0 smooth-shadow-sm mb-5" style="background-color: #cce6ff;">
+
+          <!-- nav -->
+          <ul class="nav nav-lt-tab px-4" id="pills-tab" role="tablist">
+            <li class="nav-item">
+              <a class="nav-link" href="{{ route('dashboard') }}">Utama</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="{{ route('pelesenan') }}">Pelesenan</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Manual Pengguna</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Pekeliling</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+      <div class="container-fluid bg-primary">
+      	<br/>
+    
+			<!-- Tabs -->
+            <div class="row">
+                
+				<div class="col-md-3"></div>
+				<div class="col-md-6">
+					
+					<!-- card  -->
+					<div class="card">						
+						<div class="card-body">
+							<div class="text-center">
+								<label class="col-form-label" style="font-size:14px"><b>PENTADBIR</b></label>
+							</div>
+							
+							<div class="row">
+								<div class="col-md-6">
+									<ul>
+										<li><a href="#">Audit Trail</a></li>
+										<li><a href="#">Info Semasa</a></li>
+										<li><a href="#">Aduan</a></li>
+										<li><a href="#">Hebahan</a></li>
+									</ul>
+								</div>
+								<div class="col-md-6">
+									<ul>
+										<li><a href="#">Pengguna</a></li>
+										<li><a href="#">Peranan</a></li>
+										<li><a href="#">Data Utama</a></li>
+									</ul>
+								</div>	
+							</div>							
+
+						</div>
+					</div>
+					<br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
+					
+				</div>
+				<div class="col-md-3">
+				</div>				
+	
+            </div>
+            <!-- Tabs -->
+      
+      </div>
+    
+  </div>
+
+  </div>
+</div>
+
+@endsection

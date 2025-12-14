@@ -1,0 +1,69 @@
+<!-- Rekod Pemeriksaan Vesel -->
+<h5 class="fw-bold mb-0">Laporan Pemeriksaan Vesel</h5>
+<small class="text-muted">Senarai Laporan pemeriksaan vesel dan enjin</small>
+<hr>
+
+<div class="border rounded p-1">
+<table class="table  table-borderless">
+  <thead class="table-primary ">
+    <tr>
+      <th scope="col">Bil.</th>
+      <th scope="col">No. Pendaftaran Vesel</th>
+      <th scope="col">Jenis Laporan</th>
+      <th scope="col">Tarikh Pemeriksaan</th>
+      <th scope="col">Tarikh Sah Pemeriksaan</th>
+
+      <th scope="col">Pegawai Pemeriksa</th>
+     
+      <th scope="col">Laporan</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>VES1234</td>
+      <td>Laporan HOB</td>
+      <td>10 Julai 2025</td>
+      <td>09 Julai 2026</td>
+
+      <td>En. Ahmad Bin Ali</td>
+ 
+      <td>
+        <button class="btn btn-primary btn-sm ms-1" title="Lihat" onclick="window.open('/inspection/1', '_blank')">
+          <i class="fa fa-search"></i> Lihat Laporan
+        </button>
+      </td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>VES5678</td>
+      <td>Laporan Pemeriksaan</td>
+      <td>15 Ogos 2025</td>
+      <td>14 Ogos 2026</td>
+
+      <td>Pn. Siti Binti Omar</td>
+ 
+      <td>
+        <button class="btn btn-primary btn-sm ms-1" title="Lihat" onclick="window.open('/inspection/2', '_blank')">
+          <i class="fa fa-search"></i> Lihat Laporan
+        </button>
+      </td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>VES9012</td>
+      <td>Laporan Pemeriksaan 100</td>
+      <td>5 Mei 2024</td>
+      <td>4 Mei 2025</td>
+
+      <td>En. Rahman Bin Salleh</td>
+  
+      <td>
+        <button class="btn btn-primary btn-sm ms-1" title="Lihat" onclick="window.open('/inspection/3', '_blank')">
+          <i class="fa fa-search"></i> Lihat Laporan
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+</div>
